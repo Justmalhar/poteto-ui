@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
 import { DemoCell } from "@/components/docs/demo-cell"
@@ -27,8 +28,16 @@ const MANAGERS = [
   ["yarn", "yarn dlx shadcn@latest add"],
 ] as const
 
-export default async function ComponentPage(props: PageProps<"/components/[slug]">) {
-  const { slug } = await props.params
+export default function ComponentPage(props: PageProps<"/components/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+      <ComponentDetail params={props.params} />
+    </Suspense>
+  )
+}
+
+async function ComponentDetail({ params }: { params: PageProps<"/components/[slug]">["params"] }) {
+  const { slug } = await params
   const item = findItem(slug)
   if (!item) notFound()
 
