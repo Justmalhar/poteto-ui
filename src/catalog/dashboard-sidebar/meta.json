@@ -45,7 +45,7 @@
     { "name": "active", "type": "string", "description": "Id of the current item, marked with aria-current. Control it when the sidebar sits in a shell, so the docked and sheet copies agree." },
     { "name": "defaultActive", "type": "string", "default": "first item", "description": "The current item when uncontrolled." },
     { "name": "onActiveChange", "type": "(id: string) => void", "description": "Called when an item is picked." },
-    { "name": "agents", "type": "{ id: string; name: string; status: \"running\" | \"idle\" | \"error\"; paused?: boolean }[]", "description": "Pinned agents, each with a status dot and a run switch." },
+    { "name": "agents", "type": "{ id: string; name: string; status: \"running\" | \"waiting\" | \"idle\" | \"error\"; paused?: boolean }[]", "description": "Pinned agents, each with a status dot and a run switch." },
     { "name": "onAgentPausedChange", "type": "(id: string, paused: boolean) => void", "description": "Called when an agent's switch flips." },
     { "name": "usage", "type": "{ used: number; total: number; label?: string; note?: string }", "description": "Credits for the footer card and its ring." },
     { "name": "onUpgrade", "type": "() => void", "description": "Called by the Upgrade button." },

@@ -21,7 +21,7 @@ import { useDashboardShell, useDashboardSidebarPlacement } from "@/components/da
 type DashboardWorkspace = { id: string; name: string; plan?: string; avatar?: string }
 type DashboardSidebarItem = { id: string; label: string; icon: LucideIcon; count?: number; href?: string }
 type DashboardSidebarSection = { id: string; label?: string; items: DashboardSidebarItem[] }
-type DashboardAgentStatus = "running" | "idle" | "error"
+type DashboardAgentStatus = "running" | "waiting" | "idle" | "error"
 type DashboardPinnedAgent = { id: string; name: string; status: DashboardAgentStatus; paused?: boolean }
 type DashboardUsage = { used: number; total: number; label?: string; note?: string }
 type DashboardUser = { name: string; email: string; avatar?: string }
@@ -49,6 +49,7 @@ const count = new Intl.NumberFormat("en-US", { notation: "compact", maximumFract
 const whole = new Intl.NumberFormat("en-US")
 const STATUS_LABEL: Record<DashboardAgentStatus | "paused", string> = {
   running: "Running",
+  waiting: "Waiting on you",
   idle: "Idle",
   error: "Failing",
   paused: "Paused",
@@ -428,6 +429,7 @@ function StatusDot({ status, className }: { status: DashboardAgentStatus | "paus
         className={cn(
           "relative size-2 rounded-full",
           status === "running" && "bg-ok",
+          status === "waiting" && "bg-warn",
           status === "idle" && "bg-ink-52",
           status === "error" && "bg-destructive",
           status === "paused" && "text-ink-52 shadow-[inset_0_0_0_1.5px_currentColor]",

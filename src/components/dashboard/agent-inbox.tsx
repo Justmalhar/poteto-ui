@@ -34,6 +34,8 @@ type AgentInboxProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   /** Called for every action, including Open, which does not change the item. */
   onAction?: (item: InboxItem, action: InboxAction) => void
   defaultFilter?: InboxFilter
+  /** Where an approved item goes: Done, or back to Running when the agent resumes after approval. */
+  approvedStatus?: "done" | "running"
 }
 
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
@@ -46,15 +48,15 @@ const FILTERS: { value: InboxFilter; label: string; short?: string }[] = [
   { value: "done", label: "Done" },
 ]
 const ANNOUNCE: Record<Exclude<InboxAction, "open">, string> = {
-  approve: "approved and moved to Done",
+  approve: "approved and moved to",
   reject: "closed and moved to Done",
   retry: "restarted and moved to Running",
 }
 
-function applyAction(item: InboxItem, action: InboxAction): InboxItem {
+function applyAction(item: InboxItem, action: InboxAction, approvedStatus: "done" | "running"): InboxItem {
   switch (action) {
     case "approve":
-      return { ...item, status: "done", outcome: "Approved", time: "now" }
+      return { ...item, status: approvedStatus, outcome: approvedStatus === "done" ? "Approved" : undefined, time: "now" }
     case "reject":
       return { ...item, status: "done", outcome: item.status === "failed" ? "Dismissed" : "Rejected", time: "now" }
     case "retry":
@@ -64,7 +66,7 @@ function applyAction(item: InboxItem, action: InboxAction): InboxItem {
   }
 }
 
-function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onAction, defaultFilter = "all", className, ...props }: AgentInboxProps) {
+function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onAction, defaultFilter = "all", approvedStatus = "done", className, ...props }: AgentInboxProps) {
   const reduce = useReducedMotion()
   const [state, setState] = React.useState(defaultItems)
   const items = itemsProp ?? state
@@ -89,11 +91,11 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
   const act = (item: InboxItem, action: InboxAction) => {
     onAction?.(item, action)
     if (action === "open") return
-    const next = items.map((i) => (i.id === item.id ? applyAction(i, action) : i))
+    const next = items.map((i) => (i.id === item.id ? applyAction(i, action, approvedStatus) : i))
     setState(next)
     onItemsChange?.(next)
     setOpenId(null)
-    setMessage(`${item.title} ${ANNOUNCE[action]}`)
+    setMessage(`${item.title} ${ANNOUNCE[action]}${action === "approve" ? (approvedStatus === "done" ? " Done" : " Running") : ""}`)
     refocus.current = visible.findIndex((i) => i.id === item.id)
   }
 

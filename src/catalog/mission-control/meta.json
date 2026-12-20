@@ -1,0 +1,63 @@
+{
+  "name": "mission-control",
+  "title": "Mission Control",
+  "description": "Watch a whole fleet of agents and clear what needs you, on one screen",
+  "lead": "The page an operator keeps open: live agent lanes, an inbox of approvals, spend and activity, all from one data object. Approve a task and the stat, the lane and the sidebar count move together.",
+  "tier": "dashboard",
+  "category": "Pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/mission-control.tsx",
+    "src/components/dashboard/mission-control-run-sheet.tsx",
+    "src/components/dashboard/mission-control-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/badge",
+    "@poteto/sheet",
+    "@poteto/date-range-picker",
+    "@poteto/dashboard-shell",
+    "@poteto/dashboard-sidebar",
+    "@poteto/dashboard-panel",
+    "@poteto/stat-card",
+    "@poteto/agent-lanes",
+    "@poteto/agent-inbox",
+    "@poteto/activity-feed",
+    "@poteto/away-summary",
+    "@poteto/running-now",
+    "@poteto/agent-tree",
+    "@poteto/trace-waterfall"
+  ],
+  "inspiration": ["AffectUI (concept): agent operations dashboards"],
+  "demos": [
+    {
+      "id": "mission-control-1",
+      "title": "Busy fleet",
+      "description": "Approve from the inbox to drop the review count, or open a lane block to see its trace"
+    },
+    {
+      "id": "mission-control-2",
+      "title": "Quiet fleet",
+      "description": "Every agent idle and nothing waiting for review"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "MissionControlData",
+      "default": "MISSION_CONTROL",
+      "description": "Lanes, inbox, activity, away summary and totals. Every block reads from this one object."
+    },
+    {
+      "name": "defaultActive",
+      "type": "string",
+      "default": "\"mission\"",
+      "description": "Sidebar item selected on first render."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<DashboardShellProps, \"sidebar\" | \"variant\" | \"children\">",
+      "description": "Spread onto the shell root, which fills its parent's height."
+    }
+  ]
+}

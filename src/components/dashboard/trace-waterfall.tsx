@@ -119,7 +119,7 @@ function TraceWaterfall({ root, title = "Trace", defaultSelected, defaultCollaps
               {ticks.map((t) => (
                 <span
                   key={t}
-                  className="absolute top-0 -translate-x-1/2 text-meta text-muted-foreground tabular-nums first:translate-x-0 last:-translate-x-full"
+                  className="absolute top-0 -translate-x-1/2 text-meta whitespace-nowrap text-muted-foreground tabular-nums first:translate-x-0 last:-translate-x-full"
                   style={{ left: `${t * 100}%` }}
                 >
                   {formatDuration(t * total)}
