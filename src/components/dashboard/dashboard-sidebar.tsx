@@ -22,7 +22,15 @@ type DashboardWorkspace = { id: string; name: string; plan?: string; avatar?: st
 type DashboardSidebarItem = { id: string; label: string; icon: LucideIcon; count?: number; href?: string }
 type DashboardSidebarSection = { id: string; label?: string; items: DashboardSidebarItem[] }
 type DashboardAgentStatus = "running" | "waiting" | "idle" | "error"
-type DashboardPinnedAgent = { id: string; name: string; status: DashboardAgentStatus; paused?: boolean }
+type DashboardPinnedAgent = {
+  id: string
+  name: string
+  status: DashboardAgentStatus
+  /** Controls the run switch. Leave it out and the sidebar keeps its own state. */
+  paused?: boolean
+  /** Starting switch state when paused is left out. */
+  defaultPaused?: boolean
+}
 type DashboardUsage = { used: number; total: number; label?: string; note?: string }
 type DashboardUser = { name: string; email: string; avatar?: string }
 
@@ -75,9 +83,9 @@ function initials(name: string) {
     .join("")
 }
 
-function RailTip({ label, children }: { label: React.ReactNode; children: React.ReactElement }) {
+function RailTip({ label, disabled, children }: { label: React.ReactNode; disabled?: boolean; children: React.ReactElement }) {
   return (
-    <Tooltip>
+    <Tooltip disabled={disabled}>
       <TooltipTrigger render={children} />
       <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>
@@ -110,12 +118,26 @@ function DashboardSidebar({
   const [workspace, setWorkspace] = useControllable(workspaceId, defaultWorkspaceId ?? workspaces[0]?.id ?? "", onWorkspaceChange)
   const [current, setCurrent] = useControllable(active, defaultActive ?? sections[0]?.items[0]?.id ?? "", onActiveChange)
   const [collapsedState, setCollapsed] = useControllable(collapsedProp, defaultCollapsed, onCollapsedChange)
-  const [paused, setPaused] = React.useState(() => Object.fromEntries(agents.map((a) => [a.id, !!a.paused])))
+  const [paused, setPaused] = React.useState(() => Object.fromEntries(agents.map((a) => [a.id, !!a.defaultPaused])))
   const collapsed = collapsedState && !inSheet
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const collapseRef = React.useRef<HTMLButtonElement>(null)
+  const refocus = React.useRef(false)
   const ws = workspaces.find((w) => w.id === workspace) ?? workspaces[0]
 
-  const toggle = React.useEffectEvent(() => setCollapsed(!collapsedState))
+  const flip = () => {
+    refocus.current = !!rootRef.current?.contains(document.activeElement)
+    setCollapsed(!collapsedState)
+  }
+  const toggle = React.useEffectEvent(flip)
+
+  // Rows that differ between rail and full width (agent switches, usage, user) unmount on toggle.
+  // Keep focus in the sidebar so the next Cmd+B still finds it.
+  React.useLayoutEffect(() => {
+    if (!refocus.current) return
+    refocus.current = false
+    if (!rootRef.current?.contains(document.activeElement)) collapseRef.current?.focus()
+  }, [collapsed])
   const mac = React.useSyncExternalStore(subscribeNever, isMac, () => false)
 
   React.useEffect(() => {
@@ -226,7 +248,7 @@ function DashboardSidebar({
             )}
             <ul className="flex flex-col gap-0.5">
               {agents.map((agent) => {
-                const isPaused = paused[agent.id] ?? false
+                const isPaused = agent.paused ?? paused[agent.id] ?? false
                 const status = isPaused ? "paused" : agent.status
                 return (
                   <li key={agent.id}>
@@ -321,11 +343,12 @@ function DashboardSidebar({
             <TooltipTrigger
               render={
                 <Button
+                  ref={collapseRef}
                   variant="ghost"
                   size="icon-sm"
                   aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                   aria-expanded={!collapsed}
-                  onClick={() => setCollapsed(!collapsedState)}
+                  onClick={flip}
                   className={cn("text-ink-3 hover:text-foreground", !user && !collapsed && "ml-auto")}
                 />
               }
@@ -388,9 +411,10 @@ function NavItem({
       {body}
     </button>
   )
-  if (!collapsed) return el
+  // Always wrapped so the focused item survives a collapse toggle.
   return (
     <RailTip
+      disabled={!collapsed}
       label={
         <>
           {item.label}

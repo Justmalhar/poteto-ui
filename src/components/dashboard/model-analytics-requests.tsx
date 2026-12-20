@@ -12,31 +12,34 @@ const num = new Intl.NumberFormat("en-US")
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const secs = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })
 
-const COLUMNS: DataTableColumn<ModelAnalyticsRequest>[] = [
-  {
-    id: "id",
-    header: "Request",
-    value: (r) => r.id,
-    cell: (r) => (
-      <button
-        type="button"
-        data-request={r.id}
-        aria-label={`Open cost breakdown for ${r.id}`}
-        className="focus-ring rounded-xs font-mono text-caption underline-offset-4 outline-none hover:underline"
-      >
-        {r.id}
-      </button>
-    ),
-    hideable: false,
-    width: 128,
-  },
-  { id: "model", header: "Model", value: (r) => r.model, cell: (r) => <span className="font-medium">{r.model}</span>, sortable: true },
-  { id: "cost", header: "Cost", value: (r) => r.cost, cell: (r) => usd.format(r.cost), sortable: true, align: "right", width: 84 },
-  { id: "tokens", header: "Tokens", value: (r) => r.tokens, cell: (r) => num.format(r.tokens), sortable: true, align: "right", width: 96 },
-  { id: "latency", header: "Latency", value: (r) => r.latency, cell: (r) => `${secs.format(r.latency / 1000)}s`, sortable: true, align: "right", width: 92 },
-  { id: "project", header: "Project", value: (r) => r.project, cell: (r) => <span className="text-muted-foreground">{r.project}</span>, sortable: true },
-  { id: "started", header: "Time", value: (r) => r.day * 10_000 + Number(r.time.replace(":", "")), cell: (r) => <span className="text-muted-foreground">{r.started}</span>, sortable: true, width: 120 },
-]
+function requestColumns(open: (id: string) => void): DataTableColumn<ModelAnalyticsRequest>[] {
+  return [
+    {
+      id: "id",
+      header: "Request",
+      value: (r) => r.id,
+      cell: (r) => (
+        <button
+          type="button"
+          onClick={() => open(r.id)}
+          data-request={r.id}
+          aria-label={`Open cost breakdown for ${r.id}`}
+          className="focus-ring rounded-xs font-mono text-caption underline-offset-4 outline-none hover:underline"
+        >
+          {r.id}
+        </button>
+      ),
+      hideable: false,
+      width: 128,
+    },
+    { id: "model", header: "Model", value: (r) => r.model, cell: (r) => <span className="font-medium">{r.model}</span>, sortable: true },
+    { id: "cost", header: "Cost", value: (r) => r.cost, cell: (r) => usd.format(r.cost), sortable: true, align: "right", width: 84 },
+    { id: "tokens", header: "Tokens", value: (r) => r.tokens, cell: (r) => num.format(r.tokens), sortable: true, align: "right", width: 96 },
+    { id: "latency", header: "Latency", value: (r) => r.latency, cell: (r) => `${secs.format(r.latency / 1000)}s`, sortable: true, align: "right", width: 92 },
+    { id: "project", header: "Project", value: (r) => r.project, cell: (r) => <span className="text-muted-foreground">{r.project}</span>, sortable: true },
+    { id: "started", header: "Time", value: (r) => r.day * 10_000 + Number(r.time.replace(":", "")), cell: (r) => <span className="text-muted-foreground">{r.started}</span>, sortable: true, width: 120 },
+  ]
+}
 
 function ModelAnalyticsRequests({ requests }: { requests: ModelAnalyticsRequest[] }) {
   const root = useDashboardRoot()
@@ -50,7 +53,7 @@ function ModelAnalyticsRequests({ requests }: { requests: ModelAnalyticsRequest[
     <DashboardPanel title="Costliest requests" description="Single calls that cost the most in this range. Open one for its cost by step">
       <DataTable
         label="Costliest requests"
-        columns={COLUMNS}
+        columns={requestColumns(setOpenId)}
         data={requests}
         getRowId={(r) => r.id}
         searchPlaceholder="Search requests"
@@ -61,7 +64,7 @@ function ModelAnalyticsRequests({ requests }: { requests: ModelAnalyticsRequest[
         onRowClick={(r) => setOpenId(r.id)}
       />
       <Sheet open={!!open} onOpenChange={(next) => !next && setOpenId(null)}>
-        <SheetContent container={root} side="right" className="gap-0 p-0 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:sm:max-w-md">
+        <SheetContent container={root} side="right" className="gap-0 p-0 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:@sm/shell:max-w-md">
           {shown && (
             <>
               <SheetHeader className="shadow-[inset_0_-1px_0_var(--border)]">

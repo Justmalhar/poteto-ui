@@ -30,6 +30,8 @@ function TaskBoardCard({ task, compact, lifted, ghost, overlay, className, ...pr
     <div
       data-board-card={overlay ? undefined : task.id}
       data-lifted={lifted || undefined}
+      role={overlay ? undefined : "group"}
+      aria-label={overlay ? undefined : task.title}
       className={cn(
         "group/card relative flex cursor-grab flex-col gap-2 rounded-sm bg-card p-3 text-left shadow-ring outline-none transition-[box-shadow,opacity,scale] duration-[160ms] select-none focus-visible:shadow-focus motion-reduce:transition-none",
         compact && "gap-1.5 py-2",

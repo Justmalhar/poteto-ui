@@ -39,7 +39,7 @@ export const sampleAgents: DashboardPinnedAgent[] = [
   { id: "triage", name: "Support triage", status: "running" },
   { id: "research", name: "Market research", status: "idle" },
   { id: "billing-sync", name: "Billing sync", status: "error" },
-  { id: "digest", name: "Weekly digest", status: "idle", paused: true },
+  { id: "digest", name: "Weekly digest", status: "idle", defaultPaused: true },
 ]
 
 export const sampleUsage: DashboardUsage = {

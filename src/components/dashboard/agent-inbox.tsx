@@ -81,10 +81,16 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
     .filter((i) => filter === "all" || i.status === filter)
     .toSorted((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
 
+  // popLayout keeps exiting rows in the DOM while they animate out; skip them.
+  const liveRows = () => {
+    const ids = new Set(visible.map((i) => i.id))
+    return Array.from(listRef.current?.querySelectorAll<HTMLElement>("[data-inbox-row]") ?? []).filter((r) => ids.has(r.dataset.inboxRow!))
+  }
+
   React.useEffect(() => {
     if (refocus.current === null) return
-    const rows = listRef.current?.querySelectorAll<HTMLElement>("[data-inbox-row]")
-    if (rows?.length) rows[Math.min(refocus.current, rows.length - 1)].focus()
+    const rows = liveRows()
+    if (rows.length) rows[Math.min(refocus.current, rows.length - 1)].focus()
     refocus.current = null
   })
 
@@ -102,7 +108,7 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if ((e.key !== "j" && e.key !== "k") || e.metaKey || e.ctrlKey || e.altKey) return
     if ((e.target as HTMLElement).closest("input, textarea, [contenteditable=true]")) return
-    const rows = Array.from(listRef.current?.querySelectorAll<HTMLElement>("[data-inbox-row]") ?? [])
+    const rows = liveRows()
     if (!rows.length) return
     e.preventDefault()
     const at = rows.findIndex((r) => r === document.activeElement || r.parentElement?.contains(document.activeElement))

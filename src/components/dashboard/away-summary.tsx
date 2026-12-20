@@ -41,12 +41,12 @@ function AwaySummary({ items, away, since, limit = 2, stroke = false, onAction, 
         <motion.div
           key="away"
           exit={reduce ? { opacity: 0, transition: { duration: 0.16 } } : { opacity: 0, scale: 0.97, transition: { duration: 0.22, ease: [0.55, 0, 0.75, 0.4] } }}
-          className="w-full"
+          className="@container/away w-full"
         >
           <section
             data-slot="away-summary"
             aria-labelledby={id}
-            className={cn("@container/away flex flex-col gap-4 rounded-lg bg-card p-4 @md/away:p-5", stroke && "shadow-ring", className)}
+            className={cn("flex flex-col gap-4 rounded-lg bg-card p-4 @md/away:p-5", stroke && "shadow-ring", className)}
             {...props}
           >
             <div className="flex items-start justify-between gap-3">

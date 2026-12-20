@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { DateRangePicker } from "@/components/ui/date-range-picker"
 import { ActivityFeed } from "@/components/dashboard/activity-feed"
 import { AgentInbox, type InboxItem } from "@/components/dashboard/agent-inbox"
 import { AgentLanes, type AgentLane } from "@/components/dashboard/agent-lanes"
@@ -14,7 +13,6 @@ import { StatCard, StatGrid } from "@/components/dashboard/stat-card"
 import { MC_USAGE, MC_USER, MC_WORKSPACES, MISSION_CONTROL, mcSections, type MissionControlData } from "@/components/dashboard/mission-control-data"
 import { MissionControlRunSheet } from "@/components/dashboard/mission-control-run-sheet"
 
-const TODAY = new Date(Date.UTC(2026, 11, 20))
 // An approved task goes back to work rather than straight to Done, so the inbox, the lanes and Running now agree.
 const APPROVED_SUMMARY = "Approved. The agent is finishing the task."
 
@@ -29,6 +27,7 @@ function liveLanes(lanes: AgentLane[], inbox: InboxItem[], now: number): AgentLa
       if (b.status === "waiting" && item.status === "running") return { ...b, status: "running" as const, detail: undefined }
       if (b.status === "waiting" && item.status === "done") return { ...b, status: "done" as const, end: now }
       if (b.status === "running" && item.status === "failed") return { ...b, status: "failed" as const, end: now, detail: item.summary }
+      if ((b.status === "failed" || b.status === "done") && item.status === "running") return { ...b, status: "running" as const, start: now, end: undefined, detail: undefined }
       return b
     }),
   }))
@@ -65,11 +64,17 @@ function MissionControl({ data = MISSION_CONTROL, defaultActive = "mission", ...
       elapsed: (now - block.start) * 60,
     }))
 
-  const pinned: DashboardPinnedAgent[] = lanes.map((l) => ({
-    id: l.id,
-    name: l.agent,
-    status: l.blocks.some((b) => b.status === "waiting") ? "waiting" : l.blocks.some((b) => b.status === "running") ? "running" : l.blocks.at(-1)?.status === "failed" ? "error" : "idle",
-  }))
+  const runningIn = (laneId: string) => lanes.find((l) => l.id === laneId)?.blocks.filter((b) => b.status === "running") ?? []
+  const pinned: DashboardPinnedAgent[] = lanes.map((l) => {
+    const running = runningIn(l.id)
+    return {
+      id: l.id,
+      name: l.agent,
+      status: l.blocks.some((b) => b.status === "waiting") ? "waiting" : running.length ? "running" : l.blocks.at(-1)?.status === "failed" ? "error" : "idle",
+      // An agent with nothing running has nothing to pause, so its switch keeps its own state.
+      paused: running.length ? running.every((b) => paused.has(b.id)) : undefined,
+    }
+  })
 
   const awayItems: AwayItem[] = [
     ...review.map((i) => ({ id: i.id, group: "needs" as const, title: i.title, meta: `${i.agent}, ${i.time} ago` })),
@@ -99,6 +104,7 @@ function MissionControl({ data = MISSION_CONTROL, defaultActive = "mission", ...
           active={active}
           onActiveChange={setActive}
           agents={pinned}
+          onAgentPausedChange={(id, on) => runningIn(id).forEach((b) => togglePaused(b.id, on))}
           usage={MC_USAGE}
           user={MC_USER}
         />
@@ -120,7 +126,6 @@ function MissionControl({ data = MISSION_CONTROL, defaultActive = "mission", ...
         <DashboardPageHeader
           title="Mission control"
           description="Every agent in the fleet, what it is doing and what it needs from you."
-          toolbar={<DateRangePicker size="sm" today={TODAY} defaultValue={{ from: TODAY, to: TODAY }} showCompare={false} align="end" aria-label="Date range" />}
         />
         {data.away && (
           <AwaySummary items={awayItems} away={data.away.away} since={data.away.since} stroke onAction={(item) => (item.group === "failed" ? update(item.id, { status: "running", outcome: undefined }) : openRun(item.id))} />

@@ -172,6 +172,9 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
   const cases = q ? suite.cases.filter((c) => `${c.input} ${c.expected} ${results[c.id].output}`.toLowerCase().includes(q)) : suite.cases
   const config = { [suite.id]: { label: suite.name, color: "var(--chart-1)" } } satisfies ChartConfig
   const passed = suite.cases.filter((c) => results[c.id].score >= suite.threshold).length
+  // The shipped case scores are the last run, so a pass rate delta only exists once this suite has run again.
+  const passedBefore = suite.cases.filter((c) => c.score >= suite.threshold).length
+  const passDelta = suite.id in extra && passedBefore > 0 ? passed / passedBefore - 1 : undefined
 
   return (
     <DashboardShell sidebar={<PlatformSidebar active={nav} onActiveChange={setNav} />} {...props}>
@@ -197,7 +200,7 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
         />
         <StatGrid className="grid-cols-2">
           <StatCard label={`${suite.name} score`} value={scores[suite.id]} format="score" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
-          <StatCard label="Pass rate" value={passed / suite.cases.length} format="percent" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
+          <StatCard label="Pass rate" value={passed / suite.cases.length} format="percent" delta={passDelta} deltaLabel="vs last run" />
           <StatCard label="Cases run" value={VOLUME[range].cases} delta={VOLUME[range].casesDelta} />
           <StatCard label="Eval spend" value={VOLUME[range].spend} format="currency" delta={VOLUME[range].spendDelta} lowerIsBetter />
         </StatGrid>

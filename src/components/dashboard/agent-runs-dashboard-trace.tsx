@@ -76,7 +76,7 @@ function RunTraceSheet({
 
   return (
     <Sheet open={run !== null} onOpenChange={onOpenChange}>
-      <SheetContent container={root} side="right" className="gap-0 p-0 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:sm:max-w-lg">
+      <SheetContent container={root} side="right" className="gap-0 p-0 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:@sm/shell:max-w-lg">
         {r && (
           <>
             <SheetHeader className="gap-2 p-5 pb-4">

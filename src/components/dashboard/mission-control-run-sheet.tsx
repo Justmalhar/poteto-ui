@@ -38,7 +38,7 @@ function MissionControlRunSheet({ runId, lanes, now, onOpenChange, onApprove }: 
 
   return (
     <Sheet open={runId !== null} onOpenChange={onOpenChange}>
-      <SheetContent container={root} side="right" className="gap-0 data-[side=right]:sm:max-w-xl">
+      <SheetContent container={root} side="right" className="gap-0 data-[side=right]:@sm/shell:max-w-xl">
         {r && detail && (
           <>
             <SheetHeader className="gap-2 p-5 pr-14 pb-4">

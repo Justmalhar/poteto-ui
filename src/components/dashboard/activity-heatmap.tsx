@@ -33,15 +33,18 @@ function parse(date: string) {
 
 function byDay(data: DayCount[], noun: [string, string]): Matrix {
   const sorted = [...data].sort((a, b) => a.date.localeCompare(b.date))
-  const offset = sorted.length ? parse(sorted[0].date).getUTCDay() : 0
-  const weeks = Math.ceil((offset + sorted.length) / 7)
+  const first = sorted.length ? parse(sorted[0].date) : new Date(0)
+  const offset = first.getUTCDay()
+  // Place by date, not index, so gaps in sparse data stay on the right weekday.
+  const slotOf = (date: Date) => offset + Math.round((date.getTime() - first.getTime()) / 86_400_000)
+  const weeks = sorted.length ? Math.floor(slotOf(parse(sorted.at(-1)!.date)) / 7) + 1 : 0
   const cells: Cell[][] = Array.from({ length: 7 }, () => Array<Cell>(weeks).fill(null))
   const cols: (string | null)[] = Array(weeks).fill(null)
   let lastMonth = ""
-  sorted.forEach((d, i) => {
-    const slot = offset + i
-    const col = Math.floor(slot / 7)
+  sorted.forEach((d) => {
     const date = parse(d.date)
+    const slot = slotOf(date)
+    const col = Math.floor(slot / 7)
     const when = dateFormat.format(date)
     cells[slot % 7][col] = { when, count: d.count, label: `${when}: ${number.format(d.count)} ${noun[d.count === 1 ? 0 : 1]}` }
     const month = monthFormat.format(date)

@@ -116,7 +116,7 @@ function ApiKeysPanel({ query }: { query: string }) {
   const [keys, setKeys] = React.useState(API_KEYS)
   const [open, setOpen] = React.useState(false)
   const q = query.trim().toLowerCase()
-  const shown = q ? keys.filter((k) => k.name.includes(q) || k.owner.toLowerCase().includes(q)) : keys
+  const shown = q ? keys.filter((k) => k.name.toLowerCase().includes(q) || k.owner.toLowerCase().includes(q)) : keys
 
   return (
     <DashboardPanel

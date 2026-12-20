@@ -144,9 +144,6 @@ function TaskBoard({
         setLifted(null)
         setAnnouncement(`Move cancelled. ${task.title} is back in ${where(lifted.snapshot, task.id)}.`)
         break
-      case "Tab":
-        setLifted(null)
-        return
       default:
         return
     }
@@ -157,8 +154,19 @@ function TaskBoard({
     }
   }
 
+  const onCardBlur = (task: BoardTask) => {
+    if (lifted?.id !== task.id) return
+    // A move across columns remounts the card and the effect above refocuses it, so wait a tick
+    // and only drop when focus really left the card.
+    setTimeout(() => {
+      if (rootRef.current?.querySelector(`[data-board-card="${task.id}"]`) === document.activeElement) return
+      setLifted((l) => (l?.id === task.id ? null : l))
+      setAnnouncement(`Dropped ${task.title}. ${where(tasks, task.id)}.`)
+    })
+  }
+
   const onPointerDown = (e: React.PointerEvent<HTMLElement>, task: BoardTask) => {
-    if (e.button !== 0 || lifted) return
+    if (e.button !== 0 || lifted?.id === task.id) return
     if (e.pointerType === "touch" && !(e.target as HTMLElement).closest("[data-drag-handle]")) return
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -258,6 +266,7 @@ function TaskBoard({
                       aria-roledescription="Draggable task"
                       aria-describedby={helpId}
                       onKeyDown={(e) => onCardKeyDown(e, task)}
+                      onBlur={() => onCardBlur(task)}
                       onPointerDown={(e) => onPointerDown(e, task)}
                       onPointerMove={onPointerMove}
                       onPointerUp={onPointerUp}

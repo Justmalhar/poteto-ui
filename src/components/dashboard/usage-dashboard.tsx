@@ -64,7 +64,7 @@ function UsageDashboard({ defaultRange = "7d", ...props }: UsageDashboardProps) 
   const [nav, setNav] = React.useState("usage")
   const usage = React.useMemo(() => usageFor(range), [range])
   const q = query.trim().toLowerCase()
-  const projects = q ? usage.projects.filter((p) => p.name.includes(q)) : usage.projects
+  const projects = q ? usage.projects.filter((p) => p.name.toLowerCase().includes(q)) : usage.projects
 
   return (
     <DashboardShell sidebar={<PlatformSidebar active={nav} onActiveChange={setNav} />} {...props}>

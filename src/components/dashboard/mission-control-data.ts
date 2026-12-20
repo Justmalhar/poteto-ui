@@ -14,7 +14,7 @@ type MissionControlData = {
   now: number
   inbox: InboxItem[]
   activity: ActivityEvent[]
-  /** Leave it out when nothing happened while the operator was gone. */
+  /** Leave it out when nothing happened while the operator was gone. Done item ids are lane block ids, so View opens the run. */
   away?: { away: string; since: string; done: AwayItem[] }
   runsToday: number
   runsDelta: number
@@ -95,9 +95,9 @@ const MISSION_CONTROL: MissionControlData = {
     away: "1h 20m",
     since: "08:24",
     done: [
-      { id: "d1", group: "done", title: "Labelled 41 inbox tickets", meta: AGENTS.triage.name },
-      { id: "d2", group: "done", title: "checkout-qa v14 eval", meta: "96% pass, 2 regressions" },
-      { id: "d3", group: "done", title: "Indexed the pricing docs", meta: AGENTS.knowledge.name },
+      { id: "t1", group: "done", title: "Labelled 41 inbox tickets", meta: AGENTS.triage.name },
+      { id: "v1", group: "done", title: "checkout-qa v14 eval", meta: "96% pass, 2 regressions" },
+      { id: "k1", group: "done", title: "Indexed the pricing docs", meta: AGENTS.knowledge.name },
     ],
   },
   activity: [
