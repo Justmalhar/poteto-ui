@@ -3,6 +3,7 @@
 import * as React from "react"
 import type { ComposerAttachment } from "@/components/ai/attachments"
 import type { Source } from "@/components/ai/sources"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type Segment = { kind: "md"; text: string } | { kind: "cite"; text: string; source: Source }
 
@@ -234,11 +235,6 @@ function layout(script: Script, take: number) {
   return { full: parts.map((part) => part.text).join("\n\n"), segments }
 }
 
-function advance(full: string, from: number, words: number) {
-  const match = full.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : full.length
-}
-
 let seq = 0
 const nextId = (prefix: string) => `${prefix}${++seq}`
 
@@ -281,7 +277,7 @@ function useScriptedChat({ model }: { model: string }) {
         mapAssistant(prev, (turn) =>
           mapVersions(turn, (v) => {
             if (v.status !== "streaming") return v
-            const shown = advance(v.full, v.shown, 3)
+            const shown = advanceWords(v.full, v.shown, 3)
             return shown >= v.full.length ? { ...v, shown, status: "done" } : { ...v, shown }
           })
         )
@@ -349,7 +345,9 @@ function useScriptedChat({ model }: { model: string }) {
   const reset = () => {
     clearTimeout(pending.current)
     setThinking(false)
-    const previous = mapAssistant(turns, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v)))
+    const stopped = mapAssistant(turns, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v)))
+    // Mid think delay the last user turn has no reply yet; give it a stopped one, as stop() does, so Undo restores a resumable thread.
+    const previous = thinking ? [...stopped, assistantTurn(scriptFor(lastUser()), model, "stopped")] : stopped
     setTurns([])
     return previous
   }

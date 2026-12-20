@@ -18,13 +18,13 @@ import { ChatTurns } from "@/components/templates/chat-turns"
 import { SUGGESTIONS, useScriptedChat, type AssistantTurn } from "@/components/templates/use-scripted-chat"
 import { WorkspaceHistory, type HistoryItem } from "@/components/templates/workspace-history"
 import { WorkspacePanel } from "@/components/templates/workspace-panel"
+import { useNarrow } from "@/components/templates/use-narrow"
 
 /**
  * Layout follows the workspace's own width, not the viewport, so it holds up inside a docs frame or a split view.
  * full: three panes. split: history moves to a sheet. compact: the panel moves to a bottom drawer too.
  */
 type Layout = "compact" | "split" | "full"
-const layoutFor = (width: number): Layout => (width < 640 ? "compact" : width < 1040 ? "split" : "full")
 
 const PROJECTS = [
   { value: "storefront", label: "storefront" },
@@ -37,27 +37,15 @@ const BRANCHES = [
   { value: "orders-index", label: "orders-index" },
 ]
 
-function useLayout(ref: React.RefObject<HTMLElement | null>) {
-  const [layout, setLayout] = React.useState<Layout>("full")
-  React.useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const measure = () => setLayout(layoutFor(el.getBoundingClientRect().width))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-  return layout
-}
-
 type AgentWorkspaceProps = React.ComponentProps<"div"> & {
   defaultModel?: string
 }
 
 function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: AgentWorkspaceProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
-  const layout = useLayout(rootRef)
+  const belowSplit = useNarrow(rootRef, 640)
+  const belowFull = useNarrow(rootRef, 1040)
+  const layout: Layout = belowSplit ? "compact" : belowFull ? "split" : "full"
   const compact = layout === "compact"
   const [toasts] = React.useState(createToastManager)
   const [toastSlot, setToastSlot] = React.useState<HTMLDivElement | null>(null)
@@ -73,9 +61,12 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
   const empty = chat.turns.length === 0 && !chat.thinking
   const latest = [...chat.turns].reverse().find((turn): turn is AssistantTurn => turn.role === "assistant")
 
-  const send = (text: string, sent: ComposerAttachment[] = files.take()) => {
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const send = (text: string, attached: ComposerAttachment[] = files.take()) => {
     if (empty) setActiveId(undefined)
-    chat.send(text, sent)
+    setSent(true)
+    chat.send(text, attached)
   }
 
   const composer = (
@@ -86,6 +77,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
       busy={chat.busy}
       files={files}
       onSubmit={send}
+      autoFocus={sent}
       onStop={chat.stop}
       toastSlot={setToastSlot}
       placeholder={empty ? "Ask the agent" : "Ask a follow-up"}
@@ -226,7 +218,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
         )}
         {compact && (
           <Drawer open={panelOpen} onOpenChange={setPanelOpen}>
-            <DrawerContent>
+            <DrawerContent container={rootRef}>
               <DrawerHeader className="sr-only">
                 <DrawerTitle>Artifact and tool output</DrawerTitle>
                 <DrawerDescription>Files and tool calls from the latest reply.</DrawerDescription>

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { FALLBACK_REPLY, pickTool, type ToolScript } from "@/components/templates/generative-chat-data"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type Phase = "calling" | "writing" | "done" | "cancelled" | "stopped"
 type GenUserTurn = { id: string; role: "user"; text: string }
@@ -17,11 +18,6 @@ const nextId = (prefix: string) => `${prefix}${++seq}`
 
 const replyOf = (turn: GenAssistantTurn) => turn.tool?.reply ?? FALLBACK_REPLY
 
-function advance(full: string, from: number, words: number) {
-  const match = full.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : full.length
-}
-
 function useGenerativeChat() {
   const [turns, setTurns] = React.useState<GenTurn[]>([])
   const pending = React.useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -35,7 +31,7 @@ function useGenerativeChat() {
         prev.map((turn) => {
           if (turn.role !== "assistant" || turn.phase !== "writing") return turn
           const full = replyOf(turn)
-          const shown = advance(full, turn.shown, 2)
+          const shown = advanceWords(full, turn.shown, 2)
           return { ...turn, shown, phase: shown >= full.length ? "done" : "writing" }
         })
       )

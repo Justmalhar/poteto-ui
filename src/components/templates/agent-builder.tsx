@@ -32,6 +32,7 @@ const PUBLISHED_COPY = {
 } as const
 
 function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: AgentBuilderProps) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const [toasts] = React.useState(createToastManager)
   const [draft, setDraft] = React.useState(defaultDraft)
   const [saved, setSaved] = React.useState(defaultDraft)
@@ -60,7 +61,7 @@ function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: Age
   }
 
   return (
-    <div data-slot="agent-builder" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+    <div ref={rootRef} data-slot="agent-builder" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
       <Toaster toastManager={toasts} contained>
         <header className="flex h-14 shrink-0 items-center gap-2.5 px-3 shadow-[inset_0_-1px_0_var(--border)] @md:px-4">
           <AgentGlyph avatar={draft.avatar} className="size-8 [&_svg]:size-4" />
@@ -89,13 +90,16 @@ function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: Age
               draft={draft}
               onChange={patch}
               files={agent.files}
+              // ponytail: uploads stay in useComposerFiles, which owns their progress; patch({}) marks the draft dirty when they change
               onAddFiles={(files) => {
-                uploads.add(files)
-                patch({})
+                if (uploads.add(files)) patch({})
               }}
               onRemoveFile={(id) => {
                 if (draft.files.some((file) => file.id === id)) patch({ files: draft.files.filter((file) => file.id !== id) })
-                else uploads.remove(id)
+                else {
+                  uploads.remove(id)
+                  patch({})
+                }
               }}
             />
           </main>
@@ -107,7 +111,7 @@ function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: Age
           </aside>
         </div>
         <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-          <AlertDialogContent>
+          <AlertDialogContent container={rootRef}>
             <AlertDialogHeader>
               <AlertDialogTitle>Publish {name}?</AlertDialogTitle>
               <AlertDialogDescription>

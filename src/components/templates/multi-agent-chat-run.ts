@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { AGENTS, pickScript, type AgentId, type RunScript, type RunStep } from "@/components/templates/multi-agent-chat-data"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type RunStatus = "running" | "paused" | "stopped" | "done"
 type AgentStatus = "idle" | "working" | "done"
@@ -14,11 +15,6 @@ const HANDOFF_MS = 650
 
 let seq = 0
 
-function advance(text: string, from: number, words: number) {
-  const match = text.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : text.length
-}
-
 const stepText = (step: RunStep) => (step.kind === "say" || step.kind === "plan" ? step.text : "")
 
 /** One timer per state change: the step under the cursor decides how long to wait and what moves next. */
@@ -30,7 +26,7 @@ function nextState(run: Run): { delay: number; next: Run } {
   if (step.kind === "tool") return { delay: step.ms, next: forward }
   const text = stepText(step)
   if (run.shown >= text.length) return { delay: START_MS, next: forward }
-  return { delay: run.shown === 0 ? START_MS : TICK_MS, next: { ...run, shown: advance(text, run.shown, 3) } }
+  return { delay: run.shown === 0 ? START_MS : TICK_MS, next: { ...run, shown: advanceWords(text, run.shown, 3) } }
 }
 
 function agentStatus(run: Run | undefined, id: AgentId): AgentStatus {
@@ -49,8 +45,11 @@ function agentProgress(run: Run | undefined, id: AgentId) {
   return owned.filter((index) => index < run.index || run.status === "done").length / owned.length
 }
 
-function useAgentRun() {
-  const [runs, setRuns] = React.useState<Run[]>([])
+const newRun = (id: string, prompt: string): Run => ({ id, prompt, script: pickScript(prompt), index: 0, shown: 0, status: "running" })
+
+/** initialTask seeds the first run in state, so StrictMode's double effects cannot start it twice. */
+function useAgentRun(initialTask?: string) {
+  const [runs, setRuns] = React.useState<Run[]>(() => (initialTask?.trim() ? [newRun("run0", initialTask.trim())] : []))
   const active = runs[runs.length - 1]
   const live = active?.status === "running"
 
@@ -69,7 +68,7 @@ function useAgentRun() {
     if (!text || live || active?.status === "paused") return
     setRuns((prev) => [
       ...prev.map((run) => (run.status === "done" ? run : { ...run, status: "stopped" as const })),
-      { id: `run${++seq}`, prompt: text, script: pickScript(text), index: 0, shown: 0, status: "running" },
+      newRun(`run${++seq}`, text),
     ])
   }
 

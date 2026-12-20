@@ -17,7 +17,7 @@
   ],
   "props": [
     {"name": "name", "type": "string", "description": "Tool name shown in the head at 14px."},
-    {"name": "status", "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\"", "default": "\"done\"", "description": "Drives the status at the right of the head."},
+    {"name": "status", "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"", "default": "\"done\"", "description": "Drives the status at the right of the head."},
     {"name": "args", "type": "unknown", "description": "Arguments. Strings render as is, anything else as formatted JSON."},
     {"name": "result", "type": "unknown", "description": "Result, rendered under the arguments when the card opens."},
     {"name": "error", "type": "string", "description": "Error output, rendered as a red code block."},

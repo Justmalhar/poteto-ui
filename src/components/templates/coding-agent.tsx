@@ -22,10 +22,17 @@ type CodingAgentProps = React.ComponentProps<"div"> & {
 }
 
 function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", suggestions = SUGGESTIONS, className, ...props }: CodingAgentProps) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const [toasts] = React.useState(createToastManager)
   const [panelOpen, setPanelOpen] = React.useState(false)
   const run = useCodingSession()
   const empty = !run.session
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const start = (task: string) => {
+    setSent(true)
+    run.start(task)
+  }
   const diffs = DIFFS.filter((diff) => run.changed.includes(diff.path))
   const added = diffs.reduce((sum, diff) => sum + diff.lines.filter((line) => line.type === "added").length, 0)
   const removed = diffs.reduce((sum, diff) => sum + diff.lines.filter((line) => line.type === "removed").length, 0)
@@ -40,14 +47,15 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
   const composer = (
     <Composer
       status={run.busy ? "streaming" : "idle"}
-      onSubmit={run.start}
+      onSubmit={start}
+      autoFocus={sent}
       onStop={run.stop}
       placeholder={empty ? "Describe a bug or a change" : run.busy ? "The agent is working" : "Ask for a follow-up change"}
     />
   )
 
   return (
-    <div data-slot="coding-agent" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+    <div ref={rootRef} data-slot="coding-agent" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
       <Toaster toastManager={toasts} contained>
         <header className="flex h-12 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
           <span className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-full bg-wash px-2.5 font-mono text-caption text-foreground">
@@ -92,7 +100,7 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
                   greeting="What should we fix?"
                   description="The agent reads your code, edits it and asks before it runs a command."
                   suggestions={suggestions}
-                  onSubmit={run.start}
+                  onSubmit={start}
                   composer={composer}
                 />
               </div>
@@ -107,7 +115,7 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
           </aside>
         </div>
         <Drawer open={panelOpen} onOpenChange={setPanelOpen}>
-          <DrawerContent>
+          <DrawerContent container={rootRef}>
             <DrawerHeader className="sr-only">
               <DrawerTitle>Changes</DrawerTitle>
               <DrawerDescription>The diff, terminal output and files for this session.</DrawerDescription>

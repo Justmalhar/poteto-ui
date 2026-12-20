@@ -49,6 +49,8 @@ function SidebarChat({
   // Each thread keeps its turns while you visit others, so coming back shows where you left off.
   const saved = React.useRef(new Map<string, ChatTurn[]>())
   const empty = chat.turns.length === 0 && !chat.thinking
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
   const active = threads.find((thread) => thread.id === activeId)
 
   const park = () => {
@@ -74,6 +76,7 @@ function SidebarChat({
 
   const send = (text: string) => {
     if (!text.trim() || chat.busy) return
+    setSent(true)
     if (!activeId) {
       const id = `new-${++threadSeq}`
       setThreads((prev) => [{ id, title: titleFrom(text), group: "Today" }, ...prev])
@@ -107,6 +110,7 @@ function SidebarChat({
     <Composer
       status={chat.busy ? "streaming" : "idle"}
       onSubmit={send}
+      autoFocus={sent}
       onStop={chat.stop}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
     />

@@ -13,6 +13,7 @@ import { Suggestions } from "@/components/ai/suggestions"
 import { Thread, ThreadItem } from "@/components/ai/thread"
 import { previewReply, type AgentDraft } from "@/components/templates/agent-builder-data"
 import { AgentGlyph } from "@/components/templates/agent-builder-form"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type Turn = { id: string; role: "user" | "assistant"; text: string; shown: number; status: "streaming" | "done" | "stopped" }
 
@@ -20,11 +21,6 @@ const THINK_MS = 700
 const TICK_MS = 40
 
 let seq = 0
-
-function advance(text: string, from: number) {
-  const match = text.slice(from).match(/^(\s*\S+){1,3}/)
-  return match ? from + match[0].length : text.length
-}
 
 function AgentBuilderPreview({ agent, className }: { agent: AgentDraft; className?: string }) {
   const [turns, setTurns] = React.useState<Turn[]>([])
@@ -40,7 +36,7 @@ function AgentBuilderPreview({ agent, className }: { agent: AgentDraft; classNam
         setTurns((prev) =>
           prev.map((turn) => {
             if (turn.id !== last.id) return turn
-            const shown = advance(turn.text, turn.shown)
+            const shown = advanceWords(turn.text, turn.shown)
             return { ...turn, shown, status: shown >= turn.text.length ? "done" : "streaming" }
           })
         ),

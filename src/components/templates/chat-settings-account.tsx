@@ -26,18 +26,20 @@ function Confirm({
   description,
   action,
   onConfirm,
+  container,
 }: {
   trigger: React.ReactElement
   title: string
   description: string
   action: string
   onConfirm: () => void
+  container?: SectionProps["container"]
 }) {
   const [open, setOpen] = React.useState(false)
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger render={trigger} />
-      <AlertDialogContent>
+      <AlertDialogContent container={container}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
@@ -59,7 +61,7 @@ function Confirm({
   )
 }
 
-function MemorySection({ draft, patch, memories, onForget, onClear }: SectionProps & { memories: Memory[]; onForget: (id: string) => void; onClear: () => void }) {
+function MemorySection({ draft, patch, container, memories, onForget, onClear }: SectionProps & { memories: Memory[]; onForget: (id: string) => void; onClear: () => void }) {
   return (
     <SettingGroup>
       <SettingRow inline label="Reference saved memories" htmlFor="settings-memory" description="Lets Poteto use what it remembers when it answers.">
@@ -74,6 +76,7 @@ function MemorySection({ draft, patch, memories, onForget, onClear }: SectionPro
           {memories.length > 0 && <MemoryChips memories={memories} onForget={onForget} label="Saved to memory" />}
           {memories.length > 0 && (
             <Confirm
+            container={container}
               trigger={
                 <Button variant="secondary" size="sm" className="self-start">
                   <Trash2Icon aria-hidden data-icon="inline-start" />
@@ -133,7 +136,7 @@ function ToolsSection({ draft, patch, connections, onConnect }: SectionProps & {
   )
 }
 
-function DataSection({ draft, patch, chats, onDeleteChats, exportHref }: SectionProps & { chats: number; onDeleteChats: () => void; exportHref: string }) {
+function DataSection({ draft, patch, container, chats, onDeleteChats, exportHref }: SectionProps & { chats: number; onDeleteChats: () => void; exportHref: string }) {
   const [exporting, setExporting] = React.useState<"idle" | "busy" | "ready">("idle")
   React.useEffect(() => {
     if (exporting !== "busy") return
@@ -161,6 +164,7 @@ function DataSection({ draft, patch, chats, onDeleteChats, exportHref }: Section
       <SettingRow label="Delete all chats" description={chats ? `${chats} chats in your history.` : "Your history is empty."}>
         {chats ? (
           <Confirm
+            container={container}
             trigger={
               <Button variant="destructive" size="sm">
                 Delete all

@@ -35,20 +35,27 @@ function GenerativeChat({
   const chat = useGenerativeChat()
   const empty = chat.turns.length === 0
   const last = chat.turns[chat.turns.length - 1]
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const send = (text: string) => {
+    setSent(true)
+    chat.send(text)
+  }
   const offerTools = last?.role === "assistant" && !last.tool && last.phase === "done"
 
   const composer = (
     <Composer
       status={chat.busy ? "streaming" : "idle"}
-      onSubmit={chat.send}
+      onSubmit={send}
+      autoFocus={sent}
       onStop={chat.stop}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
     />
   )
 
   return (
-    <div data-slot="generative-chat" className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 md:px-4">
+    <div data-slot="generative-chat" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
         <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>
         {!empty && (
           <Button variant="ghost" size="sm" onClick={chat.reset} className="text-ink-64 hover:text-foreground">
@@ -59,7 +66,7 @@ function GenerativeChat({
       </header>
       {empty ? (
         <main className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-          <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={chat.send} composer={composer} />
+          <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={send} composer={composer} />
         </main>
       ) : (
         <Thread
@@ -67,7 +74,7 @@ function GenerativeChat({
           className="min-h-0 flex-1"
           footer={
             <div className="flex flex-col gap-2">
-              {offerTools && <Suggestions items={suggestions} onSelect={chat.send} className="no-scrollbar flex-nowrap overflow-x-auto [&>*]:shrink-0" />}
+              {offerTools && <Suggestions items={suggestions} onSelect={send} className="no-scrollbar flex-nowrap overflow-x-auto [&>*]:shrink-0" />}
               {composer}
             </div>
           }

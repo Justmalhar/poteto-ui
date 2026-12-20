@@ -80,7 +80,7 @@ function AssistantModalWindow({ chat, autoFocus, quickReplies, view, onViewChang
         <Thread
           streaming={chat.busy}
           className="min-h-0 flex-1"
-          contentClassName="px-4 py-4 md:px-4"
+          contentClassName="px-4 py-4 @3xl:px-4"
           footer={
             <Composer
               autoFocus={autoFocus}

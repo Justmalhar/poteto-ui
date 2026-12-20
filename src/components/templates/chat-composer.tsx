@@ -53,6 +53,7 @@ function useComposerFiles(onReject: (title: string, description: string) => void
       progress: 0,
     }))
     if (accepted.length) setItems((prev) => [...prev, ...accepted])
+    return accepted.length
   }
 
   const remove = (id: string) => {

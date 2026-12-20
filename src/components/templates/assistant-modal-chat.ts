@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type TurnStatus = "streaming" | "done" | "stopped"
 
@@ -21,11 +22,6 @@ const TICK_MS = 45
 let seq = 0
 const nextId = (prefix: string) => `${prefix}${++seq}`
 
-function advance(full: string, from: number, words: number) {
-  const match = full.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : full.length
-}
-
 /** A done turn for sample data: ids are passed in so the first render is deterministic. */
 function doneTurn<P>(id: string, role: ChatTurn["role"], text: string, payload?: P): ChatTurn<P> {
   return { id, role, text, shown: text.length, status: "done", payload }
@@ -45,7 +41,7 @@ function useStreamedChat<P = unknown>(respond: (prompt: string, context?: string
       setTurns((prev) =>
         prev.map((turn) => {
           if (turn.status !== "streaming") return turn
-          const shown = advance(turn.text, turn.shown, 3)
+          const shown = advanceWords(turn.text, turn.shown, 3)
           return { ...turn, shown, status: shown >= turn.text.length ? "done" : "streaming" }
         })
       )
@@ -90,20 +86,5 @@ function useStreamedChat<P = unknown>(respond: (prompt: string, context?: string
   return { turns, thinking, busy, send, stop, load, update }
 }
 
-/** Tracks whether an element is narrower than a breakpoint, so layout follows the template's own width. */
-function useNarrow(ref: React.RefObject<HTMLElement | null>, breakpoint: number) {
-  const [narrow, setNarrow] = React.useState(false)
-  React.useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const measure = () => setNarrow(el.getBoundingClientRect().width < breakpoint)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref, breakpoint])
-  return narrow
-}
-
-export { useStreamedChat, useNarrow, doneTurn }
+export { useStreamedChat, doneTurn }
 export type { ChatTurn, Reply, TurnStatus }

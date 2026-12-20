@@ -29,19 +29,21 @@ function MultiAgentChat({
   className,
   ...props
 }: MultiAgentChatProps) {
-  const run = useAgentRun()
-  const startTask = React.useEffectEvent((task: string) => run.start(task))
+  const run = useAgentRun(initialTask)
   const empty = run.runs.length === 0
   const status = run.active?.status
-
-  React.useEffect(() => {
-    if (initialTask) startTask(initialTask)
-  }, [initialTask])
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const start = (task: string) => {
+    setSent(true)
+    run.start(task)
+  }
 
   const composer = (
     <Composer
       status={run.busy ? "streaming" : "idle"}
-      onSubmit={run.start}
+      onSubmit={start}
+      autoFocus={sent}
       onStop={run.stop}
       placeholder={empty ? "Describe the task" : run.busy ? "Agents are working" : "Give the team another task"}
     />
@@ -85,7 +87,7 @@ function MultiAgentChat({
         {!empty && <AgentProgressStrip run={run} />}
         {empty ? (
           <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-            <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={run.start} composer={composer} />
+            <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={start} composer={composer} />
           </div>
         ) : (
           <Thread streaming={status === "running"} footer={composer} className="min-h-0 flex-1">

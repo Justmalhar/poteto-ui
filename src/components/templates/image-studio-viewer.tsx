@@ -15,9 +15,10 @@ type ImageStudioViewerProps = {
   onClose: () => void
   onVary: (viewing: Viewing) => void
   onUpscale: (viewing: Viewing) => void
+  container?: React.RefObject<HTMLElement | null>
 }
 
-function ImageStudioViewer({ viewing, onClose, onVary, onUpscale }: ImageStudioViewerProps) {
+function ImageStudioViewer({ viewing, onClose, onVary, onUpscale, container }: ImageStudioViewerProps) {
   // Keep the last image while the dialog animates out.
   const [last, setLast] = React.useState(viewing)
   if (viewing && viewing !== last) setLast(viewing)
@@ -30,7 +31,8 @@ function ImageStudioViewer({ viewing, onClose, onVary, onUpscale }: ImageStudioV
 
   return (
     <Dialog open={viewing !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="@container gap-4 p-4 pt-14 sm:max-w-4xl sm:p-5">
+      {/* Important beats the dialog's own viewport max-w-md; the min() keeps the 1rem gutter on narrow screens. */}
+      <DialogContent container={container} className="@container max-w-[min(56rem,calc(100%-2rem))]! gap-4 p-5 pt-14">
         <div className="grid gap-4 @2xl:grid-cols-[minmax(0,1fr)_16rem] @2xl:gap-5">
           <div className="grid min-h-0 place-items-center rounded-md bg-wash">
             {/* eslint-disable-next-line @next/next/no-img-element */}

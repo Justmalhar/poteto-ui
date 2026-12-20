@@ -31,12 +31,18 @@ function ResearchChat({
   const [mode, setMode] = React.useState<FocusMode>(defaultMode)
   const research = useResearchChat()
   const empty = research.sections.length === 0
-  const ask = (question: string) => research.ask(question, mode)
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const ask = (question: string) => {
+    setSent(true)
+    research.ask(question, mode)
+  }
 
   const composer = (
     <Composer
       status={research.running ? "streaming" : "idle"}
       onSubmit={ask}
+      autoFocus={sent}
       onStop={research.stop}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
       tools={<FocusToggle value={mode} onValueChange={setMode} />}
@@ -45,8 +51,8 @@ function ResearchChat({
   )
 
   return (
-    <div data-slot="research-chat" className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 md:px-4">
+    <div data-slot="research-chat" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
         <span className="min-w-0 truncate text-label font-medium text-foreground">{research.sections[0]?.question ?? "Research"}</span>
         {!empty && (
           <Button variant="ghost" size="sm" onClick={research.reset} className="shrink-0 text-ink-64 hover:text-foreground">

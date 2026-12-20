@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { CheckIcon, ChevronRightIcon, ShieldAlertIcon, WrenchIcon, XIcon } from "lucide-react"
+import { BanIcon, CheckIcon, ChevronRightIcon, ShieldAlertIcon, WrenchIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -16,7 +16,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 
-type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "done" | "error"
+type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "done" | "error" | "cancelled"
 
 type ToolCallAction = {
   label: string
@@ -100,6 +100,12 @@ function ToolStatus({
         <>
           <XIcon aria-hidden className="size-3.5 text-destructive" strokeWidth={2.5} />
           Failed
+        </>
+      )}
+      {status === "cancelled" && (
+        <>
+          <BanIcon aria-hidden className="size-3.5" />
+          Cancelled
         </>
       )}
     </span>

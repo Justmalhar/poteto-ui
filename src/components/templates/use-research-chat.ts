@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { pickScript, type Block, type FocusMode, type ResearchScript } from "@/components/templates/research-chat-data"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type SectionStatus = "running" | "done" | "stopped"
 type Section = {
@@ -21,20 +22,10 @@ const QUERY_START = 400
 const QUERY_MS = 650
 const READ_MS = 1100
 
-type Phase = "searching" | "reading" | "writing" | "done"
-
 function timeline(section: Section) {
   const searchEnd = QUERY_START + section.script.queries.length * QUERY_MS
   const readEnd = searchEnd + READ_MS
   return { searchEnd, readEnd }
-}
-
-function phaseOf(section: Section): Phase {
-  if (section.status === "done") return "done"
-  const { searchEnd, readEnd } = timeline(section)
-  if (section.t < searchEnd) return "searching"
-  if (section.t < readEnd) return "reading"
-  return "writing"
 }
 
 /** Lays every part of a take end to end so one character count can drive the whole answer. */
@@ -55,11 +46,6 @@ function layout(blocks: Block[]) {
 
 const takeOf = (section: Section) => section.script.takes[section.take % section.script.takes.length]
 
-function advance(full: string, from: number, words: number) {
-  const match = full.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : full.length
-}
-
 let seq = 0
 
 function tick(section: Section): Section {
@@ -67,7 +53,7 @@ function tick(section: Section): Section {
   const t = section.t + TICK_MS
   if (t < timeline(section).readEnd) return { ...section, t }
   const { full } = layout(takeOf(section))
-  const shown = advance(full, section.shown, 2)
+  const shown = advanceWords(full, section.shown, 2)
   return { ...section, t, shown, status: shown >= full.length ? "done" : "running" }
 }
 
@@ -104,5 +90,5 @@ function useResearchChat() {
   return { sections, running, ask, stop, rewrite, reset }
 }
 
-export { useResearchChat, phaseOf, timeline, layout, takeOf, QUERY_START, QUERY_MS }
-export type { Section, Phase }
+export { useResearchChat, timeline, layout, takeOf, QUERY_START, QUERY_MS }
+export type { Section }

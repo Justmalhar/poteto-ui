@@ -45,6 +45,17 @@ function StepView({ run, session, step, index }: { run: CodingSession; session: 
       if (!current && session.decision === "approved") {
         return <ToolCall name="Run shell command" icon={<TerminalIcon />} description="Approved by you" status="done" args={{ command: step.command }} />
       }
+      if (current && session.status === "stopped") {
+        return (
+          <ToolCall
+            name="Run shell command"
+            icon={<TerminalIcon />}
+            description="Stopped before you decided, so it never ran"
+            status="cancelled"
+            args={{ command: step.command }}
+          />
+        )
+      }
       return (
         <ToolApproval
           name="Run shell command"

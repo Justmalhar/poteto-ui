@@ -41,7 +41,7 @@ function RunRow({ run, progress, onOpen, onReuse }: { run: Run; progress: Record
   const kind = KIND_LABEL[run.kind]
   const wide = run.aspect === "16:9"
   return (
-    <section id={run.id} aria-label={run.prompt} className="flex scroll-mt-4 flex-col gap-2.5">
+    <section data-run={run.id} aria-label={run.prompt} className="flex scroll-mt-4 flex-col gap-2.5">
       <div className="flex items-start gap-2">
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <p className="line-clamp-2 text-label font-medium text-foreground">{run.prompt}</p>
@@ -120,7 +120,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
   // Scrolls to a run once the render that adds or reveals it has committed.
   React.useEffect(() => {
     if (!focusRun.current) return
-    document.getElementById(focusRun.current)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+    scroller.current?.querySelector(`[data-run="${CSS.escape(focusRun.current)}"]`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
     focusRun.current = undefined
   })
 
@@ -204,7 +204,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
         <div ref={scroller} className="@container min-h-0 flex-1 overflow-y-auto">
           {session.runs.length === 0 ? (
             <div className="mx-auto flex h-full max-w-[560px] flex-col items-center justify-center gap-3 px-4 pb-8 text-center">
-              <h2 className="font-display text-heading font-semibold text-foreground">Describe an image</h2>
+              <h2 className="font-display text-heading font-medium text-foreground">Describe an image</h2>
               <p className="text-prose text-balance text-muted-foreground">Pick a ratio, a style and how many takes, then send. Images draw locally from your words.</p>
               <Suggestions items={PROMPT_IDEAS} onSelect={generate} className="justify-center pt-1" />
             </div>
@@ -274,6 +274,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
       </Sheet>
 
       <ImageStudioViewer
+        container={rootRef}
         viewing={viewing}
         onClose={() => setViewing(null)}
         onVary={({ run }) => {

@@ -40,6 +40,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
     Object.fromEntries(CONNECTORS.map((c) => [c.id, c.initial]))
   )
   const navRef = React.useRef<HTMLElement>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft)
   const meta = SECTIONS.find((s) => s.id === section)!
 
@@ -84,7 +85,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
     items[(at + (event.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus()
   }
 
-  const shared = { draft, patch }
+  const shared = { draft, patch, container: rootRef }
   const body = {
     general: <GeneralSection {...shared} />,
     personalization: <PersonalizationSection {...shared} />,
@@ -102,7 +103,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
   }[section]
 
   return (
-    <div data-slot="chat-settings" className={cn("@container/settings flex h-full min-h-0 w-full bg-background", className)} {...props}>
+    <div ref={rootRef} data-slot="chat-settings" className={cn("@container/settings relative flex h-full min-h-0 w-full bg-background", className)} {...props}>
       <nav
         ref={navRef}
         aria-label="Settings sections"

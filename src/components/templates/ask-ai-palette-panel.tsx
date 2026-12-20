@@ -136,6 +136,7 @@ function AnswerView({ question, answer, thinking, onBack, onAsk, onContinue }: A
           value={followUp}
           onChange={(event) => setFollowUp(event.target.value)}
           onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return
             if (event.key === "Backspace" && followUp === "") {
               event.preventDefault()
               onBack()

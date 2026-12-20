@@ -18,6 +18,7 @@ type CopilotSidebarPaneProps = {
   selected?: Block
   selectedIndex: number
   applied: Record<string, boolean>
+  undoable?: (turnId: string) => boolean
   onSend: (text: string) => void
   onClearSelection: () => void
   onApply: (turnId: string, change: Change) => void
@@ -32,6 +33,7 @@ function CopilotSidebarPane({
   selected,
   selectedIndex,
   applied,
+  undoable,
   onSend,
   onClearSelection,
   onApply,
@@ -99,7 +101,7 @@ function CopilotSidebarPane({
           <div className="px-3 pb-3">{composer}</div>
         </div>
       ) : (
-        <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1" contentClassName="px-4 py-4 md:px-4">
+        <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1" contentClassName="px-4 py-4 @3xl:px-4">
           <div className="flex flex-col gap-6">
             {chat.turns.map((turn) =>
               turn.role === "user" ? (
@@ -114,6 +116,7 @@ function CopilotSidebarPane({
                     <ChangeCard
                       change={turn.payload}
                       applied={!!applied[turn.id]}
+                      canUndo={undoable?.(turn.id) ?? true}
                       onApply={() => onApply(turn.id, turn.payload!)}
                       onUndo={() => onUndo(turn.id)}
                     />
@@ -129,7 +132,19 @@ function CopilotSidebarPane({
   )
 }
 
-function ChangeCard({ change, applied, onApply, onUndo }: { change: Change; applied: boolean; onApply: () => void; onUndo: () => void }) {
+function ChangeCard({
+  change,
+  applied,
+  canUndo,
+  onApply,
+  onUndo,
+}: {
+  change: Change
+  applied: boolean
+  canUndo: boolean
+  onApply: () => void
+  onUndo: () => void
+}) {
   const text = change.kind === "replace" ? change.text : change.block.text
   const toggled = React.useRef(false)
   const actionRef = React.useRef<HTMLButtonElement>(null)
@@ -152,7 +167,7 @@ function ChangeCard({ change, applied, onApply, onUndo }: { change: Change; appl
               <CheckIcon aria-hidden className="size-3.5 text-ok" />
               Applied
             </span>
-            <Button ref={actionRef} variant="ghost" size="sm" onClick={press(onUndo)}>
+            <Button ref={actionRef} variant="ghost" size="sm" disabled={!canUndo} title={canUndo ? undefined : "A later change edited this paragraph"} onClick={press(onUndo)}>
               <Undo2Icon aria-hidden data-icon="inline-start" />
               Undo
             </Button>

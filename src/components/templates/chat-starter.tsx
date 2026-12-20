@@ -5,6 +5,7 @@ import { FolderIcon, SquarePenIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Toaster, createToastManager } from "@/components/ui/toast"
+import type { ComposerAttachment } from "@/components/ai/attachments"
 import { ComposerPanelChip } from "@/components/ai/composer-panel"
 import { EmptyState } from "@/components/ai/empty-state"
 import { Thread } from "@/components/ai/thread"
@@ -41,6 +42,12 @@ function ChatStarter({
   const chat = useScriptedChat({ model: modelName(model) })
   const files = useComposerFiles((title, description) => toasts.add({ title, description, type: "error" }))
   const empty = chat.turns.length === 0 && !chat.thinking
+  // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
+  const [sent, setSent] = React.useState(false)
+  const send = (text: string, attached: ComposerAttachment[]) => {
+    setSent(true)
+    chat.send(text, attached)
+  }
 
   const newChat = () => {
     const previous = chat.reset()
@@ -64,7 +71,8 @@ function ChatStarter({
       usedK={chat.usedK}
       busy={chat.busy}
       files={files}
-      onSubmit={chat.send}
+      onSubmit={send}
+      autoFocus={sent}
       onStop={chat.stop}
       toastSlot={setToastSlot}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
@@ -83,8 +91,8 @@ function ChatStarter({
 
   return (
     <Toaster toastManager={toasts} contained container={toastSlot}>
-      <div data-slot="chat-starter" className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-        <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 md:px-4">
+      <div data-slot="chat-starter" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+        <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
           <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>
           {!empty && (
             <Button variant="ghost" size="sm" onClick={newChat} className="text-ink-64 hover:text-foreground">
@@ -99,7 +107,7 @@ function ChatStarter({
               greeting={greeting}
               description={description}
               suggestions={suggestions}
-              onSubmit={(text) => chat.send(text, files.take())}
+              onSubmit={(text) => send(text, files.take())}
               composer={composer}
             />
           </div>

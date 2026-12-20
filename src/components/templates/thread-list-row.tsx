@@ -39,6 +39,7 @@ function RenameField({ title, onDone }: { title: string; onDone: (title: string 
       onFocus={(event) => event.currentTarget.select()}
       onBlur={(event) => finish(event.currentTarget.value)}
       onKeyDown={(event) => {
+        if (event.nativeEvent.isComposing) return
         if (event.key === "Enter") finish(event.currentTarget.value)
         if (event.key === "Escape") {
           // Keeps Escape from also closing a sheet that hosts the list.

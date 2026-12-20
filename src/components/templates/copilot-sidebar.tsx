@@ -4,7 +4,8 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
-import { useNarrow, useStreamedChat } from "@/components/templates/assistant-modal-chat"
+import { useStreamedChat } from "@/components/templates/assistant-modal-chat"
+import { useNarrow } from "@/components/templates/use-narrow"
 import { DOC, copilotReply, type Block, type Change } from "@/components/templates/copilot-sidebar-data"
 import { CopilotSidebarDoc } from "@/components/templates/copilot-sidebar-doc"
 import { CopilotSidebarPane } from "@/components/templates/copilot-sidebar-pane"
@@ -72,9 +73,16 @@ function CopilotSidebar({ defaultOpen = true, defaultSelectedId, className, ...p
     }
   }
 
+  // A later reply may have rewritten the same paragraph; restoring then would clobber that newer text.
+  const undoable = (turnId: string) => {
+    const change = chat.turns.find((turn) => turn.id === turnId)?.payload
+    if (!change || !(turnId in undo)) return false
+    return change.kind !== "replace" || blocks.find((block) => block.id === change.blockId)?.text === change.text
+  }
+
   const revert = (turnId: string) => {
     const change = chat.turns.find((turn) => turn.id === turnId)?.payload
-    if (!change || !(turnId in undo)) return
+    if (!change || !undoable(turnId)) return
     if (change.kind === "replace") {
       setBlocks((prev) => prev.map((block) => (block.id === change.blockId ? { ...block, text: undo[turnId] } : block)))
       setChangedId(change.blockId)
@@ -92,6 +100,7 @@ function CopilotSidebar({ defaultOpen = true, defaultSelectedId, className, ...p
       selected={selected}
       selectedIndex={selectedIndex}
       applied={Object.fromEntries(Object.keys(undo).map((id) => [id, true]))}
+      undoable={undoable}
       onSend={(text) => {
         setFocusComposer(true)
         chat.send(text, selected?.id)

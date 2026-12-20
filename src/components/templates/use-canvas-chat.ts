@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { ARTIFACTS, type ArtifactScript, type Variant, type VariantKey } from "@/components/templates/canvas-chat-data"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type VersionStatus = "streaming" | "done" | "stopped"
 type ArtifactVersion = { variant: Variant; shown: number; status: VersionStatus }
@@ -17,11 +18,6 @@ const TICK_MS = 40
 let seq = 0
 const nextId = (prefix: string) => `${prefix}${++seq}`
 
-function advance(full: string, from: number, words: number) {
-  const match = full.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : full.length
-}
-
 const SHORTER = /short|brief|concise|trim|cut|tighter|less/i
 
 function pickEditVariant(prompt: string, current: VariantKey): VariantKey {
@@ -36,6 +32,11 @@ function useCanvasChat() {
   const [view, setView] = React.useState<CanvasView | null>(null)
   const [open, setOpen] = React.useState(false)
   const pending = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  // The send timeout reads these after the think delay, by which time the user may have switched version or artifact.
+  const latest = React.useRef({ view, artifacts })
+  React.useEffect(() => {
+    latest.current = { view, artifacts }
+  })
 
   const streaming = artifacts.some((a) => a.versions.some((v) => v.status === "streaming"))
   const busy = thinking || streaming
@@ -48,7 +49,7 @@ function useCanvasChat() {
           ...a,
           versions: a.versions.map((v) => {
             if (v.status !== "streaming") return v
-            const shown = advance(v.variant.content, v.shown, 3)
+            const shown = advanceWords(v.variant.content, v.shown, 3)
             return shown >= v.variant.content.length ? { ...v, shown, status: "done" } : { ...v, shown }
           }),
         }))
@@ -67,6 +68,7 @@ function useCanvasChat() {
     clearTimeout(pending.current)
     pending.current = setTimeout(() => {
       setThinking(false)
+      const { view, artifacts } = latest.current
       const active = view && artifacts.find((a) => a.id === view.artifactId)
       const named = ARTIFACTS.find((script) => script.keywords.test(prompt))
       const edit = active && (!named || named.id === active.script.id) ? active : undefined

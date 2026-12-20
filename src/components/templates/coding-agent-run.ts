@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { STEPS, TASKS, type CodeStep } from "@/components/templates/coding-agent-data"
+import { advanceWords } from "@/components/templates/stream-words"
 
 type SessionStatus = "running" | "waiting" | "stopped" | "done"
 type Decision = "approved" | "denied"
@@ -11,11 +12,6 @@ type Session = { prompt: string; index: number; shown: number; status: SessionSt
 const TICK_MS = 45
 const LINE_MS = 140
 const START_MS = 500
-
-function advance(text: string, from: number, words: number) {
-  const match = text.slice(from).match(new RegExp(`^(\\s*\\S+){1,${words}}`))
-  return match ? from + match[0].length : text.length
-}
 
 const applies = (step: CodeStep, decision?: Decision) => !step.when || step.when === decision
 
@@ -42,7 +38,7 @@ function nextState(session: Session): { delay: number; next: Session } | null {
       return { delay: session.shown === 0 ? 600 : LINE_MS, next: { ...session, shown: session.shown + 1 } }
     case "say":
       if (session.shown >= step.text.length) return { delay: START_MS, next: forward }
-      return { delay: session.shown === 0 ? START_MS : TICK_MS, next: { ...session, shown: advance(step.text, session.shown, 3) } }
+      return { delay: session.shown === 0 ? START_MS : TICK_MS, next: { ...session, shown: advanceWords(step.text, session.shown, 3) } }
   }
 }
 

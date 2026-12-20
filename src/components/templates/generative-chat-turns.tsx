@@ -29,6 +29,7 @@ function AssistantTurn({ turn, last, onRegenerate, onAdd }: { turn: GenAssistant
   const text = replyOf(turn).slice(0, turn.shown)
 
   if (!tool && calling) return <AgentThinking label="Thinking" />
+  if (!tool && cancelled) return <StoppedRun label="Stopped by you" continueLabel="Run again" onContinue={onRegenerate} />
 
   const Icon = tool ? TOOL_ICONS[tool.card] : null
   return (

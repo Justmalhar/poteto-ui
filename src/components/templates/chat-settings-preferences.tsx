@@ -12,7 +12,12 @@ import { MODELS } from "@/components/templates/chat-composer"
 import { INSTRUCTION_LIMIT, LANGUAGES, type Settings } from "@/components/templates/chat-settings-data"
 import { SettingGroup, SettingRow } from "@/components/templates/chat-settings-row"
 
-type SectionProps = { draft: Settings; patch: (next: Partial<Settings>) => void }
+type SectionProps = {
+  draft: Settings
+  patch: (next: Partial<Settings>) => void
+  /** The settings root, so confirm dialogs cover it rather than the page. */
+  container?: React.RefObject<HTMLElement | null>
+}
 
 const MODEL_ITEMS = MODELS.map((m) => ({ value: m.id, label: m.name }))
 
