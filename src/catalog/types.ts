@@ -1,4 +1,4 @@
-export const TIERS = ["foundation", "base", "ai", "generative", "dashboard", "template"] as const
+export const TIERS = ["foundation", "base", "ai", "generative", "dashboard", "template", "section"] as const
 export type Tier = (typeof TIERS)[number]
 
 export const RELEASES = ["v0.1", "v0.2", "later"] as const
@@ -45,12 +45,14 @@ export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
   base: { title: "Base", blurb: "The everyday building blocks." },
   dashboard: { title: "Dashboards", blurb: "Shells, cards, charts and pages for watching agents, models and spend." },
   template: { title: "Templates", blurb: "Finished screens to copy in and make your own." },
+  section: { title: "Sections", blurb: "Marketing sections for the site around your AI product." },
 }
 
 // Tiers listed here are grouped under these headings, in this order, in the sidebar and the index.
 export const TIER_CATEGORIES: Partial<Record<Tier, readonly string[]>> = {
   dashboard: ["Shells", "Metrics", "Charts", "Tables and lists", "Activity", "Agent ops", "Pages"],
-  template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup"],
+  template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Account and workspace", "Builders"],
+  section: ["Hero", "Features", "Pricing", "Social proof", "FAQ", "CTA and footer", "Changelog"],
 }
 
 // Full screens: the docs give them the tall frame and the preview route stretches them to the viewport.
@@ -58,4 +60,8 @@ export const isScreen = (item: Pick<CatalogMeta, "tier" | "category" | "screen">
   item.screen ??
   (item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells")))
 
-export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "dashboard", "base", "template"]
+export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "dashboard", "base", "template", "section"]
+
+// Registry type per item: base primitives are ui, full screens and page sections are blocks.
+export const registryType = (item: Pick<CatalogMeta, "tier" | "category" | "screen">) =>
+  item.tier === "base" ? "registry:ui" : isScreen(item) || item.tier === "section" ? "registry:block" : "registry:component"

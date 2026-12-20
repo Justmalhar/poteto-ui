@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
-import { RELEASES, TIER_CATEGORIES, TIERS, isScreen, type CatalogMeta } from "../src/catalog/types"
+import { RELEASES, TIER_CATEGORIES, TIERS, registryType, type CatalogMeta } from "../src/catalog/types"
 import { themeItem } from "./theme"
 
 const ROOT = process.cwd()
@@ -46,7 +46,7 @@ function readMetas(problems: Problem[]): CatalogMeta[] {
 
 // Viewport breakpoints in components that render inside chat columns and panels; md:text-* is the iOS input zoom guard.
 const VIEWPORT = /(?<![\w@-])(?:max-)?(?:sm|lg|xl|2xl|md(?!:text-)):[\w[!-]/
-const CONTAINED = /^src\/components\/(ai|dashboard|generative|templates)\/|^src\/components\/ui\/(?!(dialog|alert-dialog|drawer|sheet|toast|sidebar|command)\.tsx$)/
+const CONTAINED = /^src\/components\/(ai|dashboard|generative|templates|sections)\/|^src\/components\/ui\/(?!(dialog|alert-dialog|drawer|sheet|toast|sidebar|command)\.tsx$)/
 const scanned = new Set<string>()
 
 function scanFile(path: string, problems: Problem[], code: boolean) {
@@ -109,9 +109,7 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
 function fileType(meta: CatalogMeta, path: string) {
   if (path.includes("/hooks/")) return "registry:hook"
   if (path.includes("/lib/")) return "registry:lib"
-  if (meta.tier === "base") return "registry:ui"
-  if (isScreen(meta)) return "registry:block"
-  return "registry:component"
+  return registryType(meta)
 }
 
 const IMPORT = /from "@\/([^"]+)"/g
@@ -159,7 +157,7 @@ function writeRegistry(metas: CatalogMeta[]) {
       const { files, registryDependencies = [] } = meta
       return {
         name: meta.name,
-        type: meta.tier === "base" ? "registry:ui" : isScreen(meta) ? "registry:block" : "registry:component",
+        type: registryType(meta),
         title: meta.title,
         description: meta.description,
         dependencies: meta.dependencies ?? [],
