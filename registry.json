@@ -110,7 +110,8 @@
           "shadow-float": "0 0 0 1px var(--border), 0 8px 24px -12px rgba(var(--pt-shadow-rgb), 0.18)",
           "shadow-focus": "0 0 0 2px var(--card), 0 0 0 4px var(--ring)",
           "animate-shimmer": "pt-shimmer 3.4s linear infinite",
-          "animate-blink": "pt-blink 1s ease-in-out infinite"
+          "animate-blink": "pt-blink 1s ease-in-out infinite",
+          "animate-drift": "pt-drift 4s ease-in-out infinite"
         },
         "light": {
           "background": "#ffffff",
@@ -257,6 +258,16 @@
             "background-position": "-100% center"
           }
         },
+        "@keyframes pt-drift": {
+          "0%, 100%": {
+            "opacity": "0.5",
+            "transform": "translate(0, 0)"
+          },
+          "50%": {
+            "opacity": "1",
+            "transform": "translate(-8%, -10%)"
+          }
+        },
         "@keyframes pt-blink": {
           "0%, 100%": {
             "opacity": "1"
@@ -316,6 +327,57 @@
       ]
     },
     {
+      "name": "agent-builder",
+      "type": "registry:block",
+      "title": "Agent Builder",
+      "description": "Define an agent and chat with it live before you publish",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/alert-dialog",
+        "@poteto/attachments",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/radio-group",
+        "@poteto/select",
+        "@poteto/stopped-run",
+        "@poteto/suggestions",
+        "@poteto/switch",
+        "@poteto/tabs",
+        "@poteto/textarea",
+        "@poteto/thread",
+        "@poteto/toast",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/agent-builder.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/agent-builder-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/agent-builder-form.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/agent-builder-preview.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "agent-limits",
       "type": "registry:component",
       "title": "Agent limits",
@@ -355,6 +417,55 @@
         {
           "path": "src/components/ai/agent-plan.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-runs-dashboard",
+      "type": "registry:block",
+      "title": "Agent Runs",
+      "description": "Every agent run with its trace, tool calls and a retry for failures",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/breadcrumb",
+        "@poteto/button",
+        "@poteto/chart",
+        "@poteto/error-state",
+        "@poteto/input-group",
+        "@poteto/number-ticker",
+        "@poteto/run-activity",
+        "@poteto/select",
+        "@poteto/sheet",
+        "@poteto/spinner",
+        "@poteto/table",
+        "@poteto/toggle-group",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/agent-runs-dashboard.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/agent-runs-dashboard-trace.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/agent-runs-dashboard-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-data.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -476,6 +587,54 @@
       ]
     },
     {
+      "name": "ask-ai-palette",
+      "type": "registry:block",
+      "title": "Ask AI Palette",
+      "description": "A command palette that searches the docs or answers with AI",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/command",
+        "@poteto/composer",
+        "@poteto/kbd",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/sources",
+        "@poteto/thread"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/ask-ai-palette.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-ai-palette-panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-ai-palette-host.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-ai-palette-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-ai-palette-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-chat.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -490,6 +649,53 @@
         {
           "path": "src/components/ui/aspect-ratio.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "assistant-modal",
+      "type": "registry:block",
+      "title": "Assistant Modal",
+      "description": "A support chat that opens from a corner launcher over any page",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/ask-ai-palette",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/dropdown-menu",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/suggestions",
+        "@poteto/table",
+        "@poteto/thread",
+        "@poteto/typing-indicator"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/assistant-modal.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-window.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-host.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-chat.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-data.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -660,6 +866,60 @@
       ]
     },
     {
+      "name": "canvas-chat",
+      "type": "registry:block",
+      "title": "Canvas Chat",
+      "description": "A chat that writes docs and components in a canvas beside it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/composer",
+        "@poteto/drawer",
+        "@poteto/empty-state",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/resizable",
+        "@poteto/select",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/canvas-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/canvas-chat-panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/canvas-chat-preview.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/canvas-chat-turns.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/canvas-chat-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-canvas-chat.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -715,6 +975,51 @@
         {
           "path": "src/components/ui/chart.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-settings",
+      "type": "registry:block",
+      "title": "Chat Settings",
+      "description": "Every chat app setting in one page, with a save bar for changes",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/alert-dialog",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/input",
+        "@poteto/memory-chips",
+        "@poteto/select",
+        "@poteto/slider",
+        "@poteto/switch",
+        "@poteto/textarea",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/chat-settings.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-settings-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-settings-row.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-settings-preferences.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-settings-account.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -814,6 +1119,57 @@
         {
           "path": "src/lib/highlighter.tsx",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "coding-agent",
+      "type": "registry:block",
+      "title": "Coding Agent",
+      "description": "A coding agent session with tasks, approvals and a live diff",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/composer",
+        "@poteto/drawer",
+        "@poteto/empty-state",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/stopped-run",
+        "@poteto/suggestions",
+        "@poteto/tabs",
+        "@poteto/task-list",
+        "@poteto/terminal-block",
+        "@poteto/thread",
+        "@poteto/toast",
+        "@poteto/tool-approval",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/coding-agent.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/coding-agent-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/coding-agent-run.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/coding-agent-session.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/coding-agent-panel.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -981,6 +1337,51 @@
       ]
     },
     {
+      "name": "copilot-sidebar",
+      "type": "registry:block",
+      "title": "Copilot Sidebar",
+      "description": "An assistant docked beside a document that edits it in place",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/ask-ai-palette",
+        "@poteto/avatar",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/resizable",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/typing-indicator"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/copilot-sidebar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/copilot-sidebar-pane.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/copilot-sidebar-doc.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/copilot-sidebar-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/assistant-modal-chat.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -1121,6 +1522,53 @@
       ]
     },
     {
+      "name": "evals-dashboard",
+      "type": "registry:block",
+      "title": "Evals",
+      "description": "Eval suites with thresholds, regressions and a live rerun",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-runs-dashboard",
+        "@poteto/badge",
+        "@poteto/breadcrumb",
+        "@poteto/button",
+        "@poteto/chart",
+        "@poteto/input-group",
+        "@poteto/number-ticker",
+        "@poteto/progress",
+        "@poteto/sheet",
+        "@poteto/spinner",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/evals-dashboard.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/evals-dashboard-cases.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/evals-dashboard-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "event-card",
       "type": "registry:component",
       "title": "Event Card",
@@ -1184,6 +1632,58 @@
       ]
     },
     {
+      "name": "generative-chat",
+      "type": "registry:block",
+      "title": "Generative Chat",
+      "description": "A chat that answers with live cards from sample tools",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/answer-card",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/empty-state",
+        "@poteto/event-card",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/order-status",
+        "@poteto/place-card",
+        "@poteto/stock-card",
+        "@poteto/stopped-run",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/table-answer",
+        "@poteto/thread",
+        "@poteto/tool-call",
+        "@poteto/weather-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/generative-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/generative-chat-turns.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/generative-chat-card.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/generative-chat-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-generative-chat.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
@@ -1199,6 +1699,45 @@
         {
           "path": "src/components/ui/hover-card.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-studio",
+      "type": "registry:block",
+      "title": "Image Studio",
+      "description": "A prompt to grid image studio with history, variations and upscale",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/composer-panel",
+        "@poteto/dialog",
+        "@poteto/generation-card",
+        "@poteto/sheet",
+        "@poteto/suggestions"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/image-studio.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/image-studio-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/image-studio-history.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/image-studio-viewer.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -1315,6 +1854,63 @@
         {
           "path": "src/components/ui/kbd.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-base",
+      "type": "registry:block",
+      "title": "Knowledge Base",
+      "description": "A RAG admin page with sources, indexing and a live retrieval test",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-runs-dashboard",
+        "@poteto/attachments",
+        "@poteto/badge",
+        "@poteto/breadcrumb",
+        "@poteto/button",
+        "@poteto/chart",
+        "@poteto/input-group",
+        "@poteto/number-ticker",
+        "@poteto/retrieval-chunks",
+        "@poteto/sheet",
+        "@poteto/spinner",
+        "@poteto/streaming-text",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/knowledge-base.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/knowledge-base-sources.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/knowledge-base-documents.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/knowledge-base-retrieval.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/knowledge-base-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-data.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -1481,6 +2077,54 @@
       ]
     },
     {
+      "name": "multi-agent-chat",
+      "type": "registry:block",
+      "title": "Multi-agent Chat",
+      "description": "Watch a team of agents plan, build and sign off on one task",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-plan",
+        "@poteto/agent-thinking",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/empty-state",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/progress",
+        "@poteto/stopped-run",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/multi-agent-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/multi-agent-chat-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/multi-agent-chat-run.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/multi-agent-chat-roster.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/multi-agent-chat-thread.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "Native Select",
@@ -1533,6 +2177,51 @@
         {
           "path": "src/components/ai/number-ticker.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "type": "registry:block",
+      "title": "Onboarding",
+      "description": "A four step first run that ends in a ready chat",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
+        "@poteto/empty-state",
+        "@poteto/message",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/onboarding.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/onboarding-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/onboarding-steps.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/onboarding-try.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/onboarding-ready.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -1697,6 +2386,52 @@
       ]
     },
     {
+      "name": "research-chat",
+      "type": "registry:block",
+      "title": "Research Chat",
+      "description": "An answer engine that searches, reads and cites as it writes",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/empty-state",
+        "@poteto/inline-citation",
+        "@poteto/message-actions",
+        "@poteto/run-activity",
+        "@poteto/skeleton",
+        "@poteto/sources",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/research-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/research-chat-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/research-chat-focus.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/research-chat-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-research-chat.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -1840,6 +2575,57 @@
       ]
     },
     {
+      "name": "shared-conversation",
+      "type": "registry:block",
+      "title": "Shared Conversation",
+      "description": "A read-only shared chat that anyone can pick up and continue",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/attachments",
+        "@poteto/avatar",
+        "@poteto/branch-switcher",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
+        "@poteto/inline-citation",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/sources",
+        "@poteto/stopped-run",
+        "@poteto/streaming-text",
+        "@poteto/thread",
+        "@poteto/toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/shared-conversation.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/shared-conversation-header.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/shared-conversation-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-turns.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-scripted-chat.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
@@ -1886,6 +2672,56 @@
         {
           "path": "src/hooks/use-mobile.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-chat",
+      "type": "registry:block",
+      "title": "Sidebar Chat",
+      "description": "A full chat app with history, model picker and streaming replies",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/attachments",
+        "@poteto/branch-switcher",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
+        "@poteto/composer-panel",
+        "@poteto/empty-state",
+        "@poteto/inline-citation",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/model-picker",
+        "@poteto/sheet",
+        "@poteto/sources",
+        "@poteto/stopped-run",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/thread-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/sidebar-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-composer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-turns.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-scripted-chat.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -2211,6 +3047,38 @@
       ]
     },
     {
+      "name": "thread-list",
+      "type": "registry:block",
+      "title": "Thread List",
+      "description": "A chat history sidebar with search, pins, rename and undo",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dropdown-menu",
+        "@poteto/sidebar",
+        "@poteto/toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/thread-list.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/thread-list-row.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/thread-list-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -2370,6 +3238,100 @@
         {
           "path": "src/components/ai/typing-indicator.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usage-dashboard",
+      "type": "registry:block",
+      "title": "Usage Dashboard",
+      "description": "Tokens, spend, latency and API keys for an AI platform, at a glance",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-runs-dashboard",
+        "@poteto/badge",
+        "@poteto/breadcrumb",
+        "@poteto/button",
+        "@poteto/chart",
+        "@poteto/dialog",
+        "@poteto/input",
+        "@poteto/input-group",
+        "@poteto/label",
+        "@poteto/number-ticker",
+        "@poteto/sheet",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/usage-dashboard.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-charts.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-keys.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/usage-dashboard-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "voice-assistant",
+      "type": "registry:block",
+      "title": "Voice Assistant",
+      "description": "A full screen voice call with a live orb, captions and text mode",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/label",
+        "@poteto/message",
+        "@poteto/popover",
+        "@poteto/radio-group",
+        "@poteto/streaming-text",
+        "@poteto/thread",
+        "@poteto/toggle-group",
+        "@poteto/voice-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/voice-assistant.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/voice-assistant-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/voice-assistant-orb.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/voice-assistant-transcript.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-voice-session.ts",
+          "type": "registry:block"
         }
       ]
     },

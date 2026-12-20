@@ -36,8 +36,12 @@ function useVoiceSession() {
     return () => clearInterval(timer)
   }, [phase])
 
+  const last = lines[lines.length - 1]
+  // A reply that has said every word is over; the call reads as idle without another state update.
+  const spoken = phase === "speaking" && !!last && last.shown >= last.words.length
+
   React.useEffect(() => {
-    if (phase !== "listening" && phase !== "speaking") return
+    if (phase !== "listening" && (phase !== "speaking" || spoken)) return
     const timer = setInterval(() => {
       setLines((prev) => {
         const last = prev[prev.length - 1]
@@ -46,13 +50,7 @@ function useVoiceSession() {
       })
     }, phase === "listening" ? LISTEN_MS : SPEAK_MS)
     return () => clearInterval(timer)
-  }, [phase])
-
-  const last = lines[lines.length - 1]
-  const spoken = phase === "speaking" && !!last && last.shown >= last.words.length
-  React.useEffect(() => {
-    if (spoken) go("idle")
-  }, [spoken])
+  }, [phase, spoken])
 
   React.useEffect(() => () => clearTimeout(thinkTimer.current), [])
 
@@ -115,7 +113,7 @@ function useVoiceSession() {
     go("idle")
   }
 
-  return { phase, lines, seconds, listen, release, cancel, send, stop, end, restart }
+  return { phase: spoken ? ("idle" as const) : phase, lines, seconds, listen, release, cancel, send, stop, end, restart }
 }
 
 export { useVoiceSession, lineText }

@@ -21,7 +21,11 @@ function CopilotSidebar({ defaultOpen = true, defaultSelectedId, className, ...p
   const rootRef = React.useRef<HTMLDivElement>(null)
   const toggleRef = React.useRef<HTMLButtonElement>(null)
   const narrow = useNarrow(rootRef, 720)
-  const [open, setOpen] = React.useState(defaultOpen)
+  // Docked and sheet open states are separate, so a narrow frame never lands with the sheet covering the document.
+  const [docked, setDocked] = React.useState(defaultOpen)
+  const [sheet, setSheet] = React.useState(false)
+  const open = narrow ? sheet : docked
+  const setOpen = narrow ? setSheet : setDocked
   const [blocks, setBlocks] = React.useState<Block[]>(DOC)
   const [selectedId, setSelectedId] = React.useState(defaultSelectedId)
   const [changedId, setChangedId] = React.useState<string>()

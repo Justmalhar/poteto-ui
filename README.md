@@ -5,7 +5,7 @@ Tastefully made shadcn-style components for AI chat interfaces, in four installa
 1. **Base**: an owned component library equivalent to shadcn (buttons, inputs, menus, overlays, data), built on Base UI and restyled to one design language.
 2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, approvals, citations, voice input, usage limits and more, composed only from Base.
 3. **Generative UI**: answer cards an assistant draws in the chat (weather, stocks, places, tables, events, orders), sharing one frame.
-4. **Templates**: Chat Starter and Agent Workspace, full screens assembled from the tiers above.
+4. **Templates**: 22 finished screens (the blocks of the shadcn world) in five groups. Chat apps: Chat Starter, Sidebar Chat, Canvas Chat, Research Chat, Generative Chat, Image Studio, Voice Assistant. Agents: Agent Workspace, Multi-agent Chat, Coding Agent, Agent Builder. Embedded assistants: Assistant Modal, Copilot Sidebar, Ask AI Palette. Threads and setup: Thread List, Shared Conversation, Chat Settings, Onboarding. Dashboards: Usage, Agent Runs, Evals, Knowledge Base. Each runs from a local script with no API key.
 
 Five Foundations pages document the tokens they share.
 

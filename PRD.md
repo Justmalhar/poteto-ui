@@ -24,7 +24,7 @@ One owned, open component library in which the AI elements are built only from t
 | Base | The full shadcn base-nova catalog restyled, with at least 4 demos each | Yes |
 | AI Elements | Message, streaming, reasoning, composer, thread, attachments, model picker, suggestions, tool calls, agent plan, sources and citations, context meter and more | Yes |
 | Generative UI | Answer cards rendered from tool output: weather, stock, place, table, event, order | Yes |
-| Templates | Chat Starter and Agent Workspace screens | Yes |
+| Templates | 22 finished screens: chat apps, agents, embedded assistants, threads and setup, AI platform dashboards | Yes |
 
 Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a Figma kit, voice capture.
 

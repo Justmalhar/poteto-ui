@@ -89,9 +89,10 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
   const [progress, setProgress] = React.useState<Record<string, number>>({})
   const [viewing, setViewing] = React.useState<Viewing | null>(null)
   const [historyOpen, setHistoryOpen] = React.useState(false)
-  const [focusRun, setFocusRun] = React.useState<string>()
+  const focusRun = React.useRef<string>(undefined)
   const seq = React.useRef(0)
   const scroller = React.useRef<HTMLDivElement>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
 
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0]
   const busy = Object.keys(progress).length > 0
@@ -116,11 +117,12 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
     return () => clearInterval(timer)
   }, [busy, durations])
 
+  // Scrolls to a run once the render that adds or reveals it has committed.
   React.useEffect(() => {
-    if (!focusRun) return
-    document.getElementById(focusRun)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
-    setFocusRun(undefined)
-  }, [focusRun, reduce])
+    if (!focusRun.current) return
+    document.getElementById(focusRun.current)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+    focusRun.current = undefined
+  })
 
   const addRun = (run: Run) => {
     const title = run.prompt.split(/\s+/).slice(0, 4).join(" ")
@@ -128,7 +130,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
       prev.map((s) => (s.id === session.id ? { ...s, title: s.runs.length ? s.title : title, runs: [...s.runs, run] } : s))
     )
     setProgress((prev) => ({ ...prev, ...Object.fromEntries(run.images.map((image) => [image.id, 0])) }))
-    setFocusRun(run.id)
+    focusRun.current = run.id
   }
 
   const nextId = () => `n${++seq.current}`
@@ -162,7 +164,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
   const selectSession = (sessionId: string, runId?: string) => {
     setActiveId(sessionId)
     setHistoryOpen(false)
-    if (runId) setFocusRun(runId)
+    if (runId) focusRun.current = runId
     else scroller.current?.scrollTo({ top: 0 })
   }
 
@@ -177,7 +179,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
   )
 
   return (
-    <div data-slot="image-studio" className={cn("@container/studio flex h-full min-h-0 w-full bg-background", className)} {...props}>
+    <div ref={rootRef} data-slot="image-studio" className={cn("@container/studio relative flex h-full min-h-0 w-full bg-background", className)} {...props}>
       <aside aria-label="History" className="hidden w-64 shrink-0 bg-stage @2xl/studio:flex @2xl/studio:flex-col">
         {history}
       </aside>
@@ -262,7 +264,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
       </main>
 
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
-        <SheetContent side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-stage p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
+        <SheetContent container={rootRef} side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-stage p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
           <SheetHeader className="sr-only">
             <SheetTitle>History</SheetTitle>
             <SheetDescription>Past prompts grouped by session.</SheetDescription>

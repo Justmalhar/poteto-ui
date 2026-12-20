@@ -71,6 +71,75 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "agent-builder",
+    "title": "Agent Builder",
+    "description": "Define an agent and chat with it live before you publish",
+    "lead": "A form for name, avatar, instructions, model, starters, tools, knowledge and visibility, beside a preview chat that changes as you type. Save keeps a draft; Publish asks first, then confirms with a toast.",
+    "tier": "template",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/agent-builder.tsx",
+      "src/components/templates/agent-builder-data.ts",
+      "src/components/templates/agent-builder-form.tsx",
+      "src/components/templates/agent-builder-preview.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/alert-dialog",
+      "@poteto/attachments",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/radio-group",
+      "@poteto/select",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/switch",
+      "@poteto/tabs",
+      "@poteto/textarea",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "boardui (concept): Agent Creator"
+    ],
+    "demos": [
+      {
+        "id": "agent-builder-1",
+        "title": "Builder",
+        "description": "Edit the name, avatar or starters and watch the preview follow, then publish"
+      },
+      {
+        "id": "agent-builder-2",
+        "title": "Phone width",
+        "description": "The form and the preview trade places through tabs in a phone column"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultDraft",
+        "type": "AgentDraft",
+        "default": "DEFAULT_DRAFT",
+        "description": "The agent the form starts from: name, avatar, instructions, model, starters, tools, files and visibility."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "agent-limits",
     "title": "Agent limits",
     "description": "Shows how much of a plan is left and when it resets",
@@ -239,6 +308,76 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "agent-runs-dashboard",
+    "title": "Agent Runs",
+    "description": "Every agent run with its trace, tool calls and a retry for failures",
+    "lead": "An observability page for deployed agents. Filter runs by status and agent, open any row to read its step timings and tool calls, and retry a failed run in place.",
+    "tier": "template",
+    "category": "Dashboards",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/agent-runs-dashboard.tsx",
+      "src/components/templates/agent-runs-dashboard-trace.tsx",
+      "src/components/templates/agent-runs-dashboard-data.ts",
+      "src/components/templates/usage-dashboard-shell.tsx",
+      "src/components/templates/usage-dashboard-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/error-state",
+      "@poteto/input-group",
+      "@poteto/number-ticker",
+      "@poteto/select",
+      "@poteto/sheet",
+      "@poteto/spinner",
+      "@poteto/table",
+      "@poteto/toggle-group",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "watermelon (concept): Dashboards",
+      "Langfuse (concept): Traces view"
+    ],
+    "demos": [
+      {
+        "id": "agent-runs-dashboard-1",
+        "title": "Runs page",
+        "description": "Switch the range, filter by status or agent, then click a row to open its trace"
+      },
+      {
+        "id": "agent-runs-dashboard-2",
+        "title": "Failures on a phone",
+        "description": "Failed runs from the last week at phone width, each with an error and a retry"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultRange",
+        "type": "\"24h\" | \"7d\" | \"30d\"",
+        "default": "\"24h\"",
+        "description": "Date range selected on first render."
+      },
+      {
+        "name": "defaultStatus",
+        "type": "\"all\" | \"succeeded\" | \"failed\" | \"running\"",
+        "default": "\"all\"",
+        "description": "Status filter applied to the runs table on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "agent-thinking",
     "title": "Agent thinking",
     "description": "Tells people the assistant is working, and for how long",
@@ -307,7 +446,7 @@ export const catalog: CatalogMeta[] = [
     "description": "A three-pane agent workspace that folds to fit any width",
     "lead": "Chat history, the thread and a panel for the latest artifact and tool call. It measures its own width, so a narrow frame moves history into a sheet and a phone moves the panel into a drawer.",
     "tier": "template",
-    "category": "Templates",
+    "category": "Agents",
     "release": "v0.1",
     "files": [
       "src/components/templates/agent-workspace.tsx",
@@ -572,6 +711,73 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "ask-ai-palette",
+    "title": "Ask AI Palette",
+    "description": "A command palette that searches the docs or answers with AI",
+    "lead": "Press Cmd K over a docs site to search pages and actions, or pick Ask AI to get a streamed answer with sources in place. Copy it, ask a follow-up, or continue the thread on the full chat page.",
+    "tier": "template",
+    "category": "Embedded assistants",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/ask-ai-palette.tsx",
+      "src/components/templates/ask-ai-palette-panel.tsx",
+      "src/components/templates/ask-ai-palette-host.tsx",
+      "src/components/templates/ask-ai-palette-chat.tsx",
+      "src/components/templates/ask-ai-palette-data.ts",
+      "src/components/templates/assistant-modal-chat.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/command",
+      "@poteto/composer",
+      "@poteto/kbd",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/sources",
+      "@poteto/thread"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Assistant modal",
+      "Docs search palettes with an Ask AI row"
+    ],
+    "demos": [
+      {
+        "id": "ask-ai-palette-1",
+        "title": "Docs with Ask AI",
+        "description": "Hover the page and press Cmd K, or click search, then ask a question"
+      },
+      {
+        "id": "ask-ai-palette-2",
+        "title": "Phone width",
+        "description": "The same docs in a phone column, where the palette fills the width"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultPage",
+        "type": "string",
+        "default": "\"webhooks\"",
+        "description": "Docs page shown behind the palette on first render. Pass \"chat\" to open the full chat page."
+      },
+      {
+        "name": "recentQuestions",
+        "type": "string[]",
+        "default": "RECENT_QUESTIONS",
+        "description": "Questions listed under Recent when the search is empty. New questions join the top."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height. Cmd K or Ctrl K opens the palette while it is hovered or focused."
+      }
+    ]
+  },
+  {
     "name": "aspect-ratio",
     "title": "Aspect Ratio",
     "description": "Keeps media at a fixed shape at any width",
@@ -616,6 +822,73 @@ export const catalog: CatalogMeta[] = [
         "name": "ratio",
         "type": "number",
         "description": "Width divided by height, such as 16 / 9."
+      }
+    ]
+  },
+  {
+    "name": "assistant-modal",
+    "title": "Assistant Modal",
+    "description": "A support chat that opens from a corner launcher over any page",
+    "lead": "A launcher bubble with an unread dot springs open into a floating support chat with quick replies, a streaming thread and past conversations. Escape closes it, and at phone width it fills the screen.",
+    "tier": "template",
+    "category": "Embedded assistants",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/assistant-modal.tsx",
+      "src/components/templates/assistant-modal-window.tsx",
+      "src/components/templates/assistant-modal-host.tsx",
+      "src/components/templates/assistant-modal-chat.ts",
+      "src/components/templates/assistant-modal-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/dropdown-menu",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/suggestions",
+      "@poteto/table",
+      "@poteto/thread",
+      "@poteto/typing-indicator"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Assistant modal and launcher"
+    ],
+    "demos": [
+      {
+        "id": "assistant-modal-1",
+        "title": "Launcher over a page",
+        "description": "A billing page with the launcher waiting in the corner; click it to open the chat"
+      },
+      {
+        "id": "assistant-modal-2",
+        "title": "Chat open",
+        "description": "The window already open with the greeting and quick replies, ready for a message"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Opens the chat window on first render."
+      },
+      {
+        "name": "quickReplies",
+        "type": "string[]",
+        "default": "QUICK_REPLIES",
+        "description": "Chips under the greeting. Picking one sends it."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height and holds the launcher in its corner."
       }
     ]
   },
@@ -1146,6 +1419,84 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "canvas-chat",
+    "title": "Canvas Chat",
+    "description": "A chat that writes docs and components in a canvas beside it",
+    "lead": "The thread narrows to a rail while a document or component streams into a canvas on the right. Every change request becomes a new version, React artifacts get a Preview and Code toggle, and narrow screens open the canvas as a drawer.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/canvas-chat.tsx",
+      "src/components/templates/canvas-chat-panel.tsx",
+      "src/components/templates/canvas-chat-preview.tsx",
+      "src/components/templates/canvas-chat-turns.tsx",
+      "src/components/templates/canvas-chat-data.ts",
+      "src/components/templates/use-canvas-chat.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/composer",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/resizable",
+      "@poteto/select",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Canvas split"
+    ],
+    "demos": [
+      {
+        "id": "canvas-chat-1",
+        "title": "Canvas split",
+        "description": "Ask for a launch post or a pricing card, then ask for changes and step through versions"
+      },
+      {
+        "id": "canvas-chat-2",
+        "title": "Phone width",
+        "description": "In a narrow column the canvas opens as a bottom drawer instead of a split"
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"What should we make?\"",
+        "description": "Large line on the empty state."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "\"Drafts and components open in a canvas beside the chat. Ask for changes and each one becomes a new version.\"",
+        "description": "Muted line under the greeting."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
+        "description": "Chips under the composer on the empty state. Picking one sends it."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "card",
     "title": "Card",
     "description": "The slab that holds a panel, flat on grey or ringed on white",
@@ -1377,12 +1728,84 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "chat-settings",
+    "title": "Chat Settings",
+    "description": "Every chat app setting in one page, with a save bar for changes",
+    "lead": "Six sections behind a left nav: general, personalization, model, memory, tools and connectors, and data controls. Edits collect in a save bar that slides up, and at phone width the nav becomes a list that drills in.",
+    "tier": "template",
+    "category": "Threads and setup",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/chat-settings.tsx",
+      "src/components/templates/chat-settings-data.ts",
+      "src/components/templates/chat-settings-row.tsx",
+      "src/components/templates/chat-settings-preferences.tsx",
+      "src/components/templates/chat-settings-account.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/alert-dialog",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/input",
+      "@poteto/memory-chips",
+      "@poteto/select",
+      "@poteto/slider",
+      "@poteto/switch",
+      "@poteto/textarea",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Settings panel"
+    ],
+    "demos": [
+      {
+        "id": "chat-settings-1",
+        "title": "Settings page",
+        "description": "Change a setting to raise the save bar, then clear memories or delete chats"
+      },
+      {
+        "id": "chat-settings-2",
+        "title": "Phone width",
+        "description": "The nav becomes a stacked list and each section opens with a back button"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultSection",
+        "type": "\"general\" | \"personalization\" | \"model\" | \"memory\" | \"tools\" | \"data\"",
+        "default": "\"general\"",
+        "description": "Section open on first render."
+      },
+      {
+        "name": "defaultSettings",
+        "type": "Settings",
+        "default": "DEFAULTS",
+        "description": "Saved values the page starts from. Discard returns to these until the next save."
+      },
+      {
+        "name": "memories",
+        "type": "Memory[]",
+        "default": "MEMORIES",
+        "description": "Saved memories listed in the Memory section."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "chat-starter",
     "title": "Chat Starter",
     "description": "A finished chat page with streaming, files, branches and undo",
     "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the plus button, regenerate keeps every version, and it all runs from a local script with no API key.",
     "tier": "template",
-    "category": "Templates",
+    "category": "Chat apps",
     "release": "v0.1",
     "files": [
       "src/components/templates/chat-starter.tsx",
@@ -1607,6 +2030,85 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Without a header the copy button floats in the corner on hover."
+      }
+    ]
+  },
+  {
+    "name": "coding-agent",
+    "title": "Coding Agent",
+    "description": "A coding agent session with tasks, approvals and a live diff",
+    "lead": "A session thread where the agent reads files, edits them and asks before it runs tests, beside a panel with the diff, terminal and file tree. Open a pull request from the header when the change looks right.",
+    "tier": "template",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/coding-agent.tsx",
+      "src/components/templates/coding-agent-data.ts",
+      "src/components/templates/coding-agent-run.ts",
+      "src/components/templates/coding-agent-session.tsx",
+      "src/components/templates/coding-agent-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/composer",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/tabs",
+      "@poteto/task-list",
+      "@poteto/terminal-block",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/tool-approval",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "Claude Code (concept): Agent session",
+      "Cursor (concept): Agent with review panel"
+    ],
+    "demos": [
+      {
+        "id": "coding-agent-1",
+        "title": "Agent session",
+        "description": "Send a prompt, approve the test run, then read the diff and open a pull request"
+      },
+      {
+        "id": "coding-agent-2",
+        "title": "Phone width",
+        "description": "The same session in a phone column, with the diff and terminal in a drawer"
+      }
+    ],
+    "props": [
+      {
+        "name": "branch",
+        "type": "string",
+        "default": "\"fix/invoice-timezone\"",
+        "description": "Working branch shown in the header and in the pull request toast."
+      },
+      {
+        "name": "baseBranch",
+        "type": "string",
+        "default": "\"main\"",
+        "description": "Branch the pull request targets."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
+        "description": "Chips under the composer on the empty state. Picking one starts the session."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -2407,6 +2909,70 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "copilot-sidebar",
+    "title": "Copilot Sidebar",
+    "description": "An assistant docked beside a document that edits it in place",
+    "lead": "A resizable copilot pane next to a document editor. Select a paragraph and it joins the composer as context, replies offer an Apply button that rewrites the page, and Undo puts it back.",
+    "tier": "template",
+    "category": "Embedded assistants",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/copilot-sidebar.tsx",
+      "src/components/templates/copilot-sidebar-pane.tsx",
+      "src/components/templates/copilot-sidebar-doc.tsx",
+      "src/components/templates/copilot-sidebar-data.ts",
+      "src/components/templates/assistant-modal-chat.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/resizable",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/typing-indicator"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Assistant sidebar"
+    ],
+    "demos": [
+      {
+        "id": "copilot-sidebar-1",
+        "title": "Docked beside a doc",
+        "description": "Select a paragraph, ask for a rewrite, then apply it to the page and undo it"
+      },
+      {
+        "id": "copilot-sidebar-2",
+        "title": "Phone width",
+        "description": "In a phone column the copilot opens as a sheet over the document"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the docked pane starts open on wide layouts. Narrow layouts always start with the sheet closed."
+      },
+      {
+        "name": "defaultSelectedId",
+        "type": "string",
+        "description": "Paragraph id selected on first render, shown as a context chip in the composer."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "dialog",
     "title": "Dialog",
     "description": "Focuses one task, like renaming a chat, over a soft scrim",
@@ -2886,6 +3452,74 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "evals-dashboard",
+    "title": "Evals",
+    "description": "Eval suites with thresholds, regressions and a live rerun",
+    "lead": "An offline evaluation page. Pick a suite to see its score over time against a threshold, compare the latest run with the baseline, open any case for a word diff and the judge's reasoning, and rerun the suite case by case.",
+    "tier": "template",
+    "category": "Dashboards",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/evals-dashboard.tsx",
+      "src/components/templates/evals-dashboard-cases.tsx",
+      "src/components/templates/evals-dashboard-data.ts",
+      "src/components/templates/usage-dashboard-shell.tsx",
+      "src/components/templates/usage-dashboard-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/input-group",
+      "@poteto/number-ticker",
+      "@poteto/progress",
+      "@poteto/sheet",
+      "@poteto/spinner",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "watermelon (concept): Dashboards",
+      "Langfuse (concept): Datasets and experiments"
+    ],
+    "demos": [
+      {
+        "id": "evals-dashboard-1",
+        "title": "Evals page",
+        "description": "Press Run evals to score each case in turn, then open a failing row for its diff"
+      },
+      {
+        "id": "evals-dashboard-2",
+        "title": "RAG suite on a phone",
+        "description": "The RAG faithfulness suite over 30 days at phone width"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultRange",
+        "type": "\"24h\" | \"7d\" | \"30d\"",
+        "default": "\"7d\"",
+        "description": "Date range of the score chart on first render."
+      },
+      {
+        "name": "defaultSuite",
+        "type": "\"support\" | \"rag\" | \"code\" | \"safety\"",
+        "default": "\"support\"",
+        "description": "Suite selected on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "event-card",
     "title": "Event Card",
     "description": "A calendar event with its time, place and guests, ready to add",
@@ -3148,6 +3782,84 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "generative-chat",
+    "title": "Generative Chat",
+    "description": "A chat that answers with live cards from sample tools",
+    "lead": "Ask about the weather, a stock, an order, a place, an event or a comparison. Each reply shows the tool call running, the matching card in its loading shape, then the finished card and a short summary.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/generative-chat.tsx",
+      "src/components/templates/generative-chat-turns.tsx",
+      "src/components/templates/generative-chat-card.tsx",
+      "src/components/templates/generative-chat-data.ts",
+      "src/components/templates/use-generative-chat.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/event-card",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/order-status",
+      "@poteto/place-card",
+      "@poteto/stock-card",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/table-answer",
+      "@poteto/thread",
+      "@poteto/tool-call",
+      "@poteto/weather-card"
+    ],
+    "inspiration": [
+      "boardui (concept): Weather Chat, Stocks Chat"
+    ],
+    "demos": [
+      {
+        "id": "generative-chat-1",
+        "title": "Card answers",
+        "description": "Pick a chip to watch a tool run and resolve into its card, then regenerate or ask again"
+      },
+      {
+        "id": "generative-chat-2",
+        "title": "Phone width",
+        "description": "The same chat in a phone column, with order tracking and calendar chips"
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"Ask, and see the answer\"",
+        "description": "Large line on the empty state."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "\"Weather, stocks, orders, places, events and comparisons come back as live cards.\"",
+        "description": "Muted line under the greeting."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "One chip per card type",
+        "description": "Chips under the composer on the empty state. Picking one sends it."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "hover-card",
     "title": "Hover Card",
     "description": "Previews a mention, source or model without taking a click",
@@ -3240,6 +3952,75 @@ export const catalog: CatalogMeta[] = [
         "id": "iconography-3",
         "title": "Status icons",
         "description": "Success, error, warning and info in their solid status colors"
+      }
+    ]
+  },
+  {
+    "name": "image-studio",
+    "title": "Image Studio",
+    "description": "A prompt to grid image studio with history, variations and upscale",
+    "lead": "Describe an image, pick a ratio, a style and how many takes, and watch each card form coarse to fine. Open any image to download it, vary it into a new row or upscale it, all drawn locally from the prompt.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/image-studio.tsx",
+      "src/components/templates/image-studio-data.ts",
+      "src/components/templates/image-studio-history.tsx",
+      "src/components/templates/image-studio-viewer.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/composer-panel",
+      "@poteto/dialog",
+      "@poteto/generation-card",
+      "@poteto/sheet",
+      "@poteto/suggestions"
+    ],
+    "inspiration": [
+      "boardui (concept): AI Image Generation"
+    ],
+    "demos": [
+      {
+        "id": "image-studio-1",
+        "title": "Studio screen",
+        "description": "Send a prompt to fill a new row, then open an image to vary or upscale it"
+      },
+      {
+        "id": "image-studio-2",
+        "title": "Phone width",
+        "description": "History moves into a sheet and the grid drops to two columns"
+      }
+    ],
+    "props": [
+      {
+        "name": "sessions",
+        "type": "Session[]",
+        "default": "SESSIONS",
+        "description": "Past sessions in the history rail. The first one opens on load."
+      },
+      {
+        "name": "defaultStyle",
+        "type": "\"cinematic\" | \"watercolor\" | \"flat\" | \"neon\"",
+        "default": "\"cinematic\"",
+        "description": "Style chip selected on first render."
+      },
+      {
+        "name": "defaultAspect",
+        "type": "\"1:1\" | \"3:4\" | \"16:9\"",
+        "default": "\"1:1\"",
+        "description": "Aspect ratio selected on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -3618,6 +4399,78 @@ export const catalog: CatalogMeta[] = [
         "name": "KbdGroup",
         "type": "component",
         "description": "Lays out several keycaps with a 4px gap to spell a chord."
+      }
+    ]
+  },
+  {
+    "name": "knowledge-base",
+    "title": "Knowledge Base",
+    "description": "A RAG admin page with sources, indexing and a live retrieval test",
+    "lead": "Manage what an assistant retrieves from. Drop files to watch them upload and index, sync connected sources, retry a failed document, and test a query to see ranked chunks and an answer preview.",
+    "tier": "template",
+    "category": "Dashboards",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/knowledge-base.tsx",
+      "src/components/templates/knowledge-base-sources.tsx",
+      "src/components/templates/knowledge-base-documents.tsx",
+      "src/components/templates/knowledge-base-retrieval.tsx",
+      "src/components/templates/knowledge-base-data.ts",
+      "src/components/templates/usage-dashboard-shell.tsx",
+      "src/components/templates/usage-dashboard-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/attachments",
+      "@poteto/badge",
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/input-group",
+      "@poteto/number-ticker",
+      "@poteto/retrieval-chunks",
+      "@poteto/sheet",
+      "@poteto/spinner",
+      "@poteto/streaming-text",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "watermelon (concept): Dashboards",
+      "OpenAI platform (concept): Vector stores"
+    ],
+    "demos": [
+      {
+        "id": "knowledge-base-1",
+        "title": "Knowledge base",
+        "description": "Drop a file to index it, retry the failed document, then test a query"
+      },
+      {
+        "id": "knowledge-base-2",
+        "title": "Phone width",
+        "description": "The same page in a phone column, opened on a data residency question"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultRange",
+        "type": "\"24h\" | \"7d\" | \"30d\"",
+        "default": "\"7d\"",
+        "description": "Date range of the query chart and figures on first render."
+      },
+      {
+        "name": "defaultQuery",
+        "type": "string",
+        "default": "\"How long do refunds take?\"",
+        "description": "Query already run in the retrieval test on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -4151,6 +5004,85 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "multi-agent-chat",
+    "title": "Multi-agent Chat",
+    "description": "Watch a team of agents plan, build and sign off on one task",
+    "lead": "A planner, researcher, coder and reviewer share one thread. Each turn carries its agent, handoffs read as rows, and a roster and progress strip show who is working, with pause and stop at hand.",
+    "tier": "template",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/multi-agent-chat.tsx",
+      "src/components/templates/multi-agent-chat-data.ts",
+      "src/components/templates/multi-agent-chat-run.ts",
+      "src/components/templates/multi-agent-chat-roster.tsx",
+      "src/components/templates/multi-agent-chat-thread.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-plan",
+      "@poteto/agent-thinking",
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/progress",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "boardui (concept): Multi-agent Chat"
+    ],
+    "demos": [
+      {
+        "id": "multi-agent-chat-1",
+        "title": "Agent team",
+        "description": "Send a task and watch the plan, the handoffs and each agent's tool calls until review"
+      },
+      {
+        "id": "multi-agent-chat-2",
+        "title": "Phone width",
+        "description": "Opens mid-run in a phone column, with the roster folded into an avatar stack"
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"Give the team a task.\"",
+        "description": "Large line on the empty state."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "Muted line under the greeting."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
+        "description": "Chips under the composer on the empty state. Picking one starts a run."
+      },
+      {
+        "name": "initialTask",
+        "type": "string",
+        "description": "Starts this task on mount, so the screen opens mid-run."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "native-select",
     "title": "Native Select",
     "description": "The platform picker, styled to match every other field",
@@ -4320,6 +5252,66 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "40",
         "description": "Delay in milliseconds between each place and the one to its left."
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "title": "Onboarding",
+    "description": "A four step first run that ends in a ready chat",
+    "lead": "Welcome, interests, tools, then a practice chat whose suggested prompt comes from what the user picked. Steps slide on a spring with Back, Skip and Continue, and finishing lands on the real chat.",
+    "tier": "template",
+    "category": "Threads and setup",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/onboarding.tsx",
+      "src/components/templates/onboarding-data.ts",
+      "src/components/templates/onboarding-steps.tsx",
+      "src/components/templates/onboarding-try.tsx",
+      "src/components/templates/onboarding-ready.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/message",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Onboarding"
+    ],
+    "demos": [
+      {
+        "id": "onboarding-1",
+        "title": "First run",
+        "description": "Pick interests, connect a tool and send the suggested prompt before landing in chat"
+      },
+      {
+        "id": "onboarding-2",
+        "title": "Phone width",
+        "description": "The same flow in a phone column with cooking and travel already picked"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultInterests",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Interest ids picked on first render. The first one picks the practice prompt."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -4834,6 +5826,85 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "research-chat",
+    "title": "Research Chat",
+    "description": "An answer engine that searches, reads and cites as it writes",
+    "lead": "Ask a question and watch it search, read eight sources and write a cited answer. Source cards, related questions, rewrite and share come built in, and follow-ups stack on the same page.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/research-chat.tsx",
+      "src/components/templates/research-chat-section.tsx",
+      "src/components/templates/research-chat-focus.tsx",
+      "src/components/templates/research-chat-data.ts",
+      "src/components/templates/use-research-chat.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/inline-citation",
+      "@poteto/message-actions",
+      "@poteto/run-activity",
+      "@poteto/skeleton",
+      "@poteto/sources",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "Perplexity (concept): Answer page with sources"
+    ],
+    "demos": [
+      {
+        "id": "research-chat-1",
+        "title": "Answer page",
+        "description": "Pick a focus, ask a question, then click a related question to stack a follow-up"
+      },
+      {
+        "id": "research-chat-2",
+        "title": "Phone width",
+        "description": "The same page in a phone column, starting in Academic focus"
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"What do you want to know?\"",
+        "description": "Large line above the ask box on the empty state."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "\"Answers come with the sources they were read from.\"",
+        "description": "Muted line under the greeting."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
+        "description": "Example questions under the ask box. Picking one asks it."
+      },
+      {
+        "name": "defaultMode",
+        "type": "\"web\" | \"academic\" | \"code\"",
+        "default": "\"web\"",
+        "description": "Focus mode selected on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "resizable",
     "title": "Resizable",
     "description": "Split panes the reader can drag to rebalance",
@@ -5232,6 +6303,71 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "shared-conversation",
+    "title": "Shared Conversation",
+    "description": "A read-only shared chat that anyone can pick up and continue",
+    "lead": "The page people land on from a share link. The full transcript renders with markdown, code and sources, Copy link and Report sit in the header, and Continue this conversation swaps the bar for a composer whose next reply streams.",
+    "tier": "template",
+    "category": "Threads and setup",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/shared-conversation.tsx",
+      "src/components/templates/shared-conversation-header.tsx",
+      "src/components/templates/shared-conversation-data.ts",
+      "src/components/templates/chat-turns.tsx",
+      "src/components/templates/use-scripted-chat.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/toast",
+      "@poteto/composer",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/sources",
+      "@poteto/thread",
+      "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/branch-switcher",
+      "@poteto/inline-citation",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Shared conversation"
+    ],
+    "demos": [
+      {
+        "id": "shared-conversation-1",
+        "title": "Shared transcript",
+        "description": "Read the shared chat, copy its link, then continue it and watch the next reply stream"
+      },
+      {
+        "id": "shared-conversation-2",
+        "title": "Phone width",
+        "description": "The same page in a phone column, where the header actions fold to icons"
+      }
+    ],
+    "props": [
+      {
+        "name": "conversation",
+        "type": "SharedConversationData",
+        "default": "SHARED_CONVERSATION",
+        "description": "Title, sharer, fixed date string, share link and the turns to render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "sheet",
     "title": "Sheet",
     "description": "A side panel for details that belong beside the conversation",
@@ -5287,6 +6423,11 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "On SheetContent. Draws the ghost close circle in the top right."
+      },
+      {
+        "name": "container",
+        "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+        "description": "SheetContent only. Portals into this element so the sheet covers it instead of the viewport, as a template inside a page does. The element must be relative."
       }
     ]
   },
@@ -5362,6 +6503,90 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only."
+      }
+    ]
+  },
+  {
+    "name": "sidebar-chat",
+    "title": "Sidebar Chat",
+    "description": "A full chat app with history, model picker and streaming replies",
+    "lead": "A complete chat app in the shape people already know. Pick a chat from the sidebar to load it, start a new one from suggestions, and the first message files it under Today. In a narrow column the sidebar moves into a sheet.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/sidebar-chat.tsx",
+      "src/components/templates/chat-composer.tsx",
+      "src/components/templates/chat-turns.tsx",
+      "src/components/templates/use-scripted-chat.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/thread-list",
+      "@poteto/button",
+      "@poteto/sheet",
+      "@poteto/composer",
+      "@poteto/composer-panel",
+      "@poteto/empty-state",
+      "@poteto/model-picker",
+      "@poteto/thread",
+      "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/branch-switcher",
+      "@poteto/inline-citation",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Thread list sidebar",
+      "assistant-ui (concept): Mobile composer"
+    ],
+    "demos": [
+      {
+        "id": "sidebar-chat-1",
+        "title": "Chat app",
+        "description": "Open a past chat, start a new one, and watch your first message land at the top of Today"
+      },
+      {
+        "id": "sidebar-chat-2",
+        "title": "Phone width",
+        "description": "In a phone column the history opens as a sheet from the header button"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultThreads",
+        "type": "ThreadSummary[]",
+        "default": "THREADS",
+        "description": "Chats in the sidebar on first render. Each prompt picks the scripted conversation it loads."
+      },
+      {
+        "name": "defaultModel",
+        "type": "string",
+        "default": "\"poteto-large\"",
+        "description": "Model selected in the header picker on first render."
+      },
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"What's on your mind?\"",
+        "description": "Large line on the new chat screen."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
+        "description": "Chips on the new chat screen. Picking one sends it."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -6343,6 +7568,12 @@ export const catalog: CatalogMeta[] = [
         "description": "Pixels from the bottom before following stops and the scroll button shows."
       },
       {
+        "name": "defaultScrollPosition",
+        "type": "\"start\" | \"end\"",
+        "default": "\"end\"",
+        "description": "Where the thread opens. Use start for a transcript read from the top, such as a shared conversation."
+      },
+      {
         "name": "streaming",
         "type": "boolean",
         "default": "false",
@@ -6357,6 +7588,129 @@ export const catalog: CatalogMeta[] = [
         "name": "contentClassName",
         "type": "string",
         "description": "Classes for the reading column, which defaults to 720px wide."
+      }
+    ]
+  },
+  {
+    "name": "thread-list",
+    "title": "Thread List",
+    "description": "A chat history sidebar with search, pins, rename and undo",
+    "lead": "A drop-in chat history sidebar. Search filters as you type, pinned chats sit on top of date groups, every row can be renamed in place, pinned, shared or deleted with Undo, and the whole thing folds to an icon rail.",
+    "tier": "template",
+    "category": "Threads and setup",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/thread-list.tsx",
+      "src/components/templates/thread-list-row.tsx",
+      "src/components/templates/thread-list-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/sidebar",
+      "@poteto/toast"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Thread list sidebar"
+    ],
+    "demos": [
+      {
+        "id": "thread-list-1",
+        "title": "History sidebar",
+        "description": "Search, open a row menu to rename, pin or delete, then undo the delete from the toast"
+      },
+      {
+        "id": "thread-list-2",
+        "title": "Icon rail",
+        "description": "The same list folded to a rail with New chat, Search and the account avatar"
+      }
+    ],
+    "props": [
+      {
+        "name": "threads",
+        "type": "ThreadSummary[]",
+        "description": "Controlled list of chats. Pair with onThreadsChange."
+      },
+      {
+        "name": "defaultThreads",
+        "type": "ThreadSummary[]",
+        "default": "THREADS",
+        "description": "Initial chats when the list is uncontrolled."
+      },
+      {
+        "name": "onThreadsChange",
+        "type": "(threads: ThreadSummary[]) => void",
+        "description": "Called after a rename, pin, delete or undo."
+      },
+      {
+        "name": "activeId",
+        "type": "string | null",
+        "description": "Controlled id of the highlighted chat. Pass null when no chat is open."
+      },
+      {
+        "name": "defaultActiveId",
+        "type": "string | null",
+        "default": "first thread",
+        "description": "Highlighted chat on first render when uncontrolled."
+      },
+      {
+        "name": "onSelectThread",
+        "type": "(thread: ThreadSummary) => void",
+        "description": "Called when a row is clicked."
+      },
+      {
+        "name": "onNewChat",
+        "type": "() => void",
+        "description": "Called by the New chat button in the header and the rail."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "description": "Controlled rail state."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts folded to the icon rail."
+      },
+      {
+        "name": "onCollapsedChange",
+        "type": "(collapsed: boolean) => void",
+        "description": "Called when the rail folds or unfolds."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the collapse button. Turn off when the list sits in a sheet."
+      },
+      {
+        "name": "productName",
+        "type": "string",
+        "default": "\"Poteto\"",
+        "description": "Name beside the mark in the header."
+      },
+      {
+        "name": "user",
+        "type": "ThreadUser",
+        "default": "THREAD_USER",
+        "description": "Name, email, initials and plan shown in the footer."
+      },
+      {
+        "name": "toastContainer",
+        "type": "HTMLElement | null",
+        "description": "Renders the Undo and share toasts into this element instead of along the sidebar's bottom edge."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root, which fills its parent's height."
       }
     ]
   },
@@ -7017,6 +8371,143 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "usage-dashboard",
+    "title": "Usage Dashboard",
+    "description": "Tokens, spend, latency and API keys for an AI platform, at a glance",
+    "lead": "An admin page for a model API. Switch the range and every figure, chart and table recomputes, create a key that is shown once with a copy button, and watch rate limits fill.",
+    "tier": "template",
+    "category": "Dashboards",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/usage-dashboard.tsx",
+      "src/components/templates/usage-dashboard-shell.tsx",
+      "src/components/templates/usage-dashboard-charts.tsx",
+      "src/components/templates/usage-dashboard-keys.tsx",
+      "src/components/templates/usage-dashboard-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/dialog",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/label",
+      "@poteto/number-ticker",
+      "@poteto/sheet",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "watermelon (concept): Dashboards",
+      "OpenAI platform (concept): Usage page"
+    ],
+    "demos": [
+      {
+        "id": "usage-dashboard-1",
+        "title": "Usage page",
+        "description": "Switch between 24h, 7d and 30d, filter projects, then create a key and copy it"
+      },
+      {
+        "id": "usage-dashboard-2",
+        "title": "Phone width",
+        "description": "The navigation moves into a sheet, figures wrap to two columns and tables scroll"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultRange",
+        "type": "\"24h\" | \"7d\" | \"30d\"",
+        "default": "\"7d\"",
+        "description": "Date range selected on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
+    "name": "voice-assistant",
+    "title": "Voice Assistant",
+    "description": "A full screen voice call with a live orb, captions and text mode",
+    "lead": "Hold to talk and the orb listens, thinks and speaks while captions show your words and the reply as they happen. Mute, change the voice, hide captions, or switch to text mode to read the call back and type.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/voice-assistant.tsx",
+      "src/components/templates/voice-assistant-data.ts",
+      "src/components/templates/voice-assistant-orb.tsx",
+      "src/components/templates/voice-assistant-transcript.tsx",
+      "src/components/templates/use-voice-session.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/label",
+      "@poteto/message",
+      "@poteto/popover",
+      "@poteto/radio-group",
+      "@poteto/streaming-text",
+      "@poteto/thread",
+      "@poteto/toggle-group",
+      "@poteto/voice-input"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Voice conversation",
+      "assistant-ui (concept): Orb"
+    ],
+    "demos": [
+      {
+        "id": "voice-assistant-1",
+        "title": "Voice call",
+        "description": "Hold the pill to talk through a scripted call, then switch to text mode"
+      },
+      {
+        "id": "voice-assistant-2",
+        "title": "Phone width",
+        "description": "The same call in a phone column with the Ember voice"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultMode",
+        "type": "\"voice\" | \"text\"",
+        "default": "\"voice\"",
+        "description": "Opens on the orb or on the text thread."
+      },
+      {
+        "name": "defaultVoice",
+        "type": "string",
+        "default": "\"juniper\"",
+        "description": "Voice selected in the picker on first render."
+      },
+      {
+        "name": "defaultCaptions",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows live captions under the orb."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
     "name": "voice-input",
     "title": "Voice input",
     "description": "Hold to record, slide left to cancel, let go to keep the clip",
@@ -7235,11 +8726,15 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "accordion/accordion-2": () => import("./accordion/demos/accordion-2"),
   "accordion/accordion-3": () => import("./accordion/demos/accordion-3"),
   "accordion/accordion-4": () => import("./accordion/demos/accordion-4"),
+  "agent-builder/agent-builder-1": () => import("./agent-builder/demos/agent-builder-1"),
+  "agent-builder/agent-builder-2": () => import("./agent-builder/demos/agent-builder-2"),
   "agent-limits/agent-limits-1": () => import("./agent-limits/demos/agent-limits-1"),
   "agent-limits/agent-limits-2": () => import("./agent-limits/demos/agent-limits-2"),
   "agent-limits/agent-limits-3": () => import("./agent-limits/demos/agent-limits-3"),
   "agent-plan/agent-plan-1": () => import("./agent-plan/demos/agent-plan-1"),
   "agent-plan/agent-plan-2": () => import("./agent-plan/demos/agent-plan-2"),
+  "agent-runs-dashboard/agent-runs-dashboard-1": () => import("./agent-runs-dashboard/demos/agent-runs-dashboard-1"),
+  "agent-runs-dashboard/agent-runs-dashboard-2": () => import("./agent-runs-dashboard/demos/agent-runs-dashboard-2"),
   "agent-thinking/agent-thinking-1": () => import("./agent-thinking/demos/agent-thinking-1"),
   "agent-thinking/agent-thinking-2": () => import("./agent-thinking/demos/agent-thinking-2"),
   "agent-workspace/agent-workspace-1": () => import("./agent-workspace/demos/agent-workspace-1"),
@@ -7253,10 +8748,14 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "alert-dialog/alert-dialog-4": () => import("./alert-dialog/demos/alert-dialog-4"),
   "answer-card/answer-card-1": () => import("./answer-card/demos/answer-card-1"),
   "answer-card/answer-card-2": () => import("./answer-card/demos/answer-card-2"),
+  "ask-ai-palette/ask-ai-palette-1": () => import("./ask-ai-palette/demos/ask-ai-palette-1"),
+  "ask-ai-palette/ask-ai-palette-2": () => import("./ask-ai-palette/demos/ask-ai-palette-2"),
   "aspect-ratio/aspect-ratio-1": () => import("./aspect-ratio/demos/aspect-ratio-1"),
   "aspect-ratio/aspect-ratio-2": () => import("./aspect-ratio/demos/aspect-ratio-2"),
   "aspect-ratio/aspect-ratio-3": () => import("./aspect-ratio/demos/aspect-ratio-3"),
   "aspect-ratio/aspect-ratio-4": () => import("./aspect-ratio/demos/aspect-ratio-4"),
+  "assistant-modal/assistant-modal-1": () => import("./assistant-modal/demos/assistant-modal-1"),
+  "assistant-modal/assistant-modal-2": () => import("./assistant-modal/demos/assistant-modal-2"),
   "attachments/attachments-1": () => import("./attachments/demos/attachments-1"),
   "attachments/attachments-2": () => import("./attachments/demos/attachments-2"),
   "attachments/attachments-3": () => import("./attachments/demos/attachments-3"),
@@ -7291,6 +8790,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "calendar/calendar-3": () => import("./calendar/demos/calendar-3"),
   "calendar/calendar-4": () => import("./calendar/demos/calendar-4"),
   "calendar/calendar-5": () => import("./calendar/demos/calendar-5"),
+  "canvas-chat/canvas-chat-1": () => import("./canvas-chat/demos/canvas-chat-1"),
+  "canvas-chat/canvas-chat-2": () => import("./canvas-chat/demos/canvas-chat-2"),
   "card/card-1": () => import("./card/demos/card-1"),
   "card/card-2": () => import("./card/demos/card-2"),
   "card/card-3": () => import("./card/demos/card-3"),
@@ -7306,6 +8807,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "chart/chart-4": () => import("./chart/demos/chart-4"),
   "chart/chart-5": () => import("./chart/demos/chart-5"),
   "chart/chart-6": () => import("./chart/demos/chart-6"),
+  "chat-settings/chat-settings-1": () => import("./chat-settings/demos/chat-settings-1"),
+  "chat-settings/chat-settings-2": () => import("./chat-settings/demos/chat-settings-2"),
   "chat-starter/chat-starter-1": () => import("./chat-starter/demos/chat-starter-1"),
   "chat-starter/chat-starter-2": () => import("./chat-starter/demos/chat-starter-2"),
   "checkbox/checkbox-1": () => import("./checkbox/demos/checkbox-1"),
@@ -7314,6 +8817,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "checkbox/checkbox-4": () => import("./checkbox/demos/checkbox-4"),
   "code-block/code-block-1": () => import("./code-block/demos/code-block-1"),
   "code-block/code-block-2": () => import("./code-block/demos/code-block-2"),
+  "coding-agent/coding-agent-1": () => import("./coding-agent/demos/coding-agent-1"),
+  "coding-agent/coding-agent-2": () => import("./coding-agent/demos/coding-agent-2"),
   "collapsible/collapsible-1": () => import("./collapsible/demos/collapsible-1"),
   "collapsible/collapsible-2": () => import("./collapsible/demos/collapsible-2"),
   "collapsible/collapsible-3": () => import("./collapsible/demos/collapsible-3"),
@@ -7350,6 +8855,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "context-meter/context-meter-2": () => import("./context-meter/demos/context-meter-2"),
   "context-meter/context-meter-3": () => import("./context-meter/demos/context-meter-3"),
   "context-meter/context-meter-4": () => import("./context-meter/demos/context-meter-4"),
+  "copilot-sidebar/copilot-sidebar-1": () => import("./copilot-sidebar/demos/copilot-sidebar-1"),
+  "copilot-sidebar/copilot-sidebar-2": () => import("./copilot-sidebar/demos/copilot-sidebar-2"),
   "dialog/dialog-1": () => import("./dialog/demos/dialog-1"),
   "dialog/dialog-2": () => import("./dialog/demos/dialog-2"),
   "dialog/dialog-3": () => import("./dialog/demos/dialog-3"),
@@ -7376,6 +8883,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "empty-state/empty-state-2": () => import("./empty-state/demos/empty-state-2"),
   "error-state/error-state-1": () => import("./error-state/demos/error-state-1"),
   "error-state/error-state-2": () => import("./error-state/demos/error-state-2"),
+  "evals-dashboard/evals-dashboard-1": () => import("./evals-dashboard/demos/evals-dashboard-1"),
+  "evals-dashboard/evals-dashboard-2": () => import("./evals-dashboard/demos/evals-dashboard-2"),
   "event-card/event-card-1": () => import("./event-card/demos/event-card-1"),
   "event-card/event-card-2": () => import("./event-card/demos/event-card-2"),
   "field/field-1": () => import("./field/demos/field-1"),
@@ -7385,6 +8894,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "generation-card/generation-card-1": () => import("./generation-card/demos/generation-card-1"),
   "generation-card/generation-card-2": () => import("./generation-card/demos/generation-card-2"),
   "generation-card/generation-card-3": () => import("./generation-card/demos/generation-card-3"),
+  "generative-chat/generative-chat-1": () => import("./generative-chat/demos/generative-chat-1"),
+  "generative-chat/generative-chat-2": () => import("./generative-chat/demos/generative-chat-2"),
   "hover-card/hover-card-1": () => import("./hover-card/demos/hover-card-1"),
   "hover-card/hover-card-2": () => import("./hover-card/demos/hover-card-2"),
   "hover-card/hover-card-3": () => import("./hover-card/demos/hover-card-3"),
@@ -7392,6 +8903,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "iconography/iconography-1": () => import("./iconography/demos/iconography-1"),
   "iconography/iconography-2": () => import("./iconography/demos/iconography-2"),
   "iconography/iconography-3": () => import("./iconography/demos/iconography-3"),
+  "image-studio/image-studio-1": () => import("./image-studio/demos/image-studio-1"),
+  "image-studio/image-studio-2": () => import("./image-studio/demos/image-studio-2"),
   "inline-citation/inline-citation-1": () => import("./inline-citation/demos/inline-citation-1"),
   "inline-citation/inline-citation-2": () => import("./inline-citation/demos/inline-citation-2"),
   "input/input-1": () => import("./input/demos/input-1"),
@@ -7415,6 +8928,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "kbd/kbd-2": () => import("./kbd/demos/kbd-2"),
   "kbd/kbd-3": () => import("./kbd/demos/kbd-3"),
   "kbd/kbd-4": () => import("./kbd/demos/kbd-4"),
+  "knowledge-base/knowledge-base-1": () => import("./knowledge-base/demos/knowledge-base-1"),
+  "knowledge-base/knowledge-base-2": () => import("./knowledge-base/demos/knowledge-base-2"),
   "label/label-1": () => import("./label/demos/label-1"),
   "label/label-2": () => import("./label/demos/label-2"),
   "label/label-3": () => import("./label/demos/label-3"),
@@ -7439,6 +8954,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "motion/motion-2": () => import("./motion/demos/motion-2"),
   "motion/motion-3": () => import("./motion/demos/motion-3"),
   "motion/motion-4": () => import("./motion/demos/motion-4"),
+  "multi-agent-chat/multi-agent-chat-1": () => import("./multi-agent-chat/demos/multi-agent-chat-1"),
+  "multi-agent-chat/multi-agent-chat-2": () => import("./multi-agent-chat/demos/multi-agent-chat-2"),
   "native-select/native-select-1": () => import("./native-select/demos/native-select-1"),
   "native-select/native-select-2": () => import("./native-select/demos/native-select-2"),
   "native-select/native-select-3": () => import("./native-select/demos/native-select-3"),
@@ -7449,6 +8966,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "navigation-menu/navigation-menu-4": () => import("./navigation-menu/demos/navigation-menu-4"),
   "number-ticker/number-ticker-1": () => import("./number-ticker/demos/number-ticker-1"),
   "number-ticker/number-ticker-2": () => import("./number-ticker/demos/number-ticker-2"),
+  "onboarding/onboarding-1": () => import("./onboarding/demos/onboarding-1"),
+  "onboarding/onboarding-2": () => import("./onboarding/demos/onboarding-2"),
   "order-status/order-status-1": () => import("./order-status/demos/order-status-1"),
   "order-status/order-status-2": () => import("./order-status/demos/order-status-2"),
   "pagination/pagination-1": () => import("./pagination/demos/pagination-1"),
@@ -7473,6 +8992,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "radio-group/radio-group-4": () => import("./radio-group/demos/radio-group-4"),
   "reasoning/reasoning-1": () => import("./reasoning/demos/reasoning-1"),
   "reasoning/reasoning-2": () => import("./reasoning/demos/reasoning-2"),
+  "research-chat/research-chat-1": () => import("./research-chat/demos/research-chat-1"),
+  "research-chat/research-chat-2": () => import("./research-chat/demos/research-chat-2"),
   "resizable/resizable-1": () => import("./resizable/demos/resizable-1"),
   "resizable/resizable-2": () => import("./resizable/demos/resizable-2"),
   "resizable/resizable-3": () => import("./resizable/demos/resizable-3"),
@@ -7496,6 +9017,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "separator/separator-2": () => import("./separator/demos/separator-2"),
   "separator/separator-3": () => import("./separator/demos/separator-3"),
   "separator/separator-4": () => import("./separator/demos/separator-4"),
+  "shared-conversation/shared-conversation-1": () => import("./shared-conversation/demos/shared-conversation-1"),
+  "shared-conversation/shared-conversation-2": () => import("./shared-conversation/demos/shared-conversation-2"),
   "sheet/sheet-1": () => import("./sheet/demos/sheet-1"),
   "sheet/sheet-2": () => import("./sheet/demos/sheet-2"),
   "sheet/sheet-3": () => import("./sheet/demos/sheet-3"),
@@ -7504,6 +9027,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "sidebar/sidebar-2": () => import("./sidebar/demos/sidebar-2"),
   "sidebar/sidebar-3": () => import("./sidebar/demos/sidebar-3"),
   "sidebar/sidebar-4": () => import("./sidebar/demos/sidebar-4"),
+  "sidebar-chat/sidebar-chat-1": () => import("./sidebar-chat/demos/sidebar-chat-1"),
+  "sidebar-chat/sidebar-chat-2": () => import("./sidebar-chat/demos/sidebar-chat-2"),
   "skeleton/skeleton-1": () => import("./skeleton/demos/skeleton-1"),
   "skeleton/skeleton-2": () => import("./skeleton/demos/skeleton-2"),
   "skeleton/skeleton-3": () => import("./skeleton/demos/skeleton-3"),
@@ -7554,6 +9079,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "textarea/textarea-4": () => import("./textarea/demos/textarea-4"),
   "thread/thread-1": () => import("./thread/demos/thread-1"),
   "thread/thread-2": () => import("./thread/demos/thread-2"),
+  "thread-list/thread-list-1": () => import("./thread-list/demos/thread-list-1"),
+  "thread-list/thread-list-2": () => import("./thread-list/demos/thread-list-2"),
   "toast/toast-1": () => import("./toast/demos/toast-1"),
   "toast/toast-2": () => import("./toast/demos/toast-2"),
   "toast/toast-3": () => import("./toast/demos/toast-3"),
@@ -7582,6 +9109,10 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "typography/typography-1": () => import("./typography/demos/typography-1"),
   "typography/typography-2": () => import("./typography/demos/typography-2"),
   "typography/typography-3": () => import("./typography/demos/typography-3"),
+  "usage-dashboard/usage-dashboard-1": () => import("./usage-dashboard/demos/usage-dashboard-1"),
+  "usage-dashboard/usage-dashboard-2": () => import("./usage-dashboard/demos/usage-dashboard-2"),
+  "voice-assistant/voice-assistant-1": () => import("./voice-assistant/demos/voice-assistant-1"),
+  "voice-assistant/voice-assistant-2": () => import("./voice-assistant/demos/voice-assistant-2"),
   "voice-input/voice-input-1": () => import("./voice-input/demos/voice-input-1"),
   "voice-input/voice-input-2": () => import("./voice-input/demos/voice-input-2"),
   "voice-input/voice-input-3": () => import("./voice-input/demos/voice-input-3"),

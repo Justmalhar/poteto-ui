@@ -14,6 +14,10 @@ import { AnswerView, SearchView } from "@/components/templates/ask-ai-palette-pa
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 const BASE_URL = "https://api.northwind.dev/v1"
 
+// The platform never changes after load; the server renders the Mac label and the client corrects it.
+const subscribeNever = () => () => {}
+const platformShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K")
+
 type AskAiPaletteProps = React.ComponentProps<"div"> & {
   defaultPage?: string
   recentQuestions?: string[]
@@ -30,7 +34,7 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
   const [query, setQuery] = React.useState("")
   const [page, setPage] = React.useState(defaultPage)
   const [recents, setRecents] = React.useState(recentQuestions)
-  const [shortcut, setShortcut] = React.useState("⌘K")
+  const shortcut = React.useSyncExternalStore(subscribeNever, platformShortcut, () => "⌘K")
   const chat = useStreamedChat<Source[]>(docsAnswer)
 
   const lastUser = chat.turns.findLastIndex((turn) => turn.role === "user")
@@ -46,10 +50,6 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
     refocus.current = true
     setOpen(false)
   }
-
-  React.useEffect(() => {
-    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("Ctrl K")
-  }, [])
 
   // Cmd+K belongs to this template only while the pointer or focus is inside it, so the host page keeps its own palette.
   // The capture listener runs before any window listener and stops it.

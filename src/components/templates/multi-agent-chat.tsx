@@ -30,14 +30,12 @@ function MultiAgentChat({
   ...props
 }: MultiAgentChatProps) {
   const run = useAgentRun()
-  const { start } = run
-  const startRef = React.useRef(start)
-  startRef.current = start
+  const startTask = React.useEffectEvent((task: string) => run.start(task))
   const empty = run.runs.length === 0
   const status = run.active?.status
 
   React.useEffect(() => {
-    if (initialTask) startRef.current(initialTask)
+    if (initialTask) startTask(initialTask)
   }, [initialTask])
 
   const composer = (

@@ -48,7 +48,7 @@
       "name": "defaultOpen",
       "type": "boolean",
       "default": "true",
-      "description": "Shows the copilot pane on first render."
+      "description": "Whether the docked pane starts open on wide layouts. Narrow layouts always start with the sheet closed."
     },
     {
       "name": "defaultSelectedId",
