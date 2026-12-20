@@ -12,7 +12,6 @@
     "src/components/dashboard/review-queue-data.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/kbd", "@poteto/textarea"],
   "inspiration": ["AffectUI (concept): Approval inbox", "Superhuman (concept): Keyboard triage"],
   "demos": [
     { "id": "review-queue-1", "title": "Five approvals", "description": "Focus the queue, then press A, E, R or S to decide and U to undo" },

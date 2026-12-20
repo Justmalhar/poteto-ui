@@ -1,6 +1,6 @@
 {
   "name": "question-flow",
-  "title": "Question flow",
+  "title": "Question Flow",
   "description": "Ask one question at a time, answered with a click or a number key",
   "lead": "When an agent needs a decision, it asks inline instead of writing a wall of text. Press 1 to 9 to pick, Enter to continue, or choose Other to type your own.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/question-flow.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/input", "@poteto/kbd"],
   "inspiration": ["boardui (concept): Questionnaire", "bencho:step-player", "assistant-ui Question flow"],
   "demos": [
     {"id": "question-flow-1", "title": "One question", "description": "Pick a database with a click or keys 1 to 4, or type your own under Other"},

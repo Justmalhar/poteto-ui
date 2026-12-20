@@ -12,7 +12,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "bencho:magnet-select"
   ],

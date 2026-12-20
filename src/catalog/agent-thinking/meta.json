@@ -1,6 +1,6 @@
 {
   "name": "agent-thinking",
-  "title": "Agent thinking",
+  "title": "Agent Thinking",
   "description": "Tells people the assistant is working, and for how long",
   "lead": "The status line above the composer while a reply is in progress, with an indicator, a shimmering label and a timer that counts in tenths. With reduced motion everything rests and only the timer keeps counting.",
   "tier": "ai",
@@ -12,7 +12,6 @@
   "dependencies": [
     "motion"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "boardui:application/agent-thinking"
   ],

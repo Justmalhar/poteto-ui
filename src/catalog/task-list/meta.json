@@ -1,6 +1,6 @@
 {
   "name": "task-list",
-  "title": "Task list",
+  "title": "Task List",
   "description": "The agent's plan as a checklist you can reorder, tick and rename",
   "lead": "Before the agent runs, its plan is yours to shape. Drag a step by its grip, tick off what is already done, or click a step to rename it. Lock it once the run starts.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/task-list.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/checkbox", "@poteto/input"],
   "inspiration": ["boardui (concept): Task List", "bencho:todo-tower (MIT, Lorenzo Cabra)"],
   "demos": [
     { "id": "task-list-1", "title": "Edit the plan", "description": "Drag steps by the grip, tick them, click one to rename it. Run plan locks the list" },

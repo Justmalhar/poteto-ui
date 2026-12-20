@@ -1,6 +1,6 @@
 {
   "name": "streaming-text",
-  "title": "Streaming text",
+  "title": "Streaming Text",
   "description": "Replies that appear smoothly as they arrive, without jitter",
   "lead": "Each new chunk fades in while the text already on screen holds still, and a caret blinks until the reply is complete. Screen readers hear the finished message, not every word.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/streaming-text.tsx"],
   "dependencies": [],
-  "registryDependencies": [],
   "inspiration": ["assistant-ui Streaming text", "bencho motion tokens"],
   "demos": [
     {"id": "streaming-text-1", "title": "Streaming reply", "description": "A reply about a database migration arriving a few words at a time"},

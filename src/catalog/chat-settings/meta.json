@@ -14,18 +14,6 @@
     "src/components/templates/chat-settings-account.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": [
-    "@poteto/alert-dialog",
-    "@poteto/button",
-    "@poteto/chat-starter",
-    "@poteto/input",
-    "@poteto/memory-chips",
-    "@poteto/select",
-    "@poteto/slider",
-    "@poteto/switch",
-    "@poteto/textarea",
-    "@poteto/toggle-group"
-  ],
   "inspiration": ["assistant-ui (concept): Settings panel"],
   "demos": [
     {

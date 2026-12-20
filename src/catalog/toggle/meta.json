@@ -13,7 +13,6 @@
     "@base-ui/react",
     "class-variance-authority"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "bencho:liq-toggle"
   ],

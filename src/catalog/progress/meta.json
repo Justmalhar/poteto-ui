@@ -13,7 +13,6 @@
     "@base-ui/react",
     "cn"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "boardui:base/progress",
     "bencho:context-meter"

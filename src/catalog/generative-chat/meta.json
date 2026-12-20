@@ -14,25 +14,6 @@
     "src/components/templates/use-generative-chat.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/agent-thinking",
-    "@poteto/answer-card",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/empty-state",
-    "@poteto/event-card",
-    "@poteto/message",
-    "@poteto/message-actions",
-    "@poteto/order-status",
-    "@poteto/place-card",
-    "@poteto/stock-card",
-    "@poteto/streaming-text",
-    "@poteto/suggestions",
-    "@poteto/table-answer",
-    "@poteto/thread",
-    "@poteto/tool-call",
-    "@poteto/weather-card"
-  ],
   "inspiration": ["boardui (concept): Weather Chat, Stocks Chat"],
   "demos": [
     {

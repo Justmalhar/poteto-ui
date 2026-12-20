@@ -13,9 +13,6 @@
     "motion",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/button"
-  ],
   "inspiration": [
     "boardui:application/agent-chat (agent-composer)",
     "boardui (concept): Composer"

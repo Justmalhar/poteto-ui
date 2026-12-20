@@ -1,6 +1,6 @@
 {
   "name": "empty-state",
-  "title": "Empty state",
+  "title": "Empty State",
   "description": "Greets people on a new chat and gets them typing",
   "lead": "The first screen of a new chat, with a large greeting, one line of guidance, the composer and a few suggestions. No illustrations, so the composer is the thing to look at.",
   "tier": "ai",
@@ -11,10 +11,6 @@
   ],
   "dependencies": [
     "motion"
-  ],
-  "registryDependencies": [
-    "@poteto/composer",
-    "@poteto/suggestions"
   ],
   "inspiration": [
     "boardui (concept): Empty state",

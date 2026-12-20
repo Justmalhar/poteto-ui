@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/model-router.tsx"],
   "dependencies": ["motion"],
-  "registryDependencies": ["@poteto/slider", "@poteto/toggle-group", "@poteto/number-ticker"],
   "inspiration": ["LLM gateway routing consoles", "bencho:stacked-bars"],
   "demos": [
     {"id": "model-router-1", "title": "Three model presets", "description": "Switch between Cost, Balanced and Quality; the bar folds and both figures roll"},

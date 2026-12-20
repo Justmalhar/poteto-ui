@@ -12,24 +12,6 @@
     "src/components/dashboard/model-analytics-data.ts"
   ],
   "dependencies": ["lucide-react", "recharts", "motion"],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/date-range-picker",
-    "@poteto/empty",
-    "@poteto/sheet",
-    "@poteto/dashboard-shell",
-    "@poteto/dashboard-sidebar",
-    "@poteto/dashboard-panel",
-    "@poteto/filter-bar",
-    "@poteto/metric-tabs",
-    "@poteto/model-usage",
-    "@poteto/latency-range",
-    "@poteto/token-budget",
-    "@poteto/change-summary",
-    "@poteto/breakdown-chart",
-    "@poteto/cost-waterfall",
-    "@poteto/data-table"
-  ],
   "inspiration": [
     "Langfuse (concept): Model usage and cost",
     "Helicone (concept): Request analytics"

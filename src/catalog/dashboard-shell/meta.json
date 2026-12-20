@@ -13,14 +13,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/breadcrumb",
-    "@poteto/button",
-    "@poteto/sheet",
-    "@poteto/stat-card",
-    "@poteto/dashboard-sidebar",
-    "@poteto/dashboard-panel"
-  ],
   "inspiration": [
     "AffectUI (concept): Dashboard layouts",
     "Linear (concept): Inset app frame"

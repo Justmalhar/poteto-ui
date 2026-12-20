@@ -13,25 +13,6 @@
     "src/components/templates/use-scripted-chat.tsx"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/thread-list",
-    "@poteto/button",
-    "@poteto/sheet",
-    "@poteto/composer",
-    "@poteto/composer-panel",
-    "@poteto/empty-state",
-    "@poteto/model-picker",
-    "@poteto/thread",
-    "@poteto/agent-thinking",
-    "@poteto/attachments",
-    "@poteto/branch-switcher",
-    "@poteto/inline-citation",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/message-actions",
-    "@poteto/stopped-run",
-    "@poteto/streaming-text"
-  ],
   "inspiration": ["assistant-ui (concept): Thread list sidebar", "assistant-ui (concept): Mobile composer"],
   "demos": [
     {

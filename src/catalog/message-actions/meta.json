@@ -1,6 +1,6 @@
 {
   "name": "message-actions",
-  "title": "Message actions",
+  "title": "Message Actions",
   "description": "Copy, regenerate and rate a reply from a quiet row under it",
   "lead": "The row under an assistant reply, revealed on hover or focus and always visible on touch. Copy confirms with a check, and a like lands with a small burst.",
   "tier": "ai",
@@ -12,9 +12,6 @@
   "dependencies": [
     "motion",
     "lucide-react"
-  ],
-  "registryDependencies": [
-    "@poteto/message"
   ],
   "inspiration": [
     "bencho:like",

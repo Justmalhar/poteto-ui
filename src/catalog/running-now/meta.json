@@ -11,7 +11,6 @@
     "src/components/dashboard/running-now-data.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/button", "@poteto/popover", "@poteto/progress", "@poteto/spinner"],
   "inspiration": ["AffectUI (concept): Background jobs", "macOS (concept): Download progress in the toolbar"],
   "demos": [
     { "id": "running-now-1", "title": "In a header", "description": "Tasks tick up and finish, the pill morphs to done, and the list pauses or cancels" },

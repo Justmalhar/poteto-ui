@@ -1,6 +1,6 @@
 {
   "name": "run-activity",
-  "title": "Run activity",
+  "title": "Run Activity",
   "description": "Everything an agent did on the way to its answer, in one fold",
   "lead": "Notes and tool calls stream in while the agent works, then fold to a single line like Worked for 42s, 5 tool calls. The answer always stays in view below.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/run-activity.tsx", "src/components/ui/trace.tsx"],
   "dependencies": ["@base-ui/react", "motion", "lucide-react"],
-  "registryDependencies": ["@poteto/collapsible", "@poteto/spinner", "@poteto/tool-call"],
   "inspiration": ["assistant-ui Run activity", "shadcn Trace"],
   "demos": [
     {"id": "run-activity-1", "title": "Live, then folded", "description": "Calls spin and check off as they stream in, then fold away when the answer lands"},

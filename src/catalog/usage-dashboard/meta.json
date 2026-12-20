@@ -17,21 +17,6 @@
     "lucide-react",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/chart",
-    "@poteto/dashboard-panel",
-    "@poteto/dashboard-shell",
-    "@poteto/dashboard-sidebar",
-    "@poteto/dialog",
-    "@poteto/input",
-    "@poteto/input-group",
-    "@poteto/label",
-    "@poteto/stat-card",
-    "@poteto/table",
-    "@poteto/toggle-group"
-  ],
   "inspiration": [
     "watermelon (concept): Dashboards",
     "OpenAI platform (concept): Usage page"

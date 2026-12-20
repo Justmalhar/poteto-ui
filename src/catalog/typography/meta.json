@@ -10,7 +10,6 @@
     "src/app/globals.css"
   ],
   "dependencies": [],
-  "registryDependencies": [],
   "inspiration": [
     "bencho type measurements",
     "boardui:foundations/typography"

@@ -1,6 +1,6 @@
 {
   "name": "agent-limits",
-  "title": "Agent limits",
+  "title": "Agent Limits",
   "description": "Shows how much of a plan is left and when it resets",
   "lead": "A usage card with a bar for each limit that turns amber near the edge and red when it runs out. When a limit is hit mid-conversation, a notice takes the reply's place with a live reset countdown.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/agent-limits.tsx"],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/progress"],
   "inspiration": ["boardui (concept): Agent Limits"],
   "demos": [
     { "id": "agent-limits-1", "title": "Usage card", "description": "Messages well inside the limit, tokens past 80 percent in amber, a reset countdown and Upgrade" },

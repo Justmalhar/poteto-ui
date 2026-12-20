@@ -15,12 +15,6 @@
     "motion",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/chart",
-    "@poteto/select",
-    "@poteto/table",
-    "@poteto/toggle-group"
-  ],
   "inspiration": [
     "affectui (concept): stacked usage charts",
     "OpenAI platform (concept): usage by model"

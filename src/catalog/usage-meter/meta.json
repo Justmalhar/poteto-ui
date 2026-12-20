@@ -10,7 +10,6 @@
     "src/components/dashboard/usage-meter.tsx"
   ],
   "dependencies": ["motion"],
-  "registryDependencies": ["@poteto/badge", "@poteto/number-ticker", "@poteto/stat-card"],
   "inspiration": ["AffectUI (concept): usage meter", "OpenAI platform (concept): billing limits"],
   "demos": [
     { "id": "usage-meter-1", "title": "Monthly spend", "description": "Four kinds of spend well under a monthly budget" },

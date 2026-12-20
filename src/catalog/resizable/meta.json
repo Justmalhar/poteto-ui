@@ -12,7 +12,6 @@
   "dependencies": [
     "react-resizable-panels"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "shadcn Resizable",
     "ChatGPT canvas split view"

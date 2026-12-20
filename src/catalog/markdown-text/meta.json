@@ -1,6 +1,6 @@
 {
   "name": "markdown-text",
-  "title": "Markdown text",
+  "title": "Markdown Text",
   "description": "Renders assistant markdown cleanly, even halfway through a stream",
   "lead": "A small renderer for the markdown models actually write, from lists and tables to fenced code. It reparses every chunk, so an unclosed fence shows as an open code block, never raw backticks.",
   "tier": "ai",
@@ -10,10 +10,6 @@
     "src/components/ai/markdown-text.tsx"
   ],
   "dependencies": [],
-  "registryDependencies": [
-    "@poteto/code-block",
-    "@poteto/streaming-text"
-  ],
   "inspiration": [
     "assistant-ui Markdown text"
   ],

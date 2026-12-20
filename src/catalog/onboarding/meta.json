@@ -14,18 +14,6 @@
     "src/components/templates/onboarding-ready.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": [
-    "@poteto/agent-thinking",
-    "@poteto/button",
-    "@poteto/chat-starter",
-    "@poteto/composer",
-    "@poteto/empty-state",
-    "@poteto/message",
-    "@poteto/streaming-text",
-    "@poteto/suggestions",
-    "@poteto/thread",
-    "@poteto/toggle"
-  ],
   "inspiration": ["assistant-ui (concept): Onboarding"],
   "demos": [
     {

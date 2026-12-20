@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/suggestions.tsx"],
   "dependencies": ["motion"],
-  "registryDependencies": ["@poteto/button"],
   "inspiration": ["boardui (concept): Suggestions", "assistant-ui (concept): Suggestions"],
   "demos": [
     {"id": "suggestions-1", "title": "Starter prompts", "description": "Four starting points; picking one sends it"},

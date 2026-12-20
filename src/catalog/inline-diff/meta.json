@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/inline-diff.tsx"],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/kbd"],
   "inspiration": ["Google Docs suggestion mode", "Cursor inline edits"],
   "demos": [
     {"id": "inline-diff-1", "title": "Review a rewrite", "description": "Tab through each change and press Y or N; the resulting text updates below"},

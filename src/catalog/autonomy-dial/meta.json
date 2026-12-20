@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/autonomy-dial.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/toggle"],
   "inspiration": ["Coding agent approval modes", "bencho:magnet-select"],
   "demos": [
     {"id": "autonomy-dial-1", "title": "Agent settings", "description": "Auto edit with four always ask actions, two of them locked"},

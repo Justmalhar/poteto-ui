@@ -11,15 +11,6 @@
     "src/components/dashboard/dashboard-sidebar-data.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/avatar",
-    "@poteto/button",
-    "@poteto/dropdown-menu",
-    "@poteto/kbd",
-    "@poteto/switch",
-    "@poteto/tooltip",
-    "@poteto/dashboard-shell"
-  ],
   "inspiration": ["AffectUI (concept): Dashboard sidebar", "Vercel (concept): Team switcher"],
   "demos": [
     {

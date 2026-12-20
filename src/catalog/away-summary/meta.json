@@ -11,7 +11,6 @@
     "src/components/dashboard/away-summary-data.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/button"],
   "inspiration": ["AffectUI (concept): Away digest", "Slack (concept): Catch up"],
   "demos": [
     { "id": "away-summary-1", "title": "On a dashboard", "description": "Three groups side by side; actions clear items and Dismiss folds the card away" },

@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ui/tree-view.tsx"],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/spinner"],
   "inspiration": ["WAI-ARIA APG (concept): Tree view pattern", "VS Code (concept): explorer tree"],
   "demos": [
     { "id": "tree-view-1", "title": "File tree", "description": "Folders and files with git badges, opened to the file being edited" },

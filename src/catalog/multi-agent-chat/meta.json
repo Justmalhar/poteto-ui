@@ -14,23 +14,6 @@
     "src/components/templates/multi-agent-chat-thread.tsx"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/agent-plan",
-    "@poteto/agent-roster",
-    "@poteto/agent-thinking",
-    "@poteto/avatar",
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/empty-state",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/progress",
-    "@poteto/stopped-run",
-    "@poteto/suggestions",
-    "@poteto/thread",
-    "@poteto/tool-call"
-  ],
   "inspiration": ["boardui (concept): Multi-agent Chat"],
   "demos": [
     {

@@ -1,6 +1,6 @@
 {
   "name": "generation-card",
-  "title": "Generation card",
+  "title": "Generation Card",
   "description": "An image that forms in front of you, coarse shapes first",
   "lead": "A placeholder for image generation. Press Generate and the picture resolves the way a model makes it, big shapes first and fine grain last, with a glass percent pill counting up in the corner.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/generation-card.tsx"],
   "dependencies": ["motion"],
-  "registryDependencies": ["@poteto/button"],
   "inspiration": ["bencho:generate (MIT, Lorenzo Cabra)", "boardui (concept): AI Image Generation"],
   "demos": [
     { "id": "generation-card-1", "title": "Press Generate", "description": "The pill shrinks away and the image forms over five seconds. Hover the result to make it again" },

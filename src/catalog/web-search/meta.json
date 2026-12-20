@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/web-search.tsx"],
   "dependencies": ["@base-ui/react", "lucide-react"],
-  "registryDependencies": ["@poteto/sources"],
   "inspiration": ["boardui (concept): Web Search", "assistant-ui Web search"],
   "demos": [
     {"id": "web-search-1", "title": "Live search", "description": "Three searches stream in with their results, then fold to a summary"},

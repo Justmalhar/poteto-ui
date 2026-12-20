@@ -15,14 +15,6 @@
     "lucide-react",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/empty",
-    "@poteto/kbd",
-    "@poteto/spinner",
-    "@poteto/toggle-group"
-  ],
   "inspiration": [
     "AffectUI (concept): Agent inbox",
     "Superhuman (concept): j and k triage"

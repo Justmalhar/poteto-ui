@@ -12,14 +12,6 @@
     "src/components/templates/thread-list-data.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/avatar",
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/dropdown-menu",
-    "@poteto/sidebar",
-    "@poteto/toast"
-  ],
   "inspiration": ["assistant-ui (concept): Thread list sidebar"],
   "demos": [
     {

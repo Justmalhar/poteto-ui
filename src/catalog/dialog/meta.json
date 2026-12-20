@@ -13,9 +13,6 @@
     "@base-ui/react",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/button"
-  ],
   "inspiration": [
     "shadcn Dialog",
     "Watermelon Dialog"

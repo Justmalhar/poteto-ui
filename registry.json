@@ -423,6 +423,10 @@
         {
           "path": "src/components/templates/agent-builder-preview.tsx",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -484,7 +488,7 @@
     {
       "name": "agent-limits",
       "type": "registry:component",
-      "title": "Agent limits",
+      "title": "Agent Limits",
       "description": "Shows how much of a plan is left and when it resets",
       "dependencies": [
         "lucide-react"
@@ -505,7 +509,7 @@
     {
       "name": "agent-plan",
       "type": "registry:component",
-      "title": "Agent plan",
+      "title": "Agent Plan",
       "description": "Shows each step of a running agent as it starts, finishes or fails",
       "dependencies": [
         "motion",
@@ -597,7 +601,7 @@
     {
       "name": "agent-thinking",
       "type": "registry:component",
-      "title": "Agent thinking",
+      "title": "Agent Thinking",
       "description": "Tells people the assistant is working, and for how long",
       "dependencies": [
         "motion"
@@ -678,6 +682,10 @@
         },
         {
           "path": "src/components/templates/workspace-panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
           "type": "registry:block"
         }
       ]
@@ -785,6 +793,10 @@
         {
           "path": "src/components/templates/assistant-modal-chat.ts",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -848,6 +860,14 @@
         },
         {
           "path": "src/components/templates/assistant-modal-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -964,7 +984,7 @@
     {
       "name": "branch-switcher",
       "type": "registry:component",
-      "title": "Branch switcher",
+      "title": "Branch Switcher",
       "description": "Steps between the regenerated or edited versions of a reply",
       "dependencies": [
         "lucide-react"
@@ -1145,6 +1165,14 @@
         {
           "path": "src/components/templates/use-canvas-chat.ts",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -1318,6 +1346,10 @@
         {
           "path": "src/components/templates/use-scripted-chat.tsx",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -1342,7 +1374,7 @@
     {
       "name": "code-block",
       "type": "registry:component",
-      "title": "Code block",
+      "title": "Code Block",
       "description": "Highlighted code that streams in cleanly and copies in one press",
       "dependencies": [
         "shiki",
@@ -1438,6 +1470,10 @@
         },
         {
           "path": "src/components/templates/coding-agent-panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -1553,7 +1589,7 @@
     {
       "name": "composer-loader",
       "type": "registry:component",
-      "title": "Composer loader",
+      "title": "Composer Loader",
       "description": "A light that circles the composer's rim while the agent works",
       "dependencies": [
         "motion"
@@ -1571,7 +1607,7 @@
     {
       "name": "composer-panel",
       "type": "registry:component",
-      "title": "Composer panel",
+      "title": "Composer Panel",
       "description": "Branch, project, mode and context in a quiet row under the composer",
       "dependencies": [
         "lucide-react"
@@ -1612,7 +1648,7 @@
     {
       "name": "context-meter",
       "type": "registry:component",
-      "title": "Context meter",
+      "title": "Context Meter",
       "description": "Shows what fills the context window and frees room with Compact",
       "dependencies": [
         "motion"
@@ -1669,6 +1705,14 @@
         },
         {
           "path": "src/components/templates/assistant-modal-chat.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -1897,7 +1941,7 @@
     {
       "name": "edit-message",
       "type": "registry:component",
-      "title": "Edit message",
+      "title": "Edit Message",
       "description": "Edits a sent message in place without losing the original",
       "dependencies": [
         "lucide-react"
@@ -1936,7 +1980,7 @@
     {
       "name": "empty-state",
       "type": "registry:component",
-      "title": "Empty state",
+      "title": "Empty State",
       "description": "Greets people on a new chat and gets them typing",
       "dependencies": [
         "motion"
@@ -1956,7 +2000,7 @@
     {
       "name": "error-state",
       "type": "registry:component",
-      "title": "Error state",
+      "title": "Error State",
       "description": "Explains why a reply failed and offers a way to try again",
       "dependencies": [
         "lucide-react"
@@ -2093,7 +2137,7 @@
     {
       "name": "generation-card",
       "type": "registry:component",
-      "title": "Generation card",
+      "title": "Generation Card",
       "description": "An image that forms in front of you, coarse shapes first",
       "dependencies": [
         "motion"
@@ -2157,6 +2201,10 @@
         },
         {
           "path": "src/components/templates/use-generative-chat.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -2475,7 +2523,7 @@
     {
       "name": "markdown-text",
       "type": "registry:component",
-      "title": "Markdown text",
+      "title": "Markdown Text",
       "description": "Renders assistant markdown cleanly, even halfway through a stream",
       "dependencies": [],
       "registryDependencies": [
@@ -2560,7 +2608,7 @@
     {
       "name": "message-actions",
       "type": "registry:component",
-      "title": "Message actions",
+      "title": "Message Actions",
       "description": "Copy, regenerate and rate a reply from a quiet row under it",
       "dependencies": [
         "motion",
@@ -2720,7 +2768,7 @@
     {
       "name": "model-picker",
       "type": "registry:component",
-      "title": "Model picker",
+      "title": "Model Picker",
       "description": "Chooses which model answers next, and how hard it thinks",
       "dependencies": [
         "motion",
@@ -2831,6 +2879,10 @@
         },
         {
           "path": "src/components/templates/multi-agent-chat-thread.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -3056,7 +3108,7 @@
     {
       "name": "question-flow",
       "type": "registry:component",
-      "title": "Question flow",
+      "title": "Question Flow",
       "description": "Ask one question at a time, answered with a click or a number key",
       "dependencies": [
         "motion",
@@ -3158,6 +3210,10 @@
         {
           "path": "src/components/templates/use-research-chat.ts",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -3234,7 +3290,7 @@
     {
       "name": "run-activity",
       "type": "registry:component",
-      "title": "Run activity",
+      "title": "Run Activity",
       "description": "Everything an agent did on the way to its answer, in one fold",
       "dependencies": [
         "@base-ui/react",
@@ -3288,7 +3344,7 @@
     {
       "name": "scroll-anchor",
       "type": "registry:component",
-      "title": "Scroll anchor",
+      "title": "Scroll Anchor",
       "description": "A floating button that takes you back to the latest message",
       "dependencies": [
         "motion",
@@ -3410,6 +3466,10 @@
         {
           "path": "src/components/templates/use-scripted-chat.tsx",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -3508,6 +3568,10 @@
         },
         {
           "path": "src/components/templates/use-scripted-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
       ]
@@ -3642,7 +3706,7 @@
     {
       "name": "stopped-run",
       "type": "registry:component",
-      "title": "Stopped run",
+      "title": "Stopped Run",
       "description": "Keep a stopped answer and pick up right where it left off",
       "dependencies": [
         "lucide-react",
@@ -3667,7 +3731,7 @@
     {
       "name": "streaming-text",
       "type": "registry:component",
-      "title": "Streaming text",
+      "title": "Streaming Text",
       "description": "Replies that appear smoothly as they arrive, without jitter",
       "dependencies": [],
       "registryDependencies": [
@@ -3814,7 +3878,7 @@
     {
       "name": "task-list",
       "type": "registry:component",
-      "title": "Task list",
+      "title": "Task List",
       "description": "The agent's plan as a checklist you can reorder, tick and rename",
       "dependencies": [
         "motion",
@@ -3835,7 +3899,7 @@
     {
       "name": "terminal-block",
       "type": "registry:component",
-      "title": "Terminal block",
+      "title": "Terminal Block",
       "description": "Watch a command run live and see exactly how it ended",
       "dependencies": [
         "motion",
@@ -4017,7 +4081,7 @@
     {
       "name": "tool-approval",
       "type": "registry:component",
-      "title": "Tool approval",
+      "title": "Tool Approval",
       "description": "Ask before an agent does something it cannot take back",
       "dependencies": [
         "motion",
@@ -4039,7 +4103,7 @@
     {
       "name": "tool-call",
       "type": "registry:component",
-      "title": "Tool call",
+      "title": "Tool Call",
       "description": "Show each tool an agent calls, from running to done or failed",
       "dependencies": [
         "@base-ui/react",
@@ -4063,7 +4127,7 @@
     {
       "name": "tool-failure",
       "type": "registry:component",
-      "title": "Tool failure",
+      "title": "Tool Failure",
       "description": "Retry one failed call without restarting the whole turn",
       "dependencies": [
         "lucide-react"
@@ -4181,7 +4245,7 @@
     {
       "name": "typing-indicator",
       "type": "registry:component",
-      "title": "Typing indicator",
+      "title": "Typing Indicator",
       "description": "Show that a reply is on its way before the first word",
       "dependencies": [
         "motion"
@@ -4311,7 +4375,7 @@
     {
       "name": "voice-input",
       "type": "registry:component",
-      "title": "Voice input",
+      "title": "Voice Input",
       "description": "Hold to record, slide left to cancel, let go to keep the clip",
       "dependencies": [
         "motion",

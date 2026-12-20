@@ -18,7 +18,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "lucide-react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn Accordion",
       "ChatGPT memory manager"
@@ -68,7 +67,8 @@ export const catalog: CatalogMeta[] = [
         "type": "any[]",
         "description": "On Accordion. Open rows when controlled; pair with onValueChange."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "activity-feed",
@@ -85,13 +85,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/dashboard-panel",
-      "@poteto/tabs"
     ],
     "inspiration": [
       "AffectUI (concept): Activity feed",
@@ -148,6 +141,13 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardPanelProps, \"title\">",
         "description": "Spread onto the panel."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/tabs"
     ]
   },
   {
@@ -235,33 +235,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/agent-builder.tsx",
       "src/components/templates/agent-builder-data.ts",
       "src/components/templates/agent-builder-form.tsx",
-      "src/components/templates/agent-builder-preview.tsx"
+      "src/components/templates/agent-builder-preview.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/alert-dialog",
-      "@poteto/attachments",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/chat-starter",
-      "@poteto/composer",
-      "@poteto/field",
-      "@poteto/input",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/radio-group",
-      "@poteto/select",
-      "@poteto/stopped-run",
-      "@poteto/suggestions",
-      "@poteto/switch",
-      "@poteto/tabs",
-      "@poteto/textarea",
-      "@poteto/thread",
-      "@poteto/toast",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "boardui (concept): Agent Creator"
@@ -290,6 +268,29 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/alert-dialog",
+      "@poteto/attachments",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/radio-group",
+      "@poteto/select",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/switch",
+      "@poteto/tabs",
+      "@poteto/textarea",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -308,14 +309,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/empty",
-      "@poteto/kbd",
-      "@poteto/spinner",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "AffectUI (concept): Agent inbox",
@@ -371,6 +364,14 @@ export const catalog: CatalogMeta[] = [
         "type": "\"done\" | \"running\"",
         "description": "Where an approved item goes: Done (default), or back to Running when the agent resumes after approval."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/kbd",
+      "@poteto/spinner",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -386,10 +387,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/dashboard/agent-lanes-data.ts"
     ],
     "dependencies": [],
-    "registryDependencies": [
-      "@poteto/dashboard-panel",
-      "@poteto/tooltip"
-    ],
     "inspiration": [
       "AffectUI (concept): Agent swimlanes",
       "Chrome DevTools (concept): Performance tracks"
@@ -456,11 +453,15 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardPanelProps, \"title\">",
         "description": "Spread onto the panel."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel",
+      "@poteto/tooltip"
     ]
   },
   {
     "name": "agent-limits",
-    "title": "Agent limits",
+    "title": "Agent Limits",
     "description": "Shows how much of a plan is left and when it resets",
     "lead": "A usage card with a bar for each limit that turns amber near the edge and red when it runs out. When a limit is hit mid-conversation, a notice takes the reply's place with a live reset countdown.",
     "tier": "ai",
@@ -471,11 +472,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/progress"
     ],
     "inspiration": [
       "boardui (concept): Agent Limits"
@@ -567,11 +563,16 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Shows a 28px Upgrade pill at the right."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/progress"
     ]
   },
   {
     "name": "agent-plan",
-    "title": "Agent plan",
+    "title": "Agent Plan",
     "description": "Shows each step of a running agent as it starts, finishes or fails",
     "lead": "The plan a running agent is working through, one row per step with a status glyph and its elapsed time. The active step shimmers, and the bar under Step 3 of 7 fills as steps finish.",
     "tier": "ai",
@@ -583,11 +584,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/progress",
-      "@poteto/spinner",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "boardui (concept): Agent Progress",
@@ -624,6 +620,11 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/progress",
+      "@poteto/spinner",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -639,10 +640,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-plan",
-      "@poteto/avatar"
     ],
     "inspiration": [
       "boardui (concept): Multi-agent Chat"
@@ -692,6 +689,10 @@ export const catalog: CatalogMeta[] = [
         "type": "AgentPresence",
         "description": "The glyph alone, for your own rows."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-plan",
+      "@poteto/avatar"
     ]
   },
   {
@@ -712,23 +713,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/data-table",
-      "@poteto/error-state",
-      "@poteto/input-group",
-      "@poteto/select",
-      "@poteto/sheet",
-      "@poteto/spinner",
-      "@poteto/stat-card",
-      "@poteto/toggle-group",
-      "@poteto/tool-call",
-      "@poteto/trace-waterfall"
     ],
     "inspiration": [
       "watermelon (concept): Dashboards",
@@ -764,11 +748,28 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/data-table",
+      "@poteto/error-state",
+      "@poteto/input-group",
+      "@poteto/select",
+      "@poteto/sheet",
+      "@poteto/spinner",
+      "@poteto/stat-card",
+      "@poteto/toggle-group",
+      "@poteto/tool-call",
+      "@poteto/trace-waterfall"
     ]
   },
   {
     "name": "agent-thinking",
-    "title": "Agent thinking",
+    "title": "Agent Thinking",
     "description": "Tells people the assistant is working, and for how long",
     "lead": "The status line above the composer while a reply is in progress, with an indicator, a shimmering label and a timer that counts in tenths. With reduced motion everything rests and only the timer keeps counting.",
     "tier": "ai",
@@ -780,7 +781,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:application/agent-thinking"
     ],
@@ -827,7 +827,8 @@ export const catalog: CatalogMeta[] = [
         "default": "\"ink\"",
         "description": "Ink for the active step, muted for a quieter waiting state."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "agent-tree",
@@ -844,11 +845,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/dashboard-panel",
-      "@poteto/spinner"
     ],
     "inspiration": [
       "AffectUI (concept): Agent hierarchy",
@@ -894,6 +890,11 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardPanelProps, \"title\">",
         "description": "Spread onto the panel."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/spinner"
     ]
   },
   {
@@ -907,27 +908,12 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/templates/agent-workspace.tsx",
       "src/components/templates/workspace-history.tsx",
-      "src/components/templates/workspace-panel.tsx"
+      "src/components/templates/workspace-panel.tsx",
+      "src/components/templates/use-narrow.ts"
     ],
     "dependencies": [
       "lucide-react",
       "react-resizable-panels"
-    ],
-    "registryDependencies": [
-      "@poteto/attachments",
-      "@poteto/button",
-      "@poteto/chat-starter",
-      "@poteto/code-block",
-      "@poteto/composer-panel",
-      "@poteto/drawer",
-      "@poteto/empty-state",
-      "@poteto/resizable",
-      "@poteto/sheet",
-      "@poteto/sidebar",
-      "@poteto/tabs",
-      "@poteto/thread",
-      "@poteto/toast",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "boardui (concept): AI Chat",
@@ -952,6 +938,22 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/attachments",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/code-block",
+      "@poteto/composer-panel",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/resizable",
+      "@poteto/sheet",
+      "@poteto/sidebar",
+      "@poteto/tabs",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -969,7 +971,6 @@ export const catalog: CatalogMeta[] = [
       "class-variance-authority",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:base/notification"
     ],
@@ -1007,7 +1008,8 @@ export const catalog: CatalogMeta[] = [
         "type": "component",
         "description": "Pins buttons to the right edge, vertically centered."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "alert-dialog",
@@ -1022,9 +1024,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn Alert Dialog",
@@ -1064,7 +1063,15 @@ export const catalog: CatalogMeta[] = [
         "type": "Button variant",
         "default": "\"secondary\"",
         "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."
+      },
+      {
+        "name": "container",
+        "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+        "description": "AlertDialogContent only. Portals into this element so the dialog covers it instead of the viewport, as a template inside a page does. The element must be relative."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -1080,10 +1087,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "assistant-ui generative UI examples",
@@ -1165,6 +1168,10 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "On AnswerCardDelta: draws the change as a tinted pill."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -1181,22 +1188,12 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/ask-ai-palette-host.tsx",
       "src/components/templates/ask-ai-palette-chat.tsx",
       "src/components/templates/ask-ai-palette-data.ts",
-      "src/components/templates/assistant-modal-chat.ts"
+      "src/components/templates/assistant-modal-chat.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/command",
-      "@poteto/composer",
-      "@poteto/kbd",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/sources",
-      "@poteto/thread"
     ],
     "inspiration": [
       "assistant-ui (concept): Assistant modal",
@@ -1232,6 +1229,17 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height. Cmd K or Ctrl K opens the palette while it is hovered or focused."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/command",
+      "@poteto/composer",
+      "@poteto/kbd",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/sources",
+      "@poteto/thread"
     ]
   },
   {
@@ -1248,7 +1256,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn aspect-ratio"
     ],
@@ -1280,7 +1287,8 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "description": "Width divided by height, such as 16 / 9."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "assistant-modal",
@@ -1295,24 +1303,13 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/assistant-modal-window.tsx",
       "src/components/templates/assistant-modal-host.tsx",
       "src/components/templates/assistant-modal-chat.ts",
-      "src/components/templates/assistant-modal-data.ts"
+      "src/components/templates/assistant-modal-data.ts",
+      "src/components/templates/use-narrow.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/dropdown-menu",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/suggestions",
-      "@poteto/table",
-      "@poteto/thread",
-      "@poteto/typing-indicator"
     ],
     "inspiration": [
       "assistant-ui (concept): Assistant modal and launcher"
@@ -1347,6 +1344,19 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height and holds the launcher in its corner."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/dropdown-menu",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/suggestions",
+      "@poteto/table",
+      "@poteto/thread",
+      "@poteto/typing-indicator"
     ]
   },
   {
@@ -1366,9 +1376,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "@base-ui/react",
       "class-variance-authority"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "boardui (concept): Composer Attachments",
@@ -1402,6 +1409,9 @@ export const catalog: CatalogMeta[] = [
         "type": "(id: string) => void",
         "description": "Shows the remove button on every tile."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -1418,9 +1428,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/toggle"
     ],
     "inspiration": [
       "Coding agent approval modes",
@@ -1488,6 +1495,9 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/toggle"
     ]
   },
   {
@@ -1505,7 +1515,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:huddle"
     ],
@@ -1553,7 +1562,8 @@ export const catalog: CatalogMeta[] = [
         "type": "component",
         "description": "A trailing wash circle for the overflow count."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "away-summary",
@@ -1570,9 +1580,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "AffectUI (concept): Away digest",
@@ -1638,6 +1645,9 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"section\">",
         "description": "Spread onto the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -1656,7 +1666,6 @@ export const catalog: CatalogMeta[] = [
       "class-variance-authority",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:base/badges"
     ],
@@ -1699,11 +1708,12 @@ export const catalog: CatalogMeta[] = [
         "type": "ReactElement",
         "description": "Render as another element, such as a link, which gains a hover wash."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "branch-switcher",
-    "title": "Branch switcher",
+    "title": "Branch Switcher",
     "description": "Steps between the regenerated or edited versions of a reply",
     "lead": "Every regenerate or edit forks the conversation. Two chevrons around a 2 / 3 counter step through the versions, and the switcher hides itself when there is only one.",
     "tier": "ai",
@@ -1714,9 +1724,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "boardui:application/agent-chat",
@@ -1750,6 +1757,9 @@ export const catalog: CatalogMeta[] = [
         "type": "(index: number) => void",
         "description": "Called with the next or previous index."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -1767,7 +1777,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "lucide-react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn Breadcrumb",
       "Claude project chat header"
@@ -1806,7 +1815,8 @@ export const catalog: CatalogMeta[] = [
         "default": "<ChevronRightIcon />",
         "description": "On BreadcrumbSeparator. Replaces the chevron, for example with a slash."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "breakdown-chart",
@@ -1824,13 +1834,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/select",
-      "@poteto/table",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "affectui (concept): stacked usage charts",
@@ -1894,6 +1897,13 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/select",
+      "@poteto/table",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -1983,9 +1993,6 @@ export const catalog: CatalogMeta[] = [
       "class-variance-authority",
       "cn"
     ],
-    "registryDependencies": [
-      "@poteto/separator"
-    ],
     "inspiration": [
       "boardui:base/buttons"
     ],
@@ -2033,6 +2040,9 @@ export const catalog: CatalogMeta[] = [
         "type": "component",
         "description": "A wash segment for static text such as a counter or a label."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/separator"
     ]
   },
   {
@@ -2050,9 +2060,6 @@ export const catalog: CatalogMeta[] = [
       "react-day-picker",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn Calendar"
@@ -2135,6 +2142,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"ghost\"",
         "description": "Variant of the previous and next month buttons."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -2151,28 +2161,12 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/canvas-chat-preview.tsx",
       "src/components/templates/canvas-chat-turns.tsx",
       "src/components/templates/canvas-chat-data.ts",
-      "src/components/templates/use-canvas-chat.ts"
+      "src/components/templates/use-canvas-chat.ts",
+      "src/components/templates/use-narrow.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/code-block",
-      "@poteto/composer",
-      "@poteto/drawer",
-      "@poteto/empty-state",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/resizable",
-      "@poteto/select",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "assistant-ui (concept): Canvas split"
@@ -2213,6 +2207,24 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/composer",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/resizable",
+      "@poteto/select",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -2229,7 +2241,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho slabs"
     ],
@@ -2273,7 +2284,8 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px hairline ring. Turn it off for a flat slab on the stage."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "carousel",
@@ -2291,9 +2303,6 @@ export const catalog: CatalogMeta[] = [
       "motion",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho:carousel",
@@ -2338,6 +2347,9 @@ export const catalog: CatalogMeta[] = [
         "type": "(api: CarouselApi) => void",
         "description": "Receives the Embla API for custom dots or counters."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -2354,10 +2366,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/dashboard-panel",
-      "@poteto/stat-card"
     ],
     "inspiration": [
       "AffectUI (concept): metric changes list",
@@ -2397,6 +2405,10 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ReactNode",
         "description": "Controls on the title row."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card"
     ]
   },
   {
@@ -2525,18 +2537,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion"
     ],
-    "registryDependencies": [
-      "@poteto/alert-dialog",
-      "@poteto/button",
-      "@poteto/chat-starter",
-      "@poteto/input",
-      "@poteto/memory-chips",
-      "@poteto/select",
-      "@poteto/slider",
-      "@poteto/switch",
-      "@poteto/textarea",
-      "@poteto/toggle-group"
-    ],
     "inspiration": [
       "assistant-ui (concept): Settings panel"
     ],
@@ -2576,6 +2576,18 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/alert-dialog",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/input",
+      "@poteto/memory-chips",
+      "@poteto/select",
+      "@poteto/slider",
+      "@poteto/switch",
+      "@poteto/textarea",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -2590,30 +2602,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/chat-starter.tsx",
       "src/components/templates/chat-composer.tsx",
       "src/components/templates/chat-turns.tsx",
-      "src/components/templates/use-scripted-chat.tsx"
+      "src/components/templates/use-scripted-chat.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/attachments",
-      "@poteto/branch-switcher",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/composer-panel",
-      "@poteto/empty-state",
-      "@poteto/inline-citation",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/model-picker",
-      "@poteto/sources",
-      "@poteto/stopped-run",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/toast"
     ],
     "inspiration": [
       "boardui:application/agent-chat"
@@ -2660,6 +2653,26 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/branch-switcher",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/composer-panel",
+      "@poteto/empty-state",
+      "@poteto/inline-citation",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/model-picker",
+      "@poteto/sources",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toast"
     ]
   },
   {
@@ -2676,7 +2689,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:checklist",
       "bencho:liq-toggle"
@@ -2737,11 +2749,12 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Fades the box to half and ignores input."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "code-block",
-    "title": "Code block",
+    "title": "Code Block",
     "description": "Highlighted code that streams in cleanly and copies in one press",
     "lead": "Fenced code from an assistant reply, highlighted line by line as it streams so finished lines never flicker. Long lines scroll inside the block, and Copy confirms with a check.",
     "tier": "ai",
@@ -2757,9 +2770,6 @@ export const catalog: CatalogMeta[] = [
       "shiki",
       "lucide-react",
       "class-variance-authority"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho code panes",
@@ -2812,6 +2822,9 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Without a header the copy button floats in the corner on hover."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -2827,9 +2840,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/code-block"
     ],
     "inspiration": [
       "GitHub pull request diffs"
@@ -2913,6 +2923,9 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "description": "On DiffStat. Lines removed."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/code-block"
     ]
   },
   {
@@ -2928,29 +2941,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/coding-agent-data.ts",
       "src/components/templates/coding-agent-run.ts",
       "src/components/templates/coding-agent-session.tsx",
-      "src/components/templates/coding-agent-panel.tsx"
+      "src/components/templates/coding-agent-panel.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/button",
-      "@poteto/code-diff",
-      "@poteto/composer",
-      "@poteto/drawer",
-      "@poteto/empty-state",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/stopped-run",
-      "@poteto/suggestions",
-      "@poteto/tabs",
-      "@poteto/task-list",
-      "@poteto/terminal-block",
-      "@poteto/thread",
-      "@poteto/toast",
-      "@poteto/tool-approval",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "Claude Code (concept): Agent session",
@@ -2992,6 +2987,25 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/code-diff",
+      "@poteto/composer",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/tabs",
+      "@poteto/task-list",
+      "@poteto/terminal-block",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/tool-approval",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -3008,7 +3022,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn Collapsible",
       "Claude thinking disclosure"
@@ -3053,7 +3066,8 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "description": "Open state when controlled; pair with onOpenChange."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "color",
@@ -3067,7 +3081,6 @@ export const catalog: CatalogMeta[] = [
       "src/app/globals.css"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho pane tokens",
       "boardui:foundations/color"
@@ -3093,7 +3106,8 @@ export const catalog: CatalogMeta[] = [
         "title": "Data and status",
         "description": "The five chart hues, their mono ink steps and the four status colors"
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "combobox",
@@ -3110,11 +3124,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/dropdown-menu",
-      "@poteto/input-group"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3166,6 +3175,11 @@ export const catalog: CatalogMeta[] = [
         "type": "RefObject<HTMLElement>",
         "description": "On ComboboxContent. Element the list aligns to, from useComboboxAnchor when using chips."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/input-group"
     ]
   },
   {
@@ -3183,11 +3197,6 @@ export const catalog: CatalogMeta[] = [
       "cmdk",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/dialog",
-      "@poteto/dropdown-menu",
-      "@poteto/kbd"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3254,6 +3263,11 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "On CommandItem. Fades the row and skips it during arrow navigation."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dialog",
+      "@poteto/dropdown-menu",
+      "@poteto/kbd"
     ]
   },
   {
@@ -3270,10 +3284,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/dashboard-panel",
-      "@poteto/stat-card"
     ],
     "inspiration": [
       "AffectUI (concept): animated breakdown",
@@ -3330,6 +3340,10 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Swap the hues for ink strengths."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card"
     ]
   },
   {
@@ -3346,9 +3360,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "boardui:application/agent-chat (agent-composer)",
@@ -3478,11 +3489,14 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "description": "Focuses the field on mount."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
     "name": "composer-loader",
-    "title": "Composer loader",
+    "title": "Composer Loader",
     "description": "A light that circles the composer's rim while the agent works",
     "lead": "A soft band of light travels around the composer while a reply is on its way. It fades in and out with the run, so the composer lights up instead of snapping.",
     "tier": "ai",
@@ -3494,7 +3508,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"
     ],
@@ -3563,11 +3576,12 @@ export const catalog: CatalogMeta[] = [
         "type": "ReactNode",
         "description": "The composer or any rounded surface to wrap."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "composer-panel",
-    "title": "Composer panel",
+    "title": "Composer Panel",
     "description": "Branch, project, mode and context in a quiet row under the composer",
     "lead": "A thin status row that tells you where the next message will land. Chips that open a menu carry a chevron, and the context ring warns before the window runs out.",
     "tier": "ai",
@@ -3578,11 +3592,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/context-meter",
-      "@poteto/dropdown-menu"
     ],
     "inspiration": [
       "boardui (concept): Composer Panel",
@@ -3686,6 +3695,11 @@ export const catalog: CatalogMeta[] = [
         "default": "200",
         "description": "Window size in thousands of tokens."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/context-meter",
+      "@poteto/dropdown-menu"
     ]
   },
   {
@@ -3702,9 +3716,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/dropdown-menu"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3745,11 +3756,14 @@ export const catalog: CatalogMeta[] = [
         "default": "\"default\"",
         "description": "On ContextMenuItem. Destructive turns the row red."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
     ]
   },
   {
     "name": "context-meter",
-    "title": "Context meter",
+    "title": "Context Meter",
     "description": "Shows what fills the context window and frees room with Compact",
     "lead": "A card that splits the context window by kind, as one stacked bar or a field of dots. Point at a kind to isolate it, and press Compact to fold the chat down with a squeeze.",
     "tier": "ai",
@@ -3760,10 +3774,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/tooltip"
     ],
     "inspiration": [
       "bencho:context-meter (MIT, ported)"
@@ -3865,6 +3875,10 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Shows the percentage beside the ring, sharing its button and tooltip."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/tooltip"
     ]
   },
   {
@@ -3880,22 +3894,13 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/copilot-sidebar-pane.tsx",
       "src/components/templates/copilot-sidebar-doc.tsx",
       "src/components/templates/copilot-sidebar-data.ts",
-      "src/components/templates/assistant-modal-chat.ts"
+      "src/components/templates/assistant-modal-chat.ts",
+      "src/components/templates/use-narrow.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/resizable",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/typing-indicator"
     ],
     "inspiration": [
       "assistant-ui (concept): Assistant sidebar"
@@ -3929,6 +3934,17 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/resizable",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/typing-indicator"
     ]
   },
   {
@@ -3946,12 +3962,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/number-ticker",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "affectui (concept): waterfall chart",
@@ -4003,6 +4013,12 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -4068,11 +4084,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/breadcrumb",
-      "@poteto/button",
-      "@poteto/sheet"
     ],
     "inspiration": [
       "AffectUI (concept): Dashboard layouts",
@@ -4148,6 +4159,11 @@ export const catalog: CatalogMeta[] = [
         "type": "() => HTMLDivElement | null",
         "description": "The shell root. Pass it as container to a sheet so it opens inside the frame."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/sheet"
     ]
   },
   {
@@ -4164,15 +4180,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/button",
-      "@poteto/dashboard-shell",
-      "@poteto/dropdown-menu",
-      "@poteto/kbd",
-      "@poteto/switch",
-      "@poteto/tooltip"
     ],
     "inspiration": [
       "AffectUI (concept): Dashboard sidebar",
@@ -4229,8 +4236,8 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "agents",
-        "type": "{ id: string; name: string; status: \"running\" | \"waiting\" | \"idle\" | \"error\"; paused?: boolean }[]",
-        "description": "Pinned agents, each with a status dot and a run switch. Set paused to control the switch; leave it out and the sidebar keeps its own state."
+        "type": "{ id: string; name: string; status: \"running\" | \"waiting\" | \"idle\" | \"error\"; paused?: boolean; defaultPaused?: boolean }[]",
+        "description": "Pinned agents, each with a status dot and a run switch. Set paused to control the switch, or defaultPaused to start it off and let the sidebar keep its own state."
       },
       {
         "name": "onAgentPausedChange",
@@ -4262,6 +4269,15 @@ export const catalog: CatalogMeta[] = [
         "type": "(collapsed: boolean) => void",
         "description": "Called by the fold button and by Cmd+B or Ctrl+B while focus or the pointer is inside."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/dashboard-shell",
+      "@poteto/dropdown-menu",
+      "@poteto/kbd",
+      "@poteto/switch",
+      "@poteto/tooltip"
     ]
   },
   {
@@ -4280,18 +4296,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/checkbox",
-      "@poteto/dropdown-menu",
-      "@poteto/empty",
-      "@poteto/input-group",
-      "@poteto/select",
-      "@poteto/skeleton",
-      "@poteto/table",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "AffectUI (concept): Data tables",
@@ -4413,6 +4417,18 @@ export const catalog: CatalogMeta[] = [
         "type": "(row: T) => void",
         "description": "Called when a row is clicked outside its own controls. Keep a focusable control in the row for keyboard users."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/dropdown-menu",
+      "@poteto/empty",
+      "@poteto/input-group",
+      "@poteto/select",
+      "@poteto/skeleton",
+      "@poteto/table",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -4430,12 +4446,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "react-day-picker"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/calendar",
-      "@poteto/popover",
-      "@poteto/switch"
     ],
     "inspiration": [
       "AffectUI (concept): Date range picker",
@@ -4521,6 +4531,12 @@ export const catalog: CatalogMeta[] = [
         "default": "\"start\"",
         "description": "Popover alignment against the trigger."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/calendar",
+      "@poteto/popover",
+      "@poteto/switch"
     ]
   },
   {
@@ -4537,9 +4553,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn Dialog",
@@ -4589,7 +4602,15 @@ export const catalog: CatalogMeta[] = [
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "description": "On Dialog. Fires when Escape, the scrim or a Close button asks to close."
+      },
+      {
+        "name": "container",
+        "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+        "description": "DialogContent only. Portals into this element so the dialog covers it instead of the viewport, as a template inside a page does. The element must be relative."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -4606,7 +4627,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "vaul",
       "iOS sheets",
@@ -4651,8 +4671,14 @@ export const catalog: CatalogMeta[] = [
         "name": "snapPoints",
         "type": "DrawerSnapPoint[]",
         "description": "On Drawer. Heights the sheet rests at between closed and full."
+      },
+      {
+        "name": "container",
+        "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+        "description": "DrawerContent only. Portals into this element so the drawer covers it instead of the viewport, as a template inside a page does. The element must be relative."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "dropdown-menu",
@@ -4670,9 +4696,6 @@ export const catalog: CatalogMeta[] = [
       "motion",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/kbd"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -4730,11 +4753,14 @@ export const catalog: CatalogMeta[] = [
         "default": "6",
         "description": "On DropdownMenuContent. Gap between trigger and menu in pixels."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/kbd"
     ]
   },
   {
     "name": "edit-message",
-    "title": "Edit message",
+    "title": "Edit Message",
     "description": "Edits a sent message in place without losing the original",
     "lead": "Turns a sent bubble back into a field right in the thread. Saving starts a new branch so the original reply stays one press away, and Escape cancels.",
     "tier": "ai",
@@ -4745,10 +4771,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/textarea"
     ],
     "inspiration": [
       "assistant-ui Edit message"
@@ -4792,6 +4814,10 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Focuses the field with the caret at the end on mount."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/textarea"
     ]
   },
   {
@@ -4806,7 +4832,6 @@ export const catalog: CatalogMeta[] = [
       "src/app/globals.css"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho pane edge",
       "boardui:foundations/elevation"
@@ -4827,7 +4852,8 @@ export const catalog: CatalogMeta[] = [
         "title": "Radius scale",
         "description": "Seven corners from rounded-dot to rounded-full with their common uses"
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "empty",
@@ -4844,7 +4870,6 @@ export const catalog: CatalogMeta[] = [
       "class-variance-authority",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho slabs"
     ],
@@ -4877,11 +4902,12 @@ export const catalog: CatalogMeta[] = [
         "default": "\"default\"",
         "description": "Icon puts a 20px lucide icon in a 40px wash circle."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "empty-state",
-    "title": "Empty state",
+    "title": "Empty State",
     "description": "Greets people on a new chat and gets them typing",
     "lead": "The first screen of a new chat, with a large greeting, one line of guidance, the composer and a few suggestions. No illustrations, so the composer is the thing to look at.",
     "tier": "ai",
@@ -4892,10 +4918,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/composer",
-      "@poteto/suggestions"
     ],
     "inspiration": [
       "boardui (concept): Empty state",
@@ -4940,11 +4962,15 @@ export const catalog: CatalogMeta[] = [
         "type": "ReactNode",
         "description": "Replaces the default composer."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/composer",
+      "@poteto/suggestions"
     ]
   },
   {
     "name": "error-state",
-    "title": "Error state",
+    "title": "Error State",
     "description": "Explains why a reply failed and offers a way to try again",
     "lead": "Sits where the reply would have been, with a plain reason and a Retry pill. Rate limits count down before Retry unlocks, and the card is never filled red.",
     "tier": "ai",
@@ -4955,10 +4981,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-limits",
-      "@poteto/button"
     ],
     "inspiration": [
       "assistant-ui Error state"
@@ -5003,6 +5025,10 @@ export const catalog: CatalogMeta[] = [
         "default": "\"Retry\"",
         "description": "Label of the pill."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-limits",
+      "@poteto/button"
     ]
   },
   {
@@ -5023,20 +5049,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/input-group",
-      "@poteto/progress",
-      "@poteto/spinner",
-      "@poteto/stat-card",
-      "@poteto/table",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "watermelon (concept): Dashboards",
@@ -5072,6 +5084,20 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/input-group",
+      "@poteto/progress",
+      "@poteto/spinner",
+      "@poteto/stat-card",
+      "@poteto/table",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -5088,12 +5114,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "date-fns",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/avatar",
-      "@poteto/input",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "Poteto",
@@ -5175,6 +5195,12 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/avatar",
+      "@poteto/input",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -5190,10 +5216,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "class-variance-authority"
-    ],
-    "registryDependencies": [
-      "@poteto/label",
-      "@poteto/separator"
     ],
     "inspiration": [
       "bencho:label-input",
@@ -5244,6 +5266,10 @@ export const catalog: CatalogMeta[] = [
         "default": "\"legend\"",
         "description": "On FieldLegend. Legend is 16px, label matches FieldLabel."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/label",
+      "@poteto/separator"
     ]
   },
   {
@@ -5261,12 +5287,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/checkbox",
-      "@poteto/input-group",
-      "@poteto/popover"
     ],
     "inspiration": [
       "AffectUI (concept): Filters",
@@ -5316,11 +5336,17 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ReactNode",
         "description": "Trailing controls on the same row, such as a save button."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/input-group",
+      "@poteto/popover"
     ]
   },
   {
     "name": "generation-card",
-    "title": "Generation card",
+    "title": "Generation Card",
     "description": "An image that forms in front of you, coarse shapes first",
     "lead": "A placeholder for image generation. Press Generate and the picture resolves the way a model makes it, big shapes first and fine grain last, with a glass percent pill counting up in the corner.",
     "tier": "ai",
@@ -5331,9 +5357,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho:generate (MIT, Lorenzo Cabra)",
@@ -5405,6 +5428,9 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Size the card here. It defaults to 270 by 330."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -5420,30 +5446,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/generative-chat-turns.tsx",
       "src/components/templates/generative-chat-card.tsx",
       "src/components/templates/generative-chat-data.ts",
-      "src/components/templates/use-generative-chat.ts"
+      "src/components/templates/use-generative-chat.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/answer-card",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/empty-state",
-      "@poteto/event-card",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/order-status",
-      "@poteto/place-card",
-      "@poteto/stock-card",
-      "@poteto/stopped-run",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/table-answer",
-      "@poteto/thread",
-      "@poteto/tool-call",
-      "@poteto/weather-card"
     ],
     "inspiration": [
       "boardui (concept): Weather Chat, Stocks Chat"
@@ -5484,6 +5491,26 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/event-card",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/order-status",
+      "@poteto/place-card",
+      "@poteto/stock-card",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/table-answer",
+      "@poteto/thread",
+      "@poteto/tool-call",
+      "@poteto/weather-card"
     ]
   },
   {
@@ -5560,7 +5587,6 @@ export const catalog: CatalogMeta[] = [
       "src/app/globals.css"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho icon buttons",
       "boardui:foundations/iconography"
@@ -5581,7 +5607,8 @@ export const catalog: CatalogMeta[] = [
         "title": "Status icons",
         "description": "Success, error, warning and info in their solid status colors"
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "image-studio",
@@ -5600,16 +5627,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/composer-panel",
-      "@poteto/dialog",
-      "@poteto/generation-card",
-      "@poteto/sheet",
-      "@poteto/suggestions"
     ],
     "inspiration": [
       "boardui (concept): AI Image Generation"
@@ -5650,6 +5667,16 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/composer-panel",
+      "@poteto/dialog",
+      "@poteto/generation-card",
+      "@poteto/sheet",
+      "@poteto/suggestions"
     ]
   },
   {
@@ -5665,10 +5692,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react"
-    ],
-    "registryDependencies": [
-      "@poteto/hover-card",
-      "@poteto/sources"
     ],
     "inspiration": [
       "assistant-ui Inline citation",
@@ -5703,6 +5726,10 @@ export const catalog: CatalogMeta[] = [
         "default": "200",
         "description": "Milliseconds of hover before the card opens. Focus opens it at once."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/hover-card",
+      "@poteto/sources"
     ]
   },
   {
@@ -5718,10 +5745,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/kbd"
     ],
     "inspiration": [
       "Google Docs suggestion mode",
@@ -5777,6 +5800,10 @@ export const catalog: CatalogMeta[] = [
         "type": "(before: string, after: string) => InlineDiffSegment[]",
         "description": "The exported diff function, for building your own view."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd"
     ]
   },
   {
@@ -5793,7 +5820,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:label-input"
     ],
@@ -5837,7 +5863,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Fades to half and stops pointer events."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "input-group",
@@ -5852,11 +5879,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "class-variance-authority"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/input",
-      "@poteto/textarea"
     ],
     "inspiration": [
       "bencho:label-input"
@@ -5902,6 +5924,11 @@ export const catalog: CatalogMeta[] = [
         "default": "\"ghost\"",
         "description": "On InputGroupButton. Any Button variant."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/textarea"
     ]
   },
   {
@@ -5918,7 +5945,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "input-otp"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:one-time-code"
     ],
@@ -5980,7 +6006,8 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Class for the row that holds the groups."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "item",
@@ -5997,9 +6024,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/separator"
     ],
     "inspiration": [
       "bencho slabs"
@@ -6055,6 +6079,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"default\"",
         "description": "Icon wraps a lucide icon in a 32px wash circle; image crops to a 40px tile."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/separator"
     ]
   },
   {
@@ -6071,7 +6098,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:base/kbd"
     ],
@@ -6103,7 +6129,8 @@ export const catalog: CatalogMeta[] = [
         "type": "component",
         "description": "Lays out several keycaps with a 4px gap to spell a chord."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "knowledge-base",
@@ -6125,22 +6152,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/attachments",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/input-group",
-      "@poteto/retrieval-chunks",
-      "@poteto/spinner",
-      "@poteto/stat-card",
-      "@poteto/streaming-text",
-      "@poteto/table",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "watermelon (concept): Dashboards",
@@ -6176,6 +6187,22 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/attachments",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/input-group",
+      "@poteto/retrieval-chunks",
+      "@poteto/spinner",
+      "@poteto/stat-card",
+      "@poteto/streaming-text",
+      "@poteto/table",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -6190,7 +6217,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/label.tsx"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:label-input"
     ],
@@ -6222,7 +6248,8 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "The id of the control this label names."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "latency-range",
@@ -6239,11 +6266,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/number-ticker"
     ],
     "inspiration": [
       "affectui (concept): range bars",
@@ -6294,6 +6316,11 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker"
     ]
   },
   {
@@ -6308,10 +6335,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/link-preview.tsx"
     ],
     "dependencies": [],
-    "registryDependencies": [
-      "@poteto/skeleton",
-      "@poteto/sources"
-    ],
     "inspiration": [
       "assistant-ui Link preview",
       "Slack link unfurls"
@@ -6356,11 +6379,15 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Shows skeleton bars in place of the title, description and image."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/skeleton",
+      "@poteto/sources"
     ]
   },
   {
     "name": "markdown-text",
-    "title": "Markdown text",
+    "title": "Markdown Text",
     "description": "Renders assistant markdown cleanly, even halfway through a stream",
     "lead": "A small renderer for the markdown models actually write, from lists and tables to fenced code. It reparses every chunk, so an unclosed fence shows as an open code block, never raw backticks.",
     "tier": "ai",
@@ -6370,10 +6397,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/markdown-text.tsx"
     ],
     "dependencies": [],
-    "registryDependencies": [
-      "@poteto/code-block",
-      "@poteto/streaming-text"
-    ],
     "inspiration": [
       "assistant-ui Markdown text"
     ],
@@ -6401,6 +6424,10 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Shows the caret after the last block and sets aria-busy."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/code-block",
+      "@poteto/streaming-text"
     ]
   },
   {
@@ -6416,9 +6443,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "assistant-ui Memory chips",
@@ -6459,6 +6483,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"Saved to memory\"",
         "description": "Caption above the chips."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -6475,9 +6502,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/dropdown-menu"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -6518,6 +6542,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"horizontal\"",
         "description": "On Menubar. Arrow key direction between triggers."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
     ]
   },
   {
@@ -6538,7 +6565,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:application/agent-chat",
       "assistant-ui Message"
@@ -6577,11 +6603,12 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Lands the user bubble with an 8px rise over 260ms."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "message-actions",
-    "title": "Message actions",
+    "title": "Message Actions",
     "description": "Copy, regenerate and rate a reply from a quiet row under it",
     "lead": "The row under an assistant reply, revealed on hover or focus and always visible on touch. Copy confirms with a check, and a like lands with a small burst.",
     "tier": "ai",
@@ -6593,9 +6620,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho:like",
@@ -6641,6 +6665,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"hover\"",
         "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -6658,12 +6685,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/stat-card"
     ],
     "inspiration": [
       "AffectUI (concept): metering chart",
@@ -6726,6 +6747,12 @@ export const catalog: CatalogMeta[] = [
         "default": "\"Usage\"",
         "description": "Name of the measure in the tooltip and the chart label."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card"
     ]
   },
   {
@@ -6744,14 +6771,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/stat-card",
-      "@poteto/tabs",
-      "@poteto/toggle",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "AffectUI (concept): tabbed KPI chart",
@@ -6818,6 +6837,14 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Show the previous period dashed on first render. The toggle appears only when points carry previous values."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card",
+      "@poteto/tabs",
+      "@poteto/toggle",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -6835,21 +6862,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/activity-feed",
-      "@poteto/agent-inbox",
-      "@poteto/agent-lanes",
-      "@poteto/agent-tree",
-      "@poteto/away-summary",
-      "@poteto/badge",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/running-now",
-      "@poteto/sheet",
-      "@poteto/stat-card",
-      "@poteto/trace-waterfall"
     ],
     "inspiration": [
       "AffectUI (concept): agent operations dashboards"
@@ -6884,6 +6896,21 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardShellProps, \"sidebar\" | \"variant\" | \"children\">",
         "description": "Spread onto the shell root, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/activity-feed",
+      "@poteto/agent-inbox",
+      "@poteto/agent-lanes",
+      "@poteto/agent-tree",
+      "@poteto/away-summary",
+      "@poteto/badge",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/running-now",
+      "@poteto/sheet",
+      "@poteto/stat-card",
+      "@poteto/trace-waterfall"
     ]
   },
   {
@@ -6903,24 +6930,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "recharts",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/breakdown-chart",
-      "@poteto/button",
-      "@poteto/change-summary",
-      "@poteto/cost-waterfall",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/data-table",
-      "@poteto/date-range-picker",
-      "@poteto/empty",
-      "@poteto/filter-bar",
-      "@poteto/latency-range",
-      "@poteto/metric-tabs",
-      "@poteto/model-usage",
-      "@poteto/sheet",
-      "@poteto/token-budget"
     ],
     "inspiration": [
       "Langfuse (concept): Model usage and cost",
@@ -6956,11 +6965,29 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/breakdown-chart",
+      "@poteto/button",
+      "@poteto/change-summary",
+      "@poteto/cost-waterfall",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/data-table",
+      "@poteto/date-range-picker",
+      "@poteto/empty",
+      "@poteto/filter-bar",
+      "@poteto/latency-range",
+      "@poteto/metric-tabs",
+      "@poteto/model-usage",
+      "@poteto/sheet",
+      "@poteto/token-budget"
     ]
   },
   {
     "name": "model-picker",
-    "title": "Model picker",
+    "title": "Model Picker",
     "description": "Chooses which model answers next, and how hard it thinks",
     "lead": "A chip with the current model that opens a menu of models, each with a short descriptor. Add an effort to show a Low, Medium, High row under the list.",
     "tier": "ai",
@@ -6972,11 +6999,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/popover",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -7053,6 +7075,11 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Classes for the chip."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/popover",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -7068,11 +7095,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/number-ticker",
-      "@poteto/slider",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "LLM gateway routing consoles",
@@ -7129,6 +7151,11 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/number-ticker",
+      "@poteto/slider",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -7146,12 +7173,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/number-ticker",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "affectui (concept): usage by model",
@@ -7215,6 +7236,12 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -7229,7 +7256,6 @@ export const catalog: CatalogMeta[] = [
       "src/app/globals.css"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho motion tokens",
       "boardui:foundations/motion"
@@ -7255,7 +7281,8 @@ export const catalog: CatalogMeta[] = [
         "title": "Press feedback",
         "description": "A button, a chip and a tile that shrink while held; nothing lifts on hover"
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "multi-agent-chat",
@@ -7270,26 +7297,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/multi-agent-chat-data.ts",
       "src/components/templates/multi-agent-chat-run.ts",
       "src/components/templates/multi-agent-chat-roster.tsx",
-      "src/components/templates/multi-agent-chat-thread.tsx"
+      "src/components/templates/multi-agent-chat-thread.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-plan",
-      "@poteto/agent-roster",
-      "@poteto/agent-thinking",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/empty-state",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/progress",
-      "@poteto/stopped-run",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "boardui (concept): Multi-agent Chat"
@@ -7334,6 +7346,22 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-plan",
+      "@poteto/agent-roster",
+      "@poteto/agent-thinking",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/progress",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -7350,7 +7378,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:magnet-select"
     ],
@@ -7394,7 +7421,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Fades the whole control to half."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "navigation-menu",
@@ -7412,7 +7440,6 @@ export const catalog: CatalogMeta[] = [
       "class-variance-authority",
       "lucide-react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn Navigation Menu",
       "bencho slab pills"
@@ -7452,7 +7479,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "On NavigationMenuLink. Marks the link for the current page."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "number-ticker",
@@ -7529,18 +7557,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion"
     ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/button",
-      "@poteto/chat-starter",
-      "@poteto/composer",
-      "@poteto/empty-state",
-      "@poteto/message",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/toggle"
-    ],
     "inspiration": [
       "assistant-ui (concept): Onboarding"
     ],
@@ -7568,6 +7584,18 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/message",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle"
     ]
   },
   {
@@ -7583,10 +7611,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "Poteto",
@@ -7636,6 +7660,10 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -7651,9 +7679,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn Pagination",
@@ -7705,6 +7730,9 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "description": "On PaginationLink, PaginationPrevious or PaginationNext. Fades the link to half and stops clicks."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -7721,9 +7749,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "OAuth consent screens",
@@ -7800,6 +7825,9 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -7815,10 +7843,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "boardui (concept): Places Map",
@@ -7873,6 +7897,10 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -7953,7 +7981,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:base/progress",
       "bencho:context-meter"
@@ -7997,11 +8024,12 @@ export const catalog: CatalogMeta[] = [
         "default": "0 / 100",
         "description": "The range value is measured against."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "question-flow",
-    "title": "Question flow",
+    "title": "Question Flow",
     "description": "Ask one question at a time, answered with a click or a number key",
     "lead": "When an agent needs a decision, it asks inline instead of writing a wall of text. Press 1 to 9 to pick, Enter to continue, or choose Other to type your own.",
     "tier": "ai",
@@ -8013,11 +8041,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/input",
-      "@poteto/kbd"
     ],
     "inspiration": [
       "boardui (concept): Questionnaire",
@@ -8053,6 +8076,11 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/kbd"
     ]
   },
   {
@@ -8069,7 +8097,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:liq-toggle",
       "bencho:checklist"
@@ -8118,7 +8145,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "On either part. Fades to half and skips keyboard focus."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "reasoning",
@@ -8135,10 +8163,6 @@ export const catalog: CatalogMeta[] = [
       "motion",
       "@base-ui/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/collapsible"
     ],
     "inspiration": [
       "assistant-ui Reasoning",
@@ -8174,6 +8198,10 @@ export const catalog: CatalogMeta[] = [
         "default": "streaming",
         "description": "Initial state. Uncontrolled, it opens while streaming and folds when streaming ends. Pass open and onOpenChange to control it."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/collapsible"
     ]
   },
   {
@@ -8189,24 +8217,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/research-chat-section.tsx",
       "src/components/templates/research-chat-focus.tsx",
       "src/components/templates/research-chat-data.ts",
-      "src/components/templates/use-research-chat.ts"
+      "src/components/templates/use-research-chat.ts",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/empty-state",
-      "@poteto/inline-citation",
-      "@poteto/message-actions",
-      "@poteto/run-activity",
-      "@poteto/skeleton",
-      "@poteto/sources",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "Perplexity (concept): Answer page with sources"
@@ -8253,6 +8268,20 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty-state",
+      "@poteto/inline-citation",
+      "@poteto/message-actions",
+      "@poteto/run-activity",
+      "@poteto/skeleton",
+      "@poteto/sources",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -8269,7 +8298,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "react-resizable-panels"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn Resizable",
       "ChatGPT canvas split view"
@@ -8314,7 +8342,8 @@ export const catalog: CatalogMeta[] = [
         "type": "number | string",
         "description": "Starting size of the panel, as a percentage string or pixels."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "retrieval-chunks",
@@ -8381,13 +8410,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion"
     ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/dashboard-panel",
-      "@poteto/kbd",
-      "@poteto/textarea"
-    ],
     "inspiration": [
       "AffectUI (concept): Approval inbox",
       "Superhuman (concept): Keyboard triage"
@@ -8431,11 +8453,18 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardPanelProps, \"title\">",
         "description": "Spread onto the panel, which takes focus for the single key shortcuts."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/kbd",
+      "@poteto/textarea"
     ]
   },
   {
     "name": "run-activity",
-    "title": "Run activity",
+    "title": "Run Activity",
     "description": "Everything an agent did on the way to its answer, in one fold",
     "lead": "Notes and tool calls stream in while the agent works, then fold to a single line like Worked for 42s, 5 tool calls. The answer always stays in view below.",
     "tier": "ai",
@@ -8449,11 +8478,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/collapsible",
-      "@poteto/spinner",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "assistant-ui Run activity",
@@ -8499,6 +8523,11 @@ export const catalog: CatalogMeta[] = [
         "default": "status === \"running\"",
         "description": "Initial state. Uncontrolled, it opens while running and folds when the run ends."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/collapsible",
+      "@poteto/spinner",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -8516,12 +8545,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/popover",
-      "@poteto/progress",
-      "@poteto/spinner"
     ],
     "inspiration": [
       "AffectUI (concept): Background jobs",
@@ -8571,11 +8594,17 @@ export const catalog: CatalogMeta[] = [
         "type": "ButtonProps",
         "description": "Spread onto the pill."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/popover",
+      "@poteto/progress",
+      "@poteto/spinner"
     ]
   },
   {
     "name": "scroll-anchor",
-    "title": "Scroll anchor",
+    "title": "Scroll Anchor",
     "description": "A floating button that takes you back to the latest message",
     "lead": "It appears when you scroll away from the newest message and floats on glass over the conversation. Give it a count and a badge shows what arrived while you were away.",
     "tier": "ai",
@@ -8587,9 +8616,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "assistant-ui (concept): Scroll anchor",
@@ -8625,6 +8651,9 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Scroll the thread to the newest message here."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -8641,7 +8670,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:foundations/scroll-fade",
       "shadcn Scroll Area"
@@ -8675,7 +8703,8 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Fades every edge where content is clipped, and only those edges."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "select",
@@ -8692,9 +8721,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "lucide-react",
       "cn"
-    ],
-    "registryDependencies": [
-      "@poteto/dropdown-menu"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -8745,6 +8771,9 @@ export const catalog: CatalogMeta[] = [
         "type": "{ value: string; label: ReactNode }[]",
         "description": "On Select. Lets SelectValue show the label instead of the raw value."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
     ]
   },
   {
@@ -8762,7 +8791,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:base/divider"
     ],
@@ -8795,7 +8823,8 @@ export const catalog: CatalogMeta[] = [
         "default": "\"horizontal\"",
         "description": "A full width rule, or a full height rule that stretches with its row."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "shared-conversation",
@@ -8810,28 +8839,12 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/shared-conversation-header.tsx",
       "src/components/templates/shared-conversation-data.ts",
       "src/components/templates/chat-turns.tsx",
-      "src/components/templates/use-scripted-chat.tsx"
+      "src/components/templates/use-scripted-chat.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/attachments",
-      "@poteto/avatar",
-      "@poteto/branch-switcher",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/inline-citation",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/sources",
-      "@poteto/stopped-run",
-      "@poteto/streaming-text",
-      "@poteto/thread",
-      "@poteto/toast"
     ],
     "inspiration": [
       "assistant-ui (concept): Shared conversation"
@@ -8860,6 +8873,23 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/avatar",
+      "@poteto/branch-switcher",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/inline-citation",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/sources",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text",
+      "@poteto/thread",
+      "@poteto/toast"
     ]
   },
   {
@@ -8876,9 +8906,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn Sheet",
@@ -8924,6 +8951,9 @@ export const catalog: CatalogMeta[] = [
         "type": "HTMLElement | RefObject<HTMLElement | null> | null",
         "description": "SheetContent only. Portals into this element so the sheet covers it instead of the viewport, as a template inside a page does. The element must be relative."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -8942,14 +8972,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/input",
-      "@poteto/separator",
-      "@poteto/sheet",
-      "@poteto/skeleton",
-      "@poteto/tooltip"
     ],
     "inspiration": [
       "shadcn Sidebar",
@@ -9002,6 +9024,14 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/separator",
+      "@poteto/sheet",
+      "@poteto/skeleton",
+      "@poteto/tooltip"
     ]
   },
   {
@@ -9016,31 +9046,11 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/sidebar-chat.tsx",
       "src/components/templates/chat-composer.tsx",
       "src/components/templates/chat-turns.tsx",
-      "src/components/templates/use-scripted-chat.tsx"
+      "src/components/templates/use-scripted-chat.tsx",
+      "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/attachments",
-      "@poteto/branch-switcher",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/composer-panel",
-      "@poteto/empty-state",
-      "@poteto/inline-citation",
-      "@poteto/markdown-text",
-      "@poteto/message",
-      "@poteto/message-actions",
-      "@poteto/model-picker",
-      "@poteto/sheet",
-      "@poteto/sources",
-      "@poteto/stopped-run",
-      "@poteto/streaming-text",
-      "@poteto/suggestions",
-      "@poteto/thread",
-      "@poteto/thread-list"
     ],
     "inspiration": [
       "assistant-ui (concept): Thread list sidebar",
@@ -9088,6 +9098,27 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/branch-switcher",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/composer-panel",
+      "@poteto/empty-state",
+      "@poteto/inline-citation",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/model-picker",
+      "@poteto/sheet",
+      "@poteto/sources",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/thread-list"
     ]
   },
   {
@@ -9104,7 +9135,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn skeleton"
     ],
@@ -9141,7 +9171,8 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Set the size and radius to match the content it stands in for."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "slider",
@@ -9157,7 +9188,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:wake-slider",
       "bencho:liq-toggle"
@@ -9207,7 +9237,8 @@ export const catalog: CatalogMeta[] = [
         "default": "\"horizontal\"",
         "description": "Vertical sliders need a height from their parent."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "sources",
@@ -9277,7 +9308,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "shadcn spinner"
     ],
@@ -9310,7 +9340,8 @@ export const catalog: CatalogMeta[] = [
         "default": "\"size-4\"",
         "description": "Size with size-*, color the arc with text-*."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "stat-card",
@@ -9328,10 +9359,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/number-ticker",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "AffectUI (concept): KPI cards",
@@ -9414,6 +9441,10 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Wraps cards in four, two or one columns by its own width."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/number-ticker",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -9431,12 +9462,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/chart",
-      "@poteto/number-ticker",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "boardui (concept): Stocks",
@@ -9501,11 +9526,17 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/chart",
+      "@poteto/number-ticker",
+      "@poteto/skeleton"
     ]
   },
   {
     "name": "stopped-run",
-    "title": "Stopped run",
+    "title": "Stopped Run",
     "description": "Keep a stopped answer and pick up right where it left off",
     "lead": "Pressing Stop never throws work away. The partial answer stays as it was, marked Stopped, with a Continue pill that resumes from the last word.",
     "tier": "ai",
@@ -9519,9 +9550,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "@base-ui/react",
       "class-variance-authority"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "assistant-ui Stopped run"
@@ -9561,11 +9589,14 @@ export const catalog: CatalogMeta[] = [
         "type": "ReactNode",
         "description": "The partial answer, kept exactly as it was when the run stopped."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
     "name": "streaming-text",
-    "title": "Streaming text",
+    "title": "Streaming Text",
     "description": "Replies that appear smoothly as they arrive, without jitter",
     "lead": "Each new chunk fades in while the text already on screen holds still, and a caret blinks until the reply is complete. Screen readers hear the finished message, not every word.",
     "tier": "ai",
@@ -9575,7 +9606,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/streaming-text.tsx"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "assistant-ui Streaming text",
       "bencho motion tokens"
@@ -9610,7 +9640,8 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Turn off to stream without the caret."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "suggestions",
@@ -9625,9 +9656,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "boardui (concept): Suggestions",
@@ -9656,6 +9684,9 @@ export const catalog: CatalogMeta[] = [
         "type": "(value: string) => void",
         "description": "Called with the chip's value when pressed."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -9672,7 +9703,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:liq-toggle"
     ],
@@ -9722,7 +9752,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Fades to half and ignores presses."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "table",
@@ -9738,7 +9769,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "cn"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "boardui:application/data-table"
     ],
@@ -9776,7 +9806,8 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "description": "Selected rows sit on a 6% wash."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "table-answer",
@@ -9791,11 +9822,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/skeleton",
-      "@poteto/table"
     ],
     "inspiration": [
       "boardui:application/data-table",
@@ -9845,6 +9871,11 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/skeleton",
+      "@poteto/table"
     ]
   },
   {
@@ -9862,7 +9893,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:liq-toggle",
       "shadcn Tabs",
@@ -9913,7 +9943,8 @@ export const catalog: CatalogMeta[] = [
         "type": "any",
         "description": "On Tabs. The tab selected on first render."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "task-board",
@@ -9932,13 +9963,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/switch",
-      "@poteto/toggle"
     ],
     "inspiration": [
       "AffectUI (concept): Task board",
@@ -9996,11 +10020,18 @@ export const catalog: CatalogMeta[] = [
         "default": "\"you\"",
         "description": "Agent assigned to tasks made with quick add."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/switch",
+      "@poteto/toggle"
     ]
   },
   {
     "name": "task-list",
-    "title": "Task list",
+    "title": "Task List",
     "description": "The agent's plan as a checklist you can reorder, tick and rename",
     "lead": "Before the agent runs, its plan is yours to shape. Drag a step by its grip, tick off what is already done, or click a step to rename it. Lock it once the run starts.",
     "tier": "ai",
@@ -10012,10 +10043,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/checkbox",
-      "@poteto/input"
     ],
     "inspiration": [
       "boardui (concept): Task List",
@@ -10078,11 +10105,15 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/checkbox",
+      "@poteto/input"
     ]
   },
   {
     "name": "terminal-block",
-    "title": "Terminal block",
+    "title": "Terminal Block",
     "description": "Watch a command run live and see exactly how it ended",
     "lead": "Output lands line by line under the command while a cursor blinks, then an exit status takes over. Long output folds behind Show all, and copy takes the whole transcript.",
     "tier": "ai",
@@ -10094,13 +10125,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/code-block",
-      "@poteto/spinner",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "assistant-ui Terminal block"
@@ -10150,6 +10174,13 @@ export const catalog: CatalogMeta[] = [
         "default": "12",
         "description": "Line count above which the output folds behind a Show all toggle."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/spinner",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -10164,7 +10195,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/textarea.tsx"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:label-input"
     ],
@@ -10207,7 +10237,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Fades to half."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "thread",
@@ -10224,9 +10255,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@shadcn/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "shadcn message-scroller",
@@ -10279,6 +10307,9 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Classes for the reading column, which defaults to 720px wide."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -10296,14 +10327,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/avatar",
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/dropdown-menu",
-      "@poteto/sidebar",
-      "@poteto/toast"
     ],
     "inspiration": [
       "assistant-ui (concept): Thread list sidebar"
@@ -10402,6 +10425,14 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/sidebar",
+      "@poteto/toast"
     ]
   },
   {
@@ -10418,9 +10449,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho:toast-stack",
@@ -10483,6 +10511,9 @@ export const catalog: CatalogMeta[] = [
         "type": "HTMLElement | RefObject<HTMLElement> | null",
         "description": "On Toaster. With contained, renders the stack into this element, such as a slot above the composer."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -10500,7 +10531,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "bencho:liq-toggle"
     ],
@@ -10550,7 +10580,8 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Uncontrolled starting state."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "toggle-group",
@@ -10567,9 +10598,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "class-variance-authority",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/toggle"
     ],
     "inspiration": [
       "bencho:liq-toggle"
@@ -10627,6 +10655,9 @@ export const catalog: CatalogMeta[] = [
         "default": "\"horizontal\"",
         "description": "Stacks items and slides the thumb vertically."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/toggle"
     ]
   },
   {
@@ -10644,11 +10675,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/number-ticker"
     ],
     "inspiration": [
       "affectui (concept): budget bars",
@@ -10711,11 +10737,16 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker"
     ]
   },
   {
     "name": "tool-approval",
-    "title": "Tool approval",
+    "title": "Tool Approval",
     "description": "Ask before an agent does something it cannot take back",
     "lead": "The exact command is in full view before anything runs. Approve with a press, a slide or Enter, or deny with Escape.",
     "tier": "ai",
@@ -10727,11 +10758,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/kbd",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "assistant-ui Approval card",
@@ -10811,11 +10837,16 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd",
+      "@poteto/tool-call"
     ]
   },
   {
     "name": "tool-call",
-    "title": "Tool call",
+    "title": "Tool Call",
     "description": "Show each tool an agent calls, from running to done or failed",
     "lead": "Every call the agent makes appears as a card with its live status. Arguments and results fold away until you need them, and quick actions fan out from the corner.",
     "tier": "ai",
@@ -10828,12 +10859,6 @@ export const catalog: CatalogMeta[] = [
       "@base-ui/react",
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/code-block",
-      "@poteto/collapsible",
-      "@poteto/spinner"
     ],
     "inspiration": [
       "assistant-ui Tool call",
@@ -10864,7 +10889,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "status",
-        "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\"",
+        "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"",
         "default": "\"done\"",
         "description": "Drives the status at the right of the head."
       },
@@ -10916,11 +10941,17 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Starts with the arguments and result open."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/collapsible",
+      "@poteto/spinner"
     ]
   },
   {
     "name": "tool-failure",
-    "title": "Tool failure",
+    "title": "Tool Failure",
     "description": "Retry one failed call without restarting the whole turn",
     "lead": "When a single call fails, only that call needs another go. The card shows the error and the attempt count, and Retry runs just that call again.",
     "tier": "ai",
@@ -10931,10 +10962,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "assistant-ui Tool failure"
@@ -11000,6 +11027,10 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -11047,13 +11078,13 @@ export const catalog: CatalogMeta[] = [
         "name": "delay",
         "type": "number",
         "default": "400",
-        "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it opens."
+        "description": "On TooltipProvider, or on TooltipTrigger to override it. Milliseconds before it opens. A trigger outside a provider waits 400."
       },
       {
         "name": "closeDelay",
         "type": "number",
         "default": "0",
-        "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it closes."
+        "description": "On TooltipProvider, or on TooltipTrigger to override it. Milliseconds before it closes."
       },
       {
         "name": "side",
@@ -11079,12 +11110,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/dashboard-panel",
-      "@poteto/run-activity",
-      "@poteto/tool-call"
     ],
     "inspiration": [
       "AffectUI (concept): Trace view",
@@ -11135,6 +11160,12 @@ export const catalog: CatalogMeta[] = [
         "type": "Omit<DashboardPanelProps, \"title\">",
         "description": "Spread onto the panel."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/dashboard-panel",
+      "@poteto/run-activity",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -11151,9 +11182,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/spinner"
     ],
     "inspiration": [
       "WAI-ARIA APG (concept): Tree view pattern",
@@ -11231,6 +11259,9 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws a line down each open branch."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/spinner"
     ]
   },
   {
@@ -11249,13 +11280,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/number-ticker",
-      "@poteto/toggle",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "affectui (concept): chart cards",
@@ -11341,11 +11365,18 @@ export const catalog: CatalogMeta[] = [
         "type": "DashboardPanelProps",
         "description": "Description, action and section attributes for the card."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker",
+      "@poteto/toggle",
+      "@poteto/toggle-group"
     ]
   },
   {
     "name": "typing-indicator",
-    "title": "Typing indicator",
+    "title": "Typing Indicator",
     "description": "Show that a reply is on its way before the first word",
     "lead": "Three dots rise and brighten in turn, inside a bubble where the reply will land or beside a caption. With reduced motion they hold still.",
     "tier": "ai",
@@ -11357,7 +11388,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "assistant-ui Typing indicator",
       "bencho presence dots"
@@ -11387,7 +11417,8 @@ export const catalog: CatalogMeta[] = [
         "default": "\"Assistant is typing\"",
         "description": "Accessible name of the status."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "typography",
@@ -11401,7 +11432,6 @@ export const catalog: CatalogMeta[] = [
       "src/app/globals.css"
     ],
     "dependencies": [],
-    "registryDependencies": [],
     "inspiration": [
       "bencho type measurements",
       "boardui:foundations/typography"
@@ -11422,7 +11452,8 @@ export const catalog: CatalogMeta[] = [
         "title": "Ticking numerals",
         "description": "A ticking counter in tabular figures beside the same counter in proportional ones"
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "usage-dashboard",
@@ -11442,21 +11473,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/button",
-      "@poteto/chart",
-      "@poteto/dashboard-panel",
-      "@poteto/dashboard-shell",
-      "@poteto/dashboard-sidebar",
-      "@poteto/dialog",
-      "@poteto/input",
-      "@poteto/input-group",
-      "@poteto/label",
-      "@poteto/stat-card",
-      "@poteto/table",
-      "@poteto/toggle-group"
     ],
     "inspiration": [
       "watermelon (concept): Dashboards",
@@ -11486,6 +11502,21 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/dialog",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/label",
+      "@poteto/stat-card",
+      "@poteto/table",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -11501,11 +11532,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/badge",
-      "@poteto/dashboard-panel",
-      "@poteto/stat-card"
     ],
     "inspiration": [
       "AffectUI (concept): usage meter",
@@ -11578,6 +11604,11 @@ export const catalog: CatalogMeta[] = [
         "default": "false",
         "description": "Swap the hues for ink strengths."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card"
     ]
   },
   {
@@ -11597,20 +11628,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "lucide-react",
       "motion"
-    ],
-    "registryDependencies": [
-      "@poteto/agent-thinking",
-      "@poteto/button",
-      "@poteto/composer",
-      "@poteto/label",
-      "@poteto/message",
-      "@poteto/popover",
-      "@poteto/radio-group",
-      "@poteto/streaming-text",
-      "@poteto/thread",
-      "@poteto/toggle-group",
-      "@poteto/voice-input",
-      "@poteto/voice-orb"
     ],
     "inspiration": [
       "assistant-ui (concept): Voice conversation",
@@ -11652,11 +11669,25 @@ export const catalog: CatalogMeta[] = [
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/label",
+      "@poteto/message",
+      "@poteto/popover",
+      "@poteto/radio-group",
+      "@poteto/streaming-text",
+      "@poteto/thread",
+      "@poteto/toggle-group",
+      "@poteto/voice-input",
+      "@poteto/voice-orb"
     ]
   },
   {
     "name": "voice-input",
-    "title": "Voice input",
+    "title": "Voice Input",
     "description": "Hold to record, slide left to cancel, let go to keep the clip",
     "lead": "A pill that opens into a live waveform while you hold it. Slide left to throw the take away, or let go to keep it as a clip you can play and scrub, or to hand it off for transcription.",
     "tier": "ai",
@@ -11668,9 +11699,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/button"
     ],
     "inspiration": [
       "bencho:voice-note (MIT, Lorenzo Cabra)"
@@ -11738,6 +11766,9 @@ export const catalog: CatalogMeta[] = [
         "default": "true",
         "description": "Draws the inset hairline ring. Turn off on a grey stage."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -11754,7 +11785,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "motion"
     ],
-    "registryDependencies": [],
     "inspiration": [
       "assistant-ui (concept): Orb"
     ],
@@ -11802,7 +11832,8 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "description": "Size the orb with a width; it stays square."
       }
-    ]
+    ],
+    "registryDependencies": []
   },
   {
     "name": "weather-card",
@@ -11819,12 +11850,6 @@ export const catalog: CatalogMeta[] = [
       "lucide-react",
       "motion",
       "recharts"
-    ],
-    "registryDependencies": [
-      "@poteto/answer-card",
-      "@poteto/chart",
-      "@poteto/number-ticker",
-      "@poteto/skeleton"
     ],
     "inspiration": [
       "boardui (concept): Weather",
@@ -11874,6 +11899,12 @@ export const catalog: CatalogMeta[] = [
         "type": "() => void",
         "description": "Adds a Retry pill to the error alert."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/chart",
+      "@poteto/number-ticker",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -11890,10 +11921,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "lucide-react"
-    ],
-    "registryDependencies": [
-      "@poteto/collapsible",
-      "@poteto/sources"
     ],
     "inspiration": [
       "boardui (concept): Web Search",
@@ -11929,6 +11956,10 @@ export const catalog: CatalogMeta[] = [
         "default": "searching",
         "description": "Initial state. Pass open and onOpenChange to control it."
       }
+    ],
+    "registryDependencies": [
+      "@poteto/collapsible",
+      "@poteto/sources"
     ]
   }
 ]

@@ -12,9 +12,6 @@
   "dependencies": [
     "@base-ui/react"
   ],
-  "registryDependencies": [
-    "@poteto/sources"
-  ],
   "inspiration": [
     "assistant-ui Inline citation",
     "Perplexity answer citations"

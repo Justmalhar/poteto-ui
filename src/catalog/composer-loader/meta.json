@@ -1,6 +1,6 @@
 {
   "name": "composer-loader",
-  "title": "Composer loader",
+  "title": "Composer Loader",
   "description": "A light that circles the composer's rim while the agent works",
   "lead": "A soft band of light travels around the composer while a reply is on its way. It fades in and out with the run, so the composer lights up instead of snapping.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/composer-loader.tsx"],
   "dependencies": ["motion"],
-  "registryDependencies": [],
   "inspiration": ["boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"],
   "demos": [
     { "id": "composer-loader-1", "title": "While it works", "description": "The light runs while Poteto replies. Stop it, then send a message to start another run" },

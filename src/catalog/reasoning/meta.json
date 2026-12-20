@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/reasoning.tsx"],
   "dependencies": ["motion", "@base-ui/react", "lucide-react"],
-  "registryDependencies": ["@poteto/agent-thinking"],
   "inspiration": ["assistant-ui Reasoning", "boardui:application/agent-thinking"],
   "demos": [
     {"id": "reasoning-1", "title": "Live, then done", "description": "Reasoning streams in open, then folds away as the answer arrives"},

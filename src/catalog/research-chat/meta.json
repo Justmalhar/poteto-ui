@@ -14,20 +14,6 @@
     "src/components/templates/use-research-chat.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/empty-state",
-    "@poteto/inline-citation",
-    "@poteto/message-actions",
-    "@poteto/run-activity",
-    "@poteto/skeleton",
-    "@poteto/sources",
-    "@poteto/streaming-text",
-    "@poteto/suggestions",
-    "@poteto/thread",
-    "@poteto/toggle-group"
-  ],
   "inspiration": ["Perplexity (concept): Answer page with sources"],
   "demos": [
     {

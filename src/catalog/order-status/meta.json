@@ -12,10 +12,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/answer-card",
-    "@poteto/skeleton"
-  ],
   "inspiration": [
     "Poteto",
     "assistant-ui generative order tracking example"

@@ -14,9 +14,6 @@
     "class-variance-authority",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/toggle"
-  ],
   "inspiration": [
     "bencho:liq-toggle"
   ],

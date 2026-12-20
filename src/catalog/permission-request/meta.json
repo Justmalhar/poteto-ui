@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/permission-request.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button"],
   "inspiration": ["OAuth consent screens", "macOS privacy prompts"],
   "demos": [
     {"id": "permission-request-1", "title": "Calendar access", "description": "Pick an option and the card folds into a record; Revoke brings the request back"},

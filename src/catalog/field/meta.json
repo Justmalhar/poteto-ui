@@ -12,10 +12,6 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "@poteto/label",
-    "@poteto/separator"
-  ],
   "inspiration": [
     "bencho:label-input",
     "Watermelon Field"

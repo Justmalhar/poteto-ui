@@ -14,25 +14,6 @@
     "src/components/templates/coding-agent-panel.tsx"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/agent-thinking",
-    "@poteto/button",
-    "@poteto/code-diff",
-    "@poteto/composer",
-    "@poteto/drawer",
-    "@poteto/empty-state",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/stopped-run",
-    "@poteto/suggestions",
-    "@poteto/tabs",
-    "@poteto/task-list",
-    "@poteto/terminal-block",
-    "@poteto/thread",
-    "@poteto/toast",
-    "@poteto/tool-approval",
-    "@poteto/tool-call"
-  ],
   "inspiration": ["Claude Code (concept): Agent session", "Cursor (concept): Agent with review panel"],
   "demos": [
     {

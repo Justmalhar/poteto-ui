@@ -17,23 +17,6 @@
     "lucide-react",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/chart",
-    "@poteto/dashboard-panel",
-    "@poteto/dashboard-shell",
-    "@poteto/dashboard-sidebar",
-    "@poteto/data-table",
-    "@poteto/error-state",
-    "@poteto/input-group",
-    "@poteto/select",
-    "@poteto/sheet",
-    "@poteto/spinner",
-    "@poteto/stat-card",
-    "@poteto/toggle-group",
-    "@poteto/tool-call",
-    "@poteto/trace-waterfall"
-  ],
   "inspiration": [
     "watermelon (concept): Dashboards",
     "Langfuse (concept): Traces view"

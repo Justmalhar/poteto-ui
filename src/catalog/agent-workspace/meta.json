@@ -15,21 +15,6 @@
     "lucide-react",
     "react-resizable-panels"
   ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/chat-starter",
-    "@poteto/code-block",
-    "@poteto/composer-panel",
-    "@poteto/drawer",
-    "@poteto/empty-state",
-    "@poteto/resizable",
-    "@poteto/sheet",
-    "@poteto/sidebar",
-    "@poteto/tabs",
-    "@poteto/thread",
-    "@poteto/toast",
-    "@poteto/tool-call"
-  ],
   "inspiration": [
     "boardui (concept): AI Chat",
     "boardui:application/agent-chat"

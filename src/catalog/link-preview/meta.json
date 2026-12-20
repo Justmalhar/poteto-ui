@@ -10,10 +10,6 @@
     "src/components/ai/link-preview.tsx"
   ],
   "dependencies": [],
-  "registryDependencies": [
-    "@poteto/sources",
-    "@poteto/skeleton"
-  ],
   "inspiration": [
     "assistant-ui Link preview",
     "Slack link unfurls"

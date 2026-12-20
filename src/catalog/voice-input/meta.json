@@ -1,6 +1,6 @@
 {
   "name": "voice-input",
-  "title": "Voice input",
+  "title": "Voice Input",
   "description": "Hold to record, slide left to cancel, let go to keep the clip",
   "lead": "A pill that opens into a live waveform while you hold it. Slide left to throw the take away, or let go to keep it as a clip you can play and scrub, or to hand it off for transcription.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/voice-input.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button"],
   "inspiration": ["bencho:voice-note (MIT, Lorenzo Cabra)"],
   "demos": [
     { "id": "voice-input-1", "title": "Hold to record", "description": "Press and hold, then let go to play it back. Slide left while holding to cancel" },

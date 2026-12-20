@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/agent-roster.tsx"],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/avatar", "@poteto/agent-plan"],
   "inspiration": ["boardui (concept): Multi-agent Chat"],
   "demos": [
     {"id": "agent-roster-1", "title": "Team panel", "description": "Five agents across done, working, waiting and idle, with active rows lifted onto the card"},

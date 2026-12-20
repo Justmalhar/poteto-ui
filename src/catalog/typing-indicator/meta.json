@@ -1,6 +1,6 @@
 {
   "name": "typing-indicator",
-  "title": "Typing indicator",
+  "title": "Typing Indicator",
   "description": "Show that a reply is on its way before the first word",
   "lead": "Three dots rise and brighten in turn, inside a bubble where the reply will land or beside a caption. With reduced motion they hold still.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/typing-indicator.tsx"],
   "dependencies": ["motion"],
-  "registryDependencies": [],
   "inspiration": ["assistant-ui Typing indicator", "bencho presence dots"],
   "demos": [
     {"id": "typing-indicator-1", "title": "In a thread", "description": "Dots hold the reply's place under a question, then give way to the answer"},

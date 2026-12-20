@@ -11,7 +11,6 @@
     "src/components/dashboard/agent-lanes-data.ts"
   ],
   "dependencies": [],
-  "registryDependencies": ["@poteto/tooltip"],
   "inspiration": ["AffectUI (concept): Agent swimlanes", "Chrome DevTools (concept): Performance tracks"],
   "demos": [
     { "id": "agent-lanes-1", "title": "Four agents", "description": "Done, running, failed and waiting blocks on an hour long axis with a now line" },

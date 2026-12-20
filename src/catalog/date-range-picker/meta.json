@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ui/date-range-picker.tsx", "src/hooks/use-mobile.ts"],
   "dependencies": ["lucide-react", "react-day-picker"],
-  "registryDependencies": ["@poteto/button", "@poteto/calendar", "@poteto/popover", "@poteto/switch"],
   "inspiration": ["AffectUI (concept): Date range picker", "Stripe Dashboard (concept): Date filter"],
   "demos": [
     { "id": "date-range-picker-1", "title": "Presets", "description": "Today, the last 7 or 30 days, this month or last quarter in one click" },

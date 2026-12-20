@@ -1,6 +1,6 @@
 {
   "name": "code-block",
-  "title": "Code block",
+  "title": "Code Block",
   "description": "Highlighted code that streams in cleanly and copies in one press",
   "lead": "Fenced code from an assistant reply, highlighted line by line as it streams so finished lines never flicker. Long lines scroll inside the block, and Copy confirms with a check.",
   "tier": "ai",
@@ -17,7 +17,6 @@
     "lucide-react",
     "class-variance-authority"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "bencho code panes",
     "assistant-ui Code block"

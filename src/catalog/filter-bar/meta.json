@@ -11,7 +11,6 @@
     "src/components/dashboard/filter-bar-facet.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/button", "@poteto/checkbox", "@poteto/input-group", "@poteto/popover", "@poteto/data-table"],
   "inspiration": ["AffectUI (concept): Filters", "Linear (concept): filter chips"],
   "demos": [
     { "id": "filter-bar-1", "title": "Run facets", "description": "Status, agent and model facets with counts and a search inside each menu" },

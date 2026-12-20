@@ -16,9 +16,6 @@
     "@base-ui/react",
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "@poteto/button"
-  ],
   "inspiration": [
     "boardui (concept): Composer Attachments",
     "shadcn attachment"

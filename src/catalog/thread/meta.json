@@ -14,10 +14,6 @@
     "@shadcn/react",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/composer"
-  ],
   "inspiration": [
     "shadcn message-scroller",
     "boardui:application/agent-chat"

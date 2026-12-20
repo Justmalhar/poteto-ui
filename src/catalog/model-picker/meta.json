@@ -1,6 +1,6 @@
 {
   "name": "model-picker",
-  "title": "Model picker",
+  "title": "Model Picker",
   "description": "Chooses which model answers next, and how hard it thinks",
   "lead": "A chip with the current model that opens a menu of models, each with a short descriptor. Add an effort to show a Low, Medium, High row under the list.",
   "tier": "ai",
@@ -12,10 +12,6 @@
   "dependencies": [
     "motion",
     "lucide-react"
-  ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/toggle-group"
   ],
   "inspiration": [
     "bencho:magnet-select",

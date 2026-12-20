@@ -13,9 +13,6 @@
     "@base-ui/react",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/button"
-  ],
   "inspiration": [
     "bencho:toast-stack",
     "sonner"

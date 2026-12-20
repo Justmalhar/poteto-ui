@@ -1,6 +1,6 @@
 {
   "name": "context-meter",
-  "title": "Context meter",
+  "title": "Context Meter",
   "description": "Shows what fills the context window and frees room with Compact",
   "lead": "A card that splits the context window by kind, as one stacked bar or a field of dots. Point at a kind to isolate it, and press Compact to fold the chat down with a squeeze.",
   "tier": "ai",
@@ -11,9 +11,6 @@
   ],
   "dependencies": [
     "motion"
-  ],
-  "registryDependencies": [
-    "@poteto/button"
   ],
   "inspiration": [
     "bencho:context-meter (MIT, ported)"

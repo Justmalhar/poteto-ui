@@ -8,7 +8,6 @@
   "release": "v0.2",
   "files": ["src/components/ai/code-diff.tsx"],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/code-block"],
   "inspiration": ["GitHub pull request diffs"],
   "demos": [
     {"id": "code-diff-1", "title": "Unified diff", "description": "Old and new line numbers starting at line 12, with the file header to fold it away"},

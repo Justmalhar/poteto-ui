@@ -13,13 +13,6 @@
     "date-fns",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/answer-card",
-    "@poteto/avatar",
-    "@poteto/input",
-    "@poteto/skeleton",
-    "@poteto/button"
-  ],
   "inspiration": [
     "Poteto",
     "assistant-ui generative calendar example"

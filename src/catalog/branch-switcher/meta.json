@@ -1,6 +1,6 @@
 {
   "name": "branch-switcher",
-  "title": "Branch switcher",
+  "title": "Branch Switcher",
   "description": "Steps between the regenerated or edited versions of a reply",
   "lead": "Every regenerate or edit forks the conversation. Two chevrons around a 2 / 3 counter step through the versions, and the switcher hides itself when there is only one.",
   "tier": "ai",
@@ -12,7 +12,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "boardui:application/agent-chat",
     "assistant-ui Branches"

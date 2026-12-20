@@ -13,7 +13,6 @@
     "src/components/dashboard/task-board-data.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/avatar", "@poteto/badge", "@poteto/button", "@poteto/switch", "@poteto/toggle"],
   "inspiration": ["AffectUI (concept): Task board", "Linear (concept): board view"],
   "demos": [
     { "id": "task-board-1", "title": "Agent task board", "description": "Backlog, Running, Review and Done with agents, labels and pull request links" },

@@ -1,6 +1,6 @@
 {
   "name": "agent-plan",
-  "title": "Agent plan",
+  "title": "Agent Plan",
   "description": "Shows each step of a running agent as it starts, finishes or fails",
   "lead": "The plan a running agent is working through, one row per step with a status glyph and its elapsed time. The active step shimmers, and the bar under Step 3 of 7 fills as steps finish.",
   "tier": "ai",
@@ -12,11 +12,6 @@
   "dependencies": [
     "motion",
     "lucide-react"
-  ],
-  "registryDependencies": [
-    "@poteto/progress",
-    "@poteto/spinner",
-    "@poteto/tool-call"
   ],
   "inspiration": [
     "boardui (concept): Agent Progress",

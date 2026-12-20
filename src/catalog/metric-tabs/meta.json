@@ -11,7 +11,6 @@
     "src/components/dashboard/metric-tabs-data.ts"
   ],
   "dependencies": ["lucide-react", "motion", "recharts"],
-  "registryDependencies": ["@poteto/chart", "@poteto/tabs", "@poteto/toggle", "@poteto/toggle-group", "@poteto/number-ticker", "@poteto/stat-card"],
   "inspiration": ["AffectUI (concept): tabbed KPI chart", "Vercel Web Analytics (concept): metric tabs"],
   "demos": [
     { "id": "metric-tabs-1", "title": "Traffic overview", "description": "Click a tab or use the arrow keys to move the chart between four metrics" },

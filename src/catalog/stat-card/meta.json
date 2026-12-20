@@ -12,7 +12,6 @@
     "src/components/dashboard/stat-card-data.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/number-ticker", "@poteto/skeleton"],
   "inspiration": ["AffectUI (concept): KPI cards", "Poteto usage dashboard KPI row"],
   "demos": [
     { "id": "stat-card-1", "title": "KPI row", "description": "Tokens, spend, requests and latency; spend and latency count a drop as good news" },

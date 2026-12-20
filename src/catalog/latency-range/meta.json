@@ -14,10 +14,6 @@
     "motion",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/chart",
-    "@poteto/number-ticker"
-  ],
   "inspiration": [
     "affectui (concept): range bars",
     "Datadog (concept): latency percentiles"

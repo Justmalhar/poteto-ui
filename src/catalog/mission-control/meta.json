@@ -12,22 +12,6 @@
     "src/components/dashboard/mission-control-data.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/sheet",
-    "@poteto/date-range-picker",
-    "@poteto/dashboard-shell",
-    "@poteto/dashboard-sidebar",
-    "@poteto/dashboard-panel",
-    "@poteto/stat-card",
-    "@poteto/agent-lanes",
-    "@poteto/agent-inbox",
-    "@poteto/activity-feed",
-    "@poteto/away-summary",
-    "@poteto/running-now",
-    "@poteto/agent-tree",
-    "@poteto/trace-waterfall"
-  ],
   "inspiration": ["AffectUI (concept): agent operations dashboards"],
   "demos": [
     {

@@ -12,11 +12,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/answer-card",
-    "@poteto/skeleton",
-    "@poteto/button"
-  ],
   "inspiration": [
     "boardui (concept): Places Map",
     "assistant-ui generative places example"

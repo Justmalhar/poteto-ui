@@ -1,6 +1,6 @@
 {
   "name": "tool-approval",
-  "title": "Tool approval",
+  "title": "Tool Approval",
   "description": "Ask before an agent does something it cannot take back",
   "lead": "The exact command is in full view before anything runs. Approve with a press, a slide or Enter, or deny with Escape.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/tool-approval.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/kbd", "@poteto/tool-call"],
   "inspiration": ["assistant-ui Approval card", "bencho:slide-confirm"],
   "demos": [
     {"id": "tool-approval-1", "title": "Approve or deny", "description": "Deleting a remote branch waits for Delete or Deny, then runs as a tool call"},

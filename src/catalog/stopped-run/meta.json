@@ -1,6 +1,6 @@
 {
   "name": "stopped-run",
-  "title": "Stopped run",
+  "title": "Stopped Run",
   "description": "Keep a stopped answer and pick up right where it left off",
   "lead": "Pressing Stop never throws work away. The partial answer stays as it was, marked Stopped, with a Continue pill that resumes from the last word.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/stopped-run.tsx", "src/components/ui/marker.tsx"],
   "dependencies": ["lucide-react", "@base-ui/react", "class-variance-authority"],
-  "registryDependencies": [],
   "inspiration": ["assistant-ui Stopped run"],
   "demos": [
     {"id": "stopped-run-1", "title": "Stop and continue", "description": "A packing list stops mid sentence, then Continue finishes the same paragraph"},

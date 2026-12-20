@@ -1,6 +1,6 @@
 {
   "name": "tool-call",
-  "title": "Tool call",
+  "title": "Tool Call",
   "description": "Show each tool an agent calls, from running to done or failed",
   "lead": "Every call the agent makes appears as a card with its live status. Arguments and results fold away until you need them, and quick actions fan out from the corner.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/tool-call.tsx"],
   "dependencies": ["@base-ui/react", "motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/spinner", "@poteto/collapsible", "@poteto/code-block"],
   "inspiration": ["assistant-ui Tool call", "bencho:action-node"],
   "demos": [
     {"id": "tool-call-1", "title": "Pending, running, done", "description": "A docs search goes from pending to running to done; hover for quick actions"},

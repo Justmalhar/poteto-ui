@@ -11,7 +11,6 @@
     "src/components/dashboard/compact-breakdown-data.ts"
   ],
   "dependencies": ["motion"],
-  "registryDependencies": ["@poteto/number-ticker", "@poteto/stat-card", "@poteto/toggle-group"],
   "inspiration": ["AffectUI (concept): animated breakdown", "bencho context meter"],
   "demos": [
     { "id": "compact-breakdown-1", "title": "Spend by model", "description": "Switch the period and watch the ranks reshuffle while the figures roll" },

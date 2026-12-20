@@ -12,11 +12,6 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/input",
-    "@poteto/textarea"
-  ],
   "inspiration": [
     "bencho:label-input"
   ],

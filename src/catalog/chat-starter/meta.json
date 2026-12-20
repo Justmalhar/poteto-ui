@@ -15,26 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/agent-thinking",
-    "@poteto/attachments",
-    "@poteto/branch-switcher",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/composer-panel",
-    "@poteto/empty-state",
-    "@poteto/inline-citation",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/message-actions",
-    "@poteto/model-picker",
-    "@poteto/sources",
-    "@poteto/stopped-run",
-    "@poteto/streaming-text",
-    "@poteto/suggestions",
-    "@poteto/thread",
-    "@poteto/toast"
-  ],
   "inspiration": [
     "boardui:application/agent-chat"
   ],

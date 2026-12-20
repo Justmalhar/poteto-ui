@@ -17,17 +17,6 @@
     "lucide-react",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/avatar",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/resizable",
-    "@poteto/suggestions",
-    "@poteto/thread",
-    "@poteto/typing-indicator"
-  ],
   "inspiration": [
     "assistant-ui (concept): Assistant sidebar"
   ],

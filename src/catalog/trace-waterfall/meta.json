@@ -12,7 +12,6 @@
     "src/components/dashboard/trace-waterfall-data.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/badge", "@poteto/run-activity", "@poteto/tool-call"],
   "inspiration": ["AffectUI (concept): Trace view", "Langfuse (concept): Trace timeline"],
   "demos": [
     { "id": "trace-waterfall-1", "title": "Full run", "description": "Nested spans with the detail panel beside them; use arrow keys to move and fold" },

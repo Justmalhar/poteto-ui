@@ -1,6 +1,6 @@
 {
   "name": "terminal-block",
-  "title": "Terminal block",
+  "title": "Terminal Block",
   "description": "Watch a command run live and see exactly how it ended",
   "lead": "Output lands line by line under the command while a cursor blinks, then an exit status takes over. Long output folds behind Show all, and copy takes the whole transcript.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/terminal-block.tsx"],
   "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/spinner", "@poteto/code-block", "@poteto/tool-call"],
   "inspiration": ["assistant-ui Terminal block"],
   "demos": [
     {"id": "terminal-block-1", "title": "Streaming to Exit 0", "description": "A test run streams line by line, then settles on Exit 0"},

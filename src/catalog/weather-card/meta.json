@@ -14,12 +14,6 @@
     "motion",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/answer-card",
-    "@poteto/chart",
-    "@poteto/skeleton",
-    "@poteto/number-ticker"
-  ],
   "inspiration": [
     "boardui (concept): Weather",
     "assistant-ui generative weather example"

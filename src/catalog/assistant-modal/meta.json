@@ -17,19 +17,6 @@
     "lucide-react",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/avatar",
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/dropdown-menu",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/suggestions",
-    "@poteto/table",
-    "@poteto/thread",
-    "@poteto/typing-indicator"
-  ],
   "inspiration": [
     "assistant-ui (concept): Assistant modal and launcher"
   ],

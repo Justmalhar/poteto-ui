@@ -15,12 +15,6 @@
     "motion",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/chart",
-    "@poteto/toggle",
-    "@poteto/toggle-group",
-    "@poteto/number-ticker"
-  ],
   "inspiration": [
     "affectui (concept): chart cards",
     "Vercel Analytics (concept): period comparison"

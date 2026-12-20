@@ -13,16 +13,6 @@
     "src/components/templates/image-studio-viewer.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/composer-panel",
-    "@poteto/dialog",
-    "@poteto/generation-card",
-    "@poteto/sheet",
-    "@poteto/suggestions"
-  ],
   "inspiration": ["boardui (concept): AI Image Generation"],
   "demos": [
     {

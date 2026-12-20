@@ -1,6 +1,6 @@
 {
   "name": "tool-failure",
-  "title": "Tool failure",
+  "title": "Tool Failure",
   "description": "Retry one failed call without restarting the whole turn",
   "lead": "When a single call fails, only that call needs another go. The card shows the error and the attempt count, and Retry runs just that call again.",
   "tier": "ai",
@@ -8,7 +8,6 @@
   "release": "v0.1",
   "files": ["src/components/ai/tool-failure.tsx"],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/tool-call"],
   "inspiration": ["assistant-ui Tool failure"],
   "demos": [
     {"id": "tool-failure-1", "title": "Retry that succeeds", "description": "A page fetch times out, then succeeds on Retry and becomes a finished call"},

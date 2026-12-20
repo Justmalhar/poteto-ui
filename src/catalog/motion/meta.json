@@ -10,7 +10,6 @@
     "src/app/globals.css"
   ],
   "dependencies": [],
-  "registryDependencies": [],
   "inspiration": [
     "bencho motion tokens",
     "boardui:foundations/motion"

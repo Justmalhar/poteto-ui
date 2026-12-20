@@ -14,23 +14,6 @@
     "src/components/templates/use-scripted-chat.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": [
-    "@poteto/avatar",
-    "@poteto/button",
-    "@poteto/toast",
-    "@poteto/composer",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/message-actions",
-    "@poteto/sources",
-    "@poteto/thread",
-    "@poteto/agent-thinking",
-    "@poteto/attachments",
-    "@poteto/branch-switcher",
-    "@poteto/inline-citation",
-    "@poteto/stopped-run",
-    "@poteto/streaming-text"
-  ],
   "inspiration": ["assistant-ui (concept): Shared conversation"],
   "demos": [
     {

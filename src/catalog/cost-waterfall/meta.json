@@ -14,11 +14,6 @@
     "motion",
     "recharts"
   ],
-  "registryDependencies": [
-    "@poteto/chart",
-    "@poteto/toggle-group",
-    "@poteto/number-ticker"
-  ],
   "inspiration": [
     "affectui (concept): waterfall chart",
     "LangSmith (concept): run cost breakdown"

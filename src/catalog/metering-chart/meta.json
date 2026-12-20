@@ -11,7 +11,6 @@
     "src/components/dashboard/metering-chart-data.ts"
   ],
   "dependencies": ["motion", "recharts"],
-  "registryDependencies": ["@poteto/badge", "@poteto/chart", "@poteto/number-ticker", "@poteto/stat-card"],
   "inspiration": ["AffectUI (concept): metering chart", "Stripe usage based billing (concept)"],
   "demos": [
     { "id": "metering-chart-1", "title": "Live this month", "description": "Today's striped bar grows every two seconds and the totals roll with it" },

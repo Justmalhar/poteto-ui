@@ -12,7 +12,6 @@
     "src/components/dashboard/agent-tree-data.ts"
   ],
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/spinner"],
   "inspiration": ["AffectUI (concept): Agent hierarchy", "Org charts (concept): Reporting lines"],
   "demos": [
     { "id": "agent-tree-1", "title": "Orchestrator run", "description": "Three sub-agents fan out from the orchestrator; approve the highlighted card to resume it" },

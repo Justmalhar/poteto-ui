@@ -15,18 +15,6 @@
     "lucide-react",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/badge",
-    "@poteto/button",
-    "@poteto/checkbox",
-    "@poteto/dropdown-menu",
-    "@poteto/empty",
-    "@poteto/input-group",
-    "@poteto/select",
-    "@poteto/skeleton",
-    "@poteto/table",
-    "@poteto/toggle-group"
-  ],
   "inspiration": [
     "AffectUI (concept): Data tables",
     "TanStack Table (concept): column definitions"

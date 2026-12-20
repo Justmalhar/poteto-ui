@@ -13,20 +13,6 @@
     "src/components/templates/use-voice-session.ts"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": [
-    "@poteto/agent-thinking",
-    "@poteto/button",
-    "@poteto/composer",
-    "@poteto/label",
-    "@poteto/message",
-    "@poteto/popover",
-    "@poteto/radio-group",
-    "@poteto/streaming-text",
-    "@poteto/thread",
-    "@poteto/toggle-group",
-    "@poteto/voice-input",
-    "@poteto/voice-orb"
-  ],
   "inspiration": ["assistant-ui (concept): Voice conversation", "assistant-ui (concept): Orb"],
   "demos": [
     {

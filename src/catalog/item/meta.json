@@ -14,9 +14,6 @@
     "class-variance-authority",
     "cn"
   ],
-  "registryDependencies": [
-    "@poteto/separator"
-  ],
   "inspiration": [
     "bencho slabs"
   ],

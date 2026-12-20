@@ -16,7 +16,6 @@
     "@base-ui/react",
     "class-variance-authority"
   ],
-  "registryDependencies": [],
   "inspiration": [
     "boardui:application/agent-chat",
     "assistant-ui Message"

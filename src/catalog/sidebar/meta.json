@@ -15,11 +15,6 @@
     "class-variance-authority",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/sheet",
-    "@poteto/input"
-  ],
   "inspiration": [
     "shadcn Sidebar",
     "ChatGPT and Claude history rails"

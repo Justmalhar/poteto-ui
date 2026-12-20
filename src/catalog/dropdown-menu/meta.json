@@ -15,9 +15,6 @@
     "lucide-react",
     "cn"
   ],
-  "registryDependencies": [
-    "@poteto/kbd"
-  ],
   "inspiration": [
     "bencho:magnet-select",
     "shadcn Dropdown Menu"

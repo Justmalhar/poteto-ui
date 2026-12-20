@@ -18,17 +18,6 @@
     "lucide-react",
     "motion"
   ],
-  "registryDependencies": [
-    "@poteto/button",
-    "@poteto/command",
-    "@poteto/composer",
-    "@poteto/kbd",
-    "@poteto/markdown-text",
-    "@poteto/message",
-    "@poteto/message-actions",
-    "@poteto/sources",
-    "@poteto/thread"
-  ],
   "inspiration": [
     "assistant-ui (concept): Assistant modal",
     "Docs search palettes with an Ask AI row"

@@ -10,7 +10,6 @@
     "src/components/dashboard/change-summary.tsx"
   ],
   "dependencies": ["lucide-react", "motion"],
-  "registryDependencies": ["@poteto/number-ticker", "@poteto/stat-card"],
   "inspiration": ["AffectUI (concept): metric changes list", "Weekly digest emails (concept)"],
   "demos": [
     { "id": "change-summary-1", "title": "Weekly digest", "description": "Six agent metrics with trend lines tinted by whether the move is good news" },
