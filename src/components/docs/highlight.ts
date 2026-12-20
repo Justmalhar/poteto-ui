@@ -25,8 +25,8 @@ export function usageSnippet(sources: { path: string; code: string }[]) {
         .flatMap((match) => match[1].split(","))
         .map((name) => name.trim())
         .filter(Boolean)
-      const module = source.path.replace(/^src\//, "@/").replace(/\.tsx?$/, "")
-      return names.length ? `import { ${names.join(", ")} } from "${module}"` : null
+      const specifier = source.path.replace(/^src\//, "@/").replace(/\.tsx?$/, "")
+      return names.length ? `import { ${names.join(", ")} } from "${specifier}"` : null
     })
     .filter(Boolean)
     .join("\n")

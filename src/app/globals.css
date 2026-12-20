@@ -273,6 +273,13 @@
   }
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @keyframes pt-shimmer {
   from {
     background-position: 200% center;

@@ -26,9 +26,10 @@ export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrame
       <TabsContent
         value="preview"
         className={cn(
-          "@container m-2 mt-0 flex items-center justify-center overflow-x-auto rounded-lg p-6 @md:p-10",
+          "@container flex items-center justify-center overflow-x-auto p-4 @md:p-10",
           tall ? "min-h-[560px]" : "min-h-[340px]",
-          surface === "stage" ? "bg-stage" : "bg-card shadow-ring"
+          // A stage well is set apart by tone; a card well sits flush under a single hairline so the frame keeps one edge.
+          surface === "stage" ? "m-2 mt-0 rounded-lg bg-stage" : "bg-card shadow-[0_-1px_0_var(--border)]"
         )}
       >
         <div className="flex w-full min-w-0 justify-center">

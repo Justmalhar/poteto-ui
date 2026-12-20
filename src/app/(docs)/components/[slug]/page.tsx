@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
@@ -7,8 +6,8 @@ import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
-import { findItem, neighbours } from "@/components/docs/nav"
-import { Toc } from "@/components/docs/toc"
+import { DocsArticle, DocsHeader, DocsSection, PageNav } from "@/components/docs/docs-page"
+import { findItem } from "@/components/docs/nav"
 
 export function generateStaticParams() {
   return catalog.map((item) => ({ slug: item.name }))
@@ -71,108 +70,97 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
     ...examples.map((demo) => ({ id: demo.id.split("/")[1], title: demo.title, depth: 1 })),
     ...(item.props?.length ? [{ id: "props", title: "API reference" }] : []),
   ]
-  const { previous, next } = neighbours(item.name)
 
   return (
-    <div className="flex gap-12 pt-8">
-      <article className="flex min-w-0 flex-1 flex-col gap-14">
-        <header className="flex flex-col gap-3">
-          <p className="text-ui text-muted-foreground">{item.category}</p>
-          <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.016em]">{item.title}</h1>
-          <p className="max-w-2xl text-prose text-muted-foreground">{item.lead}</p>
-        </header>
+    <DocsArticle toc={toc}>
+      <DocsHeader eyebrow={item.category} title={item.title} lead={item.lead} />
 
-        {hero && (
-          <section id={hero.id.split("/")[1]} className="-mt-4 flex scroll-mt-20 flex-col">
-            <DemoFrame id={hero.id} html={hero.html} code={hero.code} surface={surface} tall={tall} />
-          </section>
-        )}
+      {hero && (
+        <section id={hero.id.split("/")[1]} className="-mt-4 flex scroll-mt-20 flex-col">
+          <DemoFrame id={hero.id} html={hero.html} code={hero.code} surface={surface} tall={tall} />
+        </section>
+      )}
 
-        {installable && (
-          <section id="installation" className="flex scroll-mt-20 flex-col gap-3">
-            <h2 className="text-heading font-medium">Installation</h2>
-            <InstallTabs commands={commands} />
-            <details className="group">
-              <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
-              <div className="mt-3 flex flex-col gap-3">
-                {item.dependencies?.length ? (
-                  <p className="text-ui text-muted-foreground">
-                    Install <code className="font-mono text-foreground">{item.dependencies.join(" ")}</code>, then copy these files into your project.
-                  </p>
-                ) : null}
-                {sources.map((source) => (
-                  <DocsCodeBlock key={source.path} html={source.html} code={source.code} label={source.path} />
-                ))}
-              </div>
-            </details>
-          </section>
-        )}
-
-        {usage && (
-          <section id="usage" className="flex scroll-mt-20 flex-col gap-3">
-            <h2 className="text-heading font-medium">Usage</h2>
-            <DocsCodeBlock html={usage} code={imports} label="Import" />
-          </section>
-        )}
-
-        {examples.length > 0 && (
-          <section id="examples" className="flex scroll-mt-20 flex-col gap-10">
-            <h2 className="text-heading font-medium">Examples</h2>
-            {examples.map((demo) => (
-              <section key={demo.id} id={demo.id.split("/")[1]} className="flex scroll-mt-20 flex-col gap-3">
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-title font-medium">{demo.title}</h3>
-                  <p className="text-ui text-muted-foreground">{demo.description}</p>
-                </div>
-                <DemoFrame id={demo.id} html={demo.html} code={demo.code} surface={surface} tall={tall} />
-              </section>
-            ))}
-          </section>
-        )}
-
-        {item.props?.length ? (
-          <section id="props" className="flex scroll-mt-20 flex-col gap-3">
-            <h2 className="text-heading font-medium">API reference</h2>
-            <div className="overflow-x-auto rounded-lg shadow-ring">
-              <table className="w-full text-left text-ui">
-                <thead className="bg-wash text-muted-foreground">
-                  <tr>
-                    <th className="h-9 px-4 font-medium">Prop</th>
-                    <th className="h-9 px-4 font-medium">Type</th>
-                    <th className="h-9 px-4 font-medium">Default</th>
-                    <th className="h-9 px-4 font-medium">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {item.props.map((prop) => (
-                    <tr key={prop.name} className="border-t border-border align-top">
-                      <td className="px-4 py-2.5 font-mono text-[12px]">{prop.name}</td>
-                      <td className="px-4 py-2.5 font-mono text-[12px] text-muted-foreground">{prop.type}</td>
-                      <td className="px-4 py-2.5 font-mono text-[12px]">{prop.default ?? "none"}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">{prop.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      {installable && (
+        <DocsSection id="installation" title="Installation">
+          <InstallTabs commands={commands} />
+          <details className="group">
+            <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
+            <div className="mt-3 flex flex-col gap-3">
+              {item.dependencies?.length ? (
+                <p className="text-ui text-muted-foreground">
+                  Install <code className="font-mono text-foreground">{item.dependencies.join(" ")}</code>, then copy these files into your project.
+                </p>
+              ) : null}
+              {sources.map((source) => (
+                <DocsCodeBlock key={source.path} html={source.html} code={source.code} label={source.path} />
+              ))}
             </div>
-          </section>
-        ) : null}
+          </details>
+        </DocsSection>
+      )}
 
-        <nav aria-label="Related" className="grid gap-4 sm:grid-cols-2">
-          {[previous, next].map((entry, index) =>
-            entry ? (
-              <Link key={entry.name} href={`/components/${entry.name}`} className="focus-ring flex flex-col gap-1 rounded-lg bg-card p-5 shadow-ring transition-colors duration-[160ms] hover:bg-wash">
-                <span className="text-caption text-muted-foreground">{index === 0 ? "Previous" : "Next"}</span>
-                <span className="text-title font-medium">{entry.title}</span>
-                <span className="line-clamp-1 text-ui text-muted-foreground">{entry.description}</span>
-              </Link>
-            ) : (
-              <span key={index} />
-            )
-          )}
-        </nav>
-      </article>
-      <Toc entries={toc} />
-    </div>
+      {usage && (
+        <DocsSection id="usage" title="Usage">
+          <DocsCodeBlock html={usage} code={imports} label="Import" />
+        </DocsSection>
+      )}
+
+      {examples.length > 0 && (
+        <section id="examples" className="flex scroll-mt-20 flex-col gap-10">
+          <h2 className="text-heading font-medium">Examples</h2>
+          {examples.map((demo) => (
+            <section key={demo.id} id={demo.id.split("/")[1]} className="flex scroll-mt-20 flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <h3 className="text-title font-medium">{demo.title}</h3>
+                <p className="text-ui text-muted-foreground">{demo.description}</p>
+              </div>
+              <DemoFrame id={demo.id} html={demo.html} code={demo.code} surface={surface} tall={tall} />
+            </section>
+          ))}
+        </section>
+      )}
+
+      {item.props?.length ? (
+        <DocsSection id="props" title="API reference">
+          <div className="hidden overflow-hidden rounded-lg shadow-ring sm:block">
+            <table className="w-full text-left text-ui">
+              <thead className="bg-wash text-muted-foreground">
+                <tr>
+                  <th className="h-9 px-4 font-medium">Prop</th>
+                  <th className="h-9 px-4 font-medium">Type</th>
+                  <th className="h-9 px-4 font-medium">Default</th>
+                  <th className="h-9 px-4 font-medium">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.props.map((prop) => (
+                  <tr key={prop.name} className="border-t border-border align-top">
+                    <td className="px-4 py-2.5 font-mono text-caption whitespace-nowrap">{prop.name}</td>
+                    <td className="px-4 py-2.5 font-mono text-caption break-words text-muted-foreground">{prop.type}</td>
+                    <td className="px-4 py-2.5 font-mono text-caption whitespace-nowrap">{prop.default ?? "none"}</td>
+                    <td className="min-w-[200px] px-4 py-2.5 font-normal text-muted-foreground">{prop.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <dl className="flex flex-col overflow-hidden rounded-lg shadow-ring sm:hidden">
+            {item.props.map((prop, index) => (
+              <div key={prop.name} className={index ? "flex flex-col gap-1.5 border-t border-border p-4" : "flex flex-col gap-1.5 p-4"}>
+                <dt className="flex items-baseline justify-between gap-3 font-mono text-caption">
+                  <span className="text-foreground">{prop.name}</span>
+                  <span className="text-muted-foreground">{prop.default ?? "none"}</span>
+                </dt>
+                <dd className="font-mono text-caption break-words text-muted-foreground">{prop.type}</dd>
+                <dd className="text-ui font-normal text-muted-foreground">{prop.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </DocsSection>
+      ) : null}
+
+      <PageNav href={`/components/${item.name}`} />
+    </DocsArticle>
   )
 }

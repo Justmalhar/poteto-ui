@@ -1,23 +1,14 @@
 "use client"
 
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react"
+import { lazy, Suspense } from "react"
 import { demoLoaders } from "@/catalog/generated"
 
-const cache = new Map<string, LazyExoticComponent<ComponentType>>()
-
-function load(id: string) {
-  let component = cache.get(id)
-  if (!component) {
-    const loader = demoLoaders[id]
-    if (!loader) throw new Error(`Unknown demo ${id}`)
-    component = lazy(loader)
-    cache.set(id, component)
-  }
-  return component
-}
+// lazy() defers the import until first render, so one entry per demo costs nothing up front.
+const demos = Object.fromEntries(Object.entries(demoLoaders).map(([id, loader]) => [id, lazy(loader)]))
 
 export function Demo({ id }: { id: string }) {
-  const Component = load(id)
+  const Component = demos[id]
+  if (!Component) throw new Error(`Unknown demo ${id}`)
   return (
     <Suspense fallback={<div className="h-10 w-40 animate-pulse rounded-full bg-track" />}>
       <Component />

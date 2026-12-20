@@ -4,6 +4,9 @@ export type Tier = (typeof TIERS)[number]
 export const RELEASES = ["v0.1", "v0.2", "later"] as const
 export type Release = (typeof RELEASES)[number]
 
+// Docs badge per release: v0.2 items have shipped since the first cut, later items are planned.
+export const RELEASE_BADGE: Record<Release, "New" | "Soon" | null> = { "v0.1": null, "v0.2": "New", later: "Soon" }
+
 export type DemoMeta = {
   id: string
   title: string
