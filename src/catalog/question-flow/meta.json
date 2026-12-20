@@ -1,0 +1,22 @@
+{
+  "name": "question-flow",
+  "title": "Question flow",
+  "description": "The agent asks one multiple choice question at a time, with number keys and an Other row.",
+  "lead": "When an agent needs input it asks inline, one question at a time, instead of a wall of text. Options are 40px rows with their number key shown, an Other row turns into a text field, and Skip and Continue pills move on. Several questions get step dots that stretch to mark the current one.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.1",
+  "files": ["src/components/ai/question-flow.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/input", "@poteto/kbd"],
+  "inspiration": ["boardui (concept): Questionnaire", "bencho:step-player", "assistant-ui Question flow"],
+  "demos": [
+    { "id": "question-flow-1", "title": "One question with Other", "description": "A database question with Postgres, Supabase and SQLite rows keyed 1 to 3 and an Other row keyed 4 that opens a text field; Send collapses it to Answer sent with the choice." },
+    { "id": "question-flow-2", "title": "Three questions", "description": "Step dots and 1 of 3 above a landing page brief; each Continue slides the next question in, and the last shows every answer with skipped ones marked." }
+  ],
+  "props": [
+    { "name": "questions", "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]", "description": "Asked in order. Keys 1 to 9 pick an option; Enter continues." },
+    { "name": "onComplete", "type": "(answers: Record<string, string | null>) => void", "description": "Called after the last question. Skipped questions are null." },
+    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring." }
+  ]
+}

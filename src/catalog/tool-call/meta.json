@@ -1,0 +1,28 @@
+{
+  "name": "tool-call",
+  "title": "Tool call",
+  "description": "A tool card that goes pending, running, done or failed, with its arguments folded away.",
+  "lead": "One call the agent made, as a card in the thread. The head carries a 28px wash icon, the tool name and a status that shimmers, spins, settles to a green check or fails with a red x. Arguments and result fold under the head as code, and secondary actions fan out of the top-right corner on hover.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.1",
+  "files": ["src/components/ai/tool-call.tsx"],
+  "dependencies": ["@base-ui/react", "motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/spinner", "@poteto/collapsible", "@poteto/code-block"],
+  "inspiration": ["assistant-ui Tool call", "bencho:action-node"],
+  "demos": [
+    { "id": "tool-call-1", "title": "Pending, running, done", "description": "A Search docs card shimmers Pending, spins Running, then lands on a green check with 2.2s; hover it and Run again, Copy and Open fan out of the corner. A Replay pill restarts it." },
+    { "id": "tool-call-2", "title": "Every status", "description": "Five stacked cards: Pending shimmer, Running spinner, Needs approval with a yellow shield, done with a check and 1.4s, and Failed with a red x." },
+    { "id": "tool-call-3", "title": "Arguments and result open", "description": "A Query database card opened to show its SQL arguments and JSON rows as code blocks with copy buttons, the answer below it." }
+  ],
+  "props": [
+    { "name": "name", "type": "string", "description": "Tool name shown in the head at 14px." },
+    { "name": "status", "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\"", "default": "\"done\"", "description": "Drives the status at the right of the head." },
+    { "name": "args", "type": "unknown", "description": "Arguments. Strings render as is, anything else as formatted JSON." },
+    { "name": "result", "type": "unknown", "description": "Result, rendered under the arguments when the card opens." },
+    { "name": "error", "type": "string", "description": "Error output, rendered as a red code block." },
+    { "name": "duration", "type": "number", "description": "Seconds the call took, shown beside the check when done." },
+    { "name": "actions", "type": "{ label: string; icon: ReactNode; onClick?: () => void }[]", "description": "Up to three secondary actions that fan out of the top-right corner on hover or focus. Always visible on touch." },
+    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." }
+  ]
+}

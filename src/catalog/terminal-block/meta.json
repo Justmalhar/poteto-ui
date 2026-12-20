@@ -1,0 +1,25 @@
+{
+  "name": "terminal-block",
+  "title": "Terminal block",
+  "description": "Command output streaming line by line in mono, ending on an exit status pill.",
+  "lead": "What a shell command printed, as it printed it. Lines land one at a time in Geist Mono under the command, with a blinking block cursor while it runs, then an Exit 0 or Exit 1 pill takes the Running pill's place. Long output folds to its latest lines with a Show all toggle, and copy takes the whole transcript.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.1",
+  "files": ["src/components/ai/terminal-block.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/spinner", "@poteto/code-block", "@poteto/tool-call"],
+  "inspiration": ["assistant-ui Terminal block"],
+  "demos": [
+    { "id": "terminal-block-1", "title": "Streaming to Exit 0", "description": "bun test output arrives line by line beside a Running pill and a blinking cursor, then settles on a green Exit 0 pill and 2.9s. A Replay pill runs it again." },
+    { "id": "terminal-block-2", "title": "Long output that fails", "description": "A build streams 20 lines with type errors in red, folds to the latest 8 with a Show all 20 lines toggle, and ends on a red Exit 1 pill." }
+  ],
+  "props": [
+    { "name": "command", "type": "string", "description": "The command, shown after a muted $ in the header." },
+    { "name": "lines", "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]", "description": "Output so far. Append to stream." },
+    { "name": "status", "type": "\"running\" | \"ok\" | \"error\"", "default": "\"ok\"", "description": "Running shows a spinner pill and cursor and keeps the view pinned to the newest line." },
+    { "name": "exitCode", "type": "number", "description": "Shown in the exit pill. Defaults to 0 for ok and 1 for error." },
+    { "name": "duration", "type": "number", "description": "Seconds the command ran, shown once it ends." },
+    { "name": "collapseAfter", "type": "number", "default": "12", "description": "Line count above which the output folds behind a Show all toggle." }
+  ]
+}

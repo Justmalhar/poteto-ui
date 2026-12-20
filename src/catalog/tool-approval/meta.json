@@ -1,0 +1,26 @@
+{
+  "name": "tool-approval",
+  "title": "Tool approval",
+  "description": "Approve or deny a destructive call with the command in view, or slide to confirm.",
+  "lead": "The pause before an agent does something it cannot take back. The card shows the exact command as code, then asks with a Deny wash pill and an ink pill, or with a track you slide across. Enter approves and Escape denies while the card has focus.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.1",
+  "files": ["src/components/ai/tool-approval.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/kbd", "@poteto/tool-call"],
+  "inspiration": ["assistant-ui Approval card", "bencho:slide-confirm"],
+  "demos": [
+    { "id": "tool-approval-1", "title": "Approve or deny", "description": "A Delete remote branch card with the git command, Deny and Delete pills carrying Esc and Enter keys; approving turns it into a running tool call that lands on a check." },
+    { "id": "tool-approval-2", "title": "Slide to confirm", "description": "An rm -rf command above a track with an ink thumb; drag it past the end to approve and it locks with a check, or press Deny." }
+  ],
+  "props": [
+    { "name": "name", "type": "string", "description": "Tool name in the head." },
+    { "name": "command", "type": "string", "description": "The exact command or payload, shown as code with a copy button." },
+    { "name": "variant", "type": "\"buttons\" | \"slide\"", "default": "\"buttons\"", "description": "Pill pair, or a slide-to-confirm track beside a Deny pill." },
+    { "name": "approveLabel", "type": "string", "default": "\"Run\"", "description": "Label of the approve pill, also used as Slide to <label>." },
+    { "name": "onApprove", "type": "() => void", "description": "Called once on approve, by press, slide or Enter." },
+    { "name": "onDeny", "type": "() => void", "description": "Called once on deny, by press or Escape." },
+    { "name": "autoFocus", "type": "boolean", "default": "false", "description": "Focuses the card on mount so Enter and Escape work at once." }
+  ]
+}
