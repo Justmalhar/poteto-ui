@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Loader2Icon } from "lucide-react"
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,box-shadow,scale] duration-[160ms] ease-out-soft active:not-aria-[haspopup]:not-disabled:scale-[0.96] focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,box-shadow,scale] duration-[160ms] ease-out-soft active:not-aria-[haspopup]:not-disabled:scale-[0.96] focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 data-loading:disabled:opacity-100 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

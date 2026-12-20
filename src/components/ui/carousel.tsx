@@ -140,9 +140,14 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   const { carouselRef, orientation } = useCarousel()
 
   return (
+    // Breathing room on the cross axis keeps focus rings of slide content from
+    // being clipped. Main axis padding would shift Embla's snap points.
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      className={cn(
+        "overflow-hidden",
+        orientation === "horizontal" ? "-my-1 py-1" : "-mx-1 px-1"
+      )}
       data-slot="carousel-content"
     >
       <div

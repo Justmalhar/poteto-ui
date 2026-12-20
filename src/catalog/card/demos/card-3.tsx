@@ -6,13 +6,13 @@ export default function CardStroke() {
       <Card stroke={false} size="sm" className="w-48">
         <CardHeader>
           <CardTitle>Flat</CardTitle>
-          <CardDescription>stroke off, on the stage</CardDescription>
+          <CardDescription>No ring, sits on the stage</CardDescription>
         </CardHeader>
       </Card>
       <Card size="sm" className="w-48">
         <CardHeader>
           <CardTitle>Ringed</CardTitle>
-          <CardDescription>1px hairline ring</CardDescription>
+          <CardDescription>Hairline ring for white pages</CardDescription>
         </CardHeader>
       </Card>
     </div>

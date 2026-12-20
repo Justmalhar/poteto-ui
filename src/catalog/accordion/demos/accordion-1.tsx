@@ -10,7 +10,7 @@ const faqs = [
 
 export default function AccordionDefault() {
   return (
-    <Accordion className="max-w-md">
+    <Accordion defaultValue={[faqs[0].q]} className="max-w-md">
       {faqs.map((faq) => (
         <AccordionItem key={faq.q} value={faq.q}>
           <AccordionTrigger>{faq.q}</AccordionTrigger>

@@ -8,7 +8,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer relative flex size-[18px] shrink-0 items-center justify-center rounded-xs bg-track text-primary-foreground outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft after:absolute after:-inset-x-3 after:-inset-y-2 hover:bg-wash-on active:not-data-disabled:scale-[0.96] focus-visible:shadow-focus group-has-[:focus-visible]/field-label:shadow-none data-checked:bg-primary data-indeterminate:bg-primary aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-disabled:cursor-not-allowed data-disabled:opacity-50 group-has-disabled/field:opacity-50 motion-reduce:transition-none",
+        "peer relative flex size-[18px] shrink-0 items-center justify-center rounded-xs bg-track text-primary-foreground outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)] before:transition-opacity before:duration-[160ms] after:absolute after:-inset-x-3 after:-inset-y-2 hover:bg-wash-on data-checked:before:opacity-0 data-indeterminate:before:opacity-0 aria-invalid:before:opacity-0 active:not-data-disabled:scale-[0.96] focus-visible:shadow-focus group-has-[:focus-visible]/field-label:shadow-none data-checked:bg-primary data-indeterminate:bg-primary aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-disabled:cursor-not-allowed data-disabled:opacity-50 group-has-disabled/field:opacity-50 motion-reduce:transition-none",
         className
       )}
       {...props}

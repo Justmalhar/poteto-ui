@@ -14,8 +14,8 @@ import { FolderIcon, Share2Icon } from "lucide-react"
 export default function BreadcrumbChatHeader() {
   return (
     <header className="glass flex w-full max-w-xl items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-4 shadow-ring">
-      <Breadcrumb className="min-w-0">
-        <BreadcrumbList className="flex-nowrap">
+      <Breadcrumb>
+        <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="#" className="inline-flex items-center gap-1.5">
               <FolderIcon className="size-3.5" aria-hidden />
@@ -23,7 +23,7 @@ export default function BreadcrumbChatHeader() {
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
-          <BreadcrumbItem className="min-w-0">
+          <BreadcrumbItem>
             <BreadcrumbPage>Press release draft</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>

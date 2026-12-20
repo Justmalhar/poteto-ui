@@ -21,7 +21,7 @@ export default function CollapsibleToolCall() {
       <CollapsibleContent>
         <ul className="flex flex-col gap-1 px-2 pb-2">
           {sources.map((source) => (
-            <li key={source.host} className="flex h-10 items-center justify-between gap-3 rounded-sm px-2 hover:bg-wash">
+            <li key={source.host} className="flex h-10 items-center justify-between gap-3 rounded-sm px-2">
               <span className="truncate text-ui">{source.title}</span>
               <span className="shrink-0 text-caption text-muted-foreground">{source.host}</span>
             </li>

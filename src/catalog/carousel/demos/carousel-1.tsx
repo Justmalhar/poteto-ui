@@ -8,20 +8,23 @@ const starters = [
 ]
 
 export default function CarouselDefault() {
+  // The arrows sit outside the carousel, so the padding keeps them in bounds.
   return (
-    <Carousel className="w-full max-w-60 sm:max-w-xs">
-      <CarouselContent>
-        {starters.map((s) => (
-          <CarouselItem key={s.title}>
-            <div className="flex h-36 flex-col justify-between rounded-lg bg-card p-4 shadow-ring">
-              <span className="text-caption text-muted-foreground">{s.title}</span>
-              <span className="text-title font-medium">{s.prompt}</span>
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
+    <div className="w-full max-w-sm px-12">
+      <Carousel>
+        <CarouselContent>
+          {starters.map((s) => (
+            <CarouselItem key={s.title}>
+              <div className="flex h-36 flex-col justify-between rounded-lg bg-card p-4 shadow-ring-inset">
+                <span className="text-caption text-muted-foreground">{s.title}</span>
+                <span className="text-title font-medium">{s.prompt}</span>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    </div>
   )
 }

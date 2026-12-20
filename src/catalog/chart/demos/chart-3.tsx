@@ -27,9 +27,9 @@ const config = {
 export default function ChartLatency() {
   return (
     <ChartContainer config={config} className="h-60 w-full max-w-lg">
-      <LineChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
+      <LineChart data={data} margin={{ left: 20, right: 20, top: 8 }}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="hour" tickLine={false} axisLine={false} tickMargin={8} />
+        <XAxis dataKey="hour" tickLine={false} axisLine={false} tickMargin={8} interval="preserveStartEnd" />
         <YAxis yAxisId="first" hide />
         <YAxis yAxisId="full" hide orientation="right" />
         <ChartTooltip content={<ChartTooltipContent />} />

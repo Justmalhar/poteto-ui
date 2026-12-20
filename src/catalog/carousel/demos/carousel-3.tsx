@@ -13,7 +13,7 @@ export default function CarouselVertical() {
       <CarouselContent className="h-40">
         {steps.map((step, i) => (
           <CarouselItem key={step} className="basis-1/2">
-            <div className="flex h-full items-center gap-3 rounded-lg bg-card px-4 shadow-ring">
+            <div className="flex h-full items-center gap-3 rounded-lg bg-card px-4 shadow-ring-inset">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-wash text-meta font-medium tabular-nums">
                 {i + 1}
               </span>

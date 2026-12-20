@@ -10,11 +10,14 @@ const files = [
 
 export default function AspectRatioGrid() {
   return (
-    <div className="grid w-full max-w-xs grid-cols-4 gap-1.5">
+    <div className="grid w-full max-w-xs grid-cols-4 gap-2">
       {files.map((file) => (
-        <AspectRatio key={file.name} ratio={1} className="flex items-center justify-center rounded-sm bg-wash text-ink-3" aria-label={file.name} role="img">
-          <file.icon className="size-4" />
-        </AspectRatio>
+        <div key={file.name} className="flex min-w-0 flex-col gap-1.5">
+          <AspectRatio ratio={1} className="flex items-center justify-center rounded-sm bg-wash text-ink-3">
+            <file.icon className="size-5" aria-hidden />
+          </AspectRatio>
+          <span className="truncate text-caption text-muted-foreground">{file.name}</span>
+        </div>
       ))}
     </div>
   )

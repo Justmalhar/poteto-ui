@@ -7,7 +7,7 @@ export default function CardSizes() {
         <Card key={size} size={size} className="w-56">
           <CardHeader>
             <CardTitle>Memory</CardTitle>
-            <CardDescription>{size === "default" ? "Default, 20px padding" : "Small, 16px padding"}</CardDescription>
+            <CardDescription>{size === "default" ? "Default size" : "Small size, for dense lists"}</CardDescription>
           </CardHeader>
           <CardContent className="text-ui text-muted-foreground">Remembers 14 facts across chats.</CardContent>
         </Card>

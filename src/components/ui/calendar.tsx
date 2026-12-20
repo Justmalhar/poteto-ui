@@ -12,10 +12,16 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
+const subscribeNever = () => () => {}
+
+// A stand-in month with fixed dates, so prerendered and hydrated markup match.
+const PLACEHOLDER_MONTH = new Date(2026, 0, 1)
+
 function Calendar({
   className,
   classNames,
   showOutsideDays = true,
+  fixedWeeks = true,
   captionLayout = "label",
   buttonVariant = "ghost",
   locale,
@@ -26,14 +32,32 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
+  // The visible month and the today ring come from the viewer's clock, which a
+  // prerender cannot know. Until hydration, unless the caller pins `today`,
+  // render an invisible month from fixed dates so the markup matches and the
+  // size is reserved. fixedWeeks keeps every month at six rows.
+  const hydrated = React.useSyncExternalStore(subscribeNever, () => true, () => false)
+  const placeholder = !hydrated && props.today === undefined
+  const clockProps = placeholder
+    ? {
+        today: PLACEHOLDER_MONTH,
+        month: PLACEHOLDER_MONTH,
+        selected: undefined,
+        disabled: undefined,
+        hidden: undefined,
+        modifiers: undefined,
+      }
+    : null
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
+      fixedWeeks={fixedWeeks}
       className={cn(
         "group/calendar bg-card p-3 [--cell-radius:9999px] [--cell-size:--spacing(9)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+        placeholder && "invisible",
         className
       )}
       captionLayout={captionLayout}
@@ -106,9 +130,9 @@ function Calendar({
           "group/day relative aspect-square h-full w-full p-0 text-center select-none",
           defaultClassNames.day
         ),
-        range_start: cn("rounded-l-full bg-wash", defaultClassNames.range_start),
-        range_middle: cn("bg-wash", defaultClassNames.range_middle),
-        range_end: cn("rounded-r-full bg-wash", defaultClassNames.range_end),
+        range_start: cn("rounded-l-full bg-wash last:rounded-r-full", defaultClassNames.range_start),
+        range_middle: cn("bg-wash first:rounded-l-full last:rounded-r-full", defaultClassNames.range_middle),
+        range_end: cn("rounded-r-full bg-wash first:rounded-l-full", defaultClassNames.range_end),
         today: cn(defaultClassNames.today),
         outside: cn("text-ink-52", defaultClassNames.outside),
         disabled: cn("opacity-40", defaultClassNames.disabled),
@@ -158,6 +182,7 @@ function Calendar({
         ...components,
       }}
       {...props}
+      {...clockProps}
     />
   )
 }

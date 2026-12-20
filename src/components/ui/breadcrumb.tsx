@@ -11,7 +11,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
     <nav
       aria-label="breadcrumb"
       data-slot="breadcrumb"
-      className={cn(className)}
+      className={cn("min-w-0", className)}
       {...props}
     />
   )
@@ -22,7 +22,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        "flex flex-wrap items-center gap-1.5 text-ui wrap-break-word text-muted-foreground",
+        "flex min-w-0 items-center gap-1.5 text-ui text-muted-foreground",
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1", className)}
+      className={cn("inline-flex shrink-0 items-center gap-1 has-data-[slot=breadcrumb-page]:min-w-0 has-data-[slot=breadcrumb-page]:shrink", className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ function BreadcrumbLink({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
-        className: cn("rounded-xs outline-none transition-[color,box-shadow] duration-[160ms] hover:text-foreground focus-visible:shadow-focus", className),
+        className: cn("rounded-xs whitespace-nowrap outline-none transition-[color,box-shadow] duration-[160ms] hover:text-foreground focus-visible:shadow-focus", className),
       },
       props
     ),
@@ -83,7 +83,7 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("text-ink-5 [&>svg]:size-3.5", className)}
+      className={cn("shrink-0 text-ink-5 [&>svg]:size-3.5", className)}
       {...props}
     >
       {children ?? <ChevronRightIcon />}
@@ -101,7 +101,7 @@ function BreadcrumbEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "flex size-6 items-center justify-center rounded-full text-ink-3 [&>svg]:size-4",
+        "flex size-6 shrink-0 items-center justify-center rounded-full text-ink-3 [&>svg]:size-4",
         className
       )}
       {...props}

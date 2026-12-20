@@ -14,7 +14,8 @@ export default function CollapsibleDefault() {
   return (
     <Collapsible className="flex w-full max-w-sm flex-col gap-2">
       <CollapsibleTrigger render={<Button variant="ghost" size="sm" className="group self-center text-muted-foreground" />}>
-        Show 3 earlier messages
+        <span className="group-data-panel-open:hidden">Show 3 earlier messages</span>
+        <span className="hidden group-data-panel-open:inline">Hide earlier messages</span>
         <ChevronDownIcon data-icon="inline-end" className="transition-transform duration-[220ms] ease-out-soft group-data-panel-open:rotate-180 motion-reduce:transition-none" />
       </CollapsibleTrigger>
       <CollapsibleContent>

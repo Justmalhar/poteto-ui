@@ -26,7 +26,7 @@ export default function BreadcrumbCollapsed() {
           <BreadcrumbLink href="#">Research</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem className="min-w-0">
+        <BreadcrumbItem>
           <BreadcrumbPage className="max-w-48">Competitive pricing analysis for the team plan</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>

@@ -76,12 +76,19 @@ function ChartContainer({
 
   // Marks carry fill="var(--color-<key>)", so one delegated listener can tell
   // which series is under the pointer without wiring every Bar, Line or Cell.
+  // Gradient fills point at url(#id) instead, so those marks get tagged with
+  // the series of their gradient's stops for the dimming rules to match.
   const handlePointerOver = (event: React.PointerEvent<HTMLDivElement>) => {
     onPointerOver?.(event)
+    event.currentTarget
+      .querySelectorAll('[fill^="url(#"]:not([data-series]),[stroke^="url(#"]:not([data-series])')
+      .forEach((mark) => {
+        const key = seriesOf(mark)
+        if (key) mark.setAttribute("data-series", key)
+      })
     const target = event.target as Element
     const legendKey = target.closest?.("[data-legend-key]")?.getAttribute("data-legend-key")
-    const paint = `${target.getAttribute?.("fill") ?? ""} ${target.getAttribute?.("stroke") ?? ""}`
-    const key = legendKey ?? paint.match(/var\(--color-([\w-]+)\)/)?.[1] ?? null
+    const key = legendKey ?? seriesOf(target)
     setActive(key && key in config ? key : null)
   }
 
@@ -92,6 +99,9 @@ function ChartContainer({
         data-chart={chartId}
         data-active={active ?? undefined}
         data-mono={mono || undefined}
+        // Recharts marks its surface role="application"; a labelled chart reads
+        // better as one image with that label.
+        role={props["aria-label"] ? "img" : undefined}
         onPointerOver={handlePointerOver}
         onPointerLeave={(event) => {
           onPointerLeave?.(event)
@@ -115,6 +125,15 @@ function ChartContainer({
   )
 }
 
+function seriesOf(mark: Element) {
+  const paint = `${mark.getAttribute("fill") ?? ""} ${mark.getAttribute("stroke") ?? ""}`
+  const gradient = paint.match(/url\(#([^)]+)\)/)?.[1]
+  const source = gradient
+    ? mark.ownerDocument.getElementById(gradient)?.querySelector("stop")?.getAttribute("stop-color") ?? ""
+    : paint
+  return source.match(/var\(--color-([\w-]+)\)/)?.[1] ?? null
+}
+
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme ?? config.color
@@ -124,10 +143,11 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
-  const paint = (key: string) => `[fill="var(--color-${key})"],[stroke="var(--color-${key})"]`
+  const paint = (key: string) => `[fill="var(--color-${key})"],[stroke="var(--color-${key})"],[data-series="${key}"]`
+  const marks = `[fill^="var(--color-"],[stroke^="var(--color-"],[data-series]`
   const dim = `
-[data-chart=${id}] :is([fill^="var(--color-"],[stroke^="var(--color-"]) { transition: opacity 160ms ease; }
-[data-chart=${id}][data-active] :is([fill^="var(--color-"],[stroke^="var(--color-"]) { opacity: 0.22; }
+[data-chart=${id}] :is(${marks}) { transition: opacity 160ms ease; }
+[data-chart=${id}][data-active] :is(${marks}) { opacity: 0.22; }
 ${colorConfig.map(([key]) => `[data-chart=${id}][data-active="${key}"] :is(${paint(key)}) { opacity: 1; }`).join("\n")}
 `
 
@@ -324,6 +344,7 @@ function ChartLegendContent({
   nameKey?: string
 } & RechartsPrimitive.DefaultLegendContentProps) {
   const { config, active } = useChart()
+  const order = Object.keys(config)
 
   if (!payload?.length) {
     return null
@@ -339,10 +360,15 @@ function ChartLegendContent({
     >
       {payload
         .filter((item) => item.type !== "none")
-        .map((item, index) => {
+        .map((item) => {
           const key = `${nameKey ?? item.dataKey ?? "value"}`
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
           const seriesKey = Object.keys(config).find((k) => config[k] === itemConfig)
+          return { item, itemConfig, seriesKey }
+        })
+        // Recharts sorts legend items by name; keep the order the config gives.
+        .sort((a, b) => order.indexOf(a.seriesKey ?? "") - order.indexOf(b.seriesKey ?? ""))
+        .map(({ item, itemConfig, seriesKey }, index) => {
 
           return (
             <div

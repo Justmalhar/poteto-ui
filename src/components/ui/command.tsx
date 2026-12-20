@@ -34,14 +34,14 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         className={cn("top-1/3 translate-y-0 overflow-hidden rounded-xl p-0 *:data-[slot=command]:rounded-xl", className)}
         showCloseButton={showCloseButton}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -93,9 +93,14 @@ function CommandEmpty({ className, ...props }: React.ComponentProps<typeof Comma
   )
 }
 
-function CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+function CommandGroup({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
   return (
     <CommandPrimitive.Group
+      ref={(node) => {
+        confineScroll(node?.querySelector<HTMLElement>("[cmdk-group-heading]") ?? null)
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      }}
       data-slot="command-group"
       className={cn(
         "overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-caption **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
@@ -116,9 +121,31 @@ function CommandSeparator({ className, ...props }: React.ComponentProps<typeof C
   )
 }
 
-function CommandItem({ className, children, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
+// cmdk keeps the selected row visible with scrollIntoView({ block: "nearest" }),
+// which also scrolls the page, so an inline palette below the fold drags the
+// page to it on mount. Rows and group headings scroll only their list instead.
+function scrollWithinList(this: HTMLElement) {
+  const list = this.closest<HTMLElement>("[cmdk-list]")
+  if (!list) return
+  const pad = parseFloat(getComputedStyle(list).scrollPaddingTop) || 0
+  const box = list.getBoundingClientRect()
+  const row = this.getBoundingClientRect()
+  if (row.top < box.top + pad) list.scrollTop -= box.top + pad - row.top
+  else if (row.bottom > box.bottom - pad) list.scrollTop += row.bottom - box.bottom + pad
+}
+
+function confineScroll(node: HTMLElement | null) {
+  if (node) node.scrollIntoView = scrollWithinList
+}
+
+function CommandItem({ className, children, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
   return (
     <CommandPrimitive.Item
+      ref={(node) => {
+        confineScroll(node)
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      }}
       data-slot="command-item"
       className={cn(
         "group/command-item relative flex h-9 cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-[160ms] [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-[selected=true]:[&_svg:not([class*='text-'])]:text-foreground",
@@ -127,7 +154,7 @@ function CommandItem({ className, children, ...props }: React.ComponentProps<typ
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto text-foreground opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="ml-auto hidden text-foreground group-data-[checked=true]/command-item:block group-has-data-[slot=command-shortcut]/command-item:hidden" />
     </CommandPrimitive.Item>
   )
 }
