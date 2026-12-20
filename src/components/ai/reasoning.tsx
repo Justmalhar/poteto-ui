@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { motion, useReducedMotion } from "motion/react"
 import { ChevronRightIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -11,6 +12,8 @@ type ReasoningProps = React.ComponentProps<typeof Collapsible> & {
   duration?: number
   className?: string
 }
+
+const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
 // Uncontrolled, it opens while streaming and folds itself when the thought ends.
 function Reasoning({
@@ -23,6 +26,7 @@ function Reasoning({
   children,
   ...props
 }: ReasoningProps) {
+  const reduce = useReducedMotion()
   const elapsed = useElapsed(streaming)
   const seconds = Math.max(1, Math.round(duration ?? elapsed))
   const [openState, setOpenState] = React.useState(defaultOpen ?? streaming)
@@ -56,8 +60,22 @@ function Reasoning({
           className="size-3.5 text-ink-3 transition-transform duration-[260ms] ease-out-soft group-data-[panel-open]/reasoning:rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
-      {/* ponytail: CSS height over Base UI's panel var, not a spring; a spring would need motion to own the mount */}
-      <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-[260ms] ease-out-soft data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-none">
+      {/* Base UI keeps the ids and aria wiring; motion owns the height so it can spring. */}
+      <CollapsibleContent
+        keepMounted
+        render={({ hidden: _hidden, style: _style, className: _className, children: panel, ...panelProps }, state) => (
+          <motion.div
+            {...(panelProps as React.ComponentProps<typeof motion.div>)}
+            inert={!state.open}
+            initial={false}
+            animate={state.open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+            transition={reduce ? { duration: 0 } : SNAPPY}
+            className="overflow-hidden"
+          >
+            {panel}
+          </motion.div>
+        )}
+      >
         <div className="pt-1 pb-2 pl-3 text-ui font-normal whitespace-pre-wrap text-muted-foreground">{children}</div>
       </CollapsibleContent>
     </Collapsible>

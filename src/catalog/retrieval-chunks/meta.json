@@ -1,8 +1,8 @@
 {
   "name": "retrieval-chunks",
   "title": "Retrieval Chunks",
-  "description": "The passages a retrieval answer stands on, each with a relevance bar and a quoted snippet.",
-  "lead": "A folded line under the answer says how many passages and documents it drew on. Opened, each passage shows its document and location, a 4px relevance bar in ink with the score beside it, and the quoted text clamped to three lines. Passages are set apart by tone alone, never a border.",
+  "description": "Show the passages behind an answer, ranked by relevance",
+  "lead": "A quiet line under the answer says how much it drew on. Open it to see each passage with its document, a relevance score and the quoted text.",
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.1",
@@ -10,11 +10,11 @@
   "dependencies": ["@base-ui/react", "lucide-react"],
   "inspiration": ["assistant-ui Retrieval chunks", "NotebookLM source passages"],
   "demos": [
-    { "id": "retrieval-chunks-1", "title": "Open with three passages", "description": "An HR answer above three open passages from two documents, their relevance bars filled to 92, 81 and 58 percent." },
-    { "id": "retrieval-chunks-2", "title": "Collapsed by default", "description": "A runbook answer with a closed Based on 5 passages from 5 documents trigger; pressing it reveals passages from 0.88 down to a faint 0.23." }
+    {"id": "retrieval-chunks-1", "title": "Open passages", "description": "An HR answer with three passages from two documents, best match first"},
+    {"id": "retrieval-chunks-2", "title": "Collapsed by default", "description": "A runbook answer that keeps its five passages one press away"}
   ],
   "props": [
-    { "name": "chunks", "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]", "description": "The passages, best first. score runs 0 to 1." },
-    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the passages open. Pass open and onOpenChange to control it." }
+    {"name": "chunks", "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]", "description": "The passages, best first. score runs 0 to 1."},
+    {"name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the passages open. Pass open and onOpenChange to control it."}
   ]
 }

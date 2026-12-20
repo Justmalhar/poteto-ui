@@ -1,8 +1,8 @@
 {
   "name": "web-search",
   "title": "Web Search",
-  "description": "Queries stream in with the pages they found, then fold to Searched 3 queries, read 8 pages.",
-  "lead": "The searches an agent ran and the pages it opened, shown as they happen. Each query is a row with a search icon, and its results land underneath with a small overshoot. When the search ends the block folds to a one line summary that opens again on press.",
+  "description": "Follow the searches an agent runs and the pages it reads",
+  "lead": "Each query appears as the agent runs it, with the pages it found landing underneath. When it finishes, the search folds to a one line summary.",
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.1",
@@ -11,12 +11,12 @@
   "registryDependencies": ["@poteto/sources"],
   "inspiration": ["boardui (concept): Web Search", "assistant-ui Web search"],
   "demos": [
-    { "id": "web-search-1", "title": "Live search", "description": "Three queries arrive one by one under a shimmering Searching the web label, their result rows popping in below, then the block folds to Searched 3 queries, read 8 pages with a Replay pill." },
-    { "id": "web-search-2", "title": "Finished", "description": "A closed Searched 3 queries, read 8 pages trigger above the answer; pressing it opens every query with its favicon, title and domain rows." }
+    {"id": "web-search-1", "title": "Live search", "description": "Three searches stream in with their results, then fold to a summary"},
+    {"id": "web-search-2", "title": "Finished search", "description": "A folded summary above the answer, one press from every query and page"}
   ],
   "props": [
-    { "name": "queries", "type": "{ query: string; results: Source[] }[]", "description": "The searches in order. Append queries and results as they stream; new rows animate in." },
-    { "name": "searching", "type": "boolean", "default": "false", "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends." },
-    { "name": "defaultOpen", "type": "boolean", "default": "searching", "description": "Initial state. Pass open and onOpenChange to control it." }
+    {"name": "queries", "type": "{ query: string; results: Source[] }[]", "description": "The searches in order. Append queries and results as they stream; new rows animate in."},
+    {"name": "searching", "type": "boolean", "default": "false", "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends."},
+    {"name": "defaultOpen", "type": "boolean", "default": "searching", "description": "Initial state. Pass open and onOpenChange to control it."}
   ]
 }

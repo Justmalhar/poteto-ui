@@ -1,22 +1,22 @@
 {
   "name": "number-ticker",
   "title": "Number Ticker",
-  "description": "Digits that roll into place like an odometer when a count changes.",
-  "lead": "Every digit is a wheel of 0 to 9 behind a one line window, and a new value rolls each wheel to its digit, the ones place first and each place to the left a beat later. Numerals are tabular so the width never shimmies, a visually hidden twin reads the final value, and reduced motion snaps straight to it.",
+  "description": "Counts that roll into place like an odometer, digit by digit",
+  "lead": "Each digit is a wheel that rolls forward as the count climbs and back as it falls, the ones place first. Widths never shimmy, and screen readers hear only the final value.",
   "tier": "ai",
   "category": "Structured output",
   "release": "v0.1",
   "files": ["src/components/ai/number-ticker.tsx"],
-  "dependencies": [],
+  "dependencies": ["motion"],
   "inspiration": ["bencho:blocks/rolling-counter", "assistant-ui Number ticker"],
   "demos": [
-    { "id": "number-ticker-1", "title": "Live token count", "description": "A 30px token count that rolls up every second while generating; Stop generating freezes it and Resume starts it again." },
-    { "id": "number-ticker-2", "title": "Formatted values", "description": "Haiku, Sonnet and Opus pills swap a currency cost and a decimal latency, each digit wheel rolling while the dollar sign and decimal point hold still." }
+    {"id": "number-ticker-1", "title": "Live token count", "description": "A session token count that climbs while it generates, with Stop and Resume"},
+    {"id": "number-ticker-2", "title": "Formatted values", "description": "Currency and decimals roll per digit while the dollar sign and decimal point hold still"}
   ],
   "props": [
-    { "name": "value", "type": "number", "description": "The number to show. Changing it rolls the digits." },
-    { "name": "format", "type": "Intl.NumberFormatOptions", "description": "Currency, percent, fraction digits and grouping, passed to Intl.NumberFormat." },
-    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for formatting." },
-    { "name": "stagger", "type": "number", "default": "40", "description": "Milliseconds between one place moving and the place to its left." }
+    {"name": "value", "type": "number", "description": "The number to show. Changing it rolls the digits."},
+    {"name": "format", "type": "Intl.NumberFormatOptions", "description": "Currency, percent, fraction digits and grouping, passed to Intl.NumberFormat."},
+    {"name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for formatting."},
+    {"name": "stagger", "type": "number", "default": "40", "description": "Delay in milliseconds between each place and the one to its left."}
   ]
 }

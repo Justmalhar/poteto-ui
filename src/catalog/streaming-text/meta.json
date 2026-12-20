@@ -1,8 +1,8 @@
 {
   "name": "streaming-text",
   "title": "Streaming text",
-  "description": "Chunks that fade in over 160ms behind a blinking ink caret.",
-  "lead": "Plain assistant text as it arrives. Each chunk fades in on its own while the text already on screen stays still, and a 2px caret blinks at the end until the stream completes. Screen readers hear the finished message, not every token.",
+  "description": "Replies that appear smoothly as they arrive, without jitter",
+  "lead": "Each new chunk fades in while the text already on screen holds still, and a caret blinks until the reply is complete. Screen readers hear the finished message, not every word.",
   "tier": "ai",
   "category": "Reasoning",
   "release": "v0.1",
@@ -11,12 +11,12 @@
   "registryDependencies": [],
   "inspiration": ["assistant-ui Streaming text", "bencho motion tokens"],
   "demos": [
-    { "id": "streaming-text-1", "title": "Streaming reply", "description": "A paragraph about a database migration streaming in a few words at a time with a blinking caret, looping." },
-    { "id": "streaming-text-2", "title": "Chunk sizes", "description": "The same sentence streamed one word at a time and five words at a time, with a Replay pill that restarts both." }
+    {"id": "streaming-text-1", "title": "Streaming reply", "description": "A reply about a database migration arriving a few words at a time"},
+    {"id": "streaming-text-2", "title": "Chunk sizes", "description": "The same answer streamed one word at a time and five words at a time"}
   ],
   "props": [
-    { "name": "text", "type": "string", "description": "Everything received so far. Appending to it fades in only the new part." },
-    { "name": "streaming", "type": "boolean", "default": "false", "description": "Shows the caret and sets aria-busy." },
-    { "name": "caret", "type": "boolean", "default": "true", "description": "Turn off to stream without the caret." }
+    {"name": "text", "type": "string", "description": "Everything received so far. Appending to it fades in only the new part."},
+    {"name": "streaming", "type": "boolean", "default": "false", "description": "Shows the caret and sets aria-busy."},
+    {"name": "caret", "type": "boolean", "default": "true", "description": "Turn off to stream without the caret."}
   ]
 }

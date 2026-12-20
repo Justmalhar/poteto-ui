@@ -1,8 +1,8 @@
 {
   "name": "stopped-run",
   "title": "Stopped run",
-  "description": "The half-written answer stays, with a quiet Stopped marker and a Continue pill.",
-  "lead": "What a turn looks like after the user presses Stop. Nothing is thrown away: the partial answer stays exactly as it was, followed by a small square marker reading Stopped and a wash Continue pill that picks up where the model left off.",
+  "description": "Keep a stopped answer and pick up right where it left off",
+  "lead": "Pressing Stop never throws work away. The partial answer stays as it was, marked Stopped, with a Continue pill that resumes from the last word.",
   "tier": "ai",
   "category": "Messages",
   "release": "v0.1",
@@ -11,12 +11,13 @@
   "registryDependencies": [],
   "inspiration": ["assistant-ui Stopped run"],
   "demos": [
-    { "id": "stopped-run-1", "title": "Stop and continue", "description": "A packing list streams, stops mid-sentence with a Stopped marker and Continue pill; Continue streams the rest onto the same paragraph, then it loops." },
-    { "id": "stopped-run-2", "title": "Stopped inside code", "description": "An answer cut off inside an unclosed code block, followed by the Stopped marker with no Continue pill." }
+    {"id": "stopped-run-1", "title": "Stop and continue", "description": "A packing list stops mid sentence, then Continue finishes the same paragraph"},
+    {"id": "stopped-run-2", "title": "Stopped inside code", "description": "An answer cut off inside a code block, kept intact with no Continue"}
   ],
   "props": [
-    { "name": "onContinue", "type": "() => void", "description": "Shows the Continue pill when set." },
-    { "name": "label", "type": "string", "default": "\"Stopped\"", "description": "Marker text." },
-    { "name": "continueLabel", "type": "string", "default": "\"Continue\"", "description": "Pill text." }
+    {"name": "onContinue", "type": "() => void", "description": "Shows the Continue pill when set."},
+    {"name": "label", "type": "string", "default": "\"Stopped\"", "description": "Marker text."},
+    {"name": "continueLabel", "type": "string", "default": "\"Continue\"", "description": "Pill text."},
+    {"name": "children", "type": "ReactNode", "description": "The partial answer, kept exactly as it was when the run stopped."}
   ]
 }

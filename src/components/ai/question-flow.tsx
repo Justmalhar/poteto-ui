@@ -196,9 +196,10 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
                   className={rowClass}
                 >
                   {i < 9 && <Kbd>{i + 1}</Kbd>}
-                  <span className="flex min-w-0 flex-1 items-baseline gap-2 py-2">
-                    <span className="shrink-0 text-ui font-medium text-foreground">{optionLabel(option)}</span>
-                    {description && <span className="min-w-0 truncate text-caption font-medium text-muted-foreground">{description}</span>}
+                  {/* The description sits beside the label, or drops under it when the row is too narrow. */}
+                  <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 py-2">
+                    <span className="min-w-0 text-ui font-medium text-foreground">{optionLabel(option)}</span>
+                    {description && <span className="max-w-full min-w-24 truncate text-caption font-medium text-muted-foreground">{description}</span>}
                   </span>
                   <CheckIcon
                     aria-hidden

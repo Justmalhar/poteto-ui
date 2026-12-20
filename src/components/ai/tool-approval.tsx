@@ -6,7 +6,7 @@ import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
-import { ToolCallCode, ToolCallIcon, ToolStatus } from "@/components/ai/tool-call"
+import { ToolCallCode, ToolCallHead, ToolStatus } from "@/components/ai/tool-call"
 
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 const THUMB = 32
@@ -181,21 +181,19 @@ function ToolApproval({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-3">
-        <ToolCallIcon>{icon}</ToolCallIcon>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-label font-medium text-foreground">{name}</span>
-          {description && <span className="truncate text-caption font-medium text-muted-foreground">{description}</span>}
-        </span>
-        {decision === "denied" ? (
-          <span aria-live="polite" className="inline-flex shrink-0 items-center gap-1.5 text-caption font-medium text-muted-foreground">
-            <XIcon aria-hidden className="size-3.5 text-destructive" strokeWidth={2.5} />
-            Denied
-          </span>
-        ) : (
-          <ToolStatus status={decision === "approved" ? "running" : "awaiting-approval"} />
-        )}
+        <ToolCallHead icon={icon} name={name} description={description}>
+          {decision === "denied" ? (
+            <span aria-live="polite" className="inline-flex shrink-0 items-center gap-1.5 text-caption font-medium text-muted-foreground">
+              <XIcon aria-hidden className="size-3.5 text-destructive" strokeWidth={2.5} />
+              Denied
+            </span>
+          ) : (
+            <ToolStatus status={decision === "approved" ? "running" : "awaiting-approval"} />
+          )}
+        </ToolCallHead>
       </div>
-      <ToolCallCode label="Command" value={command} />
+      {/* Wrapped, never scrolled: the whole command is in view before anyone approves it. */}
+      <ToolCallCode label="Command" value={command} wrap />
       {decision === null && variant === "buttons" && (
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Button variant="secondary" size="sm" aria-keyshortcuts="Escape" onClick={deny}>

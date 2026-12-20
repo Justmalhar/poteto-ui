@@ -119,7 +119,7 @@ function TerminalBlock({
         })}
         {status === "running" && (
           <CodeBlockLine>
-            <span aria-hidden className="inline-block h-[1em] w-[7px] translate-y-[3px] rounded-dot bg-foreground animate-blink" />
+            <span aria-hidden className="inline-block h-[1em] w-[7px] translate-y-[3px] rounded-dot bg-foreground animate-blink motion-reduce:animate-none" />
           </CodeBlockLine>
         )}
       </CodeBlockContent>

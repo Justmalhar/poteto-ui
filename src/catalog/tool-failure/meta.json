@@ -1,8 +1,8 @@
 {
   "name": "tool-failure",
   "title": "Tool failure",
-  "description": "One failed call with its error, the attempt count and a Retry that keeps the turn.",
-  "lead": "When a single call fails, only that call needs another go. The card names the tool, shows the error on a wash row with a red circle x, counts attempts in mono, and offers a 28px Retry pill. Retrying spins inside the card while the rest of the turn stays where it is.",
+  "description": "Retry one failed call without restarting the whole turn",
+  "lead": "When a single call fails, only that call needs another go. The card shows the error and the attempt count, and Retry runs just that call again.",
   "tier": "ai",
   "category": "Tool use",
   "release": "v0.1",
@@ -11,15 +11,18 @@
   "registryDependencies": ["@poteto/button", "@poteto/tool-call"],
   "inspiration": ["assistant-ui Tool failure"],
   "demos": [
-    { "id": "tool-failure-1", "title": "Retry that succeeds", "description": "Under a finished web search, a Fetch page card shows a timeout and Attempt 1 of 3; Retry spins in place, then the card becomes a done tool call. A Replay pill brings the failure back." },
-    { "id": "tool-failure-2", "title": "Attempts run out", "description": "A Query database card whose error changes with each Retry while the count climbs to Attempt 3 of 3 and the note reads No automatic retries left." }
+    {"id": "tool-failure-1", "title": "Retry that succeeds", "description": "A page fetch times out, then succeeds on Retry and becomes a finished call"},
+    {"id": "tool-failure-2", "title": "Attempts run out", "description": "Each Retry fails with a new error until no automatic retries are left"}
   ],
   "props": [
-    { "name": "name", "type": "string", "description": "Tool name in the head." },
-    { "name": "error", "type": "string", "description": "The reason, clamped to two lines." },
-    { "name": "attempt", "type": "number", "description": "Which attempt just failed, starting at 1." },
-    { "name": "maxAttempts", "type": "number", "description": "Shows Attempt n of max and notes when no automatic retries are left." },
-    { "name": "retrying", "type": "boolean", "default": "false", "description": "Spins the Retry pill and swaps the status to Running." },
-    { "name": "onRetry", "type": "() => void", "description": "Retry this call only. The turn is not restarted." }
+    {"name": "name", "type": "string", "description": "Tool name in the head."},
+    {"name": "error", "type": "string", "description": "The reason it failed, shown in full."},
+    {"name": "attempt", "type": "number", "description": "Which attempt just failed, starting at 1."},
+    {"name": "maxAttempts", "type": "number", "description": "Shows Attempt n of max and notes when no automatic retries are left."},
+    {"name": "retrying", "type": "boolean", "default": "false", "description": "Spins the Retry pill and swaps the status to Running."},
+    {"name": "onRetry", "type": "() => void", "description": "Retry this call only. The turn is not restarted."},
+    {"name": "icon", "type": "ReactNode", "default": "<WrenchIcon />", "description": "Tool icon in the head."},
+    {"name": "description", "type": "ReactNode", "description": "One line under the name, such as the URL or query."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
   ]
 }

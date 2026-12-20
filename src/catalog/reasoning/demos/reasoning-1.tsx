@@ -10,7 +10,7 @@ const THOUGHTS =
 const ANSWER = "Use a scheduled serverless function. One run a night fits inside the free tier, and it does not depend on your server being awake."
 
 export default function ReasoningLive() {
-  const thinking = useSimulatedStream(THOUGHTS, { interval: 80 })
+  const thinking = useSimulatedStream(THOUGHTS, { interval: 120, wordsPerTick: 1 })
   const answer = useSimulatedStream(thinking.done ? ANSWER : "", { startDelay: 300 })
   return (
     <div className="flex w-full max-w-lg flex-col gap-2 rounded-xl bg-card p-5">

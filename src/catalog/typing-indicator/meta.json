@@ -1,8 +1,8 @@
 {
   "name": "typing-indicator",
   "title": "Typing indicator",
-  "description": "Three dots that breathe in a 1.2s stagger, in a bubble or bare.",
-  "lead": "Presence before content: someone is about to speak. Three ink dots rise and brighten one after another, either inside a wash bubble where the reply will land or bare beside a caption. Reduced motion holds them still at 64% ink.",
+  "description": "Show that a reply is on its way before the first word",
+  "lead": "Three dots rise and brighten in turn, inside a bubble where the reply will land or beside a caption. With reduced motion they hold still.",
   "tier": "ai",
   "category": "Reasoning",
   "release": "v0.1",
@@ -11,11 +11,11 @@
   "registryDependencies": [],
   "inspiration": ["assistant-ui Typing indicator", "bencho presence dots"],
   "demos": [
-    { "id": "typing-indicator-1", "title": "In a thread", "description": "A user request, then a wash bubble of three breathing dots that turns into the assistant reply after a moment, looping." },
-    { "id": "typing-indicator-2", "title": "Bare dots", "description": "Dots without a bubble beside captions naming which agents are typing." }
+    {"id": "typing-indicator-1", "title": "In a thread", "description": "Dots hold the reply's place under a question, then give way to the answer"},
+    {"id": "typing-indicator-2", "title": "Bare dots", "description": "Dots without a bubble beside captions that name who is typing"}
   ],
   "props": [
-    { "name": "bubble", "type": "boolean", "default": "true", "description": "Wraps the dots in a 44px wash bubble." },
-    { "name": "label", "type": "string", "default": "\"Assistant is typing\"", "description": "Accessible name of the status." }
+    {"name": "bubble", "type": "boolean", "default": "true", "description": "Wraps the dots in a 44px wash bubble."},
+    {"name": "label", "type": "string", "default": "\"Assistant is typing\"", "description": "Accessible name of the status."}
   ]
 }

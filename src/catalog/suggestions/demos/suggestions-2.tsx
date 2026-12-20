@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CodeIcon, GlobeIcon, ImageIcon, PenLineIcon, SparklesIcon } from "lucide-react"
+import { CodeIcon, GlobeIcon, ImageIcon, PenLineIcon, RotateCcwIcon, SparklesIcon } from "lucide-react"
 import { Suggestions } from "@/components/ai/suggestions"
 import { Button } from "@/components/ui/button"
 
@@ -18,8 +18,9 @@ export default function SuggestionsWithIcons() {
   return (
     <div className="flex w-full max-w-[560px] flex-col items-center gap-4 rounded-xl bg-card p-5">
       <Suggestions key={run} items={ITEMS} className="justify-center" />
-      <Button variant="ghost" size="sm" onClick={() => setRun((n) => n + 1)}>
-        Replay entrance
+      <Button variant="secondary" size="sm" onClick={() => setRun((n) => n + 1)}>
+        <RotateCcwIcon data-icon="inline-start" aria-hidden />
+        Replay
       </Button>
     </div>
   )

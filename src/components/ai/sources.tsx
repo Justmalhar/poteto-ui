@@ -56,7 +56,7 @@ function SourceRow({ source, className, ...props }: React.ComponentProps<"a"> & 
     >
       <Favicon url={source.url} />
       <span className="min-w-0 flex-1 truncate text-ui font-medium">{source.title}</span>
-      <span className="shrink-0 text-caption text-muted-foreground">{domainOf(source.url)}</span>
+      <span className="max-w-[45%] shrink-0 truncate text-caption text-muted-foreground">{domainOf(source.url)}</span>
     </a>
   )
 }

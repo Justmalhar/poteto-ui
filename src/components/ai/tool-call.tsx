@@ -108,11 +108,13 @@ function ToolCallCode({
   label,
   value,
   tone = "default",
+  wrap = false,
   className,
 }: {
   label: string
   value: unknown
   tone?: "default" | "error"
+  wrap?: boolean
   className?: string
 }) {
   const code = formatToolValue(value)
@@ -124,7 +126,9 @@ function ToolCallCode({
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent className="max-h-56">{code}</CodeBlockContent>
+      <CodeBlockContent wrap={wrap} className="max-h-56">
+        {code}
+      </CodeBlockContent>
     </CodeBlock>
   )
 }
@@ -137,6 +141,33 @@ function ToolCallIcon({ children, className }: { children?: React.ReactNode; cla
     >
       {children ?? <WrenchIcon />}
     </span>
+  )
+}
+
+// Icon, name and description, then the status. On a narrow card the status drops under the
+// name instead of squeezing it to a few letters.
+function ToolCallHead({
+  icon,
+  name,
+  description,
+  children,
+}: {
+  icon?: React.ReactNode
+  name: React.ReactNode
+  description?: React.ReactNode
+  children?: React.ReactNode
+}) {
+  return (
+    <>
+      <ToolCallIcon>{icon}</ToolCallIcon>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="flex min-w-0 grow basis-36 flex-col">
+          <span className="truncate text-label font-medium text-foreground">{name}</span>
+          {description && <span className="truncate text-caption font-medium text-muted-foreground">{description}</span>}
+        </span>
+        {children}
+      </span>
+    </>
   )
 }
 
@@ -241,12 +272,9 @@ function ToolCall({
 
   const head = (
     <>
-      <ToolCallIcon>{icon}</ToolCallIcon>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-label font-medium text-foreground">{name}</span>
-        {description && <span className="truncate text-caption font-medium text-muted-foreground">{description}</span>}
-      </span>
-      <ToolStatus status={status} duration={duration} />
+      <ToolCallHead icon={icon} name={name} description={description}>
+        <ToolStatus status={status} duration={duration} />
+      </ToolCallHead>
       {hasBody && (
         <ChevronRightIcon
           aria-hidden
@@ -296,5 +324,5 @@ function ToolCall({
   )
 }
 
-export { ToolCall, ToolCallActions, ToolCallCode, ToolCallIcon, ToolStatus, formatDuration, formatToolValue, usePlayhead }
+export { ToolCall, ToolCallActions, ToolCallCode, ToolCallHead, ToolCallIcon, ToolStatus, formatDuration, formatToolValue, usePlayhead }
 export type { ToolCallProps, ToolCallStatus, ToolCallAction }

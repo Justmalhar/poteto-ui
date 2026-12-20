@@ -90,7 +90,7 @@ function WebSearch({
                         >
                           <Favicon url={source.url} className="size-4" />
                           <span className="min-w-0 flex-1 truncate text-ui">{source.title}</span>
-                          <span className="shrink-0 text-caption text-muted-foreground">{domainOf(source.url)}</span>
+                          <span className="max-w-[45%] shrink-0 truncate text-caption text-muted-foreground">{domainOf(source.url)}</span>
                         </a>
                       </li>
                     ))}

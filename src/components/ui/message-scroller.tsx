@@ -109,7 +109,7 @@ function MessageScrollerButton({
         <>
           <ArrowDownIcon aria-hidden />
           <span className="sr-only">
-            {direction === "end" ? "Scroll to end" : "Scroll to start"}
+            {direction === "end" ? "Scroll to bottom" : "Scroll to top"}
           </span>
         </>
       )}

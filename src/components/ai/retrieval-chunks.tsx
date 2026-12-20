@@ -28,7 +28,7 @@ function ChunkScore({ score }: { score: number }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
-        className="h-1 w-14 overflow-hidden rounded-full bg-track"
+        className="h-1 w-10 overflow-hidden rounded-full bg-track sm:w-14"
       >
         <span
           className="block h-full rounded-full bg-foreground transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none"
@@ -44,15 +44,15 @@ function RetrievalChunks({ chunks, className, ...props }: RetrievalChunksProps) 
   const documents = new Set(chunks.map((c) => c.document)).size
   return (
     <Collapsible data-slot="retrieval-chunks" className={cn("flex flex-col", className)} {...props}>
-      <CollapsibleTrigger className="group/retrieval -mx-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-full px-2 text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground active:scale-[0.96] focus-visible:shadow-focus">
-        <FileTextIcon aria-hidden className="size-3.5 text-ink-3" />
-        <span className="tabular-nums">
-          Based on {chunks.length} {chunks.length === 1 ? "passage" : "passages"} from {documents}{" "}
+      <CollapsibleTrigger className="group/retrieval -mx-2 inline-flex h-8 w-fit max-w-[calc(100%+1rem)] min-w-0 items-center gap-1.5 rounded-full px-2 text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground active:scale-[0.96] focus-visible:shadow-focus">
+        <FileTextIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
+        <span className="min-w-0 truncate tabular-nums">
+          {chunks.length} {chunks.length === 1 ? "passage" : "passages"} from {documents}{" "}
           {documents === 1 ? "document" : "documents"}
         </span>
         <ChevronRightIcon
           aria-hidden
-          className="size-3.5 text-ink-3 transition-transform duration-[260ms] ease-out-soft group-data-[panel-open]/retrieval:rotate-90 motion-reduce:transition-none"
+          className="size-3.5 shrink-0 text-ink-3 transition-transform duration-[260ms] ease-out-soft group-data-[panel-open]/retrieval:rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
       <CollapsibleContent>

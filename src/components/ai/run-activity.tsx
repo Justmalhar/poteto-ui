@@ -48,7 +48,7 @@ function ActivityTool({ item }: { item: Extract<RunActivityItem, { type: "tool" 
       </TraceIcon>
       <TraceTitle>
         <span className={cn(status !== "error" && "text-foreground")}>{item.name}</span>
-        {item.detail && <span> {item.detail}</span>}
+        {item.detail && ` ${item.detail}`}
       </TraceTitle>
       {status === "done" && <CheckIcon aria-hidden className="size-3.5 shrink-0 text-ok" strokeWidth={2.5} />}
       {item.duration !== undefined && status !== "running" && <TraceDescription>{formatDuration(item.duration)}</TraceDescription>}
