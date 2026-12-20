@@ -1,0 +1,34 @@
+{
+  "name": "agent-workspace",
+  "title": "Agent Workspace",
+  "description": "Three resizable panes: chat history, the thread, and a panel for artifacts and tool output.",
+  "lead": "A workspace for an agent that writes files and calls tools. Chat history sits on the left with search and date groups, the conversation in the middle, and the latest reply's artifact and tool call on the right. On phones the history becomes a sheet and the right panel a bottom drawer.",
+  "tier": "template",
+  "category": "Templates",
+  "release": "v0.1",
+  "files": [
+    "src/components/templates/agent-workspace.tsx",
+    "src/components/templates/workspace-history.tsx",
+    "src/components/templates/workspace-panel.tsx"
+  ],
+  "dependencies": ["lucide-react", "react-resizable-panels"],
+  "registryDependencies": [
+    "@poteto/button",
+    "@poteto/chat-starter",
+    "@poteto/code-block",
+    "@poteto/drawer",
+    "@poteto/empty-state",
+    "@poteto/resizable",
+    "@poteto/sidebar",
+    "@poteto/tabs",
+    "@poteto/thread",
+    "@poteto/tool-call"
+  ],
+  "inspiration": ["boardui (concept): AI Chat", "boardui:application/agent-chat"],
+  "demos": [
+    { "id": "agent-workspace-1", "title": "Workspace", "description": "Seven past chats under Today, Yesterday, Previous 7 days and Previous 30 days with a search field; open one or send a prompt and the right panel fills with the code artifact and the tool call behind it." }
+  ],
+  "props": [
+    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model id selected in the composer's model picker on first render." }
+  ]
+}

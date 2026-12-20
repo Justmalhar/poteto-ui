@@ -1,0 +1,44 @@
+{
+  "name": "chat-starter",
+  "title": "Chat Starter",
+  "description": "A complete chat screen: empty state, streaming replies, stop, model picker and context ring.",
+  "lead": "A single chat page assembled only from Poteto Base and AI elements. It opens on an empty state, thinks, streams a markdown reply with code and a citation, and lets you stop, continue, copy or regenerate. Replies come from a small local scripted responder, so it runs with no network and no API key until you swap in your own endpoint.",
+  "tier": "template",
+  "category": "Templates",
+  "release": "v0.1",
+  "files": [
+    "src/components/templates/chat-starter.tsx",
+    "src/components/templates/chat-composer.tsx",
+    "src/components/templates/chat-turns.tsx",
+    "src/components/templates/use-scripted-chat.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/context-meter",
+    "@poteto/empty-state",
+    "@poteto/inline-citation",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/model-picker",
+    "@poteto/sources",
+    "@poteto/stopped-run",
+    "@poteto/streaming-text",
+    "@poteto/suggestions",
+    "@poteto/thread"
+  ],
+  "inspiration": ["boardui:application/agent-chat"],
+  "demos": [
+    { "id": "chat-starter-1", "title": "Chat screen", "description": "An empty state with four suggestion chips; pick one or press Enter to see Thinking, then a streamed reply with a code block, a citation pill and message actions. The send button turns into stop while it streams." },
+    { "id": "chat-starter-2", "title": "Phone width", "description": "The same screen at 375px with a debugging greeting, three chips and Poteto Fast selected; stopping mid reply leaves a Stopped by you marker with a Continue pill." }
+  ],
+  "props": [
+    { "name": "greeting", "type": "ReactNode", "default": "\"What are we building today?\"", "description": "Display line on the empty state." },
+    { "name": "description", "type": "ReactNode", "description": "One muted line under the greeting." },
+    { "name": "suggestions", "type": "Suggestion[]", "description": "Chips under the composer on the empty state. Picking one sends it." },
+    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model id selected in the composer's model picker on first render." }
+  ]
+}
