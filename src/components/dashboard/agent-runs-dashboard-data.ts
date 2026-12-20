@@ -1,5 +1,4 @@
-import { seeded, type DashboardRange } from "@/components/templates/usage-dashboard-shell"
-import { dayLabel, rangeLabels } from "@/components/templates/usage-dashboard-data"
+import { seeded, type DashboardRange, dayLabel, rangeLabels } from "@/components/dashboard/usage-dashboard-data"
 
 type RunStatus = "succeeded" | "failed" | "running"
 type StepKind = "llm" | "tool" | "retrieval"

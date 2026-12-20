@@ -556,39 +556,40 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/badge",
-        "@poteto/breadcrumb",
-        "@poteto/button",
         "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/data-table",
         "@poteto/error-state",
         "@poteto/input-group",
-        "@poteto/number-ticker",
-        "@poteto/run-activity",
         "@poteto/select",
         "@poteto/sheet",
         "@poteto/spinner",
-        "@poteto/table",
+        "@poteto/stat-card",
         "@poteto/toggle-group",
-        "@poteto/tool-call"
+        "@poteto/tool-call",
+        "@poteto/trace-waterfall"
       ],
       "files": [
         {
-          "path": "src/components/templates/agent-runs-dashboard.tsx",
+          "path": "src/components/dashboard/agent-runs-dashboard.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/agent-runs-dashboard-trace.tsx",
+          "path": "src/components/dashboard/agent-runs-dashboard-data.ts",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/agent-runs-dashboard-data.ts",
+          "path": "src/components/dashboard/agent-runs-dashboard-trace.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "path": "src/components/dashboard/usage-dashboard-nav.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-data.ts",
+          "path": "src/components/dashboard/usage-dashboard-data.ts",
           "type": "registry:block"
         }
       ]
@@ -1732,7 +1733,10 @@
         "@poteto/utils",
         "@poteto/breadcrumb",
         "@poteto/button",
-        "@poteto/sheet"
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-sidebar",
+        "@poteto/sheet",
+        "@poteto/stat-card"
       ],
       "files": [
         {
@@ -1991,36 +1995,37 @@
         "@poteto/utils",
         "@poteto/agent-runs-dashboard",
         "@poteto/badge",
-        "@poteto/breadcrumb",
         "@poteto/button",
         "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
         "@poteto/input-group",
-        "@poteto/number-ticker",
         "@poteto/progress",
-        "@poteto/sheet",
         "@poteto/spinner",
+        "@poteto/stat-card",
         "@poteto/table",
         "@poteto/toggle-group"
       ],
       "files": [
         {
-          "path": "src/components/templates/evals-dashboard.tsx",
+          "path": "src/components/dashboard/evals-dashboard.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/evals-dashboard-cases.tsx",
+          "path": "src/components/dashboard/evals-dashboard-cases.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/evals-dashboard-data.ts",
+          "path": "src/components/dashboard/evals-dashboard-data.ts",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "path": "src/components/dashboard/usage-dashboard-nav.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-data.ts",
+          "path": "src/components/dashboard/usage-dashboard-data.ts",
           "type": "registry:block"
         }
       ]
@@ -2376,45 +2381,46 @@
         "@poteto/agent-runs-dashboard",
         "@poteto/attachments",
         "@poteto/badge",
-        "@poteto/breadcrumb",
         "@poteto/button",
         "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
         "@poteto/input-group",
-        "@poteto/number-ticker",
         "@poteto/retrieval-chunks",
-        "@poteto/sheet",
         "@poteto/spinner",
+        "@poteto/stat-card",
         "@poteto/streaming-text",
         "@poteto/table",
         "@poteto/toggle-group"
       ],
       "files": [
         {
-          "path": "src/components/templates/knowledge-base.tsx",
+          "path": "src/components/dashboard/knowledge-base.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/knowledge-base-sources.tsx",
+          "path": "src/components/dashboard/knowledge-base-data.ts",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/knowledge-base-documents.tsx",
+          "path": "src/components/dashboard/knowledge-base-documents.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/knowledge-base-retrieval.tsx",
+          "path": "src/components/dashboard/knowledge-base-retrieval.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/knowledge-base-data.ts",
+          "path": "src/components/dashboard/knowledge-base-sources.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "path": "src/components/dashboard/usage-dashboard-nav.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-data.ts",
+          "path": "src/components/dashboard/usage-dashboard-data.ts",
           "type": "registry:block"
         }
       ]
@@ -2641,6 +2647,90 @@
         {
           "path": "src/components/dashboard/metric-tabs-data.ts",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mission-control",
+      "type": "registry:block",
+      "title": "Mission Control",
+      "description": "Watch a whole fleet of agents and clear what needs you, on one screen",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/activity-feed",
+        "@poteto/agent-inbox",
+        "@poteto/agent-lanes",
+        "@poteto/agent-tree",
+        "@poteto/away-summary",
+        "@poteto/badge",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/date-range-picker",
+        "@poteto/running-now",
+        "@poteto/sheet",
+        "@poteto/stat-card",
+        "@poteto/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/mission-control.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/mission-control-run-sheet.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/mission-control-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "model-analytics",
+      "type": "registry:block",
+      "title": "Model Analytics",
+      "description": "See what every model costs, how fast it is and where tokens go",
+      "dependencies": [
+        "lucide-react",
+        "recharts",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/breakdown-chart",
+        "@poteto/button",
+        "@poteto/change-summary",
+        "@poteto/cost-waterfall",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/data-table",
+        "@poteto/date-range-picker",
+        "@poteto/empty",
+        "@poteto/filter-bar",
+        "@poteto/latency-range",
+        "@poteto/metric-tabs",
+        "@poteto/model-usage",
+        "@poteto/sheet",
+        "@poteto/token-budget"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/model-analytics.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/model-analytics-requests.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/model-analytics-data.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -4143,37 +4233,38 @@
         "@poteto/utils",
         "@poteto/agent-runs-dashboard",
         "@poteto/badge",
-        "@poteto/breadcrumb",
         "@poteto/button",
         "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
         "@poteto/dialog",
         "@poteto/input",
         "@poteto/input-group",
         "@poteto/label",
-        "@poteto/number-ticker",
-        "@poteto/sheet",
+        "@poteto/stat-card",
         "@poteto/table",
         "@poteto/toggle-group"
       ],
       "files": [
         {
-          "path": "src/components/templates/usage-dashboard.tsx",
+          "path": "src/components/dashboard/usage-dashboard.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-shell.tsx",
+          "path": "src/components/dashboard/usage-dashboard-charts.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-charts.tsx",
+          "path": "src/components/dashboard/usage-dashboard-keys.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-keys.tsx",
+          "path": "src/components/dashboard/usage-dashboard-nav.tsx",
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/usage-dashboard-data.ts",
+          "path": "src/components/dashboard/usage-dashboard-data.ts",
           "type": "registry:block"
         }
       ]

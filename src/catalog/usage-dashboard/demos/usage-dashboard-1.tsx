@@ -1,6 +1,6 @@
 "use client"
 
-import { UsageDashboard } from "@/components/templates/usage-dashboard"
+import { UsageDashboard } from "@/components/dashboard/usage-dashboard"
 
 export default function UsageDashboardDefault() {
   return (

@@ -1,4 +1,14 @@
-import { seeded, type DashboardRange } from "@/components/templates/usage-dashboard-shell"
+type DashboardRange = "24h" | "7d" | "30d"
+const RANGES: DashboardRange[] = ["24h", "7d", "30d"]
+
+/** Small deterministic PRNG so sample series look organic but render the same on server and client. */
+function seeded(seed: number) {
+  let s = seed >>> 0
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0
+    return s / 4294967296
+  }
+}
 
 const MONTHS = ["Nov", "Dec"] as const
 const NOV_DAYS = 30
@@ -100,5 +110,5 @@ const RATE_LIMITS = [
   { label: "Monthly spend cap", used: 6420, limit: 10000, unit: "$" },
 ]
 
-export { MODELS, API_KEYS, RATE_LIMITS, usageFor, rangeLabels, dayLabel }
-export type { ModelKey, TokenPoint, ApiKey }
+export { MODELS, API_KEYS, RATE_LIMITS, RANGES, usageFor, rangeLabels, dayLabel, seeded }
+export type { DashboardRange, ModelKey, TokenPoint, ApiKey }

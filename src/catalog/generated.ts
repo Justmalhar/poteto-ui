@@ -361,6 +361,11 @@ export const catalog: CatalogMeta[] = [
         "type": "\"all\" | \"review\" | \"running\" | \"failed\" | \"done\"",
         "default": "\"all\"",
         "description": "Tab selected on first render."
+      },
+      {
+        "name": "approvedStatus",
+        "type": "\"done\" | \"running\"",
+        "description": "Where an approved item goes: Done (default), or back to Running when the agent resumes after approval."
       }
     ]
   },
@@ -693,11 +698,11 @@ export const catalog: CatalogMeta[] = [
     "category": "Pages",
     "release": "v0.2",
     "files": [
-      "src/components/templates/agent-runs-dashboard.tsx",
-      "src/components/templates/agent-runs-dashboard-trace.tsx",
-      "src/components/templates/agent-runs-dashboard-data.ts",
-      "src/components/templates/usage-dashboard-shell.tsx",
-      "src/components/templates/usage-dashboard-data.ts"
+      "src/components/dashboard/agent-runs-dashboard.tsx",
+      "src/components/dashboard/agent-runs-dashboard-data.ts",
+      "src/components/dashboard/agent-runs-dashboard-trace.tsx",
+      "src/components/dashboard/usage-dashboard-nav.tsx",
+      "src/components/dashboard/usage-dashboard-data.ts"
     ],
     "dependencies": [
       "lucide-react",
@@ -705,18 +710,20 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/badge",
-      "@poteto/breadcrumb",
-      "@poteto/button",
       "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/data-table",
       "@poteto/error-state",
       "@poteto/input-group",
-      "@poteto/number-ticker",
       "@poteto/select",
       "@poteto/sheet",
       "@poteto/spinner",
-      "@poteto/table",
+      "@poteto/stat-card",
       "@poteto/toggle-group",
-      "@poteto/tool-call"
+      "@poteto/tool-call",
+      "@poteto/trace-waterfall"
     ],
     "inspiration": [
       "watermelon (concept): Dashboards",
@@ -4048,7 +4055,10 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/breadcrumb",
       "@poteto/button",
-      "@poteto/sheet"
+      "@poteto/sheet",
+      "@poteto/stat-card",
+      "@poteto/dashboard-sidebar",
+      "@poteto/dashboard-panel"
     ],
     "inspiration": [
       "AffectUI (concept): Dashboard layouts",
@@ -4205,7 +4215,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "agents",
-        "type": "{ id: string; name: string; status: \"running\" | \"idle\" | \"error\"; paused?: boolean }[]",
+        "type": "{ id: string; name: string; status: \"running\" | \"waiting\" | \"idle\" | \"error\"; paused?: boolean }[]",
         "description": "Pinned agents, each with a status dot and a run switch."
       },
       {
@@ -4383,6 +4393,11 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "640",
         "description": "Width below which the table scrolls sideways inside its box."
+      },
+      {
+        "name": "onRowClick",
+        "type": "(row: T) => void",
+        "description": "Called when a row is clicked outside its own controls. Keep a focusable control in the row for keyboard users."
       }
     ]
   },
@@ -4982,11 +4997,11 @@ export const catalog: CatalogMeta[] = [
     "category": "Pages",
     "release": "v0.2",
     "files": [
-      "src/components/templates/evals-dashboard.tsx",
-      "src/components/templates/evals-dashboard-cases.tsx",
-      "src/components/templates/evals-dashboard-data.ts",
-      "src/components/templates/usage-dashboard-shell.tsx",
-      "src/components/templates/usage-dashboard-data.ts"
+      "src/components/dashboard/evals-dashboard.tsx",
+      "src/components/dashboard/evals-dashboard-cases.tsx",
+      "src/components/dashboard/evals-dashboard-data.ts",
+      "src/components/dashboard/usage-dashboard-nav.tsx",
+      "src/components/dashboard/usage-dashboard-data.ts"
     ],
     "dependencies": [
       "lucide-react",
@@ -4994,14 +5009,15 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/badge",
-      "@poteto/breadcrumb",
       "@poteto/button",
       "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
       "@poteto/input-group",
-      "@poteto/number-ticker",
       "@poteto/progress",
-      "@poteto/sheet",
       "@poteto/spinner",
+      "@poteto/stat-card",
       "@poteto/table",
       "@poteto/toggle-group"
     ],
@@ -6080,13 +6096,13 @@ export const catalog: CatalogMeta[] = [
     "category": "Pages",
     "release": "v0.2",
     "files": [
-      "src/components/templates/knowledge-base.tsx",
-      "src/components/templates/knowledge-base-sources.tsx",
-      "src/components/templates/knowledge-base-documents.tsx",
-      "src/components/templates/knowledge-base-retrieval.tsx",
-      "src/components/templates/knowledge-base-data.ts",
-      "src/components/templates/usage-dashboard-shell.tsx",
-      "src/components/templates/usage-dashboard-data.ts"
+      "src/components/dashboard/knowledge-base.tsx",
+      "src/components/dashboard/knowledge-base-data.ts",
+      "src/components/dashboard/knowledge-base-documents.tsx",
+      "src/components/dashboard/knowledge-base-retrieval.tsx",
+      "src/components/dashboard/knowledge-base-sources.tsx",
+      "src/components/dashboard/usage-dashboard-nav.tsx",
+      "src/components/dashboard/usage-dashboard-data.ts"
     ],
     "dependencies": [
       "lucide-react",
@@ -6095,14 +6111,15 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/attachments",
       "@poteto/badge",
-      "@poteto/breadcrumb",
       "@poteto/button",
       "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
       "@poteto/input-group",
-      "@poteto/number-ticker",
       "@poteto/retrieval-chunks",
-      "@poteto/sheet",
       "@poteto/spinner",
+      "@poteto/stat-card",
       "@poteto/streaming-text",
       "@poteto/table",
       "@poteto/toggle-group"
@@ -6781,6 +6798,145 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "Show the previous period dashed on first render. The toggle appears only when points carry previous values."
+      }
+    ]
+  },
+  {
+    "name": "mission-control",
+    "title": "Mission Control",
+    "description": "Watch a whole fleet of agents and clear what needs you, on one screen",
+    "lead": "The page an operator keeps open: live agent lanes, an inbox of approvals, spend and activity, all from one data object. Approve a task and the stat, the lane and the sidebar count move together.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/mission-control.tsx",
+      "src/components/dashboard/mission-control-run-sheet.tsx",
+      "src/components/dashboard/mission-control-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/sheet",
+      "@poteto/date-range-picker",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/dashboard-panel",
+      "@poteto/stat-card",
+      "@poteto/agent-lanes",
+      "@poteto/agent-inbox",
+      "@poteto/activity-feed",
+      "@poteto/away-summary",
+      "@poteto/running-now",
+      "@poteto/agent-tree",
+      "@poteto/trace-waterfall"
+    ],
+    "inspiration": [
+      "AffectUI (concept): agent operations dashboards"
+    ],
+    "demos": [
+      {
+        "id": "mission-control-1",
+        "title": "Busy fleet",
+        "description": "Approve from the inbox to drop the review count, or open a lane block to see its trace"
+      },
+      {
+        "id": "mission-control-2",
+        "title": "Quiet fleet",
+        "description": "Every agent idle and nothing waiting for review"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "MissionControlData",
+        "default": "MISSION_CONTROL",
+        "description": "Lanes, inbox, activity, away summary and totals. Every block reads from this one object."
+      },
+      {
+        "name": "defaultActive",
+        "type": "string",
+        "default": "\"mission\"",
+        "description": "Sidebar item selected on first render."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardShellProps, \"sidebar\" | \"variant\" | \"children\">",
+        "description": "Spread onto the shell root, which fills its parent's height."
+      }
+    ]
+  },
+  {
+    "name": "model-analytics",
+    "title": "Model Analytics",
+    "description": "See what every model costs, how fast it is and where tokens go",
+    "lead": "An LLM observability page built from the dashboard blocks. Pick a range or filter by provider, model and project and every chart recomputes; open a costly request to see its cost by step.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/model-analytics.tsx",
+      "src/components/dashboard/model-analytics-requests.tsx",
+      "src/components/dashboard/model-analytics-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/date-range-picker",
+      "@poteto/empty",
+      "@poteto/sheet",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/dashboard-panel",
+      "@poteto/filter-bar",
+      "@poteto/metric-tabs",
+      "@poteto/model-usage",
+      "@poteto/latency-range",
+      "@poteto/token-budget",
+      "@poteto/change-summary",
+      "@poteto/breakdown-chart",
+      "@poteto/cost-waterfall",
+      "@poteto/data-table"
+    ],
+    "inspiration": [
+      "Langfuse (concept): Model usage and cost",
+      "Helicone (concept): Request analytics"
+    ],
+    "demos": [
+      {
+        "id": "model-analytics-1",
+        "title": "Model analytics page",
+        "description": "Change the range or a filter and every block recomputes; click a request for its cost by step"
+      },
+      {
+        "id": "model-analytics-2",
+        "title": "One provider",
+        "description": "The same page preset to Anthropic models through the provider filter"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultFilter",
+        "type": "FilterValue",
+        "default": "{ query: \"\", facets: {} }",
+        "description": "Search text and provider, model and project filters on first render."
+      },
+      {
+        "name": "defaultRange",
+        "type": "DateRangePickerValue",
+        "default": "Dec 14 to Dec 20, 2026",
+        "description": "Date range on first render. The sample data covers the 90 days to Dec 20, 2026."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
@@ -11240,11 +11396,11 @@ export const catalog: CatalogMeta[] = [
     "category": "Pages",
     "release": "v0.2",
     "files": [
-      "src/components/templates/usage-dashboard.tsx",
-      "src/components/templates/usage-dashboard-shell.tsx",
-      "src/components/templates/usage-dashboard-charts.tsx",
-      "src/components/templates/usage-dashboard-keys.tsx",
-      "src/components/templates/usage-dashboard-data.ts"
+      "src/components/dashboard/usage-dashboard.tsx",
+      "src/components/dashboard/usage-dashboard-charts.tsx",
+      "src/components/dashboard/usage-dashboard-keys.tsx",
+      "src/components/dashboard/usage-dashboard-nav.tsx",
+      "src/components/dashboard/usage-dashboard-data.ts"
     ],
     "dependencies": [
       "lucide-react",
@@ -11252,15 +11408,16 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/badge",
-      "@poteto/breadcrumb",
       "@poteto/button",
       "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
       "@poteto/dialog",
       "@poteto/input",
       "@poteto/input-group",
       "@poteto/label",
-      "@poteto/number-ticker",
-      "@poteto/sheet",
+      "@poteto/stat-card",
       "@poteto/table",
       "@poteto/toggle-group"
     ],
@@ -12032,6 +12189,10 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "metric-tabs/metric-tabs-1": () => import("./metric-tabs/demos/metric-tabs-1"),
   "metric-tabs/metric-tabs-2": () => import("./metric-tabs/demos/metric-tabs-2"),
   "metric-tabs/metric-tabs-3": () => import("./metric-tabs/demos/metric-tabs-3"),
+  "mission-control/mission-control-1": () => import("./mission-control/demos/mission-control-1"),
+  "mission-control/mission-control-2": () => import("./mission-control/demos/mission-control-2"),
+  "model-analytics/model-analytics-1": () => import("./model-analytics/demos/model-analytics-1"),
+  "model-analytics/model-analytics-2": () => import("./model-analytics/demos/model-analytics-2"),
   "model-picker/model-picker-1": () => import("./model-picker/demos/model-picker-1"),
   "model-picker/model-picker-2": () => import("./model-picker/demos/model-picker-2"),
   "model-router/model-router-1": () => import("./model-router/demos/model-router-1"),

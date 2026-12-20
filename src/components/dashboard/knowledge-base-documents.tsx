@@ -5,8 +5,8 @@ import { FileTextIcon, RotateCcwIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DashboardPanel } from "@/components/templates/usage-dashboard-shell"
-import { SOURCE_LABEL, type KbDocument } from "@/components/templates/knowledge-base-data"
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { SOURCE_LABEL, type KbDocument } from "@/components/dashboard/knowledge-base-data"
 
 const num = new Intl.NumberFormat("en-US")
 

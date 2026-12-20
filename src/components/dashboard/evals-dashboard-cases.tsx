@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { wordDiff, type EvalCase } from "@/components/templates/evals-dashboard-data"
+import { wordDiff, type EvalCase } from "@/components/dashboard/evals-dashboard-data"
 
 type CaseResult = { output: string; score: number; reasoning: string }
 type CasePhase = "idle" | "queued" | "running" | "done"

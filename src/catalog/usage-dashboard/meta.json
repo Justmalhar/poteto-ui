@@ -7,11 +7,11 @@
   "category": "Pages",
   "release": "v0.2",
   "files": [
-    "src/components/templates/usage-dashboard.tsx",
-    "src/components/templates/usage-dashboard-shell.tsx",
-    "src/components/templates/usage-dashboard-charts.tsx",
-    "src/components/templates/usage-dashboard-keys.tsx",
-    "src/components/templates/usage-dashboard-data.ts"
+    "src/components/dashboard/usage-dashboard.tsx",
+    "src/components/dashboard/usage-dashboard-charts.tsx",
+    "src/components/dashboard/usage-dashboard-keys.tsx",
+    "src/components/dashboard/usage-dashboard-nav.tsx",
+    "src/components/dashboard/usage-dashboard-data.ts"
   ],
   "dependencies": [
     "lucide-react",
@@ -19,15 +19,16 @@
   ],
   "registryDependencies": [
     "@poteto/badge",
-    "@poteto/breadcrumb",
     "@poteto/button",
     "@poteto/chart",
+    "@poteto/dashboard-panel",
+    "@poteto/dashboard-shell",
+    "@poteto/dashboard-sidebar",
     "@poteto/dialog",
     "@poteto/input",
     "@poteto/input-group",
     "@poteto/label",
-    "@poteto/number-ticker",
-    "@poteto/sheet",
+    "@poteto/stat-card",
     "@poteto/table",
     "@poteto/toggle-group"
   ],

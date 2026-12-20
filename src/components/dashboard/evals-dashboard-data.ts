@@ -1,5 +1,4 @@
-import { seeded, type DashboardRange } from "@/components/templates/usage-dashboard-shell"
-import { rangeLabels } from "@/components/templates/usage-dashboard-data"
+import { seeded, type DashboardRange, rangeLabels } from "@/components/dashboard/usage-dashboard-data"
 
 type EvalCase = {
   id: string

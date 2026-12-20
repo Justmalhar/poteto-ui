@@ -5,13 +5,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "rec
 import {
   ArrowDownRightIcon,
   ArrowUpRightIcon,
-  BarChart3Icon,
-  BotIcon,
-  DatabaseIcon,
-  FlaskConicalIcon,
-  KeyRoundIcon,
   PlayIcon,
-  SettingsIcon,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -19,25 +13,13 @@ import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import {
-  DashboardKpi,
-  DashboardKpis,
-  DashboardPanel,
-  DashboardShell,
-  type DashboardNavItem,
-  type DashboardRange,
-} from "@/components/templates/usage-dashboard-shell"
-import { SUITES, scoreSeries, suiteScore, type EvalMetric, type EvalSuite } from "@/components/templates/evals-dashboard-data"
-import { EvalCasesTable, type CasePhase, type CaseResult } from "@/components/templates/evals-dashboard-cases"
-
-const NAV: DashboardNavItem[] = [
-  { id: "usage", label: "Usage", icon: BarChart3Icon },
-  { id: "runs", label: "Agent runs", icon: BotIcon },
-  { id: "evals", label: "Evals", icon: FlaskConicalIcon },
-  { id: "knowledge", label: "Knowledge base", icon: DatabaseIcon },
-  { id: "keys", label: "API keys", icon: KeyRoundIcon },
-  { id: "settings", label: "Settings", icon: SettingsIcon },
-]
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { DashboardPageHeader, DashboardShell, DashboardShellContent, DashboardShellHeader } from "@/components/dashboard/dashboard-shell"
+import { StatCard, StatGrid } from "@/components/dashboard/stat-card"
+import type { DashboardRange } from "@/components/dashboard/usage-dashboard-data"
+import { PlatformSidebar, RangeToggle, SearchField } from "@/components/dashboard/usage-dashboard-nav"
+import { SUITES, scoreSeries, suiteScore, type EvalMetric, type EvalSuite } from "@/components/dashboard/evals-dashboard-data"
+import { EvalCasesTable, type CasePhase, type CaseResult } from "@/components/dashboard/evals-dashboard-cases"
 
 const STEP_MS = 520
 const VOLUME: Record<DashboardRange, { cases: number; spend: number; casesDelta: number; spendDelta: number }> = {
@@ -156,6 +138,7 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
   const [range, setRange] = React.useState<DashboardRange>(defaultRange)
   const [suiteId, setSuiteId] = React.useState(defaultSuite)
   const [query, setQuery] = React.useState("")
+  const [nav, setNav] = React.useState("evals")
   const [results, setResults] = React.useState(initialResults)
   const [run, setRun] = React.useState<{ suite: string; index: number } | null>(null)
   const [extra, setExtra] = React.useState<Record<string, number>>({})
@@ -191,68 +174,73 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
   const passed = suite.cases.filter((c) => results[c.id].score >= suite.threshold).length
 
   return (
-    <DashboardShell
-      nav={NAV}
-      activeNav="evals"
-      crumbs={["Acme AI", "Platform", "Evals"]}
-      title="Evals"
-      description="Offline evaluation suites for every agent, scored on each deploy."
-      range={range}
-      onRangeChange={setRange}
-      search={{ value: query, onChange: setQuery, placeholder: "Search cases" }}
-      actions={
-        <Button size="sm" loading={run !== null} disabled={run !== null} onClick={() => setRun({ suite: suite.id, index: 0 })}>
-          <PlayIcon data-icon="inline-start" aria-hidden />
-          Run evals
-        </Button>
-      }
-      {...props}
-    >
-      <DashboardKpis>
-        <DashboardKpi label={`${suite.name} score`} value={scores[suite.id]} format="score" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
-        <DashboardKpi label="Pass rate" value={passed / suite.cases.length} format="percent" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
-        <DashboardKpi label="Cases run" value={VOLUME[range].cases} delta={VOLUME[range].casesDelta} />
-        <DashboardKpi label="Eval spend" value={VOLUME[range].spend} format="currency" delta={VOLUME[range].spendDelta} lowerIsBetter />
-      </DashboardKpis>
-      <div className="grid gap-3 @4xl:grid-cols-[260px_minmax(0,1fr)]">
-        <SuiteList suites={SUITES} active={suite.id} scores={scores} onSelect={setSuiteId} />
+    <DashboardShell sidebar={<PlatformSidebar active={nav} onActiveChange={setNav} />} {...props}>
+      <DashboardShellHeader
+        crumbs={["Acme AI", "Platform", "Evals"]}
+        actions={
+          <Button size="sm" loading={run !== null} disabled={run !== null} onClick={() => setRun({ suite: suite.id, index: 0 })}>
+            <PlayIcon data-icon="inline-start" aria-hidden />
+            Run evals
+          </Button>
+        }
+      />
+      <DashboardShellContent>
+        <DashboardPageHeader
+          title="Evals"
+          description="Offline evaluation suites for every agent, scored on each deploy."
+          toolbar={
+            <>
+              <SearchField value={query} onValueChange={setQuery} placeholder="Search cases" />
+              <RangeToggle value={range} onValueChange={setRange} />
+            </>
+          }
+        />
+        <StatGrid className="grid-cols-2">
+          <StatCard label={`${suite.name} score`} value={scores[suite.id]} format="score" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
+          <StatCard label="Pass rate" value={passed / suite.cases.length} format="percent" delta={(scores[suite.id] - suite.metrics[0].baseline) / suite.metrics[0].baseline} />
+          <StatCard label="Cases run" value={VOLUME[range].cases} delta={VOLUME[range].casesDelta} />
+          <StatCard label="Eval spend" value={VOLUME[range].spend} format="currency" delta={VOLUME[range].spendDelta} lowerIsBetter />
+        </StatGrid>
+        <div className="grid gap-3 @4xl/shell:grid-cols-[260px_minmax(0,1fr)]">
+          <SuiteList suites={SUITES} active={suite.id} scores={scores} onSelect={setSuiteId} />
+          <DashboardPanel
+            title={`${suite.name} score`}
+            description={`Mean score per run, threshold ${suite.threshold.toFixed(2)}`}
+            action={<span className="font-mono text-heading tabular-nums">{scores[suite.id].toFixed(2)}</span>}
+          >
+            <ChartContainer config={config} className="aspect-auto h-56 w-full">
+              <LineChart data={chartData} margin={{ left: 0, right: 12, top: 8 }}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
+                <YAxis domain={[0.5, 1]} tickLine={false} axisLine={false} width={36} tickFormatter={(v: number) => v.toFixed(1)} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+                <ReferenceLine
+                  y={suite.threshold}
+                  stroke="var(--destructive)"
+                  strokeDasharray="4 4"
+                  label={{ value: `Threshold ${suite.threshold}`, position: "insideBottomLeft", fill: "var(--destructive)", fontSize: 11 }}
+                />
+                <Line dataKey={suite.id} type="monotone" stroke={`var(--color-${suite.id})`} strokeWidth={2} dot={{ r: 2.5 }} activeDot={{ r: 4 }} />
+              </LineChart>
+            </ChartContainer>
+          </DashboardPanel>
+        </div>
+        <Comparison suite={suite} latestScore={scores[suite.id]} />
         <DashboardPanel
-          title={`${suite.name} score`}
-          description={`Mean score per run, threshold ${suite.threshold.toFixed(2)}`}
-          action={<span className="font-mono text-heading tabular-nums">{scores[suite.id].toFixed(2)}</span>}
+          title="Test cases"
+          description={`${passed} of ${suite.cases.length} passing. Open a row for the diff and the judge's reasoning.`}
         >
-          <ChartContainer config={config} className="aspect-auto h-56 w-full">
-            <LineChart data={chartData} margin={{ left: 0, right: 12, top: 8 }}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
-              <YAxis domain={[0.5, 1]} tickLine={false} axisLine={false} width={36} tickFormatter={(v: number) => v.toFixed(1)} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-              <ReferenceLine
-                y={suite.threshold}
-                stroke="var(--destructive)"
-                strokeDasharray="4 4"
-                label={{ value: `Threshold ${suite.threshold}`, position: "insideBottomLeft", fill: "var(--destructive)", fontSize: 11 }}
-              />
-              <Line dataKey={suite.id} type="monotone" stroke={`var(--color-${suite.id})`} strokeWidth={2} dot={{ r: 2.5 }} activeDot={{ r: 4 }} />
-            </LineChart>
-          </ChartContainer>
+          {run && run.suite === suite.id && (
+            <Progress value={(run.index / suite.cases.length) * 100} aria-live="polite">
+              <ProgressLabel>
+                Running case {run.index + 1} of {suite.cases.length}
+              </ProgressLabel>
+              <ProgressValue className="ml-auto text-caption text-muted-foreground tabular-nums" />
+            </Progress>
+          )}
+          <EvalCasesTable cases={cases} results={results} phases={phases} threshold={suite.threshold} />
         </DashboardPanel>
-      </div>
-      <Comparison suite={suite} latestScore={scores[suite.id]} />
-      <DashboardPanel
-        title="Test cases"
-        description={`${passed} of ${suite.cases.length} passing. Open a row for the diff and the judge's reasoning.`}
-      >
-        {run && run.suite === suite.id && (
-          <Progress value={(run.index / suite.cases.length) * 100} aria-live="polite">
-            <ProgressLabel>
-              Running case {run.index + 1} of {suite.cases.length}
-            </ProgressLabel>
-            <ProgressValue className="ml-auto text-caption text-muted-foreground tabular-nums" />
-          </Progress>
-        )}
-        <EvalCasesTable cases={cases} results={results} phases={phases} threshold={suite.threshold} />
-      </DashboardPanel>
+      </DashboardShellContent>
     </DashboardShell>
   )
 }

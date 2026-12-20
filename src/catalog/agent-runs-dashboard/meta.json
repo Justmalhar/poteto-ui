@@ -7,11 +7,11 @@
   "category": "Pages",
   "release": "v0.2",
   "files": [
-    "src/components/templates/agent-runs-dashboard.tsx",
-    "src/components/templates/agent-runs-dashboard-trace.tsx",
-    "src/components/templates/agent-runs-dashboard-data.ts",
-    "src/components/templates/usage-dashboard-shell.tsx",
-    "src/components/templates/usage-dashboard-data.ts"
+    "src/components/dashboard/agent-runs-dashboard.tsx",
+    "src/components/dashboard/agent-runs-dashboard-data.ts",
+    "src/components/dashboard/agent-runs-dashboard-trace.tsx",
+    "src/components/dashboard/usage-dashboard-nav.tsx",
+    "src/components/dashboard/usage-dashboard-data.ts"
   ],
   "dependencies": [
     "lucide-react",
@@ -19,18 +19,20 @@
   ],
   "registryDependencies": [
     "@poteto/badge",
-    "@poteto/breadcrumb",
-    "@poteto/button",
     "@poteto/chart",
+    "@poteto/dashboard-panel",
+    "@poteto/dashboard-shell",
+    "@poteto/dashboard-sidebar",
+    "@poteto/data-table",
     "@poteto/error-state",
     "@poteto/input-group",
-    "@poteto/number-ticker",
     "@poteto/select",
     "@poteto/sheet",
     "@poteto/spinner",
-    "@poteto/table",
+    "@poteto/stat-card",
     "@poteto/toggle-group",
-    "@poteto/tool-call"
+    "@poteto/tool-call",
+    "@poteto/trace-waterfall"
   ],
   "inspiration": [
     "watermelon (concept): Dashboards",

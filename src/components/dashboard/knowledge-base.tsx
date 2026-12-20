@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { BarChart3Icon, BotIcon, DatabaseIcon, FlaskConicalIcon, KeyRoundIcon, SettingsIcon } from "lucide-react"
 import {
   ChartContainer,
   ChartLegend,
@@ -12,27 +11,15 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 import type { ComposerAttachment } from "@/components/ai/attachments"
-import {
-  DashboardKpi,
-  DashboardKpis,
-  DashboardPanel,
-  DashboardShell,
-  type DashboardNavItem,
-  type DashboardRange,
-} from "@/components/templates/usage-dashboard-shell"
-import { CONNECTORS, DOCUMENTS, queriesFor, type Connector, type KbDocument } from "@/components/templates/knowledge-base-data"
-import { SourcesPanel, StoragePanel } from "@/components/templates/knowledge-base-sources"
-import { DocumentsPanel } from "@/components/templates/knowledge-base-documents"
-import { RetrievalTestPanel } from "@/components/templates/knowledge-base-retrieval"
-
-const NAV: DashboardNavItem[] = [
-  { id: "usage", label: "Usage", icon: BarChart3Icon },
-  { id: "runs", label: "Agent runs", icon: BotIcon },
-  { id: "evals", label: "Evals", icon: FlaskConicalIcon },
-  { id: "knowledge", label: "Knowledge base", icon: DatabaseIcon },
-  { id: "keys", label: "API keys", icon: KeyRoundIcon },
-  { id: "settings", label: "Settings", icon: SettingsIcon },
-]
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { DashboardPageHeader, DashboardShell, DashboardShellContent, DashboardShellHeader } from "@/components/dashboard/dashboard-shell"
+import { StatCard, StatGrid } from "@/components/dashboard/stat-card"
+import type { DashboardRange } from "@/components/dashboard/usage-dashboard-data"
+import { PlatformSidebar, RangeToggle, SearchField } from "@/components/dashboard/usage-dashboard-nav"
+import { CONNECTORS, DOCUMENTS, queriesFor, type Connector, type KbDocument } from "@/components/dashboard/knowledge-base-data"
+import { SourcesPanel, StoragePanel } from "@/components/dashboard/knowledge-base-sources"
+import { DocumentsPanel } from "@/components/dashboard/knowledge-base-documents"
+import { RetrievalTestPanel } from "@/components/dashboard/knowledge-base-retrieval"
 
 const chartConfig = {
   answered: { label: "Answered", color: "var(--chart-1)" },
@@ -120,6 +107,7 @@ type KnowledgeBaseProps = React.ComponentProps<"div"> & {
 function KnowledgeBase({ defaultRange = "7d", defaultQuery, ...props }: KnowledgeBaseProps) {
   const [range, setRange] = React.useState<DashboardRange>(defaultRange)
   const [query, setQuery] = React.useState("")
+  const [nav, setNav] = React.useState("knowledge")
   const ingest = useIngest()
   const queries = React.useMemo(() => queriesFor(range), [range])
   const ready = ingest.documents.filter((d) => d.status === "ready")
@@ -127,43 +115,46 @@ function KnowledgeBase({ defaultRange = "7d", defaultQuery, ...props }: Knowledg
   const uploadedGb = ingest.documents.filter((d) => d.id.startsWith("u") && d.status === "ready").length * 0.004
 
   return (
-    <DashboardShell
-      nav={NAV}
-      activeNav="knowledge"
-      crumbs={["Acme AI", "Support copilot", "Knowledge base"]}
-      title="Knowledge base"
-      description="Sources the support copilot retrieves from, with a live retrieval test."
-      range={range}
-      onRangeChange={setRange}
-      search={{ value: query, onChange: setQuery, placeholder: "Filter documents" }}
-      {...props}
-    >
-      <DashboardKpis>
-        <DashboardKpi label="Documents ready" value={ready.length} delta={0.042} />
-        <DashboardKpi label="Chunks indexed" value={chunks} delta={0.057} />
-        <DashboardKpi label="Retrieval queries" value={queries.total} format="compact" delta={queries.deltas.queries} />
-        <DashboardKpi label="Answer rate" value={queries.answered} format="percent" delta={queries.deltas.answered} />
-      </DashboardKpis>
-      <div className="grid gap-3 @4xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <SourcesPanel connectors={ingest.connectors} uploads={ingest.uploads} onFiles={ingest.addFiles} onCancel={ingest.cancelUpload} onSync={ingest.sync} />
-        <StoragePanel extraGb={uploadedGb} />
-      </div>
-      <DocumentsPanel documents={ingest.documents} query={query} onRetry={ingest.retryDoc} />
-      <div className="grid gap-3 @4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <RetrievalTestPanel defaultQuery={defaultQuery} />
-        <DashboardPanel title="Retrieval queries" description="Questions the copilot sent to this index">
-          <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full">
-            <BarChart data={queries.series} margin={{ left: 0, right: 0, top: 8 }}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="answered" stackId="q" fill="var(--color-answered)" radius={[0, 0, 3, 3]} />
-              <Bar dataKey="unanswered" stackId="q" fill="var(--color-unanswered)" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ChartContainer>
-        </DashboardPanel>
-      </div>
+    <DashboardShell sidebar={<PlatformSidebar active={nav} onActiveChange={setNav} />} {...props}>
+      <DashboardShellHeader crumbs={["Acme AI", "Support copilot", "Knowledge base"]} />
+      <DashboardShellContent>
+        <DashboardPageHeader
+          title="Knowledge base"
+          description="Sources the support copilot retrieves from, with a live retrieval test."
+          toolbar={
+            <>
+              <SearchField value={query} onValueChange={setQuery} placeholder="Filter documents" />
+              <RangeToggle value={range} onValueChange={setRange} />
+            </>
+          }
+        />
+        <StatGrid className="grid-cols-2">
+          <StatCard label="Documents ready" value={ready.length} delta={0.042} />
+          <StatCard label="Chunks indexed" value={chunks} delta={0.057} />
+          <StatCard label="Retrieval queries" value={queries.total} format="compact" delta={queries.deltas.queries} />
+          <StatCard label="Answer rate" value={queries.answered} format="percent" delta={queries.deltas.answered} />
+        </StatGrid>
+        <div className="grid gap-3 @4xl/shell:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <SourcesPanel connectors={ingest.connectors} uploads={ingest.uploads} onFiles={ingest.addFiles} onCancel={ingest.cancelUpload} onSync={ingest.sync} />
+          <StoragePanel extraGb={uploadedGb} />
+        </div>
+        <DocumentsPanel documents={ingest.documents} query={query} onRetry={ingest.retryDoc} />
+        <div className="grid gap-3 @4xl/shell:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <RetrievalTestPanel defaultQuery={defaultQuery} />
+          <DashboardPanel title="Retrieval queries" description="Questions the copilot sent to this index">
+            <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full">
+              <BarChart data={queries.series} margin={{ left: 0, right: 0, top: 8 }}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+                <ChartLegend content={<ChartLegendContent />} />
+                <Bar dataKey="answered" stackId="q" fill="var(--color-answered)" radius={[0, 0, 3, 3]} />
+                <Bar dataKey="unanswered" stackId="q" fill="var(--color-unanswered)" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ChartContainer>
+          </DashboardPanel>
+        </div>
+      </DashboardShellContent>
     </DashboardShell>
   )
 }

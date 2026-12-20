@@ -13,8 +13,9 @@ import {
   DashboardShellHeader,
 } from "@/components/dashboard/dashboard-shell"
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar"
+import { StatCard, StatGrid } from "@/components/dashboard/stat-card"
 import { sampleAgents, sampleSections, sampleUsage, sampleUser, sampleWorkspaces } from "@/components/dashboard/dashboard-sidebar-data"
-import { sampleRuns, sampleStats } from "@/components/dashboard/dashboard-shell-data"
+import { sampleRuns } from "@/components/dashboard/dashboard-shell-data"
 
 export default function DashboardShellFlat() {
   const [active, setActive] = React.useState("overview")
@@ -74,14 +75,12 @@ export default function DashboardShellFlat() {
 function DemoBody() {
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
-        {sampleStats.map((s) => (
-          <DashboardPanel key={s.label} title={s.label} className="gap-1 p-4 @md:p-4">
-            <span className="text-heading font-medium tabular-nums">{s.value}</span>
-            <span className="truncate text-caption text-muted-foreground tabular-nums">{s.change} vs last week</span>
-          </DashboardPanel>
-        ))}
-      </div>
+      <StatGrid className="grid-cols-2">
+        <StatCard label="Runs today" value={1284} delta={0.124} deltaLabel="vs last week" />
+        <StatCard label="Success rate" value={0.978} format="percent" delta={0.006} deltaLabel="vs last week" />
+        <StatCard label="Median latency" value={1900} format="duration" delta={-0.081} lowerIsBetter deltaLabel="vs last week" />
+        <StatCard label="Spend" value={342.18} format="currency" delta={0.042} lowerIsBetter deltaLabel="vs last week" />
+      </StatGrid>
       <DashboardPanel title="Recent runs" description="The latest work from your pinned agents">
         <ul className="flex flex-col">
           {sampleRuns.map((r) => (

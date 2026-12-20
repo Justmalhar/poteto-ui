@@ -5,8 +5,8 @@ import { ArrowUpIcon, SearchIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { RetrievalChunks } from "@/components/ai/retrieval-chunks"
 import { StreamingText, useSimulatedStream } from "@/components/ai/streaming-text"
-import { DashboardPanel } from "@/components/templates/usage-dashboard-shell"
-import { answerFor, retrieve } from "@/components/templates/knowledge-base-data"
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { answerFor, retrieve } from "@/components/dashboard/knowledge-base-data"
 
 const EXAMPLES = ["How long do refunds take?", "Is there a HIPAA agreement?", "Where can data be stored?"]
 

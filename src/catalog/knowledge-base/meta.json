@@ -7,13 +7,13 @@
   "category": "Pages",
   "release": "v0.2",
   "files": [
-    "src/components/templates/knowledge-base.tsx",
-    "src/components/templates/knowledge-base-sources.tsx",
-    "src/components/templates/knowledge-base-documents.tsx",
-    "src/components/templates/knowledge-base-retrieval.tsx",
-    "src/components/templates/knowledge-base-data.ts",
-    "src/components/templates/usage-dashboard-shell.tsx",
-    "src/components/templates/usage-dashboard-data.ts"
+    "src/components/dashboard/knowledge-base.tsx",
+    "src/components/dashboard/knowledge-base-data.ts",
+    "src/components/dashboard/knowledge-base-documents.tsx",
+    "src/components/dashboard/knowledge-base-retrieval.tsx",
+    "src/components/dashboard/knowledge-base-sources.tsx",
+    "src/components/dashboard/usage-dashboard-nav.tsx",
+    "src/components/dashboard/usage-dashboard-data.ts"
   ],
   "dependencies": [
     "lucide-react",
@@ -22,14 +22,15 @@
   "registryDependencies": [
     "@poteto/attachments",
     "@poteto/badge",
-    "@poteto/breadcrumb",
     "@poteto/button",
     "@poteto/chart",
+    "@poteto/dashboard-panel",
+    "@poteto/dashboard-shell",
+    "@poteto/dashboard-sidebar",
     "@poteto/input-group",
-    "@poteto/number-ticker",
     "@poteto/retrieval-chunks",
-    "@poteto/sheet",
     "@poteto/spinner",
+    "@poteto/stat-card",
     "@poteto/streaming-text",
     "@poteto/table",
     "@poteto/toggle-group"

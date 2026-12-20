@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { Attachments, type ComposerAttachment } from "@/components/ai/attachments"
-import { DashboardPanel } from "@/components/templates/usage-dashboard-shell"
-import { STORAGE, type Connector } from "@/components/templates/knowledge-base-data"
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { STORAGE, type Connector } from "@/components/dashboard/knowledge-base-data"
 
 const CONNECTOR_ICON: Record<Connector["id"], React.ComponentType<{ className?: string }>> = {
   notion: BookOpenIcon,
@@ -113,7 +113,7 @@ function SourcesPanel({
 }) {
   return (
     <DashboardPanel title="Sources" description="Upload files or keep a connected source in sync">
-      <div className="grid gap-4 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid gap-4 @2xl/panel:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Dropzone uploads={uploads} onFiles={onFiles} onCancel={onCancel} />
         <ul aria-label="Connected sources" className="-my-2.5 flex flex-col divide-y divide-border">
           {connectors.map((c) => (

@@ -1,6 +1,6 @@
 "use client"
 
-import { KnowledgeBase } from "@/components/templates/knowledge-base"
+import { KnowledgeBase } from "@/components/dashboard/knowledge-base"
 
 export default function KnowledgeBaseDefault() {
   return (

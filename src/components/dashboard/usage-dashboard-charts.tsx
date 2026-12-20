@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { MODELS, type TokenPoint } from "@/components/templates/usage-dashboard-data"
+import { MODELS, type TokenPoint } from "@/components/dashboard/usage-dashboard-data"
 
 const config = Object.fromEntries(MODELS.map((m, i) => [m.key, { label: m.label, color: `var(--chart-${i + 1})` }])) satisfies ChartConfig
 

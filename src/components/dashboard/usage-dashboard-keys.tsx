@@ -15,8 +15,8 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DashboardPanel } from "@/components/templates/usage-dashboard-shell"
-import { API_KEYS, type ApiKey } from "@/components/templates/usage-dashboard-data"
+import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { API_KEYS, type ApiKey } from "@/components/dashboard/usage-dashboard-data"
 
 function newSecret() {
   const bytes = crypto.getRandomValues(new Uint8Array(24))

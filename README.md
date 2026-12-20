@@ -1,11 +1,12 @@
 # Poteto UI
 
-Tastefully made shadcn-style components for AI chat interfaces, in four installable tiers:
+Tastefully made shadcn-style components for AI chat interfaces, in five installable tiers:
 
 1. **Base**: an owned component library equivalent to shadcn (buttons, inputs, menus, overlays, data), built on Base UI and restyled to one design language.
 2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, approvals, citations, voice input, usage limits and more, composed only from Base.
 3. **Generative UI**: answer cards an assistant draws in the chat (weather, stocks, places, tables, events, orders), sharing one frame.
-4. **Templates**: 22 finished screens (the blocks of the shadcn world) in five groups. Chat apps: Chat Starter, Sidebar Chat, Canvas Chat, Research Chat, Generative Chat, Image Studio, Voice Assistant. Agents: Agent Workspace, Multi-agent Chat, Coding Agent, Agent Builder. Embedded assistants: Assistant Modal, Copilot Sidebar, Ask AI Palette. Threads and setup: Thread List, Shared Conversation, Chat Settings, Onboarding. Dashboards: Usage, Agent Runs, Evals, Knowledge Base. Each runs from a local script with no API key.
+4. **Dashboards**: shells, metric cards, charts, tables, activity and agent ops blocks for watching agents, models and spend, plus full pages (Usage, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics). Every block is data-driven through props and lays out by its own width.
+5. **Templates**: 18 finished screens (the blocks of the shadcn world) in four groups. Chat apps: Chat Starter, Sidebar Chat, Canvas Chat, Research Chat, Generative Chat, Image Studio, Voice Assistant. Agents: Agent Workspace, Multi-agent Chat, Coding Agent, Agent Builder. Embedded assistants: Assistant Modal, Copilot Sidebar, Ask AI Palette. Threads and setup: Thread List, Shared Conversation, Chat Settings, Onboarding. Each runs from a local script with no API key.
 
 Five Foundations pages document the tokens they share.
 
@@ -59,4 +60,4 @@ bun run registry:build # write public/r/*.json for the shadcn CLI
 
 ## Credits
 
-The visual language is distilled from [bencho.dev](https://bencho.dev) (MIT) and the component tiers and docs structure from [BoardUI](https://www.boardui.com) (MIT free tier). Their source is kept in `reference/` with its licenses. The AI element inventory takes ideas from [assistant-ui](https://www.assistant-ui.com/elements) and the base demo pattern from [Watermelon UI](https://ui.watermelon.sh); no code from either is used.
+The visual language is distilled from [bencho.dev](https://bencho.dev) (MIT) and the component tiers and docs structure from [BoardUI](https://www.boardui.com) (MIT free tier). Their source is kept in `reference/` with its licenses. The AI element inventory takes ideas from [assistant-ui](https://www.assistant-ui.com/elements) and the base demo pattern from [Watermelon UI](https://ui.watermelon.sh), and the dashboard inventory from [affectUI](https://www.affectui.com/components); no code from any of them is used.

@@ -1,6 +1,6 @@
 "use client"
 
-import { AgentRunsDashboard } from "@/components/templates/agent-runs-dashboard"
+import { AgentRunsDashboard } from "@/components/dashboard/agent-runs-dashboard"
 
 export default function AgentRunsDashboardDefault() {
   return (

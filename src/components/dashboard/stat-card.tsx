@@ -67,7 +67,7 @@ function StatDelta({ delta, lowerIsBetter = false, label, className, ...props }:
         className={cn("size-3.5 shrink-0", tone === "good" && "text-ok", tone === "bad" && "text-destructive", tone === "flat" && "text-ink-3")}
       />
       <span className="text-foreground tabular-nums">{deltaPct.format(Math.abs(delta))}</span>
-      {label && <span className="min-w-0 truncate">{label}</span>}
+      {label && <span data-slot="stat-delta-label" className="min-w-0 truncate">{label}</span>}
       <span className="sr-only">{tone === "good" ? "(better)" : tone === "bad" ? "(worse)" : "(no change)"}</span>
     </span>
   )
@@ -106,7 +106,7 @@ function StatCard({
     <div
       data-slot="stat-card"
       aria-busy={loading || undefined}
-      className={cn("@container/stat flex min-w-0 flex-col gap-2 rounded-lg bg-card p-4", className)}
+      className={cn("@container/stat flex min-w-0 flex-col gap-2 rounded-lg bg-card p-4 @max-[11rem]/stat:[&_[data-slot=stat-delta-label]]:hidden", className)}
       {...props}
     >
       <div className="flex min-h-5 items-center justify-between gap-2">

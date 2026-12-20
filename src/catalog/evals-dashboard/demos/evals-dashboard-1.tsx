@@ -1,6 +1,6 @@
 "use client"
 
-import { EvalsDashboard } from "@/components/templates/evals-dashboard"
+import { EvalsDashboard } from "@/components/dashboard/evals-dashboard"
 
 export default function EvalsDashboardDefault() {
   return (
