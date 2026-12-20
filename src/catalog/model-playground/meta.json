@@ -1,0 +1,66 @@
+{
+  "name": "model-playground",
+  "title": "Model Playground",
+  "description": "Tune a prompt and its parameters, then compare models side by side",
+  "lead": "A system prompt, an editable conversation and sliders for temperature, top P and max tokens, with stop sequences and presets. Run streams a reply with its tokens, latency and cost; Compare runs it on up to three models at once.",
+  "tier": "template",
+  "category": "Builders",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/model-playground.tsx",
+    "src/components/templates/model-playground-data.ts",
+    "src/components/templates/model-playground-messages.tsx",
+    "src/components/templates/model-playground-params.tsx",
+    "src/components/templates/model-playground-output.tsx",
+    "src/components/templates/model-playground-code.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Poteto (concept): LLM provider playgrounds"],
+  "demos": [
+    {
+      "id": "model-playground-1",
+      "title": "Chat playground",
+      "description": "Press Run or Command Enter to stream a reply, then read its tokens, latency and cost"
+    },
+    {
+      "id": "model-playground-2",
+      "title": "Compare three models",
+      "description": "One prompt on three models at once, with the fastest and cheapest column marked"
+    },
+    {
+      "id": "model-playground-3",
+      "title": "Phone width",
+      "description": "The parameters move into a sheet behind the sliders button in a phone column"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultPresetId",
+      "type": "string",
+      "default": "\"support\"",
+      "description": "The preset the system prompt, model and parameters start from."
+    },
+    {
+      "name": "defaultMessages",
+      "type": "PlaygroundMessage[]",
+      "default": "DEFAULT_MESSAGES",
+      "description": "The conversation the run sends after the system prompt."
+    },
+    {
+      "name": "presets",
+      "type": "PlaygroundPreset[]",
+      "default": "PRESETS",
+      "description": "Saved prompt and parameter sets in the preset menu. New presets are added in local state."
+    },
+    {
+      "name": "defaultCompare",
+      "type": "string[]",
+      "description": "Model ids to start in compare mode with, two or three. Leave it out to start in chat mode."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

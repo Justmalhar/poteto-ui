@@ -1,0 +1,65 @@
+{
+  "name": "prompt-versions",
+  "title": "Prompt Versions",
+  "description": "Track every prompt change, catch regressions and promote safely",
+  "lead": "A prompt list, a version history with authors and messages, a diff between any two versions and eval scores that flag a regression. Test a version on a sample, then promote it to production after a confirm.",
+  "tier": "template",
+  "category": "Builders",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/prompt-versions.tsx",
+    "src/components/templates/prompt-versions-data.ts",
+    "src/components/templates/prompt-versions-history.tsx",
+    "src/components/templates/prompt-versions-diff.tsx",
+    "src/components/templates/prompt-versions-evals.tsx",
+    "src/components/templates/prompt-versions-test.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Poteto (concept): prompt management and eval tools"],
+  "demos": [
+    {
+      "id": "prompt-versions-1",
+      "title": "Version history",
+      "description": "Pick a version in the history to see what changed, then promote it to production"
+    },
+    {
+      "id": "prompt-versions-2",
+      "title": "Flagged regression",
+      "description": "v6 scores below v5, so its evals open on a warning and its score drop shows in red"
+    },
+    {
+      "id": "prompt-versions-3",
+      "title": "Phone width",
+      "description": "The history moves into a tab and the prompt list into a menu, here on the test panel"
+    }
+  ],
+  "props": [
+    {
+      "name": "prompts",
+      "type": "ManagedPrompt[]",
+      "default": "PROMPTS",
+      "description": "Prompts with their versions, eval scores, production version, sample input and scripted test replies."
+    },
+    {
+      "name": "defaultPromptId",
+      "type": "string",
+      "description": "The prompt open on first render. Defaults to the first."
+    },
+    {
+      "name": "defaultVersionId",
+      "type": "string",
+      "description": "The version selected on first render. Defaults to the newest."
+    },
+    {
+      "name": "defaultTab",
+      "type": "\"changes\" | \"evals\" | \"test\"",
+      "default": "\"changes\"",
+      "description": "The panel open on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

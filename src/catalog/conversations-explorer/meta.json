@@ -1,0 +1,47 @@
+{
+  "name": "conversations-explorer",
+  "title": "Conversations Explorer",
+  "description": "Read, rate and tag real conversations to see where answers go wrong",
+  "lead": "Every conversation in a filterable table with model, user, turns, rating, tags and cost. Open one to read the transcript with its reasoning, tool calls and cards, then rate, tag, note and mark it reviewed, moving on with J and K.",
+  "tier": "dashboard",
+  "category": "Pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/conversations-explorer.tsx",
+    "src/components/dashboard/conversations-explorer-transcript.tsx",
+    "src/components/dashboard/conversations-explorer-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Poteto (concept): LLM observability and feedback review tools"],
+  "demos": [
+    {
+      "id": "conversations-explorer-1",
+      "title": "All conversations",
+      "description": "Filter by model, rating or tag, select rows to tag or export, or open one to review it"
+    },
+    {
+      "id": "conversations-explorer-2",
+      "title": "Review queue",
+      "description": "Only conversations that still need review, on the inset shell, ready to work through with J and K"
+    }
+  ],
+  "props": [
+    {
+      "name": "conversations",
+      "type": "Conversation[]",
+      "default": "CONVERSATIONS",
+      "description": "Conversations with their transcript, rating, tags, cost, time, review state and note."
+    },
+    {
+      "name": "defaultFilter",
+      "type": "FilterValue",
+      "default": "EMPTY_FILTER",
+      "description": "Search and facet filters on first render. Facets are model, rating, tag and status."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">",
+      "description": "Spread onto the shell, so variant picks the flat or inset layout. The root fills its parent's height."
+    }
+  ]
+}
