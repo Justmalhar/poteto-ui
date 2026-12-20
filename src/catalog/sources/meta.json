@@ -1,0 +1,21 @@
+{
+  "name": "sources",
+  "title": "Sources",
+  "description": "Overlapping favicons and a 6 sources chip that opens into the list of pages.",
+  "lead": "The row that sits under an answer built from the web. Up to three favicons overlap beside a count, and pressing the chip slides the full list open, one row per page with its title and domain. Favicons are letters on a wash circle, so nothing loads from the network.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.1",
+  "files": ["src/components/ai/sources.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "inspiration": ["assistant-ui Sources", "ChatGPT search sources pill"],
+  "demos": [
+    { "id": "sources-1", "title": "Collapsed under an answer", "description": "Three overlapping letter favicons and a 6 sources chip under a reply; pressing it slides the six source rows open." },
+    { "id": "sources-2", "title": "Open list", "description": "A 3 sources chip already open, showing each page as a favicon, title and domain row that washes on hover." }
+  ],
+  "props": [
+    { "name": "sources", "type": "{ url: string; title: string; description?: string }[]", "description": "The pages, in citation order." },
+    { "name": "max", "type": "number", "default": "3", "description": "How many favicons overlap in the chip." },
+    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the list open. Pass open and onOpenChange to control it." }
+  ]
+}

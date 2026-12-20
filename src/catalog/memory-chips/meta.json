@@ -1,0 +1,23 @@
+{
+  "name": "memory-chips",
+  "title": "Memory Chips",
+  "description": "Saved to memory chips written during a turn, each one forgettable with an inline undo.",
+  "lead": "When the assistant decides to remember something, it says so out loud as a chip under the reply. Each chip has a close button that turns it into a quiet Forgotten, Undo pill for a few seconds before the memory is actually dropped. New chips arrive with a small overshoot.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.1",
+  "files": ["src/components/ai/memory-chips.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["assistant-ui Memory chips", "ChatGPT memory updated notice"],
+  "demos": [
+    { "id": "memory-chips-1", "title": "Saved after a reply", "description": "Three wash chips under a Saved to memory label; pressing a chip's close button swaps it for Forgotten with an Undo pill, and it disappears after five seconds." },
+    { "id": "memory-chips-2", "title": "Written during the turn", "description": "Chips pop in one at a time as the assistant learns preferences, with a four second undo window and a Replay pill." }
+  ],
+  "props": [
+    { "name": "memories", "type": "{ id: string; text: string }[]", "description": "The memories written this turn. Renders nothing when empty." },
+    { "name": "onForget", "type": "(id: string) => void", "description": "Called once the undo window closes. Remove the memory from your list here." },
+    { "name": "undoWindow", "type": "number", "default": "5000", "description": "Milliseconds the Forgotten, Undo state lasts before onForget fires." },
+    { "name": "label", "type": "string", "default": "\"Saved to memory\"", "description": "Caption above the chips." }
+  ]
+}

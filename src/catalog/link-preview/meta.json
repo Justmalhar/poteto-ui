@@ -1,0 +1,24 @@
+{
+  "name": "link-preview",
+  "title": "Link Preview",
+  "description": "A returned URL unfurled into a 20px card with favicon, title, two line description and domain.",
+  "lead": "When an answer hands back a link, this turns it into a card worth pressing. The domain and favicon sit on top, the title below on one line, and the description clamps at two lines. An optional image area takes any CSS background, and a loading state holds the card's shape with skeleton bars.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.1",
+  "files": ["src/components/ai/link-preview.tsx"],
+  "dependencies": [],
+  "registryDependencies": ["@poteto/sources", "@poteto/skeleton"],
+  "inspiration": ["assistant-ui Link preview", "Slack link unfurls"],
+  "demos": [
+    { "id": "link-preview-1", "title": "With image", "description": "A reply ending in an unfurled card: a blue to violet gradient image beside the domain, title and two line description, stacking vertically on narrow screens." },
+    { "id": "link-preview-2", "title": "Loading, then filled", "description": "Two cards, one text only and one with an image, show shimmering skeleton bars for a moment before their titles and descriptions fill in; Reload replays it." }
+  ],
+  "props": [
+    { "name": "url", "type": "string", "description": "The link. The domain and favicon letter are derived from it." },
+    { "name": "title", "type": "string", "default": "domain", "description": "Page title, truncated to one line." },
+    { "name": "description", "type": "string", "description": "Page summary, clamped to two lines." },
+    { "name": "image", "type": "string", "description": "Any CSS background image, such as url(...) or a gradient. Omit for a text only card." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Shows skeleton bars in place of the title, description and image." }
+  ]
+}
