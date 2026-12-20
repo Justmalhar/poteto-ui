@@ -2154,7 +2154,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "ComposerPanelGroup",
         "type": "React.ComponentProps<\"div\">",
-        "description": "A cluster of chips. The first group truncates when space runs out; the last keeps its width."
+        "description": "A cluster of chips. The first group truncates when space runs out; the last keeps its width. On a narrow panel the mode, then the other chips, fall back to their icons."
       },
       {
         "name": "ComposerPanelChip.icon",
@@ -2193,10 +2193,21 @@ export const catalog: CatalogMeta[] = [
         "description": "Heading shown above the options."
       },
       {
+        "name": "ComposerPanelChip.aria-label",
+        "type": "string",
+        "description": "Names the setting. A menu chip appends its current choice, so \"Branch\" is announced as \"Branch, main\"."
+      },
+      {
         "name": "ComposerPanelMode.modes",
         "type": "ComposerPanelOption[]",
         "default": "AGENT_MODES",
         "description": "Agent, Ask and Plan, each with an icon and a one-line description."
+      },
+      {
+        "name": "ComposerPanelMode.aria-label",
+        "type": "string",
+        "default": "\"Agent mode\"",
+        "description": "Announced with the current mode, as in \"Agent mode, Plan\"."
       },
       {
         "name": "ComposerPanelMode.value",
@@ -2315,7 +2326,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "context-meter-4",
         "title": "Composer ring",
-        "description": "A ring beside the send button fills with every message and turns amber, then red, near the limit"
+        "description": "A ring and percentage beside the send button fill with every message and turn amber, then red"
       }
     ],
     "props": [
@@ -2369,6 +2380,29 @@ export const catalog: CatalogMeta[] = [
         "name": "onCompactedChange",
         "type": "(compacted: boolean) => void",
         "description": "Called when Compact or Undo is pressed."
+      },
+      {
+        "name": "ContextRing.used",
+        "type": "number",
+        "description": "Thousands of tokens used. Any usage above zero draws at least a short arc."
+      },
+      {
+        "name": "ContextRing.window",
+        "type": "number",
+        "default": "200",
+        "description": "Window size in thousands of tokens."
+      },
+      {
+        "name": "ContextRing.size",
+        "type": "number",
+        "default": "16",
+        "description": "Ring diameter in pixels."
+      },
+      {
+        "name": "ContextRing.showPercent",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the percentage beside the ring, sharing its button and tooltip."
       }
     ]
   },
@@ -3657,7 +3691,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "link-preview-1",
         "title": "With image",
-        "description": "A reply ending in a card with an image beside the text, stacking on narrow screens"
+        "description": "A reply ending in a card with an image beside the text, stacking when the card is narrow"
       },
       {
         "id": "link-preview-2",
@@ -6388,6 +6422,22 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "5000",
         "description": "On toast.add. Milliseconds before auto dismiss; 0 keeps it until closed."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "On Toaster. Classes for the viewport that holds the stack."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "default": "false",
+        "description": "On Toaster. Keeps the stack inside the nearest positioned ancestor instead of the screen corner."
+      },
+      {
+        "name": "container",
+        "type": "HTMLElement | RefObject<HTMLElement> | null",
+        "description": "On Toaster. With contained, renders the stack into this element, such as a slot above the composer."
       }
     ]
   },

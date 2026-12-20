@@ -87,6 +87,8 @@ type ChatComposerProps = {
   panel?: React.ReactNode
   /** Chips on the right of the status row, before the context ring. */
   panelEnd?: React.ReactNode
+  /** An empty slot along the composer's top edge; pass it to Toaster's container so toasts rise from just above the composer. */
+  toastSlot?: React.Ref<HTMLDivElement>
 }
 
 function ChatComposer({
@@ -101,9 +103,11 @@ function ChatComposer({
   autoFocus,
   panel,
   panelEnd,
+  toastSlot,
 }: ChatComposerProps) {
   return (
-    <div className="flex w-full flex-col gap-1.5">
+    <div className="relative flex w-full flex-col gap-1.5">
+      {toastSlot && <div ref={toastSlot} className="absolute inset-x-0 bottom-full" />}
       <Composer
         status={busy ? "streaming" : "idle"}
         onSubmit={(value) => onSubmit(value, files.take())}

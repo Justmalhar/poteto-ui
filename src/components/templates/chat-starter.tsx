@@ -35,6 +35,7 @@ function ChatStarter({
   ...props
 }: ChatStarterProps) {
   const [toasts] = React.useState(createToastManager)
+  const [toastSlot, setToastSlot] = React.useState<HTMLDivElement | null>(null)
   const [model, setModel] = React.useState(defaultModel)
   const [project, setProject] = React.useState(PROJECTS[0].value)
   const chat = useScriptedChat({ model: modelName(model) })
@@ -65,6 +66,7 @@ function ChatStarter({
       files={files}
       onSubmit={chat.send}
       onStop={chat.stop}
+      toastSlot={setToastSlot}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
       panel={
         <ComposerPanelChip
@@ -73,14 +75,14 @@ function ChatStarter({
           value={project}
           onValueChange={setProject}
           menuLabel="Project"
-          aria-label={`Project, ${PROJECTS.find((option) => option.value === project)?.label}`}
+          aria-label="Project"
         />
       }
     />
   )
 
   return (
-    <Toaster toastManager={toasts}>
+    <Toaster toastManager={toasts} contained container={toastSlot}>
       <div data-slot="chat-starter" className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
         <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 md:px-4">
           <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>

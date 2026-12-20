@@ -173,6 +173,49 @@ function renderInline(text: string, key = "i"): React.ReactNode[] {
   return nodes
 }
 
+// A cell that reads as a quantity: an optional sign or currency, digits, then an optional unit.
+const NUMERIC = /^[-+\u2212~]?[$\u20ac\u00a3\u00a5]?\d[\d,.\s]*(%|[KMBkmb]|x|ms|s)?$/
+
+const EDGE_FADE = "24px"
+
+// Text cells wrap first. Only when the table still does not fit does it scroll, with the clipped edge faded as a cue.
+function TableScroll({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () => {
+      const start = el.scrollLeft > 1
+      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+      setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    el.addEventListener("scroll", update, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener("scroll", update)
+    }
+  }, [])
+
+  const mask =
+    edges.start || edges.end
+      ? `linear-gradient(to right, ${edges.start ? "transparent" : "black"}, black ${EDGE_FADE}, black calc(100% - ${EDGE_FADE}), ${edges.end ? "transparent" : "black"})`
+      : undefined
+
+  return (
+    <div className="overflow-hidden rounded-md shadow-ring">
+      <div ref={ref} className="scrollbar-thin overflow-x-auto" style={{ maskImage: mask, WebkitMaskImage: mask }}>
+        {children}
+      </div>
+    </div>
+  )
+}
+
 const HEADING_CLASS = [
   "text-heading font-medium",
   "text-title font-medium",
@@ -230,14 +273,27 @@ function renderBlocks(blocks: Block[], caret: boolean, key = "b"): React.ReactNo
           </Tag>
         )
       }
-      case "table":
+      case "table": {
+        const numeric = block.head.map((_, c) => {
+          const cells = block.rows.map((row) => row[c]?.trim() ?? "").filter(Boolean)
+          return cells.length > 0 && cells.every((cell) => NUMERIC.test(cell))
+        })
+        const cellClass = (c: number) =>
+          cn(
+            "px-2.5 py-2 align-top first:pl-3 last:pr-3",
+            (block.align[c] ?? (numeric[c] ? "right" : "left")) === "right"
+              ? "text-right"
+              : block.align[c] === "center"
+                ? "text-center"
+                : "text-left"
+          )
         return (
-          <div key={k} className="scrollbar-thin overflow-x-auto rounded-md shadow-ring">
+          <TableScroll key={k}>
             <table className="w-full border-collapse text-ui">
               <thead className="bg-wash">
                 <tr>
                   {block.head.map((cell, c) => (
-                    <th key={c} style={{ textAlign: block.align[c] }} className="px-3 py-2 text-left font-medium whitespace-nowrap">
+                    <th key={c} scope="col" className={cn(cellClass(c), "font-medium")}>
                       {renderInline(cell, `${k}-h${c}`)}
                     </th>
                   ))}
@@ -247,7 +303,7 @@ function renderBlocks(blocks: Block[], caret: boolean, key = "b"): React.ReactNo
                 {block.rows.map((row, r) => (
                   <tr key={r} className="shadow-[inset_0_1px_0_var(--border)]">
                     {block.head.map((_, c) => (
-                      <td key={c} style={{ textAlign: block.align[c] }} className="px-3 py-2 font-normal">
+                      <td key={c} className={cn(cellClass(c), "font-normal", numeric[c] && "whitespace-nowrap tabular-nums")}>
                         {renderInline(row[c] ?? "", `${k}-${r}-${c}`)}
                       </td>
                     ))}
@@ -255,8 +311,9 @@ function renderBlocks(blocks: Block[], caret: boolean, key = "b"): React.ReactNo
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         )
+      }
       case "rule":
         return <hr key={k} className="h-px border-0 bg-rule" />
     }

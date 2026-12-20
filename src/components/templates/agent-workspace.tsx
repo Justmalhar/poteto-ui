@@ -60,6 +60,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
   const layout = useLayout(rootRef)
   const compact = layout === "compact"
   const [toasts] = React.useState(createToastManager)
+  const [toastSlot, setToastSlot] = React.useState<HTMLDivElement | null>(null)
   const [model, setModel] = React.useState(defaultModel)
   const [project, setProject] = React.useState(PROJECTS[0].value)
   const [branch, setBranch] = React.useState(BRANCHES[0].value)
@@ -86,6 +87,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
       files={files}
       onSubmit={send}
       onStop={chat.stop}
+      toastSlot={setToastSlot}
       placeholder={empty ? "Ask the agent" : "Ask a follow-up"}
       panel={
         <>
@@ -95,8 +97,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
             value={project}
             onValueChange={setProject}
             menuLabel="Project"
-            aria-label={`Project, ${project}`}
-            className="@max-sm/panel:[&_[data-slot=composer-panel-chip-label]]:sr-only"
+            aria-label="Project"
           />
           <ComposerPanelChip
             icon={<GitBranchIcon />}
@@ -104,7 +105,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
             value={branch}
             onValueChange={setBranch}
             menuLabel="Branch"
-            aria-label={`Branch, ${branch}`}
+            aria-label="Branch"
           />
         </>
       }
@@ -177,7 +178,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
   )
 
   return (
-    <Toaster toastManager={toasts}>
+    <Toaster toastManager={toasts} contained container={toastSlot}>
       <SidebarProvider
         ref={rootRef}
         data-slot="agent-workspace"

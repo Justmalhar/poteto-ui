@@ -60,6 +60,22 @@
       "type": "number",
       "default": "5000",
       "description": "On toast.add. Milliseconds before auto dismiss; 0 keeps it until closed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "On Toaster. Classes for the viewport that holds the stack."
+    },
+    {
+      "name": "contained",
+      "type": "boolean",
+      "default": "false",
+      "description": "On Toaster. Keeps the stack inside the nearest positioned ancestor instead of the screen corner."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement> | null",
+      "description": "On Toaster. With contained, renders the stack into this element, such as a slot above the composer."
     }
   ]
 }

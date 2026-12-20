@@ -12,7 +12,7 @@ export default function ContextMeterRing() {
     <div className="flex w-full max-w-[560px] flex-col gap-3">
       <Composer
         placeholder="Each send fills the ring"
-        tools={<ContextRing used={STEPS[step]} />}
+        tools={<ContextRing used={STEPS[step]} showPercent />}
         onSubmit={() => setStep((s) => (s + 1) % STEPS.length)}
         defaultValue="Keep going with the refactor"
       />

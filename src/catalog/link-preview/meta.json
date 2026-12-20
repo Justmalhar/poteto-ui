@@ -22,7 +22,7 @@
     {
       "id": "link-preview-1",
       "title": "With image",
-      "description": "A reply ending in a card with an image beside the text, stacking on narrow screens"
+      "description": "A reply ending in a card with an image beside the text, stacking when the card is narrow"
     },
     {
       "id": "link-preview-2",

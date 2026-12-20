@@ -23,9 +23,51 @@ type ComposerPanelOption = {
   description?: string
 }
 
-function ComposerPanel({ className, ...props }: React.ComponentProps<"div">) {
+// A visible label truncated narrower than this many ems (about five letters) is a stub.
+const MIN_LABEL_EM = 3
+
+function isCramped(panel: HTMLElement) {
+  const overflows = (el: HTMLElement) => el.scrollWidth > el.clientWidth + 1
+  if (overflows(panel) || Array.from(panel.querySelectorAll<HTMLElement>("[data-slot=composer-panel-group]")).some(overflows)) return true
+  return Array.from(panel.querySelectorAll<HTMLElement>("[data-slot=composer-panel-chip-label]")).some((label) => {
+    const style = getComputedStyle(label)
+    if (style.position === "absolute") return false
+    return overflows(label) && label.clientWidth < MIN_LABEL_EM * parseFloat(style.fontSize)
+  })
+}
+
+function ComposerPanel({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current as HTMLDivElement, [])
+
+  // Chips truncate while their labels stay readable. Once one would become a stub, chips with an icon drop to the icon
+  // one at a time: the end group first, then the start group from the left, until the rest read in full.
+  React.useLayoutEffect(() => {
+    const panel = own.current
+    if (!panel) return
+    const fit = () => {
+      const groups = Array.from(panel.querySelectorAll("[data-slot=composer-panel-group]")).reverse()
+      const chips = groups.flatMap((group) => Array.from(group.querySelectorAll<HTMLElement>("[data-collapsible]")))
+      chips.forEach((chip) => delete chip.dataset.compact)
+      for (const chip of chips) {
+        if (!isCramped(panel)) break
+        chip.dataset.compact = ""
+      }
+    }
+    // The panel's own size never depends on the fit, so observing it cannot loop. Content changes, like a new branch, come in as mutations.
+    const resize = new ResizeObserver(fit)
+    const mutations = new MutationObserver(fit)
+    resize.observe(panel)
+    mutations.observe(panel, { childList: true, subtree: true, characterData: true })
+    return () => {
+      resize.disconnect()
+      mutations.disconnect()
+    }
+  }, [])
+
   return (
     <div
+      ref={own}
       data-slot="composer-panel"
       className={cn("@container/panel flex h-7 w-full min-w-0 items-center justify-between gap-2 text-caption text-ink-64", className)}
       {...props}
@@ -37,7 +79,8 @@ function ComposerPanelGroup({ className, ...props }: React.ComponentProps<"div">
   return (
     <div
       data-slot="composer-panel-group"
-      className={cn("flex min-w-0 items-center gap-0.5 first:shrink last:shrink-0 only:shrink", className)}
+      // Grid tracks share space evenly up to each chip's natural width, so a short chip stays whole while a long one truncates.
+      className={cn("grid min-w-0 auto-cols-[minmax(0,max-content)] grid-flow-col items-center gap-0.5 first:shrink last:shrink-0 only:shrink", className)}
       {...props}
     />
   )
@@ -57,6 +100,8 @@ type ComposerPanelChipProps = Omit<ButtonProps, "value" | "defaultValue" | "chil
   onValueChange?: (value: string) => void
   /** Heading inside the menu. */
   menuLabel?: string
+  /** Names the setting. A menu chip appends its current choice, so "Branch" is announced as "Branch, main". */
+  "aria-label"?: string
 }
 
 function ComposerPanelChip({
@@ -67,16 +112,21 @@ function ComposerPanelChip({
   defaultValue,
   onValueChange,
   menuLabel,
+  "aria-label": ariaLabel,
   className,
   ...props
 }: ComposerPanelChipProps) {
   const [inner, setInner] = React.useState(defaultValue ?? options?.[0]?.value)
   const value = valueProp ?? inner
   const current = options?.find((option) => option.value === value)
+  const glyph = current?.icon ?? icon
+  const name = ariaLabel && current ? `${ariaLabel}, ${current.label}` : ariaLabel
+  // A compact chip keeps its icon and gives its label to screen readers.
+  const chipClass = cn(chipClassName, "data-compact:[&_[data-slot=composer-panel-chip-label]]:sr-only", className)
 
   const face = (
     <>
-      {current?.icon ?? icon}
+      {glyph}
       <span data-slot="composer-panel-chip-label" className="truncate">
         {current?.label ?? label}
       </span>
@@ -85,7 +135,7 @@ function ComposerPanelChip({
 
   if (!options?.length) {
     return (
-      <Button data-slot="composer-panel-chip" type="button" variant="ghost" size="sm" className={cn(chipClassName, className)} {...props}>
+      <Button data-slot="composer-panel-chip" data-collapsible={glyph ? "" : undefined} type="button" variant="ghost" size="sm" aria-label={name} className={chipClass} {...props}>
         {face}
       </Button>
     )
@@ -97,10 +147,12 @@ function ComposerPanelChip({
         render={
           <Button
             data-slot="composer-panel-chip"
+            data-collapsible={glyph ? "" : undefined}
             type="button"
             variant="ghost"
             size="sm"
-            className={cn(chipClassName, className)}
+            aria-label={name}
+            className={chipClass}
             {...props}
           />
         }
@@ -163,7 +215,7 @@ function ComposerPanelMode({ modes = AGENT_MODES, defaultValue = "agent", menuLa
       options={modes}
       defaultValue={defaultValue}
       menuLabel={menuLabel}
-      // On a narrow panel the mode keeps its icon and gives its label to screen readers.
+      // The mode gives way first: on a narrow panel it keeps its icon and gives its label to screen readers.
       className={cn("@max-sm/panel:[&_[data-slot=composer-panel-chip-label]]:sr-only", className)}
       {...props}
     />
@@ -179,13 +231,9 @@ type ComposerPanelContextProps = {
 }
 
 function ComposerPanelContext({ used, window: total = 200, className }: ComposerPanelContextProps) {
-  const percent = Math.round(Math.min(Math.max(used / total, 0), 1) * 100)
   return (
     <div data-slot="composer-panel-context" className={cn("flex shrink-0 items-center", className)}>
-      <ContextRing used={used} window={total} size={14} className="size-7" />
-      <span aria-hidden className="-ms-0.5 pe-1 font-medium tabular-nums">
-        {percent}%
-      </span>
+      <ContextRing used={used} window={total} size={14} showPercent />
     </div>
   )
 }

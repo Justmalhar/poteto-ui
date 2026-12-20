@@ -37,7 +37,7 @@
     {
       "id": "context-meter-4",
       "title": "Composer ring",
-      "description": "A ring beside the send button fills with every message and turns amber, then red, near the limit"
+      "description": "A ring and percentage beside the send button fill with every message and turn amber, then red"
     }
   ],
   "props": [
@@ -91,6 +91,29 @@
       "name": "onCompactedChange",
       "type": "(compacted: boolean) => void",
       "description": "Called when Compact or Undo is pressed."
+    },
+    {
+      "name": "ContextRing.used",
+      "type": "number",
+      "description": "Thousands of tokens used. Any usage above zero draws at least a short arc."
+    },
+    {
+      "name": "ContextRing.window",
+      "type": "number",
+      "default": "200",
+      "description": "Window size in thousands of tokens."
+    },
+    {
+      "name": "ContextRing.size",
+      "type": "number",
+      "default": "16",
+      "description": "Ring diameter in pixels."
+    },
+    {
+      "name": "ContextRing.showPercent",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the percentage beside the ring, sharing its button and tooltip."
     }
   ]
 }

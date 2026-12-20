@@ -286,14 +286,20 @@ type ContextRingProps = {
   used: number
   window?: number
   size?: number
+  /** Shows the percentage beside the ring, inside the same button and tooltip. */
+  showPercent?: boolean
   className?: string
 }
 
-function ContextRing({ used, window: total = 200, size = 16, className }: ContextRingProps) {
+// The shortest arc drawn for any usage above zero, as a share of the ring, so 1% reads as a gauge tick, not a stray dot.
+const MIN_ARC = 0.1
+
+function ContextRing({ used, window: total = 200, size = 16, showPercent = false, className }: ContextRingProps) {
   const ratio = Math.min(Math.max(used / total, 0), 1)
   const percent = Math.round(ratio * 100)
   const r = 6
   const c = 2 * Math.PI * r
+  const arc = ratio > 0 ? Math.max(ratio, MIN_ARC) * c : 0
   const tone = ratio >= 0.95 ? "stroke-destructive" : ratio >= 0.8 ? "stroke-warn" : "stroke-foreground"
   const label = `${percent}% of context used, ${fmt(used)} of ${total}K tokens`
   return (
@@ -303,26 +309,28 @@ function ContextRing({ used, window: total = 200, size = 16, className }: Contex
           <Button
             type="button"
             variant="ghost"
-            size="icon"
+            size={showPercent ? "sm" : "icon"}
             aria-label={label}
-            className={cn("text-ink-3", className)}
+            className={cn("text-ink-3", showPercent && "gap-1 px-1.5 text-caption font-medium tabular-nums text-ink-64", className)}
           />
         }
       >
-        <svg viewBox="0 0 16 16" width={size} height={size} className="-rotate-90" aria-hidden>
+        <svg viewBox="0 0 16 16" style={{ width: size, height: size }} className="shrink-0 -rotate-90" aria-hidden>
           <circle cx="8" cy="8" r={r} fill="none" strokeWidth="2" className="stroke-rule" />
-          <circle
-            cx="8"
-            cy="8"
-            r={r}
-            fill="none"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            strokeDashoffset={c * (1 - ratio)}
-            className={cn("transition-[stroke-dashoffset,stroke] duration-[820ms] ease-fold motion-reduce:duration-[1ms]", tone)}
-          />
+          {arc > 0 && (
+            <circle
+              cx="8"
+              cy="8"
+              r={r}
+              fill="none"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={`${arc} ${c}`}
+              className={cn("transition-[stroke-dasharray,stroke] duration-[820ms] ease-fold motion-reduce:duration-[1ms]", tone)}
+            />
+          )}
         </svg>
+        {showPercent && <span aria-hidden>{percent}%</span>}
       </TooltipTrigger>
       <TooltipContent>
         <span className="tabular-nums">{fmt(used)}</span> of {total}K tokens

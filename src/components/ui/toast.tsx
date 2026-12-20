@@ -87,7 +87,7 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("truncate text-ui text-muted-foreground", className)}
+      className={cn("line-clamp-2 text-ui text-muted-foreground", className)}
       {...props}
     />
   )
@@ -170,19 +170,39 @@ function ToastList() {
   ))
 }
 
+type ToasterProps = ToastPrimitive.Provider.Props & {
+  /** Classes for the viewport that holds the stack. */
+  className?: string
+  /**
+   * Positions the stack inside the nearest positioned ancestor instead of the screen corner,
+   * for chat surfaces that live in a frame, a panel or a split view.
+   */
+  contained?: boolean
+  /** With contained, renders the stack into this element instead of in place, for example a slot above the composer. */
+  container?: ToastPrimitive.Portal.Props["container"]
+}
+
 function Toaster({
   children,
   toastManager = toast,
+  className,
+  contained = false,
+  container,
   ...props
-}: ToastPrimitive.Provider.Props) {
+}: ToasterProps) {
+  const viewport = (
+    <ToastViewport
+      data-contained={contained || undefined}
+      className={cn(contained && "absolute inset-x-3 bottom-3 mx-auto w-auto sm:inset-x-3 sm:mx-auto sm:w-auto", className)}
+    >
+      <ToastList />
+    </ToastViewport>
+  )
+
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
-      <ToastPortal>
-        <ToastViewport>
-          <ToastList />
-        </ToastViewport>
-      </ToastPortal>
+      {contained && container === undefined ? viewport : <ToastPortal container={container}>{viewport}</ToastPortal>}
     </ToastProvider>
   )
 }
@@ -206,3 +226,4 @@ export {
   toast,
   useToastManager,
 }
+export type { ToasterProps }
