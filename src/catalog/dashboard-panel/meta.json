@@ -5,6 +5,7 @@
   "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it.",
   "tier": "dashboard",
   "category": "Shells",
+  "screen": false,
   "release": "v0.2",
   "files": ["src/components/dashboard/dashboard-panel.tsx"],
   "dependencies": [],

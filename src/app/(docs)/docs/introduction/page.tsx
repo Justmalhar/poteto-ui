@@ -6,7 +6,7 @@ import { navGroups } from "@/components/docs/nav"
 
 export const metadata: Metadata = {
   title: "Introduction",
-  description: "What Poteto UI is and how its four tiers fit together",
+  description: "What Poteto UI is and how its tiers fit together",
 }
 
 const PRINCIPLES = [

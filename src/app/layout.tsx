@@ -10,6 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: { default: "Poteto UI", template: "%s | Poteto UI" },
   description: "Tastefully made shadcn components for AI chat interfaces.",
+  openGraph: { siteName: "Poteto UI" },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

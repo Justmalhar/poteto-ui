@@ -817,7 +817,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/ask-ai-palette",
         "@poteto/avatar",
         "@poteto/badge",
         "@poteto/button",
@@ -1201,7 +1200,6 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/dashboard-panel",
-        "@poteto/number-ticker",
         "@poteto/stat-card"
       ],
       "files": [
@@ -1519,9 +1517,7 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/dashboard-panel",
-        "@poteto/number-ticker",
-        "@poteto/stat-card",
-        "@poteto/toggle-group"
+        "@poteto/stat-card"
       ],
       "files": [
         {
@@ -1644,7 +1640,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/ask-ai-palette",
         "@poteto/avatar",
         "@poteto/button",
         "@poteto/composer",
@@ -1707,7 +1702,7 @@
     },
     {
       "name": "dashboard-panel",
-      "type": "registry:block",
+      "type": "registry:component",
       "title": "Dashboard Panel",
       "description": "The card every dashboard block sits on, with a title row for controls",
       "dependencies": [],
@@ -1717,7 +1712,7 @@
       "files": [
         {
           "path": "src/components/dashboard/dashboard-panel.tsx",
-          "type": "registry:block"
+          "type": "registry:component"
         }
       ]
     },
@@ -1733,10 +1728,7 @@
         "@poteto/utils",
         "@poteto/breadcrumb",
         "@poteto/button",
-        "@poteto/dashboard-panel",
-        "@poteto/dashboard-sidebar",
-        "@poteto/sheet",
-        "@poteto/stat-card"
+        "@poteto/sheet"
       ],
       "files": [
         {
@@ -1912,9 +1904,7 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/branch-switcher",
         "@poteto/button",
-        "@poteto/message",
         "@poteto/textarea"
       ],
       "files": [
@@ -1973,6 +1963,7 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
+        "@poteto/agent-limits",
         "@poteto/button"
       ],
       "files": [
@@ -1993,7 +1984,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/agent-runs-dashboard",
         "@poteto/badge",
         "@poteto/button",
         "@poteto/chart",
@@ -2043,7 +2033,6 @@
         "@poteto/utils",
         "@poteto/answer-card",
         "@poteto/avatar",
-        "@poteto/button",
         "@poteto/input",
         "@poteto/skeleton"
       ],
@@ -2087,7 +2076,6 @@
         "@poteto/utils",
         "@poteto/button",
         "@poteto/checkbox",
-        "@poteto/data-table",
         "@poteto/input-group",
         "@poteto/popover"
       ],
@@ -2378,7 +2366,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/agent-runs-dashboard",
         "@poteto/attachments",
         "@poteto/badge",
         "@poteto/button",
@@ -2581,8 +2568,7 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/button",
-        "@poteto/message"
+        "@poteto/button"
       ],
       "files": [
         {
@@ -2605,7 +2591,6 @@
         "@poteto/badge",
         "@poteto/chart",
         "@poteto/dashboard-panel",
-        "@poteto/number-ticker",
         "@poteto/stat-card"
       ],
       "files": [
@@ -2633,7 +2618,6 @@
         "@poteto/utils",
         "@poteto/chart",
         "@poteto/dashboard-panel",
-        "@poteto/number-ticker",
         "@poteto/stat-card",
         "@poteto/tabs",
         "@poteto/toggle",
@@ -2669,7 +2653,6 @@
         "@poteto/dashboard-panel",
         "@poteto/dashboard-shell",
         "@poteto/dashboard-sidebar",
-        "@poteto/date-range-picker",
         "@poteto/running-now",
         "@poteto/sheet",
         "@poteto/stat-card",
@@ -2817,7 +2800,6 @@
         "@poteto/agent-plan",
         "@poteto/agent-roster",
         "@poteto/agent-thinking",
-        "@poteto/avatar",
         "@poteto/badge",
         "@poteto/button",
         "@poteto/composer",
@@ -3024,7 +3006,6 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/answer-card",
-        "@poteto/button",
         "@poteto/skeleton"
       ],
       "files": [
@@ -3398,7 +3379,6 @@
         "@poteto/avatar",
         "@poteto/branch-switcher",
         "@poteto/button",
-        "@poteto/chat-starter",
         "@poteto/composer",
         "@poteto/inline-citation",
         "@poteto/markdown-text",
@@ -3466,7 +3446,6 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/button",
-        "@poteto/date-range-picker",
         "@poteto/input",
         "@poteto/separator",
         "@poteto/sheet",
@@ -3498,7 +3477,6 @@
         "@poteto/attachments",
         "@poteto/branch-switcher",
         "@poteto/button",
-        "@poteto/chat-starter",
         "@poteto/composer",
         "@poteto/composer-panel",
         "@poteto/empty-state",
@@ -3768,7 +3746,6 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/answer-card",
-        "@poteto/button",
         "@poteto/skeleton",
         "@poteto/table"
       ],
@@ -3906,8 +3883,7 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/button",
-        "@poteto/composer"
+        "@poteto/button"
       ],
       "files": [
         {
@@ -4231,7 +4207,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/agent-runs-dashboard",
         "@poteto/badge",
         "@poteto/button",
         "@poteto/chart",
@@ -4281,7 +4256,6 @@
         "@poteto/utils",
         "@poteto/badge",
         "@poteto/dashboard-panel",
-        "@poteto/number-ticker",
         "@poteto/stat-card"
       ],
       "files": [

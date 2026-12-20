@@ -34,6 +34,8 @@ export type CatalogMeta = {
   inspiration?: string[]
   demos: DemoMeta[]
   props?: PropMeta[]
+  // Overrides the tier and category default of isScreen, for a small card filed under Shells.
+  screen?: boolean
 }
 
 export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
@@ -52,7 +54,8 @@ export const TIER_CATEGORIES: Partial<Record<Tier, readonly string[]>> = {
 }
 
 // Full screens: the docs give them the tall frame and the preview route stretches them to the viewport.
-export const isScreen = (item: Pick<CatalogMeta, "tier" | "category">) =>
-  item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells"))
+export const isScreen = (item: Pick<CatalogMeta, "tier" | "category" | "screen">) =>
+  item.screen ??
+  (item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells")))
 
 export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "dashboard", "base", "template"]

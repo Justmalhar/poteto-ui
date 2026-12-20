@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
+import { Fragment, Suspense } from "react"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
 import { isScreen } from "@/catalog/types"
@@ -59,6 +60,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
     })
   )
   const installable = item.tier !== "foundation"
+  const requires = (item.registryDependencies ?? []).flatMap((dep) => findItem(dep.replace("@poteto/", "")) ?? [])
   const surface = item.tier === "base" ? "card" : "stage"
   const tall = isScreen(item)
   const imports = installable ? usageSnippet(sources) : ""
@@ -88,6 +90,20 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
           <details className="group">
             <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
             <div className="mt-3 flex flex-col gap-3">
+              {requires.length ? (
+                <p className="text-ui text-muted-foreground">
+                  Add the Poteto items it builds on first:{" "}
+                  {requires.map((dep, index) => (
+                    <Fragment key={dep.name}>
+                      {index ? ", " : ""}
+                      <Link href={`/components/${dep.name}`} className="rounded-dot font-medium text-foreground underline-offset-4 hover:underline focus-visible:shadow-focus focus-visible:outline-none">
+                        {dep.title}
+                      </Link>
+                    </Fragment>
+                  ))}
+                  .
+                </p>
+              ) : null}
               {item.dependencies?.length ? (
                 <p className="text-ui text-muted-foreground">
                   Install <code className="font-mono text-foreground">{item.dependencies.join(" ")}</code>, then copy these files into your project.

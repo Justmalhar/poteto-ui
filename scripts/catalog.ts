@@ -44,18 +44,31 @@ function readMetas(problems: Problem[]): CatalogMeta[] {
   return metas.sort((a, b) => a.title.localeCompare(b.title))
 }
 
+// Viewport breakpoints in components that render inside chat columns and panels; md:text-* is the iOS input zoom guard.
+const VIEWPORT = /(?<![\w@-])(?:max-)?(?:sm|lg|xl|2xl|md(?!:text-)):[\w[!-]/
+const CONTAINED = /^src\/components\/(ai|dashboard|generative|templates)\/|^src\/components\/ui\/(?!(dialog|alert-dialog|drawer|sheet|toast|sidebar|command)\.tsx$)/
+const scanned = new Set<string>()
+
 function scanFile(path: string, problems: Problem[], code: boolean) {
-  const lines = readFileSync(join(ROOT, path), "utf8").split("\n")
+  if (scanned.has(path)) return
+  scanned.add(path)
+  const source = readFileSync(join(ROOT, path), "utf8")
+  const lines = source.split("\n")
   const rules = code ? [...BANNED_TEXT, ...BANNED_CODE] : BANNED_TEXT
+  if (code && CONTAINED.test(path)) rules.push([VIEWPORT, "viewport breakpoint, use a container query"])
   lines.forEach((line, index) => {
     for (const [pattern, label] of rules) {
       if (pattern.test(line)) problems.push({ where: `${path}:${index + 1}`, message: label })
     }
   })
+  // Wash fills mix against --card, so a popup on --popover must point --card at it or the fills vanish in dark mode.
+  if (code && /Popup|Popover/.test(source) && !source.includes("[--card:var(--popover)]") && !source.includes("floatMotion")) {
+    const line = lines.findIndex((text) => text.includes("bg-popover"))
+    if (line >= 0) problems.push({ where: `${path}:${line + 1}`, message: "bg-popover without [--card:var(--popover)]" })
+  }
 }
 
 function validate(metas: CatalogMeta[], problems: Problem[]) {
-  const names = new Set(metas.map((meta) => meta.name))
   const seen = new Set<string>()
   for (const meta of metas) {
     const where = `src/catalog/${meta.name}/meta.json`
@@ -84,12 +97,12 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
       if (!existsSync(join(ROOT, file))) fail(`demo file ${file} does not exist`)
       else scanFile(file, problems, true)
       if (!demo.title?.trim() || !demo.description?.trim()) fail(`demo ${demo.id} needs title and description`)
-      for (const [pattern, label] of BANNED_TEXT) if (pattern.test(demo.description ?? "")) fail(`demo ${demo.id} description contains ${label}`)
+      for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${demo.title} ${demo.description}`)) fail(`demo ${demo.id} title or description contains ${label}`)
     }
-    for (const dep of meta.registryDependencies ?? []) {
-      const local = dep.startsWith("@poteto/") ? dep.slice("@poteto/".length) : null
-      if (local && !names.has(local)) fail(`registry dependency ${dep} is not in the catalog`)
+    for (const prop of meta.props ?? []) {
+      for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${prop.description} ${prop.type}`)) fail(`prop ${prop.name} contains ${label}`)
     }
+    if (meta.screen !== undefined && typeof meta.screen !== "boolean") fail("screen must be a boolean")
   }
 }
 
@@ -111,18 +124,20 @@ function resolveImport(spec: string) {
   return null
 }
 
+// Files and Poteto items an item needs, from its imports. Authoritative over meta.registryDependencies.
+// A file the item lists itself stays its own even when another item lists it too.
 function closure(meta: CatalogMeta, owner: Map<string, string>) {
   const files = new Set(meta.files)
-  const deps = new Set(meta.registryDependencies ?? [])
+  const deps = new Set<string>()
   const queue = [...meta.files]
   while (queue.length) {
     const file = queue.shift()!
     for (const match of readFileSync(join(ROOT, file), "utf8").matchAll(IMPORT)) {
       const path = resolveImport(match[1])
-      if (!path || path === "src/lib/utils.ts") continue
+      if (!path || path === "src/lib/utils.ts" || files.has(path)) continue
       const item = owner.get(path)
-      if (item && item !== meta.name) deps.add(`@poteto/${item}`)
-      else if (!item && !files.has(path)) {
+      if (item) deps.add(`@poteto/${item}`)
+      else {
         files.add(path)
         queue.push(path)
       }
@@ -131,13 +146,17 @@ function closure(meta: CatalogMeta, owner: Map<string, string>) {
   return { files: [...files], registryDependencies: [...deps].sort() }
 }
 
-function writeRegistry(metas: CatalogMeta[]) {
+function resolveAll(metas: CatalogMeta[]): CatalogMeta[] {
   const owner = new Map<string, string>()
   for (const meta of metas) for (const file of meta.files) if (!owner.has(file)) owner.set(file, meta.name)
+  return metas.map((meta) => (meta.tier === "foundation" ? { ...meta, registryDependencies: [] } : { ...meta, ...closure(meta, owner) }))
+}
+
+function writeRegistry(metas: CatalogMeta[]) {
   const items = metas
     .filter((meta) => meta.tier !== "foundation")
     .map((meta) => {
-      const { files, registryDependencies } = closure(meta, owner)
+      const { files, registryDependencies = [] } = meta
       return {
         name: meta.name,
         type: meta.tier === "base" ? "registry:ui" : isScreen(meta) ? "registry:block" : "registry:component",
@@ -201,7 +220,8 @@ if (problems.length) {
 }
 
 if (!process.argv.includes("--check")) {
-  writeRegistry(valid)
-  writeGenerated(valid)
+  const resolved = resolveAll(valid)
+  writeRegistry(resolved)
+  writeGenerated(resolved)
 }
 console.log(`catalog ok: ${valid.length} items, ${valid.reduce((sum, meta) => sum + meta.demos.length, 0)} demos`)

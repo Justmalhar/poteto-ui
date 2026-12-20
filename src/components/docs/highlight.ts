@@ -16,10 +16,11 @@ export async function highlight(code: string, lang = "tsx") {
   })
 }
 
-// Import lines for every file an item ships, from each file's `export { ... }` value list.
+// Import lines for every component file an item ships, from each file's `export { ... }` value list.
+// Sample data files and hooks are internals of the demo, not part of the usage.
 export function usageSnippet(sources: { path: string; code: string }[]) {
   return sources
-    .filter((source) => source.path.startsWith("src/components/"))
+    .filter((source) => source.path.startsWith("src/components/") && !/(-data\.tsx?|\/use-[^/]+)$/.test(source.path))
     .map((source) => {
       const names = [...source.code.matchAll(/^export \{([^}]+)\}/gm)]
         .flatMap((match) => match[1].split(","))

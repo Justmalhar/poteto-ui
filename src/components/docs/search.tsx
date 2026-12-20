@@ -14,10 +14,13 @@ import type { SidebarGroup } from "./sidebar"
 
 const OpenSearch = createContext<() => void>(() => {})
 
-// Substring match on the title first, then on the description and tier, so "tool" finds Tool call, not Color.
+// Substring match on the title first, then on the other keywords, so "tool" finds Tool call, not Color.
+// Hyphens read as spaces, so "tool-call" also finds Tool call.
+const normalise = (text: string) => text.toLowerCase().replace(/-/g, " ")
+
 function filter(value: string, search: string, keywords: string[] = []) {
-  const query = search.trim().toLowerCase()
-  const [title = value, ...rest] = keywords.map((keyword) => keyword.toLowerCase())
+  const query = normalise(search.trim())
+  const [title = normalise(value), ...rest] = keywords.map(normalise)
   if (title.startsWith(query)) return 1
   if (title.includes(query)) return 0.8
   return rest.some((keyword) => keyword.includes(query)) ? 0.4 : 0
@@ -69,7 +72,7 @@ export function SearchProvider({ groups, children }: { groups: SidebarGroup[]; c
                   <CommandItem
                     key={item.name}
                     value={item.name}
-                    keywords={[item.title, item.description, group.title]}
+                    keywords={[item.title, item.description, group.title, item.category, item.name]}
                     onSelect={() => go(`/components/${item.name}`)}
                   >
                     <span className="shrink-0">{item.title}</span>

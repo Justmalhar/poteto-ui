@@ -17,7 +17,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, demo } = await props.params
   const item = findItem(slug)
   const meta = item?.demos.find((entry) => entry.id === demo)
-  return item && meta ? { title: `${item.title}: ${meta.title}` } : {}
+  return { ...(item && meta ? { title: `${item.title}: ${meta.title}` } : {}), robots: { index: false } }
 }
 
 export default function PreviewPage(props: Props) {
@@ -35,7 +35,7 @@ async function Preview({ params }: { params: Props["params"] }) {
   // Template demos size themselves for the docs frame; full screen they take the whole viewport.
   const fill = isScreen(item)
   return (
-    <main
+    <div
       className={cn(
         "flex min-h-svh items-center justify-center",
         fill
@@ -44,6 +44,6 @@ async function Preview({ params }: { params: Props["params"] }) {
       )}
     >
       <Demo id={`${slug}/${demo}`} />
-    </main>
+    </div>
   )
 }
