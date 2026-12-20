@@ -1,0 +1,25 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "A 36px field that opens a floating list over itself, with the chosen row ticked.",
+  "lead": "Pick one value from a short list. The trigger is a 36px field on the input ring; the list opens over it so the chosen row lands where the value was. A wash highlight slides between rows as the pointer or arrow keys move.",
+  "tier": "base",
+  "category": "Menus",
+  "release": "v0.1",
+  "files": ["src/components/ui/select.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react", "cn"],
+  "registryDependencies": ["@poteto/dropdown-menu"],
+  "inspiration": ["bencho:magnet-select", "shadcn Select"],
+  "demos": [
+    { "id": "select-1", "title": "Reply tone", "description": "A 192px field set to Balanced that opens a four row list of tones with a tick on the current one." },
+    { "id": "select-2", "title": "Sizes", "description": "The default 36px field next to the 32px small field, both picking a reply language." },
+    { "id": "select-3", "title": "Groups", "description": "Voices split into Warm, Neutral and Yours sections by caption labels and hairlines, with the last voice disabled." },
+    { "id": "select-4", "title": "Invalid and disabled", "description": "A field with a red ring, placeholder and error caption above a faded, disabled region field." },
+    { "id": "select-5", "title": "Composer model switch", "description": "A composer card whose borderless Sonnet 5.5 pill opens a model list below it, beside the ink Send button." }
+  ],
+  "props": [
+    { "name": "size", "type": "\"default\" | \"sm\"", "default": "\"default\"", "description": "On SelectTrigger. 36 or 32px tall." },
+    { "name": "alignItemWithTrigger", "type": "boolean", "default": "true", "description": "On SelectContent. Opens the list over the trigger so the selected row sits on it. Set false to drop it below." },
+    { "name": "items", "type": "{ value: string; label: ReactNode }[]", "description": "On Select. Lets SelectValue show the label instead of the raw value." }
+  ]
+}

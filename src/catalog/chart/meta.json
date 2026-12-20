@@ -1,0 +1,25 @@
+{
+  "name": "chart",
+  "title": "Chart",
+  "description": "Recharts in the Poteto data palette, with a mono option and hover that dims the other series.",
+  "lead": "A thin wrapper around Recharts that colors series from the five step data palette: blue for chat, violet for files, orange for tools, yellow for system, green for memory. Hover a mark or a legend chip and every other series falls back to 22% opacity. Set mono for ink strengths instead of hues.",
+  "tier": "base",
+  "category": "Data",
+  "release": "v0.1",
+  "files": ["src/components/ui/chart.tsx"],
+  "dependencies": ["recharts", "cn"],
+  "inspiration": ["bencho:stacked-bars", "bencho:budget-donut", "shadcn Chart"],
+  "demos": [
+    { "id": "chart-1", "title": "Stacked bars", "description": "A week of token use stacked as chat, files and tools in blue, violet and orange; hovering a band dims the other two." },
+    { "id": "chart-2", "title": "Mono", "description": "Grouped monthly bars for three models drawn in full, 76% and 54% ink instead of hues." },
+    { "id": "chart-3", "title": "Latency lines", "description": "Two smooth lines for first token and full reply time across a working day, with a shared tooltip." },
+    { "id": "chart-4", "title": "Context donut", "description": "A donut of the context window split into all five kinds with the total in the middle; hovering a legend chip isolates its slice." },
+    { "id": "chart-5", "title": "Answer card", "description": "An assistant reply about monthly spend above a ringed card with a big figure and four rounded weekly bars." }
+  ],
+  "props": [
+    { "name": "config", "type": "ChartConfig", "description": "On ChartContainer. Label and color per series key; colors become --color-<key>." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "On ChartContainer. Swaps chart-1 to chart-5 for ink at 100, 76, 54, 36 and 22%." },
+    { "name": "indicator", "type": "\"dot\" | \"line\" | \"dashed\"", "default": "\"dot\"", "description": "On ChartTooltipContent. Shape of the series swatch." },
+    { "name": "nameKey", "type": "string", "description": "On ChartTooltipContent and ChartLegendContent. Data field used to look up labels." }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "A float tier panel anchored to a trigger for small forms and details.",
+  "lead": "A floating panel for anything richer than a tooltip: a share link, a short form, a breakdown behind a number. It sits on the float tier at 20px radius with 16px padding and scales in from its trigger. Escape or a click outside closes it.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": ["src/components/ui/popover.tsx"],
+  "dependencies": ["@base-ui/react", "cn"],
+  "inspiration": ["shadcn Popover", "bencho:context-meter"],
+  "demos": [
+    { "id": "popover-1", "title": "Share link", "description": "An outline Share chat pill opens a panel with a title, a privacy note and a wash link row with an ink Copy button." },
+    { "id": "popover-2", "title": "Sides", "description": "Four wash pills that open the same short panel on the top, right, bottom and left." },
+    { "id": "popover-3", "title": "Form", "description": "A ghost Custom instructions button opens a textarea with Cancel and Save; Save closes the panel." },
+    { "id": "popover-4", "title": "Context usage", "description": "A composer percent pill opens upward to a stacked bar and legend breaking the context window down by kind." }
+  ],
+  "props": [
+    { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"bottom\"", "description": "On PopoverContent. Preferred side; flips when clipped." },
+    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"center\"", "description": "On PopoverContent. Alignment against the trigger." },
+    { "name": "sideOffset", "type": "number", "default": "6", "description": "On PopoverContent. Gap to the trigger in pixels." }
+  ]
+}

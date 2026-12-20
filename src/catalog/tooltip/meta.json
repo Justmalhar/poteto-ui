@@ -1,0 +1,23 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A small ink label that names an icon after 400ms and vanishes the instant you leave.",
+  "lead": "Names an icon-only control. It waits 400ms so passing pointers do not set it off, then leaves instantly. Inside a TooltipProvider, moving from one icon to the next swaps labels without waiting again, which is what a row of message actions needs.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": ["src/components/ui/tooltip.tsx"],
+  "dependencies": ["@base-ui/react", "cn"],
+  "inspiration": ["shadcn Tooltip"],
+  "demos": [
+    { "id": "tooltip-1", "title": "Icon label", "description": "A ghost paperclip button that shows an ink Attach files label above it after a short rest." },
+    { "id": "tooltip-2", "title": "With shortcut", "description": "A wash new chat button whose label carries a ⌘N Kbd key inside the ink tooltip." },
+    { "id": "tooltip-3", "title": "Sides", "description": "Four wash pills that show their tooltip on the top, right, bottom and left." },
+    { "id": "tooltip-4", "title": "Message actions", "description": "An assistant reply with Copy, Regenerate, Good and Bad response icons; sliding across them swaps labels instantly." }
+  ],
+  "props": [
+    { "name": "delay", "type": "number", "default": "400", "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it opens." },
+    { "name": "closeDelay", "type": "number", "default": "0", "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it closes." },
+    { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"top\"", "description": "On TooltipContent. Preferred side." }
+  ]
+}

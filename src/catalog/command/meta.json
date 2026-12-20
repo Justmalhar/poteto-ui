@@ -1,0 +1,26 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "A searchable list of actions with a sliding highlight, inline or in a dialog.",
+  "lead": "The palette behind ⌘K and slash commands. A wash search row filters grouped 36px rows, and a single highlight springs between them as you type or arrow through. Shortcuts sit on the right as Kbd keys; wrap it in CommandDialog to float it over the app.",
+  "tier": "base",
+  "category": "Menus",
+  "release": "v0.1",
+  "files": ["src/components/ui/command.tsx"],
+  "dependencies": ["cmdk", "lucide-react", "cn"],
+  "registryDependencies": ["@poteto/dropdown-menu", "@poteto/dialog", "@poteto/kbd"],
+  "inspiration": ["bencho:magnet-select", "shadcn Command"],
+  "demos": [
+    { "id": "command-1", "title": "Palette", "description": "A floating palette with a wash search row over Start and Settings groups of iconed actions." },
+    { "id": "command-2", "title": "Shortcuts", "description": "Five actions such as New chat and Regenerate, each with its Kbd shortcut on the right." },
+    { "id": "command-3", "title": "Checked, disabled and empty", "description": "Web search carries a tick, Terminal access is faded with a lock, and typing an unknown name shows the empty line." },
+    { "id": "command-4", "title": "Slash commands", "description": "A composer holding a slash with a commands palette above it; typing narrows the list and Enter inserts the command." },
+    { "id": "command-5", "title": "Dialog", "description": "A Search chats button with a ⌘K key opens the palette in a centered dialog listing recent chats." }
+  ],
+  "props": [
+    { "name": "shouldFilter", "type": "boolean", "default": "true", "description": "On Command. Set false to filter the items yourself." },
+    { "name": "heading", "type": "ReactNode", "description": "On CommandGroup. Caption shown above the group." },
+    { "name": "onSelect", "type": "(value: string) => void", "description": "On CommandItem. Runs on click or Enter." },
+    { "name": "title", "type": "string", "default": "\"Command Palette\"", "description": "On CommandDialog. Screen reader title for the dialog." }
+  ]
+}

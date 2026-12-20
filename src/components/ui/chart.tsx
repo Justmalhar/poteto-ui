@@ -9,6 +9,14 @@ import type { TooltipValueType } from "recharts"
 const THEMES = { light: "", dark: ".dark" } as const
 
 const INITIAL_DIMENSION = { width: 320, height: 200 } as const
+
+const MONO = {
+  "--chart-1": "var(--foreground)",
+  "--chart-2": "color-mix(in srgb, var(--foreground) 76%, var(--card))",
+  "--chart-3": "color-mix(in srgb, var(--foreground) 54%, var(--card))",
+  "--chart-4": "color-mix(in srgb, var(--foreground) 36%, var(--card))",
+  "--chart-5": "color-mix(in srgb, var(--foreground) 22%, var(--card))",
+} as React.CSSProperties
 type TooltipNameType = number | string
 
 export type ChartConfig = Record<
@@ -24,6 +32,7 @@ export type ChartConfig = Record<
 
 type ChartContextProps = {
   config: ChartConfig
+  active: string | null
 }
 
 const ChartContext = React.createContext<ChartContextProps | null>(null)
@@ -44,9 +53,15 @@ function ChartContainer({
   children,
   config,
   initialDimension = INITIAL_DIMENSION,
+  mono = false,
+  style,
+  onPointerOver,
+  onPointerLeave,
   ...props
 }: React.ComponentProps<"div"> & {
   config: ChartConfig
+  /** Swap the chart-1..5 hues for ink strengths, strongest first. */
+  mono?: boolean
   children: React.ComponentProps<
     typeof RechartsPrimitive.ResponsiveContainer
   >["children"]
@@ -57,14 +72,34 @@ function ChartContainer({
 }) {
   const uniqueId = React.useId()
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`
+  const [active, setActive] = React.useState<string | null>(null)
+
+  // Marks carry fill="var(--color-<key>)", so one delegated listener can tell
+  // which series is under the pointer without wiring every Bar, Line or Cell.
+  const handlePointerOver = (event: React.PointerEvent<HTMLDivElement>) => {
+    onPointerOver?.(event)
+    const target = event.target as Element
+    const legendKey = target.closest?.("[data-legend-key]")?.getAttribute("data-legend-key")
+    const paint = `${target.getAttribute?.("fill") ?? ""} ${target.getAttribute?.("stroke") ?? ""}`
+    const key = legendKey ?? paint.match(/var\(--color-([\w-]+)\)/)?.[1] ?? null
+    setActive(key && key in config ? key : null)
+  }
 
   return (
-    <ChartContext.Provider value={{ config }}>
+    <ChartContext.Provider value={{ config, active }}>
       <div
         data-slot="chart"
         data-chart={chartId}
+        data-active={active ?? undefined}
+        data-mono={mono || undefined}
+        onPointerOver={handlePointerOver}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event)
+          setActive(null)
+        }}
+        style={mono ? { ...MONO, ...style } : style}
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+          "flex aspect-video justify-center text-caption [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-track [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-wash [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
           className
         )}
         {...props}
@@ -89,10 +124,17 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const paint = (key: string) => `[fill="var(--color-${key})"],[stroke="var(--color-${key})"]`
+  const dim = `
+[data-chart=${id}] :is([fill^="var(--color-"],[stroke^="var(--color-"]) { transition: opacity 160ms ease; }
+[data-chart=${id}][data-active] :is([fill^="var(--color-"],[stroke^="var(--color-"]) { opacity: 0.22; }
+${colorConfig.map(([key]) => `[data-chart=${id}][data-active="${key}"] :is(${paint(key)}) { opacity: 1; }`).join("\n")}
+`
+
   return (
     <style
       dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
+        __html: dim + Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
 ${prefix} [data-chart=${id}] {
@@ -190,7 +232,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
+        "grid min-w-36 items-start gap-1.5 rounded-sm bg-popover px-2.5 py-2 text-caption text-popover-foreground shadow-float",
         className
       )}
     >
@@ -221,9 +263,9 @@ function ChartTooltipContent({
                       !hideIndicator && (
                         <div
                           className={cn(
-                            "shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)",
+                            "shrink-0 rounded-dot border-(--color-border) bg-(--color-bg)",
                             {
-                              "h-2.5 w-2.5": indicator === "dot",
+                              "size-2": indicator === "dot",
                               "w-1": indicator === "line",
                               "w-0 border-[1.5px] border-dashed bg-transparent":
                                 indicator === "dashed",
@@ -252,7 +294,7 @@ function ChartTooltipContent({
                         </span>
                       </div>
                       {item.value != null && (
-                        <span className="font-mono font-medium text-foreground tabular-nums">
+                        <span className="font-medium text-foreground tabular-nums">
                           {typeof item.value === "number"
                             ? item.value.toLocaleString()
                             : String(item.value)}
@@ -281,7 +323,7 @@ function ChartLegendContent({
   hideIcon?: boolean
   nameKey?: string
 } & RechartsPrimitive.DefaultLegendContentProps) {
-  const { config } = useChart()
+  const { config, active } = useChart()
 
   if (!payload?.length) {
     return null
@@ -290,7 +332,7 @@ function ChartLegendContent({
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-4",
+        "flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-caption",
         verticalAlign === "top" ? "pb-3" : "pt-3",
         className
       )}
@@ -300,19 +342,20 @@ function ChartLegendContent({
         .map((item, index) => {
           const key = `${nameKey ?? item.dataKey ?? "value"}`
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
+          const seriesKey = Object.keys(config).find((k) => config[k] === itemConfig)
 
           return (
             <div
               key={index}
-              className={cn(
-                "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
-              )}
+              data-legend-key={seriesKey}
+              data-dim={(active !== null && active !== seriesKey) || undefined}
+              className="flex cursor-default items-center gap-1.5 text-muted-foreground transition-opacity duration-[160ms] data-dim:opacity-22 [&>svg]:size-3 [&>svg]:text-ink-3"
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />
               ) : (
                 <div
-                  className="h-2 w-2 shrink-0 rounded-[2px]"
+                  className="size-2 shrink-0 rounded-dot"
                   style={{
                     backgroundColor: item.color,
                   }}

@@ -1,0 +1,26 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "A floating menu of 36px rows where one wash highlight slides between items.",
+  "lead": "The menu behind every overflow button and model switcher. It floats on the float tier at 20px radius with 6px padding, and a single wash highlight springs from row to row instead of each row lighting up on its own. Shortcuts sit on the right as Kbd keys.",
+  "tier": "base",
+  "category": "Menus",
+  "release": "v0.1",
+  "files": ["src/components/ui/dropdown-menu.tsx"],
+  "dependencies": ["@base-ui/react", "motion", "lucide-react", "cn"],
+  "registryDependencies": ["@poteto/kbd"],
+  "inspiration": ["bencho:magnet-select", "shadcn Dropdown Menu"],
+  "demos": [
+    { "id": "dropdown-menu-1", "title": "Chat actions", "description": "A ghost icon button opens Rename, Pin, Share and Archive with a red Delete chat row below a hairline." },
+    { "id": "dropdown-menu-2", "title": "Shortcuts and submenu", "description": "Copy, Regenerate and Edit prompt carry Kbd shortcuts; Export as opens a second menu to the right." },
+    { "id": "dropdown-menu-3", "title": "Checkbox and radio items", "description": "Two checkbox rows toggle what shows in the thread and a radio group picks the response length, each marked by a right-hand tick." },
+    { "id": "dropdown-menu-4", "title": "Labels, inset and disabled", "description": "An attach menu with section labels, inset rows aligned to iconed rows, and two disabled rows faded to half." },
+    { "id": "dropdown-menu-5", "title": "Model picker", "description": "A composer bar whose ghost Sonnet 5.5 pill opens a radio list of three models, each with a quiet note on the right." }
+  ],
+  "props": [
+    { "name": "variant", "type": "\"default\" | \"destructive\"", "default": "\"default\"", "description": "On DropdownMenuItem. Destructive turns the label, icon and highlight red." },
+    { "name": "inset", "type": "boolean", "default": "false", "description": "On items and labels. Indents the text to line up with rows that have a 16px icon." },
+    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": "On DropdownMenuContent. Edge of the trigger the menu lines up with." },
+    { "name": "sideOffset", "type": "number", "default": "6", "description": "On DropdownMenuContent. Gap between trigger and menu in pixels." }
+  ]
+}

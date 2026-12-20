@@ -1,0 +1,26 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A month grid of 36px day circles: today ringed, selected in ink, ranges in wash.",
+  "lead": "A month of 36px day circles for picking a date or a range. Today wears a thin ink ring, the chosen day fills with ink, and a range joins its two ink ends with a wash band. Put it in a Popover to make a date picker.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": ["src/components/ui/calendar.tsx"],
+  "dependencies": ["react-day-picker", "lucide-react", "cn"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["shadcn Calendar"],
+  "demos": [
+    { "id": "calendar-1", "title": "Single day", "description": "This month with today ringed and the day after tomorrow filled with ink." },
+    { "id": "calendar-2", "title": "Range", "description": "A week long range with ink circles at both ends joined by a wash band, captioned with its dates." },
+    { "id": "calendar-3", "title": "Disabled days", "description": "Past days and weekends are faded and cannot be picked, with a caption about scheduling agent runs." },
+    { "id": "calendar-4", "title": "Schedule a prompt", "description": "A card with a saved prompt and a Pick a day pill that opens the calendar in a popover and closes on pick." },
+    { "id": "calendar-5", "title": "Month and year dropdowns", "description": "The caption becomes month and year pills that open native lists between 2024 and 2027." }
+  ],
+  "props": [
+    { "name": "mode", "type": "\"single\" | \"multiple\" | \"range\"", "description": "Selection model, from react-day-picker." },
+    { "name": "captionLayout", "type": "\"label\" | \"dropdown\" | \"dropdown-months\" | \"dropdown-years\"", "default": "\"label\"", "description": "Plain month label or month and year dropdowns." },
+    { "name": "showOutsideDays", "type": "boolean", "default": "true", "description": "Shows the trailing days of neighbouring months in a quiet ink." },
+    { "name": "buttonVariant", "type": "Button variant", "default": "\"ghost\"", "description": "Variant of the previous and next month buttons." }
+  ]
+}
