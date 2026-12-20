@@ -9,6 +9,7 @@ src/components/ui/*          Base: Base UI primitives restyled, shadcn API kept
         |
 src/components/ai/*          AI Elements: composed only from ui/*
 src/components/generative/*  Answer cards: composed from ui/* and ai/*
+src/components/dashboard/*   Dashboards tier: shells, blocks and pages
 src/components/templates/*   Full screens: <slug>.tsx plus <slug>-<part>.tsx helpers and <slug>-data.ts sample data
         |
 src/catalog/<name>/          meta.json + demos, one folder per catalog item
@@ -46,8 +47,8 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 |---|---|---|
 | `name` | kebab string | Equals the folder name and the registry name. |
 | `title`, `description`, `lead` | string | Shown on index cards and the detail header. |
-| `tier` | `foundation` `base` `ai` `generative` `template` | Maps to registry type: base is `registry:ui`, template is `registry:block`, others `registry:component`. Foundations are docs only. |
-| `category` | string | Shown as the detail page eyebrow. Templates must use one of `TEMPLATE_CATEGORIES` (Chat apps, Agents, Embedded assistants, Threads and setup, Dashboards); the sidebar and index group templates under those headings, and the catalog check enforces it. |
+| `tier` | `foundation` `base` `ai` `generative` `dashboard` `template` | Maps to registry type: base is `registry:ui`, full screens (`isScreen`: templates, dashboard Shells and Pages) are `registry:block`, others `registry:component`. Foundations are docs only. |
+| `category` | string | Shown as the detail page eyebrow. Template and dashboard items must use one of `TIER_CATEGORIES` for their tier; the sidebar and index group those tiers under the headings, and the catalog check enforces it. |
 | `release` | `v0.1` `v0.2` `later` | v0.2 items show a New badge, later items a Soon badge (`RELEASE_BADGE` in `src/catalog/types.ts`). |
 | `files` | string[] | Source files the item owns. |
 | `dependencies` | string[] | npm packages. |

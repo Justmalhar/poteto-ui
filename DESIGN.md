@@ -542,7 +542,7 @@ Answer cards an assistant renders inside its message from a tool result. All sha
 
 ### 10.5 Templates
 
-Templates are finished screens, the blocks of the shadcn world. Each one is a single catalog entry, runs from a local script with no API key, lays itself out by its own width, and fills whatever height it is given (the docs frame, a phone column, or the full-screen preview at `/preview/<slug>/<slug>-1`). They are grouped by `category`, in the order of `TEMPLATE_CATEGORIES` in `src/catalog/types.ts`.
+Templates are finished screens, the blocks of the shadcn world. Each one is a single catalog entry, runs from a local script with no API key, lays itself out by its own width, and fills whatever height it is given (the docs frame, a phone column, or the full-screen preview at `/preview/<slug>/<slug>-1`). They are grouped by `category`, in the order of `TIER_CATEGORIES.template` in `src/catalog/types.ts`.
 
 | Category | Template | Composition | Inspiration | Release |
 |---|---|---|---|---|
@@ -564,10 +564,6 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Threads and setup | Shared Conversation | Read-only transcript with a way to continue it yourself. | assistant-ui (concept): Shared conversation | v0.2 |
 | Threads and setup | Chat Settings | Personalization, model, memory, connectors and data controls with a save bar. | assistant-ui (concept): Settings panel | v0.2 |
 | Threads and setup | Onboarding | First-run steps that end in a working composer. | assistant-ui (concept): Onboarding | v0.2 |
-| Dashboards | Usage Dashboard | Tokens, spend, latency, spend by model, API keys, rate limits. | watermelon (concept): dashboards | v0.2 |
-| Dashboards | Agent Runs | Runs over time, runs table, trace sheet with retry. | watermelon (concept): dashboards | v0.2 |
-| Dashboards | Evals | Suite scores against a threshold, regressions, test cases with judge reasoning. | watermelon (concept): dashboards | v0.2 |
-| Dashboards | Knowledge Base | Sources, document indexing states, retrieval test panel, storage meter. | watermelon (concept): dashboards | v0.2 |
 
 ---|---|---|---|
 | Chat Starter | Thread, Composer, Model picker, Empty state, Suggestions, Toasts. Wired to the Vercel AI SDK with one env key. The free starter. | boardui:application/agent-chat | v0.1 |
@@ -575,6 +571,24 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | Later |
 | Image Studio | Prompt composer, generation cards in a grid, history rail. | boardui (concept): AI Image Generation | Later |
 | Generative Chat | Chat Starter plus the Generative UI cards bound to sample tools. | boardui (concept): Weather Chat, Stocks Chat | Later |
+
+---
+
+### 10.6 Dashboards
+
+Dashboards are for watching agents, models and spend. Shells and Pages are full screens; every other block is data-driven through props, renders on `DashboardPanel` (a `bg-card` slab for the `bg-stage` canvas), lays out by its own width, and formats numbers and dates with an explicit `en-US` locale and UTC. Ideas from affectui.com and ui.watermelon.sh, no code or copy.
+
+| Category | Items |
+|---|---|
+| Shells | Dashboard Shell (flat, inset, icon rail), Dashboard Sidebar |
+| Metrics | Stat Card, Metric Tabs, Usage Meter, Compact Breakdown, Change Summary, Metering Chart |
+| Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall |
+| Tables and lists | Data Table, Filter Bar, Task Board |
+| Activity | Activity Feed, Agent Lanes, Away Summary, Running Now |
+| Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue |
+| Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base |
+
+Base additions for dashboards: Date Range Picker, Tree View. AI additions: Inline Diff, Permission Request, Autonomy Dial, Model Router, Agent Roster, Code Diff, Voice Orb.
 
 ---
 
@@ -590,8 +604,9 @@ Left sidebar groups, in order:
 2. **Foundations:** Color, Typography, Motion, Sound, Iconography
 3. **AI Elements:** every entry in 10.3, alphabetical
 4. **Generative UI:** every entry in 10.4
-5. **Base:** every entry in 10.2, alphabetical
-6. **Templates:** every entry in 10.5
+5. **Dashboards:** every entry in 10.6, grouped by category
+6. **Base:** every entry in 10.2, alphabetical
+7. **Templates:** every entry in 10.5, grouped by category
 
 AI Elements sit above Base because they are why someone comes to Poteto. Items carry a `New` badge for 30 days after release and a `Soon` badge (muted, not a link) when planned.
 
