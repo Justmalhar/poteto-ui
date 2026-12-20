@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { CheckIcon, CopyIcon, RefreshCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import { CheckIcon, CopyIcon, RefreshCwIcon, ThumbsDownIcon, ThumbsUpIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
@@ -12,18 +12,21 @@ const BOUNCY = { type: "spring", stiffness: 500, damping: 18, mass: 0.6 } as con
 const SPOKES = 6
 
 function useCopy(duration = 1600) {
-  const [copied, setCopied] = React.useState(false)
+  const [result, setResult] = React.useState<"idle" | "copied" | "failed">("idle")
   React.useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), duration)
+    if (result === "idle") return
+    const timer = setTimeout(() => setResult("idle"), duration)
     return () => clearTimeout(timer)
-  }, [copied, duration])
+  }, [result, duration])
+  // navigator.clipboard is undefined on insecure origins, so the call itself can throw; run it inside the promise.
   const copy = (value: string) =>
-    navigator.clipboard
-      .writeText(value)
-      .then(() => setCopied(true))
-      .catch(() => {})
-  return { copied, copy }
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(value))
+      .then(
+        () => setResult("copied"),
+        () => setResult("failed")
+      )
+  return { copied: result === "copied", failed: result === "failed", copy }
 }
 
 function Burst() {
@@ -73,7 +76,7 @@ function MessageActions({
   ...props
 }: MessageActionsProps) {
   const reduce = useReducedMotion()
-  const { copied, copy } = useCopy()
+  const { copied, failed, copy } = useCopy()
   const [feedback, setFeedback] = React.useState<Feedback>(defaultFeedback)
   const [beat, setBeat] = React.useState(0)
 
@@ -99,10 +102,11 @@ function MessageActions({
       {...props}
     >
       {content !== undefined && (
-        <Button variant="ghost" size="icon-sm" className={actionClass} aria-label={copied ? "Copied" : "Copy"} onClick={() => copy(content)}>
+        <Button variant="ghost" size="icon-sm" className={actionClass} aria-label="Copy" onClick={() => copy(content)}>
           <span className="grid *:col-start-1 *:row-start-1 *:transition-[opacity,scale] *:duration-[160ms] *:ease-out-soft motion-reduce:*:transition-none">
-            <CopyIcon aria-hidden className={cn(copied && "scale-50 opacity-0")} />
+            <CopyIcon aria-hidden className={cn((copied || failed) && "scale-50 opacity-0")} />
             <CheckIcon aria-hidden className={cn("text-ok", !copied && "scale-50 opacity-0")} />
+            <XIcon aria-hidden className={cn("text-destructive", !failed && "scale-50 opacity-0")} />
           </span>
         </Button>
       )}
@@ -142,7 +146,7 @@ function MessageActions({
       </Button>
       {children}
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? "Copied" : failed ? "Copy failed" : ""}
       </span>
     </div>
   )

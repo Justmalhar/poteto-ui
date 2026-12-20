@@ -118,7 +118,7 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
               finish(false)
             }
           }}
-          className="h-7 min-w-0 flex-1 rounded-xs px-1.5 text-title sm:text-ui"
+          className="h-7 min-w-0 flex-1 rounded-xs px-1.5 text-title md:text-ui"
         />
       ) : (
         <button

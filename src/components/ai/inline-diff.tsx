@@ -71,6 +71,12 @@ function InlineDiff({ original, revised, onChange, title = "Suggested edits", st
   const segments = React.useMemo(() => diffWords(original, revised), [original, revised])
   const changes = segments.filter((s) => s.type === "change")
   const [history, setHistory] = React.useState<Record<number, InlineDiffDecision>[]>([{}])
+  // Change ids restart at 0 for every new diff, so old decisions would land on unrelated changes.
+  const [diffed, setDiffed] = React.useState(segments)
+  if (diffed !== segments) {
+    setDiffed(segments)
+    setHistory([{}])
+  }
   const decisions = history[history.length - 1]
   const refs = React.useRef(new Map<number, HTMLSpanElement>())
   const status = (id: number) => decisions[id] ?? "pending"
@@ -135,6 +141,7 @@ function InlineDiff({ original, revised, onChange, title = "Suggested edits", st
                 if (el) refs.current.set(segment.id, el)
                 else refs.current.delete(segment.id)
               }}
+              role="group"
               tabIndex={0}
               data-change-id={segment.id}
               aria-label={`Change ${n} of ${changes.length}: ${label}`}

@@ -62,10 +62,21 @@ function ModelPicker({
   const effort = effortProp ?? innerEffort
   const current = models.find((model) => model.id === value) ?? models[0]
 
-  const pick = (id: string) => {
+  const radios = React.useRef<(HTMLButtonElement | null)[]>([])
+
+  const choose = (id: string) => {
     if (valueProp === undefined) setInnerValue(id)
     onValueChange?.(id)
+  }
+  const pick = (id: string) => {
+    choose(id)
     if (!effort) setOpen(false)
+  }
+  // Arrow keys move the selection like a native radio group, without closing the popover.
+  const step = (index: number) => {
+    const next = (index + models.length) % models.length
+    choose(models[next].id)
+    radios.current[next]?.focus()
   }
 
   const pickEffort = (next: ModelEffort) => {
@@ -82,7 +93,7 @@ function ModelPicker({
             type="button"
             variant="secondary"
             size="sm"
-            className={cn("h-8 max-w-[14ch] gap-1 pr-2 pl-3 text-ui sm:max-w-none", className)}
+            className={cn("h-8 max-w-[14ch] gap-1 pr-2 pl-3 text-ui @sm:max-w-none", className)}
           />
         }
       >
@@ -93,17 +104,36 @@ function ModelPicker({
         side={side}
         align={align}
         sideOffset={8}
-        className="w-72 max-w-[calc(100vw-2rem)] gap-0 rounded-lg bg-popover p-1.5 shadow-float ring-0"
+        className="w-72 max-w-[calc(100vw-2rem)] gap-0 rounded-lg bg-popover p-1.5 shadow-float ring-0 [--card:var(--popover)]"
       >
-        <div role="radiogroup" aria-label="Model" className="flex flex-col gap-0.5">
-          {models.map((model) => {
+        <div
+          role="radiogroup"
+          aria-label="Model"
+          onKeyDown={(event) => {
+            const index = models.findIndex((model) => model.id === current?.id)
+            const delta = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key]
+            if (delta) {
+              event.preventDefault()
+              step(index + delta)
+            } else if (event.key === "Home" || event.key === "End") {
+              event.preventDefault()
+              step(event.key === "Home" ? 0 : models.length - 1)
+            }
+          }}
+          className="flex flex-col gap-0.5"
+        >
+          {models.map((model, i) => {
             const selected = model.id === current?.id
             return (
               <button
                 key={model.id}
+                ref={(el) => {
+                  radios.current[i] = el
+                }}
                 type="button"
                 role="radio"
                 aria-checked={selected}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => pick(model.id)}
                 className="press relative flex min-h-9 w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-left outline-none transition-colors duration-[160ms] hover:bg-wash-faint focus-visible:shadow-focus"
               >

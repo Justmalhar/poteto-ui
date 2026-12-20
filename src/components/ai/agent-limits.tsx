@@ -174,14 +174,16 @@ function AgentLimitNotice({
 }: AgentLimitNoticeProps) {
   return (
     <div
-      role="alert"
       data-slot="agent-limit-notice"
       className={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-card py-2 pr-2 pl-3.5 shadow-ring", className)}
       {...props}
     >
       <GaugeIcon aria-hidden className="size-4 shrink-0 text-destructive" />
       <div className="flex min-w-0 flex-1 flex-col py-0.5">
-        <p className="text-ui font-medium text-foreground">{reason}</p>
+        {/* The alert wraps only the reason, so the ticking countdown is not re-announced every second. */}
+        <p role="alert" className="text-ui font-medium text-foreground">
+          {reason}
+        </p>
         <Countdown seconds={resetIn} onReset={onReset} />
       </div>
       {onUpgrade && (
@@ -193,5 +195,5 @@ function AgentLimitNotice({
   )
 }
 
-export { AgentLimits, AgentLimitNotice }
+export { AgentLimits, AgentLimitNotice, useCountdown }
 export type { AgentLimitsProps, AgentLimitNoticeProps, AgentLimitMeter, AgentLimitTone }

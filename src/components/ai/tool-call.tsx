@@ -27,8 +27,10 @@ type ToolCallAction = {
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
 function formatDuration(seconds: number) {
-  if (seconds < 60) return `${seconds.toFixed(1)}s`
-  return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`
+  // 59.95 and up would print as "60.0s", so they take the minutes form.
+  if (seconds < 59.95) return `${seconds.toFixed(1)}s`
+  const whole = Math.round(seconds)
+  return `${Math.floor(whole / 60)}m ${whole % 60}s`
 }
 
 function formatToolValue(value: unknown) {

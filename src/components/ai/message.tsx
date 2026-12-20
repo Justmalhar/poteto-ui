@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { cn } from "@/lib/utils"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import {
   Message as MessageRoot,
@@ -21,8 +22,8 @@ function Message({ role, avatar, footer, animate = true, className, children, ..
   const reduce = useReducedMotion()
   const user = role === "user"
   return (
-    <MessageRoot data-role={role} align={user ? "end" : "start"} className={className} {...props}>
-      {!user && avatar && <MessageAvatar className="mt-0.5 hidden sm:flex">{avatar}</MessageAvatar>}
+    <MessageRoot data-role={role} align={user ? "end" : "start"} className={cn("@container", className)} {...props}>
+      {!user && avatar && <MessageAvatar className="mt-0.5 hidden @lg:flex">{avatar}</MessageAvatar>}
       <MessageContent>
         {user ? (
           <motion.div

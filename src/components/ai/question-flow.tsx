@@ -102,10 +102,10 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
           <CheckIcon aria-hidden className="size-4 text-ok" strokeWidth={2.5} />
           {questions.length === 1 ? "Answer sent" : `Answered ${questions.length} questions`}
         </span>
-        <dl className="flex flex-col gap-1.5">
+        <dl className="@container flex flex-col gap-1.5">
           {questions.map((q) => (
-            <div key={q.id} className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-3">
-              <dt className="min-w-0 truncate text-ui font-medium text-muted-foreground sm:w-1/2">{q.title}</dt>
+            <div key={q.id} className="flex min-w-0 flex-col gap-0.5 @sm:flex-row @sm:gap-3">
+              <dt className="min-w-0 truncate text-ui font-medium text-muted-foreground @sm:w-1/2">{q.title}</dt>
               <dd className={cn("min-w-0 truncate text-ui font-medium", answers[q.id] ? "text-foreground" : "text-muted-foreground")}>
                 {answers[q.id] ?? "Skipped"}
               </dd>
@@ -233,7 +233,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
                         rootRef.current?.focus()
                       }
                     }}
-                    className="h-9 flex-1 rounded-none bg-transparent px-0 text-ui shadow-none hover:bg-transparent focus-visible:shadow-none md:text-ui"
+                    className="h-9 flex-1 rounded-none bg-transparent px-0 text-title shadow-none hover:bg-transparent focus-visible:shadow-none md:text-ui"
                   />
                 </div>
               ) : (

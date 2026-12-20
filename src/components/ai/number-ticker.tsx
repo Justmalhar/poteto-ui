@@ -38,6 +38,9 @@ function Wheel({ prefix, delay }: { prefix: number; delay: number }) {
   const last = React.useRef(prefix)
   // Where the wheel is headed, not where it is: a change arriving mid-roll must add to the old target.
   const goal = React.useRef(prefix % 10)
+  // Stagger only from rest. Once a roll is scheduled, later changes start at once, or a stream of
+  // changes faster than the delay (a slider drag) keeps rescheduling the wheel and it never moves.
+  const moving = React.useRef(false)
 
   React.useEffect(() => {
     const steps = wheelSteps(prefix - last.current)
@@ -49,7 +52,15 @@ function Wheel({ prefix, delay }: { prefix: number; delay: number }) {
       position.set(target)
       return
     }
-    const controls = animate(position, target, { duration: 0.42, ease: EASE_OUT, delay: delay / 1000 })
+    const controls = animate(position, target, {
+      duration: 0.42,
+      ease: EASE_OUT,
+      delay: moving.current ? 0 : delay / 1000,
+      onComplete: () => {
+        moving.current = false
+      },
+    })
+    moving.current = true
     return () => controls.stop()
   }, [prefix, delay, reduce, position])
 

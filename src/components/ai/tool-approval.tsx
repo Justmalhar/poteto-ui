@@ -141,14 +141,20 @@ function ToolApproval({
     if (autoFocus) rootRef.current?.focus()
   }, [autoFocus])
 
+  // The pressed button unmounts once decided; keep focus on the card instead of dropping it to the body.
+  const holdFocus = () => {
+    if (rootRef.current?.contains(document.activeElement)) rootRef.current.focus()
+  }
   const approve = () => {
     if (decision) return
     setDecision("approved")
+    holdFocus()
     onApprove?.()
   }
   const deny = () => {
     if (decision) return
     setDecision("denied")
+    holdFocus()
     onDeny?.()
   }
 

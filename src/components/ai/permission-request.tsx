@@ -48,12 +48,25 @@ function PermissionRequest({
   const [inner, setInner] = React.useState<PermissionDecision | null>(defaultDecision)
   const decision = decisionProp !== undefined ? decisionProp : inner
   const fade = reduce ? { duration: 0 } : { duration: 0.22 }
+  const verb = action.charAt(0).toLowerCase() + action.slice(1)
+
+  // The pressed button unmounts with its view, so focus moves to the matching control in the next one.
+  const refocus = React.useRef(false)
+  const recordAction = React.useRef<HTMLButtonElement>(null)
+  const firstAction = React.useRef<HTMLButtonElement>(null)
+  React.useEffect(() => {
+    if (!refocus.current) return
+    refocus.current = false
+    ;(decision ? recordAction : firstAction).current?.focus()
+  }, [decision])
 
   const decide = (next: PermissionDecision) => {
+    refocus.current = true
     setInner(next)
     onDecide?.(next)
   }
   const revoke = () => {
+    refocus.current = true
     setInner(null)
     onRevoke?.()
   }
@@ -69,6 +82,9 @@ function PermissionRequest({
       className={cn("@container w-full min-w-0 overflow-hidden rounded-lg bg-card", stroke && "shadow-ring", className)}
       {...props}
     >
+      <p aria-live="polite" className="sr-only">
+        {decision ? `${RECORD[decision]}: ${agent} can${decision === "deny" ? "not" : ""} ${verb}` : ""}
+      </p>
       <AnimatePresence mode="popLayout" initial={false}>
         {decision ? (
           <motion.div
@@ -84,14 +100,14 @@ function PermissionRequest({
             ) : (
               <ShieldCheckIcon aria-hidden className="size-4 shrink-0 text-ok" />
             )}
-            <p aria-live="polite" className="min-w-0 flex-1 truncate text-ui font-medium text-foreground">
+            <p className="min-w-0 flex-1 truncate text-ui font-medium text-foreground">
               {RECORD[decision]}
               <span className="text-muted-foreground">
                 {": "}
-                {agent} can{decision === "deny" ? "not" : ""} {action.charAt(0).toLowerCase() + action.slice(1)}
+                {agent} can{decision === "deny" ? "not" : ""} {verb}
               </span>
             </p>
-            <Button variant="ghost" size="sm" onClick={revoke} className="shrink-0">
+            <Button ref={recordAction} variant="ghost" size="sm" onClick={revoke} className="shrink-0">
               {decision === "deny" ? "Ask again" : "Revoke"}
             </Button>
           </motion.div>
@@ -110,7 +126,7 @@ function PermissionRequest({
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-label font-medium text-foreground">
-                  {agent} <span className="text-muted-foreground">wants to</span> {action.charAt(0).toLowerCase() + action.slice(1)}
+                  {agent} <span className="text-muted-foreground">wants to</span> {verb}
                 </p>
                 <p className="mt-0.5 text-ui font-normal text-muted-foreground">{reason}</p>
               </div>
@@ -127,7 +143,7 @@ function PermissionRequest({
               </ul>
             </div>
             <div className="grid grid-cols-2 gap-2 @md:flex @md:flex-wrap @md:justify-end">
-              <Button variant="ghost" size="sm" onClick={() => decide("deny")} className="@md:me-auto">
+              <Button ref={firstAction} variant="ghost" size="sm" onClick={() => decide("deny")} className="@md:me-auto">
                 Deny
               </Button>
               <Button variant="secondary" size="sm" onClick={() => decide("once")}>

@@ -14,7 +14,6 @@ function TypingIndicator({ bubble = true, label = "Assistant is typing", classNa
   return (
     <div
       role="status"
-      aria-label={label}
       data-slot="typing-indicator"
       className={cn(
         "inline-flex items-center gap-1 text-ink-3",
@@ -23,6 +22,7 @@ function TypingIndicator({ bubble = true, label = "Assistant is typing", classNa
       )}
       {...props}
     >
+      <span className="sr-only">{label}</span>
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}

@@ -87,7 +87,7 @@ function PlaceSkeleton() {
         <Skeleton className="my-[1.5px] h-3.5 w-64 max-w-full rounded-full" />
         <Skeleton className="my-[1.5px] h-3.5 w-40 max-w-full rounded-full" />
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 @md/answer-card:grid-cols-2">
         <Skeleton className="h-[99px] rounded-sm" />
         <Skeleton className="h-[99px] rounded-sm" />
       </div>
@@ -142,7 +142,7 @@ function PlaceCard({ data, source, onAction, state = "ready", ...props }: PlaceC
               </details>
             </div>
             {data.reviews.length > 0 && (
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2 @md/answer-card:grid-cols-2">
                 {data.reviews.slice(0, 2).map((r) => (
                   <figure key={r.author} className="flex flex-col gap-2 rounded-sm bg-wash-faint p-3">
                     <blockquote className="line-clamp-3 text-ui font-normal text-foreground">{r.text}</blockquote>

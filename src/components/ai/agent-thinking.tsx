@@ -95,13 +95,12 @@ function useElapsed(running = true) {
   return elapsed
 }
 
+// Hidden from assistive tech: inside role="status" a ticking count would be re-announced every second.
 function ElapsedTimer() {
   const elapsed = useElapsed()
-  const seconds = Math.floor(elapsed)
   return (
-    <span className="font-mono text-caption text-muted-foreground tabular-nums">
-      <span aria-hidden>{elapsed.toFixed(1)}s</span>
-      <span className="sr-only">{seconds === 1 ? "1 second" : `${seconds} seconds`}</span>
+    <span aria-hidden className="font-mono text-caption text-muted-foreground tabular-nums">
+      {elapsed.toFixed(1)}s
     </span>
   )
 }

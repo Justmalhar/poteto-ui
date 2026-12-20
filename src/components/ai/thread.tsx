@@ -39,19 +39,19 @@ function Thread({
 }: ThreadProps) {
   return (
     <MessageScrollerProvider autoScroll={autoScroll} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
-      <div data-slot="thread" className={cn("flex size-full min-h-0 flex-col", className)}>
+      <div data-slot="thread" className={cn("@container flex size-full min-h-0 flex-col", className)}>
         <MessageScroller className="flex-1" {...props}>
           <MessageScrollerViewport aria-label="Conversation">
             <MessageScrollerContent
               aria-busy={streaming || undefined}
-              className={cn("mx-auto w-full max-w-[720px] px-4 py-6 md:px-6", contentClassName)}
+              className={cn("mx-auto w-full max-w-[720px] px-4 py-6 @3xl:px-6", contentClassName)}
             >
               {children}
             </MessageScrollerContent>
           </MessageScrollerViewport>
           <MessageScrollerButton />
         </MessageScroller>
-        {footer && <div className="mx-auto w-full max-w-[720px] px-4 pb-[max(env(safe-area-inset-bottom),12px)] md:px-6">{footer}</div>}
+        {footer && <div className="mx-auto w-full max-w-[720px] px-4 pb-[max(env(safe-area-inset-bottom),12px)] @3xl:px-6">{footer}</div>}
       </div>
     </MessageScrollerProvider>
   )

@@ -53,9 +53,7 @@ function toCsv(columns: TableAnswerColumn[], rows: Record<string, TableAnswerCel
     .join("\n")
 }
 
-function compare(a: TableAnswerCell, b: TableAnswerCell) {
-  if (a === null) return 1
-  if (b === null) return -1
+function compare(a: NonNullable<TableAnswerCell>, b: NonNullable<TableAnswerCell>) {
   return typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b))
 }
 
@@ -83,7 +81,13 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
   const rows = React.useMemo(() => {
     if (!data || !sort) return data?.rows ?? []
     const sign = sort.dir === "asc" ? 1 : -1
-    return [...data.rows].sort((a, b) => sign * compare(a[sort.key] ?? null, b[sort.key] ?? null))
+    return [...data.rows].sort((a, b) => {
+      const x = a[sort.key] ?? null
+      const y = b[sort.key] ?? null
+      // Empty cells sink to the bottom in both directions, so they are handled before the sign.
+      if (x === null || y === null) return Number(x === null) - Number(y === null)
+      return sign * compare(x, y)
+    })
   }, [data, sort])
 
   const toggle = (key: string) =>

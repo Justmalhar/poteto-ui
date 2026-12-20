@@ -121,12 +121,12 @@ function AutonomyDial({
             <span key={s.value} className={cn("h-1 flex-1 rounded-full transition-colors duration-[260ms] motion-reduce:transition-none", i <= index ? "bg-primary" : "bg-track")} />
           ))}
         </div>
-        <div className="relative min-h-12">
+        {/* The live region is the stable wrapper; the keyed paragraph remounts on every change. */}
+        <div aria-live="polite" className="relative min-h-12">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={stop.value}
               id={`${id}-desc`}
-              aria-live="polite"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}

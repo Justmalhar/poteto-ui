@@ -28,7 +28,7 @@ function ChunkScore({ score }: { score: number }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
-        className="h-1 w-10 overflow-hidden rounded-full bg-track sm:w-14"
+        className="h-1 w-10 overflow-hidden rounded-full bg-track @md:w-14"
       >
         <span
           className="block h-full rounded-full bg-foreground transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none"
@@ -56,7 +56,7 @@ function RetrievalChunks({ chunks, className, ...props }: RetrievalChunksProps) 
         />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <ol className="flex flex-col gap-2 pt-1 pb-2">
+        <ol className="@container flex flex-col gap-2 pt-1 pb-2">
           {chunks.map((chunk) => (
             <li key={chunk.id} className="flex flex-col gap-2 rounded-md bg-wash-faint p-3">
               <div className="flex min-w-0 items-center gap-2">
