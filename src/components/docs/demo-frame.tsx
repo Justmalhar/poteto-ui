@@ -1,6 +1,7 @@
 "use client"
 
-import { CodeIcon, EyeIcon } from "lucide-react"
+import { CodeIcon, ExternalLinkIcon, EyeIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { DocsCodeBlock } from "./code-block"
@@ -17,11 +18,20 @@ export type DemoFrameProps = {
 export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrameProps) {
   return (
     <Tabs defaultValue="preview" className="gap-0 overflow-hidden rounded-xl bg-card shadow-ring">
-      <div className="flex h-12 items-center px-3">
+      <div className="flex h-12 items-center justify-between px-3">
         <TabsList>
           <TabsTrigger value="preview"><EyeIcon /> Preview</TabsTrigger>
           <TabsTrigger value="code"><CodeIcon /> Code</TabsTrigger>
         </TabsList>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Open preview in a new tab"
+          nativeButton={false}
+          render={<a href={`/preview/${id}`} target="_blank" rel="noreferrer" />}
+        >
+          <ExternalLinkIcon />
+        </Button>
       </div>
       <TabsContent
         value="preview"
