@@ -15,10 +15,12 @@ export function DocsCodeBlock({ html, code, label, className }: { html: string; 
           variant="ghost"
           size="icon-sm"
           aria-label={copied ? "Copied" : "Copy code"}
-          onClick={async () => {
-            await navigator.clipboard.writeText(code)
-            setCopied(true)
-            setTimeout(() => setCopied(false), 1600)
+          onClick={() => {
+            // Rejects when clipboard permission is denied; the icon simply stays as Copy.
+            navigator.clipboard.writeText(code).then(() => {
+              setCopied(true)
+              setTimeout(() => setCopied(false), 1600)
+            }, () => {})
           }}
         >
           {copied ? <CheckIcon /> : <CopyIcon />}
