@@ -1,0 +1,67 @@
+{
+  "name": "agent-runs-dashboard",
+  "title": "Agent Runs",
+  "description": "Every agent run with its trace, tool calls and a retry for failures",
+  "lead": "An observability page for deployed agents. Filter runs by status and agent, open any row to read its step timings and tool calls, and retry a failed run in place.",
+  "tier": "template",
+  "category": "Dashboards",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/agent-runs-dashboard.tsx",
+    "src/components/templates/agent-runs-dashboard-trace.tsx",
+    "src/components/templates/agent-runs-dashboard-data.ts",
+    "src/components/templates/usage-dashboard-shell.tsx",
+    "src/components/templates/usage-dashboard-data.ts"
+  ],
+  "dependencies": ["lucide-react", "recharts"],
+  "registryDependencies": [
+    "@poteto/badge",
+    "@poteto/breadcrumb",
+    "@poteto/button",
+    "@poteto/chart",
+    "@poteto/error-state",
+    "@poteto/input-group",
+    "@poteto/number-ticker",
+    "@poteto/select",
+    "@poteto/sheet",
+    "@poteto/spinner",
+    "@poteto/table",
+    "@poteto/toggle-group",
+    "@poteto/tool-call"
+  ],
+  "inspiration": [
+    "watermelon (concept): Dashboards",
+    "Langfuse (concept): Traces view"
+  ],
+  "demos": [
+    {
+      "id": "agent-runs-dashboard-1",
+      "title": "Runs page",
+      "description": "Switch the range, filter by status or agent, then click a row to open its trace"
+    },
+    {
+      "id": "agent-runs-dashboard-2",
+      "title": "Failures on a phone",
+      "description": "Failed runs from the last week at phone width, each with an error and a retry"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultRange",
+      "type": "\"24h\" | \"7d\" | \"30d\"",
+      "default": "\"24h\"",
+      "description": "Date range selected on first render."
+    },
+    {
+      "name": "defaultStatus",
+      "type": "\"all\" | \"succeeded\" | \"failed\" | \"running\"",
+      "default": "\"all\"",
+      "description": "Status filter applied to the runs table on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

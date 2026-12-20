@@ -1,0 +1,65 @@
+{
+  "name": "evals-dashboard",
+  "title": "Evals",
+  "description": "Eval suites with thresholds, regressions and a live rerun",
+  "lead": "An offline evaluation page. Pick a suite to see its score over time against a threshold, compare the latest run with the baseline, open any case for a word diff and the judge's reasoning, and rerun the suite case by case.",
+  "tier": "template",
+  "category": "Dashboards",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/evals-dashboard.tsx",
+    "src/components/templates/evals-dashboard-cases.tsx",
+    "src/components/templates/evals-dashboard-data.ts",
+    "src/components/templates/usage-dashboard-shell.tsx",
+    "src/components/templates/usage-dashboard-data.ts"
+  ],
+  "dependencies": ["lucide-react", "recharts"],
+  "registryDependencies": [
+    "@poteto/badge",
+    "@poteto/breadcrumb",
+    "@poteto/button",
+    "@poteto/chart",
+    "@poteto/input-group",
+    "@poteto/number-ticker",
+    "@poteto/progress",
+    "@poteto/sheet",
+    "@poteto/spinner",
+    "@poteto/table",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": [
+    "watermelon (concept): Dashboards",
+    "Langfuse (concept): Datasets and experiments"
+  ],
+  "demos": [
+    {
+      "id": "evals-dashboard-1",
+      "title": "Evals page",
+      "description": "Press Run evals to score each case in turn, then open a failing row for its diff"
+    },
+    {
+      "id": "evals-dashboard-2",
+      "title": "RAG suite on a phone",
+      "description": "The RAG faithfulness suite over 30 days at phone width"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultRange",
+      "type": "\"24h\" | \"7d\" | \"30d\"",
+      "default": "\"7d\"",
+      "description": "Date range of the score chart on first render."
+    },
+    {
+      "name": "defaultSuite",
+      "type": "\"support\" | \"rag\" | \"code\" | \"safety\"",
+      "default": "\"support\"",
+      "description": "Suite selected on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}
