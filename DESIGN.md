@@ -580,13 +580,13 @@ Dashboards are for watching agents, models and spend. Shells and Pages are full 
 
 | Category | Items |
 |---|---|
-| Shells | Dashboard Shell (flat, inset, icon rail), Dashboard Sidebar |
+| Shells | Dashboard Shell (flat, inset, icon rail), Dashboard Sidebar, Dashboard Panel |
 | Metrics | Stat Card, Metric Tabs, Usage Meter, Compact Breakdown, Change Summary, Metering Chart |
 | Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall |
 | Tables and lists | Data Table, Filter Bar, Task Board |
 | Activity | Activity Feed, Agent Lanes, Away Summary, Running Now |
 | Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue |
-| Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base |
+| Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics |
 
 Base additions for dashboards: Date Range Picker, Tree View. AI additions: Inline Diff, Permission Request, Autonomy Dial, Model Router, Agent Roster, Code Diff, Voice Orb.
 
