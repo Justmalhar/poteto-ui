@@ -1,0 +1,32 @@
+{
+  "name": "logs-explorer",
+  "title": "Logs Explorer",
+  "description": "Search, slice and inspect every request to your LLM API",
+  "lead": "A live tail of API requests under a histogram you can drag to zoom, with level and status filters and a query field that turns model:large into a chip. Open a row for its request and response JSON, headers and timing.",
+  "tier": "dashboard",
+  "category": "Pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/logs-explorer.tsx",
+    "src/components/dashboard/logs-explorer-histogram.tsx",
+    "src/components/dashboard/logs-explorer-query.tsx",
+    "src/components/dashboard/logs-explorer-sheet.tsx",
+    "src/components/dashboard/logs-explorer-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion", "recharts"],
+  "inspiration": ["Vercel (concept): runtime logs", "Datadog (concept): log explorer"],
+  "demos": [
+    { "id": "logs-explorer-1", "title": "Live requests", "description": "Requests stream in; drag across the chart to zoom or open a row for its JSON and timing" },
+    { "id": "logs-explorer-2", "title": "Rate limit burst", "description": "Paused on the 429 burst around 14:47 with a status chip already in the query" },
+    { "id": "logs-explorer-3", "title": "Request detail", "description": "A failed request open in the sheet with its error response" }
+  ],
+  "props": [
+    { "name": "entries", "type": "SampleLogEntry[]", "default": "LOG_SEED", "description": "Seeded requests newest first. The live tail carries on from makeLogEntry(entries.length)." },
+    { "name": "defaultLive", "type": "boolean", "default": "true", "description": "Whether new requests flow in on first render." },
+    { "name": "defaultQuery", "type": "string", "default": "\"\"", "description": "Filter chips on first render, written as text such as \"model:large status:429\"." },
+    { "name": "defaultLevel", "type": "\"all\" | \"info\" | \"warn\" | \"error\"", "default": "\"all\"", "description": "Level filter on first render." },
+    { "name": "defaultRange", "type": "[number, number] | null", "default": "null", "description": "Minute buckets from 14:00 UTC selected on the chart at first." },
+    { "name": "defaultSelectedId", "type": "string | null", "default": "null", "description": "Request whose detail sheet is open on first render." },
+    { "name": "...props", "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">", "description": "Spread onto the shell root, which fills its parent's height." }
+  ]
+}

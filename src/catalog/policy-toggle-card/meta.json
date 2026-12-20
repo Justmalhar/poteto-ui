@@ -1,0 +1,34 @@
+{
+  "name": "policy-toggle-card",
+  "title": "Policy Toggle Card",
+  "description": "Turn a safety policy on, pick its sensitivity and see the impact",
+  "lead": "A card for one guardrail: a switch, a sensitivity menu with what each level catches, and a live estimate of how much traffic it acts on. Extra settings slot in below while the policy is on.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/policy-toggle-card.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Cloudflare (concept): WAF managed rules", "Vercel (concept): firewall settings"],
+  "demos": [
+    { "id": "policy-toggle-card-1", "title": "PII redaction", "description": "Change the sensitivity and watch the share of traffic and requests a day move" },
+    { "id": "policy-toggle-card-2", "title": "With extra settings", "description": "Topic blocks with topic chips that show only while the policy is on" },
+    { "id": "policy-toggle-card-3", "title": "Off and unsaved", "description": "A switched off policy marked as changed, at chat column width" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "description": "Policy name; also labels the switch." },
+    { "name": "description", "type": "string", "description": "One line on what the policy does." },
+    { "name": "icon", "type": "LucideIcon", "default": "ShieldIcon", "description": "Icon in the tile, drawn solid while the policy is on." },
+    { "name": "enabled", "type": "boolean", "description": "Controls the switch. Leave it out and the card keeps its own state." },
+    { "name": "defaultEnabled", "type": "boolean", "default": "true", "description": "Starting switch state when enabled is left out." },
+    { "name": "onEnabledChange", "type": "(enabled: boolean) => void", "description": "Called when the switch flips." },
+    { "name": "levels", "type": "PolicyLevel[]", "description": "Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on." },
+    { "name": "sensitivity", "type": "string", "description": "Selected level value. Leave it out and the card keeps its own state." },
+    { "name": "defaultSensitivity", "type": "string", "default": "the middle level", "description": "Starting level when sensitivity is left out." },
+    { "name": "onSensitivityChange", "type": "(value: string) => void", "description": "Called when a level is picked." },
+    { "name": "requestsPerDay", "type": "number", "description": "Daily requests the share applies to, for an estimate in requests." },
+    { "name": "verb", "type": "string", "default": "\"Flags\"", "description": "What the policy does to traffic it catches, such as Redacts or Blocks." },
+    { "name": "changed", "type": "boolean", "default": "false", "description": "Shows an Unsaved badge beside the title." },
+    { "name": "stroke", "type": "boolean", "default": "false", "description": "A hairline ring, for a card on a same-tone background." },
+    { "name": "children", "type": "React.ReactNode", "description": "Extra settings shown under the controls while the policy is on." }
+  ]
+}

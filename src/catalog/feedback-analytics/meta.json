@@ -1,0 +1,28 @@
+{
+  "name": "feedback-analytics",
+  "title": "Feedback Analytics",
+  "description": "Read what users think of the answers and where quality slips",
+  "lead": "CSAT, thumbs up, reports and time to resolve on top, then low ratings over time, ratings by surface, complaint themes ranked with real quotes and a feed that jumps into each rated conversation.",
+  "tier": "dashboard",
+  "category": "Pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/feedback-analytics.tsx",
+    "src/components/dashboard/feedback-analytics-themes.tsx",
+    "src/components/dashboard/feedback-analytics-feed.tsx",
+    "src/components/dashboard/feedback-analytics-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Intercom (concept): CSAT reports", "Linear (concept): customer requests"],
+  "demos": [
+    { "id": "feedback-analytics-1", "title": "Steady month", "description": "Open a complaint theme for quotes, or jump from the feed into a rated conversation" },
+    { "id": "feedback-analytics-2", "title": "Launch week", "description": "A rough model release: low ratings spike and Too slow tops the complaints" },
+    { "id": "feedback-analytics-3", "title": "Rated conversation", "description": "A one star answer open beside the page, with the comment under the rated turn" }
+  ],
+  "props": [
+    { "name": "data", "type": "FeedbackAnalyticsData", "default": "FEEDBACK_ANALYTICS", "description": "Stats, low ratings trend, ratings by surface, complaint themes and the feed." },
+    { "name": "defaultTheme", "type": "string", "description": "Complaint theme expanded on first render." },
+    { "name": "defaultOpenId", "type": "string | null", "default": "null", "description": "Feedback whose conversation is open on first render." },
+    { "name": "...props", "type": "Omit<DashboardShellProps, \"sidebar\" | \"variant\" | \"children\">", "description": "Spread onto the shell root, which fills its parent's height." }
+  ]
+}

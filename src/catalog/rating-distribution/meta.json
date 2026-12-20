@@ -1,0 +1,25 @@
+{
+  "name": "rating-distribution",
+  "title": "Rating Distribution",
+  "description": "See how answers are rated, from one star to five or thumbs",
+  "lead": "Full-width stacked bars that split each group's ratings from lowest to highest, with the average on top and a legend of shares. Hover a segment or a legend chip to dim the rest; screen readers get a summary and a table.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/rating-distribution.tsx"],
+  "dependencies": ["lucide-react", "motion", "recharts"],
+  "inspiration": ["App Store (concept): ratings and reviews", "Intercom (concept): CSAT reports"],
+  "demos": [
+    { "id": "rating-distribution-1", "title": "Stars by surface", "description": "Five star ratings split by product surface, with an All bar on top" },
+    { "id": "rating-distribution-2", "title": "Thumbs", "description": "A single thumbs up and down bar at chat column width" },
+    { "id": "rating-distribution-3", "title": "Mono by model", "description": "Ink strengths instead of the red to green ramp, one bar per model" }
+  ],
+  "props": [
+    { "name": "rows", "type": "RatingRow[]", "description": "One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs." },
+    { "name": "scale", "type": "\"stars\" | \"thumbs\"", "default": "\"stars\"", "description": "Rating scale; sets the levels, colors and the headline figure." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Ratings\"", "description": "Panel heading." },
+    { "name": "showTotal", "type": "boolean", "default": "true", "description": "Adds an All bar on top when there is more than one row." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Ink strengths instead of hues." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Spread onto the panel." }
+  ]
+}

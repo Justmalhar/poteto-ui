@@ -1,0 +1,29 @@
+{
+  "name": "guardrails",
+  "title": "Guardrails",
+  "description": "Set safety policies, test prompts against them and review hits",
+  "lead": "Policy cards for PII, jailbreaks, topics and tool limits, an incidents table that opens the transcript at the match, a test console that highlights what fires and an audit log. Saving shows every change first.",
+  "tier": "dashboard",
+  "category": "Pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/guardrails.tsx",
+    "src/components/dashboard/guardrails-console.tsx",
+    "src/components/dashboard/guardrails-incidents.tsx",
+    "src/components/dashboard/guardrails-save.tsx",
+    "src/components/dashboard/guardrails-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["Cloudflare (concept): WAF rules and events", "Vercel (concept): firewall"],
+  "demos": [
+    { "id": "guardrails-1", "title": "Policies", "description": "Change a sensitivity or a topic, then Save changes to review the diff before it applies" },
+    { "id": "guardrails-2", "title": "Test console", "description": "Run the prefilled prompt to watch each rule resolve and the matched spans light up" },
+    { "id": "guardrails-3", "title": "Incidents", "description": "Recent hits by severity; View in transcript opens the conversation at the match" }
+  ],
+  "props": [
+    { "name": "data", "type": "GuardrailsData", "default": "GUARDRAILS", "description": "Saved policy settings, incidents, the audit log and requests a day for the estimates." },
+    { "name": "defaultTab", "type": "\"policies\" | \"incidents\" | \"console\" | \"audit\"", "default": "\"policies\"", "description": "Tab shown on first render." },
+    { "name": "defaultPrompt", "type": "string", "description": "Prompt already typed into the test console." },
+    { "name": "...props", "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">", "description": "Spread onto the shell root, which fills its parent's height." }
+  ]
+}
