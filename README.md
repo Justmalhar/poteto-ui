@@ -1,9 +1,13 @@
 # Poteto UI
 
-Tastefully made shadcn-style components for AI chat interfaces. Two layers:
+Tastefully made shadcn-style components for AI chat interfaces, in four installable tiers:
 
 1. **Base**: an owned component library equivalent to shadcn (buttons, inputs, menus, overlays, data), built on Base UI and restyled to one design language.
-2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, citations and more, composed only from Base.
+2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, approvals, citations, voice input, usage limits and more, composed only from Base.
+3. **Generative UI**: answer cards an assistant draws in the chat (weather, stocks, places, tables, events, orders), sharing one frame.
+4. **Templates**: Chat Starter and Agent Workspace, full screens assembled from the tiers above.
+
+Five Foundations pages document the tokens they share.
 
 The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
 
@@ -41,7 +45,7 @@ Then point `--font-sans` and `--font-mono` in your `@theme inline` block at `var
 
 ```bash
 bun install
-bun run dev            # docs at http://localhost:3000/components
+bun run dev            # docs at http://localhost:3000
 bun run catalog        # regenerate registry.json and src/catalog/generated.ts
 bun run check          # validate the catalog, lint banned patterns, type check
 bun run registry:build # write public/r/*.json for the shadcn CLI

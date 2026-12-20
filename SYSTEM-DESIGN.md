@@ -48,7 +48,7 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 | `title`, `description`, `lead` | string | Shown on index cards and the detail header. |
 | `tier` | `foundation` `base` `ai` `generative` `template` | Maps to registry type: base is `registry:ui`, template is `registry:block`, others `registry:component`. Foundations are docs only. |
 | `category` | string | Sidebar and index grouping. |
-| `release` | `v0.1` `v0.2` `later` | Non-v0.1 items show a Soon label. |
+| `release` | `v0.1` `v0.2` `later` | v0.2 items show a New badge, later items a Soon badge (`RELEASE_BADGE` in `src/catalog/types.ts`). |
 | `files` | string[] | Source files the item owns. |
 | `dependencies` | string[] | npm packages. |
 | `registryDependencies` | string[] | Optional; merged with the derived list. |
@@ -67,9 +67,13 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 
 | Route | Rendering |
 |---|---|
-| `/` | Redirects to `/components`. |
-| `/components` | Static index grouped by tier with showcase cards. |
-| `/components/[slug]` | Static per item. AI and generative items use a Preview/Code frame with a variant switch; Base items use a grid of demo cells. |
+| `/` | Home: pitch, four live demos, the tiers with counts. |
+| `/docs/introduction`, `/docs/installation`, `/docs/theming` | Getting started guides. |
+| `/components` | Static index grouped by tier. Thumbnails render each first demo in a 420px canvas scaled to the card and mount when visible. |
+| `/components/[slug]` | Static per item: demo 1 as the hero, Installation, a Usage import generated from each file's `export { }` list, Examples (demos 2..n), API reference. Every demo sits in `section[id="<demo-id>"]` inside a Preview/Code frame. |
+| `/preview/[slug]/[demo]` | One demo full screen, opened from its frame. Template demos fill the viewport. |
+
+Command K opens a palette over every guide and catalog item from anywhere in the docs.
 
 ### Registry endpoints
 

@@ -48,6 +48,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Copy rules apply to all UI text, comments and meta.json: no em-dashes, no en-dashes, no middle-dot or bullet separators, no colored left borders.
 - Every animated component has a `prefers-reduced-motion` branch (`motion-reduce:` variants or a media query).
 - Next 16 runs with `cacheComponents`. Client hooks that read the URL need a `<Suspense>` parent.
+- Floating panels (menus, popovers, dialogs, drawers, sheets, toasts) sit on `--popover`, but the wash ladder mixes against `--card`. Every floating panel sets `[--card:var(--popover)]`, or the shared `floatMotion` from `dropdown-menu.tsx`, so wash fills stay visible in dark mode.
+- Never pair a fixed `leading-*` with a responsive text size: `leading-*` pins the line height across breakpoints and large wrapped type overlaps. Use the `text-size/leading` shorthand or the scale utility's own line height.
+- Lay components out by their own width with container queries (`@container`, `@md:`), not viewport breakpoints. They render inside chat columns, side panels and the docs frame.
+- Nothing that renders on the server may read the clock, `Math.random`, the locale or `window` during render. The docs are prerendered and must hydrate identically on any later day and in any locale.
 
 ## Checks
 
