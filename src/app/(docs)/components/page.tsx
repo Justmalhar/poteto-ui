@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { ShowcaseCard } from "@/components/docs/showcase-card"
-import { navGroups } from "@/components/docs/nav"
+import { byCategory, navGroups } from "@/components/docs/nav"
 
 export const metadata: Metadata = { title: "Components" }
 
@@ -23,11 +23,24 @@ export default function ComponentsIndex() {
             <span className="text-ui text-muted-foreground tabular-nums">{group.items.length}</span>
             <span className="basis-full text-ui font-normal text-muted-foreground sm:basis-auto">{group.blurb}</span>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {group.items.map((item) => (
-              <ShowcaseCard key={item.name} item={item} />
-            ))}
-          </div>
+          {group.tier === "template" ? (
+            byCategory(group.items).map((run) => (
+              <div key={run.category} className="flex flex-col gap-3">
+                <h3 className="text-label font-medium text-ink-64">{run.category}</h3>
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {run.items.map((item) => (
+                    <ShowcaseCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {group.items.map((item) => (
+                <ShowcaseCard key={item.name} item={item} />
+              ))}
+            </div>
+          )}
         </section>
       ))}
     </div>

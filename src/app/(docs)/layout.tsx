@@ -8,7 +8,7 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
   const groups = navGroups().map((group) => ({
     tier: group.tier,
     title: group.title,
-    items: group.items.map((item) => ({ name: item.name, title: item.title, description: item.description, release: item.release })),
+    items: group.items.map((item) => ({ name: item.name, title: item.title, description: item.description, release: item.release, category: item.category })),
   }))
   return (
     <SearchProvider groups={groups}>

@@ -542,8 +542,34 @@ Answer cards an assistant renders inside its message from a tool result. All sha
 
 ### 10.5 Templates
 
-| Template | Composition | Inspiration | Release |
-|---|---|---|---|
+Templates are finished screens, the blocks of the shadcn world. Each one is a single catalog entry, runs from a local script with no API key, lays itself out by its own width, and fills whatever height it is given (the docs frame, a phone column, or the full-screen preview at `/preview/<slug>/<slug>-1`). They are grouped by `category`, in the order of `TEMPLATE_CATEGORIES` in `src/catalog/types.ts`.
+
+| Category | Template | Composition | Inspiration | Release |
+|---|---|---|---|---|
+| Chat apps | Chat Starter | Thread, Composer, Model picker, Empty state, Suggestions, Toasts. | boardui:application/agent-chat | v0.1 |
+| Chat apps | Sidebar Chat | Thread List block beside the thread; the list folds into a sheet at narrow widths. | assistant-ui (concept): Thread list sidebar | v0.2 |
+| Chat apps | Canvas Chat | Message rail beside a versioned document or code canvas that streams with a caret. | assistant-ui (concept): Canvas | v0.2 |
+| Chat apps | Research Chat | Focus modes, live research steps, source cards, cited answer, related questions. | Poteto | v0.2 |
+| Chat apps | Generative Chat | Chat Starter plus the Generative UI cards bound to sample tools. | boardui (concept): Weather Chat, Stocks Chat | v0.2 |
+| Chat apps | Image Studio | Prompt composer, generation cards in a grid, history rail, detail dialog. | boardui (concept): AI Image Generation | v0.2 |
+| Chat apps | Voice Assistant | Voice orb with listening, thinking and speaking states, live transcript, text mode. | Poteto | v0.2 |
+| Agents | Agent Workspace | Chat history, thread, a right panel for artifacts and tool output, Composer Panel. | boardui (concept): AI Chat | v0.1 |
+| Agents | Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | v0.2 |
+| Agents | Coding Agent | Task list, tool calls, terminal, tool approval, a diff and files panel. | Poteto | v0.2 |
+| Agents | Agent Builder | Agent form (instructions, model, tools, knowledge) beside a live preview chat. | Poteto | v0.2 |
+| Embedded assistants | Assistant Modal | Launcher bubble that opens a floating support chat over a host app. | assistant-ui (concept): Assistant modal | v0.2 |
+| Embedded assistants | Copilot Sidebar | Resizable assistant pane that reads the host selection and applies changes. | assistant-ui (concept): Assistant sidebar | v0.2 |
+| Embedded assistants | Ask AI Palette | Command palette whose top row asks AI and answers inline. | Poteto | v0.2 |
+| Threads and setup | Thread List | Chat history sidebar block: search, pinned, date groups, rename, delete with undo, icon rail. | assistant-ui (concept): Thread list | v0.2 |
+| Threads and setup | Shared Conversation | Read-only transcript with a way to continue it yourself. | assistant-ui (concept): Shared conversation | v0.2 |
+| Threads and setup | Chat Settings | Personalization, model, memory, connectors and data controls with a save bar. | assistant-ui (concept): Settings panel | v0.2 |
+| Threads and setup | Onboarding | First-run steps that end in a working composer. | assistant-ui (concept): Onboarding | v0.2 |
+| Dashboards | Usage Dashboard | Tokens, spend, latency, spend by model, API keys, rate limits. | watermelon (concept): dashboards | v0.2 |
+| Dashboards | Agent Runs | Runs over time, runs table, trace sheet with retry. | watermelon (concept): dashboards | v0.2 |
+| Dashboards | Evals | Suite scores against a threshold, regressions, test cases with judge reasoning. | watermelon (concept): dashboards | v0.2 |
+| Dashboards | Knowledge Base | Sources, document indexing states, retrieval test panel, storage meter. | watermelon (concept): dashboards | v0.2 |
+
+---|---|---|---|
 | Chat Starter | Thread, Composer, Model picker, Empty state, Suggestions, Toasts. Wired to the Vercel AI SDK with one env key. The free starter. | boardui:application/agent-chat | v0.1 |
 | Agent Workspace | Sidebar with chat history (search, date groups), thread, a right panel for artifacts and tool output, Composer Panel. | boardui (concept): AI Chat | v0.2 |
 | Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | Later |

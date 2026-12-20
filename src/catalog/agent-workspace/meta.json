@@ -4,7 +4,7 @@
   "description": "A three-pane agent workspace that folds to fit any width",
   "lead": "Chat history, the thread and a panel for the latest artifact and tool call. It measures its own width, so a narrow frame moves history into a sheet and a phone moves the panel into a drawer.",
   "tier": "template",
-  "category": "Templates",
+  "category": "Agents",
   "release": "v0.1",
   "files": [
     "src/components/templates/agent-workspace.tsx",

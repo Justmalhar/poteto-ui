@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
-import { RELEASES, TIERS, type CatalogMeta } from "../src/catalog/types"
+import { RELEASES, TEMPLATE_CATEGORIES, TIERS, type CatalogMeta } from "../src/catalog/types"
 import { themeItem } from "./theme"
 
 const ROOT = process.cwd()
@@ -69,6 +69,8 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
       else for (const [pattern, label] of BANNED_TEXT) if (pattern.test(meta[key])) fail(`${key} contains ${label}`)
     }
     if (!TIERS.includes(meta.tier)) fail(`tier "${meta.tier}" not in ${TIERS.join(", ")}`)
+    if (meta.tier === "template" && !(TEMPLATE_CATEGORIES as readonly string[]).includes(meta.category))
+      fail(`template category "${meta.category}" not in ${TEMPLATE_CATEGORIES.join(", ")}`)
     if (!RELEASES.includes(meta.release)) fail(`release "${meta.release}" not in ${RELEASES.join(", ")}`)
     if (!meta.files?.length) fail("files is empty")
     for (const file of meta.files ?? []) {

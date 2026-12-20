@@ -41,7 +41,10 @@ export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
   ai: { title: "AI Elements", blurb: "Every state an assistant can be in." },
   generative: { title: "Generative UI", blurb: "Answers an assistant draws in the chat." },
   base: { title: "Base", blurb: "The everyday building blocks." },
-  template: { title: "Templates", blurb: "Full pages assembled from the tiers below." },
+  template: { title: "Templates", blurb: "Finished screens to copy in and make your own." },
 }
+
+// Templates are grouped under these headings, in this order, in the sidebar and the index.
+export const TEMPLATE_CATEGORIES = ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Dashboards"] as const
 
 export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "base", "template"]

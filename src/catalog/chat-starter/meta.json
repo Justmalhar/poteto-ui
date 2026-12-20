@@ -4,7 +4,7 @@
   "description": "A finished chat page with streaming, files, branches and undo",
   "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the plus button, regenerate keeps every version, and it all runs from a local script with no API key.",
   "tier": "template",
-  "category": "Templates",
+  "category": "Chat apps",
   "release": "v0.1",
   "files": [
     "src/components/templates/chat-starter.tsx",

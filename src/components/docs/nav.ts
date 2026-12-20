@@ -1,15 +1,28 @@
 import { catalog } from "@/catalog/generated"
 import { GUIDES, type DocsLink } from "./guides"
-import { TIER_LABELS, TIER_ORDER, type CatalogMeta, type Tier } from "@/catalog/types"
+import { TEMPLATE_CATEGORIES, TIER_LABELS, TIER_ORDER, type CatalogMeta, type Tier } from "@/catalog/types"
 
 export type NavGroup = { tier: Tier; title: string; blurb: string; items: CatalogMeta[] }
 
+const categoryRank = (item: CatalogMeta) => (TEMPLATE_CATEGORIES as readonly string[]).indexOf(item.category)
+
 export function navGroups(): NavGroup[] {
-  return TIER_ORDER.map((tier) => ({
-    tier,
-    ...TIER_LABELS[tier],
-    items: catalog.filter((item) => item.tier === tier),
-  })).filter((group) => group.items.length > 0)
+  return TIER_ORDER.map((tier) => {
+    const items = catalog.filter((item) => item.tier === tier)
+    if (tier === "template") items.sort((a, b) => categoryRank(a) - categoryRank(b))
+    return { tier, ...TIER_LABELS[tier], items }
+  }).filter((group) => group.items.length > 0)
+}
+
+// Consecutive runs of one category, for groups whose items are sorted by category.
+export function byCategory<T extends { category: string }>(items: T[]) {
+  const runs: { category: string; items: T[] }[] = []
+  for (const item of items) {
+    const last = runs.at(-1)
+    if (last?.category === item.category) last.items.push(item)
+    else runs.push({ category: item.category, items: [item] })
+  }
+  return runs
 }
 
 export function findItem(slug: string) {

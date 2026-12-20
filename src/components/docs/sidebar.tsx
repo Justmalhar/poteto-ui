@@ -13,10 +13,10 @@ import { SearchButton } from "./search"
 export type SidebarGroup = {
   tier: string
   title: string
-  items: { name: string; title: string; description: string; release: Release }[]
+  items: { name: string; title: string; description: string; release: Release; category: string }[]
 }
 
-type Section = { id: string; title: string; links: { href: string; title: string; badge?: "New" | "Soon" | null }[] }
+type Section = { id: string; title: string; links: { href: string; title: string; badge?: "New" | "Soon" | null; heading?: string }[] }
 
 export function SidebarNav({ groups, onNavigate }: { groups: SidebarGroup[]; onNavigate?: () => void }) {
   const pathname = usePathname()
@@ -26,7 +26,12 @@ export function SidebarNav({ groups, onNavigate }: { groups: SidebarGroup[]; onN
     ...groups.map((group) => ({
       id: group.tier,
       title: group.title,
-      links: group.items.map((item) => ({ href: `/components/${item.name}`, title: item.title, badge: RELEASE_BADGE[item.release] })),
+      links: group.items.map((item, index) => ({
+        href: `/components/${item.name}`,
+        title: item.title,
+        badge: RELEASE_BADGE[item.release],
+        heading: group.tier === "template" && item.category !== group.items[index - 1]?.category ? item.category : undefined,
+      })),
     })),
   ]
   return (
@@ -50,6 +55,7 @@ export function SidebarNav({ groups, onNavigate }: { groups: SidebarGroup[]; onN
                   const active = pathname === link.href
                   return (
                     <li key={link.href}>
+                      {link.heading && <p className="px-3 pt-3 pb-1 text-meta font-medium text-ink-52">{link.heading}</p>}
                       <Link
                         href={link.href}
                         onClick={onNavigate}

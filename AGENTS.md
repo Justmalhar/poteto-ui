@@ -53,6 +53,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Lay components out by their own width with container queries (`@container`, `@md:`), not viewport breakpoints. They render inside chat columns, side panels and the docs frame.
 - Nothing that renders on the server may read the clock, `Math.random`, the locale or `window` during render. The docs are prerendered and must hydrate identically on any later day and in any locale.
 
+- A template's `category` must be one of `TEMPLATE_CATEGORIES` in `src/catalog/types.ts`; the sidebar and index group templates by it. Template roots fill their parent's height, because the preview route `/preview/<slug>/<demo>` stretches demo 1 to the viewport. Template overlays (launchers, floating windows) position inside the root, never `fixed`, because they render inside the docs frame.
+
 ## Checks
 
 `bun run catalog --check` validates every meta.json and lints banned patterns in component and demo files. `bunx tsc --noEmit` type checks. When several agents work in this checkout at once, filter tsc output to your own files, never start `next dev` or `next build`, and never edit files another agent owns.
