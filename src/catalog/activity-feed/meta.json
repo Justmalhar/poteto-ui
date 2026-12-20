@@ -1,0 +1,29 @@
+{
+  "name": "activity-feed",
+  "title": "Activity Feed",
+  "description": "See what every agent and teammate did, grouped by day",
+  "lead": "A timeline of events with an avatar, a verb, a linked object and an optional diff, file or status. Filter to agents or people, page with Show more, and let new events slide in at the top.",
+  "tier": "dashboard",
+  "category": "Activity",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/activity-feed.tsx",
+    "src/components/dashboard/activity-feed-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/avatar", "@poteto/badge", "@poteto/button", "@poteto/tabs"],
+  "inspiration": ["AffectUI (concept): Activity feed", "GitHub (concept): Dashboard feed"],
+  "demos": [
+    { "id": "activity-feed-1", "title": "Workspace feed", "description": "Events grouped by day with diff stats, file chips and status badges" },
+    { "id": "activity-feed-2", "title": "Live events", "description": "Turn on Live and a new event slides in at the top every couple of seconds" },
+    { "id": "activity-feed-3", "title": "Agents only", "description": "Filtered to agents at chat column width, with Show more paging" }
+  ],
+  "props": [
+    { "name": "events", "type": "ActivityEvent[]", "description": "Events newest first. Each has a day, actor, verb, object, time and optional attachment." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Activity\"", "description": "Panel heading." },
+    { "name": "pageSize", "type": "number", "default": "6", "description": "Events shown at first and added by each Show more." },
+    { "name": "defaultFilter", "type": "\"all\" | \"agents\" | \"people\"", "default": "\"all\"", "description": "Filter tab selected on first render." },
+    { "name": "action", "type": "React.ReactNode", "description": "Extra controls placed before the filter tabs." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "away-summary",
+  "title": "Away Summary",
+  "description": "Catch up on what your agents did while you were gone",
+  "lead": "A while you were away card with what needs you, what failed and what got done. Each item has its own Review, Retry or View action, and the card fits a chat column as well as a dashboard.",
+  "tier": "dashboard",
+  "category": "Activity",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/away-summary.tsx",
+    "src/components/dashboard/away-summary-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["AffectUI (concept): Away digest", "Slack (concept): Catch up"],
+  "demos": [
+    { "id": "away-summary-1", "title": "On a dashboard", "description": "Three groups side by side; actions clear items and Dismiss folds the card away" },
+    { "id": "away-summary-2", "title": "In a chat", "description": "Stacked groups with a hairline ring, answering a message in the thread" },
+    { "id": "away-summary-3", "title": "All quiet", "description": "Nothing needs you and nothing failed, so only Done has items" }
+  ],
+  "props": [
+    { "name": "items", "type": "AwayItem[]", "description": "Items with a group of needs, failed or done, a title and optional meta." },
+    { "name": "away", "type": "string", "description": "How long the person was gone, such as 4h 12m." },
+    { "name": "since", "type": "string", "description": "When they left, such as 13:05." },
+    { "name": "limit", "type": "number", "default": "2", "description": "Items listed per group; the rest are counted." },
+    { "name": "stroke", "type": "boolean", "default": "false", "description": "Draws a hairline ring for a card on a same-tone background." },
+    { "name": "onAction", "type": "(item: AwayItem) => void", "description": "Called by an item's Review, Retry or View button." },
+    { "name": "onDismiss", "type": "() => void", "description": "Called once the card has folded away after Dismiss." },
+    { "name": "...props", "type": "React.ComponentProps<\"section\">", "description": "Spread onto the card." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "running-now",
+  "title": "Running Now",
+  "description": "Keep background agent tasks one glance away in the header",
+  "lead": "A header pill that counts background tasks with a spinner and opens a list with progress, elapsed time and Pause, Resume and Cancel. The pill springs between idle, running and done.",
+  "tier": "dashboard",
+  "category": "Activity",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/running-now.tsx",
+    "src/components/dashboard/running-now-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/button", "@poteto/popover", "@poteto/progress", "@poteto/spinner"],
+  "inspiration": ["AffectUI (concept): Background jobs", "macOS (concept): Download progress in the toolbar"],
+  "demos": [
+    { "id": "running-now-1", "title": "In a header", "description": "Tasks tick up and finish, the pill morphs to done, and the list pauses or cancels" },
+    { "id": "running-now-2", "title": "Three states", "description": "Idle, running and done side by side, each opening its own list" }
+  ],
+  "props": [
+    { "name": "tasks", "type": "BackgroundTask[]", "description": "Tasks with a title, status, elapsed seconds and optional progress from 0 to 1." },
+    { "name": "onPause", "type": "(id: string) => void", "description": "Called by a running task's Pause button." },
+    { "name": "onResume", "type": "(id: string) => void", "description": "Called by a paused task's Resume button." },
+    { "name": "onCancel", "type": "(id: string) => void", "description": "Called by an unfinished task's Cancel button." },
+    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"end\"", "description": "Which edge of the pill the list lines up with." },
+    { "name": "...props", "type": "ButtonProps", "description": "Spread onto the pill." }
+  ]
+}

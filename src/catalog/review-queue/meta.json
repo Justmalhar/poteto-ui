@@ -1,0 +1,28 @@
+{
+  "name": "review-queue",
+  "title": "Review Queue",
+  "description": "Clear agent approvals one at a time without leaving the keyboard",
+  "lead": "Agent actions sorted by risk and reviewed one by one, with a diff or message preview and single keys to approve, edit, reject or skip. Undo the last decision, watch the count go down and land on a cleared state.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/review-queue.tsx",
+    "src/components/dashboard/review-queue-preview.tsx",
+    "src/components/dashboard/review-queue-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/kbd", "@poteto/textarea"],
+  "inspiration": ["AffectUI (concept): Approval inbox", "Superhuman (concept): Keyboard triage"],
+  "demos": [
+    { "id": "review-queue-1", "title": "Five approvals", "description": "Focus the queue, then press A, E, R or S to decide and U to undo" },
+    { "id": "review-queue-2", "title": "Narrow queue", "description": "Three lower risk items at chat column width, down to the cleared state" }
+  ],
+  "props": [
+    { "name": "items", "type": "ReviewItem[]", "description": "Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Review queue\"", "description": "Panel heading." },
+    { "name": "onDecision", "type": "(item: ReviewItem, decision: ReviewDecision, edit?: string) => void", "description": "Called on approve, edit, reject or skip. An edit passes the new text." },
+    { "name": "onUndo", "type": "(item: ReviewItem) => void", "description": "Called when the last decision is undone." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel, which takes focus for the single key shortcuts." }
+  ]
+}

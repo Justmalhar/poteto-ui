@@ -1,0 +1,31 @@
+{
+  "name": "agent-lanes",
+  "title": "Agent Lanes",
+  "description": "Watch every agent work side by side on one live timeline",
+  "lead": "One lane per agent with task blocks on a shared time axis and a now line. Blocks waiting on approval are striped and keep growing until someone answers, and every block shows its details on hover or focus.",
+  "tier": "dashboard",
+  "category": "Activity",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/agent-lanes.tsx",
+    "src/components/dashboard/agent-lanes-data.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["@poteto/tooltip"],
+  "inspiration": ["AffectUI (concept): Agent swimlanes", "Chrome DevTools (concept): Performance tracks"],
+  "demos": [
+    { "id": "agent-lanes-1", "title": "Four agents", "description": "Done, running, failed and waiting blocks on an hour long axis with a now line" },
+    { "id": "agent-lanes-2", "title": "Live clock", "description": "The now line advances, open blocks grow, and clicking a striped block approves it" },
+    { "id": "agent-lanes-3", "title": "Narrow scroll", "description": "At chat column width the timeline scrolls sideways under sticky lane labels" }
+  ],
+  "props": [
+    { "name": "lanes", "type": "AgentLane[]", "description": "One lane per agent, each with blocks that have a start, an optional end and a status." },
+    { "name": "now", "type": "number", "description": "The current time in minutes after the axis start. Blocks without an end reach it." },
+    { "name": "span", "type": "number", "default": "60", "description": "Minutes the axis covers before it stretches past now." },
+    { "name": "axisStart", "type": "number", "default": "540", "description": "Minute of the day the axis starts at, 540 for 09:00." },
+    { "name": "tick", "type": "number", "default": "15", "description": "Minutes between axis labels." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Agent lanes\"", "description": "Panel heading." },
+    { "name": "onBlockSelect", "type": "(block: LaneBlock, lane: AgentLane) => void", "description": "Called when a block is clicked or activated with the keyboard." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel." }
+  ]
+}

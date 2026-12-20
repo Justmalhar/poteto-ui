@@ -1,0 +1,28 @@
+{
+  "name": "agent-tree",
+  "title": "Agent Tree",
+  "description": "See how an orchestrator split the work and what each part costs",
+  "lead": "An orchestrator and its sub-agents as connected cards with status, cost and time, where every parent rolls up the spend below it. Fold any branch, approve the agent that needs you, and read it as an indented list when space is tight.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/agent-tree.tsx",
+    "src/components/dashboard/agent-tree-card.tsx",
+    "src/components/dashboard/agent-tree-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/spinner"],
+  "inspiration": ["AffectUI (concept): Agent hierarchy", "Org charts (concept): Reporting lines"],
+  "demos": [
+    { "id": "agent-tree-1", "title": "Orchestrator run", "description": "Three sub-agents fan out from the orchestrator; approve the highlighted card to resume it" },
+    { "id": "agent-tree-2", "title": "Indented list", "description": "At chat column width the tree becomes an indented list with one branch folded" }
+  ],
+  "props": [
+    { "name": "root", "type": "AgentNode", "description": "The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Agent tree\"", "description": "Panel heading." },
+    { "name": "defaultCollapsed", "type": "string[]", "default": "[]", "description": "Ids of agents whose sub-agents start folded." },
+    { "name": "onApprove", "type": "(id: string) => void", "description": "Called by the Approve button on a waiting agent." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel." }
+  ]
+}
