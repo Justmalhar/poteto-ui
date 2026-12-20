@@ -1,0 +1,98 @@
+# Poteto UI: system design
+
+## High level
+
+```
+src/app/globals.css          tokens (ink, wash ladder, radii, shadows, motion)
+        |
+src/components/ui/*          Base: Base UI primitives restyled, shadcn API kept
+        |
+src/components/ai/*          AI Elements: composed only from ui/*
+src/components/generative/*  Answer cards: composed from ui/* and ai/*
+src/components/templates/*   Full screens: composed from all of the above
+        |
+src/catalog/<name>/          meta.json + demos, one folder per catalog item
+        |
+scripts/catalog.ts           validate, lint, generate
+   |                |
+registry.json   src/catalog/generated.ts
+   |                |
+shadcn build    docs app (src/app/(docs))
+   |
+public/r/<name>.json  served to the shadcn CLI
+```
+
+The catalog folder is the single source of truth. The docs index, every detail page and every registry entry derive from it, so adding a component never touches the docs app.
+
+## Functional requirements
+
+See [PRD.md](PRD.md). In short: per-component install through the shadcn registry, a docs page per item, and a strict layering rule (AI elements depend only on Base).
+
+## Non-functional requirements
+
+| Requirement | Mechanism |
+|---|---|
+| One design language | Tokens in `globals.css`, a configured `cn` in `src/lib/utils.ts` that knows the custom type scale, shadows and radii. |
+| Banned patterns never ship | `scripts/catalog.ts` lints component and demo files for em-dashes, middle dots, grey scales, raw hex, stock shadows, `font-bold`, colored left borders and the bare `cn` import. |
+| Correct installs | The generator follows `@/` imports to derive `registryDependencies` and bundles unowned helper files into the importing item. |
+| Fast docs | Static params for every slug, `"use cache"` around filesystem reads and Shiki highlighting, lazy demo loaders. |
+| Instant navigation | Next 16 `cacheComponents` and partial prefetching; URL data is read only inside `<Suspense>`. |
+
+## Low level
+
+### Catalog item schema (`src/catalog/types.ts`)
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` | kebab string | Equals the folder name and the registry name. |
+| `title`, `description`, `lead` | string | Shown on index cards and the detail header. |
+| `tier` | `foundation` `base` `ai` `generative` `template` | Maps to registry type: base is `registry:ui`, template is `registry:block`, others `registry:component`. Foundations are docs only. |
+| `category` | string | Sidebar and index grouping. |
+| `release` | `v0.1` `v0.2` `later` | Non-v0.1 items show a Soon label. |
+| `files` | string[] | Source files the item owns. |
+| `dependencies` | string[] | npm packages. |
+| `registryDependencies` | string[] | Optional; merged with the derived list. |
+| `demos` | `{ id, title, description }[]` | Base needs at least 4, other tiers at least 1. |
+| `props` | `{ name, type, default?, description }[]` | Rendered as the props table. |
+
+### Generator (`scripts/catalog.ts`)
+
+| Flag | Behaviour |
+|---|---|
+| none | Validate, lint, write `registry.json` and `generated.ts`; exit 1 on any problem. |
+| `--check` | Validate and lint only. |
+| `--partial` | Write only items without problems; used while parallel work is in flight. |
+
+### Docs app
+
+| Route | Rendering |
+|---|---|
+| `/` | Redirects to `/components`. |
+| `/components` | Static index grouped by tier with showcase cards. |
+| `/components/[slug]` | Static per item. AI and generative items use a Preview/Code frame with a variant switch; Base items use a grid of demo cells. |
+
+### Registry endpoints
+
+There is no server API. `bun run registry:build` writes static JSON to `public/r/<name>.json`, which the shadcn CLI fetches through the `@poteto` namespace in a consumer's `components.json`.
+
+### Data
+
+No database. All demo data is local and scripted so the docs work offline.
+
+## Package dependencies
+
+| Package | Role |
+|---|---|
+| `next` 16, `react` 19 | Docs app. |
+| `@base-ui/react` | Accessible primitives under Base. |
+| `tailwindcss` 4, `tw-animate-css` | Styling and enter/exit utilities. |
+| `cn`, `class-variance-authority` | Class merging and variants. |
+| `motion` | Springs and layout animation. |
+| `shiki` | Code highlighting in docs and the code block element. |
+| `recharts`, `cmdk`, `embla-carousel-react`, `react-day-picker`, `input-otp`, `react-resizable-panels` | Engines behind chart, command, carousel, calendar, OTP and resizable. |
+| `next-themes` | Light and dark switching in the docs. |
+| `lucide-react` | Icons. |
+
+## Deployment
+
+Vercel. The docs and the static registry deploy together; `next build` prerenders every page and `public/r` serves the registry.
