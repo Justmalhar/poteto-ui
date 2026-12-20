@@ -1,0 +1,51 @@
+{
+  "name": "shared-conversation",
+  "title": "Shared Conversation",
+  "description": "A read-only shared chat that anyone can pick up and continue",
+  "lead": "The page people land on from a share link. The full transcript renders with markdown, code and sources, Copy link and Report sit in the header, and Continue this conversation swaps the bar for a composer whose next reply streams.",
+  "tier": "template",
+  "category": "Threads and setup",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/shared-conversation.tsx",
+    "src/components/templates/shared-conversation-header.tsx",
+    "src/components/templates/shared-conversation-data.ts",
+    "src/components/templates/chat-turns.tsx",
+    "src/components/templates/use-scripted-chat.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/avatar",
+    "@poteto/button",
+    "@poteto/toast",
+    "@poteto/composer",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/sources",
+    "@poteto/thread",
+    "@poteto/agent-thinking",
+    "@poteto/attachments",
+    "@poteto/branch-switcher",
+    "@poteto/inline-citation",
+    "@poteto/stopped-run",
+    "@poteto/streaming-text"
+  ],
+  "inspiration": ["assistant-ui (concept): Shared conversation"],
+  "demos": [
+    {
+      "id": "shared-conversation-1",
+      "title": "Shared transcript",
+      "description": "Read the shared chat, copy its link, then continue it and watch the next reply stream"
+    },
+    {
+      "id": "shared-conversation-2",
+      "title": "Phone width",
+      "description": "The same page in a phone column, where the header actions fold to icons"
+    }
+  ],
+  "props": [
+    { "name": "conversation", "type": "SharedConversationData", "default": "SHARED_CONVERSATION", "description": "Title, sharer, fixed date string, share link and the turns to render." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height." }
+  ]
+}

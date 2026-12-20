@@ -1,0 +1,53 @@
+{
+  "name": "thread-list",
+  "title": "Thread List",
+  "description": "A chat history sidebar with search, pins, rename and undo",
+  "lead": "A drop-in chat history sidebar. Search filters as you type, pinned chats sit on top of date groups, every row can be renamed in place, pinned, shared or deleted with Undo, and the whole thing folds to an icon rail.",
+  "tier": "template",
+  "category": "Threads and setup",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/thread-list.tsx",
+    "src/components/templates/thread-list-row.tsx",
+    "src/components/templates/thread-list-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/avatar",
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/dropdown-menu",
+    "@poteto/sidebar",
+    "@poteto/toast"
+  ],
+  "inspiration": ["assistant-ui (concept): Thread list sidebar"],
+  "demos": [
+    {
+      "id": "thread-list-1",
+      "title": "History sidebar",
+      "description": "Search, open a row menu to rename, pin or delete, then undo the delete from the toast"
+    },
+    {
+      "id": "thread-list-2",
+      "title": "Icon rail",
+      "description": "The same list folded to a rail with New chat, Search and the account avatar"
+    }
+  ],
+  "props": [
+    { "name": "threads", "type": "ThreadSummary[]", "description": "Controlled list of chats. Pair with onThreadsChange." },
+    { "name": "defaultThreads", "type": "ThreadSummary[]", "default": "THREADS", "description": "Initial chats when the list is uncontrolled." },
+    { "name": "onThreadsChange", "type": "(threads: ThreadSummary[]) => void", "description": "Called after a rename, pin, delete or undo." },
+    { "name": "activeId", "type": "string | null", "description": "Controlled id of the highlighted chat. Pass null when no chat is open." },
+    { "name": "defaultActiveId", "type": "string | null", "default": "first thread", "description": "Highlighted chat on first render when uncontrolled." },
+    { "name": "onSelectThread", "type": "(thread: ThreadSummary) => void", "description": "Called when a row is clicked." },
+    { "name": "onNewChat", "type": "() => void", "description": "Called by the New chat button in the header and the rail." },
+    { "name": "collapsed", "type": "boolean", "description": "Controlled rail state." },
+    { "name": "defaultCollapsed", "type": "boolean", "default": "false", "description": "Starts folded to the icon rail." },
+    { "name": "onCollapsedChange", "type": "(collapsed: boolean) => void", "description": "Called when the rail folds or unfolds." },
+    { "name": "collapsible", "type": "boolean", "default": "true", "description": "Shows the collapse button. Turn off when the list sits in a sheet." },
+    { "name": "productName", "type": "string", "default": "\"Poteto\"", "description": "Name beside the mark in the header." },
+    { "name": "user", "type": "ThreadUser", "default": "THREAD_USER", "description": "Name, email, initials and plan shown in the footer." },
+    { "name": "toastContainer", "type": "HTMLElement | null", "description": "Renders the Undo and share toasts into this element instead of along the sidebar's bottom edge." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root, which fills its parent's height." }
+  ]
+}

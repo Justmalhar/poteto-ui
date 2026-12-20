@@ -1,0 +1,55 @@
+{
+  "name": "sidebar-chat",
+  "title": "Sidebar Chat",
+  "description": "A full chat app with history, model picker and streaming replies",
+  "lead": "A complete chat app in the shape people already know. Pick a chat from the sidebar to load it, start a new one from suggestions, and the first message files it under Today. In a narrow column the sidebar moves into a sheet.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/sidebar-chat.tsx",
+    "src/components/templates/chat-composer.tsx",
+    "src/components/templates/chat-turns.tsx",
+    "src/components/templates/use-scripted-chat.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/thread-list",
+    "@poteto/button",
+    "@poteto/sheet",
+    "@poteto/composer",
+    "@poteto/composer-panel",
+    "@poteto/empty-state",
+    "@poteto/model-picker",
+    "@poteto/thread",
+    "@poteto/agent-thinking",
+    "@poteto/attachments",
+    "@poteto/branch-switcher",
+    "@poteto/inline-citation",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/stopped-run",
+    "@poteto/streaming-text"
+  ],
+  "inspiration": ["assistant-ui (concept): Thread list sidebar", "assistant-ui (concept): Mobile composer"],
+  "demos": [
+    {
+      "id": "sidebar-chat-1",
+      "title": "Chat app",
+      "description": "Open a past chat, start a new one, and watch your first message land at the top of Today"
+    },
+    {
+      "id": "sidebar-chat-2",
+      "title": "Phone width",
+      "description": "In a phone column the history opens as a sheet from the header button"
+    }
+  ],
+  "props": [
+    { "name": "defaultThreads", "type": "ThreadSummary[]", "default": "THREADS", "description": "Chats in the sidebar on first render. Each prompt picks the scripted conversation it loads." },
+    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model selected in the header picker on first render." },
+    { "name": "greeting", "type": "ReactNode", "default": "\"What's on your mind?\"", "description": "Large line on the new chat screen." },
+    { "name": "suggestions", "type": "Suggestion[]", "default": "SUGGESTIONS", "description": "Chips on the new chat screen. Picking one sends it." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height." }
+  ]
+}
