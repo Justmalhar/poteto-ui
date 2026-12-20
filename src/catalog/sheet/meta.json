@@ -54,6 +54,11 @@
       "type": "boolean",
       "default": "true",
       "description": "On SheetContent. Draws the ghost close circle in the top right."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "description": "SheetContent only. Portals into this element so the sheet covers it instead of the viewport, as a template inside a page does. The element must be relative."
     }
   ]
 }

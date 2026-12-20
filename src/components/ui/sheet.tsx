@@ -41,14 +41,18 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  container,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
+  /** Portal into this element instead of the body; the sheet then covers that element (which must be `relative`), not the viewport. */
+  container?: SheetPrimitive.Portal.Props["container"]
 }) {
+  const contained = container !== undefined
   return (
-    <SheetPortal>
-      <SheetOverlay />
+    <SheetPortal container={container}>
+      <SheetOverlay className={cn(contained && "absolute")} />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={side}
@@ -61,6 +65,7 @@ function SheetContent({
             "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:max-h-[calc(100dvh-1rem)] data-[side=top]:data-starting-style:-translate-y-[calc(100%+1rem)] data-[side=top]:data-ending-style:-translate-y-[calc(100%+1rem)]",
             "motion-reduce:data-starting-style:translate-x-0 motion-reduce:data-starting-style:translate-y-0 motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:translate-x-0 motion-reduce:data-ending-style:translate-y-0 motion-reduce:data-ending-style:opacity-0",
           ],
+          contained && "absolute data-[side=bottom]:max-h-[calc(100%-1rem)] data-[side=top]:max-h-[calc(100%-1rem)]",
           className
         )}
         {...props}

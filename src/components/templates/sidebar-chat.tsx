@@ -44,6 +44,7 @@ function SidebarChat({
   const [model, setModel] = React.useState(defaultModel)
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [toastSlot, setToastSlot] = React.useState<HTMLDivElement | null>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const chat = useScriptedChat({ model: modelName(model) })
   // Each thread keeps its turns while you visit others, so coming back shows where you left off.
   const saved = React.useRef(new Map<string, ChatTurn[]>())
@@ -112,7 +113,7 @@ function SidebarChat({
   )
 
   return (
-    <div data-slot="sidebar-chat" className={cn("@container flex h-full min-h-0 w-full overflow-hidden bg-background", className)} {...props}>
+    <div ref={rootRef} data-slot="sidebar-chat" className={cn("@container relative flex h-full min-h-0 w-full overflow-hidden bg-background", className)} {...props}>
       <div className="hidden h-full @min-[720px]:flex">{list(true)}</div>
       <main className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex h-12 shrink-0 items-center gap-1 px-2 @min-[720px]:px-3">
@@ -156,6 +157,7 @@ function SidebarChat({
       </main>
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent
+          container={rootRef}
           side="left"
           showCloseButton={false}
           className="gap-0 overflow-hidden bg-sidebar p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]"

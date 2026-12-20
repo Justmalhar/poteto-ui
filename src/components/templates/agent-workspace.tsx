@@ -183,7 +183,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
         ref={rootRef}
         data-slot="agent-workspace"
         data-layout={layout}
-        className={cn("h-full min-h-0 w-full overflow-hidden bg-background", className)}
+        className={cn("relative h-full min-h-0 w-full overflow-hidden bg-background", className)}
         {...props}
       >
         {layout === "full" ? (
@@ -215,7 +215,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
         )}
         {layout !== "full" && (
           <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
-            <SheetContent side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-sidebar p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
+            <SheetContent container={rootRef} side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-sidebar p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
               <SheetHeader className="sr-only">
                 <SheetTitle>Chat history</SheetTitle>
                 <SheetDescription>Search past chats or start a new one.</SheetDescription>
