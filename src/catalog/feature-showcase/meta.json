@@ -1,0 +1,24 @@
+{
+  "name": "feature-showcase",
+  "title": "Feature Showcase",
+  "description": "Alternating rows of copy beside a live product vignette",
+  "lead": "Each row pairs a headline, a sentence and checked points with a working vignette: a reasoning block, a tool approval or a stock card. The tabs variant puts the same rows behind one segmented switch.",
+  "tier": "section",
+  "category": "Features",
+  "release": "v0.2",
+  "files": ["src/components/sections/feature-showcase.tsx", "src/components/sections/feature-showcase-vignettes.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["Apple product pages", "Linear feature rows"],
+  "demos": [
+    { "id": "feature-showcase-1", "title": "Alternating rows", "description": "Reasoning, approval and stock card rows, swapping sides as you read down" },
+    { "id": "feature-showcase-2", "title": "Tabbed vignettes", "description": "A segmented switch that swaps the copy and the live vignette together" },
+    { "id": "feature-showcase-3", "title": "Single row", "description": "One feature with its tool approval, for a focused page section" }
+  ],
+  "props": [
+    { "name": "items", "type": "ShowcaseItem[]", "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab. Defaults to SHOWCASE_ITEMS." },
+    { "name": "variant", "type": "\"rows\" | \"tabs\"", "default": "\"rows\"", "description": "Rows stack every item and alternate sides; tabs show one at a time." },
+    { "name": "eyebrow", "type": "ReactNode", "description": "The quiet line above the section headline. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." }
+  ]
+}

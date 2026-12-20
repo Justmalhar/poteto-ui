@@ -1,0 +1,23 @@
+{
+  "name": "logo-cloud",
+  "title": "Logo Cloud",
+  "description": "Customer wordmarks set in type, in a row, a grid or a carousel",
+  "lead": "Customer names drawn as typographic wordmarks in a muted ink, so the page never ships a third party logo file. The carousel swaps four slots a beat apart, pauses on hover and starts paused for reduced motion.",
+  "tier": "section",
+  "category": "Social proof",
+  "release": "v0.2",
+  "files": ["src/components/sections/logo-cloud.tsx", "src/components/sections/logo-cloud-carousel.tsx", "src/components/sections/logo-cloud-wordmark.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["shadcn blocks logos", "Vercel customer strip"],
+  "demos": [
+    { "id": "logo-cloud-1", "title": "Static row", "description": "Eight wordmarks wrapping in a centred row under one quiet line" },
+    { "id": "logo-cloud-2", "title": "Tile grid", "description": "Each wordmark on its own white tile on the stage" },
+    { "id": "logo-cloud-3", "title": "Rotating slots", "description": "Twelve marks cycling through four slots, with pause and set controls" }
+  ],
+  "props": [
+    { "name": "items", "type": "{ name: string; style?: WordmarkStyle; glyph?: WordmarkGlyph }[]", "description": "The customers. Style picks the type treatment (display, mono, serif, caps or rounded) and glyph adds a small mark. Defaults to twelve fictional WORDMARKS." },
+    { "name": "variant", "type": "\"row\" | \"grid\" | \"carousel\"", "default": "\"row\"", "description": "Row wraps on the background, grid puts tiles on the stage, carousel rotates four slots." },
+    { "name": "title", "type": "ReactNode", "description": "The quiet line above the marks, rendered as an h2." },
+    { "name": "interval", "type": "number", "default": "3200", "description": "Milliseconds between sets in the carousel." }
+  ]
+}

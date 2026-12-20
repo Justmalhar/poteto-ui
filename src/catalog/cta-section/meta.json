@@ -1,0 +1,27 @@
+{
+  "name": "cta-section",
+  "title": "CTA Section",
+  "description": "A large closing headline with one primary and one quiet action",
+  "lead": "The section a page ends on: a display headline, one sentence and a pair of actions, with an optional install command you can copy. Set it on the page, on a white slab on the stage or on an ink slab.",
+  "tier": "section",
+  "category": "CTA and footer",
+  "release": "v0.2",
+  "files": ["src/components/sections/cta-section.tsx", "src/components/sections/cta-section-command.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["shadcn blocks CTA", "Vercel closing sections"],
+  "demos": [
+    { "id": "cta-section-1", "title": "Closing headline", "description": "A large centred headline with a pill and a chevron link on the page" },
+    { "id": "cta-section-2", "title": "Stage slab", "description": "The same copy on a white slab with a faint dot field, set on the stage" },
+    { "id": "cta-section-3", "title": "Install command", "description": "A developer close with a copyable install line under the actions" },
+    { "id": "cta-section-4", "title": "Ink slab", "description": "An inverted slab that keeps its contrast in light and dark mode" }
+  ],
+  "props": [
+    { "name": "title", "type": "ReactNode", "description": "The closing headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." },
+    { "name": "primaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "description": "The ink pill. Pass null to hide it." },
+    { "name": "secondaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "description": "The chevron link. Pass null to hide it." },
+    { "name": "install", "type": "string | null", "default": "null", "description": "A command shown in a pill with a copy button." },
+    { "name": "note", "type": "ReactNode", "description": "A small line at the bottom, such as trial terms." },
+    { "name": "variant", "type": "\"plain\" | \"slab\" | \"ink\"", "default": "\"plain\"", "description": "Plain sits on the background, slab puts a white card on the stage, ink inverts that card." }
+  ]
+}

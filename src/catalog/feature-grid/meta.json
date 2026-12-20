@@ -1,0 +1,26 @@
+{
+  "name": "feature-grid",
+  "title": "Feature Grid",
+  "description": "Icon, title and one line per feature, in a grid that reflows",
+  "lead": "Features in three or four columns that step down to two and then one as the container narrows. Show them plain on the page, as white cards on the stage, or around one large tile holding a live component.",
+  "tier": "section",
+  "category": "Features",
+  "release": "v0.2",
+  "files": ["src/components/sections/feature-grid.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["shadcn blocks features", "Linear feature grids"],
+  "demos": [
+    { "id": "feature-grid-1", "title": "Plain grid", "description": "Six features in three columns straight on the page" },
+    { "id": "feature-grid-2", "title": "Cards on stage", "description": "Eight white cards on the stage in up to four columns" },
+    { "id": "feature-grid-3", "title": "Spotlight tile", "description": "A large tile with live memory chips beside five smaller cards" }
+  ],
+  "props": [
+    { "name": "items", "type": "{ icon: ReactNode; title: string; description: string }[]", "description": "The features, in reading order. Defaults to the first six of FEATURES." },
+    { "name": "variant", "type": "\"plain\" | \"cards\" | \"spotlight\"", "default": "\"plain\"", "description": "Plain sits on the background, cards and spotlight put white slabs on the stage." },
+    { "name": "columns", "type": "3 | 4", "default": "3", "description": "Columns at full width. Spotlight always uses three." },
+    { "name": "featured", "type": "{ icon: ReactNode; title: string; description: string; media: ReactNode }", "description": "The large tile in the spotlight variant, spanning two columns and two rows." },
+    { "name": "eyebrow", "type": "ReactNode", "description": "The quiet line above the headline." },
+    { "name": "title", "type": "ReactNode", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." }
+  ]
+}
