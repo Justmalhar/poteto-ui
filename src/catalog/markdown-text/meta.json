@@ -1,21 +1,45 @@
 {
   "name": "markdown-text",
   "title": "Markdown text",
-  "description": "Assistant markdown rendered in prose type, safe to feed mid-stream.",
-  "lead": "A small renderer for the markdown models actually write: headings, lists, emphasis, inline code, links, tables, quotes and fenced code. It reparses on every chunk, so an unclosed code fence shows up as an open code block instead of raw backticks.",
+  "description": "Renders assistant markdown cleanly, even halfway through a stream",
+  "lead": "A small renderer for the markdown models actually write, from lists and tables to fenced code. It reparses every chunk, so an unclosed fence shows as an open code block, never raw backticks.",
   "tier": "ai",
   "category": "Renderers",
   "release": "v0.1",
-  "files": ["src/components/ai/markdown-text.tsx"],
+  "files": [
+    "src/components/ai/markdown-text.tsx"
+  ],
   "dependencies": [],
-  "registryDependencies": ["@poteto/code-block", "@poteto/streaming-text"],
-  "inspiration": ["assistant-ui Markdown text"],
+  "registryDependencies": [
+    "@poteto/code-block",
+    "@poteto/streaming-text"
+  ],
+  "inspiration": [
+    "assistant-ui Markdown text"
+  ],
   "demos": [
-    { "id": "markdown-text-1", "title": "Streaming markdown", "description": "A heading, a bulleted list with inline code and a tsx code block streaming in; the code block opens before its closing fence arrives." },
-    { "id": "markdown-text-2", "title": "Tables, quotes and links", "description": "A pricing table with centered and right-aligned columns, a numbered list, an indented quote with no border, a blue link and struck-through text." }
+    {
+      "id": "markdown-text-1",
+      "title": "Streaming markdown",
+      "description": "A heading, a list and a code block stream in; the block opens before its closing fence arrives"
+    },
+    {
+      "id": "markdown-text-2",
+      "title": "Tables, quotes and links",
+      "description": "An aligned pricing table, a numbered list, a quote, a link and struck-through text"
+    }
   ],
   "props": [
-    { "name": "text", "type": "string", "description": "Markdown received so far." },
-    { "name": "streaming", "type": "boolean", "default": "false", "description": "Shows the caret after the last block and sets aria-busy." }
+    {
+      "name": "text",
+      "type": "string",
+      "description": "Markdown received so far."
+    },
+    {
+      "name": "streaming",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the caret after the last block and sets aria-busy."
+    }
   ]
 }

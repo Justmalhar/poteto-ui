@@ -63,7 +63,7 @@ function EditMessage({
         className="min-h-12 resize-none rounded-md border-0 bg-card px-3 py-2 text-prose font-normal shadow-ring focus-visible:shadow-focus focus-visible:ring-0 md:text-prose dark:bg-card"
       />
       <div className="flex flex-wrap items-center gap-2 pl-1">
-        <p id={noteId} className="flex min-w-0 flex-1 items-center gap-1.5 text-caption font-medium text-muted-foreground">
+        <p id={noteId} className="flex min-w-0 flex-[1_1_14rem] items-center gap-1.5 text-caption font-medium text-muted-foreground">
           <GitBranchIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
           <span>{note}</span>
         </p>

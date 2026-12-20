@@ -39,7 +39,7 @@ function EmptyState({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduce ? 0.16 : 0.42, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h2 className="font-display text-[32px] leading-9 font-semibold tracking-[-0.012em] text-balance text-foreground @lg:text-display">
+        <h2 className="font-display text-[32px]/9 font-semibold tracking-[-0.012em] text-balance text-foreground @lg:text-display">
           {greeting}
         </h2>
         {description && <p className="text-prose text-balance text-muted-foreground">{description}</p>}

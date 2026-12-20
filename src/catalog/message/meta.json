@@ -1,23 +1,59 @@
 {
   "name": "message",
   "title": "Message",
-  "description": "A wash bubble for the user and bubble-free prose for the assistant.",
-  "lead": "One turn of a conversation. The user speaks in a right-aligned wash bubble that lands with a small pop; the assistant writes straight onto the page at full column width. An optional 24px avatar sits beside the assistant on wide screens only.",
+  "description": "One turn of the conversation, from the user or the assistant",
+  "lead": "The user speaks in a right-aligned bubble that lands with a small pop. The assistant writes straight onto the page at full width, with an optional avatar on wide screens.",
   "tier": "ai",
   "category": "Messages",
   "release": "v0.1",
-  "files": ["src/components/ai/message.tsx", "src/components/ui/message.tsx", "src/components/ui/bubble.tsx"],
-  "dependencies": ["motion", "@base-ui/react", "class-variance-authority"],
+  "files": [
+    "src/components/ai/message.tsx",
+    "src/components/ui/message.tsx",
+    "src/components/ui/bubble.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
   "registryDependencies": [],
-  "inspiration": ["boardui:application/agent-chat", "assistant-ui Message"],
+  "inspiration": [
+    "boardui:application/agent-chat",
+    "assistant-ui Message"
+  ],
   "demos": [
-    { "id": "message-1", "title": "Conversation", "description": "A user question in a wash bubble and an assistant answer streaming beside a small sparkles avatar, looping." },
-    { "id": "message-2", "title": "Multi-line bubble", "description": "A user bubble that keeps its line breaks and a quoted sentence, an assistant reply with no avatar, and a Replay pill that lands the bubble again." }
+    {
+      "id": "message-1",
+      "title": "A conversation",
+      "description": "A question in a bubble and an answer streaming in beside a small avatar, on a loop"
+    },
+    {
+      "id": "message-2",
+      "title": "Multi-line bubble",
+      "description": "A bubble keeps its line breaks, the reply has no avatar, and Replay lands it again"
+    }
   ],
   "props": [
-    { "name": "role", "type": "\"user\" | \"assistant\"", "description": "User renders a right-aligned wash bubble; assistant renders plain prose." },
-    { "name": "avatar", "type": "ReactNode", "description": "Assistant only. A 24px mark at the top left, hidden below the sm breakpoint." },
-    { "name": "footer", "type": "ReactNode", "description": "A row under the content, usually message actions or a branch switcher." },
-    { "name": "animate", "type": "boolean", "default": "true", "description": "Lands the user bubble with an 8px rise over 260ms." }
+    {
+      "name": "role",
+      "type": "\"user\" | \"assistant\"",
+      "description": "User renders a right-aligned wash bubble; assistant renders plain prose."
+    },
+    {
+      "name": "avatar",
+      "type": "ReactNode",
+      "description": "Assistant only. A 24px mark at the top left, hidden below the sm breakpoint."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "description": "A row under the content, usually message actions or a branch switcher."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "default": "true",
+      "description": "Lands the user bubble with an 8px rise over 260ms."
+    }
   ]
 }

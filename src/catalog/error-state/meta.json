@@ -1,24 +1,60 @@
 {
   "name": "error-state",
   "title": "Error state",
-  "description": "An inline card with a red circle-x, one line of reason and a Retry pill.",
-  "lead": "What a failed turn leaves behind. A hairline card sits where the reply would have been, with a solid destructive icon, a plain reason and a 28px wash Retry pill. Rate limits count down in tabular numerals before Retry unlocks, and the card is never filled red.",
+  "description": "Explains why a reply failed and offers a way to try again",
+  "lead": "Sits where the reply would have been, with a plain reason and a Retry pill. Rate limits count down before Retry unlocks, and the card is never filled red.",
   "tier": "ai",
   "category": "Messages",
   "release": "v0.1",
-  "files": ["src/components/ai/error-state.tsx"],
-  "dependencies": ["lucide-react"],
+  "files": [
+    "src/components/ai/error-state.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [],
-  "inspiration": ["assistant-ui Error state"],
+  "inspiration": [
+    "assistant-ui Error state"
+  ],
   "demos": [
-    { "id": "error-state-1", "title": "Retry a dropped reply", "description": "A dropped connection card under a billing question; Retry spins for a moment, then the answer streams in, and the error returns to loop." },
-    { "id": "error-state-2", "title": "Rate limit and no retry", "description": "A rate limit card counting down Retry in 15s until the pill unlocks, above an unsupported file card with no action." }
+    {
+      "id": "error-state-1",
+      "title": "Retry a dropped reply",
+      "description": "A dropped connection under a question; Retry spins briefly, then the answer streams in"
+    },
+    {
+      "id": "error-state-2",
+      "title": "Rate limit, no action",
+      "description": "A countdown unlocks Retry after a rate limit, above an unsupported file with nothing to retry"
+    }
   ],
   "props": [
-    { "name": "reason", "type": "ReactNode", "description": "One plain sentence saying what went wrong." },
-    { "name": "onRetry", "type": "() => void", "description": "Shows the Retry pill when set." },
-    { "name": "retryAfter", "type": "number", "description": "Seconds to wait. Retry stays disabled and counts down until zero." },
-    { "name": "retrying", "type": "boolean", "default": "false", "description": "Swaps the pill label for a spinner while the retry runs." },
-    { "name": "retryLabel", "type": "string", "default": "\"Retry\"", "description": "Label of the pill." }
+    {
+      "name": "reason",
+      "type": "ReactNode",
+      "description": "One plain sentence saying what went wrong."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Shows the Retry pill when set."
+    },
+    {
+      "name": "retryAfter",
+      "type": "number",
+      "description": "Seconds to wait. Retry stays disabled and counts down until zero."
+    },
+    {
+      "name": "retrying",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swaps the pill label for a spinner while the retry runs."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "default": "\"Retry\"",
+      "description": "Label of the pill."
+    }
   ]
 }

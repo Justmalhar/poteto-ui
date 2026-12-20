@@ -1,24 +1,64 @@
 {
   "name": "message-actions",
   "title": "Message actions",
-  "description": "Copy, regenerate, like and dislike in a quiet row of 28px ghost icons.",
-  "lead": "The row under an assistant reply. It fades in when the turn is hovered or focused and stays visible on touch screens. Copy turns into a check for 1.6 seconds, and a like lands with a small ink burst.",
+  "description": "Copy, regenerate and rate a reply from a quiet row under it",
+  "lead": "The row under an assistant reply, revealed on hover or focus and always visible on touch. Copy confirms with a check, and a like lands with a small burst.",
   "tier": "ai",
   "category": "Messages",
   "release": "v0.1",
-  "files": ["src/components/ai/message-actions.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/message"],
-  "inspiration": ["bencho:like", "boardui:application/agent-chat"],
+  "files": [
+    "src/components/ai/message-actions.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/message"
+  ],
+  "inspiration": [
+    "bencho:like",
+    "boardui:application/agent-chat"
+  ],
   "demos": [
-    { "id": "message-actions-1", "title": "Under a reply", "description": "Hover the assistant answer to reveal the row; Regenerate streams the answer again and Copy swaps to a green check." },
-    { "id": "message-actions-2", "title": "Feedback states", "description": "Three always-visible rows: no feedback, a filled thumbs up, and a filled thumbs down." }
+    {
+      "id": "message-actions-1",
+      "title": "Under a reply",
+      "description": "Hover the answer to reveal the row; Regenerate streams it again and Copy confirms with a check"
+    },
+    {
+      "id": "message-actions-2",
+      "title": "Feedback states",
+      "description": "Three rows showing no feedback, a like and a dislike"
+    }
   ],
   "props": [
-    { "name": "content", "type": "string", "description": "Text written to the clipboard. Omit to hide Copy." },
-    { "name": "onRegenerate", "type": "() => void", "description": "Shows the Regenerate button when set." },
-    { "name": "defaultFeedback", "type": "\"like\" | \"dislike\" | null", "default": "null", "description": "Initial vote. Pressing the active vote clears it." },
-    { "name": "onFeedback", "type": "(feedback) => void", "description": "Called with the new vote, or null when cleared." },
-    { "name": "reveal", "type": "\"hover\" | \"always\"", "default": "\"hover\"", "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it." }
+    {
+      "name": "content",
+      "type": "string",
+      "description": "Text written to the clipboard. Omit to hide Copy."
+    },
+    {
+      "name": "onRegenerate",
+      "type": "() => void",
+      "description": "Shows the Regenerate button when set."
+    },
+    {
+      "name": "defaultFeedback",
+      "type": "\"like\" | \"dislike\" | null",
+      "default": "null",
+      "description": "Initial vote. Pressing the active vote clears it."
+    },
+    {
+      "name": "onFeedback",
+      "type": "(feedback) => void",
+      "description": "Called with the new vote, or null when cleared."
+    },
+    {
+      "name": "reveal",
+      "type": "\"hover\" | \"always\"",
+      "default": "\"hover\"",
+      "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it."
+    }
   ]
 }

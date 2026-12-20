@@ -30,6 +30,8 @@ const DEFAULT_KINDS: ContextKind[] = [
 
 const MONO = [100, 76, 54, 36, 22]
 const SQUEEZE = [0.33, 0, 0.2, 1] as const
+const GROW = [0.34, 1.2, 0.64, 1] as const
+const DRAIN = [0.55, 0, 0.75, 0.4] as const
 const COLS = 20
 const ROWS = 10
 const RIPPLE = 220
@@ -226,16 +228,36 @@ function ContextMeter({
           className="grid grid-flow-col justify-center gap-[3px]"
           style={{ gridTemplateRows: `repeat(${ROWS}, 11px)`, gridTemplateColumns: `repeat(${COLS}, 11px)` }}
         >
-          {(compacted ? owners.after : owners.before).map((o, i) => (
-            // ponytail: dots cross-fade their color along the ripple; bencho's grow-over swap needs keyframes in globals.css.
-            <i
-              key={i}
-              data-dim={(hot !== null && (o === null || kinds[o].id !== hot)) || undefined}
-              onPointerEnter={() => setHot(o === null ? null : kinds[o].id)}
-              className="block rounded-dot transition-[background-color,opacity] duration-[260ms,220ms] motion-reduce:duration-[1ms,160ms] motion-reduce:delay-0! data-dim:opacity-[0.22]"
-              style={{ background: color(o), transitionDelay: moved && owners.delay[i] ? `${owners.delay[i]}ms, 0ms` : undefined }}
-            />
-          ))}
+          {(compacted ? owners.after : owners.before).map((o, i) => {
+            // A dot that changes kind never blends two colors: the new one grows over the old, or the old drains away.
+            const was = (compacted ? owners.before : owners.after)[i]
+            const swap = moved && !reduce && was !== o
+            const fill = o !== null
+            return (
+              <i
+                key={i}
+                data-dim={(hot !== null && (o === null || kinds[o].id !== hot)) || undefined}
+                onPointerEnter={() => setHot(o === null ? null : kinds[o].id)}
+                className="relative block rounded-dot transition-opacity duration-[220ms] motion-reduce:duration-[160ms] data-dim:opacity-[0.22]"
+                style={{ background: color(swap && fill ? was : o) }}
+              >
+                {swap && (
+                  <motion.i
+                    key={compacted ? "a" : "b"}
+                    className="absolute inset-0 block rounded-[inherit]"
+                    style={{ background: color(fill ? o : was) }}
+                    initial={{ scale: fill ? 0 : 1 }}
+                    animate={{ scale: fill ? 1 : 0 }}
+                    transition={{
+                      duration: fill ? 0.34 : 0.24,
+                      ease: fill ? GROW : DRAIN,
+                      delay: owners.delay[i] / 1000,
+                    }}
+                  />
+                )}
+              </i>
+            )
+          })}
         </div>
       )}
 
@@ -288,7 +310,7 @@ function ContextRing({ used, window: total = 200, size = 16, className }: Contex
         }
       >
         <svg viewBox="0 0 16 16" width={size} height={size} className="-rotate-90" aria-hidden>
-          <circle cx="8" cy="8" r={r} fill="none" strokeWidth="2" className="stroke-track" />
+          <circle cx="8" cy="8" r={r} fill="none" strokeWidth="2" className="stroke-rule" />
           <circle
             cx="8"
             cy="8"

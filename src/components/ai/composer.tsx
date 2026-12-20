@@ -60,8 +60,11 @@ function Composer({
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const [dragging, setDragging] = React.useState(false)
+  const [multiline, setMultiline] = React.useState(false)
+  const rowRef = React.useRef<HTMLDivElement>(null)
   const textareaRef = React.useRef<HTMLTextAreaElement>(null)
   const mirrorRef = React.useRef<HTMLDivElement>(null)
+  const probeRef = React.useRef<HTMLSpanElement>(null)
   const fileRef = React.useRef<HTMLInputElement>(null)
   const streaming = status === "streaming"
   const canSend = value.trim().length > 0 && !disabled
@@ -72,15 +75,36 @@ function Composer({
   }
 
   // Height comes from a hidden mirror so the textarea can transition between two real pixel values.
+  // Text (or the placeholder) that no longer fits beside the controls moves to a row of its own above them.
+  // The test measures against the inline width whichever layout is showing, so the layouts cannot flip back and forth.
   React.useLayoutEffect(() => {
+    const row = rowRef.current
     const textarea = textareaRef.current
     const mirror = mirrorRef.current
-    if (!textarea || !mirror) return
-    const max = LINE * maxRows + PAD_Y
-    const height = Math.min(Math.max(mirror.scrollHeight, LINE + PAD_Y), max)
-    textarea.style.height = `${height}px`
-    textarea.style.overflowY = mirror.scrollHeight > max ? "auto" : "hidden"
-  }, [value, maxRows])
+    const probe = probeRef.current
+    if (!row || !textarea || !mirror || !probe) return
+    let width = -1
+    const fit = () => {
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0
+      const controls = Array.from(row.children).filter(
+        (el): el is HTMLElement => el instanceof HTMLElement && el !== textarea.parentElement && el.offsetWidth > 0
+      )
+      const inline = row.clientWidth - controls.reduce((sum, el) => sum + el.offsetWidth + gap, 0)
+      setMultiline(value.includes("\n") || probe.offsetWidth > inline)
+      const max = LINE * maxRows + PAD_Y
+      const height = Math.min(Math.max(mirror.scrollHeight, LINE + PAD_Y), max)
+      textarea.style.height = `${height}px`
+      textarea.style.overflowY = mirror.scrollHeight > max ? "auto" : "hidden"
+    }
+    fit()
+    const observer = new ResizeObserver(() => {
+      if (row.clientWidth === width) return
+      width = row.clientWidth
+      fit()
+    })
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [value, placeholder, maxRows, multiline])
 
   const send = () => {
     if (streaming || !canSend) return
@@ -139,7 +163,11 @@ function Composer({
       {...props}
     >
       {attachments}
-      <div className="flex flex-wrap items-end gap-x-2.5 gap-y-1 @sm:flex-nowrap">
+      <div
+        ref={rowRef}
+        data-multiline={multiline || undefined}
+        className="group/row flex items-end gap-x-2.5 gap-y-1 data-multiline:flex-wrap"
+      >
         {onFiles && (
           <>
             <Button
@@ -166,7 +194,14 @@ function Composer({
             />
           </>
         )}
-        <div className="relative order-first min-w-0 basis-full @sm:order-none @sm:basis-0 @sm:flex-1">
+        <div className="relative min-w-0 flex-1 group-data-multiline/row:order-first group-data-multiline/row:basis-full">
+          <span
+            ref={probeRef}
+            aria-hidden
+            className="pointer-events-none invisible absolute top-0 left-0 w-max px-1.5 text-title whitespace-pre"
+          >
+            {value || placeholder}
+          </span>
           <div
             ref={mirrorRef}
             aria-hidden
@@ -192,7 +227,7 @@ function Composer({
           />
         </div>
         {(model || tools || onMic) && (
-          <div className="ms-auto flex shrink-0 items-center gap-1.5 @sm:ms-0">
+          <div className="flex shrink-0 items-center gap-1.5 group-data-multiline/row:ms-auto">
             {tools}
             {model}
             {onMic && (
@@ -213,7 +248,7 @@ function Composer({
         <ComposerAction
           state={streaming ? "stop" : canSend ? "send" : "empty"}
           onStop={onStop}
-          className={model || tools || onMic ? undefined : "ms-auto @sm:ms-0"}
+          className={model || tools || onMic ? undefined : "group-data-multiline/row:ms-auto"}
         />
       </div>
     </form>

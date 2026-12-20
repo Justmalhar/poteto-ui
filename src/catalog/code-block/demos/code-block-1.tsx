@@ -25,7 +25,7 @@ export default function CodeBlockStreaming() {
     return () => clearTimeout(timer)
   }, [length])
   return (
-    <div className="w-full max-w-lg">
+    <div className="w-full max-w-lg rounded-xl bg-card p-5">
       <CodeBlock code={CODE.slice(0, length)} language="typescript" filename="retry.ts" className="min-h-64" />
     </div>
   )

@@ -1,24 +1,63 @@
 {
   "name": "agent-thinking",
   "title": "Agent thinking",
-  "description": "An ink indicator, a shimmering status label and an elapsed timer.",
-  "lead": "The status line that sits above the composer while a response is being worked on. Four indicators share one anatomy: a 16px mark, a label with a slow shimmer, and a monospace timer that counts in tenths. With reduced motion the grid rests at 36% ink and the label stops shimmering, while the timer keeps counting.",
+  "description": "Tells people the assistant is working, and for how long",
+  "lead": "The status line above the composer while a reply is in progress, with an indicator, a shimmering label and a timer that counts in tenths. With reduced motion everything rests and only the timer keeps counting.",
   "tier": "ai",
   "category": "Reasoning",
   "release": "v0.1",
-  "files": ["src/components/ai/agent-thinking.tsx"],
-  "dependencies": ["motion"],
+  "files": [
+    "src/components/ai/agent-thinking.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
   "registryDependencies": [],
-  "inspiration": ["boardui:application/agent-thinking"],
+  "inspiration": [
+    "boardui:application/agent-thinking"
+  ],
   "demos": [
-    { "id": "agent-thinking-1", "title": "Variants", "description": "Wave, orbit, pulse and bars stacked, each with a shimmering label and a ticking 0.0s timer." },
-    { "id": "agent-thinking-2", "title": "Changing status", "description": "A wave line stepping through Thinking, Searching the codebase, Reading auth/session.ts and Writing the fix, above a muted pulse with no shimmer or timer." }
+    {
+      "id": "agent-thinking-1",
+      "title": "Four indicators",
+      "description": "Wave, orbit, pulse and bars, each with a shimmering label and a live timer"
+    },
+    {
+      "id": "agent-thinking-2",
+      "title": "Changing status",
+      "description": "The label steps from Thinking to Writing the fix as the agent moves, above a quiet muted line"
+    }
   ],
   "props": [
-    { "name": "variant", "type": "\"wave\" | \"orbit\" | \"pulse\" | \"bars\"", "default": "\"wave\"", "description": "Wave sweeps a diagonal band across a 3 by 3 grid; orbit circles it; pulse breathes one dot; bars is a tiny waveform." },
-    { "name": "label", "type": "string", "default": "\"Thinking\"", "description": "What the agent is doing right now." },
-    { "name": "showTimer", "type": "boolean", "default": "true", "description": "Elapsed seconds since mount in tabular numerals." },
-    { "name": "shimmer", "type": "boolean", "default": "true", "description": "Sweeps a highlight across the label every 3.4s." },
-    { "name": "tone", "type": "\"ink\" | \"muted\"", "default": "\"ink\"", "description": "Ink for the active step, muted for a quieter waiting state." }
+    {
+      "name": "variant",
+      "type": "\"wave\" | \"orbit\" | \"pulse\" | \"bars\"",
+      "default": "\"wave\"",
+      "description": "Wave sweeps a diagonal band across a 3 by 3 grid; orbit circles it; pulse breathes one dot; bars is a tiny waveform."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Thinking\"",
+      "description": "What the agent is doing right now."
+    },
+    {
+      "name": "showTimer",
+      "type": "boolean",
+      "default": "true",
+      "description": "Elapsed seconds since mount in tabular numerals."
+    },
+    {
+      "name": "shimmer",
+      "type": "boolean",
+      "default": "true",
+      "description": "Sweeps a highlight across the label every 3.4s."
+    },
+    {
+      "name": "tone",
+      "type": "\"ink\" | \"muted\"",
+      "default": "\"ink\"",
+      "description": "Ink for the active step, muted for a quieter waiting state."
+    }
   ]
 }

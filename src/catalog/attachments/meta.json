@@ -1,22 +1,55 @@
 {
   "name": "attachments",
   "title": "Attachments",
-  "description": "File tiles and image thumbnails that land one by one with an upload ring.",
-  "lead": "The files waiting to go out with a message. Each tile lands 60ms after the one before it, carries a 16px ring while it uploads and lets the ring vanish once the file is in. A small glass remove button sits on the corner on hover and stays visible on touch.",
+  "description": "Shows the files going out with a message while they upload",
+  "lead": "File tiles and image thumbnails that land one after another above the composer. Each carries a ring while it uploads, and a remove button appears on hover and stays on touch screens.",
   "tier": "ai",
   "category": "Composer",
   "release": "v0.1",
-  "files": ["src/components/ai/attachments.tsx", "src/components/ui/attachment.tsx"],
-  "dependencies": ["motion", "lucide-react", "@base-ui/react", "class-variance-authority"],
-  "registryDependencies": ["@poteto/button"],
-  "inspiration": ["boardui (concept): Composer Attachments", "shadcn attachment"],
+  "files": [
+    "src/components/ai/attachments.tsx",
+    "src/components/ui/attachment.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "boardui (concept): Composer Attachments",
+    "shadcn attachment"
+  ],
   "demos": [
-    { "id": "attachments-1", "title": "Files and images", "description": "Two 56px gradient thumbnails and three 52px file tiles with type glyphs, sizes and a remove button on hover." },
-    { "id": "attachments-2", "title": "Uploading", "description": "Three files landing in a 60ms stagger, each upload ring filling at its own pace and vanishing when done; Upload again replays it." },
-    { "id": "attachments-3", "title": "Failed upload", "description": "A finished Word file next to a PDF tile with a destructive ring and Upload failed in place of its size." }
+    {
+      "id": "attachments-1",
+      "title": "Files and images",
+      "description": "Two image thumbnails and three file tiles with type glyphs and sizes; hover a tile to remove it"
+    },
+    {
+      "id": "attachments-2",
+      "title": "Upload in progress",
+      "description": "Three files land in a stagger and each ring fills at its own pace; Upload again replays it"
+    },
+    {
+      "id": "attachments-3",
+      "title": "Failed upload",
+      "description": "A finished document beside a PDF that failed, marked in red with the reason in place of its size"
+    }
   ],
   "props": [
-    { "name": "items", "type": "ComposerAttachment[]", "description": "id, name, size, type, src for images, progress from 0 to 1 while uploading, and error." },
-    { "name": "onRemove", "type": "(id: string) => void", "description": "Shows the remove button on every tile." }
+    {
+      "name": "items",
+      "type": "ComposerAttachment[]",
+      "description": "id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+    },
+    {
+      "name": "onRemove",
+      "type": "(id: string) => void",
+      "description": "Shows the remove button on every tile."
+    }
   ]
 }

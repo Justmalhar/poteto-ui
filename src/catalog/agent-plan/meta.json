@@ -1,22 +1,57 @@
 {
   "name": "agent-plan",
   "title": "Agent plan",
-  "description": "A live step list with a glyph and a timer per step under a Step 3 of 7 bar.",
-  "lead": "The plan a running agent is working through, one 32px row per step. Each row carries a glyph that moves from an empty circle to a spinner to a green check, or a red x when it fails, and its elapsed time in mono. The active label shimmers, and a 4px bar under Step 3 of 7 fills as steps finish.",
+  "description": "Shows each step of a running agent as it starts, finishes or fails",
+  "lead": "The plan a running agent is working through, one row per step with a status glyph and its elapsed time. The active step shimmers, and the bar under Step 3 of 7 fills as steps finish.",
   "tier": "ai",
   "category": "Agents",
   "release": "v0.1",
-  "files": ["src/components/ai/agent-plan.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/progress", "@poteto/spinner", "@poteto/tool-call"],
-  "inspiration": ["boardui (concept): Agent Progress", "bencho:checklist", "bencho:step-player"],
+  "files": [
+    "src/components/ai/agent-plan.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/progress",
+    "@poteto/spinner",
+    "@poteto/tool-call"
+  ],
+  "inspiration": [
+    "boardui (concept): Agent Progress",
+    "bencho:checklist",
+    "bencho:step-player"
+  ],
   "demos": [
-    { "id": "agent-plan-1", "title": "Live run", "description": "Seven steps tick through one at a time: the active label shimmers beside a spinner and a counting timer, finished rows settle to grey with a green check, and the header climbs from Step 1 of 7 to 7 of 7 done. A Replay pill restarts it." },
-    { "id": "agent-plan-2", "title": "A step failed", "description": "A migration plan stopped at Step 4 of 6: three checks, a red x on the production import at 63.4s, two empty circles, and the explanation below." }
+    {
+      "id": "agent-plan-1",
+      "title": "Live run",
+      "description": "Seven steps tick through one by one while the header counts up; Replay starts it again"
+    },
+    {
+      "id": "agent-plan-2",
+      "title": "A step failed",
+      "description": "A migration stops at step four with a red x, leaving the later steps untouched"
+    }
   ],
   "props": [
-    { "name": "steps", "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]", "description": "The plan in order. Elapsed is in seconds and hidden while pending." },
-    { "name": "title", "type": "ReactNode", "default": "\"Plan\"", "description": "Heading at the top left." },
-    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring." }
+    {
+      "name": "steps",
+      "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
+      "description": "The plan in order. Elapsed is in seconds and hidden while pending."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "\"Plan\"",
+      "description": "Heading at the top left."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the 1px ring."
+    }
   ]
 }

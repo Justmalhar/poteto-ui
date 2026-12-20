@@ -93,7 +93,7 @@ function ModelPicker({
         side={side}
         align={align}
         sideOffset={8}
-        className="w-64 gap-0 rounded-lg bg-popover p-1.5 shadow-float ring-0"
+        className="w-72 max-w-[calc(100vw-2rem)] gap-0 rounded-lg bg-popover p-1.5 shadow-float ring-0"
       >
         <div role="radiogroup" aria-label="Model" className="flex flex-col gap-0.5">
           {models.map((model) => {

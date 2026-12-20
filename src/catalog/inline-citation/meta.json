@@ -1,22 +1,52 @@
 {
   "name": "inline-citation",
   "title": "Inline Citation",
-  "description": "An 18px numbered pill inside a sentence that opens its source on hover or focus.",
-  "lead": "A citation index set inline with the answer, in tabular numerals on a wash pill so a run of them never shifts the line. Hovering or focusing it opens a floating card with the site, the page title and a short excerpt. It is a real link, so a click opens the source.",
+  "description": "Credits a source right in the sentence, one hover from the page",
+  "lead": "A numbered pill inside the answer that never shifts the line. Hover or focus it to preview the site, title and excerpt, or press it to open the source.",
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.1",
-  "files": ["src/components/ai/inline-citation.tsx"],
-  "dependencies": ["@base-ui/react"],
-  "registryDependencies": ["@poteto/sources"],
-  "inspiration": ["assistant-ui Inline citation", "Perplexity answer citations"],
+  "files": [
+    "src/components/ai/inline-citation.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@poteto/sources"
+  ],
+  "inspiration": [
+    "assistant-ui Inline citation",
+    "Perplexity answer citations"
+  ],
   "demos": [
-    { "id": "inline-citation-1", "title": "In a paragraph", "description": "Three numbered pills inside an assistant paragraph; hovering one floats a card with a letter favicon, domain, title and excerpt." },
-    { "id": "inline-citation-2", "title": "Stacked in a list", "description": "A bulleted answer where one claim carries two adjacent pills and a source without an excerpt shows only its title." }
+    {
+      "id": "inline-citation-1",
+      "title": "In a paragraph",
+      "description": "Three citations in an answer; hover one to preview its source"
+    },
+    {
+      "id": "inline-citation-2",
+      "title": "Stacked in a list",
+      "description": "One claim carries two citations, and a source without an excerpt shows only its title"
+    }
   ],
   "props": [
-    { "name": "index", "type": "number", "description": "The number shown in the pill, matching the source's position in the Sources row." },
-    { "name": "source", "type": "{ url: string; title: string; description?: string }", "description": "The page the claim rests on. The domain and favicon letter come from url." },
-    { "name": "delay", "type": "number", "default": "200", "description": "Milliseconds of hover before the card opens. Focus opens it at once." }
+    {
+      "name": "index",
+      "type": "number",
+      "description": "The number shown in the pill, matching the source's position in the Sources row."
+    },
+    {
+      "name": "source",
+      "type": "{ url: string; title: string; description?: string }",
+      "description": "The page the claim rests on. The domain and favicon letter come from url."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "200",
+      "description": "Milliseconds of hover before the card opens. Focus opens it at once."
+    }
   ]
 }

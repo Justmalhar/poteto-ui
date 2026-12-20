@@ -97,10 +97,11 @@ function useElapsed(running = true) {
 
 function ElapsedTimer() {
   const elapsed = useElapsed()
+  const seconds = Math.floor(elapsed)
   return (
     <span className="font-mono text-caption text-muted-foreground tabular-nums">
       <span aria-hidden>{elapsed.toFixed(1)}s</span>
-      <span className="sr-only">{Math.floor(elapsed)} seconds</span>
+      <span className="sr-only">{seconds === 1 ? "1 second" : `${seconds} seconds`}</span>
     </span>
   )
 }

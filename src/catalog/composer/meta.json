@@ -1,30 +1,148 @@
 {
   "name": "composer",
   "title": "Composer",
-  "description": "A 28px slab that grows to eight lines and morphs its send button into stop.",
-  "lead": "Where every message starts. The textarea grows line by line on a folding curve, files drop straight onto it, and the action circle morphs between disabled, send and stop in place instead of swapping buttons. Enter sends, Shift+Enter adds a line, Escape stops a reply that is streaming.",
+  "description": "Where every message starts, from one line to a full draft",
+  "lead": "The field grows with the draft, takes dropped files and turns its send button into stop while a reply streams. Enter sends, Shift+Enter adds a line and Escape stops the reply.",
   "tier": "ai",
   "category": "Composer",
   "release": "v0.1",
-  "files": ["src/components/ai/composer.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "registryDependencies": ["@poteto/button"],
-  "inspiration": ["boardui:application/agent-chat (agent-composer)", "boardui (concept): Composer"],
+  "files": [
+    "src/components/ai/composer.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "boardui:application/agent-chat (agent-composer)",
+    "boardui (concept): Composer"
+  ],
   "demos": [
-    { "id": "composer-1", "title": "Toolbar", "description": "Single-line 52px composer with the plus, a Sonnet 5.5 model chip, the mic and a washed-out disabled send circle that turns ink once you type." },
-    { "id": "composer-2", "title": "Send and stop", "description": "A prefilled prompt; pressing Enter morphs the send arrow into a 12px stop square that runs for four seconds or until Escape." },
-    { "id": "composer-3", "title": "Multi-line draft", "description": "A seven-line email draft grown to its full height, with the buttons resting on the bottom line." },
-    { "id": "composer-4", "title": "Attachments and context", "description": "Two file tiles above the textarea and a 16px context ring in the toolbar; files you add land with an upload ring that fills and disappears." },
-    { "id": "composer-5", "title": "Disabled", "description": "The whole composer faded to half while the connection to the model comes back." }
+    {
+      "id": "composer-1",
+      "title": "Full toolbar",
+      "description": "Attach, model, dictation and a send button that wakes up once you type"
+    },
+    {
+      "id": "composer-2",
+      "title": "Send and stop",
+      "description": "Press Enter and the arrow morphs into stop; Escape or the stop button cancels the reply"
+    },
+    {
+      "id": "composer-3",
+      "title": "Multi-line draft",
+      "description": "A long draft takes a row of its own and the controls settle on a toolbar beneath it"
+    },
+    {
+      "id": "composer-4",
+      "title": "Attachments and context",
+      "description": "Files above the draft and a context ring in the toolbar; added files upload with a ring"
+    },
+    {
+      "id": "composer-5",
+      "title": "Disabled while reconnecting",
+      "description": "The whole composer dims while the connection to the model comes back"
+    }
   ],
   "props": [
-    { "name": "status", "type": "\"idle\" | \"streaming\"", "default": "\"idle\"", "description": "Streaming turns the action circle into a stop square and makes Escape call onStop." },
-    { "name": "onSubmit", "type": "(value: string) => void", "description": "Called on Enter or the send circle with the current text. The composer clears itself afterwards." },
-    { "name": "onFiles", "type": "(files: File[]) => void", "description": "Shows the plus button and enables dropping files onto the composer." },
-    { "name": "model", "type": "ReactNode", "description": "Slot for a model chip, usually ModelPicker." },
-    { "name": "tools", "type": "ReactNode", "description": "Slot for extra toolbar controls such as ContextRing." },
-    { "name": "attachments", "type": "ReactNode", "description": "Slot rendered above the textarea, usually Attachments." },
-    { "name": "maxRows", "type": "number", "default": "8", "description": "Lines the textarea grows to before it scrolls." },
-    { "name": "stroke", "type": "boolean", "default": "true", "description": "The 1px hairline ring. Off removes it entirely." }
+    {
+      "name": "status",
+      "type": "\"idle\" | \"streaming\"",
+      "default": "\"idle\"",
+      "description": "Streaming turns the action circle into a stop square and makes Escape call onStop."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(value: string) => void",
+      "description": "Called on Enter or the send circle with the current text. The composer clears itself afterwards."
+    },
+    {
+      "name": "onFiles",
+      "type": "(files: File[]) => void",
+      "description": "Shows the plus button and enables dropping files onto the composer."
+    },
+    {
+      "name": "model",
+      "type": "ReactNode",
+      "description": "Slot for a model chip, usually ModelPicker."
+    },
+    {
+      "name": "tools",
+      "type": "ReactNode",
+      "description": "Slot for extra toolbar controls such as ContextRing."
+    },
+    {
+      "name": "attachments",
+      "type": "ReactNode",
+      "description": "Slot rendered above the textarea, usually Attachments."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "default": "8",
+      "description": "Lines the textarea grows to before it scrolls."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "The 1px hairline ring. Off removes it entirely."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled text. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Starting text when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called on every edit."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "description": "Called by the stop button or Escape while streaming."
+    },
+    {
+      "name": "onEditLast",
+      "type": "() => void",
+      "description": "Called by the Up arrow in an empty composer, to edit the last message."
+    },
+    {
+      "name": "onMic",
+      "type": "() => void",
+      "description": "Shows the dictation button."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Ask anything\"",
+      "description": "Hint shown while the field is empty."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Dims the composer and blocks input."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "description": "File types the plus button offers, as in an input accept attribute."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "description": "Focuses the field on mount."
+    }
   ]
 }
