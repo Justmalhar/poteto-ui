@@ -1,0 +1,87 @@
+{
+  "name": "breakdown-chart",
+  "title": "Breakdown Chart",
+  "description": "See which model, project or agent drives tokens, cost and requests",
+  "lead": "Stacked bars over a linked table. Pick a measure and a slice, then hover a row to light its segment in every bar, or hover a bar to find its row.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/breakdown-chart.tsx",
+    "src/components/dashboard/breakdown-chart-table.tsx",
+    "src/components/dashboard/breakdown-chart-data.ts"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/select",
+    "@poteto/table",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": [
+    "affectui (concept): stacked usage charts",
+    "OpenAI platform (concept): usage by model"
+  ],
+  "demos": [
+    {
+      "id": "breakdown-chart-1",
+      "title": "Tokens by model",
+      "description": "Hover a row to light its segment, or a bar to find its row; Tab walks the rows too"
+    },
+    {
+      "id": "breakdown-chart-2",
+      "title": "Cost by project",
+      "description": "Starts on spend sliced by project, formatted as dollars"
+    },
+    {
+      "id": "breakdown-chart-3",
+      "title": "Folded into Other",
+      "description": "With three segments allowed, the smaller models fold into one grey Other"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ period: string; model: string; project: string; agent: string; tokens: number; cost: number; requests: number }[]",
+      "description": "Flat usage records. The card sums them per period and per slice."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Usage breakdown\"",
+      "description": "Card title."
+    },
+    {
+      "name": "defaultMeasure",
+      "type": "\"tokens\" | \"cost\" | \"requests\"",
+      "default": "\"tokens\"",
+      "description": "Measure picked on first render."
+    },
+    {
+      "name": "defaultSlice",
+      "type": "\"model\" | \"project\" | \"agent\"",
+      "default": "\"model\"",
+      "description": "Slice picked on first render."
+    },
+    {
+      "name": "maxSegments",
+      "type": "number",
+      "default": "5",
+      "description": "Segments past this count fold into Other, so each keeps its own hue."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the chart hues for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "token-budget",
+  "title": "Token Budget",
+  "description": "Spot the runs and days that broke their token or spend limit",
+  "lead": "Bars for each run or day under a dashed limit line. Anything above the line is hatched in the destructive tint, and the header counts how many went over.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/token-budget.tsx",
+    "src/components/dashboard/token-budget-data.ts"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "affectui (concept): budget bars",
+    "bencho (concept): budget donut"
+  ],
+  "demos": [
+    {
+      "id": "token-budget-1",
+      "title": "Tokens per run",
+      "description": "Four runs cross the limit; hover one to see how far over it went"
+    },
+    {
+      "id": "token-budget-2",
+      "title": "Daily spend cap",
+      "description": "Days against a dollar cap at a narrow width"
+    },
+    {
+      "id": "token-budget-3",
+      "title": "All within budget",
+      "description": "With a higher limit nothing is hatched and the header says so"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ label: string; value: number }[]",
+      "description": "One bar per run or day."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "description": "The budget line. The part of a bar above it is drawn as overage."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Token budget\"",
+      "description": "Card title."
+    },
+    {
+      "name": "noun",
+      "type": "[string, string]",
+      "default": "[\"run\", \"runs\"]",
+      "description": "What one bar is, singular and plural, for the header and summary."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "default": "{ notation: \"compact\" }",
+      "description": "Number format for the limit, tooltip and summary, always en-US."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the bar hue for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

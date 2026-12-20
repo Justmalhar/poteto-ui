@@ -1,0 +1,70 @@
+{
+  "name": "activity-heatmap",
+  "title": "Activity Heatmap",
+  "description": "See when agents are busy, by day over months or by hour of the week",
+  "lead": "A field of cells shaded in steps of one palette hue. Show 26 weeks a day at a time, or a week by hour. Hover or arrow through cells to read each date and count.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/activity-heatmap.tsx",
+    "src/components/dashboard/activity-heatmap-data.ts"
+  ],
+  "inspiration": [
+    "GitHub (concept): contribution graph",
+    "affectui (concept): activity heatmap"
+  ],
+  "demos": [
+    {
+      "id": "activity-heatmap-1",
+      "title": "26 weeks",
+      "description": "One cell per day; Tab into the grid, then use the arrow keys, Home and End"
+    },
+    {
+      "id": "activity-heatmap-2",
+      "title": "By hour",
+      "description": "Weekdays against hours in UTC, shaded from the third palette hue"
+    },
+    {
+      "id": "activity-heatmap-3",
+      "title": "Narrow card",
+      "description": "Cells shrink to fit a side panel and stay square"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ date: string; count: number }[] | { day: number; hour: number; count: number }[]",
+      "description": "Days as ISO dates read in UTC, or weekday (0 is Sunday) and hour pairs for the hours mode."
+    },
+    {
+      "name": "mode",
+      "type": "\"days\" | \"hours\"",
+      "default": "\"days\"",
+      "description": "A calendar of days in week columns, or weekdays against hours."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Activity\"",
+      "description": "Card title, also the start of the grid's accessible summary."
+    },
+    {
+      "name": "noun",
+      "type": "[string, string]",
+      "default": "[\"run\", \"runs\"]",
+      "description": "What one count is, singular and plural."
+    },
+    {
+      "name": "hue",
+      "type": "1 | 2 | 3 | 4 | 5",
+      "default": "1",
+      "description": "Which chart palette hue the four intensity steps mix from."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

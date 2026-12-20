@@ -1,0 +1,109 @@
+{
+  "name": "trend-chart",
+  "title": "Trend Chart",
+  "description": "One metric over time as line, area, bars or a sparkline",
+  "lead": "A chart card for a single series. Switch how it is drawn, overlay the previous period as a dashed ghost, and hover any point to see both values and the change.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/trend-chart.tsx",
+    "src/components/dashboard/trend-chart-data.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/toggle",
+    "@poteto/toggle-group",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "affectui (concept): chart cards",
+    "Vercel Analytics (concept): period comparison"
+  ],
+  "demos": [
+    {
+      "id": "trend-chart-1",
+      "title": "Period comparison",
+      "description": "Requests as an area with the previous 14 days dashed behind; turn Compare off to hide it"
+    },
+    {
+      "id": "trend-chart-2",
+      "title": "Spend as bars",
+      "description": "Currency formatting, and a rise reads as bad because lower spend is the goal"
+    },
+    {
+      "id": "trend-chart-3",
+      "title": "Sparkline",
+      "description": "A compact strip with low, peak and latest, averaged instead of summed"
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Card title, also the start of the chart's accessible summary."
+    },
+    {
+      "name": "data",
+      "type": "{ label: string; value: number; previous?: number }[]",
+      "description": "One point per period. Give previous on any point to enable the comparison."
+    },
+    {
+      "name": "defaultType",
+      "type": "\"line\" | \"area\" | \"bar\" | \"sparkline\"",
+      "default": "\"area\"",
+      "description": "How the series is drawn on first render."
+    },
+    {
+      "name": "defaultCompare",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether the previous period shows on first render."
+    },
+    {
+      "name": "aggregate",
+      "type": "\"sum\" | \"average\" | \"last\"",
+      "default": "\"sum\"",
+      "description": "How the headline figure folds the series."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "description": "Number format for the figure, tooltip and summary, always en-US."
+    },
+    {
+      "name": "goodDirection",
+      "type": "\"up\" | \"down\"",
+      "default": "\"up\"",
+      "description": "Which way a change turns green. Use down for cost and latency."
+    },
+    {
+      "name": "seriesLabel",
+      "type": "string",
+      "default": "\"This period\"",
+      "description": "Legend and tooltip label for the current series."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "default": "\"Previous period\"",
+      "description": "Legend and tooltip label for the comparison."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the hue for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

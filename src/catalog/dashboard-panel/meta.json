@@ -1,0 +1,21 @@
+{
+  "name": "dashboard-panel",
+  "title": "Dashboard Panel",
+  "description": "The card every dashboard block sits on, with a title row for controls",
+  "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it.",
+  "tier": "dashboard",
+  "category": "Shells",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/dashboard-panel.tsx"],
+  "dependencies": [],
+  "demos": [
+    { "id": "dashboard-panel-1", "title": "Panel with controls", "description": "A title, a short line under it and a range toggle on the title row" },
+    { "id": "dashboard-panel-2", "title": "Panels in a grid", "description": "Two panels side by side that stack when the grid is narrow" }
+  ],
+  "props": [
+    { "name": "title", "type": "ReactNode", "description": "Heading on the title row. It also labels the section for assistive tech." },
+    { "name": "description", "type": "ReactNode", "description": "Muted line under the title." },
+    { "name": "action", "type": "ReactNode", "description": "Controls on the title row, such as a range toggle or a menu." },
+    { "name": "...props", "type": "React.ComponentProps<\"section\">", "description": "Spread onto the section." }
+  ]
+}

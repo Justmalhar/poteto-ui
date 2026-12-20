@@ -1,0 +1,85 @@
+{
+  "name": "model-usage",
+  "title": "Model Usage",
+  "description": "Compare providers and models by tokens, cost or requests",
+  "lead": "One stacked bar per provider, its models stepping down in strength, with a share list underneath. Switch the measure and the bars, figure and percentages all follow.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/model-usage.tsx",
+    "src/components/dashboard/model-usage-data.ts"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/toggle-group",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "affectui (concept): usage by model",
+    "OpenRouter (concept): model rankings"
+  ],
+  "demos": [
+    {
+      "id": "model-usage-1",
+      "title": "By provider",
+      "description": "Each provider stacks its models; hover a bar to dim the others and read every model"
+    },
+    {
+      "id": "model-usage-2",
+      "title": "Spend",
+      "description": "The same data by cost, where the order changes because Opus is expensive"
+    },
+    {
+      "id": "model-usage-3",
+      "title": "By model",
+      "description": "One bar per model, with the smallest folded into Other"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ provider: string; model: string; tokens: number; cost: number; requests: number }[]",
+      "description": "One row per model."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Model usage\"",
+      "description": "Card title."
+    },
+    {
+      "name": "defaultMeasure",
+      "type": "\"tokens\" | \"cost\" | \"requests\"",
+      "default": "\"tokens\"",
+      "description": "Measure picked on first render."
+    },
+    {
+      "name": "groupBy",
+      "type": "\"provider\" | \"model\"",
+      "default": "\"provider\"",
+      "description": "One bar per provider stacked by model, or one bar per model."
+    },
+    {
+      "name": "maxBars",
+      "type": "number",
+      "default": "5",
+      "description": "Bars past this count fold into Other, so each keeps its own hue."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the chart hues for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

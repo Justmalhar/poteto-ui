@@ -1,0 +1,73 @@
+{
+  "name": "cost-waterfall",
+  "title": "Cost Waterfall",
+  "description": "Find where an agent run spent its money, step by step",
+  "lead": "Every LLM call, tool and sub-agent in a run as a waterfall, costliest first, with the running total down the right. Hover a step for its share of the run.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/cost-waterfall.tsx",
+    "src/components/dashboard/cost-waterfall-data.ts"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/toggle-group",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "affectui (concept): waterfall chart",
+    "LangSmith (concept): run cost breakdown"
+  ],
+  "demos": [
+    {
+      "id": "cost-waterfall-1",
+      "title": "Run cost",
+      "description": "Nine steps of a coding run; hover a bar for its share and the running total"
+    },
+    {
+      "id": "cost-waterfall-2",
+      "title": "Counted in tokens",
+      "description": "Switching to tokens reorders the steps, since sub-agents read a lot cheaply"
+    },
+    {
+      "id": "cost-waterfall-3",
+      "title": "Short run",
+      "description": "Three steps in a narrow card"
+    }
+  ],
+  "props": [
+    {
+      "name": "steps",
+      "type": "{ id: string; label: string; kind: \"llm\" | \"tool\" | \"agent\"; cost: number; tokens: number }[]",
+      "description": "Every step of one run, in any order. The card sorts them costliest first."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Run cost\"",
+      "description": "Card title."
+    },
+    {
+      "name": "defaultMeasure",
+      "type": "\"cost\" | \"tokens\"",
+      "default": "\"cost\"",
+      "description": "Measure picked on first render."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the step hues for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "latency-range",
+  "title": "Latency Range",
+  "description": "Read p50 to p95 latency by hour and catch the hours that miss target",
+  "lead": "Floating bars span p50 to p95 for every hour, with a p99 dot above each. Hours whose p95 crosses the target turn destructive, and the latest hour is outlined.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/latency-range.tsx",
+    "src/components/dashboard/latency-range-data.ts"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/chart",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "affectui (concept): range bars",
+    "Datadog (concept): latency percentiles"
+  ],
+  "demos": [
+    {
+      "id": "latency-range-1",
+      "title": "Last 24 hours",
+      "description": "The afternoon peak crosses a 1.2 s target; hover an hour for its percentiles"
+    },
+    {
+      "id": "latency-range-2",
+      "title": "Narrow card",
+      "description": "Twelve hours in a side panel width"
+    },
+    {
+      "id": "latency-range-3",
+      "title": "Target met",
+      "description": "With a looser target every bar stays blue"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ label: string; p50: number; p95: number; p99?: number }[]",
+      "description": "One entry per hour in milliseconds, oldest first. The last is the latest hour."
+    },
+    {
+      "name": "target",
+      "type": "number",
+      "description": "The p95 target in milliseconds, drawn as a dashed line."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Latency\"",
+      "description": "Card title."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swap the bar hue for ink."
+    },
+    {
+      "name": "...props",
+      "type": "DashboardPanelProps",
+      "description": "Description, action and section attributes for the card."
+    }
+  ]
+}
