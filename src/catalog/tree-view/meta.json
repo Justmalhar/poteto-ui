@@ -1,0 +1,30 @@
+{
+  "name": "tree-view",
+  "title": "Tree View",
+  "description": "Files, agents and sources in a tree you can drive from the keyboard",
+  "lead": "A WAI-ARIA tree with arrow key navigation, type-ahead and single or multiple selection. Branches fold with a spring, guides trace each open level and lazy branches show a spinner while their children load.",
+  "tier": "base",
+  "category": "Display",
+  "release": "v0.2",
+  "files": ["src/components/ui/tree-view.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/spinner"],
+  "inspiration": ["WAI-ARIA APG (concept): Tree view pattern", "VS Code (concept): explorer tree"],
+  "demos": [
+    { "id": "tree-view-1", "title": "File tree", "description": "Folders and files with git badges, opened to the file being edited" },
+    { "id": "tree-view-2", "title": "Agent hierarchy", "description": "An orchestrator, its sub-agents and their tool calls with status badges" },
+    { "id": "tree-view-3", "title": "Multiple selection", "description": "Pick knowledge sources with Space or a click, one source is disabled" },
+    { "id": "tree-view-4", "title": "Lazy loading", "description": "Branches fetch their children on first expand and show a spinner meanwhile" }
+  ],
+  "props": [
+    { "name": "items", "type": "TreeViewItem[]", "description": "Nodes with id, label, icon, badge, children, hasChildren, loading and disabled." },
+    { "name": "selectionMode", "type": "\"single\" | \"multiple\" | \"none\"", "default": "\"single\"", "description": "Multiple adds check marks and Shift plus arrow range picking." },
+    { "name": "expanded", "type": "string[]", "description": "Controlled open branch ids. Pair with onExpandedChange." },
+    { "name": "defaultExpanded", "type": "string[]", "default": "[]", "description": "Open branch ids on first render." },
+    { "name": "onExpandedChange", "type": "(expanded: string[], item: TreeViewItem) => void", "description": "Called with the next open ids and the item that changed. Load lazy children here." },
+    { "name": "selected", "type": "string[]", "description": "Controlled selected ids. Pair with onSelectedChange." },
+    { "name": "defaultSelected", "type": "string[]", "default": "[]", "description": "Selected ids on first render." },
+    { "name": "onSelectedChange", "type": "(selected: string[]) => void", "description": "Called with the next selected ids." },
+    { "name": "guides", "type": "boolean", "default": "true", "description": "Draws a line down each open branch." }
+  ]
+}

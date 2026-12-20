@@ -1,0 +1,29 @@
+{
+  "name": "agent-inbox",
+  "title": "Agent Inbox",
+  "description": "Review, retry and close background agent tasks from one list",
+  "lead": "A triage list for work agents do in the background. Filter by status, expand a task to read what it did, then approve, reject or retry it and watch it spring into its new group while the counts update.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/agent-inbox.tsx",
+    "src/components/dashboard/agent-inbox-row.tsx",
+    "src/components/dashboard/agent-inbox-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/empty", "@poteto/kbd", "@poteto/spinner", "@poteto/toggle-group"],
+  "inspiration": ["AffectUI (concept): Agent inbox", "Superhuman (concept): j and k triage"],
+  "demos": [
+    { "id": "agent-inbox-1", "title": "Agent inbox", "description": "Every task grouped by status, press j and k to move and Enter to expand" },
+    { "id": "agent-inbox-2", "title": "Review queue", "description": "Opens on the tasks that need you, at a narrow side panel width" },
+    { "id": "agent-inbox-3", "title": "Live updates", "description": "Retry a failed task, it runs, then returns for review a moment later" }
+  ],
+  "props": [
+    { "name": "items", "type": "InboxItem[]", "description": "Controlled tasks. Pair with onItemsChange." },
+    { "name": "defaultItems", "type": "InboxItem[]", "default": "[]", "description": "Tasks on first render when uncontrolled." },
+    { "name": "onItemsChange", "type": "(items: InboxItem[]) => void", "description": "Called with the next tasks after Approve, Reject or Retry." },
+    { "name": "onAction", "type": "(item: InboxItem, action: \"approve\" | \"reject\" | \"retry\" | \"open\") => void", "description": "Called for every action, including Open." },
+    { "name": "defaultFilter", "type": "\"all\" | \"review\" | \"running\" | \"failed\" | \"done\"", "default": "\"all\"", "description": "Tab selected on first render." }
+  ]
+}

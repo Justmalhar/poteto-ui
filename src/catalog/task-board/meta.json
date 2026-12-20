@@ -1,0 +1,31 @@
+{
+  "name": "task-board",
+  "title": "Task Board",
+  "description": "Move agent work from backlog to done by drag or keyboard",
+  "lead": "Kanban columns for tasks your agents pick up. Drag cards between columns, or press Space and use the arrow keys, add tasks inline, filter by label and switch to compact cards when space is tight.",
+  "tier": "dashboard",
+  "category": "Tables and lists",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/task-board.tsx",
+    "src/components/dashboard/task-board-column.tsx",
+    "src/components/dashboard/task-board-card.tsx",
+    "src/components/dashboard/task-board-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/avatar", "@poteto/badge", "@poteto/button", "@poteto/switch", "@poteto/toggle"],
+  "inspiration": ["AffectUI (concept): Task board", "Linear (concept): board view"],
+  "demos": [
+    { "id": "task-board-1", "title": "Agent task board", "description": "Backlog, Running, Review and Done with agents, labels and pull request links" },
+    { "id": "task-board-2", "title": "Compact side panel", "description": "Compact cards in a narrow panel where the columns scroll sideways" },
+    { "id": "task-board-3", "title": "Custom columns", "description": "Your own column set, almost empty, ready for quick add" }
+  ],
+  "props": [
+    { "name": "columns", "type": "{ id: string; title: string }[]", "default": "Backlog, Running, Review, Done", "description": "Columns in order." },
+    { "name": "tasks", "type": "BoardTask[]", "description": "Controlled tasks. Order in the array is order in each column." },
+    { "name": "defaultTasks", "type": "BoardTask[]", "default": "[]", "description": "Tasks on first render when uncontrolled." },
+    { "name": "onTasksChange", "type": "(tasks: BoardTask[]) => void", "description": "Called after every move or quick add." },
+    { "name": "defaultCompact", "type": "boolean", "default": "false", "description": "Starts with compact cards." },
+    { "name": "newTaskAgent", "type": "string", "default": "\"you\"", "description": "Agent assigned to tasks made with quick add." }
+  ]
+}

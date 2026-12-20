@@ -1,0 +1,52 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "Sort, search, select and page through runs without a table library",
+  "lead": "A full table for dashboards built on the base table. Typed columns drive sorting, search, a column menu, row selection with bulk actions, pagination and a density toggle, and it scrolls sideways inside its own box.",
+  "tier": "dashboard",
+  "category": "Tables and lists",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/data-table.tsx",
+    "src/components/dashboard/data-table-controls.tsx",
+    "src/components/dashboard/data-table-data.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/checkbox",
+    "@poteto/dropdown-menu",
+    "@poteto/empty",
+    "@poteto/input-group",
+    "@poteto/select",
+    "@poteto/skeleton",
+    "@poteto/table",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": ["AffectUI (concept): Data tables", "TanStack Table (concept): column definitions"],
+  "demos": [
+    { "id": "data-table-1", "title": "Agent runs table", "description": "Sort any numeric column, search across fields and hide columns you do not need" },
+    { "id": "data-table-2", "title": "Bulk actions", "description": "Select rows or a whole page, then retry or delete them from the selection bar" },
+    { "id": "data-table-3", "title": "Loading and empty", "description": "Skeleton rows while data loads and a calm empty state before the first run" },
+    { "id": "data-table-4", "title": "Compact density", "description": "Shorter rows and smaller type with 25 rows per page" }
+  ],
+  "props": [
+    { "name": "columns", "type": "DataTableColumn<T>[]", "description": "Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column." },
+    { "name": "data", "type": "T[]", "description": "Rows to show. Search, sort and paging run on this array." },
+    { "name": "getRowId", "type": "(row: T) => string", "description": "Stable key for each row, also used for selection." },
+    { "name": "label", "type": "string", "description": "Accessible name for the table." },
+    { "name": "selectable", "type": "boolean", "default": "false", "description": "Adds row checkboxes, a header checkbox and the selection bar." },
+    { "name": "bulkActions", "type": "(selected: T[], clear: () => void) => React.ReactNode", "description": "Buttons shown in the selection bar." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Shows skeleton rows and marks the table busy." },
+    { "name": "defaultSort", "type": "{ id: string; desc: boolean } | null", "default": "null", "description": "Column sorted on first render." },
+    { "name": "density", "type": "\"comfortable\" | \"compact\"", "description": "Controlled row density. Pair with onDensityChange." },
+    { "name": "defaultDensity", "type": "\"comfortable\" | \"compact\"", "default": "\"comfortable\"", "description": "Row density on first render." },
+    { "name": "defaultPageSize", "type": "number", "default": "10", "description": "Rows per page on first render." },
+    { "name": "pageSizes", "type": "number[]", "default": "[10, 25, 50]", "description": "Choices in the rows per page menu." },
+    { "name": "searchable", "type": "boolean", "default": "true", "description": "Shows the global search field." },
+    { "name": "toolbar", "type": "React.ReactNode", "description": "Extra controls placed on the toolbar." },
+    { "name": "empty", "type": "{ title: string; description?: string }", "description": "Copy for the empty state when there is no data." },
+    { "name": "minWidth", "type": "number", "default": "640", "description": "Width below which the table scrolls sideways inside its box." }
+  ]
+}

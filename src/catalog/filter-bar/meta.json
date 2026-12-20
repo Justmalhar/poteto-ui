@@ -1,0 +1,28 @@
+{
+  "name": "filter-bar",
+  "title": "Filter Bar",
+  "description": "Narrow a dashboard by status, agent and model with searchable facets",
+  "lead": "Faceted filters for any list or table. Each facet opens a searchable checkbox list with counts, and active filters line up as chips you can remove one by one or all at once.",
+  "tier": "dashboard",
+  "category": "Tables and lists",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/filter-bar.tsx",
+    "src/components/dashboard/filter-bar-facet.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/button", "@poteto/checkbox", "@poteto/input-group", "@poteto/popover", "@poteto/data-table"],
+  "inspiration": ["AffectUI (concept): Filters", "Linear (concept): filter chips"],
+  "demos": [
+    { "id": "filter-bar-1", "title": "Run facets", "description": "Status, agent and model facets with counts and a search inside each menu" },
+    { "id": "filter-bar-2", "title": "Paired with a table", "description": "Facets narrow the data table below and the counts stay in view" },
+    { "id": "filter-bar-3", "title": "Saved view", "description": "A view opened with filters applied, a long selection folded into one chip" }
+  ],
+  "props": [
+    { "name": "facets", "type": "FilterFacet[]", "description": "Each facet has an id, label, optional icon and options with value, label and count." },
+    { "name": "value", "type": "{ query: string; facets: Record<string, string[]> }", "description": "The search text and the picked values per facet." },
+    { "name": "onValueChange", "type": "(value: FilterValue) => void", "description": "Called with the next value on every change." },
+    { "name": "searchPlaceholder", "type": "string", "default": "\"Search\"", "description": "Placeholder and accessible name of the search field." },
+    { "name": "children", "type": "React.ReactNode", "description": "Trailing controls on the same row, such as a save button." }
+  ]
+}
