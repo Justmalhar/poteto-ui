@@ -1,0 +1,28 @@
+{
+  "name": "composer-loader",
+  "title": "Composer loader",
+  "description": "A light that circles the composer's rim while the agent works",
+  "lead": "A soft band of light travels around the composer while a reply is on its way. It fades in and out with the run, so the composer lights up instead of snapping.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/composer-loader.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": [],
+  "inspiration": ["boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"],
+  "demos": [
+    { "id": "composer-loader-1", "title": "While it works", "description": "The light runs while Poteto replies. Stop it, then send a message to start another run" },
+    { "id": "composer-loader-2", "title": "Spectrum tone", "description": "The band sweeps through the five chart hues for brands that want color" },
+    { "id": "composer-loader-3", "title": "Fades with the run", "description": "Flip the switch to watch the light fade in and out. This one laps faster with a shorter band" }
+  ],
+  "props": [
+    { "name": "active", "type": "boolean", "default": "true", "description": "Shows the light. Toggling it fades the effect over 450ms." },
+    { "name": "tone", "type": "\"ink\" | \"spectrum\"", "default": "\"ink\"", "description": "Ink is a quiet band at 36 percent ink. Spectrum runs through the chart palette." },
+    { "name": "speed", "type": "number", "default": "4.5", "description": "Seconds per lap. The band keeps a constant speed around the corners." },
+    { "name": "arc", "type": "number", "default": "120", "description": "How much of the rim the band covers, in degrees of 360." },
+    { "name": "radius", "type": "number", "default": "28", "description": "Corner radius of the wrapped surface in px. Match the composer's rounded-xl." },
+    { "name": "line", "type": "number", "default": "2.5", "description": "Width of the crisp line in px. The tight glow scales with it." },
+    { "name": "bloom", "type": "number", "default": "16", "description": "How far the soft bloom reaches inward from the rim, in px. Zero turns it off." },
+    { "name": "children", "type": "ReactNode", "description": "The composer or any rounded surface to wrap." }
+  ]
+}

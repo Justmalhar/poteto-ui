@@ -1,0 +1,27 @@
+{
+  "name": "task-list",
+  "title": "Task list",
+  "description": "The agent's plan as a checklist you can reorder, tick and rename",
+  "lead": "Before the agent runs, its plan is yours to shape. Drag a step by its grip, tick off what is already done, or click a step to rename it. Lock it once the run starts.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/task-list.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/checkbox", "@poteto/input"],
+  "inspiration": ["boardui (concept): Task List", "bencho:todo-tower (MIT, Lorenzo Cabra)"],
+  "demos": [
+    { "id": "task-list-1", "title": "Edit the plan", "description": "Drag steps by the grip, tick them, click one to rename it. Run plan locks the list" },
+    { "id": "task-list-2", "title": "Locked while it runs", "description": "With readOnly the grips hide and the steps stop taking edits" },
+    { "id": "task-list-3", "title": "Shared with the agent", "description": "Controlled items, so the line below always names the first step left to do" }
+  ],
+  "props": [
+    { "name": "items", "type": "{ id: string; label: string; done: boolean }[]", "description": "Controlled steps in order. Pair with onItemsChange." },
+    { "name": "defaultItems", "type": "TaskListItem[]", "default": "[]", "description": "Initial steps when uncontrolled." },
+    { "name": "onItemsChange", "type": "(items: TaskListItem[]) => void", "description": "Called with the new list after a reorder, toggle or rename." },
+    { "name": "title", "type": "ReactNode", "default": "\"Plan\"", "description": "Heading, with a done count beside it." },
+    { "name": "readOnly", "type": "boolean", "default": "false", "description": "Locks the plan. Grips hide and steps cannot be ticked or renamed." },
+    { "name": "footer", "type": "ReactNode", "description": "Actions under the list, aligned right, such as Run plan." },
+    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." }
+  ]
+}

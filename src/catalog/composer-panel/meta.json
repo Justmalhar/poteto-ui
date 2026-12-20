@@ -1,0 +1,33 @@
+{
+  "name": "composer-panel",
+  "title": "Composer panel",
+  "description": "Branch, project, mode and context in a quiet row under the composer",
+  "lead": "A thin status row that tells you where the next message will land. Chips that open a menu carry a chevron, and the context ring warns before the window runs out.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/composer-panel.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/dropdown-menu", "@poteto/context-meter"],
+  "inspiration": ["boardui (concept): Composer Panel", "boardui:application/agent-chat status row"],
+  "demos": [
+    { "id": "composer-panel-1", "title": "Under the composer", "description": "Project and branch on the left, agent mode and context on the right. Open the branch chip to switch" },
+    { "id": "composer-panel-2", "title": "Mode sets the prompt", "description": "Switch between Agent, Ask and Plan and the composer's placeholder follows" },
+    { "id": "composer-panel-3", "title": "Context filling up", "description": "The ring stays ink, turns amber past 80 percent and red past 95 percent" }
+  ],
+  "props": [
+    { "name": "ComposerPanel", "type": "React.ComponentProps<\"div\">", "description": "The 28px row. Put one ComposerPanelGroup at each end." },
+    { "name": "ComposerPanelGroup", "type": "React.ComponentProps<\"div\">", "description": "A cluster of chips. The first group truncates when space runs out; the last keeps its width." },
+    { "name": "ComposerPanelChip.icon", "type": "ReactNode", "description": "Leading icon, drawn at 14px." },
+    { "name": "ComposerPanelChip.label", "type": "ReactNode", "description": "Chip text when there are no options. Truncates on one line." },
+    { "name": "ComposerPanelChip.options", "type": "{ value: string; label: string; icon?: ReactNode; description?: string }[]", "description": "Turns the chip into a menu with a chevron. The chosen option's icon and label replace the chip's own." },
+    { "name": "ComposerPanelChip.value", "type": "string", "description": "Controlled choice. Pair with onValueChange." },
+    { "name": "ComposerPanelChip.defaultValue", "type": "string", "default": "first option", "description": "Initial choice when uncontrolled." },
+    { "name": "ComposerPanelChip.onValueChange", "type": "(value: string) => void", "description": "Called when an option is picked." },
+    { "name": "ComposerPanelChip.menuLabel", "type": "string", "description": "Heading shown above the options." },
+    { "name": "ComposerPanelMode.modes", "type": "ComposerPanelOption[]", "default": "AGENT_MODES", "description": "Agent, Ask and Plan, each with an icon and a one-line description." },
+    { "name": "ComposerPanelMode.value", "type": "\"agent\" | \"ask\" | \"plan\" | string", "default": "\"agent\"", "description": "Controlled mode. Uncontrolled starts on Agent." },
+    { "name": "ComposerPanelContext.used", "type": "number", "description": "Thousands of tokens in the window. Drives the ring and the percentage." },
+    { "name": "ComposerPanelContext.window", "type": "number", "default": "200", "description": "Window size in thousands of tokens." }
+  ]
+}

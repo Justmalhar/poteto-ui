@@ -1,0 +1,29 @@
+{
+  "name": "generation-card",
+  "title": "Generation card",
+  "description": "An image that forms in front of you, coarse shapes first",
+  "lead": "A placeholder for image generation. Press Generate and the picture resolves the way a model makes it, big shapes first and fine grain last, with a glass percent pill counting up in the corner.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.2",
+  "files": ["src/components/ai/generation-card.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["bencho:generate (MIT, Lorenzo Cabra)", "boardui (concept): AI Image Generation"],
+  "demos": [
+    { "id": "generation-card-1", "title": "Press Generate", "description": "The pill shrinks away and the image forms over five seconds. Hover the result to make it again" },
+    { "id": "generation-card-2", "title": "Your own progress", "description": "Pass progress from your job and the card shows exactly that far. Drag to scrub the run" },
+    { "id": "generation-card-3", "title": "In the thread", "description": "A smaller card inside an assistant reply that updates its caption when the image lands" }
+  ],
+  "props": [
+    { "name": "src", "type": "string", "description": "The finished image. It covers the card and forms during a run." },
+    { "name": "alt", "type": "string", "description": "Description of the finished image." },
+    { "name": "progress", "type": "number", "description": "Drives the run from 0 to 1. Leave it out and Generate plays a simulated run instead." },
+    { "name": "duration", "type": "number", "default": "5", "description": "Seconds a simulated run takes." },
+    { "name": "onGenerate", "type": "() => void", "description": "Called when Generate is pressed. Start your job here." },
+    { "name": "onComplete", "type": "() => void", "description": "Called when the image lands." },
+    { "name": "label", "type": "string", "default": "\"Generate\"", "description": "Text on the pill." },
+    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." },
+    { "name": "className", "type": "string", "description": "Size the card here. It defaults to 270 by 330." }
+  ]
+}

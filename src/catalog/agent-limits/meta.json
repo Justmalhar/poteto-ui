@@ -1,0 +1,33 @@
+{
+  "name": "agent-limits",
+  "title": "Agent limits",
+  "description": "Shows how much of a plan is left and when it resets",
+  "lead": "A usage card with a bar for each limit that turns amber near the edge and red when it runs out. When a limit is hit mid-conversation, a notice takes the reply's place with a live reset countdown.",
+  "tier": "ai",
+  "category": "Observability",
+  "release": "v0.2",
+  "files": ["src/components/ai/agent-limits.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/badge", "@poteto/button", "@poteto/progress"],
+  "inspiration": ["boardui (concept): Agent Limits"],
+  "demos": [
+    { "id": "agent-limits-1", "title": "Usage card", "description": "Messages well inside the limit, tokens past 80 percent in amber, a reset countdown and Upgrade" },
+    { "id": "agent-limits-2", "title": "Limit hit in the thread", "description": "The notice that replaces a reply when the plan runs out, counting down to the reset" },
+    { "id": "agent-limits-3", "title": "Watch it fill", "description": "Send messages until the bar goes amber, then red. The limit resets itself after fifteen seconds" }
+  ],
+  "props": [
+    { "name": "AgentLimits.plan", "type": "string", "description": "Plan name, shown as a badge beside the title." },
+    { "name": "AgentLimits.meters", "type": "{ label: string; used: number; limit: number; format?: (value: number) => string }[]", "description": "One bar per limit. Format turns raw counts into text such as 1.74M." },
+    { "name": "AgentLimits.title", "type": "string", "default": "\"Usage\"", "description": "Card heading." },
+    { "name": "AgentLimits.warnAt", "type": "number", "default": "0.8", "description": "Share of a limit where its bar turns amber. A full limit is always red." },
+    { "name": "AgentLimits.resetIn", "type": "number", "description": "Seconds until the limits reset. Counts down in place with tabular numerals." },
+    { "name": "AgentLimits.onReset", "type": "() => void", "description": "Called when the countdown reaches zero." },
+    { "name": "AgentLimits.onUpgrade", "type": "() => void", "description": "Shows the Upgrade pill and handles its press." },
+    { "name": "AgentLimits.upgradeLabel", "type": "string", "default": "\"Upgrade\"", "description": "Label for the Upgrade pill." },
+    { "name": "AgentLimits.stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." },
+    { "name": "AgentLimitNotice.reason", "type": "ReactNode", "description": "One line on what ran out." },
+    { "name": "AgentLimitNotice.resetIn", "type": "number", "description": "Seconds until the limit resets, shown under the reason." },
+    { "name": "AgentLimitNotice.onReset", "type": "() => void", "description": "Called when the countdown reaches zero." },
+    { "name": "AgentLimitNotice.onUpgrade", "type": "() => void", "description": "Shows a 28px Upgrade pill at the right." }
+  ]
+}
