@@ -1,0 +1,21 @@
+{
+  "name": "suggestions",
+  "title": "Suggestions",
+  "description": "A wrap row of 32px wash chips that arrive 40ms apart.",
+  "lead": "Starting points for a conversation or follow-ups after a reply. Chips wrap onto new lines, never truncate into each other, and arrive one after another with a small overshoot. A press gives a little under the pointer on a spring.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.1",
+  "files": ["src/components/ai/suggestions.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["boardui (concept): Suggestions", "assistant-ui (concept): Suggestions"],
+  "demos": [
+    { "id": "suggestions-1", "title": "Prompts", "description": "Four text chips wrapping on a card; picking one writes it into the caption below." },
+    { "id": "suggestions-2", "title": "With icons", "description": "Five centered chips with 14px leading icons; Replay entrance reruns the 40ms stagger." }
+  ],
+  "props": [
+    { "name": "items", "type": "(string | { label: string; icon?: ReactNode; value?: string })[]", "description": "Chip labels, optionally with an icon and a value to send instead of the label." },
+    { "name": "onSelect", "type": "(value: string) => void", "description": "Called with the chip's value when pressed." }
+  ]
+}

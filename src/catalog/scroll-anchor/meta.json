@@ -1,0 +1,21 @@
+{
+  "name": "scroll-anchor",
+  "title": "Scroll anchor",
+  "description": "The 36px glass circle that takes you back to the latest message.",
+  "lead": "Floats over the conversation when you have scrolled away from the bottom. It is glass because content moves underneath it, arrives with a small overshoot and leaves faster than it came. Give it a count and an ink badge tells you how many messages landed while you were away.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.1",
+  "files": ["src/components/ai/scroll-anchor.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["assistant-ui (concept): Scroll anchor", "shadcn message-scroller"],
+  "demos": [
+    { "id": "scroll-anchor-1", "title": "Glass button", "description": "A glass arrow-down circle floating over a paragraph; it pops in and drains away as you toggle it or press it." },
+    { "id": "scroll-anchor-2", "title": "Unread count", "description": "The same circle with a small ink badge reading 3; each new message bumps the count and pressing the button clears it." }
+  ],
+  "props": [
+    { "name": "visible", "type": "boolean", "default": "true", "description": "Animates the button in and out." },
+    { "name": "count", "type": "number", "default": "0", "description": "Unread messages. Shows a badge above zero, capped at 99+." }
+  ]
+}

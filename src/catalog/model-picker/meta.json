@@ -1,0 +1,23 @@
+{
+  "name": "model-picker",
+  "title": "Model picker",
+  "description": "A wash chip that opens a menu of models with an optional effort row.",
+  "lead": "Picks which model answers next. The chip shows the current name; the menu lists each model with a short descriptor and a check, and the selection highlight slides between rows on a spring. Pass an effort to add a Low, Medium, High segmented row under the list.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.1",
+  "files": ["src/components/ai/model-picker.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/toggle-group"],
+  "inspiration": ["bencho:magnet-select", "boardui:base/dropdown"],
+  "demos": [
+    { "id": "model-picker-1", "title": "Models", "description": "A Sonnet 5.5 chip opening a floating menu of four models with descriptors; the wash highlight slides to the one you pick and the caption below updates." },
+    { "id": "model-picker-2", "title": "With effort", "description": "Opus 5.5 selected with a Low, Medium, High segmented row under the list, Medium raised as a white segment." }
+  ],
+  "props": [
+    { "name": "models", "type": "{ id: string; name: string; description?: string }[]", "description": "The options, in menu order." },
+    { "name": "value", "type": "string", "description": "Selected model id. Use defaultValue for uncontrolled." },
+    { "name": "effort", "type": "\"low\" | \"medium\" | \"high\"", "description": "Shows the effort row when set. Use defaultEffort for uncontrolled." },
+    { "name": "side", "type": "\"top\" | \"bottom\"", "default": "\"top\"", "description": "Opens upward by default since the chip usually lives in the composer." }
+  ]
+}

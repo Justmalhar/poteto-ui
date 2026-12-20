@@ -1,0 +1,23 @@
+{
+  "name": "thread",
+  "title": "Thread",
+  "description": "The scroll container that follows a streaming reply and offers a way back down.",
+  "lead": "Holds the conversation in a 720px reading column. While a reply streams it keeps the newest line in view; scroll up more than 80px and it lets you read in peace, showing a 36px glass button to jump back to the bottom. The composer pins underneath through the footer slot.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.1",
+  "files": ["src/components/ai/thread.tsx", "src/components/ui/message-scroller.tsx"],
+  "dependencies": ["@shadcn/react", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/composer"],
+  "inspiration": ["shadcn message-scroller", "boardui:application/agent-chat"],
+  "demos": [
+    { "id": "thread-1", "title": "Streaming reply", "description": "A three message conversation about React re-renders where the assistant's answer streams in word by word and the thread follows it; scroll up to stop following and bring up the glass button." },
+    { "id": "thread-2", "title": "Long history", "description": "Twelve messages planning a Kyoto trip opened at the bottom; scrolling up more than 80px brings in the glass scroll-to-bottom circle." }
+  ],
+  "props": [
+    { "name": "autoScroll", "type": "boolean", "default": "true", "description": "Follow the newest content while the reader is near the bottom." },
+    { "name": "threshold", "type": "number", "default": "80", "description": "Pixels from the bottom before following stops and the scroll button shows." },
+    { "name": "streaming", "type": "boolean", "default": "false", "description": "Sets aria-busy on the conversation while a reply streams." },
+    { "name": "footer", "type": "ReactNode", "description": "Pinned under the scroll area, usually the composer." }
+  ]
+}

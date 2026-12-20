@@ -1,0 +1,24 @@
+{
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "A display greeting, one quiet line, the composer and a few suggestions.",
+  "lead": "The first screen of a new chat. A large greeting in the display family, one muted line of guidance, the composer ready for typing and three or four suggestions under it. No illustrations: the composer is the thing to look at.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.1",
+  "files": ["src/components/ai/empty-state.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/composer", "@poteto/suggestions"],
+  "inspiration": ["boardui (concept): Empty state", "assistant-ui (concept): Welcome"],
+  "demos": [
+    { "id": "empty-state-1", "title": "Greeting", "description": "Good morning in 52px display type, a muted question under it, the default composer and four suggestion chips; a chip or Enter starts the chat." },
+    { "id": "empty-state-2", "title": "Custom composer", "description": "A personal greeting with a composer carrying the plus and an Opus 5.5 chip with effort, above three coding suggestions." }
+  ],
+  "props": [
+    { "name": "greeting", "type": "ReactNode", "description": "The headline. 32px on mobile, 52px from md." },
+    { "name": "description", "type": "ReactNode", "description": "One line of muted guidance." },
+    { "name": "suggestions", "type": "Suggestion[]", "default": "[]", "description": "Chips under the composer." },
+    { "name": "onSubmit", "type": "(value: string) => void", "description": "Receives the composer text or the picked suggestion." },
+    { "name": "composer", "type": "ReactNode", "description": "Replaces the default composer." }
+  ]
+}

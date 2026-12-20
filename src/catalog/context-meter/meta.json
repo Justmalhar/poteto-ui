@@ -1,0 +1,27 @@
+{
+  "name": "context-meter",
+  "title": "Context meter",
+  "description": "How full the context window is, by kind, with a Compact that squeezes it down.",
+  "lead": "A card that splits the model's context window into chat, files, tools, system and memory, as one stacked bar or a field of dots. Point at a kind and it holds while the rest fall back, and the figure rolls to its share. Compact folds the chat down with a squeeze; the 16px ring variant lives in the composer toolbar.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.1",
+  "files": ["src/components/ai/context-meter.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["bencho:context-meter (MIT, ported)"],
+  "demos": [
+    { "id": "context-meter-1", "title": "Stacked bar", "description": "175.6K of 200K in a 40px stacked bar with five colored kinds and grey room left; Compact folds the blue chat segment while the bar gives a squeeze and the figure rolls down." },
+    { "id": "context-meter-2", "title": "Dot field", "description": "The same window as 200 dots on a 20 by 10 grid; hovering a dot or chip dims every other kind to 0.22 and Compact ripples the freed dots back to grey." },
+    { "id": "context-meter-3", "title": "Mono, read only", "description": "A 1000K session shown in four ink strengths instead of hues, with no Compact action." },
+    { "id": "context-meter-4", "title": "Composer ring", "description": "A composer with the 16px context ring beside the send circle; each send moves it from 62% to 84% in amber and 97% in red, with the exact count on hover." }
+  ],
+  "props": [
+    { "name": "kinds", "type": "{ id: string; name: string; k: number; compactTo?: number; color?: string }[]", "description": "Token counts in thousands. Kinds with compactTo shrink on Compact." },
+    { "name": "window", "type": "number", "default": "200", "description": "Context window size in thousands of tokens." },
+    { "name": "variant", "type": "\"bar\" | \"field\"", "default": "\"bar\"", "description": "One stacked bar or a 20 by 10 field of dots." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Swap the chart hues for ink strengths." },
+    { "name": "readOnly", "type": "boolean", "default": "false", "description": "Hide the Compact action." },
+    { "name": "stroke", "type": "boolean", "default": "true", "description": "The 1px hairline ring. Off removes it entirely." }
+  ]
+}
