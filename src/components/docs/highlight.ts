@@ -4,7 +4,7 @@ import { codeToHtml } from "shiki"
 
 export async function readSource(path: string) {
   "use cache"
-  return readFile(join(process.cwd(), path), "utf8")
+  return readFile(join(/*turbopackIgnore: true*/ process.cwd(), path), "utf8")
 }
 
 export async function highlight(code: string, lang = "tsx") {
