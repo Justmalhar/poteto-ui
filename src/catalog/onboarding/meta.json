@@ -1,0 +1,55 @@
+{
+  "name": "onboarding",
+  "title": "Onboarding",
+  "description": "A four step first run that ends in a ready chat",
+  "lead": "Welcome, interests, tools, then a practice chat whose suggested prompt comes from what the user picked. Steps slide on a spring with Back, Skip and Continue, and finishing lands on the real chat.",
+  "tier": "template",
+  "category": "Threads and setup",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/onboarding.tsx",
+    "src/components/templates/onboarding-data.ts",
+    "src/components/templates/onboarding-steps.tsx",
+    "src/components/templates/onboarding-try.tsx",
+    "src/components/templates/onboarding-ready.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/button",
+    "@poteto/chat-starter",
+    "@poteto/composer",
+    "@poteto/empty-state",
+    "@poteto/message",
+    "@poteto/streaming-text",
+    "@poteto/suggestions",
+    "@poteto/thread",
+    "@poteto/toggle"
+  ],
+  "inspiration": ["assistant-ui (concept): Onboarding"],
+  "demos": [
+    {
+      "id": "onboarding-1",
+      "title": "First run",
+      "description": "Pick interests, connect a tool and send the suggested prompt before landing in chat"
+    },
+    {
+      "id": "onboarding-2",
+      "title": "Phone width",
+      "description": "The same flow in a phone column with cooking and travel already picked"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultInterests",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Interest ids picked on first render. The first one picks the practice prompt."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

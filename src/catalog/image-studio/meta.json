@@ -1,0 +1,64 @@
+{
+  "name": "image-studio",
+  "title": "Image Studio",
+  "description": "A prompt to grid image studio with history, variations and upscale",
+  "lead": "Describe an image, pick a ratio, a style and how many takes, and watch each card form coarse to fine. Open any image to download it, vary it into a new row or upscale it, all drawn locally from the prompt.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/image-studio.tsx",
+    "src/components/templates/image-studio-data.ts",
+    "src/components/templates/image-studio-history.tsx",
+    "src/components/templates/image-studio-viewer.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/composer-panel",
+    "@poteto/dialog",
+    "@poteto/generation-card",
+    "@poteto/sheet",
+    "@poteto/suggestions"
+  ],
+  "inspiration": ["boardui (concept): AI Image Generation"],
+  "demos": [
+    {
+      "id": "image-studio-1",
+      "title": "Studio screen",
+      "description": "Send a prompt to fill a new row, then open an image to vary or upscale it"
+    },
+    {
+      "id": "image-studio-2",
+      "title": "Phone width",
+      "description": "History moves into a sheet and the grid drops to two columns"
+    }
+  ],
+  "props": [
+    {
+      "name": "sessions",
+      "type": "Session[]",
+      "default": "SESSIONS",
+      "description": "Past sessions in the history rail. The first one opens on load."
+    },
+    {
+      "name": "defaultStyle",
+      "type": "\"cinematic\" | \"watercolor\" | \"flat\" | \"neon\"",
+      "default": "\"cinematic\"",
+      "description": "Style chip selected on first render."
+    },
+    {
+      "name": "defaultAspect",
+      "type": "\"1:1\" | \"3:4\" | \"16:9\"",
+      "default": "\"1:1\"",
+      "description": "Aspect ratio selected on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

@@ -108,6 +108,7 @@
 
   --animate-shimmer: pt-shimmer 3.4s linear infinite;
   --animate-blink: pt-blink 1s ease-in-out infinite;
+  --animate-drift: pt-drift 4s ease-in-out infinite;
 }
 
 :root {
@@ -290,6 +291,18 @@
   }
   to {
     background-position: -100% center;
+  }
+}
+
+@keyframes pt-drift {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-8%, -10%);
   }
 }
 

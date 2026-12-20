@@ -42,7 +42,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Edges are `shadow-ring` (1px hairline), `shadow-ring-inset`, `shadow-float` (popovers, menus, dialogs only), `focus-visible:shadow-focus`. Never `shadow-sm` to `shadow-2xl`, never a colored `border-l-*` accent.
 - Radii: `rounded-dot` 2, `rounded-xs` 6, `rounded-sm` 10, `rounded-md` 14, `rounded-lg` 20, `rounded-xl` 28, `rounded-full` for every pill.
 - Motion: `ease-out-soft`, `ease-pop`, `ease-spring`, `ease-fold`; durations 160, 220, 260, 420ms via `duration-[160ms]`. Pressables use the `press` utility or `active:scale-[0.96]`. Nothing lifts on hover. Springs come from `motion/react` with `{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }`.
-- Utilities defined in `globals.css`: `press`, `focus-ring`, `glass`, `text-shimmer`, `hit-area`, `animate-blink`.
+- Utilities defined in `globals.css`: `press`, `focus-ring`, `glass`, `text-shimmer`, `hit-area`, `no-scrollbar`, `animate-blink`, `animate-drift`.
 - Wash pills disappear on the grey `bg-stage`. Place wash controls on a card or the background, and slabs (cards) on the stage.
 - Keep each base component's exported API identical to stock shadcn base-nova so other components and the docs keep compiling. Add props, never rename or remove exports.
 - Copy rules apply to all UI text, comments and meta.json: no em-dashes, no en-dashes, no middle-dot or bullet separators, no colored left borders.

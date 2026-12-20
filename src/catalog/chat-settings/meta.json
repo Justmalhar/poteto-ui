@@ -1,0 +1,67 @@
+{
+  "name": "chat-settings",
+  "title": "Chat Settings",
+  "description": "Every chat app setting in one page, with a save bar for changes",
+  "lead": "Six sections behind a left nav: general, personalization, model, memory, tools and connectors, and data controls. Edits collect in a save bar that slides up, and at phone width the nav becomes a list that drills in.",
+  "tier": "template",
+  "category": "Threads and setup",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/chat-settings.tsx",
+    "src/components/templates/chat-settings-data.ts",
+    "src/components/templates/chat-settings-row.tsx",
+    "src/components/templates/chat-settings-preferences.tsx",
+    "src/components/templates/chat-settings-account.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/alert-dialog",
+    "@poteto/button",
+    "@poteto/chat-starter",
+    "@poteto/input",
+    "@poteto/memory-chips",
+    "@poteto/select",
+    "@poteto/slider",
+    "@poteto/switch",
+    "@poteto/textarea",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": ["assistant-ui (concept): Settings panel"],
+  "demos": [
+    {
+      "id": "chat-settings-1",
+      "title": "Settings page",
+      "description": "Change a setting to raise the save bar, then clear memories or delete chats"
+    },
+    {
+      "id": "chat-settings-2",
+      "title": "Phone width",
+      "description": "The nav becomes a stacked list and each section opens with a back button"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultSection",
+      "type": "\"general\" | \"personalization\" | \"model\" | \"memory\" | \"tools\" | \"data\"",
+      "default": "\"general\"",
+      "description": "Section open on first render."
+    },
+    {
+      "name": "defaultSettings",
+      "type": "Settings",
+      "default": "DEFAULTS",
+      "description": "Saved values the page starts from. Discard returns to these until the next save."
+    },
+    {
+      "name": "memories",
+      "type": "Memory[]",
+      "default": "MEMORIES",
+      "description": "Saved memories listed in the Memory section."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

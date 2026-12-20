@@ -1,0 +1,68 @@
+{
+  "name": "voice-assistant",
+  "title": "Voice Assistant",
+  "description": "A full screen voice call with a live orb, captions and text mode",
+  "lead": "Hold to talk and the orb listens, thinks and speaks while captions show your words and the reply as they happen. Mute, change the voice, hide captions, or switch to text mode to read the call back and type.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/voice-assistant.tsx",
+    "src/components/templates/voice-assistant-data.ts",
+    "src/components/templates/voice-assistant-orb.tsx",
+    "src/components/templates/voice-assistant-transcript.tsx",
+    "src/components/templates/use-voice-session.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/label",
+    "@poteto/message",
+    "@poteto/popover",
+    "@poteto/radio-group",
+    "@poteto/streaming-text",
+    "@poteto/thread",
+    "@poteto/toggle-group",
+    "@poteto/voice-input"
+  ],
+  "inspiration": ["assistant-ui (concept): Voice conversation", "assistant-ui (concept): Orb"],
+  "demos": [
+    {
+      "id": "voice-assistant-1",
+      "title": "Voice call",
+      "description": "Hold the pill to talk through a scripted call, then switch to text mode"
+    },
+    {
+      "id": "voice-assistant-2",
+      "title": "Phone width",
+      "description": "The same call in a phone column with the Ember voice"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultMode",
+      "type": "\"voice\" | \"text\"",
+      "default": "\"voice\"",
+      "description": "Opens on the orb or on the text thread."
+    },
+    {
+      "name": "defaultVoice",
+      "type": "string",
+      "default": "\"juniper\"",
+      "description": "Voice selected in the picker on first render."
+    },
+    {
+      "name": "defaultCaptions",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows live captions under the orb."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}
