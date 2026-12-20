@@ -1,0 +1,64 @@
+{
+  "name": "team-members",
+  "title": "Team Members",
+  "description": "Invite people, set roles and manage seats for a workspace",
+  "lead": "Invite by email with a role, resend or revoke pending invites, and change roles or remove people from a searchable table. A seats meter counts members and invites, and every removal asks first, then offers undo.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/team-members.tsx",
+    "src/components/templates/team-members-data.ts",
+    "src/components/templates/team-members-invite.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Linear and Vercel (concept): Members settings"],
+  "demos": [
+    {
+      "id": "team-members-1",
+      "title": "Members page",
+      "description": "Invite a teammate, change a role, or remove someone and undo it from the toast"
+    },
+    {
+      "id": "team-members-2",
+      "title": "Phone width",
+      "description": "Panels stack and the members table scrolls sideways in a phone column"
+    },
+    {
+      "id": "team-members-3",
+      "title": "Seats full",
+      "description": "Every seat is taken, so new invites ask you to add seats first"
+    }
+  ],
+  "props": [
+    {
+      "name": "members",
+      "type": "TeamMember[]",
+      "default": "MEMBERS",
+      "description": "People in the workspace with name, email, role and last active. Mark the signed-in person with you."
+    },
+    {
+      "name": "invites",
+      "type": "PendingInvite[]",
+      "default": "INVITES",
+      "description": "Invites not accepted yet, each with an email, a role and when it was sent."
+    },
+    {
+      "name": "seats",
+      "type": "number",
+      "default": "10",
+      "description": "Seats on the plan. Members and pending invites both use one."
+    },
+    {
+      "name": "workspace",
+      "type": "string",
+      "default": "\"Northwind\"",
+      "description": "Workspace name used in the header and confirm copy."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

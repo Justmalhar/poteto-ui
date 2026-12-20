@@ -1,0 +1,69 @@
+{
+  "name": "prompt-library",
+  "title": "Prompt Library",
+  "description": "Saved prompts with fill-in fields, a live preview and one-click use",
+  "lead": "Search and filter saved prompts by category. Any word in double braces becomes a field, the preview fills as you type, and Copy or Use in chat sends the result. Create and edit prompts in a sheet.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/prompt-library.tsx",
+    "src/components/templates/prompt-library-data.ts",
+    "src/components/templates/prompt-library-detail.tsx",
+    "src/components/templates/prompt-library-editor.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["ChatGPT and Claude (concept): Saved prompts"],
+  "demos": [
+    {
+      "id": "prompt-library-1",
+      "title": "Library",
+      "description": "Filter by category, fill in a prompt's fields, then copy it or create a new one"
+    },
+    {
+      "id": "prompt-library-2",
+      "title": "Filled prompt",
+      "description": "Every field filled, so the preview reads as the final message and Use in chat sends it"
+    },
+    {
+      "id": "prompt-library-3",
+      "title": "Phone width",
+      "description": "The list fills the column and each prompt opens with a back button"
+    }
+  ],
+  "props": [
+    {
+      "name": "prompts",
+      "type": "SavedPrompt[]",
+      "default": "PROMPTS",
+      "description": "Saved prompts with title, category, description and body. Words in double braces become fields."
+    },
+    {
+      "name": "categories",
+      "type": "string[]",
+      "default": "CATEGORIES",
+      "description": "Filter chips over the list and the choices in the editor."
+    },
+    {
+      "name": "defaultPromptId",
+      "type": "string",
+      "description": "Prompt open on first render. At phone width it opens straight into the detail."
+    },
+    {
+      "name": "defaultValues",
+      "type": "Record<string, Record<string, string>>",
+      "default": "{}",
+      "description": "Field values to start with, keyed by prompt id and then field name."
+    },
+    {
+      "name": "onUse",
+      "type": "(text: string, prompt: SavedPrompt) => void",
+      "description": "Called with the filled prompt when someone picks Use in chat."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

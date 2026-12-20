@@ -1,0 +1,63 @@
+{
+  "name": "projects",
+  "title": "Projects",
+  "description": "Group chats, files and instructions into project workspaces",
+  "lead": "A searchable project list with grid and list layouts that opens into a project: instructions with a save state, knowledge files that upload with progress, the project's chats, and a composer that starts a new one.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/projects.tsx",
+    "src/components/templates/projects-data.ts",
+    "src/components/templates/projects-list.tsx",
+    "src/components/templates/projects-detail.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Claude (concept): Projects"],
+  "demos": [
+    {
+      "id": "projects-1",
+      "title": "Project list",
+      "description": "Search, star or switch to the list layout, then open a project or create one"
+    },
+    {
+      "id": "projects-2",
+      "title": "Project detail",
+      "description": "Edit instructions, add knowledge files, and start a chat that joins the list"
+    },
+    {
+      "id": "projects-3",
+      "title": "Phone width",
+      "description": "The list layout in a phone column; a project stacks its panels under the chats"
+    }
+  ],
+  "props": [
+    {
+      "name": "projects",
+      "type": "Project[]",
+      "default": "PROJECTS",
+      "description": "Projects with name, description, instructions, knowledge files and chats."
+    },
+    {
+      "name": "defaultProjectId",
+      "type": "string",
+      "description": "Opens this project on first render instead of the list."
+    },
+    {
+      "name": "defaultView",
+      "type": "\"grid\" | \"list\"",
+      "default": "\"grid\"",
+      "description": "Layout of the project list on first render."
+    },
+    {
+      "name": "onOpenChat",
+      "type": "(project: Project, chat: ProjectChat) => void",
+      "description": "Called when a chat row is opened, so a host can route to the conversation."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

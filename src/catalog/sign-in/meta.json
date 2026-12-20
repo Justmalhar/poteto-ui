@@ -1,0 +1,78 @@
+{
+  "name": "sign-in",
+  "title": "Sign In",
+  "description": "Sign in and sign up with SSO, magic links and a code check",
+  "lead": "Email and password with a show toggle, three SSO buttons, a sign-in link and a 6 digit code step, beside a product vignette that folds away in narrow frames. Every field validates, and each action shows its loading and error state.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/sign-in.tsx",
+    "src/components/templates/sign-in-data.ts",
+    "src/components/templates/sign-in-form.tsx",
+    "src/components/templates/sign-in-steps.tsx",
+    "src/components/templates/sign-in-panel.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion", "input-otp"],
+  "inspiration": ["shadcn blocks (concept): Login", "Claude and ChatGPT (concept): Sign in"],
+  "demos": [
+    {
+      "id": "sign-in-1",
+      "title": "Sign in",
+      "description": "Sign in to reach the code step; a password that starts with wrong shows the error"
+    },
+    {
+      "id": "sign-in-2",
+      "title": "Sign up at phone width",
+      "description": "Name, email and a password strength meter in a phone column without the side panel"
+    },
+    {
+      "id": "sign-in-3",
+      "title": "Code verification",
+      "description": "Type any 6 digits to finish; 000000 plays the wrong code path"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultMode",
+      "type": "\"sign-in\" | \"sign-up\"",
+      "default": "\"sign-in\"",
+      "description": "Which form shows first. A link under the form switches between them."
+    },
+    {
+      "name": "defaultStep",
+      "type": "\"form\" | \"verify\" | \"magic\" | \"done\"",
+      "default": "\"form\"",
+      "description": "Step open on first render: the form, the code check, the sign-in link sent, or signed in."
+    },
+    {
+      "name": "defaultEmail",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Email the form starts with and the code step names."
+    },
+    {
+      "name": "productName",
+      "type": "string",
+      "default": "\"Poteto\"",
+      "description": "Product name in the header, headings and buttons."
+    },
+    {
+      "name": "providers",
+      "type": "SsoProvider[]",
+      "default": "SSO_PROVIDERS",
+      "description": "SSO buttons, each with an id, a label and a lucide icon."
+    },
+    {
+      "name": "quote",
+      "type": "SignInQuote | null",
+      "default": "QUOTE",
+      "description": "Quote under the product vignette in the side panel. Null drops the panel."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

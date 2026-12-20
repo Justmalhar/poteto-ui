@@ -1,0 +1,89 @@
+{
+  "name": "plans-billing",
+  "title": "Plans and Billing",
+  "description": "Plan, usage, upgrades, card and invoices on one billing page",
+  "lead": "The current plan beside this cycle's usage, a plan grid with monthly and yearly prices, and a confirm that spells out what changes and when. Below sit the card, the billing email and a searchable invoice table with downloads.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/plans-billing.tsx",
+    "src/components/templates/plans-billing-data.ts",
+    "src/components/templates/plans-billing-plans.tsx",
+    "src/components/templates/plans-billing-account.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Claude and ChatGPT (concept): Billing settings", "Vercel (concept): Usage and plans"],
+  "demos": [
+    {
+      "id": "plans-billing-1",
+      "title": "Billing page",
+      "description": "Upgrade to Max to see the prorated confirm, or update the card and download an invoice"
+    },
+    {
+      "id": "plans-billing-2",
+      "title": "Phone width",
+      "description": "Every panel stacks into one column and the invoice table scrolls sideways"
+    },
+    {
+      "id": "plans-billing-3",
+      "title": "Free plan",
+      "description": "A free workspace near its limit, with upgrade buttons and no invoices yet"
+    }
+  ],
+  "props": [
+    {
+      "name": "plans",
+      "type": "Plan[]",
+      "default": "PLANS",
+      "description": "Plans in order from cheapest, each with monthly and yearly prices, credits and features."
+    },
+    {
+      "name": "defaultSubscription",
+      "type": "{ plan: string; interval: \"monthly\" | \"yearly\" }",
+      "default": "{ plan: \"pro\", interval: \"monthly\" }",
+      "description": "Plan and billing interval the page starts on."
+    },
+    {
+      "name": "cycle",
+      "type": "{ renewsOn: string; days: number; daysLeft: number }",
+      "default": "CYCLE",
+      "description": "The billing cycle, used for renewal copy and the prorated upgrade charge."
+    },
+    {
+      "name": "usage",
+      "type": "UsageCategory[]",
+      "default": "USAGE",
+      "description": "Credits used this cycle by category. The limit comes from the current plan."
+    },
+    {
+      "name": "daily",
+      "type": "number[]",
+      "default": "DAILY",
+      "description": "Daily credit totals for the cycle, oldest first, drawn as a sparkline."
+    },
+    {
+      "name": "invoices",
+      "type": "Invoice[]",
+      "default": "INVOICES",
+      "description": "Rows of the invoice table: id, ISO date, label, description, amount and status."
+    },
+    {
+      "name": "defaultPaymentMethod",
+      "type": "PaymentMethod",
+      "default": "PAYMENT_METHOD",
+      "description": "Card on file: brand, last four digits, expiry and name."
+    },
+    {
+      "name": "defaultBillingEmail",
+      "type": "string",
+      "default": "\"billing@northwind.dev\"",
+      "description": "Where invoices are sent. Editable on the page."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

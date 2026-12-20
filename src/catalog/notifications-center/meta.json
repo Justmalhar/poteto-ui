@@ -1,0 +1,58 @@
+{
+  "name": "notifications-center",
+  "title": "Notifications Center",
+  "description": "Agent runs, approvals, mentions and billing alerts in one inbox",
+  "lead": "Notifications grouped into Today and Earlier with unread dots, filters by type, mark all read and inline approve or decline. A settings tab sets in-app, email and push for each type, with a pause switch.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/notifications-center.tsx",
+    "src/components/templates/notifications-center-data.ts",
+    "src/components/templates/notifications-center-parts.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["Linear and GitHub (concept): Inbox"],
+  "demos": [
+    {
+      "id": "notifications-center-1",
+      "title": "Inbox",
+      "description": "Filter by type, approve the waiting migration, then mark everything read"
+    },
+    {
+      "id": "notifications-center-2",
+      "title": "Settings at phone width",
+      "description": "Per-type switches for in app, email and push, stacked in a phone column"
+    },
+    {
+      "id": "notifications-center-3",
+      "title": "Empty inbox",
+      "description": "What a new workspace sees before anything has happened"
+    }
+  ],
+  "props": [
+    {
+      "name": "notifications",
+      "type": "AppNotification[]",
+      "default": "NOTIFICATIONS",
+      "description": "Items with type, title, body, time and group. Runs carry an outcome and approvals can be pending."
+    },
+    {
+      "name": "defaultSettings",
+      "type": "NotificationSettings",
+      "default": "SETTINGS",
+      "description": "The pause switch and the in app, email and push choice for each type."
+    },
+    {
+      "name": "defaultTab",
+      "type": "\"inbox\" | \"settings\"",
+      "default": "\"inbox\"",
+      "description": "Tab open on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}
