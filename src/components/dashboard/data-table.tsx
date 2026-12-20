@@ -56,6 +56,8 @@ type DataTableProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   toolbar?: React.ReactNode
   empty?: { title: string; description?: string }
   minWidth?: number
+  /** Called when a row is clicked outside its own controls. Keep a focusable control in the row for keyboard users. */
+  onRowClick?: (row: T) => void
 }
 
 const ALIGN = { left: "text-left", right: "text-right", center: "text-center" } as const
@@ -78,6 +80,7 @@ function DataTable<T>({
   defaultPageSize = 10,
   pageSizes = [10, 25, 50],
   toolbar,
+  onRowClick,
   empty = { title: "Nothing here yet", description: "Rows appear here as soon as there is data." },
   minWidth = 640,
   className,
@@ -251,7 +254,18 @@ function DataTable<T>({
                 const id = getRowId(row)
                 const on = selected.has(id)
                 return (
-                  <TableRow key={id} data-state={on ? "selected" : undefined}>
+                  <TableRow
+                    key={id}
+                    data-state={on ? "selected" : undefined}
+                    className={cn(onRowClick && "cursor-pointer")}
+                    onClick={
+                      onRowClick &&
+                      ((e) => {
+                        if ((e.target as HTMLElement).closest("button, a, input, label, [role=checkbox], [role=menuitem]")) return
+                        onRowClick(row)
+                      })
+                    }
+                  >
                     {selectable && (
                       <TableCell className={cn(cellPad, "pl-3")}>
                         <Checkbox aria-label={`Select row ${id}`} checked={on} onCheckedChange={(v) => toggleRow(id, v)} />

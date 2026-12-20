@@ -148,7 +148,7 @@ function DashboardShellHeader({ crumbs = [], actions, className, children, ...pr
               const middle = i > 0 && i < last
               return (
                 <React.Fragment key={`${crumb.label}-${i}`}>
-                  {i > 0 && <BreadcrumbSeparator className={middle ? "hidden @md/shell:flex" : undefined} />}
+                  {i > 0 && <BreadcrumbSeparator className={middle ? "hidden @md/shell:flex" : "hidden @xs/shell:flex"} />}
                   <BreadcrumbItem className={cn("min-w-0", middle && "hidden @md/shell:inline-flex", i === 0 && last > 0 && "hidden @xs/shell:inline-flex")}>
                     {i === last ? (
                       <BreadcrumbPage className="truncate">{crumb.label}</BreadcrumbPage>
@@ -203,7 +203,7 @@ function DashboardPageHeader({ title, description, toolbar, actions, className, 
   return (
     <div
       data-slot="dashboard-page-header"
-      className={cn("flex flex-col gap-3 @2xl/shell:flex-row @2xl/shell:items-end @2xl/shell:justify-between", className)}
+      className={cn("flex flex-col gap-3 @4xl/shell:flex-row @4xl/shell:items-end @4xl/shell:justify-between", className)}
       {...props}
     >
       <div className="min-w-0">
@@ -211,7 +211,7 @@ function DashboardPageHeader({ title, description, toolbar, actions, className, 
         {description && <p className="mt-1 text-ui text-muted-foreground text-pretty">{description}</p>}
       </div>
       {(toolbar || actions) && (
-        <div className="flex flex-wrap items-center gap-2 @2xl/shell:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-2 @4xl/shell:flex-nowrap">
           {toolbar}
           {actions}
         </div>
