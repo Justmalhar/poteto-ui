@@ -1,0 +1,291 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "@/lib/utils"
+import { CodeBlock } from "@/components/ai/code-block"
+import { StreamingCaret } from "@/components/ai/streaming-text"
+
+type Block =
+  | { type: "heading"; level: number; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "code"; language: string; code: string; open: boolean }
+  | { type: "quote"; blocks: Block[] }
+  | { type: "list"; ordered: boolean; start: number; items: Block[][] }
+  | { type: "table"; head: string[]; rows: string[][]; align: ("left" | "center" | "right" | undefined)[] }
+  | { type: "rule" }
+
+const FENCE = /^\s{0,3}(`{3,}|~{3,})\s*([\w+#.-]*)/
+const HEADING = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/
+const RULE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/
+const LIST_ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/
+const TABLE_SEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/
+
+const indentOf = (line: string) => line.match(/^\s*/)![0].length
+const splitRow = (line: string) =>
+  line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim())
+
+function startsBlock(line: string, next?: string) {
+  return (
+    FENCE.test(line) ||
+    HEADING.test(line) ||
+    RULE.test(line) ||
+    LIST_ITEM.test(line) ||
+    /^\s*>/.test(line) ||
+    (line.includes("|") && next !== undefined && TABLE_SEP.test(next))
+  )
+}
+
+function parseBlocks(source: string): Block[] {
+  const lines = source.replace(/\r\n?/g, "\n").split("\n")
+  const blocks: Block[] = []
+  let i = 0
+
+  while (i < lines.length) {
+    const line = lines[i]
+
+    if (!line.trim()) {
+      i++
+      continue
+    }
+
+    const fence = line.match(FENCE)
+    if (fence) {
+      const marker = fence[1]
+      const body: string[] = []
+      i++
+      while (i < lines.length && !lines[i].trim().startsWith(marker)) body.push(lines[i++])
+      // A fence still being written mid-stream has no closing line yet.
+      const open = i >= lines.length
+      i++
+      blocks.push({ type: "code", language: fence[2] || "text", code: body.join("\n"), open })
+      continue
+    }
+
+    const heading = line.match(HEADING)
+    if (heading) {
+      blocks.push({ type: "heading", level: heading[1].length, text: heading[2] })
+      i++
+      continue
+    }
+
+    if (RULE.test(line)) {
+      blocks.push({ type: "rule" })
+      i++
+      continue
+    }
+
+    if (/^\s*>/.test(line)) {
+      const body: string[] = []
+      while (i < lines.length && /^\s*>/.test(lines[i])) body.push(lines[i++].replace(/^\s*>\s?/, ""))
+      blocks.push({ type: "quote", blocks: parseBlocks(body.join("\n")) })
+      continue
+    }
+
+    if (line.includes("|") && i + 1 < lines.length && TABLE_SEP.test(lines[i + 1])) {
+      const head = splitRow(line)
+      const align = splitRow(lines[i + 1]).map((cell) =>
+        cell.startsWith(":") && cell.endsWith(":") ? "center" : cell.endsWith(":") ? "right" : cell.startsWith(":") ? "left" : undefined
+      )
+      const rows: string[][] = []
+      i += 2
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) rows.push(splitRow(lines[i++]))
+      blocks.push({ type: "table", head, rows, align })
+      continue
+    }
+
+    const item = line.match(LIST_ITEM)
+    if (item) {
+      const base = item[1].length
+      const ordered = /\d/.test(item[2])
+      const items: string[][] = []
+      while (i < lines.length) {
+        const current = lines[i]
+        const match = current.match(LIST_ITEM)
+        if (match && match[1].length === base && /\d/.test(match[2]) === ordered) {
+          items.push([match[3]])
+        } else if (current.trim() && indentOf(current) > base) {
+          items[items.length - 1].push(current.slice(Math.min(indentOf(current), base + 2)))
+        } else if (!current.trim() && lines[i + 1] && indentOf(lines[i + 1]) > base) {
+          items[items.length - 1].push("")
+        } else break
+        i++
+      }
+      blocks.push({ type: "list", ordered, start: ordered ? parseInt(item[2], 10) : 1, items: items.map((lines) => parseBlocks(lines.join("\n"))) })
+      continue
+    }
+
+    const body = [line.trim()]
+    i++
+    while (i < lines.length && lines[i].trim() && !startsBlock(lines[i], lines[i + 1])) body.push(lines[i++].trim())
+    blocks.push({ type: "paragraph", text: body.join("\n") })
+  }
+
+  return blocks
+}
+
+const INLINE =
+  /(`+)([^`]+?)\1|\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|\*(?!\s)(.+?)\*|(?<![\w])_(?!\s)(.+?)_(?![\w])|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<]+[^\s<.,:;"')\]])/g
+
+const safeHref = (href: string) => (/^(https?:|mailto:|\/|#)/i.test(href) ? href : undefined)
+
+function renderInline(text: string, key = "i"): React.ReactNode[] {
+  const nodes: React.ReactNode[] = []
+  let last = 0
+  for (const match of text.matchAll(INLINE)) {
+    const index = match.index ?? 0
+    if (index > last) nodes.push(text.slice(last, index))
+    const k = `${key}-${index}`
+    const [, , code, strong, strongAlt, del, em, emAlt, label, href, bare] = match
+    if (code !== undefined) {
+      nodes.push(
+        <code key={k} className="rounded-xs bg-muted px-1.5 py-0.5 font-mono text-[0.867em]">
+          {code}
+        </code>
+      )
+    } else if (strong ?? strongAlt) {
+      nodes.push(<strong key={k} className="font-semibold">{renderInline(strong ?? strongAlt, k)}</strong>)
+    } else if (del) {
+      nodes.push(<del key={k} className="text-muted-foreground">{renderInline(del, k)}</del>)
+    } else if (em ?? emAlt) {
+      nodes.push(<em key={k}>{renderInline(em ?? emAlt, k)}</em>)
+    } else {
+      const url = safeHref(href ?? bare)
+      const children = label ? renderInline(label, k) : bare
+      nodes.push(
+        url ? (
+          <a
+            key={k}
+            href={url}
+            target={url.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+            className="rounded-dot text-signal underline decoration-[color-mix(in_srgb,var(--pt-signal)_40%,transparent)] underline-offset-3 outline-none transition-colors duration-[160ms] hover:decoration-current focus-visible:shadow-focus"
+          >
+            {children}
+          </a>
+        ) : (
+          <React.Fragment key={k}>{children}</React.Fragment>
+        )
+      )
+    }
+    last = index + match[0].length
+  }
+  if (last < text.length) nodes.push(text.slice(last))
+  return nodes
+}
+
+const HEADING_CLASS = [
+  "text-heading font-medium",
+  "text-title font-medium",
+  "text-prose font-medium",
+  "text-label font-medium",
+  "text-label font-medium text-ink-64",
+  "text-ui font-medium text-ink-64",
+]
+
+function renderBlocks(blocks: Block[], caret: boolean, key = "b"): React.ReactNode[] {
+  return blocks.map((block, index) => {
+    const k = `${key}-${index}`
+    const tail = caret && index === blocks.length - 1 ? <StreamingCaret /> : null
+    switch (block.type) {
+      case "heading": {
+        const Tag = `h${block.level}` as "h1"
+        return (
+          <Tag key={k} className={cn("mt-2 text-foreground first:mt-0", HEADING_CLASS[block.level - 1])}>
+            {renderInline(block.text, k)}
+            {tail}
+          </Tag>
+        )
+      }
+      case "paragraph":
+        return (
+          <p key={k} className="whitespace-pre-line">
+            {renderInline(block.text, k)}
+            {tail}
+          </p>
+        )
+      case "code":
+        return <CodeBlock key={k} code={block.code} language={block.language} data-open={block.open || undefined} />
+      case "quote":
+        return (
+          <blockquote key={k} className="flex flex-col gap-3 pl-3 text-muted-foreground">
+            {renderBlocks(block.blocks, !!tail, k)}
+          </blockquote>
+        )
+      case "list": {
+        const Tag = block.ordered ? "ol" : "ul"
+        return (
+          <Tag
+            key={k}
+            start={block.ordered && block.start !== 1 ? block.start : undefined}
+            className={cn(
+              "flex flex-col gap-1 pl-5 marker:text-ink-52",
+              block.ordered ? "list-decimal marker:font-mono marker:text-ui" : "list-disc"
+            )}
+          >
+            {block.items.map((item, itemIndex) => (
+              <li key={itemIndex} className="pl-1 [&>*+*]:mt-1">
+                {renderBlocks(item, !!tail && itemIndex === block.items.length - 1, `${k}-${itemIndex}`)}
+              </li>
+            ))}
+          </Tag>
+        )
+      }
+      case "table":
+        return (
+          <div key={k} className="scrollbar-thin overflow-x-auto rounded-md shadow-ring">
+            <table className="w-full border-collapse text-ui">
+              <thead className="bg-wash">
+                <tr>
+                  {block.head.map((cell, c) => (
+                    <th key={c} style={{ textAlign: block.align[c] }} className="px-3 py-2 text-left font-medium whitespace-nowrap">
+                      {renderInline(cell, `${k}-h${c}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r} className="shadow-[inset_0_1px_0_var(--border)]">
+                    {block.head.map((_, c) => (
+                      <td key={c} style={{ textAlign: block.align[c] }} className="px-3 py-2 font-normal">
+                        {renderInline(row[c] ?? "", `${k}-${r}-${c}`)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      case "rule":
+        return <hr key={k} className="h-px border-0 bg-rule" />
+    }
+  })
+}
+
+type MarkdownTextProps = React.ComponentProps<"div"> & {
+  text: string
+  streaming?: boolean
+}
+
+function MarkdownText({ text, streaming = false, className, ...props }: MarkdownTextProps) {
+  const blocks = React.useMemo(() => parseBlocks(text), [text])
+  const last = blocks[blocks.length - 1]
+  const inlineCaret = streaming && !!last && last.type !== "code" && last.type !== "table" && last.type !== "rule"
+  return (
+    <div
+      data-slot="markdown-text"
+      data-streaming={streaming || undefined}
+      aria-live="polite"
+      aria-busy={streaming}
+      className={cn("flex min-w-0 flex-col gap-3 text-prose font-normal text-foreground wrap-break-word", className)}
+      {...props}
+    >
+      {renderBlocks(blocks, inlineCaret)}
+      {streaming && !inlineCaret && <StreamingCaret className="ml-0" />}
+    </div>
+  )
+}
+
+export { MarkdownText, parseBlocks }
+export type { MarkdownTextProps, Block as MarkdownBlock }

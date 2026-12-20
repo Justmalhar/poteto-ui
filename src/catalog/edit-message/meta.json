@@ -1,0 +1,24 @@
+{
+  "name": "edit-message",
+  "title": "Edit message",
+  "description": "Edit a sent message in place, with a note that saving starts a new branch.",
+  "lead": "Turns a sent user bubble back into a field without leaving the thread. A note under the field says that saving forks the conversation, so nothing is lost. Enter saves, Shift+Enter adds a line, and Escape cancels.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.1",
+  "files": ["src/components/ai/edit-message.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/branch-switcher", "@poteto/message"],
+  "inspiration": ["assistant-ui Edit message"],
+  "demos": [
+    { "id": "edit-message-1", "title": "Edit in place", "description": "Hover the user bubble and press the pencil; saving a changed question adds a 2 / 2 branch switcher and streams a new answer." },
+    { "id": "edit-message-2", "title": "Editor open", "description": "The editor already open on a contract request, with the branch note, a ghost Cancel pill and an ink Save pill that stays disabled until the text changes." }
+  ],
+  "props": [
+    { "name": "defaultValue", "type": "string", "description": "The message as originally sent." },
+    { "name": "onSave", "type": "(value: string) => void", "description": "Called with the trimmed new text. Save is disabled until the text changes." },
+    { "name": "onCancel", "type": "() => void", "description": "Called by Cancel or Escape." },
+    { "name": "note", "type": "ReactNode", "description": "Text beside the branch icon explaining what saving does." },
+    { "name": "autoFocus", "type": "boolean", "default": "true", "description": "Focuses the field with the caret at the end on mount." }
+  ]
+}

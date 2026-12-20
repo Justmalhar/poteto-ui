@@ -1,0 +1,25 @@
+{
+  "name": "code-block",
+  "title": "Code block",
+  "description": "Shiki-highlighted code on a wash slab with a language label and a copy button.",
+  "lead": "Fenced code from an assistant reply. It highlights line by line as the code streams, so finished lines never retokenize, and long lines scroll inside the block instead of the page. Copy swaps to a check for 1.6 seconds.",
+  "tier": "ai",
+  "category": "Renderers",
+  "release": "v0.1",
+  "files": ["src/components/ai/code-block.tsx", "src/components/ui/code-block.tsx", "src/hooks/use-highlighted-code.ts", "src/lib/highlighter.tsx"],
+  "dependencies": ["shiki", "lucide-react", "class-variance-authority"],
+  "registryDependencies": [],
+  "inspiration": ["bencho code panes", "assistant-ui Code block"],
+  "demos": [
+    { "id": "code-block-1", "title": "Streaming code", "description": "A TypeScript retry helper typing itself into a block labeled retry.ts, highlighted as each line completes, looping." },
+    { "id": "code-block-2", "title": "Line numbers and headerless", "description": "A Python function with a filename header and line numbers, above a one-line bash command whose copy button shows on hover." }
+  ],
+  "props": [
+    { "name": "code", "type": "string", "description": "The source. It can grow while streaming." },
+    { "name": "language", "type": "string", "default": "\"text\"", "description": "Shiki language id or alias such as ts, py or sh. Unknown languages render plain." },
+    { "name": "filename", "type": "string", "description": "Shown in the header in place of the language." },
+    { "name": "lineNumbers", "type": "boolean", "default": "false", "description": "Adds a gutter of line numbers." },
+    { "name": "wrap", "type": "boolean", "default": "false", "description": "Wraps long lines instead of scrolling them." },
+    { "name": "showHeader", "type": "boolean", "default": "true", "description": "Without a header the copy button floats in the corner on hover." }
+  ]
+}

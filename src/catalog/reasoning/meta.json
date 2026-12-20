@@ -1,0 +1,22 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "description": "A Thinking disclosure that settles into Thought for 12s.",
+  "lead": "The model's reasoning, folded away until someone asks for it. While live the trigger shimmers Thinking; once done it reads Thought for 12s beside a chevron. Opened, the text sits at 13px in muted ink, set apart by a 12px indent and tone alone, never a border.",
+  "tier": "ai",
+  "category": "Reasoning",
+  "release": "v0.1",
+  "files": ["src/components/ai/reasoning.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "registryDependencies": ["@poteto/agent-thinking"],
+  "inspiration": ["assistant-ui Reasoning", "boardui:application/agent-thinking"],
+  "demos": [
+    { "id": "reasoning-1", "title": "Live, then done", "description": "Open reasoning streams under a shimmering Thinking label, then folds to Thought for Ns as the answer streams below, with a Replay pill." },
+    { "id": "reasoning-2", "title": "Collapsed after the fact", "description": "A closed Thought for 12s trigger above the final answer; pressing it slides the indented reasoning open." }
+  ],
+  "props": [
+    { "name": "streaming", "type": "boolean", "default": "false", "description": "Shows the shimmering Thinking label and counts elapsed time." },
+    { "name": "duration", "type": "number", "description": "Seconds spent thinking. Defaults to the time measured while streaming." },
+    { "name": "defaultOpen", "type": "boolean", "default": "streaming", "description": "Initial state. Uncontrolled, it opens while streaming and folds when streaming ends. Pass open and onOpenChange to control it." }
+  ]
+}

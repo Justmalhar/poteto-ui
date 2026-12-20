@@ -1,0 +1,22 @@
+{
+  "name": "branch-switcher",
+  "title": "Branch switcher",
+  "description": "A 2 / 3 pager for moving between regenerated or edited versions of a turn.",
+  "lead": "Every regenerate or edit forks the conversation. The switcher steps through those versions with two ghost chevrons around a caption counter in tabular numerals, and hides itself when there is only one version.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.1",
+  "files": ["src/components/ai/branch-switcher.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "inspiration": ["boardui:application/agent-chat", "assistant-ui Branches"],
+  "demos": [
+    { "id": "branch-switcher-1", "title": "Switching versions", "description": "An assistant answer on version 3 of 3; each chevron press streams in that version of the travel tip." },
+    { "id": "branch-switcher-2", "title": "Edge states", "description": "One pager on version 1 with the left chevron faded, one on 4 / 4 with the right chevron faded." }
+  ],
+  "props": [
+    { "name": "index", "type": "number", "description": "Zero-based index of the version on screen." },
+    { "name": "count", "type": "number", "description": "Total versions. Below 2 the switcher renders nothing." },
+    { "name": "onIndexChange", "type": "(index: number) => void", "description": "Called with the next or previous index." }
+  ]
+}
