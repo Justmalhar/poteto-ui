@@ -10,7 +10,7 @@ export default function PopoverSides() {
         <Popover key={side}>
           <PopoverTrigger render={<Button variant="secondary" className="capitalize" />}>{side}</PopoverTrigger>
           <PopoverContent side={side} className="w-56">
-            Opens on the {side}, 6px from the trigger, and flips when there is no room.
+            Opens on the {side} and flips to the other side when there is no room.
           </PopoverContent>
         </Popover>
       ))}

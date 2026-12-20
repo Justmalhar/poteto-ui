@@ -52,7 +52,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
+  "group/field flex w-full gap-2 data-invalid:text-destructive",
   {
     variants: {
       orientation: {
@@ -106,7 +106,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:shadow-ring has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-[160ms] has-[>[data-slot=field]]:ease-out-soft has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:shadow-[0_0_0_1px_var(--ring)] has-[>[data-slot=field]]:has-[:focus-visible]:shadow-focus *:data-[slot=field]:p-3 motion-reduce:transition-none",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:shadow-ring has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-[160ms] has-[>[data-slot=field]]:ease-out-soft has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:shadow-[0_0_0_1px_var(--ring)] has-[>[data-slot=field]]:has-[:focus-visible]:shadow-focus *:data-[slot=field]:p-3 motion-reduce:transition-none",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
@@ -120,7 +120,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-ui font-medium text-foreground group-data-[disabled=true]/field:opacity-50",
+        "flex w-fit items-center gap-2 text-ui font-medium text-foreground group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive",
         className
       )}
       {...props}

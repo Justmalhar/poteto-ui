@@ -20,7 +20,7 @@ export default function DrawerDirections() {
         <DrawerContent>
           <DrawerHeader className="pb-6">
             <DrawerTitle>Bottom sheet without a grabber</DrawerTitle>
-            <DrawerDescription>Still swipes down to close; the 36 by 4 bar is just hidden.</DrawerDescription>
+            <DrawerDescription>Still swipes down to close; only the grabber is hidden.</DrawerDescription>
           </DrawerHeader>
         </DrawerContent>
       </Drawer>

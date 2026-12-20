@@ -1,23 +1,61 @@
 {
   "name": "hover-card",
   "title": "Hover Card",
-  "description": "A float tier preview that opens when the pointer rests on a link or mention.",
-  "lead": "A preview that appears after the pointer rests on a mention, citation or model name. It uses the same float tier panel as Popover but opens on hover and focus, so it never takes a click. Keep it to information the reader could live without.",
+  "description": "Previews a mention, source or model without taking a click",
+  "lead": "A preview that appears when the pointer rests on a mention, citation or model name, and on keyboard focus. Keep it to details the reader could live without.",
   "tier": "base",
   "category": "Overlays",
   "release": "v0.1",
-  "files": ["src/components/ui/hover-card.tsx"],
-  "dependencies": ["@base-ui/react", "cn"],
-  "inspiration": ["shadcn Hover Card"],
+  "files": [
+    "src/components/ui/hover-card.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "inspiration": [
+    "shadcn Hover Card"
+  ],
   "demos": [
-    { "id": "hover-card-1", "title": "Mention", "description": "Resting on an underlined @maya in a sentence opens a card with initials, name, a short bio and last active time." },
-    { "id": "hover-card-2", "title": "Citation preview", "description": "A small wash 1 citation chip in a reply opens a source card above it with domain, title and a three line excerpt." },
-    { "id": "hover-card-3", "title": "Sides and delay", "description": "Four wash pills that open a card on each side after a shorter 200ms rest." },
-    { "id": "hover-card-4", "title": "Model details", "description": "The model name under an answer opens a card with a one line summary and three wash stat tiles." }
+    {
+      "id": "hover-card-1",
+      "title": "Mention preview",
+      "description": "Resting on @maya opens her initials, role and when she was last active"
+    },
+    {
+      "id": "hover-card-2",
+      "title": "Citation preview",
+      "description": "A numbered citation chip opens its source with domain, title and excerpt"
+    },
+    {
+      "id": "hover-card-3",
+      "title": "Sides and delay",
+      "description": "Four pills that open a card on each side after a shorter rest"
+    },
+    {
+      "id": "hover-card-4",
+      "title": "Model details",
+      "description": "The model name under an answer opens a summary and three stat tiles"
+    }
   ],
   "props": [
-    { "name": "delay", "type": "number", "default": "600", "description": "On HoverCardTrigger. Milliseconds of rest before opening." },
-    { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"bottom\"", "description": "On HoverCardContent. Preferred side." },
-    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"center\"", "description": "On HoverCardContent. Alignment against the trigger." }
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "600",
+      "description": "On HoverCardTrigger. Milliseconds of rest before opening."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "description": "On HoverCardContent. Preferred side."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"center\"",
+      "description": "On HoverCardContent. Alignment against the trigger."
+    }
   ]
 }

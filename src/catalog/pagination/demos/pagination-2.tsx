@@ -23,13 +23,13 @@ export default function PaginationEllipsisDemo() {
         <PaginationItem>
           <PaginationEllipsis />
         </PaginationItem>
-        <PaginationItem>
+        <PaginationItem className="max-sm:hidden">
           <PaginationLink href="#">7</PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#" isActive>8</PaginationLink>
         </PaginationItem>
-        <PaginationItem>
+        <PaginationItem className="max-sm:hidden">
           <PaginationLink href="#">9</PaginationLink>
         </PaginationItem>
         <PaginationItem>

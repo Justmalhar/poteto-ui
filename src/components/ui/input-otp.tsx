@@ -7,23 +7,33 @@ import { OTPInput, OTPInputContext } from "input-otp"
 function InputOTP({
   className,
   containerClassName,
+  defaultValue,
+  value,
+  onChange,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string
 }) {
+  // input-otp spreads defaultValue onto its always-controlled <input>, so own the uncontrolled state here.
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue == null ? "" : String(defaultValue))
   return (
     <OTPInput
       data-slot="input-otp"
-      containerClassName={cn("cn-input-otp flex items-center gap-2 has-disabled:opacity-50", containerClassName)}
+      containerClassName={cn("cn-input-otp flex max-w-full min-w-0 items-center gap-2 has-disabled:opacity-50", containerClassName)}
       spellCheck={false}
       className={cn("disabled:cursor-not-allowed", className)}
+      value={value ?? uncontrolled}
+      onChange={(next) => {
+        if (value === undefined) setUncontrolled(next)
+        onChange?.(next)
+      }}
       {...props}
     />
   )
 }
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="input-otp-group" className={cn("flex items-center gap-1.5", className)} {...props} />
+  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center gap-1.5", className)} {...props} />
 }
 
 function InputOTPSlot({
@@ -42,7 +52,7 @@ function InputOTPSlot({
       data-active={isActive}
       data-filled={char != null || undefined}
       className={cn(
-        "relative flex size-11 items-center justify-center rounded-sm bg-transparent text-heading text-foreground tabular-nums shadow-ring outline-none transition-[background-color,box-shadow] duration-[160ms] ease-out-soft data-filled:bg-wash-faint data-[active=true]:z-10 data-[active=true]:bg-transparent data-[active=true]:shadow-[0_0_0_1px_var(--ring)] aria-invalid:text-destructive aria-invalid:shadow-[0_0_0_1px_var(--destructive)] motion-reduce:transition-none",
+        "relative flex aspect-square w-11 min-w-0 shrink items-center justify-center rounded-sm bg-transparent text-heading text-foreground tabular-nums shadow-ring outline-none transition-[background-color,box-shadow] duration-[160ms] ease-out-soft data-filled:bg-wash-faint data-[active=true]:z-10 data-[active=true]:bg-transparent data-[active=true]:shadow-[0_0_0_1px_var(--ring)] aria-invalid:text-destructive aria-invalid:shadow-[0_0_0_1px_var(--destructive)] motion-reduce:transition-none",
         className
       )}
       {...props}

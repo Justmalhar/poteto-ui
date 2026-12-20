@@ -1,8 +1,8 @@
 {
   "name": "progress",
   "title": "Progress",
-  "description": "A 4px track with an ink fill, optional label and tabular value.",
-  "lead": "Shows how far along a known task is. The track is 4px of 8% grey and the ink fill eases to each new value over 420ms. Pass a null value for an indeterminate pulse.",
+  "description": "Shows how far a known task has come, or that it is still working",
+  "lead": "Shows how far along a known task is. The fill eases to each new value; pass a null value when the length is unknown and it pulses instead.",
   "tier": "base",
   "category": "Feedback",
   "release": "v0.1",
@@ -21,23 +21,23 @@
   "demos": [
     {
       "id": "progress-1",
-      "title": "Default",
-      "description": "A labeled progress bar reading Indexing files with 64% right aligned above a 4px track."
+      "title": "Labeled bar",
+      "description": "Indexing files with its percentage right aligned above the track"
     },
     {
       "id": "progress-2",
-      "title": "States",
-      "description": "Four tracks stacked: empty at 0, partway at 38, complete at 100, and indeterminate with a pulsing fill."
+      "title": "Four states",
+      "description": "Four bars stacked: empty, partway, complete and indeterminate"
     },
     {
       "id": "progress-3",
-      "title": "Live",
-      "description": "A Start button that runs a simulated five second download, the fill easing forward in steps until it reads 100%."
+      "title": "Live download",
+      "description": "A Start button runs a simulated download that eases forward to 100%"
     },
     {
       "id": "progress-4",
       "title": "Attachment upload",
-      "description": "A PDF attachment chip in a composer with a thin progress track under its name and a cancel button."
+      "description": "A PDF chip in a composer with a thin progress track and a cancel button"
     }
   ],
   "props": [
@@ -49,7 +49,13 @@
     {
       "name": "ProgressLabel / ProgressValue",
       "type": "component",
-      "description": "Children placed above the track: a 13px label and a right aligned tabular value."
+      "description": "Children placed above the track: a label on the left and a tabular value on the right."
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "default": "0 / 100",
+      "description": "The range value is measured against."
     }
   ]
 }

@@ -23,7 +23,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1 tabular-nums", className)}
+      className={cn("flex items-center gap-0.5 tabular-nums sm:gap-1", className)}
       {...props}
     />
   )
@@ -48,7 +48,11 @@ function PaginationLink({
     <Button
       variant={isActive ? "secondary" : "ghost"}
       size={size}
-      className={cn(isActive ? "bg-wash-on hover:bg-wash-on" : "text-ink-64 hover:text-foreground", className)}
+      className={cn(
+        isActive ? "bg-wash-on hover:bg-wash-on" : "text-ink-64 hover:text-foreground",
+        "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+        className
+      )}
       nativeButton={false}
       render={
         <a
@@ -71,7 +75,7 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("pl-3!", className)}
+      className={cn("max-sm:w-9 max-sm:px-0!", className)}
       {...props}
     >
       <ChevronLeftIcon data-icon="inline-start" />
@@ -89,7 +93,7 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("pr-3!", className)}
+      className={cn("max-sm:w-9 max-sm:px-0!", className)}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>

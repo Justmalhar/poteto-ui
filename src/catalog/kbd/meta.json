@@ -1,8 +1,8 @@
 {
   "name": "kbd",
   "title": "Kbd",
-  "description": "20px mono keycaps on a wash, for shortcuts in menus, hints and tooltips.",
-  "lead": "A keycap for keyboard shortcuts. It is 20px tall, set in 11px mono on a 6% wash with a 6px radius. Group several to spell a chord.",
+  "description": "Shows a shortcut as keycaps in menus, hints and tooltips",
+  "lead": "A keycap for keyboard shortcuts in menus, buttons and composer hints. Group several to spell a chord.",
   "tier": "base",
   "category": "Display",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "kbd-1",
-      "title": "Keys",
-      "description": "Single keycaps for Esc, Enter, Tab, the command symbol and the up arrow."
+      "title": "Single keys",
+      "description": "Keycaps for Esc, Enter, Tab, Command and the up arrow"
     },
     {
       "id": "kbd-2",
-      "title": "Chords",
-      "description": "Keycap groups spelling New chat, Search and Toggle sidebar, each with its label to the left."
+      "title": "Key chords",
+      "description": "Shortcuts for New chat, Search and Toggle sidebar, each beside its label"
     },
     {
       "id": "kbd-3",
       "title": "In a button",
-      "description": "A ghost Search button and an outline Stop button, each with a trailing keycap showing its shortcut."
+      "description": "A ghost Search button and an outline Stop button, each with its shortcut"
     },
     {
       "id": "kbd-4",
       "title": "Composer hint",
-      "description": "The caption under a composer: Enter to send, Shift Enter for a new line, Up to edit the last message."
+      "description": "The caption under a composer: send, new line and edit the last message"
     }
   ],
   "props": [

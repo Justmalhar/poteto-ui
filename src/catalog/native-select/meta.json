@@ -1,8 +1,8 @@
 {
   "name": "native-select",
   "title": "Native Select",
-  "description": "The browser select, restyled to the 36px field with an ink-3 chevron.",
-  "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly: 36px, rounded-sm, ring tier, ink ring on focus, with a 28px small size for toolbars.",
+  "description": "The platform picker, styled to match every other field",
+  "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly and comes in a small size for toolbars.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "native-select-1",
-      "title": "Default",
-      "description": "A model select at 36px showing Opus 5.5, with a chevron on the right."
+      "title": "Model select",
+      "description": "A model select showing Opus 5.5 with a chevron on the right"
     },
     {
       "id": "native-select-2",
       "title": "Sizes and groups",
-      "description": "A 28px small select beside a 36px select whose options are split into Fast and Deep optgroups."
+      "description": "A small select beside a default one whose options split into Fast and Deep"
     },
     {
       "id": "native-select-3",
-      "title": "States",
-      "description": "A disabled select faded to half beside an invalid select ringed in red."
+      "title": "Disabled and invalid",
+      "description": "A disabled select faded to half beside an invalid select ringed in red"
     },
     {
       "id": "native-select-4",
       "title": "Settings row",
-      "description": "A chat settings row: Reasoning effort with a muted hint on the left and a small select on the right."
+      "description": "Reasoning effort with a hint on the left and a small select on the right"
     }
   ],
   "props": [

@@ -8,7 +8,7 @@ export default function ItemDefault() {
       <ItemMedia variant="icon"><FileTextIcon /></ItemMedia>
       <ItemContent>
         <ItemTitle>Pricing proposal draft</ItemTitle>
-        <ItemDescription>Generated from 3 sources, edited 4 minutes ago</ItemDescription>
+        <ItemDescription>From 3 sources, edited 4 minutes ago</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button variant="secondary" size="sm">Review</Button>

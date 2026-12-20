@@ -3,7 +3,7 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/comp
 
 export default function InputOtpSeparated() {
   return (
-    <div className="rounded-lg bg-card p-5">
+    <div className="max-w-full rounded-lg bg-card p-5">
       <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS} defaultValue="482" aria-label="Verification code">
         <InputOTPGroup>
           <InputOTPSlot index={0} />

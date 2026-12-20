@@ -1,23 +1,59 @@
 {
   "name": "menubar",
   "title": "Menubar",
-  "description": "A pill row of menu triggers for desktop chat apps, each opening a floating menu.",
-  "lead": "The desktop app bar: Chat, Edit, View, each a 32px pill inside a ringed track. Once one menu is open, moving across the bar opens its neighbours. Every menu is a Dropdown Menu, so rows, shortcuts and the sliding highlight match the rest of the library.",
+  "description": "Desktop app menus in one pill row, opening neighbours as you glide",
+  "lead": "The desktop app bar: Chat, Edit, Help, each a pill inside a ringed track. Once one menu is open, moving across the bar opens its neighbours, and every menu shares Dropdown Menu rows and shortcuts.",
   "tier": "base",
   "category": "Menus",
   "release": "v0.1",
-  "files": ["src/components/ui/menubar.tsx"],
-  "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@poteto/dropdown-menu"],
-  "inspiration": ["bencho:magnet-select", "shadcn Menubar"],
+  "files": [
+    "src/components/ui/menubar.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@poteto/dropdown-menu"
+  ],
+  "inspiration": [
+    "bencho:magnet-select",
+    "shadcn Menubar"
+  ],
   "demos": [
-    { "id": "menubar-1", "title": "App menus", "description": "Chat, Edit and Help pills; each opens a menu with Kbd shortcuts such as New chat and Search chats." },
-    { "id": "menubar-2", "title": "Checkbox and radio items", "description": "A View menu with two checkbox toggles and a Light, Dark or Match system theme radio group." },
-    { "id": "menubar-3", "title": "Submenus and disabled", "description": "A File menu with an Export chat submenu, a disabled Print row and a red Clear history row, next to a disabled Team trigger." },
-    { "id": "menubar-4", "title": "Chat workspace bar", "description": "A chat card topped by Chat, Model and Tools menus that switch models and toggle which tools the assistant may use." }
+    {
+      "id": "menubar-1",
+      "title": "App menus",
+      "description": "Chat, Edit and Help menus with shortcuts such as New chat and Search chats"
+    },
+    {
+      "id": "menubar-2",
+      "title": "Checkbox and radio items",
+      "description": "A View menu with two toggles and a Light, Dark or Match system choice"
+    },
+    {
+      "id": "menubar-3",
+      "title": "Submenus and disabled",
+      "description": "A File menu with an Export submenu, a disabled Print and a red Clear history"
+    },
+    {
+      "id": "menubar-4",
+      "title": "Chat workspace bar",
+      "description": "A chat card topped by menus that switch models and choose allowed tools"
+    }
   ],
   "props": [
-    { "name": "disabled", "type": "boolean", "default": "false", "description": "On MenubarMenu or Menubar. Disables one menu or the whole bar." },
-    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "On Menubar. Arrow key direction between triggers." }
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "On MenubarMenu or Menubar. Disables one menu or the whole bar."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "On Menubar. Arrow key direction between triggers."
+    }
   ]
 }

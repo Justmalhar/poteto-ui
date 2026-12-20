@@ -30,7 +30,7 @@ export default function PopoverContextUsage() {
           <PopoverHeader>
             <PopoverTitle>Context window</PopoverTitle>
             <PopoverDescription>
-              {used.toLocaleString()} of {WINDOW.toLocaleString()} tokens
+              {used.toLocaleString("en-US")} of {WINDOW.toLocaleString("en-US")} tokens
             </PopoverDescription>
           </PopoverHeader>
           <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-track">
@@ -43,7 +43,7 @@ export default function PopoverContextUsage() {
               <li key={k.label} className="flex items-center gap-2 text-caption">
                 <span className="size-2 rounded-dot" style={{ background: k.color }} />
                 <span className="flex-1 text-muted-foreground">{k.label}</span>
-                <span className="tabular-nums">{k.tokens.toLocaleString()}</span>
+                <span className="tabular-nums">{k.tokens.toLocaleString("en-US")}</span>
               </li>
             ))}
           </ul>

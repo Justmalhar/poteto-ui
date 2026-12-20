@@ -1,8 +1,8 @@
 {
   "name": "empty",
   "title": "Empty",
-  "description": "A centered empty state with an icon circle, a title, a line of help and an action.",
-  "lead": "What a surface shows before it has content. An icon on a wash circle, a 16px title and one line that says what to do next, with the action right below.",
+  "description": "Tells people what belongs here and how to add the first one",
+  "lead": "What a surface shows before it has content. A quiet icon, a short title and one line that says what to do next, with the action right below.",
   "tier": "base",
   "category": "Feedback",
   "release": "v0.1",
@@ -20,23 +20,23 @@
   "demos": [
     {
       "id": "empty-1",
-      "title": "Default",
-      "description": "No conversations yet: a chat icon in a wash circle, a title, one line of help and an ink New chat button."
+      "title": "No conversations",
+      "description": "A chat icon, a title, one line of help and an ink New chat button"
     },
     {
       "id": "empty-2",
       "title": "On a card",
-      "description": "An empty project files card on the grey stage with Upload and Connect Drive buttons."
+      "description": "An empty project files card with Upload and Connect Drive actions"
     },
     {
       "id": "empty-3",
       "title": "No results",
-      "description": "A search that matched nothing, showing the query in the description and a link style Clear search action."
+      "description": "A search that matched nothing, echoing the query with a Clear search link"
     },
     {
       "id": "empty-4",
       "title": "New chat greeting",
-      "description": "The first screen of a new chat: a display greeting and four wash suggestion chips, plain media with no icon circle."
+      "description": "The first screen of a new chat: a large greeting and four suggestion chips"
     }
   ],
   "props": [

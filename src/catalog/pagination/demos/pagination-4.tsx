@@ -43,7 +43,6 @@ export default function PaginationChatHistory() {
                 href="#"
                 text="Newer"
                 aria-disabled={page === 1}
-                className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
                 onClick={go(page - 1)}
               />
             </PaginationItem>
@@ -59,7 +58,6 @@ export default function PaginationChatHistory() {
                 href="#"
                 text="Older"
                 aria-disabled={page === pages}
-                className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
                 onClick={go(page + 1)}
               />
             </PaginationItem>

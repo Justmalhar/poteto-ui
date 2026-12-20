@@ -1,8 +1,8 @@
 {
   "name": "field",
   "title": "Field",
-  "description": "Label, control, hint and error stacked with consistent spacing and invalid state.",
-  "lead": "Field is the layout around a control: label, description and error in one group, vertical, horizontal or responsive. Mark a field invalid once and the label and error take the destructive hue together. Wrap a Field in FieldLabel to turn a whole option into a selectable card.",
+  "description": "Keeps a label, control, hint and error together as one unit",
+  "lead": "The layout around a control: label, hint and error in one group, stacked or side by side. Mark a field invalid once and the label and error turn red together.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -23,23 +23,23 @@
   "demos": [
     {
       "id": "field-1",
-      "title": "Default",
-      "description": "A vertical field: Assistant name label, a filled input and a muted description below."
+      "title": "Labeled field",
+      "description": "An Assistant name field with its label above and a hint below"
     },
     {
       "id": "field-2",
-      "title": "Fieldset",
-      "description": "A Connect a provider fieldset with a legend, two fields in a group, and an Or separator before a third."
+      "title": "Provider fieldset",
+      "description": "A Connect a provider fieldset with two grouped fields and an Or before a third"
     },
     {
       "id": "field-3",
       "title": "Invalid and disabled",
-      "description": "An invalid temperature field with a red label and error, above a disabled field faded to half."
+      "description": "A temperature field with a red label and error above a disabled field"
     },
     {
       "id": "field-4",
       "title": "Choice cards",
-      "description": "Two horizontal fields wrapped as selectable cards, each a checkbox beside a title and hint; the checked card takes the ink ring."
+      "description": "Two options wrapped as selectable cards; the checked card takes the ink ring"
     }
   ],
   "props": [
@@ -52,7 +52,7 @@
     {
       "name": "data-invalid",
       "type": "boolean",
-      "description": "On Field. Turns the label and error text destructive."
+      "description": "On Field. Turns the label and error text destructive. Presence is enough, so data-invalid works on its own."
     },
     {
       "name": "errors",

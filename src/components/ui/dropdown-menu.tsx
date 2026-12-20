@@ -10,7 +10,7 @@ import { ChevronRightIcon, CheckIcon } from "lucide-react"
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
 const floatMotion =
-  "origin-(--transform-origin) bg-popover text-popover-foreground shadow-float outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[220ms] data-open:ease-out-soft data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-[160ms] motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100"
+  "origin-(--transform-origin) bg-popover text-popover-foreground [--card:var(--popover)] shadow-float outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[220ms] data-open:ease-out-soft data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-[160ms] motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100"
 
 const menuPopupClassName = cn(
   "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-44 overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg p-1.5",

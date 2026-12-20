@@ -1,8 +1,8 @@
 {
   "name": "input-otp",
   "title": "Input OTP",
-  "description": "44px code cells whose digits pop in with a small overshoot.",
-  "lead": "A one-time code field built on input-otp. Each cell is a 44px square on the ring tier; the active cell takes the ink ring and a blinking caret, and each digit pops in on the pop curve as it lands.",
+  "description": "Code cells that fill as you type and accept a pasted code",
+  "lead": "A one-time code field built on input-otp. The active cell shows a blinking caret and each digit pops in as it lands; paste a code and every cell fills at once.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "input-otp-1",
-      "title": "Default",
-      "description": "Six empty 44px cells in one row, the first ringed with a blinking caret once focused."
+      "title": "Six digits",
+      "description": "Six empty cells in one row; the first shows a blinking caret once focused"
     },
     {
       "id": "input-otp-2",
-      "title": "Separated",
-      "description": "Two groups of three digit-only cells split by a short rule-colored dash."
+      "title": "Split groups",
+      "description": "Two groups of three digit-only cells split by a short dash"
     },
     {
       "id": "input-otp-3",
-      "title": "States",
-      "description": "A disabled code faded to half above a wrong code whose cells ring red with red digits and an error line."
+      "title": "Disabled and invalid",
+      "description": "A disabled code above a wrong code that rings red with an error line"
     },
     {
       "id": "input-otp-4",
       "title": "Verify sign in",
-      "description": "A sign-in card asking for the code sent by email; completing it shows a Verifying spinner, then Signed in."
+      "description": "A sign-in card that verifies the code once it is complete, then reads Signed in"
     }
   ],
   "props": [
@@ -58,6 +58,21 @@
       "name": "aria-invalid",
       "type": "boolean",
       "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
+    },
+    {
+      "name": "value / onChange",
+      "type": "string / (value: string) => void",
+      "description": "Controlled value. Leave value out and pass defaultValue for an uncontrolled field."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "Starting code for an uncontrolled field."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "description": "Class for the row that holds the groups."
     }
   ]
 }

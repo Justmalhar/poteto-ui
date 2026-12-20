@@ -1,8 +1,8 @@
 {
   "name": "label",
   "title": "Label",
-  "description": "A 13px medium caption that names a control and fades with it when disabled.",
-  "lead": "Label names a form control at text-ui weight 500. It follows its peer: when the control beside it is disabled, the label fades and stops taking the pointer.",
+  "description": "Names a control and fades with it when the control is disabled",
+  "lead": "Names a form control. Click it to focus or toggle the control, and when the control is disabled the label fades with it and stops taking the pointer.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -17,23 +17,23 @@
   "demos": [
     {
       "id": "label-1",
-      "title": "Default",
-      "description": "A Workspace name label sitting 8px above its input."
+      "title": "Above an input",
+      "description": "A Workspace name label sitting just above its input"
     },
     {
       "id": "label-2",
       "title": "With checkbox",
-      "description": "A label beside a checkbox, clickable as one 18px row."
+      "description": "A label beside a checkbox; click either to toggle"
     },
     {
       "id": "label-3",
-      "title": "Disabled",
-      "description": "A label beside a disabled checkbox, both faded to half."
+      "title": "Disabled control",
+      "description": "A label beside a disabled checkbox, both faded to half"
     },
     {
       "id": "label-4",
       "title": "Required with hint",
-      "description": "A Display name label with a muted Required tag on the right, above its field."
+      "description": "A Display name label with a quiet Required tag on the right"
     }
   ],
   "props": [

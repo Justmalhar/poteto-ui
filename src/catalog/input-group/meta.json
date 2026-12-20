@@ -1,8 +1,8 @@
 {
   "name": "input-group",
   "title": "Input Group",
-  "description": "A field with icons, text, kbd hints and pill buttons sitting inside its ring.",
-  "lead": "Input Group puts addons inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The whole group carries one ring and one focus state, so the field reads as a single object.",
+  "description": "Puts icons, units, shortcuts and buttons inside the field itself",
+  "lead": "Addons live inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The group carries one ring and one focus state, so it reads as a single object.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -23,23 +23,23 @@
   "demos": [
     {
       "id": "input-group-1",
-      "title": "Search",
-      "description": "A search field with a leading magnifier icon and a trailing Cmd K hint."
+      "title": "Search field",
+      "description": "A search field with a leading magnifier and a trailing Cmd K hint"
     },
     {
       "id": "input-group-2",
-      "title": "Addons",
-      "description": "Three fields with text addons: a https prefix, a tokens suffix and a dollar budget with a USD unit."
+      "title": "Text addons",
+      "description": "A https prefix, a tokens suffix and a dollar budget with a USD unit"
     },
     {
       "id": "input-group-3",
-      "title": "States",
-      "description": "A copyable share link with a ghost copy button that turns to a check, a disabled group and an invalid group."
+      "title": "Copy and states",
+      "description": "A share link with a copy button that turns to a check, then disabled and invalid"
     },
     {
       "id": "input-group-4",
       "title": "Prompt field",
-      "description": "A compact chat prompt: an auto-growing textarea with an attach button and a model label below, and an ink send circle."
+      "description": "A growing prompt with an attach button, a model label and an ink send circle"
     }
   ],
   "props": [

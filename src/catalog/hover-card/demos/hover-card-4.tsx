@@ -3,7 +3,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 const stats = [
   { label: "Context", value: "1M tokens" },
   { label: "Speed", value: "Fast" },
-  { label: "Cutoff", value: "June 2026" },
+  { label: "Cutoff", value: "Jun 2026" },
 ]
 
 export default function HoverCardModelInfo() {
@@ -24,7 +24,7 @@ export default function HoverCardModelInfo() {
               </div>
               <dl className="grid grid-cols-3 gap-2">
                 {stats.map((s) => (
-                  <div key={s.label} className="flex flex-col gap-0.5 rounded-sm bg-wash px-2.5 py-2">
+                  <div key={s.label} className="flex flex-col gap-0.5 rounded-sm bg-wash px-2 py-2">
                     <dt className="text-meta text-muted-foreground">{s.label}</dt>
                     <dd className="truncate text-caption font-medium">{s.value}</dd>
                   </div>

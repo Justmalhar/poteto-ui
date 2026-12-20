@@ -1,24 +1,69 @@
 {
   "name": "pagination",
   "title": "Pagination",
-  "description": "Ghost page circles with tabular numerals and a washed circle for the current page.",
-  "lead": "Moves through long lists like chat history or a data table. Pages are 36px ghost circles in muted ink with tabular numerals, the current one held in a firm wash. Previous and Next collapse to bare chevrons on narrow screens.",
+  "description": "Moves through long lists one page at a time",
+  "lead": "Moves through long lists like chat history or a data table. The current page holds a firm wash, and Previous and Next shrink to bare chevrons on narrow screens.",
   "tier": "base",
   "category": "Navigation",
   "release": "v0.1",
-  "files": ["src/components/ui/pagination.tsx"],
-  "dependencies": ["lucide-react"],
-  "registryDependencies": ["@poteto/button"],
-  "inspiration": ["shadcn Pagination", "boardui:application/data-table"],
+  "files": [
+    "src/components/ui/pagination.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "shadcn Pagination",
+    "boardui:application/data-table"
+  ],
   "demos": [
-    { "id": "pagination-1", "title": "Default", "description": "Previous, pages 1 to 3 with page 2 washed, and Next." },
-    { "id": "pagination-2", "title": "Ellipsis", "description": "Page 8 of 24 with the first and last pages kept and the gaps folded into ellipses." },
-    { "id": "pagination-3", "title": "First page", "description": "On page 1 the Previous pill is faded and unclickable, and Next reads Older." },
-    { "id": "pagination-4", "title": "Chat history pages", "description": "A card of four chats per page with a 1 to 4 of 12 count and small page circles that swap the list." }
+    {
+      "id": "pagination-1",
+      "title": "Three pages",
+      "description": "Previous, pages 1 to 3 with page 2 current, and Next"
+    },
+    {
+      "id": "pagination-2",
+      "title": "Folded ranges",
+      "description": "Page 8 of 24 with the first and last pages kept and the gaps folded"
+    },
+    {
+      "id": "pagination-3",
+      "title": "First page",
+      "description": "On page 1 Previous is faded and unclickable, and Next reads Older"
+    },
+    {
+      "id": "pagination-4",
+      "title": "Chat history pages",
+      "description": "Four chats per page with a running count and page circles that swap the list"
+    }
   ],
   "props": [
-    { "name": "isActive", "type": "boolean", "default": "false", "description": "On PaginationLink. Marks the current page with a firm wash and aria-current." },
-    { "name": "size", "type": "Button size", "default": "\"icon\"", "description": "On PaginationLink. icon is 36px; icon-sm fits dense footers." },
-    { "name": "text", "type": "string", "default": "\"Previous\" or \"Next\"", "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint." }
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "default": "false",
+      "description": "On PaginationLink. Marks the current page with a firm wash and aria-current."
+    },
+    {
+      "name": "size",
+      "type": "Button size",
+      "default": "\"icon\"",
+      "description": "On PaginationLink. icon is 36px; icon-sm fits dense footers."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"Previous\" or \"Next\"",
+      "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint."
+    },
+    {
+      "name": "aria-disabled",
+      "type": "boolean",
+      "description": "On PaginationLink, PaginationPrevious or PaginationNext. Fades the link to half and stops clicks."
+    }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "A 36px text field on a hairline ring that firms to ink when focused.",
-  "lead": "The single line field every form in Poteto starts from. It sits on the ring tier at rounded-sm, washes faintly on hover and draws a 45 percent ink ring when focused. Invalid fields swap the ring for the destructive hue without moving a pixel.",
+  "description": "A single line field that firms its ring when you start typing",
+  "lead": "The single line field every form starts from. It washes faintly on hover, draws an ink ring when focused, and flags errors in red without moving a pixel.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "input-1",
-      "title": "Default",
-      "description": "A single 36px API key field with a placeholder, resting on a faint hairline ring."
+      "title": "API key",
+      "description": "A single API key field with a placeholder on a faint hairline"
     },
     {
       "id": "input-2",
-      "title": "Types",
-      "description": "Email, password, number and file inputs stacked, each at the same 36px height."
+      "title": "Input types",
+      "description": "Email, password, number and file inputs stacked at one shared height"
     },
     {
       "id": "input-3",
-      "title": "States",
-      "description": "A disabled field faded to half above an invalid field ringed in red with its error line."
+      "title": "Disabled and invalid",
+      "description": "A disabled field faded to half above an invalid field with its error line"
     },
     {
       "id": "input-4",
       "title": "Rename chat",
-      "description": "An inline rename row from a chat sidebar: the title field beside Cancel and Save pills."
+      "description": "An inline rename row from a chat sidebar with Cancel and Save"
     }
   ],
   "props": [
