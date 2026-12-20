@@ -1,1 +1,6 @@
 .env
+node_modules
+.next
+.playwright-mcp
+next-env.d.ts
+*.tsbuildinfo
