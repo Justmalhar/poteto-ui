@@ -1,0 +1,67 @@
+{
+  "name": "assistant-modal",
+  "title": "Assistant Modal",
+  "description": "A support chat that opens from a corner launcher over any page",
+  "lead": "A launcher bubble with an unread dot springs open into a floating support chat with quick replies, a streaming thread and past conversations. Escape closes it, and at phone width it fills the screen.",
+  "tier": "template",
+  "category": "Embedded assistants",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/assistant-modal.tsx",
+    "src/components/templates/assistant-modal-window.tsx",
+    "src/components/templates/assistant-modal-host.tsx",
+    "src/components/templates/assistant-modal-chat.ts",
+    "src/components/templates/assistant-modal-data.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@poteto/avatar",
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/dropdown-menu",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/suggestions",
+    "@poteto/table",
+    "@poteto/thread",
+    "@poteto/typing-indicator"
+  ],
+  "inspiration": [
+    "assistant-ui (concept): Assistant modal and launcher"
+  ],
+  "demos": [
+    {
+      "id": "assistant-modal-1",
+      "title": "Launcher over a page",
+      "description": "A billing page with the launcher waiting in the corner; click it to open the chat"
+    },
+    {
+      "id": "assistant-modal-2",
+      "title": "Chat open",
+      "description": "The window already open with the greeting and quick replies, ready for a message"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opens the chat window on first render."
+    },
+    {
+      "name": "quickReplies",
+      "type": "string[]",
+      "default": "QUICK_REPLIES",
+      "description": "Chips under the greeting. Picking one sends it."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height and holds the launcher in its corner."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "copilot-sidebar",
+  "title": "Copilot Sidebar",
+  "description": "An assistant docked beside a document that edits it in place",
+  "lead": "A resizable copilot pane next to a document editor. Select a paragraph and it joins the composer as context, replies offer an Apply button that rewrites the page, and Undo puts it back.",
+  "tier": "template",
+  "category": "Embedded assistants",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/copilot-sidebar.tsx",
+    "src/components/templates/copilot-sidebar-pane.tsx",
+    "src/components/templates/copilot-sidebar-doc.tsx",
+    "src/components/templates/copilot-sidebar-data.ts",
+    "src/components/templates/assistant-modal-chat.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@poteto/avatar",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/resizable",
+    "@poteto/suggestions",
+    "@poteto/thread",
+    "@poteto/typing-indicator"
+  ],
+  "inspiration": [
+    "assistant-ui (concept): Assistant sidebar"
+  ],
+  "demos": [
+    {
+      "id": "copilot-sidebar-1",
+      "title": "Docked beside a doc",
+      "description": "Select a paragraph, ask for a rewrite, then apply it to the page and undo it"
+    },
+    {
+      "id": "copilot-sidebar-2",
+      "title": "Phone width",
+      "description": "In a phone column the copilot opens as a sheet over the document"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the copilot pane on first render."
+    },
+    {
+      "name": "defaultSelectedId",
+      "type": "string",
+      "description": "Paragraph id selected on first render, shown as a context chip in the composer."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

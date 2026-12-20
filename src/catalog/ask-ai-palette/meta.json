@@ -1,0 +1,67 @@
+{
+  "name": "ask-ai-palette",
+  "title": "Ask AI Palette",
+  "description": "A command palette that searches the docs or answers with AI",
+  "lead": "Press Cmd K over a docs site to search pages and actions, or pick Ask AI to get a streamed answer with sources in place. Copy it, ask a follow-up, or continue the thread on the full chat page.",
+  "tier": "template",
+  "category": "Embedded assistants",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/ask-ai-palette.tsx",
+    "src/components/templates/ask-ai-palette-panel.tsx",
+    "src/components/templates/ask-ai-palette-host.tsx",
+    "src/components/templates/ask-ai-palette-chat.tsx",
+    "src/components/templates/ask-ai-palette-data.ts",
+    "src/components/templates/assistant-modal-chat.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@poteto/button",
+    "@poteto/command",
+    "@poteto/composer",
+    "@poteto/kbd",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/sources",
+    "@poteto/thread"
+  ],
+  "inspiration": [
+    "assistant-ui (concept): Assistant modal",
+    "Docs search palettes with an Ask AI row"
+  ],
+  "demos": [
+    {
+      "id": "ask-ai-palette-1",
+      "title": "Docs with Ask AI",
+      "description": "Hover the page and press Cmd K, or click search, then ask a question"
+    },
+    {
+      "id": "ask-ai-palette-2",
+      "title": "Phone width",
+      "description": "The same docs in a phone column, where the palette fills the width"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultPage",
+      "type": "string",
+      "default": "\"webhooks\"",
+      "description": "Docs page shown behind the palette on first render. Pass \"chat\" to open the full chat page."
+    },
+    {
+      "name": "recentQuestions",
+      "type": "string[]",
+      "default": "RECENT_QUESTIONS",
+      "description": "Questions listed under Recent when the search is empty. New questions join the top."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height. Cmd K or Ctrl K opens the palette while it is hovered or focused."
+    }
+  ]
+}
