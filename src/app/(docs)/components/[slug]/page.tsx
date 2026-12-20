@@ -3,13 +3,18 @@ import { Fragment, Suspense } from "react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
-import { isScreen } from "@/catalog/types"
+import { isScreen, TIER_LABELS } from "@/catalog/types"
+import { ExternalLinkIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Kbd } from "@/components/ui/kbd"
 import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
-import { DocsArticle, DocsHeader, DocsSection, PageNav } from "@/components/docs/docs-page"
-import { findItem } from "@/components/docs/nav"
+import { DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode } from "@/components/docs/docs-page"
+import { catalogNeighbours, findItem, slimItem, slug as slugify, tierHref } from "@/components/docs/nav"
+import { ShowcaseCard } from "@/components/docs/showcase-card"
+import { accessibilityFacts, motionFacts } from "@/components/docs/source-facts"
 
 export function generateStaticParams() {
   return catalog.map((item) => ({ slug: item.name }))
@@ -66,17 +71,41 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
   const imports = installable ? usageSnippet(sources) : ""
   const usage = imports ? await highlight(imports) : null
   const [hero, ...examples] = demos
+  const a11y = accessibilityFacts(sources.map((source) => source.code))
+  const motion = motionFacts(sources.map((source) => source.code))
+  const { previous, next } = catalogNeighbours(item.name)
+  const tierLink = tierHref(item.tier)
+  const crumbs = [
+    { title: TIER_LABELS[item.tier].title, href: tierLink },
+    ...(item.category !== TIER_LABELS[item.tier].title ? [{ title: item.category, href: tierLink.includes("#") ? undefined : `${tierLink}#${slugify(item.category)}` }] : []),
+  ]
+  const preview = (tall || item.tier === "section") && item.demos[0] ? `/preview/${item.name}/${item.demos[0].id}` : null
   const toc = [
     ...(installable ? [{ id: "installation", title: "Installation" }] : []),
     ...(usage ? [{ id: "usage", title: "Usage" }] : []),
     ...(examples.length ? [{ id: "examples", title: "Examples" }] : []),
     ...examples.map((demo) => ({ id: demo.id.split("/")[1], title: demo.title, depth: 1 })),
     ...(item.props?.length ? [{ id: "props", title: "API reference" }] : []),
+    ...(a11y ? [{ id: "accessibility", title: "Accessibility" }] : []),
+    ...(motion ? [{ id: "motion", title: "Motion" }] : []),
+    ...(previous || next ? [{ id: "related", title: "Related" }] : []),
   ]
 
   return (
     <DocsArticle toc={toc}>
-      <DocsHeader eyebrow={item.category} title={item.title} lead={item.lead} />
+      <DocsHeader
+        eyebrow={crumbs}
+        title={item.title}
+        lead={item.lead}
+        actions={
+          preview && (
+            <Button variant="outline" nativeButton={false} render={<a href={preview} target="_blank" rel="noreferrer" />}>
+              Open preview
+              <ExternalLinkIcon data-icon="inline-end" />
+            </Button>
+          )
+        }
+      />
 
       {hero && (
         <section id={hero.id.split("/")[1]} className="-mt-4 flex scroll-mt-20 flex-col">
@@ -177,7 +206,65 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
         </DocsSection>
       ) : null}
 
-      <PageNav href={`/components/${item.name}`} />
+      {a11y && (
+        <DocsSection id="accessibility" title="Accessibility">
+          <p className="max-w-2xl text-prose text-muted-foreground">Read from the component source, so this lists what the code sets, not what it promises.</p>
+          <DocsTable
+            head={["Source", "What it uses"]}
+            rows={[
+              ...(a11y.primitives.length ? [["Built on", <Chips key="p" values={a11y.primitives.map((name) => `Base UI ${name}`)} />]] : []),
+              ...(a11y.roles.length ? [["Roles", <Chips key="r" values={a11y.roles} code />]] : []),
+              ...(a11y.aria.length ? [["ARIA", <Chips key="a" values={a11y.aria} code />]] : []),
+              ...(a11y.keys.length
+                ? [
+                    [
+                      "Keys handled",
+                      <span key="k" className="flex flex-wrap gap-1.5">
+                        {a11y.keys.map((key) => (
+                          <Kbd key={key}>{key}</Kbd>
+                        ))}
+                      </span>,
+                    ],
+                  ]
+                : []),
+            ]}
+          />
+        </DocsSection>
+      )}
+
+      {motion && (
+        <DocsSection id="motion" title="Motion">
+          <DocsTable
+            head={["Kind", "Values"]}
+            rows={[
+              ...(motion.curves.length ? [["Curves", <Chips key="c" values={motion.curves} code />]] : []),
+              ...(motion.durations.length ? [["Durations", <Chips key="d" values={motion.durations} code />]] : []),
+              ...(motion.springs.length ? [["Springs", <Chips key="s" values={motion.springs} code />]] : []),
+              ...(motion.keyframes.length ? [["Keyframes", <Chips key="k" values={motion.keyframes} code />]] : []),
+              ["Reduced motion", motion.reduced.length ? `Handled with ${motion.reduced.join(" and ")}.` : "No reduced motion branch found in the source."],
+            ]}
+          />
+        </DocsSection>
+      )}
+
+      {(previous || next) && (
+        <DocsSection id="related" title="Related">
+          <div className="@container">
+            <div className="grid gap-4 @xl:grid-cols-2">
+              {previous && <ShowcaseCard item={slimItem(previous)} eyebrow="Previous" />}
+              {next && <ShowcaseCard item={slimItem(next)} eyebrow="Next" />}
+            </div>
+          </div>
+        </DocsSection>
+      )}
     </DocsArticle>
+  )
+}
+
+function Chips({ values, code }: { values: string[]; code?: boolean }) {
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {values.map((value) => (code ? <InlineCode key={value}>{value}</InlineCode> : <span key={value} className="text-foreground">{value}</span>))}
+    </span>
   )
 }

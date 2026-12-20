@@ -10,7 +10,10 @@ import { Kbd } from "@/components/ui/kbd"
 import { RELEASE_BADGE } from "@/catalog/types"
 import { cn } from "@/lib/utils"
 import { GUIDES } from "./guides"
-import type { SidebarGroup } from "./sidebar"
+import type { Release } from "@/catalog/types"
+
+// The minimal shape search needs; the sidebar's groups carry more and fit it.
+type SearchGroup = { tier: string; title: string; items: { name: string; title: string; description: string; release: Release; category: string }[] }
 
 const OpenSearch = createContext<() => void>(() => {})
 
@@ -26,7 +29,7 @@ function filter(value: string, search: string, keywords: string[] = []) {
   return rest.some((keyword) => keyword.includes(query)) ? 0.4 : 0
 }
 
-export function SearchProvider({ groups, children }: { groups: SidebarGroup[]; children: ReactNode }) {
+export function SearchProvider({ groups, children }: { groups: SearchGroup[]; children: ReactNode }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
 
@@ -86,6 +89,25 @@ export function SearchProvider({ groups, children }: { groups: SidebarGroup[]; c
         </Command>
       </CommandDialog>
     </OpenSearch.Provider>
+  )
+}
+
+export const useOpenSearch = () => useContext(OpenSearch)
+
+// The compact search control for the sidebar header: an icon and its shortcut.
+export function SearchKbdButton() {
+  const open = useContext(OpenSearch)
+  return (
+    <button
+      type="button"
+      onClick={open}
+      aria-label="Search the docs"
+      aria-keyshortcuts="Meta+K"
+      className="press focus-ring flex h-8 items-center gap-1.5 rounded-full bg-card pr-1.5 pl-2.5 text-ink-3 shadow-ring transition-colors duration-[160ms] hover:text-foreground"
+    >
+      <SearchIcon className="size-4" />
+      <Kbd>⌘K</Kbd>
+    </button>
   )
 }
 

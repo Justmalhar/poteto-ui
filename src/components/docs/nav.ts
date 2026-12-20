@@ -1,17 +1,75 @@
 import { catalog } from "@/catalog/generated"
 import { GUIDES, type DocsLink } from "./guides"
-import { TIER_CATEGORIES, TIER_LABELS, TIER_ORDER, type CatalogMeta, type Tier } from "@/catalog/types"
+import { isScreen, TIER_CATEGORIES, TIER_LABELS, TIER_ORDER, type CatalogMeta, type Release, type Tier } from "@/catalog/types"
 
-export type NavGroup = { tier: Tier; title: string; blurb: string; items: CatalogMeta[] }
+export type NavGroup = { tier: Tier; title: string; blurb: string; href: string; grouped: boolean; items: CatalogMeta[] }
 
+// The slim, serialisable item the client navs, search and galleries take.
+export type NavItem = {
+  name: string
+  title: string
+  description: string
+  release: Release
+  category: string
+  demo?: string
+  screen: boolean
+  // Shown as a scaled desktop thumbnail: full screens, and page sections that are laid out edge to edge.
+  wide: boolean
+  tier: Tier
+}
+export type SidebarGroup = { tier: Tier; title: string; blurb: string; href: string; grouped: boolean; items: NavItem[] }
+
+// Tiers without an index page of their own open as a section of /components.
+const TIER_HREF: Partial<Record<Tier, string>> = {
+  ai: "/components/ai",
+  generative: "/components/generative",
+  base: "/components/base",
+  dashboard: "/dashboards",
+  template: "/templates",
+  section: "/sections",
+}
+export const tierHref = (tier: Tier) => TIER_HREF[tier] ?? `/components#${tier}`
+export const hasIndex = (tier: Tier) => tier in TIER_HREF
+
+export const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+// Categories in display order: the declared order where a tier has one, else alphabetical.
+export function categoryOrder(tier: Tier, items: Pick<CatalogMeta, "category">[]) {
+  const declared = TIER_CATEGORIES[tier]
+  const found = [...new Set(items.map((item) => item.category))]
+  return declared ? [...declared.filter((name) => found.includes(name)), ...found.filter((name) => !declared.includes(name)).sort()] : found.sort()
+}
+
+// A tier gets category subheads when it declares categories, or when it is long enough to need them.
+// ponytail: 12 is a feel number, raise it if short tiers start sprouting one item subheads.
+const GROUP_AT = 12
 
 export function navGroups(): NavGroup[] {
   return TIER_ORDER.map((tier) => {
     const items = catalog.filter((item) => item.tier === tier)
-    const categories = TIER_CATEGORIES[tier]
-    if (categories) items.sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category))
-    return { tier, ...TIER_LABELS[tier], items }
+    const grouped = Boolean(TIER_CATEGORIES[tier]) || items.length > GROUP_AT
+    if (grouped) {
+      const order = categoryOrder(tier, items)
+      items.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
+    }
+    return { tier, ...TIER_LABELS[tier], href: tierHref(tier), grouped, items }
   }).filter((group) => group.items.length > 0)
+}
+
+export const slimItem = (item: CatalogMeta): NavItem => ({
+  name: item.name,
+  title: item.title,
+  description: item.description,
+  release: item.release,
+  category: item.category,
+  demo: item.demos[0] && `${item.name}/${item.demos[0].id}`,
+  screen: isScreen(item),
+  wide: isScreen(item) || item.tier === "section",
+  tier: item.tier,
+})
+
+export function sidebarGroups(): SidebarGroup[] {
+  return navGroups().map(({ items, ...group }) => ({ ...group, items: items.map(slimItem) }))
 }
 
 // Consecutive runs of one category, for groups whose items are sorted by category.
@@ -23,6 +81,14 @@ export function byCategory<T extends { category: string }>(items: T[]) {
     else runs.push({ category: item.category, items: [item] })
   }
   return runs
+}
+
+// A few items to feature for a tier: new ones first, one per category, then the rest in order.
+export function featured<T extends { release: Release; category: string; demo?: string }>(items: T[], count: number) {
+  const ranked = [...items.filter((item) => item.release === "v0.2"), ...items.filter((item) => item.release !== "v0.2")].filter((item) => item.demo)
+  const seen = new Set<string>()
+  const spread = ranked.filter((item) => !seen.has(item.category) && seen.add(item.category))
+  return [...spread, ...ranked.filter((item) => !spread.includes(item))].slice(0, count)
 }
 
 export function findItem(slug: string) {
@@ -38,5 +104,12 @@ export function neighbours(href: string) {
     ),
   ]
   const index = flat.findIndex((entry) => entry.href === href)
+  return { previous: flat[index - 1], next: flat[index + 1] }
+}
+
+// The catalog items either side of one, in sidebar order, for the Related cards.
+export function catalogNeighbours(name: string) {
+  const flat = navGroups().flatMap((group) => group.items)
+  const index = flat.findIndex((item) => item.name === name)
   return { previous: flat[index - 1], next: flat[index + 1] }
 }

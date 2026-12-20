@@ -1,17 +1,42 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { DocsCodeBlock } from "./code-block"
 import { highlight } from "./highlight"
 import { neighbours } from "./nav"
 import { Toc, type TocEntry } from "./toc"
 
-export function DocsHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+type Crumb = { title: string; href?: string }
+
+// The eyebrow is a plain label, or a breadcrumb trail of the tier and category a page sits in.
+export function DocsHeader({ eyebrow, title, lead, actions }: { eyebrow: string | Crumb[]; title: string; lead: string; actions?: ReactNode }) {
   return (
     <header className="flex flex-col gap-3">
-      <p className="text-ui text-muted-foreground">{eyebrow}</p>
-      <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.016em]">{title}</h1>
+      {typeof eyebrow === "string" ? (
+        <p className="text-ui text-muted-foreground">{eyebrow}</p>
+      ) : (
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1 text-ui text-muted-foreground">
+            {eyebrow.map((crumb, index) => (
+              <li key={crumb.title} className="flex items-center gap-1">
+                {index > 0 && <ChevronRightIcon aria-hidden className="size-3.5 text-ink-3" />}
+                {crumb.href ? (
+                  <Link href={crumb.href} className="focus-ring rounded-xs transition-colors duration-[160ms] hover:text-foreground">
+                    {crumb.title}
+                  </Link>
+                ) : (
+                  <span>{crumb.title}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.016em]">{title}</h1>
+        {actions && <div className="flex items-center gap-2">{actions}</div>}
+      </div>
       <p className="max-w-2xl text-prose text-muted-foreground">{lead}</p>
     </header>
   )

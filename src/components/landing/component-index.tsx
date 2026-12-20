@@ -1,5 +1,5 @@
 import Link from "next/link"
-import type { NavGroup } from "@/components/docs/nav"
+import { tierHref, type NavGroup } from "@/components/docs/nav"
 import { cn } from "@/lib/utils"
 import { COLUMN } from "./chapter"
 
@@ -11,7 +11,7 @@ export function ComponentIndex({ groups }: { groups: NavGroup[] }) {
       {groups.map((group) => (
         <div key={group.tier} className="flex flex-col gap-4 lg:flex-row lg:gap-8">
           <h3 className="flex shrink-0 items-baseline gap-2 lg:w-44">
-            <Link href={`/components#${group.tier}`} className="focus-ring rounded-xs text-title font-medium">
+            <Link href={tierHref(group.tier)} className="focus-ring rounded-xs text-title font-medium">
               {group.title}
             </Link>
             <span className="text-ui text-muted-foreground">{group.items.length}</span>

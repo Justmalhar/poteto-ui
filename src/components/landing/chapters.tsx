@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { findItem, type NavGroup } from "@/components/docs/nav"
+import { findItem, tierHref, type NavGroup } from "@/components/docs/nav"
 import type { Tier } from "@/catalog/types"
 import { cn } from "@/lib/utils"
 import { BaseGrid } from "./base-grid"
@@ -100,7 +100,7 @@ export function Chapters({ groups }: { groups: NavGroup[] }) {
           <Reveal>{chapter.hero}</Reveal>
           <ShowcaseRow items={chapter.cards} />
           <div className="mt-6 flex justify-center">
-            <ChevronLink href={`/components#${chapter.tier}`}>Browse all {group.items.length}</ChevronLink>
+            <ChevronLink href={tierHref(chapter.tier)}>Browse all {group.items.length}</ChevronLink>
           </div>
         </div>
       </Chapter>

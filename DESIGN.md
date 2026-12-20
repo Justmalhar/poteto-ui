@@ -598,47 +598,79 @@ The docs follow BoardUI's structure (captures in [`reference/boardui-index.jpg`]
 
 ### 11.1 Information architecture
 
-Left sidebar groups, in order:
+The site has two ways in that share one structure: a **top bar** with a mega menu for quick access to every tier, and a **sidebar** tree for moving between pages. Both are built from the same data (`navGroups()` and `sidebarGroups()` in `src/components/docs/nav.ts`, which read the catalog, `TIER_ORDER`, `TIER_LABELS` and `TIER_CATEGORIES`), so a new catalog item or category appears everywhere without a code change.
 
-1. **Getting Started:** Introduction, Installation, Theming, Dark mode, MCP Server, Agent Skills, llms.txt
-2. **Foundations:** Color, Typography, Motion, Sound, Iconography
-3. **AI Elements:** every entry in 10.3, alphabetical
-4. **Generative UI:** every entry in 10.4
-5. **Dashboards:** every entry in 10.6, grouped by category
-6. **Base:** every entry in 10.2, alphabetical
-7. **Templates:** every entry in 10.5, grouped by category
+Sidebar groups, in order:
 
-AI Elements sit above Base because they are why someone comes to Poteto. Items carry a `New` badge for 30 days after release and a `Soon` badge (muted, not a link) when planned.
+1. **New in v0.2:** every item with release `v0.2`, collapsed by default (it repeats items listed below)
+2. **Getting started:** Introduction, Installation, Theming, then All components
+3. **Foundations:** Color, Elevation, Iconography, Motion, Typography
+4. **AI Elements:** every entry in 10.3, grouped by category
+5. **Generative UI:** every entry in 10.4
+6. **Dashboards:** every entry in 10.6, grouped by category
+7. **Base:** every entry in 10.2, grouped by category
+8. **Templates:** every entry in 10.5, grouped by category
+9. **Sections:** marketing sections for the site around an AI product (Hero, Features, Pricing, Social proof, FAQ, CTA and footer, Changelog)
+
+A tier is grouped under category subheads when it declares `TIER_CATEGORIES`, or when it has more than 12 items (categories then sort alphabetically). Each tier opens with an **Overview** row that links to its index page. AI Elements sit above Base because they are why someone comes to Poteto. Items released in v0.2 carry a quiet `New` label; planned items a muted `Soon`.
+
+Index routes, one per tier:
+
+| Route | Tier |
+|---|---|
+| `/components` | Every tier on one page |
+| `/components/ai` | AI Elements |
+| `/components/generative` | Generative UI |
+| `/components/base` | Base |
+| `/dashboards` | Dashboards |
+| `/templates` | Templates |
+| `/sections` | Sections |
+
+Foundations have no page of their own; their Overview opens `/components#foundation`. Every index takes a `#category` hash (the category slugified, `#chat-apps`) that opens it already filtered.
 
 ### 11.2 Shell
 
-- **Sidebar:** 264px wide, a floating panel inset 12px from the viewport edges, `--pt-stage` background, `rounded-xl`. Top: logo, then a Quick Search field (36px wash pill, `search` 16, a `⌘K` Kbd at the right). Group labels in `text-caption` uppercase at `--muted-foreground` with 0.04em tracking, each collapsible with a chevron. Items are 34px rows, `text-ui` at weight 400, `rounded-sm`; hover takes `wash`, the current page takes `wash-firm` and weight 500. A 1px `rule` guide line runs down the left of each group's items, like a tree.
-- **Top bar:** breadcrumb (`Poteto > AI Elements > Agent Thinking`, `text-ui`, the last segment in ink) on the left. On the right: theme toggle, X, GitHub with star count, all 36px ring-tier buttons. The theme toggle reveals the next theme as a circle expanding from the click point (View Transitions API with `clip-path`, transitions frozen during capture), falling back to an instant switch.
-- **Main column:** max width 808px, 48px top padding.
-- **On this page:** right rail from `xl`, 200px, `text-ui` items at `--muted-foreground`, the section in view in ink at weight 500. Scroll-spy with IntersectionObserver.
-- **Mobile:** the sidebar becomes a Drawer opened from a menu button in the top bar; the right rail is hidden; preview frames go edge to edge with 16px padding.
+- **Top bar** (`SiteHeader`, shared by the docs and the landing page): 56px tall and sticky; clear at rest, it takes the Glass recipe and a hairline once content scrolls under it. From `lg` it shows the mega menu (below); on the right, search (a 208px pill on the landing page from `xl`, an icon otherwise), the theme toggle and GitHub, all 36px ghost buttons. The theme toggle reveals the next theme as a circle expanding from the click point (View Transitions API with `clip-path`), falling back to an instant switch with reduced motion or without the API. Below `lg` a menu button on the left opens the sidebar tree in a left Sheet, the same tree as the desktop sidebar with its filter.
+- **Mega menu:** a Navigation Menu with five entries: Components, Templates, Dashboards, Sections, Docs. A trigger reads as current (ink instead of `ink-64`) on its tiers' index pages and item pages. Each panel sits on the popover slab:
+  - *A single tier* (Templates, Dashboards, Sections): a 220px column with the tier title, count and blurb, its categories as 28px rows with counts (each opening the index at `#category`), and Browse all; beside it a `wash-faint` well of two or three featured items (new items first, one per category), each a live thumbnail over its title and one line.
+  - *Components*: one column per tier (AI Elements, Generative UI, Base), each topped with a featured thumbnail, then the tier heading, its categories (or its items when the tier is short and flat) and Browse all, with a full-width row to `/components` at the foot.
+  - *Docs*: the guides with their descriptions, and the foundations in a `wash-faint` well.
+  - A thumbnail never sits inside the anchor, because a demo can hold links of its own: the tile is a box, its title link stretches over it with an `::after` overlay, and the tile takes the hover wash and the focus ring. Thumbnails mount only while their panel is open.
+  - Keyboard: Tab reaches the triggers; Enter, Space or ArrowDown opens a panel; ArrowLeft and ArrowRight move between triggers; Tab walks the panel; Escape closes it and returns focus to its trigger.
+- **Sidebar:** 288px column holding a 264px floating panel inset 12px, `--pt-stage`, `rounded-xl`. The header stays put while the list scrolls under it: the logo with a compact search control (`search` 16 and a `⌘K` Kbd, a card pill), then the **filter** field (36px card pill, `list-filter` 16, a `/` Kbd hint on fine pointers). The list fades out at whichever edge has more to scroll (a 24px mask at the top, 32px at the bottom).
+  - Tier rows are 32px, `text-ui` weight 500 in ink, a disclosure chevron on the left and the item count on the right. Category subheads are 28px, `text-caption` muted with their own chevron and count. Items are 32px rows, `text-ui` weight 400 at `ink-64`, `rounded-sm`; hover takes a faint card fill, the current page takes the card slab, ink and weight 500. A 1px `rule` guide line runs down each tier, like a tree.
+  - Open and closed tiers and categories persist in `localStorage` (`poteto-docs-sidebar`), read after hydration so the server render matches. Landing on a page inside a closed section opens it, and the current row scrolls to the middle of the list.
+  - The filter narrows the tree in place as you type: it matches titles and category names, ignores the collapsed state, hides the New group, shows matched counts, and marks the matching run of each title with a `signal` tint. With no match it shows an empty card that offers full search instead. Keys: `/` focuses the filter from anywhere outside a text field; ArrowDown moves into the list; Enter opens the first match; Escape clears, then blurs. In the list, ArrowUp and ArrowDown walk the rows (links and section toggles), Home and End jump to the ends.
+- **Main column:** max width 1100px, 32px top padding.
+- **On this page:** right rail from `xl`, 200px, `text-ui` items at `--muted-foreground`, the section in view in ink at weight 500.
+- **Mobile:** the top bar shows the menu button, the logo, a search icon, theme and GitHub. The right rail is hidden; preview frames go edge to edge with 16px padding.
 
-### 11.3 Index page (`/components`)
+### 11.3 Index pages
 
-- H1 "Components" in `text-heading` scaled to 28px, then one paragraph in `text-prose` muted with an inline code chip for the install command.
-- One section per tier: heading in `text-title` 20px, then the item count and a one-line description in `--muted-foreground` on the same baseline (as separate elements).
-- A grid of **showcase cards**: 3 columns from `lg`, 2 from `md`, 1 below, 16px gap. Card: `rounded-xl`, ring tier. Top is the preview well (`--pt-stage`, 280px tall, the live component centered at natural size). Below it, a caption with padding 20: title `text-title`, description `text-ui` muted clamped to two lines, a 32px ghost Save (bookmark) button at the right of the title line. The whole card is a link unless the preview is interactive, in which case only the caption is.
+Every index (`/components` and the tier routes in 11.1) is a shadcn-blocks style gallery.
+
+- **Header:** on tier pages under Components, a `Components >` breadcrumb. H1 in the display family at 32px, then one `text-prose` muted paragraph: the tier blurb and a generated summary ("22 items in 6 categories, 20 new in v0.2.").
+- **Filter:** a segmented control (the Tabs list) of All plus one chip per category (per tier on `/components`), each with its count. It sticks under the top bar on a blurred page fill and scrolls sideways on narrow screens. The choice lives in the URL hash, so menu and sidebar links can open it pre-filtered; the prerender shows All and the hash applies after hydration. Shown sections fade in over 260ms (none with reduced motion).
+- **Sections:** heading in `text-heading` with the count beside it; on `/components` also the tier blurb, category subheads in `text-label` at `ink-64`, and a Browse all link to the tier's own page.
+- **Showcase cards:** laid out by the gallery's own width with container queries: 3 columns from `@4xl`, 2 from `@xl`, 1 below, 16px gap. Card: `rounded-xl`, ring tier, the whole card one link (an `::after` overlay on the title, so the preview never sits inside the anchor). Top is the preview well: for components a 260px well (`--pt-stage`, or the card slab for Base) with the first demo live, scaled to fit and fading out at the bottom when tall. Full screens and page sections get a **scaled screen** instead: the demo laid out at 1280 by 800 and scaled to the card at 16:10, in a stage bezel; a run made only of these goes 2 columns from `@2xl`. Below the well, padding 20: title `text-title` with the New badge, description `text-ui` muted clamped to two lines.
+- **Lazy previews:** a component thumbnail mounts when its well is fully on screen; a scaled screen mounts within 200px of the viewport and unmounts again once it leaves, behind a fixed aspect ratio so nothing jumps.
 - Hover on a card: the preview well steps one rung up the wash ladder. No lift.
+- A tier with no items yet shows a stage-colored empty state with a link to All components.
 
 ### 11.4 Component page anatomy
 
 In this order, matching BoardUI's detail pages:
 
-1. **Header:** H1 (component name), a Save button at the right. A lead paragraph of two or three sentences: what it is, where it sits in a chat UI, what the variants are.
+1. **Header:** a breadcrumb of the tier and category (each a link into the tier index, the category at its `#category` filter), the H1 (component name), and at the right an **Open preview** button for full screens and page sections that opens `/preview/<slug>/<slug>-1` in a new tab. A lead paragraph of two or three sentences: what it is, where it sits in a chat UI, what the variants are.
 2. **Preview / Code:** a segmented control (`Preview` with `eye` 16, `Code` with `code` 16) on the left, a split **Copy page** button on the right whose menu offers Copy as Markdown, Open in Claude, Open in ChatGPT, View as Markdown.
 3. **Preview frame:** `rounded-xl` with the ring tier, min height 340, `--pt-stage` well. Variants switch with a segmented control centered at the top of the frame. Components are shown in context: Agent Thinking sits above a real composer under a real user message, never floating alone.
 4. **Installation:** tabs `CLI` and `Manual`. CLI shows package manager tabs (`bun` first, then `pnpm`, `npm`, `yarn`) over a single command: `bunx shadcn@latest add https://poteto-ui.dev/r/<name>.json`. Manual shows the files to copy, the npm packages, and the CSS variables to add. A one-line note under the tabs: "Dark mode ready: follows Poteto tokens automatically."
 5. **Usage:** the import and the smallest working example.
 6. **One section per variant:** H2, one paragraph that describes what the variant looks like and when to use it, a live preview, and a collapsible `usage` snippet.
 7. **Props:** a table with Prop, Type, Default, Description. Types in mono, defaults in mono chips.
-8. **Accessibility:** a keyboard table (Key, Action) and the ARIA roles used.
-9. **Motion:** curves and durations used, and what reduced motion does.
-10. **Related:** two showcase cards for the previous and next component.
+8. **Accessibility:** generated from the component source, never written by hand: the Base UI primitives it is built on, the `role` values and `aria-*` attributes it sets, and the keys its handlers test. Skipped when the source sets none. It claims nothing the code does not say.
+9. **Motion:** generated from the source: the curve tokens, durations, springs and keyframe utilities used, and how reduced motion is handled (`motion-reduce` variants, a `prefers-reduced-motion` query, `useReducedMotion`), or that the source has no reduced motion branch. Skipped for components that do not move.
+10. **Related:** two showcase cards, Previous and Next, for the catalog items either side in sidebar order.
 
 Base component pages swap steps 3 and 6 for the Watermelon UI variant grid: a 2-column grid (1 on mobile) of numbered demos (`Button 1`, `Button 2`), each cell with its title, a one-line description of exactly what it shows, a `code` toggle that flips the cell to its source, and the live demo centered in a 280px well.
 

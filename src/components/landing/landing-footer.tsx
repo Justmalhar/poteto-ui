@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Logo } from "@/components/docs/logo"
+import { tierHref } from "@/components/docs/nav"
 import { GITHUB } from "./landing-nav"
 
 const COLUMNS = [
@@ -7,9 +8,10 @@ const COLUMNS = [
     title: "Library",
     links: [
       { href: "/components", label: "All components" },
-      { href: "/components#ai", label: "AI Elements" },
-      { href: "/components#dashboard", label: "Dashboards" },
-      { href: "/components#template", label: "Templates" },
+      { href: tierHref("ai"), label: "AI Elements" },
+      { href: tierHref("dashboard"), label: "Dashboards" },
+      { href: tierHref("template"), label: "Templates" },
+      { href: tierHref("section"), label: "Sections" },
     ],
   },
   {

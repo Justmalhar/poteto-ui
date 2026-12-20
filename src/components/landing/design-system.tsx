@@ -8,7 +8,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { LiveMount } from "./live-mount"
 import { Reveal } from "./motion"
-import { useThemeFlip } from "./use-theme-flip"
+import { useThemeFlip } from "@/components/docs/use-theme-flip"
 
 const LADDER = [
   { name: "wash-faint", mix: 4, className: "bg-wash-faint" },
