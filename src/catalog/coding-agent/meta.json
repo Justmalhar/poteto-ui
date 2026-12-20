@@ -1,0 +1,74 @@
+{
+  "name": "coding-agent",
+  "title": "Coding Agent",
+  "description": "A coding agent session with tasks, approvals and a live diff",
+  "lead": "A session thread where the agent reads files, edits them and asks before it runs tests, beside a panel with the diff, terminal and file tree. Open a pull request from the header when the change looks right.",
+  "tier": "template",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/coding-agent.tsx",
+    "src/components/templates/coding-agent-data.ts",
+    "src/components/templates/coding-agent-run.ts",
+    "src/components/templates/coding-agent-session.tsx",
+    "src/components/templates/coding-agent-panel.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/button",
+    "@poteto/code-block",
+    "@poteto/composer",
+    "@poteto/drawer",
+    "@poteto/empty-state",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/stopped-run",
+    "@poteto/suggestions",
+    "@poteto/tabs",
+    "@poteto/task-list",
+    "@poteto/terminal-block",
+    "@poteto/thread",
+    "@poteto/toast",
+    "@poteto/tool-approval",
+    "@poteto/tool-call"
+  ],
+  "inspiration": ["Claude Code (concept): Agent session", "Cursor (concept): Agent with review panel"],
+  "demos": [
+    {
+      "id": "coding-agent-1",
+      "title": "Agent session",
+      "description": "Send a prompt, approve the test run, then read the diff and open a pull request"
+    },
+    {
+      "id": "coding-agent-2",
+      "title": "Phone width",
+      "description": "The same session in a phone column, with the diff and terminal in a drawer"
+    }
+  ],
+  "props": [
+    {
+      "name": "branch",
+      "type": "string",
+      "default": "\"fix/invoice-timezone\"",
+      "description": "Working branch shown in the header and in the pull request toast."
+    },
+    {
+      "name": "baseBranch",
+      "type": "string",
+      "default": "\"main\"",
+      "description": "Branch the pull request targets."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "SUGGESTIONS",
+      "description": "Chips under the composer on the empty state. Picking one starts the session."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

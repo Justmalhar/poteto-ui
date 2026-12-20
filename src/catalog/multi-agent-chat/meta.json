@@ -1,0 +1,75 @@
+{
+  "name": "multi-agent-chat",
+  "title": "Multi-agent Chat",
+  "description": "Watch a team of agents plan, build and sign off on one task",
+  "lead": "A planner, researcher, coder and reviewer share one thread. Each turn carries its agent, handoffs read as rows, and a roster and progress strip show who is working, with pause and stop at hand.",
+  "tier": "template",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/multi-agent-chat.tsx",
+    "src/components/templates/multi-agent-chat-data.ts",
+    "src/components/templates/multi-agent-chat-run.ts",
+    "src/components/templates/multi-agent-chat-roster.tsx",
+    "src/components/templates/multi-agent-chat-thread.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-plan",
+    "@poteto/agent-thinking",
+    "@poteto/avatar",
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/empty-state",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/progress",
+    "@poteto/stopped-run",
+    "@poteto/suggestions",
+    "@poteto/thread",
+    "@poteto/tool-call"
+  ],
+  "inspiration": ["boardui (concept): Multi-agent Chat"],
+  "demos": [
+    {
+      "id": "multi-agent-chat-1",
+      "title": "Agent team",
+      "description": "Send a task and watch the plan, the handoffs and each agent's tool calls until review"
+    },
+    {
+      "id": "multi-agent-chat-2",
+      "title": "Phone width",
+      "description": "Opens mid-run in a phone column, with the roster folded into an avatar stack"
+    }
+  ],
+  "props": [
+    {
+      "name": "greeting",
+      "type": "ReactNode",
+      "default": "\"Give the team a task.\"",
+      "description": "Large line on the empty state."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Muted line under the greeting."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "SUGGESTIONS",
+      "description": "Chips under the composer on the empty state. Picking one starts a run."
+    },
+    {
+      "name": "initialTask",
+      "type": "string",
+      "description": "Starts this task on mount, so the screen opens mid-run."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "agent-builder",
+  "title": "Agent Builder",
+  "description": "Define an agent and chat with it live before you publish",
+  "lead": "A form for name, avatar, instructions, model, starters, tools, knowledge and visibility, beside a preview chat that changes as you type. Save keeps a draft; Publish asks first, then confirms with a toast.",
+  "tier": "template",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/agent-builder.tsx",
+    "src/components/templates/agent-builder-data.ts",
+    "src/components/templates/agent-builder-form.tsx",
+    "src/components/templates/agent-builder-preview.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/alert-dialog",
+    "@poteto/attachments",
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/chat-starter",
+    "@poteto/composer",
+    "@poteto/field",
+    "@poteto/input",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/radio-group",
+    "@poteto/select",
+    "@poteto/stopped-run",
+    "@poteto/suggestions",
+    "@poteto/switch",
+    "@poteto/tabs",
+    "@poteto/textarea",
+    "@poteto/thread",
+    "@poteto/toast",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": ["boardui (concept): Agent Creator"],
+  "demos": [
+    {
+      "id": "agent-builder-1",
+      "title": "Builder",
+      "description": "Edit the name, avatar or starters and watch the preview follow, then publish"
+    },
+    {
+      "id": "agent-builder-2",
+      "title": "Phone width",
+      "description": "The form and the preview trade places through tabs in a phone column"
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultDraft",
+      "type": "AgentDraft",
+      "default": "DEFAULT_DRAFT",
+      "description": "The agent the form starts from: name, avatar, instructions, model, starters, tools, files and visibility."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}
