@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
+import { isScreen } from "@/catalog/types"
 import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
@@ -59,7 +60,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
   )
   const installable = item.tier !== "foundation"
   const surface = item.tier === "base" ? "card" : "stage"
-  const tall = item.tier === "template"
+  const tall = isScreen(item)
   const imports = installable ? usageSnippet(sources) : ""
   const usage = imports ? await highlight(imports) : null
   const [hero, ...examples] = demos

@@ -3,8 +3,8 @@
   "title": "Agent Runs",
   "description": "Every agent run with its trace, tool calls and a retry for failures",
   "lead": "An observability page for deployed agents. Filter runs by status and agent, open any row to read its step timings and tool calls, and retry a failed run in place.",
-  "tier": "template",
-  "category": "Dashboards",
+  "tier": "dashboard",
+  "category": "Pages",
   "release": "v0.2",
   "files": [
     "src/components/templates/agent-runs-dashboard.tsx",
@@ -13,7 +13,10 @@
     "src/components/templates/usage-dashboard-shell.tsx",
     "src/components/templates/usage-dashboard-data.ts"
   ],
-  "dependencies": ["lucide-react", "recharts"],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
   "registryDependencies": [
     "@poteto/badge",
     "@poteto/breadcrumb",

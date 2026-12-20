@@ -312,8 +312,8 @@ export const catalog: CatalogMeta[] = [
     "title": "Agent Runs",
     "description": "Every agent run with its trace, tool calls and a retry for failures",
     "lead": "An observability page for deployed agents. Filter runs by status and agent, open any row to read its step timings and tool calls, and retry a failed run in place.",
-    "tier": "template",
-    "category": "Dashboards",
+    "tier": "dashboard",
+    "category": "Pages",
     "release": "v0.2",
     "files": [
       "src/components/templates/agent-runs-dashboard.tsx",
@@ -3456,8 +3456,8 @@ export const catalog: CatalogMeta[] = [
     "title": "Evals",
     "description": "Eval suites with thresholds, regressions and a live rerun",
     "lead": "An offline evaluation page. Pick a suite to see its score over time against a threshold, compare the latest run with the baseline, open any case for a word diff and the judge's reasoning, and rerun the suite case by case.",
-    "tier": "template",
-    "category": "Dashboards",
+    "tier": "dashboard",
+    "category": "Pages",
     "release": "v0.2",
     "files": [
       "src/components/templates/evals-dashboard.tsx",
@@ -4407,8 +4407,8 @@ export const catalog: CatalogMeta[] = [
     "title": "Knowledge Base",
     "description": "A RAG admin page with sources, indexing and a live retrieval test",
     "lead": "Manage what an assistant retrieves from. Drop files to watch them upload and index, sync connected sources, retry a failed document, and test a query to see ranked chunks and an answer preview.",
-    "tier": "template",
-    "category": "Dashboards",
+    "tier": "dashboard",
+    "category": "Pages",
     "release": "v0.2",
     "files": [
       "src/components/templates/knowledge-base.tsx",
@@ -8375,8 +8375,8 @@ export const catalog: CatalogMeta[] = [
     "title": "Usage Dashboard",
     "description": "Tokens, spend, latency and API keys for an AI platform, at a glance",
     "lead": "An admin page for a model API. Switch the range and every figure, chart and table recomputes, create a key that is shown once with a copy button, and watch rate limits fill.",
-    "tier": "template",
-    "category": "Dashboards",
+    "tier": "dashboard",
+    "category": "Pages",
     "release": "v0.2",
     "files": [
       "src/components/templates/usage-dashboard.tsx",

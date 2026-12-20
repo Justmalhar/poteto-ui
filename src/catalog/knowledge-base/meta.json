@@ -3,8 +3,8 @@
   "title": "Knowledge Base",
   "description": "A RAG admin page with sources, indexing and a live retrieval test",
   "lead": "Manage what an assistant retrieves from. Drop files to watch them upload and index, sync connected sources, retry a failed document, and test a query to see ranked chunks and an answer preview.",
-  "tier": "template",
-  "category": "Dashboards",
+  "tier": "dashboard",
+  "category": "Pages",
   "release": "v0.2",
   "files": [
     "src/components/templates/knowledge-base.tsx",
@@ -15,7 +15,10 @@
     "src/components/templates/usage-dashboard-shell.tsx",
     "src/components/templates/usage-dashboard-data.ts"
   ],
-  "dependencies": ["lucide-react", "recharts"],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
   "registryDependencies": [
     "@poteto/attachments",
     "@poteto/badge",

@@ -1,15 +1,15 @@
 import { catalog } from "@/catalog/generated"
 import { GUIDES, type DocsLink } from "./guides"
-import { TEMPLATE_CATEGORIES, TIER_LABELS, TIER_ORDER, type CatalogMeta, type Tier } from "@/catalog/types"
+import { TIER_CATEGORIES, TIER_LABELS, TIER_ORDER, type CatalogMeta, type Tier } from "@/catalog/types"
 
 export type NavGroup = { tier: Tier; title: string; blurb: string; items: CatalogMeta[] }
 
-const categoryRank = (item: CatalogMeta) => (TEMPLATE_CATEGORIES as readonly string[]).indexOf(item.category)
 
 export function navGroups(): NavGroup[] {
   return TIER_ORDER.map((tier) => {
     const items = catalog.filter((item) => item.tier === tier)
-    if (tier === "template") items.sort((a, b) => categoryRank(a) - categoryRank(b))
+    const categories = TIER_CATEGORIES[tier]
+    if (categories) items.sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category))
     return { tier, ...TIER_LABELS[tier], items }
   }).filter((group) => group.items.length > 0)
 }

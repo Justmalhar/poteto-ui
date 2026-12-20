@@ -6,7 +6,7 @@ import { useState } from "react"
 import { ChevronDownIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
-import { RELEASE_BADGE, type Release } from "@/catalog/types"
+import { RELEASE_BADGE, TIER_CATEGORIES, type Release, type Tier } from "@/catalog/types"
 import { GUIDES } from "./guides"
 import { SearchButton } from "./search"
 
@@ -30,7 +30,7 @@ export function SidebarNav({ groups, onNavigate }: { groups: SidebarGroup[]; onN
         href: `/components/${item.name}`,
         title: item.title,
         badge: RELEASE_BADGE[item.release],
-        heading: group.tier === "template" && item.category !== group.items[index - 1]?.category ? item.category : undefined,
+        heading: TIER_CATEGORIES[group.tier as Tier] && item.category !== group.items[index - 1]?.category ? item.category : undefined,
       })),
     })),
   ]

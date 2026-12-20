@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { ShowcaseCard } from "@/components/docs/showcase-card"
 import { byCategory, navGroups } from "@/components/docs/nav"
+import { TIER_CATEGORIES } from "@/catalog/types"
 
 export const metadata: Metadata = { title: "Components" }
 
@@ -23,7 +24,7 @@ export default function ComponentsIndex() {
             <span className="text-ui text-muted-foreground tabular-nums">{group.items.length}</span>
             <span className="basis-full text-ui font-normal text-muted-foreground sm:basis-auto">{group.blurb}</span>
           </div>
-          {group.tier === "template" ? (
+          {TIER_CATEGORIES[group.tier] ? (
             byCategory(group.items).map((run) => (
               <div key={run.category} className="flex flex-col gap-3">
                 <h3 className="text-label font-medium text-ink-64">{run.category}</h3>

@@ -3,8 +3,8 @@
   "title": "Evals",
   "description": "Eval suites with thresholds, regressions and a live rerun",
   "lead": "An offline evaluation page. Pick a suite to see its score over time against a threshold, compare the latest run with the baseline, open any case for a word diff and the judge's reasoning, and rerun the suite case by case.",
-  "tier": "template",
-  "category": "Dashboards",
+  "tier": "dashboard",
+  "category": "Pages",
   "release": "v0.2",
   "files": [
     "src/components/templates/evals-dashboard.tsx",
@@ -13,7 +13,10 @@
     "src/components/templates/usage-dashboard-shell.tsx",
     "src/components/templates/usage-dashboard-data.ts"
   ],
-  "dependencies": ["lucide-react", "recharts"],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
   "registryDependencies": [
     "@poteto/badge",
     "@poteto/breadcrumb",

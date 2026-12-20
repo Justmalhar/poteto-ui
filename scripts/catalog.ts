@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
-import { RELEASES, TEMPLATE_CATEGORIES, TIERS, type CatalogMeta } from "../src/catalog/types"
+import { RELEASES, TIER_CATEGORIES, TIERS, isScreen, type CatalogMeta } from "../src/catalog/types"
 import { themeItem } from "./theme"
 
 const ROOT = process.cwd()
@@ -69,8 +69,8 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
       else for (const [pattern, label] of BANNED_TEXT) if (pattern.test(meta[key])) fail(`${key} contains ${label}`)
     }
     if (!TIERS.includes(meta.tier)) fail(`tier "${meta.tier}" not in ${TIERS.join(", ")}`)
-    if (meta.tier === "template" && !(TEMPLATE_CATEGORIES as readonly string[]).includes(meta.category))
-      fail(`template category "${meta.category}" not in ${TEMPLATE_CATEGORIES.join(", ")}`)
+    const categories = TIER_CATEGORIES[meta.tier]
+    if (categories && !categories.includes(meta.category)) fail(`${meta.tier} category "${meta.category}" not in ${categories.join(", ")}`)
     if (!RELEASES.includes(meta.release)) fail(`release "${meta.release}" not in ${RELEASES.join(", ")}`)
     if (!meta.files?.length) fail("files is empty")
     for (const file of meta.files ?? []) {
@@ -97,7 +97,7 @@ function fileType(meta: CatalogMeta, path: string) {
   if (path.includes("/hooks/")) return "registry:hook"
   if (path.includes("/lib/")) return "registry:lib"
   if (meta.tier === "base") return "registry:ui"
-  if (meta.tier === "template") return "registry:block"
+  if (isScreen(meta)) return "registry:block"
   return "registry:component"
 }
 
@@ -140,7 +140,7 @@ function writeRegistry(metas: CatalogMeta[]) {
       const { files, registryDependencies } = closure(meta, owner)
       return {
         name: meta.name,
-        type: meta.tier === "base" ? "registry:ui" : meta.tier === "template" ? "registry:block" : "registry:component",
+        type: meta.tier === "base" ? "registry:ui" : isScreen(meta) ? "registry:block" : "registry:component",
         title: meta.title,
         description: meta.description,
         dependencies: meta.dependencies ?? [],

@@ -1,4 +1,4 @@
-export const TIERS = ["foundation", "base", "ai", "generative", "template"] as const
+export const TIERS = ["foundation", "base", "ai", "generative", "dashboard", "template"] as const
 export type Tier = (typeof TIERS)[number]
 
 export const RELEASES = ["v0.1", "v0.2", "later"] as const
@@ -41,10 +41,18 @@ export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
   ai: { title: "AI Elements", blurb: "Every state an assistant can be in." },
   generative: { title: "Generative UI", blurb: "Answers an assistant draws in the chat." },
   base: { title: "Base", blurb: "The everyday building blocks." },
+  dashboard: { title: "Dashboards", blurb: "Shells, cards, charts and pages for watching agents, models and spend." },
   template: { title: "Templates", blurb: "Finished screens to copy in and make your own." },
 }
 
-// Templates are grouped under these headings, in this order, in the sidebar and the index.
-export const TEMPLATE_CATEGORIES = ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Dashboards"] as const
+// Tiers listed here are grouped under these headings, in this order, in the sidebar and the index.
+export const TIER_CATEGORIES: Partial<Record<Tier, readonly string[]>> = {
+  dashboard: ["Shells", "Metrics", "Charts", "Tables and lists", "Activity", "Agent ops", "Pages"],
+  template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup"],
+}
 
-export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "base", "template"]
+// Full screens: the docs give them the tall frame and the preview route stretches them to the viewport.
+export const isScreen = (item: Pick<CatalogMeta, "tier" | "category">) =>
+  item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells"))
+
+export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "dashboard", "base", "template"]

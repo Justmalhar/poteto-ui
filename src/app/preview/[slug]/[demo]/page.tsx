@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
+import { isScreen } from "@/catalog/types"
 import { Demo } from "@/components/docs/demo"
 import { findItem } from "@/components/docs/nav"
 import { cn } from "@/lib/utils"
@@ -32,7 +33,7 @@ async function Preview({ params }: { params: Props["params"] }) {
   const item = findItem(slug)
   if (!item?.demos.some((entry) => entry.id === demo)) notFound()
   // Template demos size themselves for the docs frame; full screen they take the whole viewport.
-  const fill = item.tier === "template"
+  const fill = isScreen(item)
   return (
     <main
       className={cn(

@@ -3,8 +3,8 @@
   "title": "Usage Dashboard",
   "description": "Tokens, spend, latency and API keys for an AI platform, at a glance",
   "lead": "An admin page for a model API. Switch the range and every figure, chart and table recomputes, create a key that is shown once with a copy button, and watch rate limits fill.",
-  "tier": "template",
-  "category": "Dashboards",
+  "tier": "dashboard",
+  "category": "Pages",
   "release": "v0.2",
   "files": [
     "src/components/templates/usage-dashboard.tsx",
@@ -13,7 +13,10 @@
     "src/components/templates/usage-dashboard-keys.tsx",
     "src/components/templates/usage-dashboard-data.ts"
   ],
-  "dependencies": ["lucide-react", "recharts"],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
   "registryDependencies": [
     "@poteto/badge",
     "@poteto/breadcrumb",
