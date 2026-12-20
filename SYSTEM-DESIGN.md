@@ -35,7 +35,7 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 |---|---|
 | One design language | Tokens in `globals.css`, a configured `cn` in `src/lib/utils.ts` that knows the custom type scale, shadows and radii. |
 | Banned patterns never ship | `scripts/catalog.ts` lints component and demo files for em-dashes, middle dots, grey scales, raw hex, stock shadows, `font-bold`, colored left borders and the bare `cn` import. |
-| Correct installs | The generator follows `@/` imports to derive `registryDependencies` and bundles unowned helper files into the importing item. |
+| Correct installs | The generator follows `@/` imports to derive `registryDependencies` and bundles unowned helper files into the importing item. A file an item lists itself never resolves to another owner. |
 | Fast docs | Static params for every slug, `"use cache"` around filesystem reads and Shiki highlighting, lazy demo loaders. |
 | Instant navigation | Next 16 `cacheComponents` and partial prefetching; URL data is read only inside `<Suspense>`. |
 
@@ -52,7 +52,7 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 | `release` | `v0.1` `v0.2` `later` | v0.2 items show a New badge, later items a Soon badge (`RELEASE_BADGE` in `src/catalog/types.ts`). |
 | `files` | string[] | Source files the item owns. |
 | `dependencies` | string[] | npm packages. |
-| `registryDependencies` | string[] | Optional; merged with the derived list. |
+| `screen` | boolean | Optional; overrides the `isScreen` default, e.g. `false` for a small card filed under Shells. |
 | `demos` | `{ id, title, description }[]` | Base needs at least 4, other tiers at least 1. |
 | `props` | `{ name, type, default?, description }[]` | Rendered as the props table. |
 
