@@ -1,0 +1,776 @@
+# Poteto UI Design System
+
+Poteto UI is a shadcn-style registry of tastefully made components for AI chat interfaces. It has two layers: an owned base component library equivalent to shadcn, and AI elements (threads, composers, streaming output, tool calls, reasoning, context, voice) built only from that base. This document is the source of truth for how every component looks, moves, sounds and behaves. If a component disagrees with this file, the component is wrong.
+
+Four references shaped it, each for a different layer. Their MIT-licensed source and captures are in [`reference/`](reference/):
+
+| Reference | What Poteto takes | Source in repo |
+|---|---|---|
+| [bencho.dev/blocks](https://bencho.dev/blocks) (Lorenzo Cabra, MIT) | The taste: tokens, motion curves, type scale, materials, micro-interactions. Every number in sections 2 to 6 was measured from its source. | `reference/bencho/`, `reference/bencho-grid.jpg` |
+| [boardui.com/components](https://www.boardui.com/components) (MIT free tier) | The tiers (Foundations, Base, AI, Generative UI, Templates), the agent components, and the docs site structure. | `reference/boardui/`, `reference/boardui-*.jpg` |
+| [assistant-ui.com/elements](https://www.assistant-ui.com/elements) (commercial) | The inventory of AI elements across 14 categories. Ideas only, no code. | none |
+| [ui.watermelon.sh/components](https://ui.watermelon.sh/components) | The base component set and the many-demos-per-component docs pattern. | none |
+
+Where Poteto departs from a reference for chat-specific reasons, the departure is called out.
+
+---
+
+## 1. Principles
+
+1. **Quiet chrome, loud content.** Interface chrome is grayscale. The conversation, the data and the user's own presence are the only things that earn color.
+2. **Tone before line.** Surfaces separate by tone (a white slab on a warm grey stage), then by a 1px hairline ring if needed. Drop shadows are the last resort, reserved for things that float over content.
+3. **One object, one gesture.** A component does one thing and its motion explains that thing: a send button becomes a stop button, a tool card folds its controls out of a corner, a context bar squeezes when compacted. Motion that does not explain state is removed.
+4. **Press, don't lift.** Controls answer the pointer by shrinking slightly (`scale: 0.96` on press), never by floating up with a shadow.
+5. **Small type, firm weight.** UI text is 13px at weight 500. Hierarchy comes from size steps and ink strength, not from bold weights or color.
+6. **Every number is a token.** Radii, durations, curves, ink strengths and heights come from the scales in this file. A one-off value is a bug unless it has a comment explaining the geometry that forced it.
+7. **Respect the reader.** Every animated component has a `prefers-reduced-motion` branch, every animated number has a screen-reader twin, every small target has an expanded hit area. Bencho does this on 43 of 44 blocks; Poteto does it on all of them.
+8. **Props are the knobs.** Every visual decision a consumer might want to tune (radius, fill, stroke, mono, overshoot, sound) is an optional prop with a default that matches this file.
+
+---
+
+## 2. Color
+
+### 2.1 The ink model
+
+There is one ink (the foreground) and one slab (the surface a component sits on). Every grey in the system is a percentage of ink mixed into slab:
+
+```css
+color-mix(in srgb, var(--foreground) 6%, var(--card))
+```
+
+Because the mix is computed against the slab, the same token is correct in light and dark mode and on any card color. Never hardcode a grey hex in a component.
+
+### 2.2 Base tokens (shadcn variables)
+
+Poteto uses shadcn's standard variable names so it themes with the host app. Values below are the Poteto defaults.
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--background` | `#ffffff` | `#000000` | Page, thread canvas |
+| `--foreground` | `#17181a` | `#ffffff` | Ink |
+| `--card` | `#ffffff` | `#1a1a1a` | Slab: cards, composer, panels |
+| `--card-foreground` | `#17181a` | `#ffffff` | |
+| `--popover` | `#ffffff` | `#262626` | Floating layers (one step lighter in dark) |
+| `--popover-foreground` | `#17181a` | `#ffffff` | |
+| `--primary` | `#17181a` | `#ffffff` | Solid ink pill (Send, primary CTA) |
+| `--primary-foreground` | `#ffffff` | `#000000` | |
+| `--secondary` | ink 6% | ink 8% | Wash pill (secondary actions, chips) |
+| `--secondary-foreground` | `#17181a` | `#ffffff` | |
+| `--muted` | ink 6% | ink 8% | User bubble, inline code, tracks |
+| `--muted-foreground` | `#6f6e68` | `#828282` | Secondary text (AA: 5.1:1 light, 4.5:1 on dark card) |
+| `--accent` | ink 10% | ink 12% | Hover and pressed wash |
+| `--accent-foreground` | `#17181a` | `#ffffff` | |
+| `--border` | `rgba(23,24,26,0.08)` | `rgba(255,255,255,0.08)` | Hairline ring (`--pane-edge` in bencho) |
+| `--input` | `rgba(23,24,26,0.08)` | `rgba(255,255,255,0.08)` | |
+| `--ring` | `rgba(23,24,26,0.45)` | `rgba(255,255,255,0.45)` | Focus ring outer band |
+| `--destructive` | `#e5484d` | `#e5484d` | Errors, recording, delete |
+
+### 2.3 Poteto extensions
+
+Registered by the registry `cssVars` under a `--pt-` prefix so they never collide with the host theme, then exposed to Tailwind via `@theme inline`.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--pt-stage` | `#f1f1f0` | `#0f0f0f` | The warm grey a slab sits on (docs tiles, sidebars, app shell behind the thread) |
+| `--pt-surface` | `#f7f7f6` | `#181818` | Recessed areas inside a page |
+| `--pt-ink-2` | `#3c3b37` | `#b4b4b4` | Strong secondary text (assistant prose headings in mono themes) |
+| `--pt-ink-3` | `#5c5b56` | `#9a9a9a` | Icons at rest |
+| `--pt-ink-5` | `#85847e` | `#6b6b6b` | Decorative only (timestamps beside a visible label, disabled). Not AA for text. |
+| `--pt-signal` | `#2231dd` | `#6b78ff` | Links, text selection, the alternate focus ring on dark ink fills |
+| `--pt-pick` | `#0d99ff` | `#3aa9ff` | The user's own presence (their orb, their cursor, their selection in a list) |
+| `--pt-ok` | `#1f9d55` | `#34d17a` | Success icons |
+| `--pt-warn` | `#e09a12` | `#ffbe1a` | Warning icons |
+| `--pt-ember` | `#b8431c` | `#ff7a1a` | Rare emphasis (rate limit, cost spike) |
+
+### 2.4 The wash ladder
+
+The only greys a component may use, as ink-into-slab percentages. Named so intent is readable in code.
+
+| Name | Mix | Use |
+|---|---|---|
+| `wash-faint` | 4% | Quiet wash for an "undo" style secondary to a secondary |
+| `wash` | 6% | Chips, user bubble, secondary pills, toasts tucked behind the front one |
+| `track` | 8% | Empty tracks: progress, context room left, unfilled dots |
+| `wash-firm` | 10% | Hover on a wash control; action pill on a light card |
+| `wash-on` | 12% | Pressed or selected wash control |
+| `rule` | 16% | Inactive step dots, strong dividers |
+| `ink-36` | 36% | Fourth-strength series in mono charts |
+| `ink-52` | 52% | Placeholder-level meta on large text only (fails AA under 18px) |
+| `ink-64` | 64% | Quiet button label |
+| `ink-76` | 76% | Second-strength series in mono charts |
+
+Dimming a sibling to focus another (hover a legend chip, the rest fall back) is `opacity: 0.22`, not a lighter color.
+
+### 2.5 Data and kind palette
+
+Color appears when it carries information. The ordered series below is bencho's (context meter, traffic, budget donut): a clear hue jump at every step, biggest share first.
+
+| Order | Token | Hex | Default kind in Poteto |
+|---|---|---|---|
+| 1 | `--chart-1` | `#3d7bff` | Chat messages |
+| 2 | `--chart-2` | `#d77bf2` | Files and attachments |
+| 3 | `--chart-3` | `#ff7a1a` | Tool calls and results |
+| 4 | `--chart-4` | `#ffbe1a` | System prompt |
+| 5 | `--chart-5` | `#34c759` | Memory and retrieved context |
+
+Every chart-bearing component ships a `mono` prop that swaps the hues for ink strengths, strongest first: 100%, 76%, 54%, 36%, 22%.
+
+Status colors are solid and never faded: success `--pt-ok`, error `--destructive`, warning `--pt-warn`, info `--muted-foreground`.
+
+---
+
+## 3. Typography
+
+### 3.1 Families
+
+| Role | Family | Fallback stack |
+|---|---|---|
+| UI and prose | Inter | `"Helvetica Neue", Helvetica, Arial, sans-serif` |
+| Display (docs hero, empty-state greeting) | Plus Jakarta Sans | `Inter, sans-serif` |
+| Code, tokens, IDs | Geist Mono | `ui-monospace, "SF Mono", Menlo, monospace` |
+
+Load with `next/font` and expose as `--font-sans`, `--font-display`, `--font-mono`.
+
+### 3.2 Scale
+
+Measured from bencho: 13px is the most common size, 500 is the most common weight (44 of 57 declarations), and tracking tightens as size grows.
+
+| Token | Size / line | Weight | Tracking | Use |
+|---|---|---|---|---|
+| `text-meta` | 11 / 14 | 500 | 0 | Badges, percent pills, counts in corners |
+| `text-caption` | 12 / 16 | 500 | 0 | Timestamps, model name under a message, axis labels |
+| `text-ui` | 13 / 17 | 500 | 0 | Default control label: chips, menu items, small pills, toast body |
+| `text-label` | 14 / 18 | 500 | -0.01em | Buttons, toast title, card subtitles |
+| `text-prose` | 15 / 24 | 400 | 0 | Assistant and user message body (Poteto addition: chat reading needs body weight) |
+| `text-title` | 16 / 20 | 500 | -0.01em | Card titles, composer input text |
+| `text-heading` | 20 / 26 | 500 | -0.02em | Section headings inside a panel |
+| `text-figure` | 30 / 32 | 500 | 0 | Big numbers: token count, cost, percentage |
+| `text-display` | 52 / 56 | 600 | -0.012em | Docs hero, empty-state greeting (display family) |
+
+Rules:
+
+- Two weights only in UI: 400 for prose, 500 for everything else. 600 is display-only. Never 700.
+- Bold inside assistant markdown renders at 600, not 700.
+- Numbers that tick (counters, timers, percent while generating) use `font-variant-numeric: tabular-nums` so the layout does not shimmy. Static big figures use proportional numerals; tabular gives a `1` the width of an `8`.
+- Text inside a pill or a row truncates with an ellipsis on one line; never wrap a chip.
+
+---
+
+## 4. Space, size and shape
+
+### 4.1 Spacing
+
+4px base. The working set, in order of frequency in bencho: **8, 12, 16, 6, 4, 2, 20**. Gaps between pills are 6 or 8. Card padding is 16 (compact) or 20 (standard). Thread message spacing is 24 between turns, 8 between parts of one turn.
+
+### 4.2 Control heights
+
+| Height | Use |
+|---|---|
+| 22 | Meta pill (percent, "New" badge) |
+| 28 | Action pill inside a card (Retry, Compact, Undo); icon button inside a toast |
+| 32 | Chip (suggestion, source, context kind); small icon button |
+| 36 | Default button; composer toolbar buttons |
+| 42 | Large CTA on an empty card (Generate) |
+| 44 | Minimum touch target on mobile, achieved with an `::after` hit-area expansion when the visible control is smaller |
+| 56 | Single-line composer; voice-note bar |
+
+### 4.3 Radius
+
+| Token | Value | Use |
+|---|---|---|
+| `rounded-dot` | 2px | Dots in a field, waveform bars, swatches |
+| `rounded-xs` | 6px | Segments in a stacked bar, inline code |
+| `rounded-sm` | 10px | Inner tiles, thumbnails, code block header buttons |
+| `rounded-md` | 14px | Code blocks, attachment previews |
+| `rounded-lg` | 20px | Cards, message bubbles, toasts, tool cards. The house radius. |
+| `rounded-xl` | 28px | Composer, docs gallery tiles, large sheets |
+| `rounded-full` | 999px | Every pill, chip, button and avatar. The most used radius in bencho (39 times). |
+
+Nested radius rule: inner radius = outer radius minus the padding between them. A 28px composer with 8px padding holds 20px-radius children or pills. Use `border-radius: inherit` for layers that must trace their parent.
+
+### 4.4 Iconography
+
+lucide-react. Sizes **16** (default in controls), **18** (composer toolbar, primary actions), **14** (inside 28px pills), **20** (standalone). `strokeWidth={2}` everywhere. Icons at rest take `--pt-ink-3`; on hover they take full ink. Status icons take their status color, solid.
+
+---
+
+## 5. Elevation and material
+
+### 5.1 Tiers
+
+| Tier | Recipe | Use |
+|---|---|---|
+| **Flat** | Slab on stage, no edge | Default. A white card on `--pt-stage` needs nothing else. |
+| **Ring** | `box-shadow: 0 0 0 1px var(--border)` | Slab on a same-tone background (white card on white thread). A spread shadow, not a `border`, so it never shifts layout and traces any radius. |
+| **Inset ring** | `box-shadow: inset 0 0 0 1px var(--border)` | When the ring must stay inside the box (clipped containers, voice note). |
+| **Float** | `0 0 0 1px var(--border), 0 8px 24px -12px rgba(var(--pt-shadow-rgb), 0.18)` | Only for layers above content: popovers, menus, the floating composer, toasts. Poteto departure: bencho has no drop shadows, but a menu over prose needs separation. |
+| **Glass** | See 5.2 | Only for small layers over moving content or media. |
+
+Every component that can carry a ring exposes `stroke?: boolean`. When `stroke` is false, the ring must be fully absent; a ring that survives "off" reads as a broken control.
+
+### 5.2 Glass
+
+Glass is the Liquid Glass accent of the system, used sparingly and only where something floats over content that scrolls or changes underneath it.
+
+```css
+background: color-mix(in srgb, var(--card) 80%, transparent);
+backdrop-filter: blur(8px) saturate(150%);
+```
+
+Allowed: scroll-to-bottom button over the thread, the composer when it floats over the last message, a percent pill over a generating image, a sticky thread header. Not allowed: cards, bubbles, sidebars, anything at rest on a solid background.
+
+### 5.3 Focus
+
+One focus ring everywhere, drawn as two spread shadows so it follows the radius:
+
+```css
+box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring);
+```
+
+On a solid ink fill (the Send button), swap the outer band to `--pt-signal`. Use `:focus-visible` only. Never remove focus without replacing it.
+
+---
+
+## 6. Motion
+
+### 6.1 Curves
+
+| Token | Value | Use |
+|---|---|---|
+| `--pt-ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | The default. Presses, fades with movement, layout settles. 53 uses in bencho. |
+| `--pt-ease-pop` | `cubic-bezier(0.24, 1.34, 0.38, 1)` | Things arriving with a small overshoot: a chip appears, a message bubble lands, a badge pops. |
+| `--pt-ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Chip press feedback, toggles. |
+| `--pt-ease-fold` | `cubic-bezier(0.65, 0, 0.2, 1)` | Width and size changes that should read as folding: context bar compaction, composer growing. Slow out of the gate, long to settle. |
+| `--pt-ease-squeeze` | `cubic-bezier(0.33, 0, 0.2, 1)` | Keyframed squeeze-and-recover gestures (down at 38%, a touch past at 72%). |
+| `--pt-ease-drain` | `cubic-bezier(0.55, 0, 0.75, 0.4)` | Things leaving: an item shrinks away, a cancelled waveform drains. |
+| `ease` | browser default | Pure color and opacity transitions. |
+
+### 6.2 Durations
+
+| Token | Value | Use |
+|---|---|---|
+| `--pt-dur-instant` | 160ms | Color changes, press scale, icon swaps. The most used duration. |
+| `--pt-dur-quick` | 220ms | Opacity, small translate, a control leaving. |
+| `--pt-dur-base` | 260ms | Chip and dot state changes. |
+| `--pt-dur-settle` | 420ms | Width morphs (voice bar expanding), panels opening. |
+| `--pt-dur-gesture` | 760ms | A whole choreographed gesture (compaction squeeze). |
+| `--pt-dur-fold` | 820ms | Proportional width changes in bars. |
+
+Exits are faster than entrances. Nothing in the UI exceeds 820ms except continuous states (streaming, thinking shimmer, recording blink).
+
+### 6.3 Springs (motion/react)
+
+| Token | Config | Use |
+|---|---|---|
+| `snappy` | `{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }` | Layout changes, list reorders, the stop-to-send morph. The default spring. |
+| `bouncy` | `{ type: "spring", stiffness: 500, damping: 18, mass: 0.6 }` | Playful arrivals: reaction burst, like heart, avatar joining. |
+
+### 6.4 Interaction rules
+
+- **Press:** `:active { scale: 0.96 }` on every pressable, transition `160ms var(--pt-ease-out)`. Use the `scale` property, not `transform`, so it composes with other transforms.
+- **Hover:** background steps one rung up the wash ladder (`wash` to `wash-firm`). Large standalone buttons may also shrink to `0.97`. Nothing lifts.
+- **State via data attributes:** drive visuals from `data-state`, `data-on`, `data-dim`, `data-loading`, `data-phase`, not from `:hover` alone. That lets a hover on one part (a dot in a chart) press another part (its legend chip).
+- **Restartable keyframes:** to replay a keyframe on each trigger, alternate between two identical keyframe names (`data-wave="a" | "b"`).
+- **Morph, don't swap:** when a control changes role (Send to Stop, Record to Playback), keep the element and animate width, radius and content cross-fade inside it. Content inside a morphing container enters with `opacity 240ms ease 80ms` so it appears after the shape has started moving.
+- **Odometer numbers:** counts that change (tokens, likes, cost) roll digit by digit in a one-line-tall window with `overflow: hidden`, each digit a wheel.
+
+### 6.5 Reduced motion
+
+Every component ships an `@media (prefers-reduced-motion: reduce)` block. The rule: keep state changes, drop travel. Transitions collapse to `1ms` (or `160ms` for pure fades), keyframed gestures become `animation: none`, shimmers become a static ink-52 label, streaming tokens appear without a fade.
+
+---
+
+## 7. Sound
+
+Optional, off by default, never required to understand state. Poteto ships a Web Audio synth (port of [`reference/bencho/sounds/sounds.ts`](reference/bencho/sounds/sounds.ts), no audio files). Components take `sound?: boolean` and a provider can enable it app-wide. Audio only starts from a user gesture.
+
+Default mapping (tunable per app):
+
+| Event | Sound |
+|---|---|
+| Message sent | `toss` |
+| Response finished | `landed` |
+| Tool call approved | `latch` |
+| Selection (model picked, chip toggled) | `glint` / `clack` |
+| Copy | `tick` |
+| Error | `buzz` |
+| Compaction | `crinkle` |
+
+Timing rule from bencho: a visual gesture's key moment lands on the sound's transient (the compaction squeeze bottoms out at 38% of 760ms, exactly on the knock).
+
+---
+
+## 8. Accessibility
+
+- Contrast: body and secondary text meet WCAG AA. `ink-52` and `--pt-ink-5` are decorative only.
+- Hit areas: any control under 44px gets `::after { content: ""; position: absolute; inset: -12px -4px; }` (an 8px dot is never an 8px target).
+- Animated numbers render a visually hidden text twin with the final value.
+- Streaming: the message region is `aria-live="polite"` with `aria-busy="true"` while streaming; announce the completed message, not every token.
+- Icon-only buttons have `aria-label`. Toggle buttons use `aria-pressed`. Disclosures (reasoning, tool details) use `aria-expanded`.
+- Keyboard: Enter sends, Shift+Enter is a newline, Escape stops generation, Up arrow in an empty composer edits the last user message, Tab moves through message actions in DOM order.
+- Never convey state by color alone: the context kinds have labels, status icons have shapes.
+
+---
+
+## 9. Layout and responsiveness
+
+- **Thread column:** max width 720px for prose, centered, 16px side padding on mobile, 24px from `md`.
+- **Composer:** sticks to the bottom with `env(safe-area-inset-bottom)` padding; floats with the Glass recipe once the thread scrolls beneath it.
+- **Breakpoints:** Tailwind defaults. Design mobile first at 375px. Every component must work at 320px wide without horizontal scroll.
+- **Touch:** on coarse pointers, hover-revealed controls (message actions, code copy) are always visible at `ink-64` instead of hidden.
+- **Docs gallery:** 3-column grid at `lg`, 2 at `md`, 1 below; 12px gap; each tile is `--pt-stage` at `rounded-xl` with the component centered on it at its natural size, exactly like the bencho wall.
+
+---
+
+## 10. Component catalog
+
+The catalog follows BoardUI's tiers, so the library reads the same way its docs do. **Foundations** are the tokens. **Base** components are restyled shadcn primitives that chat surfaces need. **AI Elements** are what makes Poteto a chat library. **Generative UI** components are answer cards an assistant draws inside a message. **Templates** are full pages assembled only from the tiers below them.
+
+Each entry gives anatomy, key specs, states, motion and its source of inspiration. `bencho:` paths are blocks in `reference/bencho/blocks/` (MIT source, portable with attribution). `boardui:` free entries are in `reference/boardui/components/` (MIT source). `boardui (concept):` entries are BoardUI Pro components. Their source is not public and is not ours to copy: borrow the idea only, and design and write it from scratch in Poteto's language.
+
+Release targets: **v0.1** is the minimum to build a complete chat app. **v0.2** adds the agentic layer. **Later** is everything else.
+
+### 10.1 Foundations
+
+| Page | Content | Release |
+|---|---|---|
+| Color | Section 2: ink model, base tokens, wash ladder, data palette, live light/dark swatches | v0.1 |
+| Typography | Section 3: scale rendered live, each step with its token, size, weight, tracking | v0.1 |
+| Motion | Section 6: every curve as a playable dot on a track, durations, springs | v0.1 |
+| Sound | Section 7: every sound playable, the event mapping | v0.2 |
+| Iconography | Section 4.4: sizes and stroke rules | v0.1 |
+
+### 10.2 Base
+
+Poteto owns its base layer the way shadcn does: source files in the registry, built on Radix primitives, restyled to this file. The set is shadcn's full catalog plus Watermelon UI's Input Mask, so any shadcn screen can be rebuilt in Poteto. Every AI element is composed from these and never reaches for a raw Radix primitive or a one-off button.
+
+Every base component ships several named demos, the way Watermelon UI shows 10 to 38 variants per component (`Button 1` to `Button 38`, each with a one-line description of exactly what it shows). Poteto's minimum is 4 demos per component, covering default, sizes, states (disabled, loading, invalid), and one composition seen in chat UIs.
+
+Decisions that differ from stock shadcn:
+
+| Component | Poteto decisions | Inspiration |
+|---|---|---|
+| Button | Pill. Variants `primary` (ink), `secondary` (wash), `outline` (ring tier), `ghost`, `destructive`, `link`. Sizes `xs` 24, `sm` 28, `md` 36, `lg` 42, plus `icon-*` circles. Press `scale: 0.96`. `loading` swaps the label for a spinner without changing width. | bencho slab pills, boardui:base/buttons, Watermelon Button |
+| Button Group | Fused pills: shared outer radius, 1px `--border` hairline between segments. | boardui:base/buttons |
+| Badge | 22px meta pill. Variants `wash`, `ink`, `outline`, and status (`ok`, `warn`, `destructive`) as a tinted wash with a solid 6px dot. | boardui:base/badges |
+| Input, Input Group, Textarea, Input Mask, Input OTP | 36px, `rounded-sm` (10px), `--input` ring tier, wash fill on hover, ink ring at 45% when focused. Addons sit inside the field. OTP cells are 44px squares that pop in with `--pt-ease-pop`. | bencho:one-time-code, bencho:label-input |
+| Select, Combobox, Command, Dropdown Menu, Context Menu, Menubar | Float tier, `rounded-lg`, padding 6, 36px items at `rounded-sm`, highlight slides between items with `snappy`. Shortcuts as Kbd. | bencho:magnet-select |
+| Popover, Hover Card, Tooltip | Float tier. Tooltip is `rounded-sm`, `text-ui`, 400ms in, instant out. | |
+| Dialog, Alert Dialog, Sheet, Drawer | `rounded-xl`, float tier, scrim `rgba(0,0,0,0.32)`. Dialog enters `scale: 0.98` to 1 over 220ms. Drawer is a bottom sheet with a 36 by 4 grabber. | |
+| Card, Item, Empty | Slab at `rounded-lg`, flat on `--pt-stage`, ring tier on `--background`. | bencho slabs |
+| Tabs, Toggle, Toggle Group | Segmented: wash track, white slab thumb that slides with `snappy`. Underline tabs slide an ink bar. | bencho:liq-toggle |
+| Switch, Checkbox, Radio Group, Slider | Ink when on, `track` when off. Checkbox draws its tick with a path animation over 220ms. Switch thumb stretches on press. | bencho:liq-toggle, bencho:checklist |
+| Avatar | Circle, 20 / 24 / 32 / 40, initials on `wash`. Groups overlap by 6 with a 2px `--card` ring. | bencho:huddle |
+| Accordion, Collapsible | Separated by space, not rules. Chevron turns 180 degrees in 220ms; height uses `snappy`. | |
+| Progress, Spinner, Skeleton | Progress is a 4px `track` with ink fill. Spinner is a 270 degree ink arc on a `track` ring. Skeleton is `track` with a slow ink-4% sheen. | |
+| Sonner | Restyled to the bencho toast stack (10.3.21). | bencho:toast-stack |
+| Table, Data Table, Pagination | 36px rows, no zebra striping, `--border` hairline between rows, tabular numerals in numeric columns. | boardui:application/data-table |
+| Calendar, Date Picker | Day cells 36px circles, today ringed, selected ink, range in `wash`. | |
+| Chart | Section 2.5 palette, mono option, hover dims siblings to 0.22. | bencho:stacked-bars |
+| Kbd | 20px, `rounded-xs`, wash, `text-meta` mono. | |
+| Sidebar, Resizable, Scroll Area, Separator, Breadcrumb, Navigation Menu, Aspect Ratio, Carousel, Label, Field, Form, Typography | Stock shadcn API with Poteto tokens. Scroll Area adds the 24px Scroll Fade at clipped edges. | boardui:foundations/scroll-fade |
+
+### 10.3 AI Elements
+
+The element inventory follows assistant-ui's Elements catalog, which sorts every state an assistant can be in into 14 categories. assistant-ui sells those elements individually, so Poteto borrows only the inventory and the ideas, never the code. Every element below is designed and written from scratch in this file's language and composed from Poteto Base.
+
+| Category | Elements | v0.1 |
+|---|---|---|
+| Reasoning | Loader, Agent Thinking, Streaming text, Typing indicator, Reasoning, Reasoning effort, Guardrail notice | Agent Thinking, Streaming text, Typing indicator, Reasoning |
+| Messages | Message, Message actions, Branches, Error state, Message queue, Edit message, Feedback dialog, Stopped run, Day separator, Speaker identity, Regenerate with, Confidence marker | Message, Message actions, Branches, Error state, Edit message, Stopped run |
+| Tool use | Tool call, Tool group, Run activity, Tool timeline, Terminal block, Code diff, Reviewable diff, File tree, Elicitation form, MCP server panel, Tool failure, Permission grant, Computer use, Code runner | Tool call, Tool approval, Tool failure, Terminal block |
+| Knowledge | Web search, Inline citation, Sources, Link preview, Image generation, Image gallery, Retrieval chunks, Document reference, Memory chips, Research report, Map answer | Inline citation, Sources, Link preview |
+| Structured output | Data table, Number ticker, Chart, Media player, Web preview, Diagram, Flow graph, Activity graph, Math block, Spec sheet, Comparison card, Timeline, Job progress, Score breakdown | Number ticker |
+| Agents | Agent plan, Todo list, Subagent list, Task card, Agent status, Approval card, Option list, Question flow, Recommendation card, Artifact card, Agent card, Handoff, Background runs, Checkpoints, Schedule card | Agent plan, Approval card |
+| Observability | Trace waterfall, Cost meter, Quota banner | |
+| Composer | Composer, Slash commands, Mentions, Attachments, Model picker, Dictation, Context meter, Draft restore, Context breakdown, Prompt library, Command palette | Composer, Attachments, Model picker |
+| Voice | Voice conversation, Read aloud, Voice input | |
+| Thread | Thread, Chat panel, Empty state, Scroll anchor, Canvas split, Connection state, Shared conversation, Conversation search, Thread list, Launcher bubble, Assistant modal, Assistant sidebar, Orb | Thread, Empty state, Scroll anchor, Suggestions |
+| Renderers | Markdown text, Code block, Syntax highlighter, Mermaid diagram, Math | Markdown text, Code block |
+| Generative | Answer cards, 10.4 | |
+
+The specs below cover the core elements. An element without a spec here inherits the patterns of its nearest sibling and must get a spec in this file before it ships.
+
+#### 10.3.1 Thread (v0.1)
+
+Scroll container for turns. Auto-sticks to the bottom while streaming unless the user scrolls up more than 80px; then shows **Scroll to bottom** (36px glass circle, `arrow-down` 16, centered above the composer, enters with `--pt-ease-pop`). Turn gap 24px. Scroll Fade at the top edge.
+
+#### 10.3.2 Message (v0.1)
+
+- **User:** right-aligned bubble, `bg-muted` (wash 6%), `rounded-lg` (20px), padding 10px 16px, `text-prose`, max width 80%. No avatar.
+- **Assistant:** no bubble. Prose directly on the background, full column width. Optional 24px avatar or model mark at the top-left on wide screens only.
+- **Entrance:** user bubble lands with `translate: 0 8px` to `0` and opacity, 260ms `--pt-ease-pop`. Assistant content does not slide; it streams.
+
+#### 10.3.3 Message actions and branch switcher (v0.1)
+
+Copy, regenerate, like, dislike, branch: 28px ghost icon buttons, icons 14, `gap: 2px`, revealed on hover of the turn at `opacity 160ms`, always visible on touch. Like uses the heart burst from `bencho:like`. Copy swaps to a check for 1.6s. Branch switcher reads `‹ 2 / 3 ›` at `text-caption`, tabular numerals. Inspiration: boardui:application/agent-chat (agent-chat-actions).
+
+#### 10.3.4 Streaming text (v0.1)
+
+Tokens arrive in chunks; each chunk fades from `opacity: 0` over 160ms `ease`. No per-character typewriter. A trailing caret (2px by 1em, ink, `rounded-dot`) blinks at 1s while streaming and disappears on completion. Markdown renders progressively; an unclosed code fence renders as an open code block, not raw backticks.
+
+#### 10.3.5 Agent Thinking (v0.1)
+
+The status line that sits above the composer while a response is being worked on: indicator, shimmering label, elapsed timer. Inspiration: boardui:application/agent-thinking.
+
+- **Anatomy:** a 16px indicator, the label in `text-ui` with the text shimmer, the elapsed time in `text-caption` Geist Mono with tabular numerals (`9.9s`).
+- **Variants:** `wave` (default, a 3 by 3 grid of 3px ink dots with 2px gaps, a diagonal bright band crossing from top-left to bottom-right every 1.4s), `orbit` (same grid, a bright head circling with a fading tail), `pulse` (a single 8px ink dot breathing between 0.4 and 1 opacity), `bars` (three 2px bars, the voice-note waveform in miniature).
+- **Shimmer:** a gradient of `--muted-foreground` to ink to `--muted-foreground` sweeping across the label via `background-clip: text`, 3.4s linear (BoardUI's measured speed).
+- **Props:** `variant`, `label`, `showTimer`, `shimmer`, `tone: "ink" | "muted"`.
+- **Reduced motion:** static grid at ink-36, static label in `--muted-foreground`, timer still counts.
+
+#### 10.3.6 Reasoning (v0.1)
+
+Collapsed: one line, "Thinking" with the shimmer while live, then "Thought for 12s" with a chevron when done. Expanded: reasoning text at `text-ui` in `--muted-foreground`, indented 12px with no left border (indentation and tone only). Expand animates height with the `snappy` spring.
+
+#### 10.3.7 Tool call (v0.1) and Tool approval (v0.2)
+
+A card (`rounded-lg`, `bg-card`, ring tier on the thread background, padding 16). Head: tool icon in a 28px `wash` circle, tool name `text-label`, status at the right: `pending` (shimmer label), `running` (spinner 14), `awaiting-approval`, `done` (`--pt-ok` check), `error` (`--destructive` x). Arguments and result fold under a disclosure as code blocks. Secondary actions (rerun, copy, open) fold out of the top-right corner on hover along an arc, struck from a point inside the card so they emerge from under it (bencho:action-node).
+
+Approval for destructive tools: a slide-to-confirm track (bencho:slide-confirm) or an Approve (primary pill) plus Deny (wash pill) pair at 28px. Keyboard: Enter approves, Escape denies.
+
+#### 10.3.8 Composer (v0.1)
+
+`rounded-xl` (28px) slab, ring tier, padding 8. Textarea at `text-title` (16px, which also prevents iOS zoom), auto-grows from one line to 8 lines with `--pt-ease-fold`, placeholder in `--muted-foreground`. Single-line height 52px: 8px padding with 36px circles sitting flush inside it, 10px gap rhythm across the row (BoardUI's proportions, which match Poteto's control heights). Toolbar: attach (`+`, 36px ghost circle), model picker (wash chip), mic, then the action button.
+
+- **Action button:** 36px circle. Empty: `wash` with `arrow-up` at ink-52, disabled. With text: solid `--primary`. Generating: morphs in place to a stop square (12px, `rounded-dot`) in the same circle, spring `snappy`.
+- **Drag over:** the whole composer takes `wash` and the ring becomes a 1.5px inset ink ring at 28%.
+- **Keyboard:** Enter sends, Shift+Enter newline, Escape stops, Up in an empty composer edits the last message.
+
+Inspiration: boardui:application/agent-chat (agent-composer), boardui (concept): Composer.
+
+#### 10.3.9 Composer Attachments (v0.1)
+
+Tiles land one by one above the textarea, staggered 60ms with `--pt-ease-pop`. Files: 52px tall tile, `rounded-md`, file-type glyph, name truncated in `text-ui`, size and type in `text-caption`. Images: 56px square thumbnails, `rounded-sm`. Each tile carries a 16px upload ring (ink arc on `track`) until done, then the ring resolves into nothing. Remove button (20px glass circle) appears on hover, always on touch. Inspiration: boardui (concept): Composer Attachments.
+
+#### 10.3.10 Composer Panel (v0.2)
+
+The thin status row under the composer: 28px tall, `text-caption`, ink-64. Left: branch, workspace or project (each a ghost chip with a 14px icon and a chevron if it opens a menu). Right: agent mode (`Agent`, `Ask`, `Plan`), then a compact context ring with percentage. It shows only what is true of the running app. Inspiration: boardui (concept): Composer Panel, boardui:agent-chat status row.
+
+#### 10.3.11 Composer Loader (v0.2)
+
+A light that orbits the composer's rim while the agent works. A band of dash segments on an SVG stroke that traces the composer's own shape (`pathLength` normalized so speed is constant around the corners), drawn at three blur scales: crisp line, tight glow, wide bloom. `active` fades the effect in and out over 450ms.
+
+- **Poteto default `tone="ink"`:** the band is ink at 36% with a soft bloom, quiet enough to sit under the conversation.
+- **`tone="spectrum"`:** a conic gradient through `--chart-1` to `--chart-5`, for brands that want the iridescent look.
+- **Reduced motion:** a static ring at `rule` strength.
+
+Inspiration: boardui:application/composer-loader (MIT, portable).
+
+#### 10.3.12 Model picker (v0.1)
+
+Wash chip trigger with model name and `chevrons-up-down` 14. Menu: float tier, `rounded-lg`, padding 6. Items 36px `rounded-sm`: name, a `text-caption` descriptor, a check. An optional second row sets effort (`Low`, `Medium`, `High`) as a segmented control. Selection highlight slides with a shared layout animation (`snappy`). Inspiration: bencho:magnet-select, boardui:base/dropdown.
+
+#### 10.3.13 Suggestions (v0.1)
+
+A wrap row of 32px wash chips, `text-ui`, gap 6. Enter staggered by 40ms with `--pt-ease-pop`. Press `scale: 0.975` with `--pt-ease-spring`.
+
+#### 10.3.14 Sources, citations and Web Search (v0.1, Web Search v0.2)
+
+Inline citation: an 18px meta pill with the index, `wash`, tabular numerals; hover opens a popover (float tier) with favicon, title `text-label`, domain `text-caption`. Sources row under a message: overlapping 20px favicons plus a "6 sources" chip.
+
+**Web Search** shows the searches the agent ran and the pages it opened, streaming in: each query is a row with a `search` 14 icon and the query text, results nest under it as favicon plus title rows that land with `--pt-ease-pop`. Collapses to "Searched 3 queries, read 8 pages" when done. Inspiration: boardui (concept): Web Search.
+
+#### 10.3.15 Code block (v0.1)
+
+`rounded-md` (14px), `bg-muted`, 13px Geist Mono, line height 20. Header: language or filename in `text-caption`, copy button 28px ghost on the right; copy swaps to a check for 1.6s with a 160ms cross-fade. Long lines scroll inside the block, never the page.
+
+#### 10.3.16 Context meter (v0.2)
+
+Port of bencho:context-meter. A 20px card: title, rolling figure (`text-figure`, "175.6K" with "of 200K" in `text-ui` muted), one stacked bar (40px, 3px gaps, `rounded-xs` segments, room left in `track`) or a dot field (11px dots, 3px gaps), kind chips with 8px swatches, Compact action pill. Hover a kind: it holds, the rest go to `opacity: 0.22`. Compact squeezes with `--pt-ease-squeeze` over 760ms while widths fold with `--pt-ease-fold` over 820ms. A compact variant is the 16px ring used in the Composer Panel.
+
+#### 10.3.17 Agent Progress and Task List (v0.2)
+
+**Agent Progress:** a live step list for a running agent. Each step is a 32px row: status glyph (16px: empty `rule` circle, spinner, `--pt-ok` check, `--destructive` x), label in `text-ui`, elapsed time in `text-caption` mono at the right. The active row's label shimmers. Done rows settle to `--muted-foreground`, no strikethrough. A header shows "Step 3 of 7" with a 4px progress bar. Inspiration: boardui (concept): Agent Progress, bencho:checklist, bencho:step-player.
+
+**Task List:** the agent's plan as a checklist the user can edit before it runs: reorder by drag (bencho:todo-tower), toggle, inline rename. Inspiration: boardui (concept): Task List.
+
+#### 10.3.18 Questionnaire (v0.2)
+
+When the agent needs input it asks inline, one question at a time, instead of a wall of text. A 20px card: question in `text-title`, options as 40px rows (`rounded-sm`, wash on hover, ink ring when chosen, keys `1` to `9` shown as Kbd), an "Other" row that becomes a text field, then Skip (ghost) and Continue (primary) pills. Progress dots (bencho:step-player) when there are several questions. Inspiration: boardui (concept): Questionnaire.
+
+#### 10.3.19 Agent Limits (v0.2)
+
+Usage card: plan name, meters for messages and tokens (8px bars with thresholds), reset countdown in tabular numerals, an Upgrade pill. Inline variant for the thread when a limit is hit, styled as the error card. Inspiration: boardui (concept): Agent Limits.
+
+#### 10.3.20 Voice input (v0.2)
+
+Port of bencho:voice-note. Idle: 56px pill "Hold to record" with `mic` 16. Hold: widens over 420ms, a 9px blinking `--destructive` dot, tabular timer, live waveform of 3px `rounded-dot` bars that grow in with `--pt-ease-pop`. Slide left to cancel: bars drain (`scale: 1 0`). Release: transcribes into the composer or sends as a playable clip with a scrubbable waveform.
+
+#### 10.3.21 Toasts (v0.1)
+
+Port of bencho:toast-stack. 20px slab, 16px status icon in solid status color, title `text-label`, body `text-ui` muted, 28px wash action pill, 28px ghost close. Stacked: back toasts at `wash` with content hidden, peeking above the front one; hover fans them into a list with `snappy`. Built on sonner's custom toast API rather than our own positioning.
+
+#### 10.3.22 Generation card (v0.2)
+
+Port of bencho:generate. Image generation placeholder: 20px card, centered 42px wash Generate pill; during a run the pill shrinks out (`scale: 0.9`, 220ms), the image resolves coarse to fine, a glass percent pill sits bottom-left with tabular numerals. Inspiration also: boardui (concept): AI Image Generation countdown and reveal.
+
+#### 10.3.23 Empty state (v0.1)
+
+Greeting in `text-display` (32px on mobile) with the display family, one line of `--muted-foreground`, the composer, 3 or 4 suggestion chips. No illustrations.
+
+#### 10.3.24 Errors (v0.1)
+
+Inline under the failed turn: a 20px card with `circle-x` 16 in `--destructive`, a one-line reason in `text-ui`, Retry as a 28px wash pill. Rate limits show a countdown in tabular numerals. Never a red-filled card.
+
+#### 10.3.25 Presence and multi-agent (Later)
+
+24px avatars overlapping by 6px with a 2px `--card` ring; the current user's marker is `--pt-pick`. A speaking agent gets a small sound wave over its avatar (bencho:huddle). In multi-agent threads each agent's turns carry its name in `text-caption` and a 20px avatar; handoffs render as a one-line system row ("Researcher handed off to Writer").
+
+#### 10.3.26 Agent Creator (Later)
+
+A form for defining an agent: name, avatar, instructions (Textarea), model picker, tools as toggle chips, knowledge as attachment tiles. Live preview of the agent's empty state on the right from `lg`. Inspiration: boardui (concept): Agent Creator.
+
+### 10.4 Generative UI
+
+Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.
+
+- **Frame:** 20px slab, ring tier, padding 16, max width the thread column. Header row: 20px icon or logo, title `text-title`, a `text-caption` source line. Body is the answer. Footer: up to four 28px action pills (wash), the first may be primary.
+- **States:** `loading` uses Skeleton in the exact shape of the final card (no layout shift), `ready`, `error` (the error card), `stale` (`text-caption` "Updated 2h ago").
+- **Data color** follows section 2.5; up and down values use `--pt-ok` and `--destructive` with a triangle glyph, never color alone.
+- **Contract:** each card exports a zod schema for its props so it can be bound directly to a tool's output.
+
+| Card | Contents | Inspiration | Release |
+|---|---|---|---|
+| Weather | Current temperature as `text-figure`, condition, high and low, a 7-day row, an hourly line chart. Optional sky backdrop (rain, snow) that respects reduced motion. | boardui (concept): Weather | v0.2 |
+| Stocks | Ticker, name, price as `text-figure`, change pill, a sparkline, key stats grid (open, high, low, volume, market cap, P/E) in `text-caption` labels over `text-ui` values. Compare and watchlist variants. | boardui (concept): Stocks | v0.2 |
+| Places | Map thumbnail that opens into a full map, rating, address, action pills (Route, Call, Web, Share), hours, price band, review quotes. | boardui (concept): Places Map | Later |
+| Link preview | Favicon, title, description, image; the citation popover's big sibling. | Poteto | v0.2 |
+| Table answer | Sortable table with sticky header, `text-ui` rows at 36px, numeric columns right-aligned with tabular numerals, CSV copy. | boardui:application/data-table | v0.2 |
+| Chart answer | Bar, line, area and donut, palette from 2.5, mono toggle, hover dims siblings to 0.22. | bencho:budget-donut, bencho:stacked-bars | Later |
+| Calendar event | Date block, title, time range, attendees stack, Add to calendar pill. | Poteto | Later |
+
+### 10.5 Templates
+
+| Template | Composition | Inspiration | Release |
+|---|---|---|---|
+| Chat Starter | Thread, Composer, Model picker, Empty state, Suggestions, Toasts. Wired to the Vercel AI SDK with one env key. The free starter. | boardui:application/agent-chat | v0.1 |
+| Agent Workspace | Sidebar with chat history (search, date groups), thread, a right panel for artifacts and tool output, Composer Panel. | boardui (concept): AI Chat | v0.2 |
+| Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | Later |
+| Image Studio | Prompt composer, generation cards in a grid, history rail. | boardui (concept): AI Image Generation | Later |
+| Generative Chat | Chat Starter plus the Generative UI cards bound to sample tools. | boardui (concept): Weather Chat, Stocks Chat | Later |
+
+---
+
+## 11. Documentation site
+
+The docs follow BoardUI's structure (captures in [`reference/boardui-index.jpg`](reference/boardui-index.jpg) and [`reference/boardui-detail.jpg`](reference/boardui-detail.jpg)), drawn in Poteto's own visual language. The docs are the first consumer of the library: every surface on the site is built from Poteto components.
+
+### 11.1 Information architecture
+
+Left sidebar groups, in order:
+
+1. **Getting Started:** Introduction, Installation, Theming, Dark mode, MCP Server, Agent Skills, llms.txt
+2. **Foundations:** Color, Typography, Motion, Sound, Iconography
+3. **AI Elements:** every entry in 10.3, alphabetical
+4. **Generative UI:** every entry in 10.4
+5. **Base:** every entry in 10.2, alphabetical
+6. **Templates:** every entry in 10.5
+
+AI Elements sit above Base because they are why someone comes to Poteto. Items carry a `New` badge for 30 days after release and a `Soon` badge (muted, not a link) when planned.
+
+### 11.2 Shell
+
+- **Sidebar:** 264px wide, a floating panel inset 12px from the viewport edges, `--pt-stage` background, `rounded-xl`. Top: logo, then a Quick Search field (36px wash pill, `search` 16, a `⌘K` Kbd at the right). Group labels in `text-caption` uppercase at `--muted-foreground` with 0.04em tracking, each collapsible with a chevron. Items are 34px rows, `text-ui` at weight 400, `rounded-sm`; hover takes `wash`, the current page takes `wash-firm` and weight 500. A 1px `rule` guide line runs down the left of each group's items, like a tree.
+- **Top bar:** breadcrumb (`Poteto > AI Elements > Agent Thinking`, `text-ui`, the last segment in ink) on the left. On the right: theme toggle, X, GitHub with star count, all 36px ring-tier buttons. The theme toggle reveals the next theme as a circle expanding from the click point (View Transitions API with `clip-path`, transitions frozen during capture), falling back to an instant switch.
+- **Main column:** max width 808px, 48px top padding.
+- **On this page:** right rail from `xl`, 200px, `text-ui` items at `--muted-foreground`, the section in view in ink at weight 500. Scroll-spy with IntersectionObserver.
+- **Mobile:** the sidebar becomes a Drawer opened from a menu button in the top bar; the right rail is hidden; preview frames go edge to edge with 16px padding.
+
+### 11.3 Index page (`/components`)
+
+- H1 "Components" in `text-heading` scaled to 28px, then one paragraph in `text-prose` muted with an inline code chip for the install command.
+- One section per tier: heading in `text-title` 20px, then the item count and a one-line description in `--muted-foreground` on the same baseline (as separate elements).
+- A grid of **showcase cards**: 3 columns from `lg`, 2 from `md`, 1 below, 16px gap. Card: `rounded-xl`, ring tier. Top is the preview well (`--pt-stage`, 280px tall, the live component centered at natural size). Below it, a caption with padding 20: title `text-title`, description `text-ui` muted clamped to two lines, a 32px ghost Save (bookmark) button at the right of the title line. The whole card is a link unless the preview is interactive, in which case only the caption is.
+- Hover on a card: the preview well steps one rung up the wash ladder. No lift.
+
+### 11.4 Component page anatomy
+
+In this order, matching BoardUI's detail pages:
+
+1. **Header:** H1 (component name), a Save button at the right. A lead paragraph of two or three sentences: what it is, where it sits in a chat UI, what the variants are.
+2. **Preview / Code:** a segmented control (`Preview` with `eye` 16, `Code` with `code` 16) on the left, a split **Copy page** button on the right whose menu offers Copy as Markdown, Open in Claude, Open in ChatGPT, View as Markdown.
+3. **Preview frame:** `rounded-xl` with the ring tier, min height 340, `--pt-stage` well. Variants switch with a segmented control centered at the top of the frame. Components are shown in context: Agent Thinking sits above a real composer under a real user message, never floating alone.
+4. **Installation:** tabs `CLI` and `Manual`. CLI shows package manager tabs (`bun` first, then `pnpm`, `npm`, `yarn`) over a single command: `bunx shadcn@latest add https://poteto-ui.dev/r/<name>.json`. Manual shows the files to copy, the npm packages, and the CSS variables to add. A one-line note under the tabs: "Dark mode ready: follows Poteto tokens automatically."
+5. **Usage:** the import and the smallest working example.
+6. **One section per variant:** H2, one paragraph that describes what the variant looks like and when to use it, a live preview, and a collapsible `usage` snippet.
+7. **Props:** a table with Prop, Type, Default, Description. Types in mono, defaults in mono chips.
+8. **Accessibility:** a keyboard table (Key, Action) and the ARIA roles used.
+9. **Motion:** curves and durations used, and what reduced motion does.
+10. **Related:** two showcase cards for the previous and next component.
+
+Base component pages swap steps 3 and 6 for the Watermelon UI variant grid: a 2-column grid (1 on mobile) of numbered demos (`Button 1`, `Button 2`), each cell with its title, a one-line description of exactly what it shows, a `code` toggle that flips the cell to its source, and the live demo centered in a 280px well.
+
+### 11.5 Writing voice
+
+Plain, concrete, visual. Describe what the reader will see: "A 3 by 3 dot grid crossed by a diagonal wave" beats "an engaging loading experience". Sentences in present tense, second person for instructions. No marketing adjectives, no exclamation marks. Every page passes the copy rules in section 13.
+
+### 11.6 For agents
+
+- Every page is available as Markdown at `/<path>.md` and through Copy page.
+- `/llms.txt` lists every page with a one-line description; `/llms-full.txt` concatenates them.
+- The registry at `/r/registry.json` and `/r/<name>.json` works with the shadcn CLI and the shadcn MCP server.
+- An Agent Skill (`skills/poteto-ui/SKILL.md`) teaches an agent to pick and compose Poteto components and to follow this file.
+
+### 11.7 Docs stack
+
+Next.js App Router in the same repo, MDX for pages, Fumadocs Core (headless) for the page tree, search index and table of contents, with every visible surface built from Poteto components rather than a docs theme. Live previews import the registry source directly, so the docs can never drift from what the CLI installs. Deployed on Vercel.
+
+---
+
+## 12. Engineering conventions
+
+- **Distribution:** a shadcn registry (`registry.json`), installable with `bunx shadcn@latest add https://<host>/r/<name>.json`. Each item declares its files, npm dependencies and the `cssVars` it reads.
+- **Stack:** Next.js App Router with bun, React 19, Tailwind CSS v4 (`@theme inline` maps the tokens above to utilities), Radix primitives under Base, `motion` (`motion/react`) for springs and layout animation, lucide-react for icons, `class-variance-authority` for variants, `cn()` from shadcn utils.
+- **One component, one folder:** `registry/poteto/<name>/` holding the component, an optional stylesheet for keyframes that Tailwind cannot express, and a README with props. Keep files atomic.
+- **Styling:** Tailwind utilities first; a co-located CSS file only for keyframes, `color-mix` recipes and pseudo-element hit areas. All motion values reference the `--pt-ease-*` and `--pt-dur-*` tokens.
+- **Props:** every visual knob is optional with this file's default: `radius`, `stroke`, `fill: "light" | "dark"`, `mono`, `sound`, `overshoot`.
+- **State:** expose state through `data-*` attributes on the root so consumers can style from outside.
+- **Headless-friendly:** components accept the message and part shapes of the Vercel AI SDK (`UIMessage` parts: text, reasoning, tool, file, source) but do not depend on it at runtime.
+- **Attribution:** when porting a bencho block, keep the MIT notice from `reference/bencho/LICENSE` in `THIRD_PARTY.md` and name the source block in the component README. The Bencho name, mark and photographs are not covered by that license; never ship them.
+
+### 12.1 Token sheet
+
+```css
+:root {
+  --background: #ffffff;
+  --foreground: #17181a;
+  --card: #ffffff;
+  --card-foreground: #17181a;
+  --popover: #ffffff;
+  --popover-foreground: #17181a;
+  --primary: #17181a;
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, var(--foreground) 6%, var(--card));
+  --secondary-foreground: #17181a;
+  --muted: color-mix(in srgb, var(--foreground) 6%, var(--card));
+  --muted-foreground: #6f6e68;
+  --accent: color-mix(in srgb, var(--foreground) 10%, var(--card));
+  --accent-foreground: #17181a;
+  --destructive: #e5484d;
+  --border: rgba(23, 24, 26, 0.08);
+  --input: rgba(23, 24, 26, 0.08);
+  --ring: rgba(23, 24, 26, 0.45);
+  --chart-1: #3d7bff;
+  --chart-2: #d77bf2;
+  --chart-3: #ff7a1a;
+  --chart-4: #ffbe1a;
+  --chart-5: #34c759;
+  --radius: 1.25rem;
+
+  --pt-stage: #f1f1f0;
+  --pt-surface: #f7f7f6;
+  --pt-ink-2: #3c3b37;
+  --pt-ink-3: #5c5b56;
+  --pt-ink-5: #85847e;
+  --pt-signal: #2231dd;
+  --pt-pick: #0d99ff;
+  --pt-ok: #1f9d55;
+  --pt-warn: #e09a12;
+  --pt-ember: #b8431c;
+  --pt-shadow-rgb: 23, 24, 26;
+
+  --pt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pt-ease-pop: cubic-bezier(0.24, 1.34, 0.38, 1);
+  --pt-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pt-ease-fold: cubic-bezier(0.65, 0, 0.2, 1);
+  --pt-ease-squeeze: cubic-bezier(0.33, 0, 0.2, 1);
+  --pt-ease-drain: cubic-bezier(0.55, 0, 0.75, 0.4);
+  --pt-dur-instant: 160ms;
+  --pt-dur-quick: 220ms;
+  --pt-dur-base: 260ms;
+  --pt-dur-settle: 420ms;
+  --pt-dur-gesture: 760ms;
+  --pt-dur-fold: 820ms;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #262626;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: color-mix(in srgb, var(--foreground) 8%, var(--card));
+  --secondary-foreground: #ffffff;
+  --muted: color-mix(in srgb, var(--foreground) 8%, var(--card));
+  --muted-foreground: #828282;
+  --accent: color-mix(in srgb, var(--foreground) 12%, var(--card));
+  --accent-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(255, 255, 255, 0.45);
+
+  --pt-stage: #0f0f0f;
+  --pt-surface: #181818;
+  --pt-ink-2: #b4b4b4;
+  --pt-ink-3: #9a9a9a;
+  --pt-ink-5: #6b6b6b;
+  --pt-signal: #6b78ff;
+  --pt-pick: #3aa9ff;
+  --pt-ok: #34d17a;
+  --pt-warn: #ffbe1a;
+  --pt-ember: #ff7a1a;
+  --pt-shadow-rgb: 0, 0, 0;
+}
+
+@theme inline {
+  --color-stage: var(--pt-stage);
+  --color-surface: var(--pt-surface);
+  --color-wash: color-mix(in srgb, var(--foreground) 6%, var(--card));
+  --color-track: color-mix(in srgb, var(--foreground) 8%, var(--card));
+  --color-wash-firm: color-mix(in srgb, var(--foreground) 10%, var(--card));
+  --color-wash-on: color-mix(in srgb, var(--foreground) 12%, var(--card));
+  --color-rule: color-mix(in srgb, var(--foreground) 16%, var(--card));
+  --color-signal: var(--pt-signal);
+  --color-pick: var(--pt-pick);
+  --color-ok: var(--pt-ok);
+  --color-warn: var(--pt-warn);
+  --radius-dot: 2px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --ease-out-soft: var(--pt-ease-out);
+  --ease-pop: var(--pt-ease-pop);
+  --ease-fold: var(--pt-ease-fold);
+}
+```
+
+---
+
+## 13. Do and don't
+
+| Do | Don't |
+|---|---|
+| Separate a card from its background by tone, then a 1px spread ring | Add `shadow-lg` to a card at rest |
+| Use the wash ladder for every grey | Hardcode `#e5e5e5` or Tailwind `gray-200` |
+| Press with `scale: 0.96` | Lift on hover with `translateY(-2px)` and a shadow |
+| Keep chrome grayscale; use hue for data, status and the user's presence | Use a brand gradient on buttons, borders or the composer |
+| Morph a control in place when its role changes | Unmount Send and mount Stop |
+| Fade streamed chunks in over 160ms | Typewriter one character at a time |
+| Emphasize with size, ink strength, background or spacing | Use a colored left border on callouts, reasoning or quotes |
+| Write metadata as separate elements or plain words | Join metadata with middle dots or bullets |
+| Ship a reduced-motion branch and an sr-only twin for animated numbers | Treat accessibility as a follow-up |
+| Use 500 weight for UI labels | Use 700 anywhere |
+
+---
+
+## 14. Review checklist
+
+Before a component merges:
+
+- [ ] Every color is a token or a wash-ladder mix; renders correctly in light and dark.
+- [ ] Radii, heights, durations and curves come from the scales above.
+- [ ] `stroke` off removes every hairline.
+- [ ] Press feedback is `scale: 0.96`; no hover lift.
+- [ ] `prefers-reduced-motion` branch present and tested.
+- [ ] Focus ring visible on every interactive element via `:focus-visible`.
+- [ ] Touch targets at least 44px (visible or via `::after`).
+- [ ] Works at 320px wide; hover-only controls are visible on touch.
+- [ ] Animated numbers have a screen-reader twin; streaming regions use `aria-live="polite"`.
+- [ ] No em-dashes, middle-dot separators or colored left borders in copy or styles.
+- [ ] If ported from bencho, attribution added to `THIRD_PARTY.md`.
