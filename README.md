@@ -1,0 +1,46 @@
+# Poteto UI
+
+Tastefully made shadcn-style components for AI chat interfaces. Two layers:
+
+1. **Base**: an owned component library equivalent to shadcn (buttons, inputs, menus, overlays, data), built on Base UI and restyled to one design language.
+2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, citations and more, composed only from Base.
+
+The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
+
+## Install a component
+
+Add the registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@poteto": "https://poteto-ui.dev/r/{name}.json"
+  }
+}
+```
+
+Then:
+
+```bash
+bunx --bun shadcn@latest add @poteto/composer
+```
+
+## Develop
+
+```bash
+bun install
+bun run dev            # docs at http://localhost:3000/components
+bun run catalog        # regenerate registry.json and src/catalog/generated.ts
+bun run check          # validate the catalog, lint banned patterns, type check
+bun run registry:build # write public/r/*.json for the shadcn CLI
+```
+
+## Add a component
+
+1. Write the source in `src/components/ui/<name>.tsx` (Base) or `src/components/ai/<name>.tsx` (AI Elements).
+2. Add `src/catalog/<name>/meta.json` and demos in `src/catalog/<name>/demos/<name>-<n>.tsx`. Copy `src/catalog/button` as the template.
+3. Run `bun run catalog`. The docs index, the detail page and the registry entry appear automatically.
+
+## Credits
+
+The visual language is distilled from [bencho.dev](https://bencho.dev) (MIT) and the component tiers and docs structure from [BoardUI](https://www.boardui.com) (MIT free tier). Their source is kept in `reference/` with its licenses. The AI element inventory takes ideas from [assistant-ui](https://www.assistant-ui.com/elements) and the base demo pattern from [Watermelon UI](https://ui.watermelon.sh); no code from either is used.

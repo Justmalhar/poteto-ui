@@ -147,14 +147,21 @@ const problems: Problem[] = []
 const metas = readMetas(problems)
 validate(metas, problems)
 
+const partial = process.argv.includes("--partial")
+const owns = (meta: CatalogMeta, where: string) =>
+  where.startsWith(`src/catalog/${meta.name}/`) || meta.files.some((file) => where.startsWith(`${file}:`))
+const broken = new Set(metas.filter((meta) => problems.some((problem) => owns(meta, problem.where))).map((meta) => meta.name))
+const valid = partial ? metas.filter((meta) => !broken.has(meta.name)) : metas
+
 if (problems.length) {
   for (const problem of problems) console.error(`${problem.where}  ${problem.message}`)
   console.error(`\n${problems.length} problem(s) in ${metas.length} catalog item(s)`)
-  process.exit(1)
+  if (!partial) process.exit(1)
+  console.error(`--partial: writing ${valid.length} valid item(s), skipping ${broken.size}`)
 }
 
 if (!process.argv.includes("--check")) {
-  writeRegistry(metas)
-  writeGenerated(metas)
+  writeRegistry(valid)
+  writeGenerated(valid)
 }
-console.log(`catalog ok: ${metas.length} items, ${metas.reduce((sum, meta) => sum + meta.demos.length, 0)} demos`)
+console.log(`catalog ok: ${valid.length} items, ${valid.reduce((sum, meta) => sum + meta.demos.length, 0)} demos`)
