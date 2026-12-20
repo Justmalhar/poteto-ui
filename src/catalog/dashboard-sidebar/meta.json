@@ -1,0 +1,56 @@
+{
+  "name": "dashboard-sidebar",
+  "title": "Dashboard Sidebar",
+  "description": "Workspace switcher, nav, pinned agents and credits in one rail",
+  "lead": "The navigation for the shell's sidebar slot. It switches workspaces, pauses pinned agents, shows credits used, and folds to an icon rail with Cmd+B or Ctrl+B.",
+  "tier": "dashboard",
+  "category": "Shells",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/dashboard-sidebar.tsx",
+    "src/components/dashboard/dashboard-sidebar-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/avatar",
+    "@poteto/button",
+    "@poteto/dropdown-menu",
+    "@poteto/kbd",
+    "@poteto/switch",
+    "@poteto/tooltip",
+    "@poteto/dashboard-shell"
+  ],
+  "inspiration": ["AffectUI (concept): Dashboard sidebar", "Vercel (concept): Team switcher"],
+  "demos": [
+    {
+      "id": "dashboard-sidebar-1",
+      "title": "Full sidebar",
+      "description": "Switch workspace, pick a section and pause an agent from its switch"
+    },
+    {
+      "id": "dashboard-sidebar-2",
+      "title": "Collapsed rail",
+      "description": "Icons with tooltips, status dots on agents and a ring for credits"
+    },
+    {
+      "id": "dashboard-sidebar-3",
+      "title": "Phone sheet",
+      "description": "At phone width the menu button opens the sidebar in a sheet that closes on pick"
+    }
+  ],
+  "props": [
+    { "name": "workspaces", "type": "{ id: string; name: string; plan?: string; avatar?: string }[]", "description": "Workspaces in the switcher at the top." },
+    { "name": "workspaceId", "type": "string", "description": "The current workspace when controlled; pair with onWorkspaceChange. defaultWorkspaceId sets it uncontrolled." },
+    { "name": "sections", "type": "{ id: string; label?: string; items: { id; label; icon; count?; href? }[] }[]", "description": "Nav groups. An item with href renders a link, otherwise a button." },
+    { "name": "active", "type": "string", "description": "Id of the current item, marked with aria-current. Control it when the sidebar sits in a shell, so the docked and sheet copies agree." },
+    { "name": "defaultActive", "type": "string", "default": "first item", "description": "The current item when uncontrolled." },
+    { "name": "onActiveChange", "type": "(id: string) => void", "description": "Called when an item is picked." },
+    { "name": "agents", "type": "{ id: string; name: string; status: \"running\" | \"idle\" | \"error\"; paused?: boolean }[]", "description": "Pinned agents, each with a status dot and a run switch." },
+    { "name": "onAgentPausedChange", "type": "(id: string, paused: boolean) => void", "description": "Called when an agent's switch flips." },
+    { "name": "usage", "type": "{ used: number; total: number; label?: string; note?: string }", "description": "Credits for the footer card and its ring." },
+    { "name": "onUpgrade", "type": "() => void", "description": "Called by the Upgrade button." },
+    { "name": "user", "type": "{ name: string; email: string; avatar?: string }", "description": "The signed in person, shown in the bottom row." },
+    { "name": "collapsed", "type": "boolean", "description": "Icon rail when true; pair with onCollapsedChange. defaultCollapsed sets it uncontrolled." },
+    { "name": "onCollapsedChange", "type": "(collapsed: boolean) => void", "description": "Called by the fold button and by Cmd+B or Ctrl+B while focus or the pointer is inside." }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "dashboard-shell",
+  "title": "Dashboard Shell",
+  "description": "The app frame every dashboard page sits in, docked or in a sheet",
+  "lead": "A sidebar slot, a header with breadcrumbs and actions, and a page header with room for filters. The sidebar docks on wide frames and moves into a contained sheet on narrow ones.",
+  "tier": "dashboard",
+  "category": "Shells",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/dashboard-shell.tsx",
+    "src/components/dashboard/dashboard-shell-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/breadcrumb",
+    "@poteto/button",
+    "@poteto/sheet"
+  ],
+  "inspiration": ["AffectUI (concept): Dashboard layouts", "Linear (concept): Inset app frame"],
+  "demos": [
+    {
+      "id": "dashboard-shell-1",
+      "title": "Flat",
+      "description": "The sidebar sits flush beside the content, with a hairline between them"
+    },
+    {
+      "id": "dashboard-shell-2",
+      "title": "Inset",
+      "description": "The content lifts onto a rounded card over the grey stage"
+    },
+    {
+      "id": "dashboard-shell-3",
+      "title": "Icon rail",
+      "description": "The sidebar folds to icons with tooltips; Cmd+B or Ctrl+B over it expands it again"
+    }
+  ],
+  "props": [
+    { "name": "sidebar", "type": "React.ReactNode", "description": "Navigation, docked from a wide frame up and in a left sheet below it." },
+    { "name": "variant", "type": "\"flat\" | \"inset\"", "default": "\"flat\"", "description": "Flush content, or content on a rounded card over the stage." },
+    { "name": "sidebarLabel", "type": "string", "default": "\"Navigation\"", "description": "Accessible name of the narrow-frame navigation sheet." },
+    { "name": "DashboardShellHeader crumbs", "type": "(string | { label: string; href?: string })[]", "description": "Trail to the current page. Middle crumbs hide on narrow frames." },
+    { "name": "DashboardShellHeader actions", "type": "React.ReactNode", "description": "Controls at the right end of the header." },
+    { "name": "DashboardPageHeader title", "type": "React.ReactNode", "description": "The page title." },
+    { "name": "DashboardPageHeader description", "type": "React.ReactNode", "description": "One line under the title." },
+    { "name": "DashboardPageHeader toolbar", "type": "React.ReactNode", "description": "Filters beside the title: search, a range toggle or a date range picker." },
+    { "name": "DashboardPageHeader actions", "type": "React.ReactNode", "description": "Primary actions after the toolbar." },
+    { "name": "useDashboardRoot()", "type": "() => HTMLDivElement | null", "description": "The shell root. Pass it as container to a sheet so it opens inside the frame." }
+  ]
+}

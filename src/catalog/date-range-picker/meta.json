@@ -1,0 +1,31 @@
+{
+  "name": "date-range-picker",
+  "title": "Date Range Picker",
+  "description": "Pick a reporting window from presets or two months of days",
+  "lead": "A trigger that shows the range and opens presets beside two months, one on phones. Turn on the comparison and the previous period of the same length appears under the trigger.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/date-range-picker.tsx", "src/hooks/use-mobile.ts"],
+  "dependencies": ["lucide-react", "react-day-picker"],
+  "registryDependencies": ["@poteto/button", "@poteto/calendar", "@poteto/popover", "@poteto/switch"],
+  "inspiration": ["AffectUI (concept): Date range picker", "Stripe Dashboard (concept): Date filter"],
+  "demos": [
+    { "id": "date-range-picker-1", "title": "Presets", "description": "Today, the last 7 or 30 days, this month or last quarter in one click" },
+    { "id": "date-range-picker-2", "title": "Compare periods", "description": "The previous period of the same length shows under the trigger" },
+    { "id": "date-range-picker-3", "title": "Single month", "description": "One month, no presets, and the day count beside Apply" },
+    { "id": "date-range-picker-4", "title": "Disabled", "description": "A locked range that still reads clearly" }
+  ],
+  "props": [
+    { "name": "value", "type": "{ from: Date; to: Date; compare?: boolean } | null", "description": "The applied range when controlled; pair with onValueChange." },
+    { "name": "defaultValue", "type": "{ from: Date; to: Date; compare?: boolean }", "description": "The applied range on first render when uncontrolled." },
+    { "name": "onValueChange", "type": "(value) => void", "description": "Called on Apply with the range and whether the comparison is on." },
+    { "name": "today", "type": "Date", "default": "the viewer's clock", "description": "The day presets count back from and the last day that can be picked. Read in UTC." },
+    { "name": "presets", "type": "{ id: string; label: string; range: (today: Date) => { from: Date; to: Date } }[] | false", "default": "DATE_RANGE_PRESETS", "description": "Shortcuts on the left, or false to hide them." },
+    { "name": "showCompare", "type": "boolean", "default": "true", "description": "Shows the Compare to previous period switch." },
+    { "name": "numberOfMonths", "type": "number", "default": "2, or 1 on phones", "description": "Months side by side in the popover." },
+    { "name": "placeholder", "type": "string", "default": "\"Pick a date range\"", "description": "Trigger text before a range is applied." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Fades the trigger and blocks opening." },
+    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": "Popover alignment against the trigger." }
+  ]
+}
