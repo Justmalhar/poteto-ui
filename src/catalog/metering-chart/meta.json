@@ -1,0 +1,30 @@
+{
+  "name": "metering-chart",
+  "title": "Metering Chart",
+  "description": "Daily usage for the month, with today still counting live",
+  "lead": "A bar for every day of the month, today drawn striped and pulsing while it is still counting. The header keeps a running total, the daily average and today's figure, and hovering a bar shows its day.",
+  "tier": "dashboard",
+  "category": "Metrics",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/metering-chart.tsx",
+    "src/components/dashboard/metering-chart-data.ts"
+  ],
+  "dependencies": ["motion", "recharts"],
+  "registryDependencies": ["@poteto/badge", "@poteto/chart", "@poteto/number-ticker", "@poteto/stat-card"],
+  "inspiration": ["AffectUI (concept): metering chart", "Stripe usage based billing (concept)"],
+  "demos": [
+    { "id": "metering-chart-1", "title": "Live this month", "description": "Today's striped bar grows every two seconds and the totals roll with it" },
+    { "id": "metering-chart-2", "title": "Closed month", "description": "A finished month with no live bar or badge, in dollars" },
+    { "id": "metering-chart-3", "title": "Narrow column", "description": "Bars thin out and the axis skips labels to fit a side panel" }
+  ],
+  "props": [
+    { "name": "data", "type": "{ label: string; value: number | null }[]", "description": "One entry per day of the month. Null marks days still to come." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Metered usage\"", "description": "Panel heading." },
+    { "name": "description", "type": "React.ReactNode", "description": "Line under the heading." },
+    { "name": "format", "type": "MetricFormat", "default": "\"compact\"", "description": "How the totals, axis and tooltip are written." },
+    { "name": "today", "type": "number", "description": "Index of today's bar. Defaults to the last day with a value." },
+    { "name": "live", "type": "boolean", "default": "true", "description": "Stripe and pulse today's bar, show Today and the Live badge. Off for a closed month. Reduced motion keeps the stripes, drops the pulse." },
+    { "name": "unit", "type": "string", "default": "\"Usage\"", "description": "Name of the measure in the tooltip and the chart label." }
+  ]
+}

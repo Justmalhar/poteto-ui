@@ -1,0 +1,31 @@
+{
+  "name": "usage-meter",
+  "title": "Usage Meter",
+  "description": "Plan and credit usage by category, with a warning before the limit",
+  "lead": "One bar stacks what used the allowance, with a legend of amounts and shares and a daily trend underneath. It turns amber as it nears the limit and red once it passes, and says when it resets.",
+  "tier": "dashboard",
+  "category": "Metrics",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/usage-meter.tsx"
+  ],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/badge", "@poteto/number-ticker", "@poteto/stat-card"],
+  "inspiration": ["AffectUI (concept): usage meter", "OpenAI platform (concept): billing limits"],
+  "demos": [
+    { "id": "usage-meter-1", "title": "Monthly spend", "description": "Four kinds of spend well under a monthly budget" },
+    { "id": "usage-meter-2", "title": "Credits near limit", "description": "Add a day of usage to watch the meter turn amber, then red" },
+    { "id": "usage-meter-3", "title": "Over the limit", "description": "Past the allowance the bar fills, rings red and the badge says so, drawn in mono" }
+  ],
+  "props": [
+    { "name": "categories", "type": "{ id: string; label: string; value: number }[]", "description": "What used the allowance, stacked in this order." },
+    { "name": "limit", "type": "number", "description": "The allowance for the cycle." },
+    { "name": "format", "type": "\"number\" | \"compact\" | \"currency\"", "default": "\"number\"", "description": "How amounts are written." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Usage\"", "description": "Panel heading, also the meter's label." },
+    { "name": "plan", "type": "string", "description": "Plan name under the heading." },
+    { "name": "daily", "type": "number[]", "description": "Daily totals for the cycle, drawn as a sparkline." },
+    { "name": "resetsOn", "type": "string", "description": "When the meter resets, as fixed display text." },
+    { "name": "warnAt", "type": "number", "default": "0.8", "description": "Share of the limit at which the meter turns amber. Red is always at the limit." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Swap the hues for ink strengths." }
+  ]
+}

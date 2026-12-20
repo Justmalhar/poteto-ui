@@ -36,12 +36,15 @@ function Wheel({ prefix, delay }: { prefix: number; delay: number }) {
   const reduce = useReducedMotion()
   const position = useMotionValue(prefix % 10)
   const last = React.useRef(prefix)
+  // Where the wheel is headed, not where it is: a change arriving mid-roll must add to the old target.
+  const goal = React.useRef(prefix % 10)
 
   React.useEffect(() => {
     const steps = wheelSteps(prefix - last.current)
     last.current = prefix
     if (steps === 0) return
-    const target = Math.round(position.get()) + steps
+    goal.current += steps
+    const target = goal.current
     if (reduce) {
       position.set(target)
       return

@@ -1,0 +1,35 @@
+{
+  "name": "stat-card",
+  "title": "Stat Card",
+  "description": "One headline figure that rolls, with a delta that knows good from bad",
+  "lead": "A label, a figure that rolls to its new value and the change against the previous period, coloured by whether lower is better. Add a sparkline, show a skeleton while loading, and let the grid fold from four columns to one.",
+  "tier": "dashboard",
+  "category": "Metrics",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/stat-card.tsx",
+    "src/components/dashboard/stat-card-sparkline.tsx",
+    "src/components/dashboard/stat-card-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "registryDependencies": ["@poteto/number-ticker", "@poteto/skeleton"],
+  "inspiration": ["AffectUI (concept): KPI cards", "Poteto usage dashboard KPI row"],
+  "demos": [
+    { "id": "stat-card-1", "title": "KPI row", "description": "Tokens, spend, requests and latency; spend and latency count a drop as good news" },
+    { "id": "stat-card-2", "title": "With sparklines", "description": "Two weeks of trend under each figure" },
+    { "id": "stat-card-3", "title": "Loading state", "description": "Skeletons hold the shape, then the figures roll in on finish" },
+    { "id": "stat-card-4", "title": "Every format", "description": "Percent, score, a duration that switches to seconds, a flat delta and a status badge" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "description": "What the figure measures." },
+    { "name": "value", "type": "number", "description": "The figure. Fractions for percent, milliseconds for duration." },
+    { "name": "format", "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"score\"", "default": "\"number\"", "description": "How the figure is written. Duration switches from ms to seconds at one second." },
+    { "name": "delta", "type": "number", "description": "Change against the previous period as a fraction. Omit to hide the row." },
+    { "name": "lowerIsBetter", "type": "boolean", "default": "false", "description": "Colour a drop green and a rise red, for spend, latency and errors." },
+    { "name": "deltaLabel", "type": "string", "default": "\"vs previous\"", "description": "Words after the change, hidden when the card is narrow." },
+    { "name": "series", "type": "number[]", "description": "Values drawn as a sparkline under the figure." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Swap the figure, delta and sparkline for skeletons in the same shape." },
+    { "name": "action", "type": "React.ReactNode", "description": "An icon or badge on the label row." },
+    { "name": "StatGrid", "type": "React.ComponentProps<\"div\">", "description": "Wraps cards in four, two or one columns by its own width." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "metric-tabs",
+  "title": "Metric Tabs",
+  "description": "A row of KPIs that doubles as tabs for one shared chart",
+  "lead": "Each tab carries a figure and its change; pick one with a click or the arrow keys and the chart below redraws for it. Switch between area and bars, and lay the previous period over it as a dashed line.",
+  "tier": "dashboard",
+  "category": "Metrics",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/metric-tabs.tsx",
+    "src/components/dashboard/metric-tabs-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion", "recharts"],
+  "registryDependencies": ["@poteto/chart", "@poteto/tabs", "@poteto/toggle", "@poteto/toggle-group", "@poteto/number-ticker", "@poteto/stat-card"],
+  "inspiration": ["AffectUI (concept): tabbed KPI chart", "Vercel Web Analytics (concept): metric tabs"],
+  "demos": [
+    { "id": "metric-tabs-1", "title": "Traffic overview", "description": "Click a tab or use the arrow keys to move the chart between four metrics" },
+    { "id": "metric-tabs-2", "title": "Bars with comparison", "description": "Spend as bars with the previous fortnight dashed behind it" },
+    { "id": "metric-tabs-3", "title": "Narrow column", "description": "Tabs scroll sideways in a side panel while the chart keeps its width" }
+  ],
+  "props": [
+    { "name": "metrics", "type": "MetricTab[]", "description": "One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Overview\"", "description": "Panel heading." },
+    { "name": "description", "type": "React.ReactNode", "description": "Line under the heading, such as the date range." },
+    { "name": "value", "type": "string", "description": "Selected metric id, when controlled." },
+    { "name": "defaultValue", "type": "string", "description": "Metric selected on first render. Defaults to the first." },
+    { "name": "onValueChange", "type": "(id: string) => void", "description": "Called when another tab is picked." },
+    { "name": "defaultChart", "type": "\"area\" | \"bar\"", "default": "\"area\"", "description": "Chart type on first render." },
+    { "name": "defaultCompare", "type": "boolean", "default": "false", "description": "Show the previous period dashed on first render. The toggle appears only when points carry previous values." }
+  ]
+}

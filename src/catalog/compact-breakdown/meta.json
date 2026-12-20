@@ -1,0 +1,29 @@
+{
+  "name": "compact-breakdown",
+  "title": "Compact Breakdown",
+  "description": "A total split into ranked parts that reorder as the data moves",
+  "lead": "One segmented bar and a ranked list share the same colours. When the numbers change, figures roll, segments glide to their new widths and rows swap places on a spring; with reduced motion they simply update.",
+  "tier": "dashboard",
+  "category": "Metrics",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/compact-breakdown.tsx",
+    "src/components/dashboard/compact-breakdown-data.ts"
+  ],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/number-ticker", "@poteto/stat-card", "@poteto/toggle-group"],
+  "inspiration": ["AffectUI (concept): animated breakdown", "bencho context meter"],
+  "demos": [
+    { "id": "compact-breakdown-1", "title": "Spend by model", "description": "Switch the period and watch the ranks reshuffle while the figures roll" },
+    { "id": "compact-breakdown-2", "title": "Context window", "description": "What filled the last request, in mono for a quiet side panel" }
+  ],
+  "props": [
+    { "name": "items", "type": "{ id: string; label: string; value: number }[]", "description": "The parts. Ranked by value on render; colour follows the id, not the rank." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Breakdown\"", "description": "Panel heading." },
+    { "name": "description", "type": "React.ReactNode", "description": "Line under the heading." },
+    { "name": "action", "type": "React.ReactNode", "description": "Controls on the title row, such as a period toggle." },
+    { "name": "format", "type": "MetricFormat", "default": "\"number\"", "description": "How the total and each part are written." },
+    { "name": "total", "type": "number", "description": "The whole, when the parts do not add up to it. Defaults to their sum." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Swap the hues for ink strengths." }
+  ]
+}
