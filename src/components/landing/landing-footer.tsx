@@ -1,0 +1,58 @@
+import Link from "next/link"
+import { Logo } from "@/components/docs/logo"
+import { GITHUB } from "./landing-nav"
+
+const COLUMNS = [
+  {
+    title: "Library",
+    links: [
+      { href: "/components", label: "All components" },
+      { href: "/components#ai", label: "AI Elements" },
+      { href: "/components#dashboard", label: "Dashboards" },
+      { href: "/components#template", label: "Templates" },
+    ],
+  },
+  {
+    title: "Docs",
+    links: [
+      { href: "/docs/introduction", label: "Introduction" },
+      { href: "/docs/installation", label: "Installation" },
+      { href: "/docs/theming", label: "Theming" },
+    ],
+  },
+  {
+    title: "Source",
+    links: [{ href: GITHUB, label: "GitHub" }],
+  },
+]
+
+export function LandingFooter() {
+  return (
+    <footer className="mx-auto mt-24 w-full max-w-[1264px] px-5 pb-12 md:mt-40 md:px-8">
+      <div className="flex flex-col gap-10 pt-10 shadow-[0_-1px_0_var(--border)] md:flex-row md:justify-between">
+        <div className="flex max-w-xs flex-col gap-3">
+          <Logo />
+          <p className="px-2 text-ui font-normal text-muted-foreground">
+            Components for AI chat interfaces, built on Base UI, Tailwind CSS and motion.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-8 px-2 sm:grid-cols-3 md:gap-16">
+          {COLUMNS.map((column) => (
+            <div key={column.title} className="flex flex-col gap-3">
+              <h3 className="text-caption font-medium text-muted-foreground">{column.title}</h3>
+              <ul className="flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="focus-ring rounded-xs text-ui font-normal text-ink-64 transition-colors duration-[160ms] hover:text-foreground">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </footer>
+  )
+}

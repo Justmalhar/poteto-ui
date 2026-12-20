@@ -1,0 +1,44 @@
+/* The theme switch grows the new theme as a circle (use-theme-flip.ts); the default cross-fade would fight it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The faint dot field behind the hero: 1px dots in the rule tone of the wash ladder on a 22px pitch,
+   masked to an ellipse so it fades out at every edge. The rule mix is taken against the background,
+   since the field sits on the page and not on a card. */
+.landing-dots {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--foreground) 16%, var(--background)) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 58% 62% at 50% 34%, black 20%, transparent 100%);
+}
+
+/* The hero copy rises in with CSS so it paints before hydration (no blank first frame). */
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.landing-rise {
+  animation: landing-rise 820ms var(--pt-ease-out) both;
+}
+
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise {
+    animation: landing-fade 160ms ease both;
+  }
+}
