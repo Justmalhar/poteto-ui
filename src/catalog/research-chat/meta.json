@@ -1,0 +1,75 @@
+{
+  "name": "research-chat",
+  "title": "Research Chat",
+  "description": "An answer engine that searches, reads and cites as it writes",
+  "lead": "Ask a question and watch it search, read eight sources and write a cited answer. Source cards, related questions, rewrite and share come built in, and follow-ups stack on the same page.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/research-chat.tsx",
+    "src/components/templates/research-chat-section.tsx",
+    "src/components/templates/research-chat-focus.tsx",
+    "src/components/templates/research-chat-data.ts",
+    "src/components/templates/use-research-chat.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/empty-state",
+    "@poteto/inline-citation",
+    "@poteto/message-actions",
+    "@poteto/run-activity",
+    "@poteto/skeleton",
+    "@poteto/sources",
+    "@poteto/streaming-text",
+    "@poteto/suggestions",
+    "@poteto/thread",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": ["Perplexity (concept): Answer page with sources"],
+  "demos": [
+    {
+      "id": "research-chat-1",
+      "title": "Answer page",
+      "description": "Pick a focus, ask a question, then click a related question to stack a follow-up"
+    },
+    {
+      "id": "research-chat-2",
+      "title": "Phone width",
+      "description": "The same page in a phone column, starting in Academic focus"
+    }
+  ],
+  "props": [
+    {
+      "name": "greeting",
+      "type": "ReactNode",
+      "default": "\"What do you want to know?\"",
+      "description": "Large line above the ask box on the empty state."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": "\"Answers come with the sources they were read from.\"",
+      "description": "Muted line under the greeting."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "SUGGESTIONS",
+      "description": "Example questions under the ask box. Picking one asks it."
+    },
+    {
+      "name": "defaultMode",
+      "type": "\"web\" | \"academic\" | \"code\"",
+      "default": "\"web\"",
+      "description": "Focus mode selected on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

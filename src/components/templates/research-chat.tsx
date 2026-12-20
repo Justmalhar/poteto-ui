@@ -1,0 +1,86 @@
+"use client"
+
+import * as React from "react"
+import { SquarePenIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Composer } from "@/components/ai/composer"
+import { EmptyState } from "@/components/ai/empty-state"
+import type { Suggestion } from "@/components/ai/suggestions"
+import { Thread, ThreadItem } from "@/components/ai/thread"
+import { SUGGESTIONS, type FocusMode } from "@/components/templates/research-chat-data"
+import { FocusToggle } from "@/components/templates/research-chat-focus"
+import { ResearchChatSection } from "@/components/templates/research-chat-section"
+import { useResearchChat } from "@/components/templates/use-research-chat"
+
+type ResearchChatProps = React.ComponentProps<"div"> & {
+  greeting?: React.ReactNode
+  description?: React.ReactNode
+  suggestions?: Suggestion[]
+  defaultMode?: FocusMode
+}
+
+function ResearchChat({
+  greeting = "What do you want to know?",
+  description = "Answers come with the sources they were read from.",
+  suggestions = SUGGESTIONS,
+  defaultMode = "web",
+  className,
+  ...props
+}: ResearchChatProps) {
+  const [mode, setMode] = React.useState<FocusMode>(defaultMode)
+  const research = useResearchChat()
+  const empty = research.sections.length === 0
+  const ask = (question: string) => research.ask(question, mode)
+
+  const composer = (
+    <Composer
+      status={research.running ? "streaming" : "idle"}
+      onSubmit={ask}
+      onStop={research.stop}
+      placeholder={empty ? "Ask anything" : "Ask a follow-up"}
+      tools={<FocusToggle value={mode} onValueChange={setMode} />}
+      className={empty ? "p-3" : undefined}
+    />
+  )
+
+  return (
+    <div data-slot="research-chat" className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 md:px-4">
+        <span className="min-w-0 truncate text-label font-medium text-foreground">{research.sections[0]?.question ?? "Research"}</span>
+        {!empty && (
+          <Button variant="ghost" size="sm" onClick={research.reset} className="shrink-0 text-ink-64 hover:text-foreground">
+            <SquarePenIcon aria-hidden data-icon="inline-start" />
+            New thread
+          </Button>
+        )}
+      </header>
+      {empty ? (
+        <main className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-16">
+          <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={ask} composer={composer} />
+        </main>
+      ) : (
+        <Thread streaming={research.running} footer={composer} className="min-h-0 flex-1" contentClassName="@container flex flex-col gap-10 pb-10">
+          {research.sections.map((section, index) => (
+            <ThreadItem
+              key={section.id}
+              messageId={section.id}
+              className={cn(index > 0 && "pt-10 shadow-[inset_0_1px_0_var(--border)]")}
+            >
+              <ResearchChatSection
+                section={section}
+                last={index === research.sections.length - 1}
+                busy={research.running}
+                onAsk={ask}
+                onRewrite={() => research.rewrite(section.id)}
+              />
+            </ThreadItem>
+          ))}
+        </Thread>
+      )}
+    </div>
+  )
+}
+
+export { ResearchChat }
+export type { ResearchChatProps }

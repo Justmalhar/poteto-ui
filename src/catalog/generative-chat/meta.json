@@ -1,0 +1,74 @@
+{
+  "name": "generative-chat",
+  "title": "Generative Chat",
+  "description": "A chat that answers with live cards from sample tools",
+  "lead": "Ask about the weather, a stock, an order, a place, an event or a comparison. Each reply shows the tool call running, the matching card in its loading shape, then the finished card and a short summary.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/generative-chat.tsx",
+    "src/components/templates/generative-chat-turns.tsx",
+    "src/components/templates/generative-chat-card.tsx",
+    "src/components/templates/generative-chat-data.ts",
+    "src/components/templates/use-generative-chat.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/answer-card",
+    "@poteto/button",
+    "@poteto/composer",
+    "@poteto/empty-state",
+    "@poteto/event-card",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/order-status",
+    "@poteto/place-card",
+    "@poteto/stock-card",
+    "@poteto/streaming-text",
+    "@poteto/suggestions",
+    "@poteto/table-answer",
+    "@poteto/thread",
+    "@poteto/tool-call",
+    "@poteto/weather-card"
+  ],
+  "inspiration": ["boardui (concept): Weather Chat, Stocks Chat"],
+  "demos": [
+    {
+      "id": "generative-chat-1",
+      "title": "Card answers",
+      "description": "Pick a chip to watch a tool run and resolve into its card, then regenerate or ask again"
+    },
+    {
+      "id": "generative-chat-2",
+      "title": "Phone width",
+      "description": "The same chat in a phone column, with order tracking and calendar chips"
+    }
+  ],
+  "props": [
+    {
+      "name": "greeting",
+      "type": "ReactNode",
+      "default": "\"Ask, and see the answer\"",
+      "description": "Large line on the empty state."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": "\"Weather, stocks, orders, places, events and comparisons come back as live cards.\"",
+      "description": "Muted line under the greeting."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "One chip per card type",
+      "description": "Chips under the composer on the empty state. Picking one sends it."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "canvas-chat",
+  "title": "Canvas Chat",
+  "description": "A chat that writes docs and components in a canvas beside it",
+  "lead": "The thread narrows to a rail while a document or component streams into a canvas on the right. Every change request becomes a new version, React artifacts get a Preview and Code toggle, and narrow screens open the canvas as a drawer.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/canvas-chat.tsx",
+    "src/components/templates/canvas-chat-panel.tsx",
+    "src/components/templates/canvas-chat-preview.tsx",
+    "src/components/templates/canvas-chat-turns.tsx",
+    "src/components/templates/canvas-chat-data.ts",
+    "src/components/templates/use-canvas-chat.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@poteto/agent-thinking",
+    "@poteto/badge",
+    "@poteto/button",
+    "@poteto/code-block",
+    "@poteto/composer",
+    "@poteto/drawer",
+    "@poteto/empty-state",
+    "@poteto/markdown-text",
+    "@poteto/message",
+    "@poteto/message-actions",
+    "@poteto/resizable",
+    "@poteto/select",
+    "@poteto/streaming-text",
+    "@poteto/suggestions",
+    "@poteto/thread",
+    "@poteto/toggle-group"
+  ],
+  "inspiration": ["assistant-ui (concept): Canvas split"],
+  "demos": [
+    {
+      "id": "canvas-chat-1",
+      "title": "Canvas split",
+      "description": "Ask for a launch post or a pricing card, then ask for changes and step through versions"
+    },
+    {
+      "id": "canvas-chat-2",
+      "title": "Phone width",
+      "description": "In a narrow column the canvas opens as a bottom drawer instead of a split"
+    }
+  ],
+  "props": [
+    {
+      "name": "greeting",
+      "type": "ReactNode",
+      "default": "\"What should we make?\"",
+      "description": "Large line on the empty state."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": "\"Drafts and components open in a canvas beside the chat. Ask for changes and each one becomes a new version.\"",
+      "description": "Muted line under the greeting."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "SUGGESTIONS",
+      "description": "Chips under the composer on the empty state. Picking one sends it."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
+  ]
+}
