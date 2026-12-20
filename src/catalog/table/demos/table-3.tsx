@@ -13,28 +13,37 @@ const runs = [
 export default function TableSelectable() {
   const [selected, setSelected] = useState("run_8f29")
   return (
-    <Table className="max-w-lg">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Run</TableHead>
-          <TableHead>Task</TableHead>
-          <TableHead>Status</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {runs.map((run) => (
-          <TableRow
-            key={run.id}
-            aria-selected={selected === run.id}
-            onClick={() => setSelected(run.id)}
-            className="cursor-pointer"
-          >
-            <TableCell className="font-mono text-caption text-muted-foreground">{run.id}</TableCell>
-            <TableCell className="font-medium">{run.task}</TableCell>
-            <TableCell><Badge variant={run.status}>{run.label}</Badge></TableCell>
+    <div className="w-full max-w-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Run</TableHead>
+            <TableHead>Task</TableHead>
+            <TableHead>Status</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {runs.map((run) => (
+            <TableRow
+              key={run.id}
+              aria-selected={selected === run.id}
+              tabIndex={0}
+            onClick={() => setSelected(run.id)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                setSelected(run.id)
+              }
+            }}
+              className="cursor-pointer"
+            >
+              <TableCell className="font-mono text-caption text-muted-foreground">{run.id}</TableCell>
+              <TableCell className="w-full max-w-0 truncate font-medium">{run.task}</TableCell>
+              <TableCell><Badge variant={run.status}>{run.label}</Badge></TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }

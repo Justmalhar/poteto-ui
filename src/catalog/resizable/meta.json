@@ -1,24 +1,61 @@
 {
   "name": "resizable",
   "title": "Resizable",
-  "description": "Draggable split panes on a hairline handle with an optional slab grip.",
-  "lead": "Split views the reader can rebalance, like a chat beside its canvas. Panels are divided by a 1px hairline that firms on hover, with a 12px invisible grab zone and an optional white grip. Sizes take percentages or pixels.",
+  "description": "Split panes the reader can drag to rebalance",
+  "lead": "Split views the reader can rebalance, like a chat beside its canvas. A hairline handle firms on hover and can carry a grip.",
   "tier": "base",
   "category": "Layout",
   "release": "v0.1",
-  "files": ["src/components/ui/resizable.tsx"],
-  "dependencies": ["react-resizable-panels"],
+  "files": [
+    "src/components/ui/resizable.tsx"
+  ],
+  "dependencies": [
+    "react-resizable-panels"
+  ],
   "registryDependencies": [],
-  "inspiration": ["shadcn Resizable", "ChatGPT canvas split view"],
+  "inspiration": [
+    "shadcn Resizable",
+    "ChatGPT canvas split view"
+  ],
   "demos": [
-    { "id": "resizable-1", "title": "Default", "description": "A chat pane and a canvas pane split evenly by a hairline you can drag either way." },
-    { "id": "resizable-2", "title": "Vertical", "description": "An editor above a test output pane, split by a horizontal hairline." },
-    { "id": "resizable-3", "title": "Grip and limits", "description": "A white pill grip on the handle; the left pane stops at 20 and 60 percent." },
-    { "id": "resizable-4", "title": "Chat workspace", "description": "Three panes: a collapsible history list on the stage, the conversation, and a canvas with a gripped handle." }
+    {
+      "id": "resizable-1",
+      "title": "Chat and canvas",
+      "description": "A chat pane and a canvas pane split evenly by a hairline you can drag"
+    },
+    {
+      "id": "resizable-2",
+      "title": "Vertical split",
+      "description": "An editor above its test output, split by a horizontal hairline"
+    },
+    {
+      "id": "resizable-3",
+      "title": "Grip and limits",
+      "description": "A pill grip on the handle; the left pane stops at 20 and 60 percent"
+    },
+    {
+      "id": "resizable-4",
+      "title": "Chat workspace",
+      "description": "History, conversation and canvas panes; drag the history pane shut to collapse it"
+    }
   ],
   "props": [
-    { "name": "withHandle", "type": "boolean", "default": "false", "description": "On ResizableHandle. Draws a 6 by 32 white grip on the hairline." },
-    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "On ResizablePanelGroup. The axis panels are laid out along." },
-    { "name": "defaultSize", "type": "number | string", "description": "On ResizablePanel. Numbers are pixels, strings like \"40%\" are percentages." }
+    {
+      "name": "withHandle",
+      "type": "boolean",
+      "default": "false",
+      "description": "On ResizableHandle. Draws a 6 by 32 white grip on the hairline."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "On ResizablePanelGroup. The axis panels are laid out along."
+    },
+    {
+      "name": "defaultSize",
+      "type": "number | string",
+      "description": "Starting size of the panel, as a percentage string or pixels."
+    }
   ]
 }

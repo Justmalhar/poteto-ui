@@ -11,33 +11,35 @@ const total = (key: "input" | "output" | "cost") => rows.reduce((sum, row) => su
 
 export default function TableNumeric() {
   return (
-    <Table className="max-w-lg">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Model</TableHead>
-          <TableHead numeric>Input</TableHead>
-          <TableHead numeric>Output</TableHead>
-          <TableHead numeric>Cost</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((row) => (
-          <TableRow key={row.model}>
-            <TableCell className="font-medium">{row.model}</TableCell>
-            <TableCell numeric>{fmt.format(row.input)}</TableCell>
-            <TableCell numeric>{fmt.format(row.output)}</TableCell>
-            <TableCell numeric>{usd.format(row.cost)}</TableCell>
+    <div className="w-full max-w-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Model</TableHead>
+            <TableHead numeric>Input</TableHead>
+            <TableHead numeric>Output</TableHead>
+            <TableHead numeric>Cost</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell>Total</TableCell>
-          <TableCell numeric>{fmt.format(total("input"))}</TableCell>
-          <TableCell numeric>{fmt.format(total("output"))}</TableCell>
-          <TableCell numeric>{usd.format(total("cost"))}</TableCell>
-        </TableRow>
-      </TableFooter>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.model}>
+              <TableCell className="font-medium">{row.model}</TableCell>
+              <TableCell numeric>{fmt.format(row.input)}</TableCell>
+              <TableCell numeric>{fmt.format(row.output)}</TableCell>
+              <TableCell numeric>{usd.format(row.cost)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableCell>Total</TableCell>
+            <TableCell numeric>{fmt.format(total("input"))}</TableCell>
+            <TableCell numeric>{fmt.format(total("output"))}</TableCell>
+            <TableCell numeric>{usd.format(total("cost"))}</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+    </div>
   )
 }

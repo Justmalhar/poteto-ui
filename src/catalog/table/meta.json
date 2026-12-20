@@ -1,8 +1,8 @@
 {
   "name": "table",
   "title": "Table",
-  "description": "36px rows split by hairlines, with tabular numerals in numeric columns.",
-  "lead": "A plain data table. Rows are 36px with a hairline between them and no zebra stripes; headers are 12px muted labels. Mark a column numeric and it right aligns with tabular numerals so digits line up.",
+  "description": "Rows of data that line up, with numbers that align by digit",
+  "lead": "A plain data table with hairlines between rows and no stripes. Numeric columns right align with tabular figures so digits line up.",
   "tier": "base",
   "category": "Data",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "table-1",
-      "title": "Default",
-      "description": "A three column table of recent chats with a header row and hairlines between rows."
+      "title": "Recent chats",
+      "description": "Chat, project and updated columns; long titles truncate on narrow screens"
     },
     {
       "id": "table-2",
       "title": "Numeric columns",
-      "description": "Token usage per model with right aligned tabular figures and a footer row totalling input, output and cost."
+      "description": "Token usage per model with aligned figures and a totals footer"
     },
     {
       "id": "table-3",
       "title": "Selectable rows",
-      "description": "Clicking a row selects it and puts it on a wash; rows also take a fainter wash on hover."
+      "description": "Click or press Enter on a row to select it; hover takes a fainter wash"
     },
     {
       "id": "table-4",
       "title": "In a reply",
-      "description": "An assistant answer that draws a comparison table on a ringed slab, with a caption naming the source."
+      "description": "An assistant answer with a comparison table and a source caption"
     }
   ],
   "props": [

@@ -54,7 +54,7 @@ function SheetContent({
         data-side={side}
         className={cn(
           [
-            "fixed z-50 flex flex-col gap-4 overflow-y-auto rounded-xl bg-popover text-ui text-popover-foreground shadow-float outline-none transition-[translate,opacity] duration-[420ms] ease-out-soft data-ending-style:duration-[220ms] motion-reduce:transition-opacity motion-reduce:duration-[160ms]",
+            "fixed z-50 flex flex-col gap-4 overflow-y-auto rounded-xl bg-popover [--card:var(--popover)] text-ui text-popover-foreground shadow-float outline-none transition-[translate,opacity] duration-[420ms] ease-out-soft data-ending-style:duration-[220ms] motion-reduce:transition-opacity motion-reduce:duration-[160ms]",
             "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:sm:max-w-sm data-[side=right]:data-starting-style:translate-x-[calc(100%+1rem)] data-[side=right]:data-ending-style:translate-x-[calc(100%+1rem)]",
             "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-[calc(100%-1rem)] data-[side=left]:sm:max-w-sm data-[side=left]:data-starting-style:-translate-x-[calc(100%+1rem)] data-[side=left]:data-ending-style:-translate-x-[calc(100%+1rem)]",
             "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:max-h-[calc(100dvh-1rem)] data-[side=bottom]:data-starting-style:translate-y-[calc(100%+1rem)] data-[side=bottom]:data-ending-style:translate-y-[calc(100%+1rem)]",

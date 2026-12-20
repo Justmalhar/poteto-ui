@@ -35,7 +35,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
     <ToastPrimitive.Root
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-top rounded-lg bg-popover text-popover-foreground shadow-float will-change-transform outline-none select-none focus-visible:shadow-focus not-data-expanded:has-data-behind:bg-wash not-data-expanded:has-data-behind:shadow-ring",
+        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-top rounded-lg bg-popover text-popover-foreground [--card:var(--popover)] shadow-float will-change-transform outline-none select-none focus-visible:shadow-focus not-data-expanded:has-data-behind:bg-wash not-data-expanded:has-data-behind:shadow-ring",
         "[--gap:10px] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:14px] [--scale:calc(max(0,1-(var(--toast-index)*0.05)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_420ms_var(--pt-ease-out),opacity_220ms_ease,height_220ms_var(--pt-ease-out),background-color_220ms_ease,box-shadow_220ms_ease] motion-reduce:[transition:opacity_160ms_ease,background-color_160ms_ease]",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",

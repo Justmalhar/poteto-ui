@@ -1,8 +1,8 @@
 {
   "name": "toggle-group",
   "title": "Toggle Group",
-  "description": "A segmented wash track whose white thumb slides to the chosen item.",
-  "lead": "Toggle Group is a segmented control: a wash track holding a white slab thumb that slides between items on the snappy spring. Multi-select groups fade a thumb in under each pressed item instead, and the outline variant spaces items apart as separate ringed pills.",
+  "description": "A segmented control for picking one option or several",
+  "lead": "A segmented control: a white thumb slides to the chosen item. Multi-select groups mark each pressed item, and the outline variant spaces items apart.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -23,23 +23,23 @@
   "demos": [
     {
       "id": "toggle-group-1",
-      "title": "Segmented",
-      "description": "Day, Week and Month on a wash track; picking one slides the white thumb across."
+      "title": "Segmented range",
+      "description": "Day, Week and Month; picking one slides the white thumb across"
     },
     {
       "id": "toggle-group-2",
       "title": "Sizes and outline",
-      "description": "Small and large icon segmented groups, then an outline group of separate ringed pills."
+      "description": "Small and large icon groups, then an outline group of separate pills"
     },
     {
       "id": "toggle-group-3",
       "title": "Multiple and disabled",
-      "description": "A multi-select format group with Bold and Code pressed, and a group whose items are all disabled."
+      "description": "A format group with Bold and Code pressed, and a fully disabled group"
     },
     {
       "id": "toggle-group-4",
       "title": "Reply mode",
-      "description": "A chat header switch between Chat, Research and Agent, with the hint line below changing to match."
+      "description": "Chat, Research and Agent, with the hint line below changing to match"
     }
   ],
   "props": [

@@ -1,8 +1,8 @@
 {
   "name": "spinner",
   "title": "Spinner",
-  "description": "A 270 degree ink arc turning on a track ring.",
-  "lead": "An indeterminate wait. A 270 degree ink arc turns on an 8% track ring, and takes the current text color so it works on ink and wash. Under reduced motion it turns at half speed instead of stopping, so the wait still reads.",
+  "description": "Shows that something is working when progress is unknown",
+  "lead": "An indeterminate wait. The arc is ink by default, and its track follows any text color you give it, so it reads on cards, washes and ink pills alike.",
   "tier": "base",
   "category": "Feedback",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "spinner-1",
-      "title": "Default",
-      "description": "A single 16px spinner: an ink arc turning on a faint track ring."
+      "title": "Default spinner",
+      "description": "A single arc turning on a faint track ring"
     },
     {
       "id": "spinner-2",
-      "title": "Sizes",
-      "description": "Spinners at 12, 16, 20 and 24px, left to right."
+      "title": "Four sizes",
+      "description": "Spinners from extra small to large, left to right"
     },
     {
       "id": "spinner-3",
-      "title": "Colors",
-      "description": "An ink-3 spinner for quiet waits, a destructive red one, and a white spinner inside an ink pill."
+      "title": "Spinner colors",
+      "description": "A quiet spinner, a destructive one, and one inside an ink pill"
     },
     {
       "id": "spinner-4",
       "title": "Tool status",
-      "description": "A tool call row in a thread: a spinner beside shimmering Searching the web text and a quiet query caption."
+      "description": "A tool call row: a spinner beside shimmering Searching the web text"
     }
   ],
   "props": [

@@ -1,8 +1,8 @@
 {
   "name": "textarea",
   "title": "Textarea",
-  "description": "A multiline field that grows with its content on the same ring tier as Input.",
-  "lead": "Textarea shares Input's ring, wash and focus treatment and grows with its content through field-sizing. Use it for system prompts, feedback and anything longer than a line.",
+  "description": "A multiline field that grows as you type",
+  "lead": "A multiline field for longer answers, on the same ring as Input. It grows with its content instead of scrolling a tiny box.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -17,23 +17,23 @@
   "demos": [
     {
       "id": "textarea-1",
-      "title": "Default",
-      "description": "An empty feedback textarea with a placeholder at its 80px minimum height."
+      "title": "Feedback field",
+      "description": "An empty feedback field with a placeholder"
     },
     {
       "id": "textarea-2",
       "title": "Auto grow",
-      "description": "A filled system prompt textarea that has grown to fit four lines of instructions."
+      "description": "A system prompt that has grown to fit four lines of instructions"
     },
     {
       "id": "textarea-3",
-      "title": "States",
-      "description": "A disabled textarea faded to half above an invalid one ringed in red with a character limit message."
+      "title": "Disabled and invalid",
+      "description": "A locked field faded to half above one ringed in red with a limit message"
     },
     {
       "id": "textarea-4",
       "title": "Feedback form",
-      "description": "The thumbs-down follow-up card: a heading, a textarea with a live character count and a Send feedback pill."
+      "description": "A thumbs down follow up with a live character count and a Send feedback pill"
     }
   ],
   "props": [

@@ -1,8 +1,8 @@
 {
   "name": "switch",
   "title": "Switch",
-  "description": "An ink switch whose thumb stretches toward the middle while pressed.",
-  "lead": "Switch flips a setting that applies at once. The track is the track grey when off and ink when on, and the thumb stretches while pressed before springing across. Use Checkbox instead when the change waits for a Save.",
+  "description": "Turn a setting on or off, applied the moment you flip it",
+  "lead": "Flips a setting that applies at once. Use Checkbox instead when the change waits for a Save.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -19,23 +19,23 @@
   "demos": [
     {
       "id": "switch-1",
-      "title": "Default",
-      "description": "A single switch with its label; press and hold to see the thumb stretch."
+      "title": "Stream responses",
+      "description": "A labelled switch; press and hold to feel the thumb stretch"
     },
     {
       "id": "switch-2",
-      "title": "Sizes",
-      "description": "The 18px small switch beside the 24px default, both on."
+      "title": "Two sizes",
+      "description": "The small switch beside the default, both on"
     },
     {
       "id": "switch-3",
-      "title": "States",
-      "description": "Disabled off and on switches faded to half, and an invalid switch ringed in red."
+      "title": "Disabled and invalid",
+      "description": "Disabled switches faded to half, and an invalid one ringed in red"
     },
     {
       "id": "switch-4",
       "title": "Settings list",
-      "description": "A chat settings card with three rows of title, hint and switch, separated by space."
+      "description": "A chat settings card with a title, hint and switch on each row"
     }
   ],
   "props": [

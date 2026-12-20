@@ -1,8 +1,8 @@
 {
   "name": "toggle",
   "title": "Toggle",
-  "description": "A pill that stays pressed: wash when on, quiet ink-64 label when off.",
-  "lead": "Toggle is a button with a pressed state, announced with aria-pressed. Off, it is a quiet ink-64 label; on, it takes the wash and full ink. The outline variant adds the ring tier for toolbars that sit on the stage.",
+  "description": "A button that stays pressed until you press it again",
+  "lead": "A button with an on and off state, announced as pressed. Off it is a quiet label, on it takes the wash and full ink.",
   "tier": "base",
   "category": "Inputs",
   "release": "v0.1",
@@ -20,23 +20,23 @@
   "demos": [
     {
       "id": "toggle-1",
-      "title": "Default",
-      "description": "A Web search toggle with a globe icon, pressed on so it shows the wash."
+      "title": "Web search",
+      "description": "A Web search toggle with a globe icon, pressed on"
     },
     {
       "id": "toggle-2",
       "title": "Variants and sizes",
-      "description": "Small, default and large toggles in the default variant above the same three in outline."
+      "description": "Three sizes in the default variant above the same three in outline"
     },
     {
       "id": "toggle-3",
-      "title": "Disabled",
-      "description": "An off and an on toggle, both disabled and faded to half."
+      "title": "Disabled toggles",
+      "description": "An off and an on toggle, both disabled and faded to half"
     },
     {
       "id": "toggle-4",
       "title": "Composer tools",
-      "description": "A composer toolbar under a prompt line: Think, Search and Canvas toggles you can switch on and off."
+      "description": "Think, Search and Canvas toggles under a prompt line"
     }
   ],
   "props": [

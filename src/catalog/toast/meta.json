@@ -1,24 +1,65 @@
 {
   "name": "toast",
   "title": "Toast",
-  "description": "The bencho toast stack: a 20px slab in front, two washed slivers peeking behind, fanning out on hover.",
-  "lead": "Brief confirmations and failures that do not interrupt the chat. The newest toast is a 20px radius slab with a solid status icon, a 14px title and a muted 13px line; older ones tuck behind as washed slivers a step smaller. Hover or focus fans the stack into a list.",
+  "description": "Brief confirmations that never interrupt the chat",
+  "lead": "Confirms and reports without interrupting the chat. Older toasts tuck behind the newest, and hover or focus fans them into a list.",
   "tier": "base",
   "category": "Feedback",
   "release": "v0.1",
-  "files": ["src/components/ui/toast.tsx"],
-  "dependencies": ["@base-ui/react", "lucide-react"],
-  "registryDependencies": ["@poteto/button"],
-  "inspiration": ["bencho:toast-stack", "sonner"],
+  "files": [
+    "src/components/ui/toast.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "bencho:toast-stack",
+    "sonner"
+  ],
   "demos": [
-    { "id": "toast-1", "title": "Default", "description": "Export chat raises a success toast in the bottom right with a green tick, a title and the file name." },
-    { "id": "toast-2", "title": "Types", "description": "Five outline pills raise success, error, warning, info and a spinning loading toast, each icon in its solid status color." },
-    { "id": "toast-3", "title": "Undo and promise", "description": "Delete chat raises a toast with a wash Undo pill; Generate report spins, then turns into a success toast in place." },
-    { "id": "toast-4", "title": "Stack", "description": "Three toasts stacked inline, the back two as washed slivers; hover fans them into a list and Add toast pushes a new one in front." }
+    {
+      "id": "toast-1",
+      "title": "Success toast",
+      "description": "Export chat raises a success toast with the file name"
+    },
+    {
+      "id": "toast-2",
+      "title": "Five types",
+      "description": "Success, error, warning, info and loading, each with its status icon"
+    },
+    {
+      "id": "toast-3",
+      "title": "Undo and promise",
+      "description": "Delete chat offers Undo; Generate report spins, then turns into a success"
+    },
+    {
+      "id": "toast-4",
+      "title": "Toast stack",
+      "description": "Three stacked toasts; hover fans them out and Add toast pushes a new one in front"
+    }
   ],
   "props": [
-    { "name": "toastManager", "type": "ToastManager", "default": "toast", "description": "On Toaster. The manager whose add, close, update and promise calls this toaster renders." },
-    { "name": "limit", "type": "number", "default": "3", "description": "On Toaster. How many toasts stay in the stack before the oldest drops." },
-    { "name": "timeout", "type": "number", "default": "5000", "description": "On toast.add. Milliseconds before auto dismiss; 0 keeps it until closed." }
+    {
+      "name": "toastManager",
+      "type": "ToastManager",
+      "default": "toast",
+      "description": "On Toaster. The manager whose add, close, update and promise calls this toaster renders."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "3",
+      "description": "On Toaster. How many toasts stay in the stack before the oldest drops."
+    },
+    {
+      "name": "timeout",
+      "type": "number",
+      "default": "5000",
+      "description": "On toast.add. Milliseconds before auto dismiss; 0 keeps it until closed."
+    }
   ]
 }

@@ -8,23 +8,25 @@ const chats = [
 
 export default function TableDefault() {
   return (
-    <Table className="max-w-lg">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Chat</TableHead>
-          <TableHead>Project</TableHead>
-          <TableHead>Updated</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {chats.map((chat) => (
-          <TableRow key={chat.title}>
-            <TableCell className="font-medium">{chat.title}</TableCell>
-            <TableCell className="text-muted-foreground">{chat.project}</TableCell>
-            <TableCell className="text-muted-foreground">{chat.updated}</TableCell>
+    <div className="w-full max-w-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Chat</TableHead>
+            <TableHead>Project</TableHead>
+            <TableHead>Updated</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {chats.map((chat) => (
+            <TableRow key={chat.title}>
+              <TableCell className="w-full max-w-0 truncate font-medium">{chat.title}</TableCell>
+              <TableCell className="text-muted-foreground">{chat.project}</TableCell>
+              <TableCell className="text-muted-foreground">{chat.updated}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }

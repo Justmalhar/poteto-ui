@@ -1,25 +1,68 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "A wash track with a white slab thumb that slides between tabs, or a sliding ink underline.",
-  "lead": "Switches between views that share one place, like Preview and Code on an artifact. The default is a segmented wash track whose white thumb slides to the active tab; the line variant slides a 2px ink bar instead. Both work vertically for settings pages.",
+  "description": "Switch between views that share one place",
+  "lead": "Switches between views that share one place, like Preview and Code on an artifact. A white thumb or an ink underline slides to the active tab.",
   "tier": "base",
   "category": "Navigation",
   "release": "v0.1",
-  "files": ["src/components/ui/tabs.tsx"],
-  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "files": [
+    "src/components/ui/tabs.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
   "registryDependencies": [],
-  "inspiration": ["bencho:liq-toggle", "shadcn Tabs", "ChatGPT settings"],
+  "inspiration": [
+    "bencho:liq-toggle",
+    "shadcn Tabs",
+    "ChatGPT settings"
+  ],
   "demos": [
-    { "id": "tabs-1", "title": "Segmented", "description": "Chats, Projects and Artifacts on a wash pill track; the white thumb slides to the tab you pick." },
-    { "id": "tabs-2", "title": "Line", "description": "bun, pnpm and npm as plain labels with a 2px ink underline that slides under the active one." },
-    { "id": "tabs-3", "title": "Icons and disabled", "description": "Text, Image and Voice tabs with leading icons in both variants; Voice is faded and cannot be selected." },
-    { "id": "tabs-4", "title": "Vertical settings", "description": "A settings card with General, Personalization, Notifications and Data controls stacked on the left." },
-    { "id": "tabs-5", "title": "Artifact preview", "description": "An artifact header whose two icon tabs flip between a rendered pricing table and its source code." }
+    {
+      "id": "tabs-1",
+      "title": "Segmented track",
+      "description": "Chats, Projects and Artifacts; the white thumb slides to the tab you pick"
+    },
+    {
+      "id": "tabs-2",
+      "title": "Line variant",
+      "description": "bun, pnpm and npm with an ink underline that slides under the active one"
+    },
+    {
+      "id": "tabs-3",
+      "title": "Icons and disabled",
+      "description": "Tabs with leading icons in both variants; Voice is disabled"
+    },
+    {
+      "id": "tabs-4",
+      "title": "Vertical settings",
+      "description": "General, Personalization, Notifications and Data controls stacked on the left"
+    },
+    {
+      "id": "tabs-5",
+      "title": "Artifact preview",
+      "description": "Two icon tabs flip an artifact between its rendered view and its source"
+    }
   ],
   "props": [
-    { "name": "variant", "type": "\"default\" | \"line\"", "default": "\"default\"", "description": "On TabsList. default is the segmented wash track with a slab thumb; line slides an ink underline." },
-    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "On Tabs. Vertical stacks the triggers and moves the line indicator to the right edge." },
-    { "name": "defaultValue", "type": "any", "description": "On Tabs. The tab selected on first render." }
+    {
+      "name": "variant",
+      "type": "\"default\" | \"line\"",
+      "default": "\"default\"",
+      "description": "On TabsList. default is the segmented wash track with a slab thumb; line slides an ink underline."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "On Tabs. Vertical stacks the triggers and moves the line indicator to the right edge."
+    },
+    {
+      "name": "defaultValue",
+      "type": "any",
+      "description": "On Tabs. The tab selected on first render."
+    }
   ]
 }

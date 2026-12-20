@@ -6,7 +6,7 @@ export default function SpinnerColors() {
       <Spinner className="text-ink-3" />
       <Spinner className="text-destructive" />
       <span className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-label font-medium text-primary-foreground">
-        <Spinner className="[&>circle:first-child]:stroke-ink-76" />
+        <Spinner className="text-primary-foreground" />
         Connecting
       </span>
     </div>

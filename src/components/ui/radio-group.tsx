@@ -13,7 +13,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-[18px] shrink-0 items-center justify-center rounded-full bg-track outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft after:absolute after:-inset-x-3 after:-inset-y-2 hover:bg-wash-on active:not-data-disabled:scale-[0.96] focus-visible:shadow-focus group-has-[:focus-visible]/field-label:shadow-none data-checked:bg-primary aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none",
+        "group/radio-group-item peer relative flex aspect-square size-[18px] shrink-0 items-center justify-center rounded-full bg-track before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)] before:transition-opacity before:duration-[160ms] data-checked:before:opacity-0 aria-invalid:before:opacity-0 outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft after:absolute after:-inset-x-3 after:-inset-y-2 hover:bg-wash-on active:not-data-disabled:scale-[0.96] focus-visible:shadow-focus group-has-[:focus-visible]/field-label:shadow-none data-checked:bg-primary aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none",
         className
       )}
       {...props}

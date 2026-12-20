@@ -6,7 +6,7 @@ const history = ["Landing page copy", "Pricing analysis", "Kyoto trip", "SQL chu
 
 export default function ResizableWorkspace() {
   return (
-    <ResizablePanelGroup orientation="horizontal" className="h-72 max-w-2xl overflow-hidden rounded-xl bg-stage">
+    <ResizablePanelGroup orientation="horizontal" className="h-72 max-w-2xl overflow-hidden rounded-xl bg-stage shadow-ring">
       <ResizablePanel defaultSize="24%" minSize="16%" collapsible collapsedSize="0%">
         <div className="flex h-full flex-col gap-px p-2">
           {history.map((chat, i) => (

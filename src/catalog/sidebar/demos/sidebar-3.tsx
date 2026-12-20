@@ -23,7 +23,7 @@ const items = [
 export default function SidebarCollapsible() {
   return (
     <SidebarProvider className="relative h-[360px] min-h-0 w-full max-w-xl overflow-hidden rounded-xl bg-sidebar">
-      <Sidebar collapsible="icon" className="absolute h-full">
+      <Sidebar collapsible="icon" className="absolute h-full group-data-[side=left]:border-r-0">
         <SidebarContent>
           <SidebarGroup>
             <SidebarMenu>
@@ -44,7 +44,7 @@ export default function SidebarCollapsible() {
           <SidebarTrigger />
           <span className="text-ui font-medium">Quarterly pricing analysis</span>
         </header>
-        <p className="px-4 text-ui text-muted-foreground">Press the panel icon or Cmd B to fold the sidebar down to icons.</p>
+        <p className="px-4 text-ui text-muted-foreground">Press the panel icon or ⌘B to fold the rail to icons. Hover an icon to see its name.</p>
       </SidebarInset>
     </SidebarProvider>
   )

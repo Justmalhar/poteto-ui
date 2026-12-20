@@ -1,23 +1,59 @@
 {
   "name": "sheet",
   "title": "Sheet",
-  "description": "A side panel that floats 8px off any edge at a 28px radius over the scrim.",
-  "lead": "A panel for settings and details that belong beside the conversation, not over it. It slides in from any of the four edges, floats clear of that edge on the float tier and rounds every corner. Reduced motion swaps the slide for a fade.",
+  "description": "A side panel for details that belong beside the conversation",
+  "lead": "Holds settings and details that belong beside the conversation, not over it. It slides in from any edge and floats just clear of it.",
   "tier": "base",
   "category": "Overlays",
   "release": "v0.1",
-  "files": ["src/components/ui/sheet.tsx"],
-  "dependencies": ["@base-ui/react", "lucide-react"],
-  "registryDependencies": ["@poteto/button"],
-  "inspiration": ["shadcn Sheet", "Claude project settings panel"],
+  "files": [
+    "src/components/ui/sheet.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "shadcn Sheet",
+    "Claude project settings panel"
+  ],
   "demos": [
-    { "id": "sheet-1", "title": "Default", "description": "A right sheet listing a conversation's model, creation time, message count, tokens and files." },
-    { "id": "sheet-2", "title": "Sides", "description": "Four outline pills open a sheet from the top, right, bottom and left edges." },
-    { "id": "sheet-3", "title": "Footer and saving", "description": "A custom instructions sheet with no close circle; Save spins while the textarea and Cancel disable." },
-    { "id": "sheet-4", "title": "Chat settings", "description": "A settings icon opens a sheet of labelled switches for memory, web search, code interpreter and sounds." }
+    {
+      "id": "sheet-1",
+      "title": "Chat details",
+      "description": "A right sheet listing the model, created time, messages, tokens and files"
+    },
+    {
+      "id": "sheet-2",
+      "title": "Four sides",
+      "description": "Four pills open a sheet from the top, right, bottom and left edges"
+    },
+    {
+      "id": "sheet-3",
+      "title": "Footer and saving",
+      "description": "Custom instructions with Cancel and Save; Save spins while the form locks"
+    },
+    {
+      "id": "sheet-4",
+      "title": "Chat settings",
+      "description": "A settings icon opens labelled switches for memory, search, code and sounds"
+    }
   ],
   "props": [
-    { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"right\"", "description": "On SheetContent. The edge the sheet slides from." },
-    { "name": "showCloseButton", "type": "boolean", "default": "true", "description": "On SheetContent. Draws the 28px ghost close circle in the top right." }
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"right\"",
+      "description": "On SheetContent. The edge the sheet slides from."
+    },
+    {
+      "name": "showCloseButton",
+      "type": "boolean",
+      "default": "true",
+      "description": "On SheetContent. Draws the ghost close circle in the top right."
+    }
   ]
 }

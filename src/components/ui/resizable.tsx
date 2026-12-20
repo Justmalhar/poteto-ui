@@ -5,11 +5,14 @@ import * as ResizablePrimitive from "react-resizable-panels"
 
 function ResizablePanelGroup({
   className,
+  style,
   ...props
 }: ResizablePrimitive.GroupProps) {
   return (
     <ResizablePrimitive.Group
       data-slot="resizable-panel-group"
+      // The library inlines height and width 100%, which beats any size class; clear them so className sizes the group.
+      style={{ height: undefined, width: undefined, ...style }}
       className={cn(
         "flex h-full w-full aria-[orientation=vertical]:flex-col",
         className

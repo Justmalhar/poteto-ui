@@ -2,7 +2,7 @@
 
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-const lines = Array.from({ length: 24 }, (_, i) => `[${String(i + 1).padStart(2, "0")}] tool:search query="pricing ${i + 1}" 200 OK`)
+const lines = Array.from({ length: 24 }, (_, i) => `${String(i + 1).padStart(2, "0")}  search "pricing ${i + 1}"  200 OK`)
 
 function Log({ fade }: { fade: boolean }) {
   return (

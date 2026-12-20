@@ -1,9 +1,9 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 const rows = [
-  { name: "Postgres", setup: "Docker or managed", concurrency: "Many writers", size: "Unbounded" },
-  { name: "SQLite", setup: "A single file", concurrency: "One writer", size: "281 TB" },
-  { name: "DuckDB", setup: "A single file", concurrency: "One writer", size: "Disk bound" },
+  { name: "Postgres", setup: "Docker or managed", concurrency: "Many", size: "Unbounded" },
+  { name: "SQLite", setup: "A single file", concurrency: "One", size: "281 TB" },
+  { name: "DuckDB", setup: "A single file", concurrency: "One", size: "Disk bound" },
 ]
 
 export default function TableInReply() {
@@ -16,7 +16,7 @@ export default function TableInReply() {
             <TableRow>
               <TableHead>Database</TableHead>
               <TableHead>Setup</TableHead>
-              <TableHead>Concurrency</TableHead>
+              <TableHead>Writers</TableHead>
               <TableHead numeric>Max size</TableHead>
             </TableRow>
           </TableHeader>
@@ -24,13 +24,13 @@ export default function TableInReply() {
             {rows.map((row) => (
               <TableRow key={row.name}>
                 <TableCell className="font-medium">{row.name}</TableCell>
-                <TableCell>{row.setup}</TableCell>
-                <TableCell>{row.concurrency}</TableCell>
+                <TableCell className="whitespace-normal">{row.setup}</TableCell>
+                <TableCell className="whitespace-normal">{row.concurrency}</TableCell>
                 <TableCell numeric>{row.size}</TableCell>
               </TableRow>
             ))}
           </TableBody>
-          <TableCaption>Source: official documentation, December 2026</TableCaption>
+          <TableCaption>Source: official docs, December 2026</TableCaption>
         </Table>
       </div>
     </div>
