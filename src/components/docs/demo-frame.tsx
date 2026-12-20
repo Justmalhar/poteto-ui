@@ -1,0 +1,43 @@
+"use client"
+
+import { CodeIcon, EyeIcon } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
+import { DocsCodeBlock } from "./code-block"
+import { Demo } from "./demo"
+
+export type DemoFrameProps = {
+  id: string
+  html: string
+  code: string
+  surface?: "stage" | "card"
+  tall?: boolean
+}
+
+export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrameProps) {
+  return (
+    <Tabs defaultValue="preview" className="gap-0 overflow-hidden rounded-xl bg-card shadow-ring">
+      <div className="flex h-12 items-center px-3">
+        <TabsList>
+          <TabsTrigger value="preview"><EyeIcon /> Preview</TabsTrigger>
+          <TabsTrigger value="code"><CodeIcon /> Code</TabsTrigger>
+        </TabsList>
+      </div>
+      <TabsContent
+        value="preview"
+        className={cn(
+          "@container m-2 mt-0 flex items-center justify-center overflow-x-auto rounded-lg p-6 @md:p-10",
+          tall ? "min-h-[560px]" : "min-h-[340px]",
+          surface === "stage" ? "bg-stage" : "bg-card shadow-ring"
+        )}
+      >
+        <div className="flex w-full min-w-0 justify-center">
+          <Demo id={id} />
+        </div>
+      </TabsContent>
+      <TabsContent value="code" className="m-2 mt-0">
+        <DocsCodeBlock html={html} code={code} label={`${id.split("/")[1]}.tsx`} />
+      </TabsContent>
+    </Tabs>
+  )
+}

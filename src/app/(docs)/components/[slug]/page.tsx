@@ -3,12 +3,11 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { catalog } from "@/catalog/generated"
-import { DemoCell } from "@/components/docs/demo-cell"
+import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
-import { highlight, readSource } from "@/components/docs/highlight"
+import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
 import { findItem, neighbours } from "@/components/docs/nav"
-import { PreviewFrame } from "@/components/docs/preview-frame"
 import { Toc } from "@/components/docs/toc"
 
 export function generateStaticParams() {
@@ -59,71 +58,81 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
       return { path, code, html: await highlight(code) }
     })
   )
-  const isBase = item.tier === "base"
   const installable = item.tier !== "foundation"
+  const surface = item.tier === "base" ? "card" : "stage"
+  const tall = item.tier === "template"
+  const imports = installable ? usageSnippet(sources) : ""
+  const usage = imports ? await highlight(imports) : null
+  const [hero, ...examples] = demos
   const toc = [
-    ...(isBase ? [] : [{ id: "preview", title: "Preview" }]),
     ...(installable ? [{ id: "installation", title: "Installation" }] : []),
-    ...item.demos.map((demo) => ({ id: demo.id, title: demo.title })),
-    ...(item.props?.length ? [{ id: "props", title: "Props" }] : []),
+    ...(usage ? [{ id: "usage", title: "Usage" }] : []),
+    ...(examples.length ? [{ id: "examples", title: "Examples" }] : []),
+    ...examples.map((demo) => ({ id: demo.id.split("/")[1], title: demo.title, depth: 1 })),
+    ...(item.props?.length ? [{ id: "props", title: "API reference" }] : []),
   ]
   const { previous, next } = neighbours(item.name)
 
   return (
     <div className="flex gap-12 pt-8">
-      <article className="flex min-w-0 flex-1 flex-col gap-12">
+      <article className="flex min-w-0 flex-1 flex-col gap-14">
         <header className="flex flex-col gap-3">
           <p className="text-ui text-muted-foreground">{item.category}</p>
-          <h1 className="font-display text-[28px] leading-9 font-semibold tracking-[-0.012em]">{item.title}</h1>
+          <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.016em]">{item.title}</h1>
           <p className="max-w-2xl text-prose text-muted-foreground">{item.lead}</p>
         </header>
 
-        {!isBase && (
-          <section id="preview" className="scroll-mt-20">
-            <PreviewFrame demos={demos.map(({ id, title, html, code }) => ({ id, title, html, code }))} />
+        {hero && (
+          <section id={hero.id.split("/")[1]} className="-mt-4 flex scroll-mt-20 flex-col">
+            <DemoFrame id={hero.id} html={hero.html} code={hero.code} surface={surface} tall={tall} />
           </section>
         )}
 
         {installable && (
-        <section id="installation" className="flex scroll-mt-20 flex-col gap-3">
-          <h2 className="text-heading font-medium">Installation</h2>
-          <p className="text-prose text-muted-foreground">Add the component with the shadcn CLI. Dark mode is ready: it follows Poteto tokens automatically.</p>
-          <InstallTabs commands={commands} />
-          <details className="group">
-            <summary className="cursor-pointer text-ui font-medium text-muted-foreground hover:text-foreground">Manual installation</summary>
-            <div className="mt-3 flex flex-col gap-3">
-              {item.dependencies?.length ? (
-                <p className="text-ui text-muted-foreground">
-                  Install <code className="font-mono text-foreground">{item.dependencies.join(" ")}</code>, then copy:
-                </p>
-              ) : null}
-              {sources.map((source) => (
-                <DocsCodeBlock key={source.path} html={source.html} code={source.code} label={source.path} />
-              ))}
-            </div>
-          </details>
-        </section>
+          <section id="installation" className="flex scroll-mt-20 flex-col gap-3">
+            <h2 className="text-heading font-medium">Installation</h2>
+            <InstallTabs commands={commands} />
+            <details className="group">
+              <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
+              <div className="mt-3 flex flex-col gap-3">
+                {item.dependencies?.length ? (
+                  <p className="text-ui text-muted-foreground">
+                    Install <code className="font-mono text-foreground">{item.dependencies.join(" ")}</code>, then copy these files into your project.
+                  </p>
+                ) : null}
+                {sources.map((source) => (
+                  <DocsCodeBlock key={source.path} html={source.html} code={source.code} label={source.path} />
+                ))}
+              </div>
+            </details>
+          </section>
         )}
 
-        {isBase ? (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {demos.map((demo, index) => (
-              <DemoCell key={demo.id} index={index} id={demo.id} title={demo.title} description={demo.description} html={demo.html} code={demo.code} surface="card" />
+        {usage && (
+          <section id="usage" className="flex scroll-mt-20 flex-col gap-3">
+            <h2 className="text-heading font-medium">Usage</h2>
+            <DocsCodeBlock html={usage} code={imports} label="Import" />
+          </section>
+        )}
+
+        {examples.length > 0 && (
+          <section id="examples" className="flex scroll-mt-20 flex-col gap-10">
+            <h2 className="text-heading font-medium">Examples</h2>
+            {examples.map((demo) => (
+              <section key={demo.id} id={demo.id.split("/")[1]} className="flex scroll-mt-20 flex-col gap-3">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-title font-medium">{demo.title}</h3>
+                  <p className="text-ui text-muted-foreground">{demo.description}</p>
+                </div>
+                <DemoFrame id={demo.id} html={demo.html} code={demo.code} surface={surface} tall={tall} />
+              </section>
             ))}
-          </div>
-        ) : (
-          demos.map((demo) => (
-            <section key={demo.id} id={demo.id.split("/")[1]} className="flex scroll-mt-20 flex-col gap-3">
-              <h2 className="text-heading font-medium">{demo.title}</h2>
-              <p className="text-prose text-muted-foreground">{demo.description}</p>
-              <DemoCell index={0} id={demo.id} title={demo.title} description="Live preview. Toggle to see the source." html={demo.html} code={demo.code} />
-            </section>
-          ))
+          </section>
         )}
 
         {item.props?.length ? (
           <section id="props" className="flex scroll-mt-20 flex-col gap-3">
-            <h2 className="text-heading font-medium">Props</h2>
+            <h2 className="text-heading font-medium">API reference</h2>
             <div className="overflow-x-auto rounded-lg shadow-ring">
               <table className="w-full text-left text-ui">
                 <thead className="bg-wash text-muted-foreground">

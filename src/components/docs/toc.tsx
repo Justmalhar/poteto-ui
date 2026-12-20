@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
 
-export function Toc({ entries }: { entries: { id: string; title: string }[] }) {
+export function Toc({ entries }: { entries: { id: string; title: string; depth?: number }[] }) {
   const [active, setActive] = useState(entries[0]?.id)
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,7 +28,8 @@ export function Toc({ entries }: { entries: { id: string; title: string }[] }) {
             <a
               href={`#${entry.id}`}
               className={cn(
-                "text-ui text-muted-foreground transition-colors duration-[160ms] hover:text-foreground",
+                "block text-ui text-muted-foreground transition-colors duration-[160ms] hover:text-foreground",
+                entry.depth && "pl-3",
                 active === entry.id && "font-medium text-foreground"
               )}
             >
