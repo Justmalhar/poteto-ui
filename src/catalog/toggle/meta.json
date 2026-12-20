@@ -1,0 +1,67 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A pill that stays pressed: wash when on, quiet ink-64 label when off.",
+  "lead": "Toggle is a button with a pressed state, announced with aria-pressed. Off, it is a quiet ink-64 label; on, it takes the wash and full ink. The outline variant adds the ring tier for toolbars that sit on the stage.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/toggle.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:liq-toggle"
+  ],
+  "demos": [
+    {
+      "id": "toggle-1",
+      "title": "Default",
+      "description": "A Web search toggle with a globe icon, pressed on so it shows the wash."
+    },
+    {
+      "id": "toggle-2",
+      "title": "Variants and sizes",
+      "description": "Small, default and large toggles in the default variant above the same three in outline."
+    },
+    {
+      "id": "toggle-3",
+      "title": "Disabled",
+      "description": "An off and an on toggle, both disabled and faded to half."
+    },
+    {
+      "id": "toggle-4",
+      "title": "Composer tools",
+      "description": "A composer toolbar under a prompt line: Think, Search and Canvas toggles you can switch on and off."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"outline\"",
+      "default": "\"default\"",
+      "description": "Outline adds the hairline ring; pressed outline toggles take the ink ring."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\" | \"lg\"",
+      "default": "\"default\"",
+      "description": "28, 32 or 36px tall."
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "description": "Controlled state; pair with onPressedChange."
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "default": "false",
+      "description": "Uncontrolled starting state."
+    }
+  ]
+}

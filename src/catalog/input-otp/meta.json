@@ -1,0 +1,63 @@
+{
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "44px code cells whose digits pop in with a small overshoot.",
+  "lead": "A one-time code field built on input-otp. Each cell is a 44px square on the ring tier; the active cell takes the ink ring and a blinking caret, and each digit pops in on the pop curve as it lands.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/input-otp.tsx"
+  ],
+  "dependencies": [
+    "input-otp"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:one-time-code"
+  ],
+  "demos": [
+    {
+      "id": "input-otp-1",
+      "title": "Default",
+      "description": "Six empty 44px cells in one row, the first ringed with a blinking caret once focused."
+    },
+    {
+      "id": "input-otp-2",
+      "title": "Separated",
+      "description": "Two groups of three digit-only cells split by a short rule-colored dash."
+    },
+    {
+      "id": "input-otp-3",
+      "title": "States",
+      "description": "A disabled code faded to half above a wrong code whose cells ring red with red digits and an error line."
+    },
+    {
+      "id": "input-otp-4",
+      "title": "Verify sign in",
+      "description": "A sign-in card asking for the code sent by email; completing it shows a Verifying spinner, then Signed in."
+    }
+  ],
+  "props": [
+    {
+      "name": "maxLength",
+      "type": "number",
+      "description": "Number of cells. Required by input-otp."
+    },
+    {
+      "name": "pattern",
+      "type": "string",
+      "description": "A regex source that limits input, such as REGEXP_ONLY_DIGITS."
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "description": "Fires once every cell is filled."
+    },
+    {
+      "name": "aria-invalid",
+      "type": "boolean",
+      "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
+    }
+  ]
+}

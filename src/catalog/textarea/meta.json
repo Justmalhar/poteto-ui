@@ -1,0 +1,57 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A multiline field that grows with its content on the same ring tier as Input.",
+  "lead": "Textarea shares Input's ring, wash and focus treatment and grows with its content through field-sizing. Use it for system prompts, feedback and anything longer than a line.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/textarea.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:label-input"
+  ],
+  "demos": [
+    {
+      "id": "textarea-1",
+      "title": "Default",
+      "description": "An empty feedback textarea with a placeholder at its 80px minimum height."
+    },
+    {
+      "id": "textarea-2",
+      "title": "Auto grow",
+      "description": "A filled system prompt textarea that has grown to fit four lines of instructions."
+    },
+    {
+      "id": "textarea-3",
+      "title": "States",
+      "description": "A disabled textarea faded to half above an invalid one ringed in red with a character limit message."
+    },
+    {
+      "id": "textarea-4",
+      "title": "Feedback form",
+      "description": "The thumbs-down follow-up card: a heading, a textarea with a live character count and a Send feedback pill."
+    }
+  ],
+  "props": [
+    {
+      "name": "rows",
+      "type": "number",
+      "description": "Sets a starting height; the field still grows with content."
+    },
+    {
+      "name": "aria-invalid",
+      "type": "boolean",
+      "description": "Swaps the hairline for a destructive ring."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fades to half."
+    }
+  ]
+}

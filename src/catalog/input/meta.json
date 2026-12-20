@@ -1,0 +1,60 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "A 36px text field on a hairline ring that firms to ink when focused.",
+  "lead": "The single line field every form in Poteto starts from. It sits on the ring tier at rounded-sm, washes faintly on hover and draws a 45 percent ink ring when focused. Invalid fields swap the ring for the destructive hue without moving a pixel.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/input.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:label-input"
+  ],
+  "demos": [
+    {
+      "id": "input-1",
+      "title": "Default",
+      "description": "A single 36px API key field with a placeholder, resting on a faint hairline ring."
+    },
+    {
+      "id": "input-2",
+      "title": "Types",
+      "description": "Email, password, number and file inputs stacked, each at the same 36px height."
+    },
+    {
+      "id": "input-3",
+      "title": "States",
+      "description": "A disabled field faded to half above an invalid field ringed in red with its error line."
+    },
+    {
+      "id": "input-4",
+      "title": "Rename chat",
+      "description": "An inline rename row from a chat sidebar: the title field beside Cancel and Save pills."
+    }
+  ],
+  "props": [
+    {
+      "name": "type",
+      "type": "React.HTMLInputTypeAttribute",
+      "default": "\"text\"",
+      "description": "Any native input type; file inputs style their button as inline text."
+    },
+    {
+      "name": "aria-invalid",
+      "type": "boolean",
+      "description": "Swaps the hairline for a destructive ring."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fades to half and stops pointer events."
+    }
+  ]
+}

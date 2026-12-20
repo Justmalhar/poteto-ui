@@ -1,0 +1,60 @@
+{
+  "name": "native-select",
+  "title": "Native Select",
+  "description": "The browser select, restyled to the 36px field with an ink-3 chevron.",
+  "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly: 36px, rounded-sm, ring tier, ink ring on focus, with a 28px small size for toolbars.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/native-select.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:magnet-select"
+  ],
+  "demos": [
+    {
+      "id": "native-select-1",
+      "title": "Default",
+      "description": "A model select at 36px showing Opus 5.5, with a chevron on the right."
+    },
+    {
+      "id": "native-select-2",
+      "title": "Sizes and groups",
+      "description": "A 28px small select beside a 36px select whose options are split into Fast and Deep optgroups."
+    },
+    {
+      "id": "native-select-3",
+      "title": "States",
+      "description": "A disabled select faded to half beside an invalid select ringed in red."
+    },
+    {
+      "id": "native-select-4",
+      "title": "Settings row",
+      "description": "A chat settings row: Reasoning effort with a muted hint on the left and a small select on the right."
+    }
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "28 or 36px tall."
+    },
+    {
+      "name": "aria-invalid",
+      "type": "boolean",
+      "description": "Swaps the hairline for a destructive ring."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fades the whole control to half."
+    }
+  ]
+}

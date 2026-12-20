@@ -1,0 +1,77 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "A segmented wash track whose white thumb slides to the chosen item.",
+  "lead": "Toggle Group is a segmented control: a wash track holding a white slab thumb that slides between items on the snappy spring. Multi-select groups fade a thumb in under each pressed item instead, and the outline variant spaces items apart as separate ringed pills.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/toggle-group.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@poteto/toggle"
+  ],
+  "inspiration": [
+    "bencho:liq-toggle"
+  ],
+  "demos": [
+    {
+      "id": "toggle-group-1",
+      "title": "Segmented",
+      "description": "Day, Week and Month on a wash track; picking one slides the white thumb across."
+    },
+    {
+      "id": "toggle-group-2",
+      "title": "Sizes and outline",
+      "description": "Small and large icon segmented groups, then an outline group of separate ringed pills."
+    },
+    {
+      "id": "toggle-group-3",
+      "title": "Multiple and disabled",
+      "description": "A multi-select format group with Bold and Code pressed, and a group whose items are all disabled."
+    },
+    {
+      "id": "toggle-group-4",
+      "title": "Reply mode",
+      "description": "A chat header switch between Chat, Research and Agent, with the hint line below changing to match."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"outline\"",
+      "default": "\"default\"",
+      "description": "Default is the segmented track with a sliding thumb. Outline renders separate ringed pills."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\" | \"lg\"",
+      "default": "\"default\"",
+      "description": "Item height: 28, 32 or 36px."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets several items be pressed; each fades its own thumb in."
+    },
+    {
+      "name": "spacing",
+      "type": "number",
+      "default": "0, or 2 for outline",
+      "description": "Gap between items in Tailwind spacing units."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "Stacks items and slides the thumb vertically."
+    }
+  ]
+}

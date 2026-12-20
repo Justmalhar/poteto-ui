@@ -1,0 +1,65 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "A field with icons, text, kbd hints and pill buttons sitting inside its ring.",
+  "lead": "Input Group puts addons inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The whole group carries one ring and one focus state, so the field reads as a single object.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/input-group.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@poteto/button",
+    "@poteto/input",
+    "@poteto/textarea"
+  ],
+  "inspiration": [
+    "bencho:label-input"
+  ],
+  "demos": [
+    {
+      "id": "input-group-1",
+      "title": "Search",
+      "description": "A search field with a leading magnifier icon and a trailing Cmd K hint."
+    },
+    {
+      "id": "input-group-2",
+      "title": "Addons",
+      "description": "Three fields with text addons: a https prefix, a tokens suffix and a dollar budget with a USD unit."
+    },
+    {
+      "id": "input-group-3",
+      "title": "States",
+      "description": "A copyable share link with a ghost copy button that turns to a check, a disabled group and an invalid group."
+    },
+    {
+      "id": "input-group-4",
+      "title": "Prompt field",
+      "description": "A compact chat prompt: an auto-growing textarea with an attach button and a model label below, and an ink send circle."
+    }
+  ],
+  "props": [
+    {
+      "name": "align",
+      "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+      "default": "\"inline-start\"",
+      "description": "On InputGroupAddon. Inline addons sit beside the control; block addons stack above or below it."
+    },
+    {
+      "name": "size",
+      "type": "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\"",
+      "default": "\"xs\"",
+      "description": "On InputGroupButton. 24 or 28px pills and circles that fit inside the 36px field."
+    },
+    {
+      "name": "variant",
+      "type": "ButtonProps[\"variant\"]",
+      "default": "\"ghost\"",
+      "description": "On InputGroupButton. Any Button variant."
+    }
+  ]
+}

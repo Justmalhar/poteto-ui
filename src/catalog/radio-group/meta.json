@@ -1,0 +1,65 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "Track grey circles that fill with ink and pop a dot in when chosen.",
+  "lead": "Radio Group picks one option from a short list. Each 18px circle rests on the track grey, turns ink when chosen and pops its dot in on the pop curve. Arrow keys move the choice, as the platform expects.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/radio-group.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:liq-toggle",
+    "bencho:checklist"
+  ],
+  "demos": [
+    {
+      "id": "radio-group-1",
+      "title": "Default",
+      "description": "Three response length options stacked, with Balanced chosen."
+    },
+    {
+      "id": "radio-group-2",
+      "title": "Horizontal",
+      "description": "Light, Dark and System theme options laid out in one row."
+    },
+    {
+      "id": "radio-group-3",
+      "title": "States",
+      "description": "A group where one plan option is disabled and faded, above an invalid group ringed in red."
+    },
+    {
+      "id": "radio-group-4",
+      "title": "Model cards",
+      "description": "Three model choices as ring-tier cards with a name, a one-line trade-off and a radio on the right; the chosen card takes the ink ring."
+    }
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "unknown",
+      "description": "On RadioGroup. Controlled value; pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "unknown",
+      "description": "On RadioGroup. Uncontrolled starting value."
+    },
+    {
+      "name": "RadioGroupItem value",
+      "type": "unknown",
+      "description": "On RadioGroupItem. The value this item selects."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "On either part. Fades to half and skips keyboard focus."
+    }
+  ]
+}

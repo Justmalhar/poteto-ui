@@ -1,0 +1,66 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "A 4px track with an ink fill and an ink thumb ringed by the card.",
+  "lead": "Slider sets a value along a range. The empty track is the track grey, the filled part and the thumb are ink, and the thumb carries a 2px card ring so it reads cleanly over the fill. Pass two values for a range.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/slider.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:wake-slider",
+    "bencho:liq-toggle"
+  ],
+  "demos": [
+    {
+      "id": "slider-1",
+      "title": "Default",
+      "description": "A single thumb slider at 40 percent across a 280px track."
+    },
+    {
+      "id": "slider-2",
+      "title": "Range and vertical",
+      "description": "A two-thumb range from 20 to 70 beside a 160px vertical slider."
+    },
+    {
+      "id": "slider-3",
+      "title": "Disabled",
+      "description": "A slider locked at 75 percent and faded to half."
+    },
+    {
+      "id": "slider-4",
+      "title": "Temperature",
+      "description": "A Temperature settings row with Precise and Creative end labels and a live value that ticks as the thumb moves."
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultValue",
+      "type": "number | number[]",
+      "description": "Uncontrolled value. An array of two renders a range with two thumbs."
+    },
+    {
+      "name": "value",
+      "type": "number | number[]",
+      "description": "Controlled value; pair with onValueChange."
+    },
+    {
+      "name": "min, max, step",
+      "type": "number",
+      "default": "0, 100, 1",
+      "description": "The range and its increment."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "Vertical sliders need a height from their parent."
+    }
+  ]
+}

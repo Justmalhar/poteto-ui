@@ -1,0 +1,66 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "An ink switch whose thumb stretches toward the middle while pressed.",
+  "lead": "Switch flips a setting that applies at once. The track is the track grey when off and ink when on, and the thumb stretches while pressed before springing across. Use Checkbox instead when the change waits for a Save.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/switch.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho:liq-toggle"
+  ],
+  "demos": [
+    {
+      "id": "switch-1",
+      "title": "Default",
+      "description": "A single switch with its label; press and hold to see the thumb stretch."
+    },
+    {
+      "id": "switch-2",
+      "title": "Sizes",
+      "description": "The 18px small switch beside the 24px default, both on."
+    },
+    {
+      "id": "switch-3",
+      "title": "States",
+      "description": "Disabled off and on switches faded to half, and an invalid switch ringed in red."
+    },
+    {
+      "id": "switch-4",
+      "title": "Settings list",
+      "description": "A chat settings card with three rows of title, hint and switch, separated by space."
+    }
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "18 by 32 or 24 by 40px."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "description": "Controlled state. Pair with onCheckedChange."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": "false",
+      "description": "Uncontrolled starting state."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fades to half and ignores presses."
+    }
+  ]
+}
