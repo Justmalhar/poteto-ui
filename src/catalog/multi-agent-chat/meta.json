@@ -16,6 +16,7 @@
   "dependencies": ["lucide-react"],
   "registryDependencies": [
     "@poteto/agent-plan",
+    "@poteto/agent-roster",
     "@poteto/agent-thinking",
     "@poteto/avatar",
     "@poteto/badge",

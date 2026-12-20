@@ -3,7 +3,8 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import type { VoicePhase } from "@/components/templates/use-voice-session"
+
+type VoiceOrbState = "idle" | "listening" | "thinking" | "speaking" | "muted" | "ended"
 
 const snappy = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
@@ -24,12 +25,21 @@ function useLevel(active: boolean) {
   return level
 }
 
-type VoiceOrbProps = React.ComponentProps<"div"> & { phase: VoicePhase; muted?: boolean }
+type VoiceOrbProps = React.ComponentProps<"div"> & {
+  state: VoiceOrbState
+  level?: number
+  muted?: boolean
+  label?: string
+}
 
-function VoiceOrb({ phase, muted = false, className, ...props }: VoiceOrbProps) {
+function VoiceOrb({ state, level: levelProp, muted: mutedProp = false, label, className, ...props }: VoiceOrbProps) {
   const reduce = useReducedMotion()
+  const muted = mutedProp || state === "muted"
+  const phase = state === "muted" ? "idle" : state
   const live = !reduce && (phase === "listening" || phase === "speaking")
-  const level = useLevel(live)
+  // Without a level from a real mic or player, the orb follows a made up speech rhythm.
+  const simulated = useLevel(live && levelProp === undefined)
+  const level = levelProp === undefined ? simulated : Math.max(0, Math.min(1, levelProp))
   const core = reduce
     ? 1
     : phase === "listening"
@@ -47,7 +57,10 @@ function VoiceOrb({ phase, muted = false, className, ...props }: VoiceOrbProps) 
     <div
       data-slot="voice-orb"
       data-phase={phase}
-      aria-hidden
+      data-state={state}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
       className={cn("group/orb relative grid aspect-square place-items-center", className)}
       {...props}
     >
@@ -80,3 +93,4 @@ function VoiceOrb({ phase, muted = false, className, ...props }: VoiceOrbProps) 
 }
 
 export { VoiceOrb }
+export type { VoiceOrbProps, VoiceOrbState }

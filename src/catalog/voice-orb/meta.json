@@ -1,0 +1,25 @@
+{
+  "name": "voice-orb",
+  "title": "Voice Orb",
+  "description": "A living orb that shows whether the assistant listens, thinks or speaks",
+  "lead": "A gradient orb that breathes with the voice level while listening or speaking, swirls while thinking, and greys out when muted or ended. Pass a real level from your mic or player, or let it follow a speech rhythm.",
+  "tier": "ai",
+  "category": "Voice",
+  "release": "v0.2",
+  "files": ["src/components/ai/voice-orb.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": [],
+  "inspiration": ["assistant-ui (concept): Orb"],
+  "demos": [
+    {"id": "voice-orb-1", "title": "Six states", "description": "Switch between idle, listening, thinking, speaking, muted and ended"},
+    {"id": "voice-orb-2", "title": "Driven by level", "description": "A slider stands in for a live audio level and the orb swells with it"},
+    {"id": "voice-orb-3", "title": "Inline status pills", "description": "Small orbs beside a label for thinking, muted and call ended"}
+  ],
+  "props": [
+    {"name": "state", "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"ended\"", "description": "What the assistant is doing."},
+    {"name": "level", "type": "number", "description": "Audio level from 0 to 1 while listening or speaking. Left out, the orb follows a built in speech rhythm."},
+    {"name": "muted", "type": "boolean", "default": "false", "description": "Greys the orb while keeping its state, for a muted mic during a call."},
+    {"name": "label", "type": "string", "description": "Accessible name. Without it the orb is hidden from assistive tech, so pair it with visible status text."},
+    {"name": "className", "type": "string", "description": "Size the orb with a width; it stays square."}
+  ]
+}

@@ -327,6 +327,55 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:component",
+      "title": "Activity Feed",
+      "description": "See what every agent and teammate did, grouped by day",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/activity-feed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/activity-feed-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:component",
+      "title": "Activity Heatmap",
+      "description": "See when agents are busy, by day over months or by hour of the week",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dashboard-panel"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/activity-heatmap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/activity-heatmap-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "agent-builder",
       "type": "registry:block",
       "title": "Agent Builder",
@@ -378,6 +427,61 @@
       ]
     },
     {
+      "name": "agent-inbox",
+      "type": "registry:component",
+      "title": "Agent Inbox",
+      "description": "Review, retry and close background agent tasks from one list",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/empty",
+        "@poteto/kbd",
+        "@poteto/spinner",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/agent-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-inbox-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-inbox-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-lanes",
+      "type": "registry:component",
+      "title": "Agent Lanes",
+      "description": "Watch every agent work side by side on one live timeline",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dashboard-panel",
+        "@poteto/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/agent-lanes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-lanes-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "agent-limits",
       "type": "registry:component",
       "title": "Agent limits",
@@ -416,6 +520,26 @@
       "files": [
         {
           "path": "src/components/ai/agent-plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:component",
+      "title": "Agent Roster",
+      "description": "See which agents are working, waiting, paused or done at a glance",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-plan",
+        "@poteto/avatar"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/agent-roster.tsx",
           "type": "registry:component"
         }
       ]
@@ -483,6 +607,35 @@
       "files": [
         {
           "path": "src/components/ai/agent-thinking.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:component",
+      "title": "Agent Tree",
+      "description": "See how an orchestrator split the work and what each part costs",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/agent-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-tree-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-tree-data.ts",
           "type": "registry:component"
         }
       ]
@@ -726,6 +879,26 @@
       ]
     },
     {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy Dial",
+      "description": "Set how much an agent may do before it stops to ask you",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/autonomy-dial.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -741,6 +914,30 @@
         {
           "path": "src/components/ui/avatar.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "away-summary",
+      "type": "registry:component",
+      "title": "Away Summary",
+      "description": "Catch up on what your agents did while you were gone",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/away-summary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/away-summary-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -799,6 +996,38 @@
         {
           "path": "src/components/ui/breadcrumb.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breakdown-chart",
+      "type": "registry:component",
+      "title": "Breakdown Chart",
+      "description": "See which model, project or agent drives tokens, cost and requests",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/select",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/breakdown-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/breakdown-chart-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/breakdown-chart-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -956,6 +1185,28 @@
         {
           "path": "src/components/ui/carousel.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "change-summary",
+      "type": "registry:component",
+      "title": "Change Summary",
+      "description": "A compact list of what moved this week, good news and bad",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/change-summary.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1123,6 +1374,25 @@
       ]
     },
     {
+      "name": "code-diff",
+      "type": "registry:component",
+      "title": "Code Diff",
+      "description": "Show what an agent changed in a file, line by line",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/code-block"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/code-diff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "coding-agent",
       "type": "registry:block",
       "title": "Coding Agent",
@@ -1134,7 +1404,7 @@
         "@poteto/utils",
         "@poteto/agent-thinking",
         "@poteto/button",
-        "@poteto/code-block",
+        "@poteto/code-diff",
         "@poteto/composer",
         "@poteto/drawer",
         "@poteto/empty-state",
@@ -1234,6 +1504,32 @@
         {
           "path": "src/components/ui/command.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compact-breakdown",
+      "type": "registry:component",
+      "title": "Compact Breakdown",
+      "description": "A total split into ranked parts that reorder as the data moves",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/stat-card",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/compact-breakdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/compact-breakdown-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -1378,6 +1674,167 @@
         {
           "path": "src/components/templates/assistant-modal-chat.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "cost-waterfall",
+      "type": "registry:component",
+      "title": "Cost Waterfall",
+      "description": "Find where an agent run spent its money, step by step",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/cost-waterfall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/cost-waterfall-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-panel",
+      "type": "registry:block",
+      "title": "Dashboard Panel",
+      "description": "The card every dashboard block sits on, with a title row for controls",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/dashboard-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:block",
+      "title": "Dashboard Shell",
+      "description": "The app frame every dashboard page sits in, docked or in a sheet",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/breadcrumb",
+        "@poteto/button",
+        "@poteto/sheet"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/dashboard-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/dashboard-shell-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-sidebar",
+      "type": "registry:block",
+      "title": "Dashboard Sidebar",
+      "description": "Workspace switcher, nav, pinned agents and credits in one rail",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/avatar",
+        "@poteto/button",
+        "@poteto/dashboard-shell",
+        "@poteto/dropdown-menu",
+        "@poteto/kbd",
+        "@poteto/switch",
+        "@poteto/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/dashboard-sidebar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/dashboard-sidebar-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Sort, search, select and page through runs without a table library",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/checkbox",
+        "@poteto/dropdown-menu",
+        "@poteto/empty",
+        "@poteto/input-group",
+        "@poteto/select",
+        "@poteto/skeleton",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-table-controls.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-table-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "Pick a reporting window from presets or two months of days",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/calendar",
+        "@poteto/popover",
+        "@poteto/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -1613,6 +2070,34 @@
       ]
     },
     {
+      "name": "filter-bar",
+      "type": "registry:component",
+      "title": "Filter Bar",
+      "description": "Narrow a dashboard by status, agent and model with searchable facets",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/checkbox",
+        "@poteto/data-table",
+        "@poteto/input-group",
+        "@poteto/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/filter-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/filter-bar-facet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "generation-card",
       "type": "registry:component",
       "title": "Generation card",
@@ -1757,6 +2242,26 @@
       "files": [
         {
           "path": "src/components/ai/inline-citation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-diff",
+      "type": "registry:component",
+      "title": "Inline Diff",
+      "description": "Review an AI rewrite word by word and keep only what you like",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/inline-diff.tsx",
           "type": "registry:component"
         }
       ]
@@ -1931,6 +2436,32 @@
       ]
     },
     {
+      "name": "latency-range",
+      "type": "registry:component",
+      "title": "Latency Range",
+      "description": "Read p50 to p95 latency by hour and catch the hours that miss target",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/latency-range.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/latency-range-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "link-preview",
       "type": "registry:component",
       "title": "Link Preview",
@@ -2055,6 +2586,65 @@
       ]
     },
     {
+      "name": "metering-chart",
+      "type": "registry:component",
+      "title": "Metering Chart",
+      "description": "Daily usage for the month, with today still counting live",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/metering-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/metering-chart-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-tabs",
+      "type": "registry:component",
+      "title": "Metric Tabs",
+      "description": "A row of KPIs that doubles as tabs for one shared chart",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/stat-card",
+        "@poteto/tabs",
+        "@poteto/toggle",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/metric-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/metric-tabs-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "model-picker",
       "type": "registry:component",
       "title": "Model picker",
@@ -2077,6 +2667,54 @@
       ]
     },
     {
+      "name": "model-router",
+      "type": "registry:component",
+      "title": "Model Router",
+      "description": "Split traffic across models and see the price and quality it buys",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/number-ticker",
+        "@poteto/slider",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/model-router.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "model-usage",
+      "type": "registry:component",
+      "title": "Model Usage",
+      "description": "Compare providers and models by tokens, cost or requests",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/model-usage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/model-usage-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "multi-agent-chat",
       "type": "registry:block",
       "title": "Multi-agent Chat",
@@ -2087,6 +2725,7 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/agent-plan",
+        "@poteto/agent-roster",
         "@poteto/agent-thinking",
         "@poteto/avatar",
         "@poteto/badge",
@@ -2261,6 +2900,26 @@
         {
           "path": "src/components/ui/pagination.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "permission-request",
+      "type": "registry:component",
+      "title": "Permission Request",
+      "description": "Let an agent ask for access and keep a record you can revoke",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/permission-request.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2470,6 +3129,38 @@
       ]
     },
     {
+      "name": "review-queue",
+      "type": "registry:component",
+      "title": "Review Queue",
+      "description": "Clear agent approvals one at a time without leaving the keyboard",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/kbd",
+        "@poteto/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/review-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/review-queue-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/review-queue-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "run-activity",
       "type": "registry:component",
       "title": "Run activity",
@@ -2492,6 +3183,33 @@
         },
         {
           "path": "src/components/ui/trace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "running-now",
+      "type": "registry:component",
+      "title": "Running Now",
+      "description": "Keep background agent tasks one glance away in the header",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/popover",
+        "@poteto/progress",
+        "@poteto/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/running-now.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/running-now-data.ts",
           "type": "registry:component"
         }
       ]
@@ -2658,6 +3376,7 @@
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/button",
+        "@poteto/date-range-picker",
         "@poteto/input",
         "@poteto/separator",
         "@poteto/sheet",
@@ -2796,6 +3515,35 @@
         {
           "path": "src/components/ui/spinner.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "One headline figure that rolls, with a delta that knows good from bad",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/number-ticker",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/stat-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/stat-card-sparkline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/stat-card-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -2957,6 +3705,42 @@
         {
           "path": "src/components/ui/tabs.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-board",
+      "type": "registry:component",
+      "title": "Task Board",
+      "description": "Move agent work from backlog to done by drag or keyboard",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/switch",
+        "@poteto/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/task-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/task-board-column.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/task-board-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/task-board-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -3139,6 +3923,32 @@
       ]
     },
     {
+      "name": "token-budget",
+      "type": "registry:component",
+      "title": "Token Budget",
+      "description": "Spot the runs and days that broke their token or spend limit",
+      "dependencies": [
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/token-budget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/token-budget-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:component",
       "title": "Tool approval",
@@ -3224,6 +4034,85 @@
       ]
     },
     {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace Waterfall",
+      "description": "Find the slow or failing step in an agent run at a glance",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/dashboard-panel",
+        "@poteto/run-activity",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/trace-waterfall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/trace-waterfall-detail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/trace-waterfall-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Files, agents and sources in a tree you can drive from the keyboard",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trend-chart",
+      "type": "registry:component",
+      "title": "Trend Chart",
+      "description": "One metric over time as line, area, bars or a sparkline",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/toggle",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/trend-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/trend-chart-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "typing-indicator",
       "type": "registry:component",
       "title": "Typing indicator",
@@ -3290,6 +4179,28 @@
       ]
     },
     {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage Meter",
+      "description": "Plan and credit usage by category, with a warning before the limit",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker",
+        "@poteto/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/usage-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "voice-assistant",
       "type": "registry:block",
       "title": "Voice Assistant",
@@ -3310,7 +4221,8 @@
         "@poteto/streaming-text",
         "@poteto/thread",
         "@poteto/toggle-group",
-        "@poteto/voice-input"
+        "@poteto/voice-input",
+        "@poteto/voice-orb"
       ],
       "files": [
         {
@@ -3319,10 +4231,6 @@
         },
         {
           "path": "src/components/templates/voice-assistant-data.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "src/components/templates/voice-assistant-orb.tsx",
           "type": "registry:block"
         },
         {
@@ -3351,6 +4259,24 @@
       "files": [
         {
           "path": "src/components/ai/voice-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "A living orb that shows whether the assistant listens, thinks or speaks",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/voice-orb.tsx",
           "type": "registry:component"
         }
       ]

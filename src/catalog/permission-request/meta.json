@@ -1,0 +1,30 @@
+{
+  "name": "permission-request",
+  "title": "Permission Request",
+  "description": "Let an agent ask for access and keep a record you can revoke",
+  "lead": "The agent says who it is, what it wants, why, and the exact scope. Allow once, for an hour or always, or deny, and the card folds into a one line record with Revoke.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/permission-request.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["OAuth consent screens", "macOS privacy prompts"],
+  "demos": [
+    {"id": "permission-request-1", "title": "Calendar access", "description": "Pick an option and the card folds into a record; Revoke brings the request back"},
+    {"id": "permission-request-2", "title": "Decision records", "description": "Three settled requests as one line records: allowed for an hour, always, and denied"},
+    {"id": "permission-request-3", "title": "Narrow panel", "description": "A database request in a side panel, with the actions in a two by two grid"}
+  ],
+  "props": [
+    {"name": "agent", "type": "string", "description": "Who is asking."},
+    {"name": "action", "type": "string", "description": "What it wants to do, as a verb phrase such as Read your calendar."},
+    {"name": "reason", "type": "ReactNode", "description": "Why it needs the access."},
+    {"name": "scope", "type": "string[]", "description": "The exact grants, shown as chips."},
+    {"name": "icon", "type": "ReactNode", "default": "<BotIcon />", "description": "Agent or resource icon."},
+    {"name": "decision", "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null", "description": "Controlled decision. Use defaultDecision for uncontrolled."},
+    {"name": "defaultDecision", "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null", "default": "null", "description": "Starting decision. Set it to start folded as a record."},
+    {"name": "onDecide", "type": "(decision: PermissionDecision) => void", "description": "Called when an action is pressed."},
+    {"name": "onRevoke", "type": "() => void", "description": "Called by Revoke or Ask again. The request opens again."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

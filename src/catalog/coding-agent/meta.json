@@ -17,7 +17,7 @@
   "registryDependencies": [
     "@poteto/agent-thinking",
     "@poteto/button",
-    "@poteto/code-block",
+    "@poteto/code-diff",
     "@poteto/composer",
     "@poteto/drawer",
     "@poteto/empty-state",

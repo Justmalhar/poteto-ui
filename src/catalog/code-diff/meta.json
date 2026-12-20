@@ -1,0 +1,31 @@
+{
+  "name": "code-diff",
+  "title": "Code Diff",
+  "description": "Show what an agent changed in a file, line by line",
+  "lead": "A file header with the path, a collapse control and an added and removed count, over numbered lines. Turn on split to see before and after side by side once there is room.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/code-diff.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/code-block"],
+  "inspiration": ["GitHub pull request diffs"],
+  "demos": [
+    {"id": "code-diff-1", "title": "Unified diff", "description": "Old and new line numbers starting at line 12, with the file header to fold it away"},
+    {"id": "code-diff-2", "title": "Split at width", "description": "Before and after side by side when the card is wide, unified when it is narrow"},
+    {"id": "code-diff-3", "title": "Changed files", "description": "Three files under a total count, with only the first one open"}
+  ],
+  "props": [
+    {"name": "diff", "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }", "description": "On FileDiffView. The file and its lines in order."},
+    {"name": "lineNumbers", "type": "boolean", "default": "true", "description": "On FileDiffView. Old and new line numbers in the gutter."},
+    {"name": "oldStart", "type": "number", "default": "1", "description": "On FileDiffView. First line number on the old side."},
+    {"name": "newStart", "type": "number", "default": "1", "description": "On FileDiffView. First line number on the new side."},
+    {"name": "split", "type": "boolean", "default": "false", "description": "On FileDiffView. Before and after side by side once the block is wide enough."},
+    {"name": "collapsible", "type": "boolean", "default": "true", "description": "On FileDiffView. Makes the header a button that folds the lines away."},
+    {"name": "defaultOpen", "type": "boolean", "default": "true", "description": "On FileDiffView. Starting state when uncontrolled."},
+    {"name": "open", "type": "boolean", "description": "On FileDiffView. Controlled state; pair with onOpenChange."},
+    {"name": "onOpenChange", "type": "(open: boolean) => void", "description": "On FileDiffView. Called when the header is pressed."},
+    {"name": "added", "type": "number", "description": "On DiffStat. Lines added."},
+    {"name": "removed", "type": "number", "description": "On DiffStat. Lines removed."}
+  ]
+}

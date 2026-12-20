@@ -1,0 +1,28 @@
+{
+  "name": "autonomy-dial",
+  "title": "Autonomy Dial",
+  "description": "Set how much an agent may do before it stops to ask you",
+  "lead": "Three stops from Ask first to Full auto, with a sliding thumb and arrow keys. Lock the actions that should always wait for you, whatever the stop.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/autonomy-dial.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "registryDependencies": ["@poteto/toggle"],
+  "inspiration": ["Coding agent approval modes", "bencho:magnet-select"],
+  "demos": [
+    {"id": "autonomy-dial-1", "title": "Agent settings", "description": "Auto edit with four always ask actions, two of them locked"},
+    {"id": "autonomy-dial-2", "title": "Controlled stop", "description": "The chosen stop drives a status line outside the dial; try the arrow keys"},
+    {"id": "autonomy-dial-3", "title": "Narrow and locked", "description": "Full auto in a side panel with every risky action still locked"}
+  ],
+  "props": [
+    {"name": "value", "type": "\"ask\" | \"auto-edit\" | \"full-auto\"", "description": "Controlled stop. Use defaultValue for uncontrolled."},
+    {"name": "defaultValue", "type": "\"ask\" | \"auto-edit\" | \"full-auto\"", "default": "\"auto-edit\"", "description": "Starting stop."},
+    {"name": "onValueChange", "type": "(value: AutonomyLevel) => void", "description": "Called on click or arrow key."},
+    {"name": "actions", "type": "{ id: string; label: string; description?: string }[]", "default": "[]", "description": "Actions that can be locked to always ask. Hidden when empty."},
+    {"name": "locked", "type": "string[]", "description": "Controlled locked action ids. Use defaultLocked for uncontrolled."},
+    {"name": "defaultLocked", "type": "string[]", "default": "[]", "description": "Starting locked action ids."},
+    {"name": "onLockedChange", "type": "(locked: string[]) => void", "description": "Called when a lock is toggled."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

@@ -9,7 +9,6 @@
   "files": [
     "src/components/templates/voice-assistant.tsx",
     "src/components/templates/voice-assistant-data.ts",
-    "src/components/templates/voice-assistant-orb.tsx",
     "src/components/templates/voice-assistant-transcript.tsx",
     "src/components/templates/use-voice-session.ts"
   ],
@@ -25,7 +24,8 @@
     "@poteto/streaming-text",
     "@poteto/thread",
     "@poteto/toggle-group",
-    "@poteto/voice-input"
+    "@poteto/voice-input",
+    "@poteto/voice-orb"
   ],
   "inspiration": ["assistant-ui (concept): Voice conversation", "assistant-ui (concept): Orb"],
   "demos": [

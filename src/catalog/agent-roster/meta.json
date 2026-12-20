@@ -1,0 +1,25 @@
+{
+  "name": "agent-roster",
+  "title": "Agent Roster",
+  "description": "See which agents are working, waiting, paused or done at a glance",
+  "lead": "A roster panel lists each agent with its role and presence, and an avatar stack folds the same team into a header. Five presence states each have their own glyph and badge.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/agent-roster.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/avatar", "@poteto/agent-plan"],
+  "inspiration": ["boardui (concept): Multi-agent Chat"],
+  "demos": [
+    {"id": "agent-roster-1", "title": "Team panel", "description": "Five agents across done, working, waiting and idle, with active rows lifted onto the card"},
+    {"id": "agent-roster-2", "title": "Avatar stacks", "description": "The same presence as badges on a compact stack and a larger one"},
+    {"id": "agent-roster-3", "title": "Paused run", "description": "A custom title and a paused agent while the others wait or finish"}
+  ],
+  "props": [
+    {"name": "agents", "type": "{ id: string; name: string; role?: string; icon?: ReactNode; status: AgentPresence }[]", "description": "On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."},
+    {"name": "title", "type": "ReactNode", "default": "\"Agents\"", "description": "On AgentRoster. Heading above the list, beside the done count."},
+    {"name": "size", "type": "\"default\" | \"sm\" | \"xs\"", "default": "\"sm\"", "description": "On AgentStack and AgentAvatar. Avatar size."},
+    {"name": "agent", "type": "{ name: string; icon?: ReactNode }", "description": "On AgentAvatar. Falls back to a bot icon."},
+    {"name": "PresenceGlyph.status", "type": "AgentPresence", "description": "The glyph alone, for your own rows."}
+  ]
+}

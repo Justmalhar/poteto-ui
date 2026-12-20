@@ -1,0 +1,26 @@
+{
+  "name": "inline-diff",
+  "title": "Inline Diff",
+  "description": "Review an AI rewrite word by word and keep only what you like",
+  "lead": "Removed words are struck through and added words are highlighted, right in the paragraph. Accept or reject each change with a press or the Y and N keys, then undo any step.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.2",
+  "files": ["src/components/ai/inline-diff.tsx"],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/kbd"],
+  "inspiration": ["Google Docs suggestion mode", "Cursor inline edits"],
+  "demos": [
+    {"id": "inline-diff-1", "title": "Review a rewrite", "description": "Tab through each change and press Y or N; the resulting text updates below"},
+    {"id": "inline-diff-2", "title": "Tone pass", "description": "A friendlier email reply with additions, removals and replacements to settle"},
+    {"id": "inline-diff-3", "title": "Narrow column", "description": "The same review in a side panel width, with shortcut hints tucked away"}
+  ],
+  "props": [
+    {"name": "original", "type": "string", "description": "The text before the edit."},
+    {"name": "revised", "type": "string", "description": "The text the assistant suggests. Diffed against original word by word."},
+    {"name": "onChange", "type": "(text: string) => void", "description": "Called with the resulting text after every accept, reject or undo. Pending changes keep the original words."},
+    {"name": "title", "type": "ReactNode", "default": "\"Suggested edits\"", "description": "Heading above the paragraph."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."},
+    {"name": "diffWords", "type": "(before: string, after: string) => InlineDiffSegment[]", "description": "The exported diff function, for building your own view."}
+  ]
+}

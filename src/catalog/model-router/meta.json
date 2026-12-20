@@ -1,0 +1,26 @@
+{
+  "name": "model-router",
+  "title": "Model Router",
+  "description": "Split traffic across models and see the price and quality it buys",
+  "lead": "A segmented bar and a list show each model's share of traffic. Pick Cost, Balanced or Quality to fold the split over, or drag a slider and the others give way so it stays at 100%.",
+  "tier": "ai",
+  "category": "Observability",
+  "release": "v0.2",
+  "files": ["src/components/ai/model-router.tsx"],
+  "dependencies": ["motion"],
+  "registryDependencies": ["@poteto/slider", "@poteto/toggle-group", "@poteto/number-ticker"],
+  "inspiration": ["LLM gateway routing consoles", "bencho:stacked-bars"],
+  "demos": [
+    {"id": "model-router-1", "title": "Three model presets", "description": "Switch between Cost, Balanced and Quality; the bar folds and both figures roll"},
+    {"id": "model-router-2", "title": "Controlled split", "description": "Four models including a free local one, with the split mirrored below as data"},
+    {"id": "model-router-3", "title": "Manual only", "description": "A primary and a fallback with no presets, in a narrow column"}
+  ],
+  "props": [
+    {"name": "models", "type": "{ id: string; name: string; price: number; quality: number; color?: string }[]", "description": "Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."},
+    {"name": "presets", "type": "{ id: string; label: string; split: Record<string, number> }[]", "default": "[]", "description": "Named splits shown as a toggle group. The active one highlights while the split matches it."},
+    {"name": "split", "type": "Record<string, number>", "description": "Controlled shares in percent, summing to 100."},
+    {"name": "defaultSplit", "type": "Record<string, number>", "default": "first preset, or even", "description": "Starting shares when uncontrolled."},
+    {"name": "onSplitChange", "type": "(split: Record<string, number>) => void", "description": "Called on preset or slider change, always summing to 100."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

@@ -71,6 +71,155 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "activity-feed",
+    "title": "Activity Feed",
+    "description": "See what every agent and teammate did, grouped by day",
+    "lead": "A timeline of events with an avatar, a verb, a linked object and an optional diff, file or status. Filter to agents or people, page with Show more, and let new events slide in at the top.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/activity-feed.tsx",
+      "src/components/dashboard/activity-feed-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/tabs"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Activity feed",
+      "GitHub (concept): Dashboard feed"
+    ],
+    "demos": [
+      {
+        "id": "activity-feed-1",
+        "title": "Workspace feed",
+        "description": "Events grouped by day with diff stats, file chips and status badges"
+      },
+      {
+        "id": "activity-feed-2",
+        "title": "Live events",
+        "description": "Turn on Live and a new event slides in at the top every couple of seconds"
+      },
+      {
+        "id": "activity-feed-3",
+        "title": "Agents only",
+        "description": "Filtered to agents at chat column width, with Show more paging"
+      }
+    ],
+    "props": [
+      {
+        "name": "events",
+        "type": "ActivityEvent[]",
+        "description": "Events newest first. Each has a day, actor, verb, object, time and optional attachment."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Activity\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "pageSize",
+        "type": "number",
+        "default": "6",
+        "description": "Events shown at first and added by each Show more."
+      },
+      {
+        "name": "defaultFilter",
+        "type": "\"all\" | \"agents\" | \"people\"",
+        "default": "\"all\"",
+        "description": "Filter tab selected on first render."
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "description": "Extra controls placed before the filter tabs."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\">",
+        "description": "Spread onto the panel."
+      }
+    ]
+  },
+  {
+    "name": "activity-heatmap",
+    "title": "Activity Heatmap",
+    "description": "See when agents are busy, by day over months or by hour of the week",
+    "lead": "A field of cells shaded in steps of one palette hue. Show 26 weeks a day at a time, or a week by hour. Hover or arrow through cells to read each date and count.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/activity-heatmap.tsx",
+      "src/components/dashboard/activity-heatmap-data.ts"
+    ],
+    "inspiration": [
+      "GitHub (concept): contribution graph",
+      "affectui (concept): activity heatmap"
+    ],
+    "demos": [
+      {
+        "id": "activity-heatmap-1",
+        "title": "26 weeks",
+        "description": "One cell per day; Tab into the grid, then use the arrow keys, Home and End"
+      },
+      {
+        "id": "activity-heatmap-2",
+        "title": "By hour",
+        "description": "Weekdays against hours in UTC, shaded from the third palette hue"
+      },
+      {
+        "id": "activity-heatmap-3",
+        "title": "Narrow card",
+        "description": "Cells shrink to fit a side panel and stay square"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ date: string; count: number }[] | { day: number; hour: number; count: number }[]",
+        "description": "Days as ISO dates read in UTC, or weekday (0 is Sunday) and hour pairs for the hours mode."
+      },
+      {
+        "name": "mode",
+        "type": "\"days\" | \"hours\"",
+        "default": "\"days\"",
+        "description": "A calendar of days in week columns, or weekdays against hours."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Activity\"",
+        "description": "Card title, also the start of the grid's accessible summary."
+      },
+      {
+        "name": "noun",
+        "type": "[string, string]",
+        "default": "[\"run\", \"runs\"]",
+        "description": "What one count is, singular and plural."
+      },
+      {
+        "name": "hue",
+        "type": "1 | 2 | 3 | 4 | 5",
+        "default": "1",
+        "description": "Which chart palette hue the four intensity steps mix from."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
     "name": "agent-builder",
     "title": "Agent Builder",
     "description": "Define an agent and chat with it live before you publish",
@@ -136,6 +285,166 @@ export const catalog: CatalogMeta[] = [
         "name": "...props",
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
+    "name": "agent-inbox",
+    "title": "Agent Inbox",
+    "description": "Review, retry and close background agent tasks from one list",
+    "lead": "A triage list for work agents do in the background. Filter by status, expand a task to read what it did, then approve, reject or retry it and watch it spring into its new group while the counts update.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/agent-inbox.tsx",
+      "src/components/dashboard/agent-inbox-row.tsx",
+      "src/components/dashboard/agent-inbox-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/kbd",
+      "@poteto/spinner",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Agent inbox",
+      "Superhuman (concept): j and k triage"
+    ],
+    "demos": [
+      {
+        "id": "agent-inbox-1",
+        "title": "Agent inbox",
+        "description": "Every task grouped by status, press j and k to move and Enter to expand"
+      },
+      {
+        "id": "agent-inbox-2",
+        "title": "Review queue",
+        "description": "Opens on the tasks that need you, at a narrow side panel width"
+      },
+      {
+        "id": "agent-inbox-3",
+        "title": "Live updates",
+        "description": "Retry a failed task, it runs, then returns for review a moment later"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "InboxItem[]",
+        "description": "Controlled tasks. Pair with onItemsChange."
+      },
+      {
+        "name": "defaultItems",
+        "type": "InboxItem[]",
+        "default": "[]",
+        "description": "Tasks on first render when uncontrolled."
+      },
+      {
+        "name": "onItemsChange",
+        "type": "(items: InboxItem[]) => void",
+        "description": "Called with the next tasks after Approve, Reject or Retry."
+      },
+      {
+        "name": "onAction",
+        "type": "(item: InboxItem, action: \"approve\" | \"reject\" | \"retry\" | \"open\") => void",
+        "description": "Called for every action, including Open."
+      },
+      {
+        "name": "defaultFilter",
+        "type": "\"all\" | \"review\" | \"running\" | \"failed\" | \"done\"",
+        "default": "\"all\"",
+        "description": "Tab selected on first render."
+      }
+    ]
+  },
+  {
+    "name": "agent-lanes",
+    "title": "Agent Lanes",
+    "description": "Watch every agent work side by side on one live timeline",
+    "lead": "One lane per agent with task blocks on a shared time axis and a now line. Blocks waiting on approval are striped and keep growing until someone answers, and every block shows its details on hover or focus.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/agent-lanes.tsx",
+      "src/components/dashboard/agent-lanes-data.ts"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "@poteto/tooltip"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Agent swimlanes",
+      "Chrome DevTools (concept): Performance tracks"
+    ],
+    "demos": [
+      {
+        "id": "agent-lanes-1",
+        "title": "Four agents",
+        "description": "Done, running, failed and waiting blocks on an hour long axis with a now line"
+      },
+      {
+        "id": "agent-lanes-2",
+        "title": "Live clock",
+        "description": "The now line advances, open blocks grow, and clicking a striped block approves it"
+      },
+      {
+        "id": "agent-lanes-3",
+        "title": "Narrow scroll",
+        "description": "At chat column width the timeline scrolls sideways under sticky lane labels"
+      }
+    ],
+    "props": [
+      {
+        "name": "lanes",
+        "type": "AgentLane[]",
+        "description": "One lane per agent, each with blocks that have a start, an optional end and a status."
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "description": "The current time in minutes after the axis start. Blocks without an end reach it."
+      },
+      {
+        "name": "span",
+        "type": "number",
+        "default": "60",
+        "description": "Minutes the axis covers before it stretches past now."
+      },
+      {
+        "name": "axisStart",
+        "type": "number",
+        "default": "540",
+        "description": "Minute of the day the axis starts at, 540 for 09:00."
+      },
+      {
+        "name": "tick",
+        "type": "number",
+        "default": "15",
+        "description": "Minutes between axis labels."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Agent lanes\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "onBlockSelect",
+        "type": "(block: LaneBlock, lane: AgentLane) => void",
+        "description": "Called when a block is clicked or activated with the keyboard."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\">",
+        "description": "Spread onto the panel."
       }
     ]
   },
@@ -308,6 +617,74 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "agent-roster",
+    "title": "Agent Roster",
+    "description": "See which agents are working, waiting, paused or done at a glance",
+    "lead": "A roster panel lists each agent with its role and presence, and an avatar stack folds the same team into a header. Five presence states each have their own glyph and badge.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/agent-roster.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/agent-plan"
+    ],
+    "inspiration": [
+      "boardui (concept): Multi-agent Chat"
+    ],
+    "demos": [
+      {
+        "id": "agent-roster-1",
+        "title": "Team panel",
+        "description": "Five agents across done, working, waiting and idle, with active rows lifted onto the card"
+      },
+      {
+        "id": "agent-roster-2",
+        "title": "Avatar stacks",
+        "description": "The same presence as badges on a compact stack and a larger one"
+      },
+      {
+        "id": "agent-roster-3",
+        "title": "Paused run",
+        "description": "A custom title and a paused agent while the others wait or finish"
+      }
+    ],
+    "props": [
+      {
+        "name": "agents",
+        "type": "{ id: string; name: string; role?: string; icon?: ReactNode; status: AgentPresence }[]",
+        "description": "On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Agents\"",
+        "description": "On AgentRoster. Heading above the list, beside the done count."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\" | \"xs\"",
+        "default": "\"sm\"",
+        "description": "On AgentStack and AgentAvatar. Avatar size."
+      },
+      {
+        "name": "agent",
+        "type": "{ name: string; icon?: ReactNode }",
+        "description": "On AgentAvatar. Falls back to a bot icon."
+      },
+      {
+        "name": "PresenceGlyph.status",
+        "type": "AgentPresence",
+        "description": "The glyph alone, for your own rows."
+      }
+    ]
+  },
+  {
     "name": "agent-runs-dashboard",
     "title": "Agent Runs",
     "description": "Every agent run with its trace, tool calls and a retry for failures",
@@ -437,6 +814,72 @@ export const catalog: CatalogMeta[] = [
         "type": "\"ink\" | \"muted\"",
         "default": "\"ink\"",
         "description": "Ink for the active step, muted for a quieter waiting state."
+      }
+    ]
+  },
+  {
+    "name": "agent-tree",
+    "title": "Agent Tree",
+    "description": "See how an orchestrator split the work and what each part costs",
+    "lead": "An orchestrator and its sub-agents as connected cards with status, cost and time, where every parent rolls up the spend below it. Fold any branch, approve the agent that needs you, and read it as an indented list when space is tight.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/agent-tree.tsx",
+      "src/components/dashboard/agent-tree-card.tsx",
+      "src/components/dashboard/agent-tree-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Agent hierarchy",
+      "Org charts (concept): Reporting lines"
+    ],
+    "demos": [
+      {
+        "id": "agent-tree-1",
+        "title": "Orchestrator run",
+        "description": "Three sub-agents fan out from the orchestrator; approve the highlighted card to resume it"
+      },
+      {
+        "id": "agent-tree-2",
+        "title": "Indented list",
+        "description": "At chat column width the tree becomes an indented list with one branch folded"
+      }
+    ],
+    "props": [
+      {
+        "name": "root",
+        "type": "AgentNode",
+        "description": "The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Agent tree\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Ids of agents whose sub-agents start folded."
+      },
+      {
+        "name": "onApprove",
+        "type": "(id: string) => void",
+        "description": "Called by the Approve button on a waiting agent."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\">",
+        "description": "Spread onto the panel."
       }
     ]
   },
@@ -948,6 +1391,92 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "autonomy-dial",
+    "title": "Autonomy Dial",
+    "description": "Set how much an agent may do before it stops to ask you",
+    "lead": "Three stops from Ask first to Full auto, with a sliding thumb and arrow keys. Lock the actions that should always wait for you, whatever the stop.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/autonomy-dial.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/toggle"
+    ],
+    "inspiration": [
+      "Coding agent approval modes",
+      "bencho:magnet-select"
+    ],
+    "demos": [
+      {
+        "id": "autonomy-dial-1",
+        "title": "Agent settings",
+        "description": "Auto edit with four always ask actions, two of them locked"
+      },
+      {
+        "id": "autonomy-dial-2",
+        "title": "Controlled stop",
+        "description": "The chosen stop drives a status line outside the dial; try the arrow keys"
+      },
+      {
+        "id": "autonomy-dial-3",
+        "title": "Narrow and locked",
+        "description": "Full auto in a side panel with every risky action still locked"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "\"ask\" | \"auto-edit\" | \"full-auto\"",
+        "description": "Controlled stop. Use defaultValue for uncontrolled."
+      },
+      {
+        "name": "defaultValue",
+        "type": "\"ask\" | \"auto-edit\" | \"full-auto\"",
+        "default": "\"auto-edit\"",
+        "description": "Starting stop."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: AutonomyLevel) => void",
+        "description": "Called on click or arrow key."
+      },
+      {
+        "name": "actions",
+        "type": "{ id: string; label: string; description?: string }[]",
+        "default": "[]",
+        "description": "Actions that can be locked to always ask. Hidden when empty."
+      },
+      {
+        "name": "locked",
+        "type": "string[]",
+        "description": "Controlled locked action ids. Use defaultLocked for uncontrolled."
+      },
+      {
+        "name": "defaultLocked",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Starting locked action ids."
+      },
+      {
+        "name": "onLockedChange",
+        "type": "(locked: string[]) => void",
+        "description": "Called when a lock is toggled."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ]
+  },
+  {
     "name": "avatar",
     "title": "Avatar",
     "description": "Shows who is in a chat with a photo, initials or an icon",
@@ -1009,6 +1538,91 @@ export const catalog: CatalogMeta[] = [
         "name": "AvatarGroupCount",
         "type": "component",
         "description": "A trailing wash circle for the overflow count."
+      }
+    ]
+  },
+  {
+    "name": "away-summary",
+    "title": "Away Summary",
+    "description": "Catch up on what your agents did while you were gone",
+    "lead": "A while you were away card with what needs you, what failed and what got done. Each item has its own Review, Retry or View action, and the card fits a chat column as well as a dashboard.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/away-summary.tsx",
+      "src/components/dashboard/away-summary-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Away digest",
+      "Slack (concept): Catch up"
+    ],
+    "demos": [
+      {
+        "id": "away-summary-1",
+        "title": "On a dashboard",
+        "description": "Three groups side by side; actions clear items and Dismiss folds the card away"
+      },
+      {
+        "id": "away-summary-2",
+        "title": "In a chat",
+        "description": "Stacked groups with a hairline ring, answering a message in the thread"
+      },
+      {
+        "id": "away-summary-3",
+        "title": "All quiet",
+        "description": "Nothing needs you and nothing failed, so only Done has items"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "AwayItem[]",
+        "description": "Items with a group of needs, failed or done, a title and optional meta."
+      },
+      {
+        "name": "away",
+        "type": "string",
+        "description": "How long the person was gone, such as 4h 12m."
+      },
+      {
+        "name": "since",
+        "type": "string",
+        "description": "When they left, such as 13:05."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "2",
+        "description": "Items listed per group; the rest are counted."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "false",
+        "description": "Draws a hairline ring for a card on a same-tone background."
+      },
+      {
+        "name": "onAction",
+        "type": "(item: AwayItem) => void",
+        "description": "Called by an item's Review, Retry or View button."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Called once the card has folded away after Dismiss."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"section\">",
+        "description": "Spread onto the card."
       }
     ]
   },
@@ -1175,6 +1789,93 @@ export const catalog: CatalogMeta[] = [
         "type": "ReactNode",
         "default": "<ChevronRightIcon />",
         "description": "On BreadcrumbSeparator. Replaces the chevron, for example with a slash."
+      }
+    ]
+  },
+  {
+    "name": "breakdown-chart",
+    "title": "Breakdown Chart",
+    "description": "See which model, project or agent drives tokens, cost and requests",
+    "lead": "Stacked bars over a linked table. Pick a measure and a slice, then hover a row to light its segment in every bar, or hover a bar to find its row.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/breakdown-chart.tsx",
+      "src/components/dashboard/breakdown-chart-table.tsx",
+      "src/components/dashboard/breakdown-chart-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/select",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "affectui (concept): stacked usage charts",
+      "OpenAI platform (concept): usage by model"
+    ],
+    "demos": [
+      {
+        "id": "breakdown-chart-1",
+        "title": "Tokens by model",
+        "description": "Hover a row to light its segment, or a bar to find its row; Tab walks the rows too"
+      },
+      {
+        "id": "breakdown-chart-2",
+        "title": "Cost by project",
+        "description": "Starts on spend sliced by project, formatted as dollars"
+      },
+      {
+        "id": "breakdown-chart-3",
+        "title": "Folded into Other",
+        "description": "With three segments allowed, the smaller models fold into one grey Other"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ period: string; model: string; project: string; agent: string; tokens: number; cost: number; requests: number }[]",
+        "description": "Flat usage records. The card sums them per period and per slice."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Usage breakdown\"",
+        "description": "Card title."
+      },
+      {
+        "name": "defaultMeasure",
+        "type": "\"tokens\" | \"cost\" | \"requests\"",
+        "default": "\"tokens\"",
+        "description": "Measure picked on first render."
+      },
+      {
+        "name": "defaultSlice",
+        "type": "\"model\" | \"project\" | \"agent\"",
+        "default": "\"model\"",
+        "description": "Slice picked on first render."
+      },
+      {
+        "name": "maxSegments",
+        "type": "number",
+        "default": "5",
+        "description": "Segments past this count fold into Other, so each keeps its own hue."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the chart hues for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
       }
     ]
   },
@@ -1622,6 +2323,65 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "change-summary",
+    "title": "Change Summary",
+    "description": "A compact list of what moved this week, good news and bad",
+    "lead": "One metric per row with its value, a tiny trend and the change. Each row knows whether lower is better, so a falling cost reads green and a rising error rate reads red.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/change-summary.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/number-ticker",
+      "@poteto/stat-card"
+    ],
+    "inspiration": [
+      "AffectUI (concept): metric changes list",
+      "Weekly digest emails (concept)"
+    ],
+    "demos": [
+      {
+        "id": "change-summary-1",
+        "title": "Weekly digest",
+        "description": "Six agent metrics with trend lines tinted by whether the move is good news"
+      },
+      {
+        "id": "change-summary-2",
+        "title": "Narrow, no trends",
+        "description": "In a slim column the trend lines drop and the figures stay aligned"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ChangeItem[]",
+        "description": "Rows of id, label, value, format, delta, lowerIsBetter and an optional series for the trend."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"What moved\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "description": "Line under the heading, such as the two periods compared."
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "description": "Controls on the title row."
+      }
+    ]
+  },
+  {
     "name": "chart",
     "title": "Chart",
     "description": "Recharts in the Poteto palette, with mono ink and hover focus",
@@ -2034,6 +2794,107 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "code-diff",
+    "title": "Code Diff",
+    "description": "Show what an agent changed in a file, line by line",
+    "lead": "A file header with the path, a collapse control and an added and removed count, over numbered lines. Turn on split to see before and after side by side once there is room.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/code-diff.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/code-block"
+    ],
+    "inspiration": [
+      "GitHub pull request diffs"
+    ],
+    "demos": [
+      {
+        "id": "code-diff-1",
+        "title": "Unified diff",
+        "description": "Old and new line numbers starting at line 12, with the file header to fold it away"
+      },
+      {
+        "id": "code-diff-2",
+        "title": "Split at width",
+        "description": "Before and after side by side when the card is wide, unified when it is narrow"
+      },
+      {
+        "id": "code-diff-3",
+        "title": "Changed files",
+        "description": "Three files under a total count, with only the first one open"
+      }
+    ],
+    "props": [
+      {
+        "name": "diff",
+        "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }",
+        "description": "On FileDiffView. The file and its lines in order."
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "default": "true",
+        "description": "On FileDiffView. Old and new line numbers in the gutter."
+      },
+      {
+        "name": "oldStart",
+        "type": "number",
+        "default": "1",
+        "description": "On FileDiffView. First line number on the old side."
+      },
+      {
+        "name": "newStart",
+        "type": "number",
+        "default": "1",
+        "description": "On FileDiffView. First line number on the new side."
+      },
+      {
+        "name": "split",
+        "type": "boolean",
+        "default": "false",
+        "description": "On FileDiffView. Before and after side by side once the block is wide enough."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "true",
+        "description": "On FileDiffView. Makes the header a button that folds the lines away."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "On FileDiffView. Starting state when uncontrolled."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "On FileDiffView. Controlled state; pair with onOpenChange."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "On FileDiffView. Called when the header is pressed."
+      },
+      {
+        "name": "added",
+        "type": "number",
+        "description": "On DiffStat. Lines added."
+      },
+      {
+        "name": "removed",
+        "type": "number",
+        "description": "On DiffStat. Lines removed."
+      }
+    ]
+  },
+  {
     "name": "coding-agent",
     "title": "Coding Agent",
     "description": "A coding agent session with tasks, approvals and a live diff",
@@ -2054,7 +2915,7 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/agent-thinking",
       "@poteto/button",
-      "@poteto/code-block",
+      "@poteto/code-diff",
       "@poteto/composer",
       "@poteto/drawer",
       "@poteto/empty-state",
@@ -2371,6 +3232,83 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "On CommandItem. Fades the row and skips it during arrow navigation."
+      }
+    ]
+  },
+  {
+    "name": "compact-breakdown",
+    "title": "Compact Breakdown",
+    "description": "A total split into ranked parts that reorder as the data moves",
+    "lead": "One segmented bar and a ranked list share the same colours. When the numbers change, figures roll, segments glide to their new widths and rows swap places on a spring; with reduced motion they simply update.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/compact-breakdown.tsx",
+      "src/components/dashboard/compact-breakdown-data.ts"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/number-ticker",
+      "@poteto/stat-card",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "AffectUI (concept): animated breakdown",
+      "bencho context meter"
+    ],
+    "demos": [
+      {
+        "id": "compact-breakdown-1",
+        "title": "Spend by model",
+        "description": "Switch the period and watch the ranks reshuffle while the figures roll"
+      },
+      {
+        "id": "compact-breakdown-2",
+        "title": "Context window",
+        "description": "What filled the last request, in mono for a quiet side panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: string; label: string; value: number }[]",
+        "description": "The parts. Ranked by value on render; colour follows the id, not the rank."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Breakdown\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "description": "Line under the heading."
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "description": "Controls on the title row, such as a period toggle."
+      },
+      {
+        "name": "format",
+        "type": "MetricFormat",
+        "default": "\"number\"",
+        "description": "How the total and each part are written."
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "description": "The whole, when the parts do not add up to it. Defaults to their sum."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the hues for ink strengths."
       }
     ]
   },
@@ -2969,6 +3907,590 @@ export const catalog: CatalogMeta[] = [
         "name": "...props",
         "type": "React.ComponentProps<\"div\">",
         "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ]
+  },
+  {
+    "name": "cost-waterfall",
+    "title": "Cost Waterfall",
+    "description": "Find where an agent run spent its money, step by step",
+    "lead": "Every LLM call, tool and sub-agent in a run as a waterfall, costliest first, with the running total down the right. Hover a step for its share of the run.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/cost-waterfall.tsx",
+      "src/components/dashboard/cost-waterfall-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/toggle-group",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "affectui (concept): waterfall chart",
+      "LangSmith (concept): run cost breakdown"
+    ],
+    "demos": [
+      {
+        "id": "cost-waterfall-1",
+        "title": "Run cost",
+        "description": "Nine steps of a coding run; hover a bar for its share and the running total"
+      },
+      {
+        "id": "cost-waterfall-2",
+        "title": "Counted in tokens",
+        "description": "Switching to tokens reorders the steps, since sub-agents read a lot cheaply"
+      },
+      {
+        "id": "cost-waterfall-3",
+        "title": "Short run",
+        "description": "Three steps in a narrow card"
+      }
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "{ id: string; label: string; kind: \"llm\" | \"tool\" | \"agent\"; cost: number; tokens: number }[]",
+        "description": "Every step of one run, in any order. The card sorts them costliest first."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Run cost\"",
+        "description": "Card title."
+      },
+      {
+        "name": "defaultMeasure",
+        "type": "\"cost\" | \"tokens\"",
+        "default": "\"cost\"",
+        "description": "Measure picked on first render."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the step hues for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
+    "name": "dashboard-panel",
+    "title": "Dashboard Panel",
+    "description": "The card every dashboard block sits on, with a title row for controls",
+    "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it.",
+    "tier": "dashboard",
+    "category": "Shells",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/dashboard-panel.tsx"
+    ],
+    "dependencies": [],
+    "demos": [
+      {
+        "id": "dashboard-panel-1",
+        "title": "Panel with controls",
+        "description": "A title, a short line under it and a range toggle on the title row"
+      },
+      {
+        "id": "dashboard-panel-2",
+        "title": "Panels in a grid",
+        "description": "Two panels side by side that stack when the grid is narrow"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Heading on the title row. It also labels the section for assistive tech."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "Muted line under the title."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "Controls on the title row, such as a range toggle or a menu."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"section\">",
+        "description": "Spread onto the section."
+      }
+    ]
+  },
+  {
+    "name": "dashboard-shell",
+    "title": "Dashboard Shell",
+    "description": "The app frame every dashboard page sits in, docked or in a sheet",
+    "lead": "A sidebar slot, a header with breadcrumbs and actions, and a page header with room for filters. The sidebar docks on wide frames and moves into a contained sheet on narrow ones.",
+    "tier": "dashboard",
+    "category": "Shells",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/dashboard-shell.tsx",
+      "src/components/dashboard/dashboard-shell-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/breadcrumb",
+      "@poteto/button",
+      "@poteto/sheet"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Dashboard layouts",
+      "Linear (concept): Inset app frame"
+    ],
+    "demos": [
+      {
+        "id": "dashboard-shell-1",
+        "title": "Flat",
+        "description": "The sidebar sits flush beside the content, with a hairline between them"
+      },
+      {
+        "id": "dashboard-shell-2",
+        "title": "Inset",
+        "description": "The content lifts onto a rounded card over the grey stage"
+      },
+      {
+        "id": "dashboard-shell-3",
+        "title": "Icon rail",
+        "description": "The sidebar folds to icons with tooltips; Cmd+B or Ctrl+B over it expands it again"
+      }
+    ],
+    "props": [
+      {
+        "name": "sidebar",
+        "type": "React.ReactNode",
+        "description": "Navigation, docked from a wide frame up and in a left sheet below it."
+      },
+      {
+        "name": "variant",
+        "type": "\"flat\" | \"inset\"",
+        "default": "\"flat\"",
+        "description": "Flush content, or content on a rounded card over the stage."
+      },
+      {
+        "name": "sidebarLabel",
+        "type": "string",
+        "default": "\"Navigation\"",
+        "description": "Accessible name of the narrow-frame navigation sheet."
+      },
+      {
+        "name": "DashboardShellHeader crumbs",
+        "type": "(string | { label: string; href?: string })[]",
+        "description": "Trail to the current page. Middle crumbs hide on narrow frames."
+      },
+      {
+        "name": "DashboardShellHeader actions",
+        "type": "React.ReactNode",
+        "description": "Controls at the right end of the header."
+      },
+      {
+        "name": "DashboardPageHeader title",
+        "type": "React.ReactNode",
+        "description": "The page title."
+      },
+      {
+        "name": "DashboardPageHeader description",
+        "type": "React.ReactNode",
+        "description": "One line under the title."
+      },
+      {
+        "name": "DashboardPageHeader toolbar",
+        "type": "React.ReactNode",
+        "description": "Filters beside the title: search, a range toggle or a date range picker."
+      },
+      {
+        "name": "DashboardPageHeader actions",
+        "type": "React.ReactNode",
+        "description": "Primary actions after the toolbar."
+      },
+      {
+        "name": "useDashboardRoot()",
+        "type": "() => HTMLDivElement | null",
+        "description": "The shell root. Pass it as container to a sheet so it opens inside the frame."
+      }
+    ]
+  },
+  {
+    "name": "dashboard-sidebar",
+    "title": "Dashboard Sidebar",
+    "description": "Workspace switcher, nav, pinned agents and credits in one rail",
+    "lead": "The navigation for the shell's sidebar slot. It switches workspaces, pauses pinned agents, shows credits used, and folds to an icon rail with Cmd+B or Ctrl+B.",
+    "tier": "dashboard",
+    "category": "Shells",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/dashboard-sidebar.tsx",
+      "src/components/dashboard/dashboard-sidebar-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/kbd",
+      "@poteto/switch",
+      "@poteto/tooltip",
+      "@poteto/dashboard-shell"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Dashboard sidebar",
+      "Vercel (concept): Team switcher"
+    ],
+    "demos": [
+      {
+        "id": "dashboard-sidebar-1",
+        "title": "Full sidebar",
+        "description": "Switch workspace, pick a section and pause an agent from its switch"
+      },
+      {
+        "id": "dashboard-sidebar-2",
+        "title": "Collapsed rail",
+        "description": "Icons with tooltips, status dots on agents and a ring for credits"
+      },
+      {
+        "id": "dashboard-sidebar-3",
+        "title": "Phone sheet",
+        "description": "At phone width the menu button opens the sidebar in a sheet that closes on pick"
+      }
+    ],
+    "props": [
+      {
+        "name": "workspaces",
+        "type": "{ id: string; name: string; plan?: string; avatar?: string }[]",
+        "description": "Workspaces in the switcher at the top."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "description": "The current workspace when controlled; pair with onWorkspaceChange. defaultWorkspaceId sets it uncontrolled."
+      },
+      {
+        "name": "sections",
+        "type": "{ id: string; label?: string; items: { id; label; icon; count?; href? }[] }[]",
+        "description": "Nav groups. An item with href renders a link, otherwise a button."
+      },
+      {
+        "name": "active",
+        "type": "string",
+        "description": "Id of the current item, marked with aria-current. Control it when the sidebar sits in a shell, so the docked and sheet copies agree."
+      },
+      {
+        "name": "defaultActive",
+        "type": "string",
+        "default": "first item",
+        "description": "The current item when uncontrolled."
+      },
+      {
+        "name": "onActiveChange",
+        "type": "(id: string) => void",
+        "description": "Called when an item is picked."
+      },
+      {
+        "name": "agents",
+        "type": "{ id: string; name: string; status: \"running\" | \"idle\" | \"error\"; paused?: boolean }[]",
+        "description": "Pinned agents, each with a status dot and a run switch."
+      },
+      {
+        "name": "onAgentPausedChange",
+        "type": "(id: string, paused: boolean) => void",
+        "description": "Called when an agent's switch flips."
+      },
+      {
+        "name": "usage",
+        "type": "{ used: number; total: number; label?: string; note?: string }",
+        "description": "Credits for the footer card and its ring."
+      },
+      {
+        "name": "onUpgrade",
+        "type": "() => void",
+        "description": "Called by the Upgrade button."
+      },
+      {
+        "name": "user",
+        "type": "{ name: string; email: string; avatar?: string }",
+        "description": "The signed in person, shown in the bottom row."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "description": "Icon rail when true; pair with onCollapsedChange. defaultCollapsed sets it uncontrolled."
+      },
+      {
+        "name": "onCollapsedChange",
+        "type": "(collapsed: boolean) => void",
+        "description": "Called by the fold button and by Cmd+B or Ctrl+B while focus or the pointer is inside."
+      }
+    ]
+  },
+  {
+    "name": "data-table",
+    "title": "Data Table",
+    "description": "Sort, search, select and page through runs without a table library",
+    "lead": "A full table for dashboards built on the base table. Typed columns drive sorting, search, a column menu, row selection with bulk actions, pagination and a density toggle, and it scrolls sideways inside its own box.",
+    "tier": "dashboard",
+    "category": "Tables and lists",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/data-table.tsx",
+      "src/components/dashboard/data-table-controls.tsx",
+      "src/components/dashboard/data-table-data.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/dropdown-menu",
+      "@poteto/empty",
+      "@poteto/input-group",
+      "@poteto/select",
+      "@poteto/skeleton",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Data tables",
+      "TanStack Table (concept): column definitions"
+    ],
+    "demos": [
+      {
+        "id": "data-table-1",
+        "title": "Agent runs table",
+        "description": "Sort any numeric column, search across fields and hide columns you do not need"
+      },
+      {
+        "id": "data-table-2",
+        "title": "Bulk actions",
+        "description": "Select rows or a whole page, then retry or delete them from the selection bar"
+      },
+      {
+        "id": "data-table-3",
+        "title": "Loading and empty",
+        "description": "Skeleton rows while data loads and a calm empty state before the first run"
+      },
+      {
+        "id": "data-table-4",
+        "title": "Compact density",
+        "description": "Shorter rows and smaller type with 25 rows per page"
+      }
+    ],
+    "props": [
+      {
+        "name": "columns",
+        "type": "DataTableColumn<T>[]",
+        "description": "Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column."
+      },
+      {
+        "name": "data",
+        "type": "T[]",
+        "description": "Rows to show. Search, sort and paging run on this array."
+      },
+      {
+        "name": "getRowId",
+        "type": "(row: T) => string",
+        "description": "Stable key for each row, also used for selection."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Accessible name for the table."
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds row checkboxes, a header checkbox and the selection bar."
+      },
+      {
+        "name": "bulkActions",
+        "type": "(selected: T[], clear: () => void) => React.ReactNode",
+        "description": "Buttons shown in the selection bar."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows skeleton rows and marks the table busy."
+      },
+      {
+        "name": "defaultSort",
+        "type": "{ id: string; desc: boolean } | null",
+        "default": "null",
+        "description": "Column sorted on first render."
+      },
+      {
+        "name": "density",
+        "type": "\"comfortable\" | \"compact\"",
+        "description": "Controlled row density. Pair with onDensityChange."
+      },
+      {
+        "name": "defaultDensity",
+        "type": "\"comfortable\" | \"compact\"",
+        "default": "\"comfortable\"",
+        "description": "Row density on first render."
+      },
+      {
+        "name": "defaultPageSize",
+        "type": "number",
+        "default": "10",
+        "description": "Rows per page on first render."
+      },
+      {
+        "name": "pageSizes",
+        "type": "number[]",
+        "default": "[10, 25, 50]",
+        "description": "Choices in the rows per page menu."
+      },
+      {
+        "name": "searchable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the global search field."
+      },
+      {
+        "name": "toolbar",
+        "type": "React.ReactNode",
+        "description": "Extra controls placed on the toolbar."
+      },
+      {
+        "name": "empty",
+        "type": "{ title: string; description?: string }",
+        "description": "Copy for the empty state when there is no data."
+      },
+      {
+        "name": "minWidth",
+        "type": "number",
+        "default": "640",
+        "description": "Width below which the table scrolls sideways inside its box."
+      }
+    ]
+  },
+  {
+    "name": "date-range-picker",
+    "title": "Date Range Picker",
+    "description": "Pick a reporting window from presets or two months of days",
+    "lead": "A trigger that shows the range and opens presets beside two months, one on phones. Turn on the comparison and the previous period of the same length appears under the trigger.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/date-range-picker.tsx",
+      "src/hooks/use-mobile.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "react-day-picker"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/calendar",
+      "@poteto/popover",
+      "@poteto/switch"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Date range picker",
+      "Stripe Dashboard (concept): Date filter"
+    ],
+    "demos": [
+      {
+        "id": "date-range-picker-1",
+        "title": "Presets",
+        "description": "Today, the last 7 or 30 days, this month or last quarter in one click"
+      },
+      {
+        "id": "date-range-picker-2",
+        "title": "Compare periods",
+        "description": "The previous period of the same length shows under the trigger"
+      },
+      {
+        "id": "date-range-picker-3",
+        "title": "Single month",
+        "description": "One month, no presets, and the day count beside Apply"
+      },
+      {
+        "id": "date-range-picker-4",
+        "title": "Disabled",
+        "description": "A locked range that still reads clearly"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "{ from: Date; to: Date; compare?: boolean } | null",
+        "description": "The applied range when controlled; pair with onValueChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "{ from: Date; to: Date; compare?: boolean }",
+        "description": "The applied range on first render when uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value) => void",
+        "description": "Called on Apply with the range and whether the comparison is on."
+      },
+      {
+        "name": "today",
+        "type": "Date",
+        "default": "the viewer's clock",
+        "description": "The day presets count back from and the last day that can be picked. Read in UTC."
+      },
+      {
+        "name": "presets",
+        "type": "{ id: string; label: string; range: (today: Date) => { from: Date; to: Date } }[] | false",
+        "default": "DATE_RANGE_PRESETS",
+        "description": "Shortcuts on the left, or false to hide them."
+      },
+      {
+        "name": "showCompare",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the Compare to previous period switch."
+      },
+      {
+        "name": "numberOfMonths",
+        "type": "number",
+        "default": "2, or 1 on phones",
+        "description": "Months side by side in the popover."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Pick a date range\"",
+        "description": "Trigger text before a range is applied."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades the trigger and blocks opening."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"start\"",
+        "description": "Popover alignment against the trigger."
       }
     ]
   },
@@ -3693,6 +5215,79 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "filter-bar",
+    "title": "Filter Bar",
+    "description": "Narrow a dashboard by status, agent and model with searchable facets",
+    "lead": "Faceted filters for any list or table. Each facet opens a searchable checkbox list with counts, and active filters line up as chips you can remove one by one or all at once.",
+    "tier": "dashboard",
+    "category": "Tables and lists",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/filter-bar.tsx",
+      "src/components/dashboard/filter-bar-facet.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/input-group",
+      "@poteto/popover",
+      "@poteto/data-table"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Filters",
+      "Linear (concept): filter chips"
+    ],
+    "demos": [
+      {
+        "id": "filter-bar-1",
+        "title": "Run facets",
+        "description": "Status, agent and model facets with counts and a search inside each menu"
+      },
+      {
+        "id": "filter-bar-2",
+        "title": "Paired with a table",
+        "description": "Facets narrow the data table below and the counts stay in view"
+      },
+      {
+        "id": "filter-bar-3",
+        "title": "Saved view",
+        "description": "A view opened with filters applied, a long selection folded into one chip"
+      }
+    ],
+    "props": [
+      {
+        "name": "facets",
+        "type": "FilterFacet[]",
+        "description": "Each facet has an id, label, optional icon and options with value, label and count."
+      },
+      {
+        "name": "value",
+        "type": "{ query: string; facets: Record<string, string[]> }",
+        "description": "The search text and the picked values per facet."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: FilterValue) => void",
+        "description": "Called with the next value on every change."
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "default": "\"Search\"",
+        "description": "Placeholder and accessible name of the search field."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Trailing controls on the same row, such as a save button."
+      }
+    ]
+  },
+  {
     "name": "generation-card",
     "title": "Generation card",
     "description": "An image that forms in front of you, coarse shapes first",
@@ -4073,6 +5668,80 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "200",
         "description": "Milliseconds of hover before the card opens. Focus opens it at once."
+      }
+    ]
+  },
+  {
+    "name": "inline-diff",
+    "title": "Inline Diff",
+    "description": "Review an AI rewrite word by word and keep only what you like",
+    "lead": "Removed words are struck through and added words are highlighted, right in the paragraph. Accept or reject each change with a press or the Y and N keys, then undo any step.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/inline-diff.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd"
+    ],
+    "inspiration": [
+      "Google Docs suggestion mode",
+      "Cursor inline edits"
+    ],
+    "demos": [
+      {
+        "id": "inline-diff-1",
+        "title": "Review a rewrite",
+        "description": "Tab through each change and press Y or N; the resulting text updates below"
+      },
+      {
+        "id": "inline-diff-2",
+        "title": "Tone pass",
+        "description": "A friendlier email reply with additions, removals and replacements to settle"
+      },
+      {
+        "id": "inline-diff-3",
+        "title": "Narrow column",
+        "description": "The same review in a side panel width, with shortcut hints tucked away"
+      }
+    ],
+    "props": [
+      {
+        "name": "original",
+        "type": "string",
+        "description": "The text before the edit."
+      },
+      {
+        "name": "revised",
+        "type": "string",
+        "description": "The text the assistant suggests. Diffed against original word by word."
+      },
+      {
+        "name": "onChange",
+        "type": "(text: string) => void",
+        "description": "Called with the resulting text after every accept, reject or undo. Pending changes keep the original words."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Suggested edits\"",
+        "description": "Heading above the paragraph."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "diffWords",
+        "type": "(before: string, after: string) => InlineDiffSegment[]",
+        "description": "The exported diff function, for building your own view."
       }
     ]
   },
@@ -4521,6 +6190,77 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "latency-range",
+    "title": "Latency Range",
+    "description": "Read p50 to p95 latency by hour and catch the hours that miss target",
+    "lead": "Floating bars span p50 to p95 for every hour, with a p99 dot above each. Hours whose p95 crosses the target turn destructive, and the latest hour is outlined.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/latency-range.tsx",
+      "src/components/dashboard/latency-range-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "affectui (concept): range bars",
+      "Datadog (concept): latency percentiles"
+    ],
+    "demos": [
+      {
+        "id": "latency-range-1",
+        "title": "Last 24 hours",
+        "description": "The afternoon peak crosses a 1.2 s target; hover an hour for its percentiles"
+      },
+      {
+        "id": "latency-range-2",
+        "title": "Narrow card",
+        "description": "Twelve hours in a side panel width"
+      },
+      {
+        "id": "latency-range-3",
+        "title": "Target met",
+        "description": "With a looser target every bar stays blue"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ label: string; p50: number; p95: number; p99?: number }[]",
+        "description": "One entry per hour in milliseconds, oldest first. The last is the latest hour."
+      },
+      {
+        "name": "target",
+        "type": "number",
+        "description": "The p95 target in milliseconds, drawn as a dashed line."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Latency\"",
+        "description": "Card title."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the bar hue for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
     "name": "link-preview",
     "title": "Link Preview",
     "description": "Turns a link in an answer into a card worth pressing",
@@ -4868,6 +6608,183 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "metering-chart",
+    "title": "Metering Chart",
+    "description": "Daily usage for the month, with today still counting live",
+    "lead": "A bar for every day of the month, today drawn striped and pulsing while it is still counting. The header keeps a running total, the daily average and today's figure, and hovering a bar shows its day.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/metering-chart.tsx",
+      "src/components/dashboard/metering-chart-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/chart",
+      "@poteto/number-ticker",
+      "@poteto/stat-card"
+    ],
+    "inspiration": [
+      "AffectUI (concept): metering chart",
+      "Stripe usage based billing (concept)"
+    ],
+    "demos": [
+      {
+        "id": "metering-chart-1",
+        "title": "Live this month",
+        "description": "Today's striped bar grows every two seconds and the totals roll with it"
+      },
+      {
+        "id": "metering-chart-2",
+        "title": "Closed month",
+        "description": "A finished month with no live bar or badge, in dollars"
+      },
+      {
+        "id": "metering-chart-3",
+        "title": "Narrow column",
+        "description": "Bars thin out and the axis skips labels to fit a side panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ label: string; value: number | null }[]",
+        "description": "One entry per day of the month. Null marks days still to come."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Metered usage\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "description": "Line under the heading."
+      },
+      {
+        "name": "format",
+        "type": "MetricFormat",
+        "default": "\"compact\"",
+        "description": "How the totals, axis and tooltip are written."
+      },
+      {
+        "name": "today",
+        "type": "number",
+        "description": "Index of today's bar. Defaults to the last day with a value."
+      },
+      {
+        "name": "live",
+        "type": "boolean",
+        "default": "true",
+        "description": "Stripe and pulse today's bar, show Today and the Live badge. Off for a closed month. Reduced motion keeps the stripes, drops the pulse."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "\"Usage\"",
+        "description": "Name of the measure in the tooltip and the chart label."
+      }
+    ]
+  },
+  {
+    "name": "metric-tabs",
+    "title": "Metric Tabs",
+    "description": "A row of KPIs that doubles as tabs for one shared chart",
+    "lead": "Each tab carries a figure and its change; pick one with a click or the arrow keys and the chart below redraws for it. Switch between area and bars, and lay the previous period over it as a dashed line.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/metric-tabs.tsx",
+      "src/components/dashboard/metric-tabs-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/tabs",
+      "@poteto/toggle",
+      "@poteto/toggle-group",
+      "@poteto/number-ticker",
+      "@poteto/stat-card"
+    ],
+    "inspiration": [
+      "AffectUI (concept): tabbed KPI chart",
+      "Vercel Web Analytics (concept): metric tabs"
+    ],
+    "demos": [
+      {
+        "id": "metric-tabs-1",
+        "title": "Traffic overview",
+        "description": "Click a tab or use the arrow keys to move the chart between four metrics"
+      },
+      {
+        "id": "metric-tabs-2",
+        "title": "Bars with comparison",
+        "description": "Spend as bars with the previous fortnight dashed behind it"
+      },
+      {
+        "id": "metric-tabs-3",
+        "title": "Narrow column",
+        "description": "Tabs scroll sideways in a side panel while the chart keeps its width"
+      }
+    ],
+    "props": [
+      {
+        "name": "metrics",
+        "type": "MetricTab[]",
+        "description": "One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Overview\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "description": "Line under the heading, such as the date range."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Selected metric id, when controlled."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "Metric selected on first render. Defaults to the first."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(id: string) => void",
+        "description": "Called when another tab is picked."
+      },
+      {
+        "name": "defaultChart",
+        "type": "\"area\" | \"bar\"",
+        "default": "\"area\"",
+        "description": "Chart type on first render."
+      },
+      {
+        "name": "defaultCompare",
+        "type": "boolean",
+        "default": "false",
+        "description": "Show the previous period dashed on first render. The toggle appears only when points carry previous values."
+      }
+    ]
+  },
+  {
     "name": "model-picker",
     "title": "Model picker",
     "description": "Chooses which model answers next, and how hard it thinks",
@@ -4964,6 +6881,167 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "model-router",
+    "title": "Model Router",
+    "description": "Split traffic across models and see the price and quality it buys",
+    "lead": "A segmented bar and a list show each model's share of traffic. Pick Cost, Balanced or Quality to fold the split over, or drag a slider and the others give way so it stays at 100%.",
+    "tier": "ai",
+    "category": "Observability",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/model-router.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/slider",
+      "@poteto/toggle-group",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "LLM gateway routing consoles",
+      "bencho:stacked-bars"
+    ],
+    "demos": [
+      {
+        "id": "model-router-1",
+        "title": "Three model presets",
+        "description": "Switch between Cost, Balanced and Quality; the bar folds and both figures roll"
+      },
+      {
+        "id": "model-router-2",
+        "title": "Controlled split",
+        "description": "Four models including a free local one, with the split mirrored below as data"
+      },
+      {
+        "id": "model-router-3",
+        "title": "Manual only",
+        "description": "A primary and a fallback with no presets, in a narrow column"
+      }
+    ],
+    "props": [
+      {
+        "name": "models",
+        "type": "{ id: string; name: string; price: number; quality: number; color?: string }[]",
+        "description": "Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."
+      },
+      {
+        "name": "presets",
+        "type": "{ id: string; label: string; split: Record<string, number> }[]",
+        "default": "[]",
+        "description": "Named splits shown as a toggle group. The active one highlights while the split matches it."
+      },
+      {
+        "name": "split",
+        "type": "Record<string, number>",
+        "description": "Controlled shares in percent, summing to 100."
+      },
+      {
+        "name": "defaultSplit",
+        "type": "Record<string, number>",
+        "default": "first preset, or even",
+        "description": "Starting shares when uncontrolled."
+      },
+      {
+        "name": "onSplitChange",
+        "type": "(split: Record<string, number>) => void",
+        "description": "Called on preset or slider change, always summing to 100."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ]
+  },
+  {
+    "name": "model-usage",
+    "title": "Model Usage",
+    "description": "Compare providers and models by tokens, cost or requests",
+    "lead": "One stacked bar per provider, its models stepping down in strength, with a share list underneath. Switch the measure and the bars, figure and percentages all follow.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/model-usage.tsx",
+      "src/components/dashboard/model-usage-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/toggle-group",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "affectui (concept): usage by model",
+      "OpenRouter (concept): model rankings"
+    ],
+    "demos": [
+      {
+        "id": "model-usage-1",
+        "title": "By provider",
+        "description": "Each provider stacks its models; hover a bar to dim the others and read every model"
+      },
+      {
+        "id": "model-usage-2",
+        "title": "Spend",
+        "description": "The same data by cost, where the order changes because Opus is expensive"
+      },
+      {
+        "id": "model-usage-3",
+        "title": "By model",
+        "description": "One bar per model, with the smallest folded into Other"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ provider: string; model: string; tokens: number; cost: number; requests: number }[]",
+        "description": "One row per model."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Model usage\"",
+        "description": "Card title."
+      },
+      {
+        "name": "defaultMeasure",
+        "type": "\"tokens\" | \"cost\" | \"requests\"",
+        "default": "\"tokens\"",
+        "description": "Measure picked on first render."
+      },
+      {
+        "name": "groupBy",
+        "type": "\"provider\" | \"model\"",
+        "default": "\"provider\"",
+        "description": "One bar per provider stacked by model, or one bar per model."
+      },
+      {
+        "name": "maxBars",
+        "type": "number",
+        "default": "5",
+        "description": "Bars past this count fold into Other, so each keeps its own hue."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the chart hues for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
     "name": "motion",
     "title": "Motion",
     "description": "Six curves, six durations, two springs and one press",
@@ -5023,6 +7101,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/agent-plan",
+      "@poteto/agent-roster",
       "@poteto/agent-thinking",
       "@poteto/avatar",
       "@poteto/badge",
@@ -5449,6 +7528,101 @@ export const catalog: CatalogMeta[] = [
         "name": "aria-disabled",
         "type": "boolean",
         "description": "On PaginationLink, PaginationPrevious or PaginationNext. Fades the link to half and stops clicks."
+      }
+    ]
+  },
+  {
+    "name": "permission-request",
+    "title": "Permission Request",
+    "description": "Let an agent ask for access and keep a record you can revoke",
+    "lead": "The agent says who it is, what it wants, why, and the exact scope. Allow once, for an hour or always, or deny, and the card folds into a one line record with Revoke.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/permission-request.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "OAuth consent screens",
+      "macOS privacy prompts"
+    ],
+    "demos": [
+      {
+        "id": "permission-request-1",
+        "title": "Calendar access",
+        "description": "Pick an option and the card folds into a record; Revoke brings the request back"
+      },
+      {
+        "id": "permission-request-2",
+        "title": "Decision records",
+        "description": "Three settled requests as one line records: allowed for an hour, always, and denied"
+      },
+      {
+        "id": "permission-request-3",
+        "title": "Narrow panel",
+        "description": "A database request in a side panel, with the actions in a two by two grid"
+      }
+    ],
+    "props": [
+      {
+        "name": "agent",
+        "type": "string",
+        "description": "Who is asking."
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "description": "What it wants to do, as a verb phrase such as Read your calendar."
+      },
+      {
+        "name": "reason",
+        "type": "ReactNode",
+        "description": "Why it needs the access."
+      },
+      {
+        "name": "scope",
+        "type": "string[]",
+        "description": "The exact grants, shown as chips."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "<BotIcon />",
+        "description": "Agent or resource icon."
+      },
+      {
+        "name": "decision",
+        "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null",
+        "description": "Controlled decision. Use defaultDecision for uncontrolled."
+      },
+      {
+        "name": "defaultDecision",
+        "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null",
+        "default": "null",
+        "description": "Starting decision. Set it to start folded as a record."
+      },
+      {
+        "name": "onDecide",
+        "type": "(decision: PermissionDecision) => void",
+        "description": "Called when an action is pressed."
+      },
+      {
+        "name": "onRevoke",
+        "type": "() => void",
+        "description": "Called by Revoke or Ask again. The request opens again."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
       }
     ]
   },
@@ -6011,6 +8185,74 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "review-queue",
+    "title": "Review Queue",
+    "description": "Clear agent approvals one at a time without leaving the keyboard",
+    "lead": "Agent actions sorted by risk and reviewed one by one, with a diff or message preview and single keys to approve, edit, reject or skip. Undo the last decision, watch the count go down and land on a cleared state.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/review-queue.tsx",
+      "src/components/dashboard/review-queue-preview.tsx",
+      "src/components/dashboard/review-queue-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/kbd",
+      "@poteto/textarea"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Approval inbox",
+      "Superhuman (concept): Keyboard triage"
+    ],
+    "demos": [
+      {
+        "id": "review-queue-1",
+        "title": "Five approvals",
+        "description": "Focus the queue, then press A, E, R or S to decide and U to undo"
+      },
+      {
+        "id": "review-queue-2",
+        "title": "Narrow queue",
+        "description": "Three lower risk items at chat column width, down to the cleared state"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ReviewItem[]",
+        "description": "Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Review queue\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "onDecision",
+        "type": "(item: ReviewItem, decision: ReviewDecision, edit?: string) => void",
+        "description": "Called on approve, edit, reject or skip. An edit passes the new text."
+      },
+      {
+        "name": "onUndo",
+        "type": "(item: ReviewItem) => void",
+        "description": "Called when the last decision is undone."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\">",
+        "description": "Spread onto the panel, which takes focus for the single key shortcuts."
+      }
+    ]
+  },
+  {
     "name": "run-activity",
     "title": "Run activity",
     "description": "Everything an agent did on the way to its answer, in one fold",
@@ -6075,6 +8317,78 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "status === \"running\"",
         "description": "Initial state. Uncontrolled, it opens while running and folds when the run ends."
+      }
+    ]
+  },
+  {
+    "name": "running-now",
+    "title": "Running Now",
+    "description": "Keep background agent tasks one glance away in the header",
+    "lead": "A header pill that counts background tasks with a spinner and opens a list with progress, elapsed time and Pause, Resume and Cancel. The pill springs between idle, running and done.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/running-now.tsx",
+      "src/components/dashboard/running-now-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/popover",
+      "@poteto/progress",
+      "@poteto/spinner"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Background jobs",
+      "macOS (concept): Download progress in the toolbar"
+    ],
+    "demos": [
+      {
+        "id": "running-now-1",
+        "title": "In a header",
+        "description": "Tasks tick up and finish, the pill morphs to done, and the list pauses or cancels"
+      },
+      {
+        "id": "running-now-2",
+        "title": "Three states",
+        "description": "Idle, running and done side by side, each opening its own list"
+      }
+    ],
+    "props": [
+      {
+        "name": "tasks",
+        "type": "BackgroundTask[]",
+        "description": "Tasks with a title, status, elapsed seconds and optional progress from 0 to 1."
+      },
+      {
+        "name": "onPause",
+        "type": "(id: string) => void",
+        "description": "Called by a running task's Pause button."
+      },
+      {
+        "name": "onResume",
+        "type": "(id: string) => void",
+        "description": "Called by a paused task's Resume button."
+      },
+      {
+        "name": "onCancel",
+        "type": "(id: string) => void",
+        "description": "Called by an unfinished task's Cancel button."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"end\"",
+        "description": "Which edge of the pill the list lines up with."
+      },
+      {
+        "name": "...props",
+        "type": "ButtonProps",
+        "description": "Spread onto the pill."
       }
     ]
   },
@@ -6810,6 +9124,110 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "stat-card",
+    "title": "Stat Card",
+    "description": "One headline figure that rolls, with a delta that knows good from bad",
+    "lead": "A label, a figure that rolls to its new value and the change against the previous period, coloured by whether lower is better. Add a sparkline, show a skeleton while loading, and let the grid fold from four columns to one.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/stat-card.tsx",
+      "src/components/dashboard/stat-card-sparkline.tsx",
+      "src/components/dashboard/stat-card-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/number-ticker",
+      "@poteto/skeleton"
+    ],
+    "inspiration": [
+      "AffectUI (concept): KPI cards",
+      "Poteto usage dashboard KPI row"
+    ],
+    "demos": [
+      {
+        "id": "stat-card-1",
+        "title": "KPI row",
+        "description": "Tokens, spend, requests and latency; spend and latency count a drop as good news"
+      },
+      {
+        "id": "stat-card-2",
+        "title": "With sparklines",
+        "description": "Two weeks of trend under each figure"
+      },
+      {
+        "id": "stat-card-3",
+        "title": "Loading state",
+        "description": "Skeletons hold the shape, then the figures roll in on finish"
+      },
+      {
+        "id": "stat-card-4",
+        "title": "Every format",
+        "description": "Percent, score, a duration that switches to seconds, a flat delta and a status badge"
+      }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What the figure measures."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "description": "The figure. Fractions for percent, milliseconds for duration."
+      },
+      {
+        "name": "format",
+        "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"score\"",
+        "default": "\"number\"",
+        "description": "How the figure is written. Duration switches from ms to seconds at one second."
+      },
+      {
+        "name": "delta",
+        "type": "number",
+        "description": "Change against the previous period as a fraction. Omit to hide the row."
+      },
+      {
+        "name": "lowerIsBetter",
+        "type": "boolean",
+        "default": "false",
+        "description": "Colour a drop green and a rise red, for spend, latency and errors."
+      },
+      {
+        "name": "deltaLabel",
+        "type": "string",
+        "default": "\"vs previous\"",
+        "description": "Words after the change, hidden when the card is narrow."
+      },
+      {
+        "name": "series",
+        "type": "number[]",
+        "description": "Values drawn as a sparkline under the figure."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the figure, delta and sparkline for skeletons in the same shape."
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "description": "An icon or badge on the label row."
+      },
+      {
+        "name": "StatGrid",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Wraps cards in four, two or one columns by its own width."
+      }
+    ]
+  },
+  {
     "name": "stock-card",
     "title": "Stock Card",
     "description": "A quote with its price, trend and key stats, plus a compare view",
@@ -7304,6 +9722,89 @@ export const catalog: CatalogMeta[] = [
         "name": "defaultValue",
         "type": "any",
         "description": "On Tabs. The tab selected on first render."
+      }
+    ]
+  },
+  {
+    "name": "task-board",
+    "title": "Task Board",
+    "description": "Move agent work from backlog to done by drag or keyboard",
+    "lead": "Kanban columns for tasks your agents pick up. Drag cards between columns, or press Space and use the arrow keys, add tasks inline, filter by label and switch to compact cards when space is tight.",
+    "tier": "dashboard",
+    "category": "Tables and lists",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/task-board.tsx",
+      "src/components/dashboard/task-board-column.tsx",
+      "src/components/dashboard/task-board-card.tsx",
+      "src/components/dashboard/task-board-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/switch",
+      "@poteto/toggle"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Task board",
+      "Linear (concept): board view"
+    ],
+    "demos": [
+      {
+        "id": "task-board-1",
+        "title": "Agent task board",
+        "description": "Backlog, Running, Review and Done with agents, labels and pull request links"
+      },
+      {
+        "id": "task-board-2",
+        "title": "Compact side panel",
+        "description": "Compact cards in a narrow panel where the columns scroll sideways"
+      },
+      {
+        "id": "task-board-3",
+        "title": "Custom columns",
+        "description": "Your own column set, almost empty, ready for quick add"
+      }
+    ],
+    "props": [
+      {
+        "name": "columns",
+        "type": "{ id: string; title: string }[]",
+        "default": "Backlog, Running, Review, Done",
+        "description": "Columns in order."
+      },
+      {
+        "name": "tasks",
+        "type": "BoardTask[]",
+        "description": "Controlled tasks. Order in the array is order in each column."
+      },
+      {
+        "name": "defaultTasks",
+        "type": "BoardTask[]",
+        "default": "[]",
+        "description": "Tasks on first render when uncontrolled."
+      },
+      {
+        "name": "onTasksChange",
+        "type": "(tasks: BoardTask[]) => void",
+        "description": "Called after every move or quick add."
+      },
+      {
+        "name": "defaultCompact",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with compact cards."
+      },
+      {
+        "name": "newTaskAgent",
+        "type": "string",
+        "default": "\"you\"",
+        "description": "Agent assigned to tasks made with quick add."
       }
     ]
   },
@@ -7940,6 +10441,89 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "token-budget",
+    "title": "Token Budget",
+    "description": "Spot the runs and days that broke their token or spend limit",
+    "lead": "Bars for each run or day under a dashed limit line. Anything above the line is hatched in the destructive tint, and the header counts how many went over.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/token-budget.tsx",
+      "src/components/dashboard/token-budget-data.ts"
+    ],
+    "dependencies": [
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "affectui (concept): budget bars",
+      "bencho (concept): budget donut"
+    ],
+    "demos": [
+      {
+        "id": "token-budget-1",
+        "title": "Tokens per run",
+        "description": "Four runs cross the limit; hover one to see how far over it went"
+      },
+      {
+        "id": "token-budget-2",
+        "title": "Daily spend cap",
+        "description": "Days against a dollar cap at a narrow width"
+      },
+      {
+        "id": "token-budget-3",
+        "title": "All within budget",
+        "description": "With a higher limit nothing is hatched and the header says so"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ label: string; value: number }[]",
+        "description": "One bar per run or day."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "description": "The budget line. The part of a bar above it is drawn as overage."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Token budget\"",
+        "description": "Card title."
+      },
+      {
+        "name": "noun",
+        "type": "[string, string]",
+        "default": "[\"run\", \"runs\"]",
+        "description": "What one bar is, singular and plural, for the header and summary."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "default": "{ notation: \"compact\" }",
+        "description": "Number format for the limit, tooltip and summary, always en-US."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the bar hue for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
     "name": "tool-approval",
     "title": "Tool approval",
     "description": "Ask before an agent does something it cannot take back",
@@ -8290,6 +10874,283 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "trace-waterfall",
+    "title": "Trace Waterfall",
+    "description": "Find the slow or failing step in an agent run at a glance",
+    "lead": "One agent run as nested LLM, tool and sub-agent spans on a shared time axis, with cost per span and the slowest step marked. Fold any branch and select a span to read its input, output and error.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/trace-waterfall.tsx",
+      "src/components/dashboard/trace-waterfall-detail.tsx",
+      "src/components/dashboard/trace-waterfall-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/run-activity",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "AffectUI (concept): Trace view",
+      "Langfuse (concept): Trace timeline"
+    ],
+    "demos": [
+      {
+        "id": "trace-waterfall-1",
+        "title": "Full run",
+        "description": "Nested spans with the detail panel beside them; use arrow keys to move and fold"
+      },
+      {
+        "id": "trace-waterfall-2",
+        "title": "Narrow and folded",
+        "description": "The sub-agent folded, the failed tool call selected and details below the waterfall"
+      }
+    ],
+    "props": [
+      {
+        "name": "root",
+        "type": "TraceSpan",
+        "description": "The run as a span tree. Each span has a kind, start and duration in seconds, and optional cost, tokens, input, output, error and children."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Trace\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "Id of the span shown in the detail panel first. Defaults to the slowest step."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Ids of spans folded on first render."
+      },
+      {
+        "name": "onSelect",
+        "type": "(span: TraceSpan) => void",
+        "description": "Called when a span is selected by click, Enter or Space."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\">",
+        "description": "Spread onto the panel."
+      }
+    ]
+  },
+  {
+    "name": "tree-view",
+    "title": "Tree View",
+    "description": "Files, agents and sources in a tree you can drive from the keyboard",
+    "lead": "A WAI-ARIA tree with arrow key navigation, type-ahead and single or multiple selection. Branches fold with a spring, guides trace each open level and lazy branches show a spinner while their children load.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/spinner"
+    ],
+    "inspiration": [
+      "WAI-ARIA APG (concept): Tree view pattern",
+      "VS Code (concept): explorer tree"
+    ],
+    "demos": [
+      {
+        "id": "tree-view-1",
+        "title": "File tree",
+        "description": "Folders and files with git badges, opened to the file being edited"
+      },
+      {
+        "id": "tree-view-2",
+        "title": "Agent hierarchy",
+        "description": "An orchestrator, its sub-agents and their tool calls with status badges"
+      },
+      {
+        "id": "tree-view-3",
+        "title": "Multiple selection",
+        "description": "Pick knowledge sources with Space or a click, one source is disabled"
+      },
+      {
+        "id": "tree-view-4",
+        "title": "Lazy loading",
+        "description": "Branches fetch their children on first expand and show a spinner meanwhile"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "TreeViewItem[]",
+        "description": "Nodes with id, label, icon, badge, children, hasChildren, loading and disabled."
+      },
+      {
+        "name": "selectionMode",
+        "type": "\"single\" | \"multiple\" | \"none\"",
+        "default": "\"single\"",
+        "description": "Multiple adds check marks and Shift plus arrow range picking."
+      },
+      {
+        "name": "expanded",
+        "type": "string[]",
+        "description": "Controlled open branch ids. Pair with onExpandedChange."
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Open branch ids on first render."
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "(expanded: string[], item: TreeViewItem) => void",
+        "description": "Called with the next open ids and the item that changed. Load lazy children here."
+      },
+      {
+        "name": "selected",
+        "type": "string[]",
+        "description": "Controlled selected ids. Pair with onSelectedChange."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Selected ids on first render."
+      },
+      {
+        "name": "onSelectedChange",
+        "type": "(selected: string[]) => void",
+        "description": "Called with the next selected ids."
+      },
+      {
+        "name": "guides",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws a line down each open branch."
+      }
+    ]
+  },
+  {
+    "name": "trend-chart",
+    "title": "Trend Chart",
+    "description": "One metric over time as line, area, bars or a sparkline",
+    "lead": "A chart card for a single series. Switch how it is drawn, overlay the previous period as a dashed ghost, and hover any point to see both values and the change.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/trend-chart.tsx",
+      "src/components/dashboard/trend-chart-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/toggle",
+      "@poteto/toggle-group",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "affectui (concept): chart cards",
+      "Vercel Analytics (concept): period comparison"
+    ],
+    "demos": [
+      {
+        "id": "trend-chart-1",
+        "title": "Period comparison",
+        "description": "Requests as an area with the previous 14 days dashed behind; turn Compare off to hide it"
+      },
+      {
+        "id": "trend-chart-2",
+        "title": "Spend as bars",
+        "description": "Currency formatting, and a rise reads as bad because lower spend is the goal"
+      },
+      {
+        "id": "trend-chart-3",
+        "title": "Sparkline",
+        "description": "A compact strip with low, peak and latest, averaged instead of summed"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Card title, also the start of the chart's accessible summary."
+      },
+      {
+        "name": "data",
+        "type": "{ label: string; value: number; previous?: number }[]",
+        "description": "One point per period. Give previous on any point to enable the comparison."
+      },
+      {
+        "name": "defaultType",
+        "type": "\"line\" | \"area\" | \"bar\" | \"sparkline\"",
+        "default": "\"area\"",
+        "description": "How the series is drawn on first render."
+      },
+      {
+        "name": "defaultCompare",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the previous period shows on first render."
+      },
+      {
+        "name": "aggregate",
+        "type": "\"sum\" | \"average\" | \"last\"",
+        "default": "\"sum\"",
+        "description": "How the headline figure folds the series."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "Number format for the figure, tooltip and summary, always en-US."
+      },
+      {
+        "name": "goodDirection",
+        "type": "\"up\" | \"down\"",
+        "default": "\"up\"",
+        "description": "Which way a change turns green. Use down for cost and latency."
+      },
+      {
+        "name": "seriesLabel",
+        "type": "string",
+        "default": "\"This period\"",
+        "description": "Legend and tooltip label for the current series."
+      },
+      {
+        "name": "previousLabel",
+        "type": "string",
+        "default": "\"Previous period\"",
+        "description": "Legend and tooltip label for the comparison."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the hue for ink."
+      },
+      {
+        "name": "...props",
+        "type": "DashboardPanelProps",
+        "description": "Description, action and section attributes for the card."
+      }
+    ]
+  },
+  {
     "name": "typing-indicator",
     "title": "Typing indicator",
     "description": "Show that a reply is on its way before the first word",
@@ -8434,6 +11295,98 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "usage-meter",
+    "title": "Usage Meter",
+    "description": "Plan and credit usage by category, with a warning before the limit",
+    "lead": "One bar stacks what used the allowance, with a legend of amounts and shares and a daily trend underneath. It turns amber as it nears the limit and red once it passes, and says when it resets.",
+    "tier": "dashboard",
+    "category": "Metrics",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/usage-meter.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/number-ticker",
+      "@poteto/stat-card"
+    ],
+    "inspiration": [
+      "AffectUI (concept): usage meter",
+      "OpenAI platform (concept): billing limits"
+    ],
+    "demos": [
+      {
+        "id": "usage-meter-1",
+        "title": "Monthly spend",
+        "description": "Four kinds of spend well under a monthly budget"
+      },
+      {
+        "id": "usage-meter-2",
+        "title": "Credits near limit",
+        "description": "Add a day of usage to watch the meter turn amber, then red"
+      },
+      {
+        "id": "usage-meter-3",
+        "title": "Over the limit",
+        "description": "Past the allowance the bar fills, rings red and the badge says so, drawn in mono"
+      }
+    ],
+    "props": [
+      {
+        "name": "categories",
+        "type": "{ id: string; label: string; value: number }[]",
+        "description": "What used the allowance, stacked in this order."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "description": "The allowance for the cycle."
+      },
+      {
+        "name": "format",
+        "type": "\"number\" | \"compact\" | \"currency\"",
+        "default": "\"number\"",
+        "description": "How amounts are written."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Usage\"",
+        "description": "Panel heading, also the meter's label."
+      },
+      {
+        "name": "plan",
+        "type": "string",
+        "description": "Plan name under the heading."
+      },
+      {
+        "name": "daily",
+        "type": "number[]",
+        "description": "Daily totals for the cycle, drawn as a sparkline."
+      },
+      {
+        "name": "resetsOn",
+        "type": "string",
+        "description": "When the meter resets, as fixed display text."
+      },
+      {
+        "name": "warnAt",
+        "type": "number",
+        "default": "0.8",
+        "description": "Share of the limit at which the meter turns amber. Red is always at the limit."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the hues for ink strengths."
+      }
+    ]
+  },
+  {
     "name": "voice-assistant",
     "title": "Voice Assistant",
     "description": "A full screen voice call with a live orb, captions and text mode",
@@ -8444,7 +11397,6 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/templates/voice-assistant.tsx",
       "src/components/templates/voice-assistant-data.ts",
-      "src/components/templates/voice-assistant-orb.tsx",
       "src/components/templates/voice-assistant-transcript.tsx",
       "src/components/templates/use-voice-session.ts"
     ],
@@ -8463,7 +11415,8 @@ export const catalog: CatalogMeta[] = [
       "@poteto/streaming-text",
       "@poteto/thread",
       "@poteto/toggle-group",
-      "@poteto/voice-input"
+      "@poteto/voice-input",
+      "@poteto/voice-orb"
     ],
     "inspiration": [
       "assistant-ui (concept): Voice conversation",
@@ -8590,6 +11543,70 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the inset hairline ring. Turn off on a grey stage."
+      }
+    ]
+  },
+  {
+    "name": "voice-orb",
+    "title": "Voice Orb",
+    "description": "A living orb that shows whether the assistant listens, thinks or speaks",
+    "lead": "A gradient orb that breathes with the voice level while listening or speaking, swirls while thinking, and greys out when muted or ended. Pass a real level from your mic or player, or let it follow a speech rhythm.",
+    "tier": "ai",
+    "category": "Voice",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/voice-orb.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "assistant-ui (concept): Orb"
+    ],
+    "demos": [
+      {
+        "id": "voice-orb-1",
+        "title": "Six states",
+        "description": "Switch between idle, listening, thinking, speaking, muted and ended"
+      },
+      {
+        "id": "voice-orb-2",
+        "title": "Driven by level",
+        "description": "A slider stands in for a live audio level and the orb swells with it"
+      },
+      {
+        "id": "voice-orb-3",
+        "title": "Inline status pills",
+        "description": "Small orbs beside a label for thinking, muted and call ended"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"ended\"",
+        "description": "What the assistant is doing."
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "description": "Audio level from 0 to 1 while listening or speaking. Left out, the orb follows a built in speech rhythm."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "default": "false",
+        "description": "Greys the orb while keeping its state, for a muted mic during a call."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Accessible name. Without it the orb is hidden from assistive tech, so pair it with visible status text."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Size the orb with a width; it stays square."
       }
     ]
   },
@@ -8726,17 +11743,34 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "accordion/accordion-2": () => import("./accordion/demos/accordion-2"),
   "accordion/accordion-3": () => import("./accordion/demos/accordion-3"),
   "accordion/accordion-4": () => import("./accordion/demos/accordion-4"),
+  "activity-feed/activity-feed-1": () => import("./activity-feed/demos/activity-feed-1"),
+  "activity-feed/activity-feed-2": () => import("./activity-feed/demos/activity-feed-2"),
+  "activity-feed/activity-feed-3": () => import("./activity-feed/demos/activity-feed-3"),
+  "activity-heatmap/activity-heatmap-1": () => import("./activity-heatmap/demos/activity-heatmap-1"),
+  "activity-heatmap/activity-heatmap-2": () => import("./activity-heatmap/demos/activity-heatmap-2"),
+  "activity-heatmap/activity-heatmap-3": () => import("./activity-heatmap/demos/activity-heatmap-3"),
   "agent-builder/agent-builder-1": () => import("./agent-builder/demos/agent-builder-1"),
   "agent-builder/agent-builder-2": () => import("./agent-builder/demos/agent-builder-2"),
+  "agent-inbox/agent-inbox-1": () => import("./agent-inbox/demos/agent-inbox-1"),
+  "agent-inbox/agent-inbox-2": () => import("./agent-inbox/demos/agent-inbox-2"),
+  "agent-inbox/agent-inbox-3": () => import("./agent-inbox/demos/agent-inbox-3"),
+  "agent-lanes/agent-lanes-1": () => import("./agent-lanes/demos/agent-lanes-1"),
+  "agent-lanes/agent-lanes-2": () => import("./agent-lanes/demos/agent-lanes-2"),
+  "agent-lanes/agent-lanes-3": () => import("./agent-lanes/demos/agent-lanes-3"),
   "agent-limits/agent-limits-1": () => import("./agent-limits/demos/agent-limits-1"),
   "agent-limits/agent-limits-2": () => import("./agent-limits/demos/agent-limits-2"),
   "agent-limits/agent-limits-3": () => import("./agent-limits/demos/agent-limits-3"),
   "agent-plan/agent-plan-1": () => import("./agent-plan/demos/agent-plan-1"),
   "agent-plan/agent-plan-2": () => import("./agent-plan/demos/agent-plan-2"),
+  "agent-roster/agent-roster-1": () => import("./agent-roster/demos/agent-roster-1"),
+  "agent-roster/agent-roster-2": () => import("./agent-roster/demos/agent-roster-2"),
+  "agent-roster/agent-roster-3": () => import("./agent-roster/demos/agent-roster-3"),
   "agent-runs-dashboard/agent-runs-dashboard-1": () => import("./agent-runs-dashboard/demos/agent-runs-dashboard-1"),
   "agent-runs-dashboard/agent-runs-dashboard-2": () => import("./agent-runs-dashboard/demos/agent-runs-dashboard-2"),
   "agent-thinking/agent-thinking-1": () => import("./agent-thinking/demos/agent-thinking-1"),
   "agent-thinking/agent-thinking-2": () => import("./agent-thinking/demos/agent-thinking-2"),
+  "agent-tree/agent-tree-1": () => import("./agent-tree/demos/agent-tree-1"),
+  "agent-tree/agent-tree-2": () => import("./agent-tree/demos/agent-tree-2"),
   "agent-workspace/agent-workspace-1": () => import("./agent-workspace/demos/agent-workspace-1"),
   "alert/alert-1": () => import("./alert/demos/alert-1"),
   "alert/alert-2": () => import("./alert/demos/alert-2"),
@@ -8759,11 +11793,17 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "attachments/attachments-1": () => import("./attachments/demos/attachments-1"),
   "attachments/attachments-2": () => import("./attachments/demos/attachments-2"),
   "attachments/attachments-3": () => import("./attachments/demos/attachments-3"),
+  "autonomy-dial/autonomy-dial-1": () => import("./autonomy-dial/demos/autonomy-dial-1"),
+  "autonomy-dial/autonomy-dial-2": () => import("./autonomy-dial/demos/autonomy-dial-2"),
+  "autonomy-dial/autonomy-dial-3": () => import("./autonomy-dial/demos/autonomy-dial-3"),
   "avatar/avatar-1": () => import("./avatar/demos/avatar-1"),
   "avatar/avatar-2": () => import("./avatar/demos/avatar-2"),
   "avatar/avatar-3": () => import("./avatar/demos/avatar-3"),
   "avatar/avatar-4": () => import("./avatar/demos/avatar-4"),
   "avatar/avatar-5": () => import("./avatar/demos/avatar-5"),
+  "away-summary/away-summary-1": () => import("./away-summary/demos/away-summary-1"),
+  "away-summary/away-summary-2": () => import("./away-summary/demos/away-summary-2"),
+  "away-summary/away-summary-3": () => import("./away-summary/demos/away-summary-3"),
   "badge/badge-1": () => import("./badge/demos/badge-1"),
   "badge/badge-2": () => import("./badge/demos/badge-2"),
   "badge/badge-3": () => import("./badge/demos/badge-3"),
@@ -8775,6 +11815,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "breadcrumb/breadcrumb-2": () => import("./breadcrumb/demos/breadcrumb-2"),
   "breadcrumb/breadcrumb-3": () => import("./breadcrumb/demos/breadcrumb-3"),
   "breadcrumb/breadcrumb-4": () => import("./breadcrumb/demos/breadcrumb-4"),
+  "breakdown-chart/breakdown-chart-1": () => import("./breakdown-chart/demos/breakdown-chart-1"),
+  "breakdown-chart/breakdown-chart-2": () => import("./breakdown-chart/demos/breakdown-chart-2"),
+  "breakdown-chart/breakdown-chart-3": () => import("./breakdown-chart/demos/breakdown-chart-3"),
   "button/button-1": () => import("./button/demos/button-1"),
   "button/button-2": () => import("./button/demos/button-2"),
   "button/button-3": () => import("./button/demos/button-3"),
@@ -8801,6 +11844,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "carousel/carousel-2": () => import("./carousel/demos/carousel-2"),
   "carousel/carousel-3": () => import("./carousel/demos/carousel-3"),
   "carousel/carousel-4": () => import("./carousel/demos/carousel-4"),
+  "change-summary/change-summary-1": () => import("./change-summary/demos/change-summary-1"),
+  "change-summary/change-summary-2": () => import("./change-summary/demos/change-summary-2"),
   "chart/chart-1": () => import("./chart/demos/chart-1"),
   "chart/chart-2": () => import("./chart/demos/chart-2"),
   "chart/chart-3": () => import("./chart/demos/chart-3"),
@@ -8817,6 +11862,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "checkbox/checkbox-4": () => import("./checkbox/demos/checkbox-4"),
   "code-block/code-block-1": () => import("./code-block/demos/code-block-1"),
   "code-block/code-block-2": () => import("./code-block/demos/code-block-2"),
+  "code-diff/code-diff-1": () => import("./code-diff/demos/code-diff-1"),
+  "code-diff/code-diff-2": () => import("./code-diff/demos/code-diff-2"),
+  "code-diff/code-diff-3": () => import("./code-diff/demos/code-diff-3"),
   "coding-agent/coding-agent-1": () => import("./coding-agent/demos/coding-agent-1"),
   "coding-agent/coding-agent-2": () => import("./coding-agent/demos/coding-agent-2"),
   "collapsible/collapsible-1": () => import("./collapsible/demos/collapsible-1"),
@@ -8836,6 +11884,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "command/command-3": () => import("./command/demos/command-3"),
   "command/command-4": () => import("./command/demos/command-4"),
   "command/command-5": () => import("./command/demos/command-5"),
+  "compact-breakdown/compact-breakdown-1": () => import("./compact-breakdown/demos/compact-breakdown-1"),
+  "compact-breakdown/compact-breakdown-2": () => import("./compact-breakdown/demos/compact-breakdown-2"),
   "composer/composer-1": () => import("./composer/demos/composer-1"),
   "composer/composer-2": () => import("./composer/demos/composer-2"),
   "composer/composer-3": () => import("./composer/demos/composer-3"),
@@ -8857,6 +11907,25 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "context-meter/context-meter-4": () => import("./context-meter/demos/context-meter-4"),
   "copilot-sidebar/copilot-sidebar-1": () => import("./copilot-sidebar/demos/copilot-sidebar-1"),
   "copilot-sidebar/copilot-sidebar-2": () => import("./copilot-sidebar/demos/copilot-sidebar-2"),
+  "cost-waterfall/cost-waterfall-1": () => import("./cost-waterfall/demos/cost-waterfall-1"),
+  "cost-waterfall/cost-waterfall-2": () => import("./cost-waterfall/demos/cost-waterfall-2"),
+  "cost-waterfall/cost-waterfall-3": () => import("./cost-waterfall/demos/cost-waterfall-3"),
+  "dashboard-panel/dashboard-panel-1": () => import("./dashboard-panel/demos/dashboard-panel-1"),
+  "dashboard-panel/dashboard-panel-2": () => import("./dashboard-panel/demos/dashboard-panel-2"),
+  "dashboard-shell/dashboard-shell-1": () => import("./dashboard-shell/demos/dashboard-shell-1"),
+  "dashboard-shell/dashboard-shell-2": () => import("./dashboard-shell/demos/dashboard-shell-2"),
+  "dashboard-shell/dashboard-shell-3": () => import("./dashboard-shell/demos/dashboard-shell-3"),
+  "dashboard-sidebar/dashboard-sidebar-1": () => import("./dashboard-sidebar/demos/dashboard-sidebar-1"),
+  "dashboard-sidebar/dashboard-sidebar-2": () => import("./dashboard-sidebar/demos/dashboard-sidebar-2"),
+  "dashboard-sidebar/dashboard-sidebar-3": () => import("./dashboard-sidebar/demos/dashboard-sidebar-3"),
+  "data-table/data-table-1": () => import("./data-table/demos/data-table-1"),
+  "data-table/data-table-2": () => import("./data-table/demos/data-table-2"),
+  "data-table/data-table-3": () => import("./data-table/demos/data-table-3"),
+  "data-table/data-table-4": () => import("./data-table/demos/data-table-4"),
+  "date-range-picker/date-range-picker-1": () => import("./date-range-picker/demos/date-range-picker-1"),
+  "date-range-picker/date-range-picker-2": () => import("./date-range-picker/demos/date-range-picker-2"),
+  "date-range-picker/date-range-picker-3": () => import("./date-range-picker/demos/date-range-picker-3"),
+  "date-range-picker/date-range-picker-4": () => import("./date-range-picker/demos/date-range-picker-4"),
   "dialog/dialog-1": () => import("./dialog/demos/dialog-1"),
   "dialog/dialog-2": () => import("./dialog/demos/dialog-2"),
   "dialog/dialog-3": () => import("./dialog/demos/dialog-3"),
@@ -8891,6 +11960,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "field/field-2": () => import("./field/demos/field-2"),
   "field/field-3": () => import("./field/demos/field-3"),
   "field/field-4": () => import("./field/demos/field-4"),
+  "filter-bar/filter-bar-1": () => import("./filter-bar/demos/filter-bar-1"),
+  "filter-bar/filter-bar-2": () => import("./filter-bar/demos/filter-bar-2"),
+  "filter-bar/filter-bar-3": () => import("./filter-bar/demos/filter-bar-3"),
   "generation-card/generation-card-1": () => import("./generation-card/demos/generation-card-1"),
   "generation-card/generation-card-2": () => import("./generation-card/demos/generation-card-2"),
   "generation-card/generation-card-3": () => import("./generation-card/demos/generation-card-3"),
@@ -8907,6 +11979,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "image-studio/image-studio-2": () => import("./image-studio/demos/image-studio-2"),
   "inline-citation/inline-citation-1": () => import("./inline-citation/demos/inline-citation-1"),
   "inline-citation/inline-citation-2": () => import("./inline-citation/demos/inline-citation-2"),
+  "inline-diff/inline-diff-1": () => import("./inline-diff/demos/inline-diff-1"),
+  "inline-diff/inline-diff-2": () => import("./inline-diff/demos/inline-diff-2"),
+  "inline-diff/inline-diff-3": () => import("./inline-diff/demos/inline-diff-3"),
   "input/input-1": () => import("./input/demos/input-1"),
   "input/input-2": () => import("./input/demos/input-2"),
   "input/input-3": () => import("./input/demos/input-3"),
@@ -8934,6 +12009,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "label/label-2": () => import("./label/demos/label-2"),
   "label/label-3": () => import("./label/demos/label-3"),
   "label/label-4": () => import("./label/demos/label-4"),
+  "latency-range/latency-range-1": () => import("./latency-range/demos/latency-range-1"),
+  "latency-range/latency-range-2": () => import("./latency-range/demos/latency-range-2"),
+  "latency-range/latency-range-3": () => import("./latency-range/demos/latency-range-3"),
   "link-preview/link-preview-1": () => import("./link-preview/demos/link-preview-1"),
   "link-preview/link-preview-2": () => import("./link-preview/demos/link-preview-2"),
   "markdown-text/markdown-text-1": () => import("./markdown-text/demos/markdown-text-1"),
@@ -8948,8 +12026,20 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "message/message-2": () => import("./message/demos/message-2"),
   "message-actions/message-actions-1": () => import("./message-actions/demos/message-actions-1"),
   "message-actions/message-actions-2": () => import("./message-actions/demos/message-actions-2"),
+  "metering-chart/metering-chart-1": () => import("./metering-chart/demos/metering-chart-1"),
+  "metering-chart/metering-chart-2": () => import("./metering-chart/demos/metering-chart-2"),
+  "metering-chart/metering-chart-3": () => import("./metering-chart/demos/metering-chart-3"),
+  "metric-tabs/metric-tabs-1": () => import("./metric-tabs/demos/metric-tabs-1"),
+  "metric-tabs/metric-tabs-2": () => import("./metric-tabs/demos/metric-tabs-2"),
+  "metric-tabs/metric-tabs-3": () => import("./metric-tabs/demos/metric-tabs-3"),
   "model-picker/model-picker-1": () => import("./model-picker/demos/model-picker-1"),
   "model-picker/model-picker-2": () => import("./model-picker/demos/model-picker-2"),
+  "model-router/model-router-1": () => import("./model-router/demos/model-router-1"),
+  "model-router/model-router-2": () => import("./model-router/demos/model-router-2"),
+  "model-router/model-router-3": () => import("./model-router/demos/model-router-3"),
+  "model-usage/model-usage-1": () => import("./model-usage/demos/model-usage-1"),
+  "model-usage/model-usage-2": () => import("./model-usage/demos/model-usage-2"),
+  "model-usage/model-usage-3": () => import("./model-usage/demos/model-usage-3"),
   "motion/motion-1": () => import("./motion/demos/motion-1"),
   "motion/motion-2": () => import("./motion/demos/motion-2"),
   "motion/motion-3": () => import("./motion/demos/motion-3"),
@@ -8974,6 +12064,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "pagination/pagination-2": () => import("./pagination/demos/pagination-2"),
   "pagination/pagination-3": () => import("./pagination/demos/pagination-3"),
   "pagination/pagination-4": () => import("./pagination/demos/pagination-4"),
+  "permission-request/permission-request-1": () => import("./permission-request/demos/permission-request-1"),
+  "permission-request/permission-request-2": () => import("./permission-request/demos/permission-request-2"),
+  "permission-request/permission-request-3": () => import("./permission-request/demos/permission-request-3"),
   "place-card/place-card-1": () => import("./place-card/demos/place-card-1"),
   "place-card/place-card-2": () => import("./place-card/demos/place-card-2"),
   "popover/popover-1": () => import("./popover/demos/popover-1"),
@@ -9000,8 +12093,12 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "resizable/resizable-4": () => import("./resizable/demos/resizable-4"),
   "retrieval-chunks/retrieval-chunks-1": () => import("./retrieval-chunks/demos/retrieval-chunks-1"),
   "retrieval-chunks/retrieval-chunks-2": () => import("./retrieval-chunks/demos/retrieval-chunks-2"),
+  "review-queue/review-queue-1": () => import("./review-queue/demos/review-queue-1"),
+  "review-queue/review-queue-2": () => import("./review-queue/demos/review-queue-2"),
   "run-activity/run-activity-1": () => import("./run-activity/demos/run-activity-1"),
   "run-activity/run-activity-2": () => import("./run-activity/demos/run-activity-2"),
+  "running-now/running-now-1": () => import("./running-now/demos/running-now-1"),
+  "running-now/running-now-2": () => import("./running-now/demos/running-now-2"),
   "scroll-anchor/scroll-anchor-1": () => import("./scroll-anchor/demos/scroll-anchor-1"),
   "scroll-anchor/scroll-anchor-2": () => import("./scroll-anchor/demos/scroll-anchor-2"),
   "scroll-area/scroll-area-1": () => import("./scroll-area/demos/scroll-area-1"),
@@ -9044,6 +12141,10 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "spinner/spinner-2": () => import("./spinner/demos/spinner-2"),
   "spinner/spinner-3": () => import("./spinner/demos/spinner-3"),
   "spinner/spinner-4": () => import("./spinner/demos/spinner-4"),
+  "stat-card/stat-card-1": () => import("./stat-card/demos/stat-card-1"),
+  "stat-card/stat-card-2": () => import("./stat-card/demos/stat-card-2"),
+  "stat-card/stat-card-3": () => import("./stat-card/demos/stat-card-3"),
+  "stat-card/stat-card-4": () => import("./stat-card/demos/stat-card-4"),
   "stock-card/stock-card-1": () => import("./stock-card/demos/stock-card-1"),
   "stock-card/stock-card-2": () => import("./stock-card/demos/stock-card-2"),
   "stock-card/stock-card-3": () => import("./stock-card/demos/stock-card-3"),
@@ -9068,6 +12169,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "tabs/tabs-3": () => import("./tabs/demos/tabs-3"),
   "tabs/tabs-4": () => import("./tabs/demos/tabs-4"),
   "tabs/tabs-5": () => import("./tabs/demos/tabs-5"),
+  "task-board/task-board-1": () => import("./task-board/demos/task-board-1"),
+  "task-board/task-board-2": () => import("./task-board/demos/task-board-2"),
+  "task-board/task-board-3": () => import("./task-board/demos/task-board-3"),
   "task-list/task-list-1": () => import("./task-list/demos/task-list-1"),
   "task-list/task-list-2": () => import("./task-list/demos/task-list-2"),
   "task-list/task-list-3": () => import("./task-list/demos/task-list-3"),
@@ -9093,6 +12197,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "toggle-group/toggle-group-2": () => import("./toggle-group/demos/toggle-group-2"),
   "toggle-group/toggle-group-3": () => import("./toggle-group/demos/toggle-group-3"),
   "toggle-group/toggle-group-4": () => import("./toggle-group/demos/toggle-group-4"),
+  "token-budget/token-budget-1": () => import("./token-budget/demos/token-budget-1"),
+  "token-budget/token-budget-2": () => import("./token-budget/demos/token-budget-2"),
+  "token-budget/token-budget-3": () => import("./token-budget/demos/token-budget-3"),
   "tool-approval/tool-approval-1": () => import("./tool-approval/demos/tool-approval-1"),
   "tool-approval/tool-approval-2": () => import("./tool-approval/demos/tool-approval-2"),
   "tool-call/tool-call-1": () => import("./tool-call/demos/tool-call-1"),
@@ -9104,6 +12211,15 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "tooltip/tooltip-2": () => import("./tooltip/demos/tooltip-2"),
   "tooltip/tooltip-3": () => import("./tooltip/demos/tooltip-3"),
   "tooltip/tooltip-4": () => import("./tooltip/demos/tooltip-4"),
+  "trace-waterfall/trace-waterfall-1": () => import("./trace-waterfall/demos/trace-waterfall-1"),
+  "trace-waterfall/trace-waterfall-2": () => import("./trace-waterfall/demos/trace-waterfall-2"),
+  "tree-view/tree-view-1": () => import("./tree-view/demos/tree-view-1"),
+  "tree-view/tree-view-2": () => import("./tree-view/demos/tree-view-2"),
+  "tree-view/tree-view-3": () => import("./tree-view/demos/tree-view-3"),
+  "tree-view/tree-view-4": () => import("./tree-view/demos/tree-view-4"),
+  "trend-chart/trend-chart-1": () => import("./trend-chart/demos/trend-chart-1"),
+  "trend-chart/trend-chart-2": () => import("./trend-chart/demos/trend-chart-2"),
+  "trend-chart/trend-chart-3": () => import("./trend-chart/demos/trend-chart-3"),
   "typing-indicator/typing-indicator-1": () => import("./typing-indicator/demos/typing-indicator-1"),
   "typing-indicator/typing-indicator-2": () => import("./typing-indicator/demos/typing-indicator-2"),
   "typography/typography-1": () => import("./typography/demos/typography-1"),
@@ -9111,11 +12227,17 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "typography/typography-3": () => import("./typography/demos/typography-3"),
   "usage-dashboard/usage-dashboard-1": () => import("./usage-dashboard/demos/usage-dashboard-1"),
   "usage-dashboard/usage-dashboard-2": () => import("./usage-dashboard/demos/usage-dashboard-2"),
+  "usage-meter/usage-meter-1": () => import("./usage-meter/demos/usage-meter-1"),
+  "usage-meter/usage-meter-2": () => import("./usage-meter/demos/usage-meter-2"),
+  "usage-meter/usage-meter-3": () => import("./usage-meter/demos/usage-meter-3"),
   "voice-assistant/voice-assistant-1": () => import("./voice-assistant/demos/voice-assistant-1"),
   "voice-assistant/voice-assistant-2": () => import("./voice-assistant/demos/voice-assistant-2"),
   "voice-input/voice-input-1": () => import("./voice-input/demos/voice-input-1"),
   "voice-input/voice-input-2": () => import("./voice-input/demos/voice-input-2"),
   "voice-input/voice-input-3": () => import("./voice-input/demos/voice-input-3"),
+  "voice-orb/voice-orb-1": () => import("./voice-orb/demos/voice-orb-1"),
+  "voice-orb/voice-orb-2": () => import("./voice-orb/demos/voice-orb-2"),
+  "voice-orb/voice-orb-3": () => import("./voice-orb/demos/voice-orb-3"),
   "weather-card/weather-card-1": () => import("./weather-card/demos/weather-card-1"),
   "weather-card/weather-card-2": () => import("./weather-card/demos/weather-card-2"),
   "web-search/web-search-1": () => import("./web-search/demos/web-search-1"),

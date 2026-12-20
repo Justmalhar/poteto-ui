@@ -1,48 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRightIcon, FileCodeIcon, FileIcon, FolderIcon, FolderOpenIcon, FolderTreeIcon, GitCompareIcon, TerminalIcon } from "lucide-react"
+import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon, FolderTreeIcon, GitCompareIcon, TerminalIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@/components/ui/code-block"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TerminalBlock } from "@/components/ai/terminal-block"
-import { DIFFS, STEPS, TREE, type FileDiff, type TreeNode } from "@/components/templates/coding-agent-data"
+import { DiffStat, FileDiffView } from "@/components/ai/code-diff"
+import { DIFFS, STEPS, TREE, type TreeNode } from "@/components/templates/coding-agent-data"
 import type { CodingSession } from "@/components/templates/coding-agent-run"
-
-const count = (diff: FileDiff, type: "added" | "removed") => diff.lines.filter((line) => line.type === type).length
-
-function DiffStat({ added, removed, className }: { added: number; removed: number; className?: string }) {
-  return (
-    <span className={cn("inline-flex shrink-0 gap-1.5 font-mono text-caption tabular-nums", className)}>
-      <span className="text-ok">+{added}</span>
-      <span className="text-destructive">-{removed}</span>
-      <span className="sr-only">
-        {added} lines added, {removed} removed
-      </span>
-    </span>
-  )
-}
-
-function FileDiffView({ diff }: { diff: FileDiff }) {
-  return (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>
-          <FileCodeIcon aria-hidden />
-          {diff.path}
-        </CodeBlockTitle>
-        <DiffStat added={count(diff, "added")} removed={count(diff, "removed")} className="ms-auto" />
-      </CodeBlockHeader>
-      <CodeBlockContent>
-        {diff.lines.map((line, index) => (
-          <CodeBlockLine key={index} variant={line.type === "context" ? "default" : line.type}>
-            {line.text}
-          </CodeBlockLine>
-        ))}
-      </CodeBlockContent>
-    </CodeBlock>
-  )
-}
 
 function TreeItem({ node, depth, changed }: { node: TreeNode; depth: number; changed: string[] }) {
   const [open, setOpen] = React.useState(true)
@@ -118,7 +83,7 @@ function CodingAgentPanel({ run, className }: { run: CodingSession; className?: 
         </TabsTrigger>
       </TabsList>
       <TabsContent value="diff" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
-        {diffs.length ? diffs.map((diff) => <FileDiffView key={diff.path} diff={diff} />) : <PanelEmpty>Edits the agent makes show up here as a diff.</PanelEmpty>}
+        {diffs.length ? diffs.map((diff) => <FileDiffView key={diff.path} diff={diff} lineNumbers={false} collapsible={false} />) : <PanelEmpty>Edits the agent makes show up here as a diff.</PanelEmpty>}
       </TabsContent>
       <TabsContent value="terminal" className="min-h-0 flex-1 overflow-y-auto">
         {ranTests && terminal.kind === "terminal" ? (
