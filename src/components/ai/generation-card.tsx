@@ -83,10 +83,10 @@ function GenerationCard({
   const [held, setHeld] = React.useState(false)
   const raf = React.useRef(0)
   const hold = React.useRef(0)
-  const curve = React.useRef<Knot[]>(LINEAR)
+  const [curve, setCurve] = React.useState<Knot[]>(LINEAR)
   const loading = busy || held
   // 99 at most until the run lands: the 100 belongs to the picture arriving.
-  const pct = held ? 100 : Math.min(99, Math.floor((controlled ? t : along(curve.current, t)) * 100))
+  const pct = held ? 100 : Math.min(99, Math.floor((controlled ? t : along(curve, t)) * 100))
 
   // A run that reaches 1 lands the picture and holds the count at 100 for a beat, controlled or not.
   const [wasBusy, setWasBusy] = React.useState(busy)
@@ -115,7 +115,7 @@ function GenerationCard({
     if (loading) return
     onGenerate?.()
     if (controlled) return
-    curve.current = knots()
+    setCurve(knots())
     const total = reduce ? 400 : Math.max(2, duration) * 1000
     let t0 = 0
     const tick = (now: number) => {

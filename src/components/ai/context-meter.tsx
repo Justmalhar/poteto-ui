@@ -116,12 +116,10 @@ function ContextMeter({
   const hotIndex = hot ? kinds.findIndex((kind) => kind.id === hot) : -1
   const target = hotIndex >= 0 ? sizes[hotIndex] : used
 
-  const last = React.useRef(target)
-  const up = React.useRef(true)
-  if (target !== last.current) {
-    up.current = target > last.current
-    last.current = target
-  }
+  // The roll direction follows the last change of target, kept as state so render stays pure.
+  const [roll, setRoll] = React.useState({ target, up: true })
+  if (target !== roll.target) setRoll({ target, up: target > roll.target })
+  const up = target !== roll.target ? target > roll.target : roll.up
 
   const owners = React.useMemo(() => {
     const build = (compact: boolean) => {
@@ -191,7 +189,7 @@ function ContextMeter({
       <div className="mt-3 mb-4 flex items-baseline gap-1.5" aria-live="polite">
         <span className="relative text-figure font-medium">
           <span className="sr-only">{`${fmt(target)} ${hotIndex >= 0 ? kinds[hotIndex].name : `of ${size}K tokens`}`}</span>
-          <Roll text={fmt(target)} up={up.current} />
+          <Roll text={fmt(target)} up={up} />
         </span>
         <span className="text-ui text-muted-foreground" aria-hidden>
           {hotIndex >= 0 ? kinds[hotIndex].name : `of ${size}K`}

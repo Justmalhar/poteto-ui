@@ -39,7 +39,6 @@ export default function WeatherCardLoading() {
   const [data, setData] = React.useState<WeatherData | undefined>()
   const [run, setRun] = React.useState(0)
   React.useEffect(() => {
-    setData(undefined)
     const timer = window.setTimeout(() => setData(oslo), 1800)
     return () => window.clearTimeout(timer)
   }, [run])
@@ -62,7 +61,10 @@ export default function WeatherCardLoading() {
           </>
         }
       />
-      <Button variant="ghost" size="sm" className="self-start" onClick={() => setRun((r) => r + 1)}>
+      <Button variant="ghost" size="sm" className="self-start" onClick={() => {
+          setData(undefined)
+          setRun((r) => r + 1)
+        }}>
         <RotateCcwIcon data-icon="inline-start" aria-hidden />
         Replay
       </Button>

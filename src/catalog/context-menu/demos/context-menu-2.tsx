@@ -21,7 +21,7 @@ export default function ContextMenuShortcuts() {
         <ContextMenuItem>
           <QuoteIcon />
           Quote in reply
-          <ContextMenuShortcut>⌘'</ContextMenuShortcut>
+          <ContextMenuShortcut>{"⌘'"}</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           <RefreshCwIcon />

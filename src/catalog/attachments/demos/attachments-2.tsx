@@ -16,7 +16,6 @@ export default function AttachmentsUploading() {
   const [run, setRun] = React.useState(0)
 
   React.useEffect(() => {
-    setItems(QUEUE)
     const timer = setInterval(() => {
       setItems((prev) =>
         prev.map((item, i) => {
@@ -32,7 +31,10 @@ export default function AttachmentsUploading() {
   return (
     <div className="flex w-full max-w-[560px] flex-col items-start gap-4 rounded-xl bg-card p-4">
       <Attachments key={run} items={items} onRemove={(id) => setItems((prev) => prev.filter((item) => item.id !== id))} />
-      <Button variant="secondary" size="sm" onClick={() => setRun((n) => n + 1)}>
+      <Button variant="secondary" size="sm" onClick={() => {
+          setItems(QUEUE)
+          setRun((n) => n + 1)
+        }}>
         Upload again
       </Button>
     </div>

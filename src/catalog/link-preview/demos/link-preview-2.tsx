@@ -9,7 +9,6 @@ export default function LinkPreviewLoading() {
   const [loading, setLoading] = React.useState(true)
   const [run, setRun] = React.useState(0)
   React.useEffect(() => {
-    setLoading(true)
     const timer = window.setTimeout(() => setLoading(false), 1600)
     return () => window.clearTimeout(timer)
   }, [run])
@@ -29,7 +28,10 @@ export default function LinkPreviewLoading() {
         image="linear-gradient(160deg, var(--chart-5), var(--chart-1))"
         loading={loading}
       />
-      <Button variant="secondary" size="sm" className="mt-1 self-start" onClick={() => setRun((r) => r + 1)}>
+      <Button variant="secondary" size="sm" className="mt-1 self-start" onClick={() => {
+          setLoading(true)
+          setRun((r) => r + 1)
+        }}>
         <RotateCcwIcon data-icon="inline-start" aria-hidden />
         Reload
       </Button>

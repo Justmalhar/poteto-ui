@@ -77,12 +77,9 @@ function PlayMark({ on }: { on: boolean }) {
     now.current = t
   })
   React.useEffect(() => {
+    if (reduce) return
     const from = now.current
     const to = on ? 1 : 0
-    if (reduce) {
-      setT(to)
-      return
-    }
     const start = performance.now()
     let raf = 0
     const step = (ts: number) => {
@@ -93,8 +90,10 @@ function PlayMark({ on }: { on: boolean }) {
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
   }, [on, reduce])
+  // Reduced motion snaps to the end state during render instead of animating.
+  const shown = reduce ? (on ? 1 : 0) : t
   const d = PLAY.map((q, k) => {
-    const p = q.map((v, i) => (v + (PAUSE[k][i] - v) * t).toFixed(2))
+    const p = q.map((v, i) => (v + (PAUSE[k][i] - v) * shown).toFixed(2))
     return `M${p[0]} ${p[1]}L${p[2]} ${p[3]}L${p[4]} ${p[5]}L${p[6]} ${p[7]}Z`
   }).join("")
   return (
@@ -131,6 +130,7 @@ function VoiceInput({
 }: VoiceInputProps) {
   const [phase, setPhase] = React.useState<VoicePhase>("idle")
   const [levels, setLevels] = React.useState<number[]>([])
+  const [sampled, setSampled] = React.useState(0)
   const [ms, setMs] = React.useState(0)
   const [clip, setClip] = React.useState<VoiceClip | null>(null)
   const [playing, setPlaying] = React.useState(false)
@@ -219,6 +219,7 @@ function VoiceInput({
     if (ph.current !== "idle") return
     raw.current = []
     setLevels([])
+    setSampled(0)
     setMs(0)
     setPullTo(0)
     t0.current = performance.now()
@@ -228,6 +229,7 @@ function VoiceInput({
       const took = performance.now() - t0.current
       raw.current.push(clamp(getLevel ? getLevel() : standIn(took / 1000), 0, 1))
       setLevels(raw.current.slice(-n))
+      setSampled(raw.current.length)
       setMs(took)
       if (took >= maxDuration) end(false)
     }, SAMPLE)
@@ -279,7 +281,7 @@ function VoiceInput({
 
   // Recording: the last n samples, newest on the right, resting dots before them.
   const recBars = () => {
-    const start = raw.current.length - levels.length
+    const start = sampled - levels.length
     const out = []
     for (let j = 0; j < n; j++) {
       const k = levels.length - n + j
@@ -409,7 +411,8 @@ function VoiceInput({
               aria-valuemax={Math.round(clip.duration / 1000)}
               aria-valuenow={0}
               className="flex h-8 flex-1 cursor-ew-resize items-center justify-between rounded-dot outline-none focus-visible:shadow-focus group-data-[phase=cancel]/voice:[&_[data-bar]]:scale-y-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:opacity-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:[transition:scale_220ms_var(--pt-ease-drain),opacity_220ms_ease] [&_[data-bar]]:opacity-[clamp(0.3,calc((var(--prog)*var(--n)-var(--i))*99),1)]"
-              style={{ "--n": n, "--prog": prog.current } as React.CSSProperties}
+              // --prog starts at 0 and paintProg owns it after mount, like aria-valuenow.
+              style={{ "--n": n, "--prog": 0 } as React.CSSProperties}
               onPointerDown={(event) => {
                 try {
                   event.currentTarget.setPointerCapture(event.pointerId)

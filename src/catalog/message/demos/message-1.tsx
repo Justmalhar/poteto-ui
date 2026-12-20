@@ -11,7 +11,7 @@ export default function MessageConversation() {
   const { text, streaming } = useSimulatedStream(REPLY, { loop: true, startDelay: 900 })
   return (
     <div className="flex w-full max-w-lg flex-col gap-6 rounded-xl bg-card p-5">
-      <Message role="user">Why did our CDN hit rate drop to 40 percent after Tuesday's deploy?</Message>
+      <Message role="user">Why did our CDN hit rate drop to 40 percent after Tuesday’s deploy?</Message>
       <Message role="assistant" avatar={<SparklesIcon />}>
         <StreamingText text={text} streaming={streaming} />
       </Message>

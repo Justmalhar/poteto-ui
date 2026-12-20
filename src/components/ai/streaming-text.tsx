@@ -17,16 +17,17 @@ function useSimulatedStream(
   { wordsPerTick = 2, interval = 70, startDelay = 400, loop = false, loopDelay = 2400 }: SimulatedStreamOptions = {}
 ) {
   const tokens = React.useMemo(() => full.match(/\S+\s*|\s+/g) ?? [], [full])
-  const [count, setCount] = React.useState(0)
   const [run, setRun] = React.useState(0)
+  // Progress remembers which stream it belongs to, so new text or a replay reads as zero.
+  const [progress, setProgress] = React.useState({ tokens, run, count: 0 })
+  const count = progress.tokens === tokens && progress.run === run ? progress.count : 0
 
   React.useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
     let shown = 0
-    setCount(0)
     const tick = () => {
       shown = Math.min(tokens.length, shown + wordsPerTick + (shown % 3 === 0 ? 1 : 0))
-      setCount(shown)
+      setProgress({ tokens, run, count: shown })
       if (shown < tokens.length) timer = setTimeout(tick, interval)
       else if (loop) timer = setTimeout(() => setRun((r) => r + 1), loopDelay)
     }

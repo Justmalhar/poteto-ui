@@ -38,7 +38,6 @@ export default function WebSearchLive() {
   const [step, setStep] = React.useState(0)
   const [run, setRun] = React.useState(0)
   React.useEffect(() => {
-    setStep(0)
     const timer = window.setInterval(() => setStep((s) => (s >= STEPS.length ? s : s + 1)), 520)
     return () => window.clearInterval(timer)
   }, [run])
@@ -58,7 +57,10 @@ export default function WebSearchLive() {
           Bun installs a cold workspace roughly four times faster than npm and a little ahead of pnpm. Cache its lockfile in CI and the gap narrows to seconds.
         </p>
       )}
-      <Button variant="secondary" size="sm" className="mt-2 self-start" onClick={() => setRun((r) => r + 1)}>
+      <Button variant="secondary" size="sm" className="mt-2 self-start" onClick={() => {
+          setStep(0)
+          setRun((r) => r + 1)
+        }}>
         <RotateCcwIcon data-icon="inline-start" aria-hidden />
         Replay
       </Button>

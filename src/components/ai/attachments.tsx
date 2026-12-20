@@ -49,11 +49,11 @@ function extension(name: string) {
   return dot > 0 ? name.slice(dot + 1).toUpperCase() : "FILE"
 }
 
-function glyphFor(ext: string) {
-  if (["CSV", "XLSX", "XLS", "NUMBERS"].includes(ext)) return FileSpreadsheetIcon
-  if (["TS", "TSX", "JS", "PY", "JSON", "RS", "GO", "SWIFT"].includes(ext)) return FileCodeIcon
-  if (["PDF", "MD", "TXT", "DOC", "DOCX"].includes(ext)) return FileTextIcon
-  return FileIcon
+function FileGlyph({ ext }: { ext: string }) {
+  if (["CSV", "XLSX", "XLS", "NUMBERS"].includes(ext)) return <FileSpreadsheetIcon aria-hidden />
+  if (["TS", "TSX", "JS", "PY", "JSON", "RS", "GO", "SWIFT"].includes(ext)) return <FileCodeIcon aria-hidden />
+  if (["PDF", "MD", "TXT", "DOC", "DOCX"].includes(ext)) return <FileTextIcon aria-hidden />
+  return <FileIcon aria-hidden />
 }
 
 function UploadRing({ progress, className }: { progress: number; className?: string }) {
@@ -142,12 +142,11 @@ function AttachmentTile({
   }
 
   const ext = item.type ?? extension(item.name)
-  const Glyph = glyphFor(ext)
   const meta = [formatBytes(item.size), ext].filter(Boolean).join(" ")
   return (
     <Attachment state={state} className="h-[52px] w-56 max-w-full min-w-0 flex-nowrap gap-2.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-0">
       <AttachmentMedia className="size-9">
-        <Glyph aria-hidden />
+        <FileGlyph ext={ext} />
       </AttachmentMedia>
       <AttachmentContent className="px-0">
         <AttachmentTitle>{item.name}</AttachmentTitle>
