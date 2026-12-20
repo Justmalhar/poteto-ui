@@ -1,0 +1,55 @@
+{
+  "name": "table-answer",
+  "title": "Table Answer",
+  "description": "A sortable table answer with a sticky header, right aligned numeric columns and a Copy CSV pill.",
+  "lead": "For answers that are rows. Column headers sort ascending, then descending, then back to the tool's order, and announce it through aria-sort. Numeric columns align right with tabular numerals and take Intl number formats. Copy CSV copies the rows in their current sort.",
+  "tier": "generative",
+  "category": "Data",
+  "release": "v0.1",
+  "files": [
+    "src/components/generative/table-answer.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/answer-card",
+    "@poteto/table",
+    "@poteto/skeleton",
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "boardui:application/data-table",
+    "assistant-ui generative table example"
+  ],
+  "demos": [
+    {
+      "id": "table-answer-1",
+      "title": "Ready",
+      "description": "Five models with input and output prices, context and latency, numbers right aligned; pressing a header sorts with an arrow, and Copy CSV flips to Copied."
+    },
+    {
+      "id": "table-answer-2",
+      "title": "Loading",
+      "description": "Skeleton bars at the header and five row heights, with the Copy CSV pill shimmering in place, so the table drops in without shifting."
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "TableAnswerData",
+      "description": "The tool output: title, source, columns with key, label, type and format, and rows as plain objects."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Extra footer pills after Copy CSV."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+    }
+  ]
+}

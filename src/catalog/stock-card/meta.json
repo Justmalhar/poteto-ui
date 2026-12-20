@@ -1,0 +1,67 @@
+{
+  "name": "stock-card",
+  "title": "Stock Card",
+  "description": "A quote with rolling price, change pill, sparkline and a six stat grid, plus a three ticker compare.",
+  "lead": "The price rolls in as a figure, the day's change sits in a pill with a triangle so direction never rides on color alone, and a sparkline tints green or red with the trend. Below, open, high, low, volume, market cap and P/E sit in caption labels over values. StockCompareCard rebases several tickers to percent change on one chart.",
+  "tier": "generative",
+  "category": "Finance",
+  "release": "v0.1",
+  "files": [
+    "src/components/generative/stock-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@poteto/answer-card",
+    "@poteto/chart",
+    "@poteto/skeleton",
+    "@poteto/number-ticker"
+  ],
+  "inspiration": [
+    "boardui (concept): Stocks",
+    "assistant-ui generative stock example"
+  ],
+  "demos": [
+    {
+      "id": "stock-card-1",
+      "title": "Ready",
+      "description": "NVDA at $182.46 with a green up 2.42% pill, a rising green sparkline and a stats grid of open, high, low, volume, market cap and P/E, then Watchlist and Price alert pills."
+    },
+    {
+      "id": "stock-card-2",
+      "title": "Compare",
+      "description": "MSFT, GOOGL and AMZN rebased to percent change on one blue, violet and orange chart, with a row per ticker showing a mini sparkline, price and a colored triangle change."
+    },
+    {
+      "id": "stock-card-3",
+      "title": "Loading",
+      "description": "A quote card in skeleton bars: the price, change pill, sparkline and six stat cells hold their final sizes, and the footer pills shimmer in place."
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "StockQuote",
+      "description": "The tool output: symbol, name, price, change, changePercent, series and stats. StockCompareCard takes an array of quotes."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Footer pills, up to four AnswerCardAction elements. Give the first variant=\"default\" to make it primary."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Overrides the source line, which defaults to the exchange and as of time."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+    }
+  ]
+}

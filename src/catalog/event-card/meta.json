@@ -1,0 +1,67 @@
+{
+  "name": "event-card",
+  "title": "Event Card",
+  "description": "An event with a date block, time range and attendee stack, plus an editable create variant.",
+  "lead": "EventCard shows a calendar event from a tool: a date block, the title, day and time range, location or call link and an overlapping attendee stack, with Add to calendar as the primary pill. EventCreateCard is the draft an assistant proposes before saving, with editable title, date, start, end and removable guests.",
+  "tier": "generative",
+  "category": "Calendar",
+  "release": "v0.1",
+  "files": [
+    "src/components/generative/event-card.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/answer-card",
+    "@poteto/avatar",
+    "@poteto/input",
+    "@poteto/skeleton",
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "Poteto",
+    "assistant-ui generative calendar example"
+  ],
+  "demos": [
+    {
+      "id": "event-card-1",
+      "title": "Ready",
+      "description": "A design review on Tuesday, Dec 22 from 2:00 PM to 2:45 PM with a video link, four avatars plus a +2 count, and Add to calendar turning into a disabled Added pill."
+    },
+    {
+      "id": "event-card-2",
+      "title": "Create event",
+      "description": "An editable draft with title, date, start and end fields and two removable guest chips; Create event replaces it with the saved event card."
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "CalendarEventData",
+      "description": "The tool output: title, start and end as local ISO strings, calendar, location, conference and attendees."
+    },
+    {
+      "name": "added",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns the primary pill into a disabled Added to calendar."
+    },
+    {
+      "name": "onAdd",
+      "type": "() => void",
+      "description": "Called by Add to calendar."
+    },
+    {
+      "name": "draft",
+      "type": "EventDraft",
+      "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
+    },
+    {
+      "name": "onCreate",
+      "type": "(event: CalendarEventData) => void",
+      "description": "On EventCreateCard: called with the edited event. Disabled while the title is empty or the end is not after the start."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "place-card",
+  "title": "Place Card",
+  "description": "A place answer with a drawn map, rating, price band, hours, two reviews and Route, Call, Web, Share pills.",
+  "lead": "A drawn street grid with a pin stands in for a map without loading tiles. Below it sit the rating as stars and a number, the price band, the address and an Open now line that folds out the week's hours. Two review quotes close the body and four pills route, call, open the site or share.",
+  "tier": "generative",
+  "category": "Places",
+  "release": "v0.1",
+  "files": [
+    "src/components/generative/place-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/answer-card",
+    "@poteto/skeleton",
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "boardui (concept): Places Map",
+    "assistant-ui generative places example"
+  ],
+  "demos": [
+    {
+      "id": "place-card-1",
+      "title": "Ready",
+      "description": "A bakery card: a grey street grid with an ink pin, 4.5 amber stars, a $$ price band, Open now with hours that expand, two review quotes and Route, Call, Web, Share pills."
+    },
+    {
+      "id": "place-card-2",
+      "title": "Error",
+      "description": "The places search failed: a red alert line with the provider's 503 message and a Retry pill, which shows skeleton bars briefly before the error returns."
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "PlaceData",
+      "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, phone, website, openNow, hours and reviews."
+    },
+    {
+      "name": "onAction",
+      "type": "(action: \"route\" | \"call\" | \"web\" | \"share\") => void",
+      "description": "Called by the footer pills. Call and Web disable when the place has no phone or website."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy shown in the body when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error body."
+    }
+  ]
+}
