@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { RELEASES, TIERS, type CatalogMeta } from "../src/catalog/types"
+import { themeItem } from "./theme"
 
 const ROOT = process.cwd()
 const CATALOG = join(ROOT, "src/catalog")
@@ -149,14 +150,14 @@ function writeRegistry(metas: CatalogMeta[]) {
     title: "Utils",
     description: "The cn helper configured for the Poteto type scale, shadows and radii.",
     dependencies: ["cn"],
-    registryDependencies: [],
+    registryDependencies: ["@poteto/poteto"],
     files: [{ path: "src/lib/utils.ts", type: "registry:lib" }],
   }
   const registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "poteto",
     homepage: "https://poteto-ui.dev",
-    items: [utils, ...items],
+    items: [themeItem(ROOT), utils, ...items],
   }
   writeFileSync(join(ROOT, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
 }

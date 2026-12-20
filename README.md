@@ -25,6 +25,18 @@ Then:
 bunx --bun shadcn@latest add @poteto/composer
 ```
 
+Every item depends on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. The CLI never overwrites theme keys your app already defines, so load the three faces yourself and expose them as these variables:
+
+```tsx
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jakarta" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+```
+
+Then point `--font-sans` and `--font-mono` in your `@theme inline` block at `var(--font-inter)` and `var(--font-geist-mono)`.
+
 ## Develop
 
 ```bash

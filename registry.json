@@ -4,6 +4,275 @@
   "homepage": "https://poteto-ui.dev",
   "items": [
     {
+      "name": "poteto",
+      "type": "registry:theme",
+      "title": "Poteto theme",
+      "description": "Poteto tokens: ink and wash ladder, type scale, radii, shadows, motion curves and utilities, light and dark.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "registryDependencies": [],
+      "files": [],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-stage": "var(--pt-stage)",
+          "color-surface": "var(--pt-surface)",
+          "color-wash-faint": "color-mix(in srgb, var(--foreground) 4%, var(--card))",
+          "color-wash": "color-mix(in srgb, var(--foreground) 6%, var(--card))",
+          "color-track": "color-mix(in srgb, var(--foreground) 8%, var(--card))",
+          "color-wash-firm": "color-mix(in srgb, var(--foreground) 10%, var(--card))",
+          "color-wash-on": "color-mix(in srgb, var(--foreground) 12%, var(--card))",
+          "color-rule": "color-mix(in srgb, var(--foreground) 16%, var(--card))",
+          "color-ink-36": "color-mix(in srgb, var(--foreground) 36%, var(--card))",
+          "color-ink-52": "color-mix(in srgb, var(--foreground) 52%, var(--card))",
+          "color-ink-64": "color-mix(in srgb, var(--foreground) 64%, var(--card))",
+          "color-ink-76": "color-mix(in srgb, var(--foreground) 76%, var(--card))",
+          "color-ink-2": "var(--pt-ink-2)",
+          "color-ink-3": "var(--pt-ink-3)",
+          "color-ink-5": "var(--pt-ink-5)",
+          "color-signal": "var(--pt-signal)",
+          "color-pick": "var(--pt-pick)",
+          "color-ok": "var(--pt-ok)",
+          "color-warn": "var(--pt-warn)",
+          "color-ember": "var(--pt-ember)",
+          "font-sans": "var(--font-inter, Inter), \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "font-display": "var(--font-jakarta, \"Plus Jakarta Sans\"), var(--font-inter, Inter), sans-serif",
+          "font-heading": "var(--font-display)",
+          "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, \"SF Mono\", Menlo, monospace",
+          "text-meta": "11px",
+          "text-meta--line-height": "14px",
+          "text-caption": "12px",
+          "text-caption--line-height": "16px",
+          "text-ui": "13px",
+          "text-ui--line-height": "17px",
+          "text-label": "14px",
+          "text-label--line-height": "18px",
+          "text-label--letter-spacing": "-0.01em",
+          "text-prose": "15px",
+          "text-prose--line-height": "24px",
+          "text-title": "16px",
+          "text-title--line-height": "20px",
+          "text-title--letter-spacing": "-0.01em",
+          "text-heading": "20px",
+          "text-heading--line-height": "26px",
+          "text-heading--letter-spacing": "-0.02em",
+          "text-figure": "30px",
+          "text-figure--line-height": "32px",
+          "text-display": "52px",
+          "text-display--line-height": "56px",
+          "text-display--letter-spacing": "-0.012em",
+          "radius-dot": "2px",
+          "radius-xs": "6px",
+          "radius-sm": "10px",
+          "radius-md": "14px",
+          "radius-lg": "20px",
+          "radius-xl": "28px",
+          "radius-2xl": "28px",
+          "ease-out-soft": "var(--pt-ease-out)",
+          "ease-pop": "var(--pt-ease-pop)",
+          "ease-spring": "var(--pt-ease-spring)",
+          "ease-fold": "var(--pt-ease-fold)",
+          "ease-squeeze": "var(--pt-ease-squeeze)",
+          "ease-drain": "var(--pt-ease-drain)",
+          "shadow-ring": "0 0 0 1px var(--border)",
+          "shadow-ring-inset": "inset 0 0 0 1px var(--border)",
+          "shadow-float": "0 0 0 1px var(--border), 0 8px 24px -12px rgba(var(--pt-shadow-rgb), 0.18)",
+          "shadow-focus": "0 0 0 2px var(--card), 0 0 0 4px var(--ring)",
+          "animate-shimmer": "pt-shimmer 3.4s linear infinite",
+          "animate-blink": "pt-blink 1s ease-in-out infinite"
+        },
+        "light": {
+          "background": "#ffffff",
+          "foreground": "#17181a",
+          "card": "#ffffff",
+          "card-foreground": "#17181a",
+          "popover": "#ffffff",
+          "popover-foreground": "#17181a",
+          "primary": "#17181a",
+          "primary-foreground": "#ffffff",
+          "secondary": "color-mix(in srgb, var(--foreground) 6%, var(--card))",
+          "secondary-foreground": "#17181a",
+          "muted": "color-mix(in srgb, var(--foreground) 6%, var(--card))",
+          "muted-foreground": "#6f6e68",
+          "accent": "color-mix(in srgb, var(--foreground) 10%, var(--card))",
+          "accent-foreground": "#17181a",
+          "destructive": "#e5484d",
+          "border": "rgba(23, 24, 26, 0.08)",
+          "input": "rgba(23, 24, 26, 0.08)",
+          "ring": "rgba(23, 24, 26, 0.45)",
+          "chart-1": "#3d7bff",
+          "chart-2": "#d77bf2",
+          "chart-3": "#ff7a1a",
+          "chart-4": "#ffbe1a",
+          "chart-5": "#34c759",
+          "radius": "1.25rem",
+          "sidebar": "#f1f1f0",
+          "sidebar-foreground": "#17181a",
+          "sidebar-primary": "#17181a",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "color-mix(in srgb, var(--foreground) 6%, var(--sidebar))",
+          "sidebar-accent-foreground": "#17181a",
+          "sidebar-border": "rgba(23, 24, 26, 0.08)",
+          "sidebar-ring": "rgba(23, 24, 26, 0.45)",
+          "pt-stage": "#f1f1f0",
+          "pt-surface": "#f7f7f6",
+          "pt-ink-2": "#3c3b37",
+          "pt-ink-3": "#5c5b56",
+          "pt-ink-5": "#85847e",
+          "pt-signal": "#2231dd",
+          "pt-pick": "#0d99ff",
+          "pt-ok": "#1f9d55",
+          "pt-warn": "#e09a12",
+          "pt-ember": "#b8431c",
+          "pt-shadow-rgb": "23, 24, 26",
+          "pt-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "pt-ease-pop": "cubic-bezier(0.24, 1.34, 0.38, 1)",
+          "pt-ease-spring": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+          "pt-ease-fold": "cubic-bezier(0.65, 0, 0.2, 1)",
+          "pt-ease-squeeze": "cubic-bezier(0.33, 0, 0.2, 1)",
+          "pt-ease-drain": "cubic-bezier(0.55, 0, 0.75, 0.4)",
+          "pt-dur-instant": "160ms",
+          "pt-dur-quick": "220ms",
+          "pt-dur-base": "260ms",
+          "pt-dur-settle": "420ms",
+          "pt-dur-gesture": "760ms",
+          "pt-dur-fold": "820ms"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#ffffff",
+          "card": "#1a1a1a",
+          "card-foreground": "#ffffff",
+          "popover": "#262626",
+          "popover-foreground": "#ffffff",
+          "primary": "#ffffff",
+          "primary-foreground": "#000000",
+          "secondary": "color-mix(in srgb, var(--foreground) 8%, var(--card))",
+          "secondary-foreground": "#ffffff",
+          "muted": "color-mix(in srgb, var(--foreground) 8%, var(--card))",
+          "muted-foreground": "#828282",
+          "accent": "color-mix(in srgb, var(--foreground) 12%, var(--card))",
+          "accent-foreground": "#ffffff",
+          "border": "rgba(255, 255, 255, 0.08)",
+          "input": "rgba(255, 255, 255, 0.08)",
+          "ring": "rgba(255, 255, 255, 0.45)",
+          "sidebar": "#0f0f0f",
+          "sidebar-foreground": "#ffffff",
+          "sidebar-primary": "#ffffff",
+          "sidebar-primary-foreground": "#000000",
+          "sidebar-accent": "color-mix(in srgb, var(--foreground) 8%, var(--sidebar))",
+          "sidebar-accent-foreground": "#ffffff",
+          "sidebar-border": "rgba(255, 255, 255, 0.08)",
+          "sidebar-ring": "rgba(255, 255, 255, 0.45)",
+          "pt-stage": "#0f0f0f",
+          "pt-surface": "#181818",
+          "pt-ink-2": "#b4b4b4",
+          "pt-ink-3": "#9a9a9a",
+          "pt-ink-5": "#6b6b6b",
+          "pt-signal": "#6b78ff",
+          "pt-pick": "#3aa9ff",
+          "pt-ok": "#34d17a",
+          "pt-warn": "#ffbe1a",
+          "pt-ember": "#ff7a1a",
+          "pt-shadow-rgb": "0, 0, 0"
+        }
+      },
+      "css": {
+        "@utility press": {
+          "transition": "scale var(--pt-dur-instant) var(--pt-ease-out)",
+          "&:active:not(:disabled):not([aria-disabled=\"true\"])": {
+            "scale": "0.96"
+          }
+        },
+        "@utility focus-ring": {
+          "&:focus-visible": {
+            "outline": "none",
+            "box-shadow": "var(--shadow-focus)"
+          }
+        },
+        "@utility glass": {
+          "background": "color-mix(in srgb, var(--card) 80%, transparent)",
+          "-webkit-backdrop-filter": "blur(8px) saturate(150%)",
+          "backdrop-filter": "blur(8px) saturate(150%)"
+        },
+        "@utility text-shimmer": {
+          "color": "transparent",
+          "background-image": "linear-gradient( 100deg, var(--muted-foreground) 16%, var(--muted-foreground) 38%, var(--foreground) 50%, var(--muted-foreground) 62%, var(--muted-foreground) 84% )",
+          "background-size": "300% 100%",
+          "background-position": "200% center",
+          "background-clip": "text",
+          "-webkit-background-clip": "text",
+          "animation": "pt-shimmer 3.4s linear infinite"
+        },
+        "@utility hit-area": {
+          "position": "relative",
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "-12px -4px"
+          }
+        },
+        "@keyframes pt-shimmer": {
+          "from": {
+            "background-position": "200% center"
+          },
+          "to": {
+            "background-position": "-100% center"
+          }
+        },
+        "@keyframes pt-blink": {
+          "0%, 100%": {
+            "opacity": "1"
+          },
+          "50%": {
+            "opacity": "0.25"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".text-shimmer": {
+            "color": "var(--muted-foreground)",
+            "background-image": "none",
+            "animation": "none"
+          },
+          "*, *::before, *::after": {
+            "animation-iteration-count": "1 !important",
+            "scroll-behavior": "auto !important"
+          }
+        }
+      }
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -11,7 +280,9 @@
       "dependencies": [
         "cn"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "@poteto/poteto"
+      ],
       "files": [
         {
           "path": "src/lib/utils.ts",
