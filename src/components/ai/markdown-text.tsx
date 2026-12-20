@@ -261,8 +261,8 @@ function renderBlocks(blocks: Block[], caret: boolean, key = "b"): React.ReactNo
             key={k}
             start={block.ordered && block.start !== 1 ? block.start : undefined}
             className={cn(
-              "flex flex-col gap-1 pl-5 marker:text-ink-52",
-              block.ordered ? "list-decimal marker:font-mono marker:text-ui" : "list-disc"
+              "flex flex-col gap-1 marker:text-ink-52",
+              block.ordered ? "list-decimal pl-6 marker:font-mono marker:text-ui" : "list-disc pl-5"
             )}
           >
             {block.items.map((item, itemIndex) => (

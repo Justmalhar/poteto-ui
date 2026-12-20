@@ -17,6 +17,8 @@ type ThreadProps = React.ComponentProps<typeof MessageScroller> & {
   autoScroll?: boolean
   /** Distance from the bottom, in px, before the thread stops following and offers the scroll button. */
   threshold?: number
+  /** Where the thread opens: at the newest message (end) or the first (start), as a shared transcript does. */
+  defaultScrollPosition?: React.ComponentProps<typeof MessageScrollerProvider>["defaultScrollPosition"]
   /** Marks the conversation busy for assistive tech while a reply streams. */
   streaming?: boolean
   contentClassName?: string
@@ -27,6 +29,7 @@ type ThreadProps = React.ComponentProps<typeof MessageScroller> & {
 function Thread({
   autoScroll = true,
   threshold = 80,
+  defaultScrollPosition,
   streaming = false,
   className,
   contentClassName,
@@ -35,7 +38,7 @@ function Thread({
   ...props
 }: ThreadProps) {
   return (
-    <MessageScrollerProvider autoScroll={autoScroll} scrollEdgeThreshold={threshold}>
+    <MessageScrollerProvider autoScroll={autoScroll} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
       <div data-slot="thread" className={cn("flex size-full min-h-0 flex-col", className)}>
         <MessageScroller className="flex-1" {...props}>
           <MessageScrollerViewport aria-label="Conversation">

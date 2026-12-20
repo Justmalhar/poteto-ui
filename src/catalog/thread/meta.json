@@ -6,19 +6,68 @@
   "tier": "ai",
   "category": "Thread",
   "release": "v0.1",
-  "files": ["src/components/ai/thread.tsx", "src/components/ui/message-scroller.tsx"],
-  "dependencies": ["@shadcn/react", "lucide-react"],
-  "registryDependencies": ["@poteto/button", "@poteto/composer"],
-  "inspiration": ["shadcn message-scroller", "boardui:application/agent-chat"],
+  "files": [
+    "src/components/ai/thread.tsx",
+    "src/components/ui/message-scroller.tsx"
+  ],
+  "dependencies": [
+    "@shadcn/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@poteto/button",
+    "@poteto/composer"
+  ],
+  "inspiration": [
+    "shadcn message-scroller",
+    "boardui:application/agent-chat"
+  ],
   "demos": [
-    {"id": "thread-1", "title": "Streaming reply", "description": "A reply streams in and the thread follows; scroll up to stop following"},
-    {"id": "thread-2", "title": "Long history", "description": "A long trip plan opened at the newest message; scroll up for the jump back button"}
+    {
+      "id": "thread-1",
+      "title": "Streaming reply",
+      "description": "A reply streams in and the thread follows; scroll up to stop following"
+    },
+    {
+      "id": "thread-2",
+      "title": "Long history",
+      "description": "A long trip plan opened at the newest message; scroll up for the jump back button"
+    }
   ],
   "props": [
-    {"name": "autoScroll", "type": "boolean", "default": "true", "description": "Follow the newest content while the reader is near the bottom."},
-    {"name": "threshold", "type": "number", "default": "80", "description": "Pixels from the bottom before following stops and the scroll button shows."},
-    {"name": "streaming", "type": "boolean", "default": "false", "description": "Sets aria-busy on the conversation while a reply streams."},
-    {"name": "footer", "type": "ReactNode", "description": "Pinned under the scroll area, usually the composer."},
-    {"name": "contentClassName", "type": "string", "description": "Classes for the reading column, which defaults to 720px wide."}
+    {
+      "name": "autoScroll",
+      "type": "boolean",
+      "default": "true",
+      "description": "Follow the newest content while the reader is near the bottom."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "80",
+      "description": "Pixels from the bottom before following stops and the scroll button shows."
+    },
+    {
+      "name": "defaultScrollPosition",
+      "type": "\"start\" | \"end\"",
+      "default": "\"end\"",
+      "description": "Where the thread opens. Use start for a transcript read from the top, such as a shared conversation."
+    },
+    {
+      "name": "streaming",
+      "type": "boolean",
+      "default": "false",
+      "description": "Sets aria-busy on the conversation while a reply streams."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "description": "Pinned under the scroll area, usually the composer."
+    },
+    {
+      "name": "contentClassName",
+      "type": "string",
+      "description": "Classes for the reading column, which defaults to 720px wide."
+    }
   ]
 }
