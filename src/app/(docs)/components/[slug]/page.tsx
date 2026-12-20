@@ -60,9 +60,10 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
     })
   )
   const isBase = item.tier === "base"
+  const installable = item.tier !== "foundation"
   const toc = [
     ...(isBase ? [] : [{ id: "preview", title: "Preview" }]),
-    { id: "installation", title: "Installation" },
+    ...(installable ? [{ id: "installation", title: "Installation" }] : []),
     ...item.demos.map((demo) => ({ id: demo.id, title: demo.title })),
     ...(item.props?.length ? [{ id: "props", title: "Props" }] : []),
   ]
@@ -83,6 +84,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
           </section>
         )}
 
+        {installable && (
         <section id="installation" className="flex scroll-mt-20 flex-col gap-3">
           <h2 className="text-heading font-medium">Installation</h2>
           <p className="text-prose text-muted-foreground">Add the component with the shadcn CLI. Dark mode is ready: it follows Poteto tokens automatically.</p>
@@ -101,6 +103,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
             </div>
           </details>
         </section>
+        )}
 
         {isBase ? (
           <div className="grid gap-4 lg:grid-cols-2">

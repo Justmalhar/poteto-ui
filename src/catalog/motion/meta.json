@@ -1,0 +1,19 @@
+{
+  "name": "motion",
+  "title": "Motion",
+  "description": "Six easing curves, six durations, two springs and one press.",
+  "lead": "Poteto moves fast and settles soft: most transitions are 160ms on the ease-out curve, and nothing in the UI runs longer than 820ms except continuous states like streaming. Pressables shrink to 0.96 instead of lifting. With reduced motion on, state changes stay and travel goes.",
+  "tier": "foundation",
+  "category": "Foundations",
+  "release": "v0.1",
+  "files": ["src/app/globals.css"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "inspiration": ["bencho motion tokens", "boardui:foundations/motion"],
+  "demos": [
+    { "id": "motion-1", "title": "Easing curves", "description": "Six dots on six tracks, one per --pt-ease- curve, that travel together over 820ms when you press Play so the overshoot and the slow fold are easy to compare." },
+    { "id": "motion-2", "title": "Durations", "description": "Bars for the six --pt-dur- tokens from 160 to 820ms, each filling over its own duration when you press Play." },
+    { "id": "motion-3", "title": "Springs", "description": "The snappy and bouncy springs from motion/react side by side, each moving a chip across a track when you press Play." },
+    { "id": "motion-4", "title": "Press", "description": "An ink button, a wash chip and a card tile that shrink to 0.96 while held and spring back on release; nothing lifts on hover." }
+  ]
+}

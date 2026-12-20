@@ -1,0 +1,19 @@
+{
+  "name": "color",
+  "title": "Color",
+  "description": "One ink mixed into one slab, a ten step wash ladder, and a five hue data palette.",
+  "lead": "Every grey in Poteto is a percentage of ink mixed into the slab it sits on, so the same token is right in light mode, dark mode and on any card. Color only appears when it carries information: a series in a chart or the status of a run. Every swatch on this page reads its CSS variable live, so toggle the theme and watch it flip.",
+  "tier": "foundation",
+  "category": "Foundations",
+  "release": "v0.1",
+  "files": ["src/app/globals.css"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "inspiration": ["bencho pane tokens", "boardui:foundations/color"],
+  "demos": [
+    { "id": "color-1", "title": "The ink model", "description": "The same five wash utilities on a white card and on a card whose slab is set to the stage grey; each chip recomputes against its own slab." },
+    { "id": "color-2", "title": "Base tokens", "description": "Labelled swatches for the shadcn variables and the --pt- extensions, each showing its token name and role." },
+    { "id": "color-3", "title": "Wash ladder", "description": "A strip on a card stepping from wash-faint at 4% to ink-76 at 76%, each rung named with its mix and use." },
+    { "id": "color-4", "title": "Data and status", "description": "The chart-1 to chart-5 series as a stacked context bar with its mono ink alternative beside it, then the four solid status colours." }
+  ]
+}

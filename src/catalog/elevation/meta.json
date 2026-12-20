@@ -1,0 +1,18 @@
+{
+  "name": "elevation",
+  "title": "Elevation",
+  "description": "Flat, ring, inset ring, float and glass, one focus ring, and the radius scale.",
+  "lead": "Most surfaces are flat: a white slab on the warm stage needs no edge at all. A one pixel spread ring separates same-tone layers without shifting layout, a soft float shadow is reserved for menus and popovers, and glass only appears over content that moves underneath. Every corner comes from a seven step radius scale.",
+  "tier": "foundation",
+  "category": "Foundations",
+  "release": "v0.1",
+  "files": ["src/app/globals.css"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "inspiration": ["bencho pane edge", "boardui:foundations/elevation"],
+  "demos": [
+    { "id": "elevation-1", "title": "Tiers", "description": "Five tiles on the stage: a flat slab, a ring, an inset ring, a float and a glass layer over a moving colour field, each named with its utility." },
+    { "id": "elevation-2", "title": "Focus ring", "description": "A wash pill, an input and an ink Send button showing the two band focus ring; the ink fill swaps its outer band to signal blue. Tab through to see it live." },
+    { "id": "elevation-3", "title": "Radius scale", "description": "Seven squares from rounded-dot at 2px to rounded-full, each labelled with its token, value and typical use." }
+  ]
+}

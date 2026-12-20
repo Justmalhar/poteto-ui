@@ -1,0 +1,18 @@
+{
+  "name": "iconography",
+  "title": "Iconography",
+  "description": "Lucide at 14, 16, 18 and 20px, stroke 2, ink-3 at rest and full ink on hover.",
+  "lead": "Poteto draws every icon with lucide-react at a stroke width of 2. Size follows the control: 14 inside a 28px pill, 16 in most controls, 18 in the composer toolbar, 20 standing alone. Icons rest in ink-3 and take full ink on hover; status icons keep their solid status colour.",
+  "tier": "foundation",
+  "category": "Foundations",
+  "release": "v0.1",
+  "files": ["src/app/globals.css"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "inspiration": ["bencho icon buttons", "boardui:foundations/iconography"],
+  "demos": [
+    { "id": "iconography-1", "title": "Sizes", "description": "The same five chat icons at 14, 16, 18 and 20px with stroke 2, each row labelled with its size and where it is used." },
+    { "id": "iconography-2", "title": "Rest and hover", "description": "A message action row whose icons rest in ink-3 and turn full ink with a wash circle on hover, beside a static pair showing both colours." },
+    { "id": "iconography-3", "title": "Status icons", "description": "Success, error, warning and info icons in their solid status colours next to the run states they mark." }
+  ]
+}
