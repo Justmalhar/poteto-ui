@@ -57,6 +57,11 @@
       "name": "snapPoints",
       "type": "DrawerSnapPoint[]",
       "description": "On Drawer. Heights the sheet rests at between closed and full."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "description": "DrawerContent only. Portals into this element so the drawer covers it instead of the viewport, as a template inside a page does. The element must be relative."
     }
   ]
 }

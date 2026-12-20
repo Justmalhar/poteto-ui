@@ -151,25 +151,30 @@ function DateRangePanel({
   const today = startOfDay(todayProp ?? clock)
   const [draft, setDraft] = React.useState<DayPickerRange | undefined>(value ?? undefined)
   const [compare, setCompare] = React.useState(!!value?.compare)
-  const [month, setMonth] = React.useState(() => startOfDay(value?.to ?? today))
   const mobile = useIsMobile()
   const months = numberOfMonths ?? (mobile ? 1 : 2)
+  // With several months, end the view on the range's last month so the right side is never all future.
+  const firstMonthFor = (d: Date) => (months > 1 ? utc(d.getUTCFullYear(), d.getUTCMonth() - months + 1, 1) : startOfDay(d))
+  const [month, setMonth] = React.useState(() => firstMonthFor(value?.to ?? today))
   const complete = draft?.from ? { from: startOfDay(draft.from), to: startOfDay(draft.to ?? draft.from) } : null
   const compareId = React.useId()
 
   const pick = (preset: DateRangePreset) => {
     const r = preset.range(today)
     setDraft(r)
-    setMonth(months > 1 ? utc(r.to.getUTCFullYear(), r.to.getUTCMonth() - 1, 1) : r.to)
+    setMonth(firstMonthFor(r.to))
   }
 
   return (
     <div className="flex max-w-full flex-col">
-      <div className="flex max-w-full flex-col sm:flex-row">
+      <div className={cn("flex max-w-full", mobile ? "flex-col" : "flex-row")}>
         {presets && presets.length > 0 && (
           <ul
             aria-label="Presets"
-            className="flex shrink-0 gap-1 overflow-x-auto p-2 shadow-[inset_0_-1px_0_var(--border)] sm:w-40 sm:flex-col sm:overflow-visible sm:shadow-[inset_-1px_0_0_var(--border)]"
+            className={cn(
+              "flex shrink-0 gap-1 p-2",
+              mobile ? "overflow-x-auto shadow-[inset_0_-1px_0_var(--border)]" : "w-40 flex-col shadow-[inset_-1px_0_0_var(--border)]",
+            )}
           >
             {presets.map((preset) => {
               const r = preset.range(today)
@@ -192,7 +197,7 @@ function DateRangePanel({
             })}
           </ul>
         )}
-        <div className="flex justify-center p-2 sm:p-3">
+        <div className={cn("flex justify-center", mobile ? "p-2" : "p-3")}>
           <Calendar
             mode="range"
             timeZone="UTC"
@@ -202,8 +207,9 @@ function DateRangePanel({
             month={month}
             onMonthChange={setMonth}
             numberOfMonths={months}
+            endMonth={today}
             disabled={{ after: today }}
-            classNames={{ months: "relative flex flex-col gap-4 sm:flex-row sm:gap-6" }}
+            classNames={{ months: "relative flex flex-wrap gap-x-6 gap-y-4" }}
           />
         </div>
       </div>

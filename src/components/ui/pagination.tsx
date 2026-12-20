@@ -10,7 +10,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       role="navigation"
       aria-label="pagination"
       data-slot="pagination"
-      className={cn("mx-auto flex w-full justify-center", className)}
+      className={cn("@container mx-auto flex w-full justify-center", className)}
       {...props}
     />
   )
@@ -23,7 +23,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5 tabular-nums sm:gap-1", className)}
+      className={cn("flex items-center gap-0.5 tabular-nums @md:gap-1", className)}
       {...props}
     />
   )
@@ -75,11 +75,11 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("max-sm:w-9 max-sm:px-0!", className)}
+      className={cn("@max-md:w-9 @max-md:px-0!", className)}
       {...props}
     >
       <ChevronLeftIcon data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden @md:block">{text}</span>
     </PaginationLink>
   )
 }
@@ -93,10 +93,10 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("max-sm:w-9 max-sm:px-0!", className)}
+      className={cn("@max-md:w-9 @max-md:px-0!", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden @md:block">{text}</span>
       <ChevronRightIcon data-icon="inline-end" />
     </PaginationLink>
   )

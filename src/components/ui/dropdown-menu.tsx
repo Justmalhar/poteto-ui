@@ -158,7 +158,7 @@ function DropdownMenuLabel({
   return (
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={cn("px-2.5 pt-2 pb-1 text-caption text-muted-foreground data-inset:pl-[34px]", className)}
       {...props}
     />
@@ -177,7 +177,7 @@ function DropdownMenuItem({
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      data-inset={inset}
+      data-inset={inset || undefined}
       data-variant={variant}
       className={cn("group/dropdown-menu-item", menuItemClassName, className)}
       {...props}
@@ -200,7 +200,7 @@ function DropdownMenuSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={cn(menuItemClassName, "data-popup-open:not-data-highlighted:bg-wash", className)}
       {...props}
     >
@@ -243,7 +243,7 @@ function DropdownMenuCheckboxItem({
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={cn(menuItemClassName, "pr-9", className)}
       checked={checked}
       {...props}
@@ -276,7 +276,7 @@ function DropdownMenuRadioItem({
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={cn(menuItemClassName, "pr-9", className)}
       {...props}
     >

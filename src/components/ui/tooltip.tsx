@@ -1,18 +1,28 @@
 "use client"
 
+import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "@/lib/utils"
 
+// Base UI resolves trigger delay before the provider's, so the trigger only
+// sets its own default outside a provider.
+const InProviderContext = React.createContext(false)
+
 function TooltipProvider({ delay = 400, closeDelay = 0, ...props }: TooltipPrimitive.Provider.Props) {
-  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} closeDelay={closeDelay} {...props} />
+  return (
+    <InProviderContext.Provider value>
+      <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} closeDelay={closeDelay} {...props} />
+    </InProviderContext.Provider>
+  )
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-function TooltipTrigger({ delay = 400, closeDelay = 0, ...props }: TooltipPrimitive.Trigger.Props) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" delay={delay} closeDelay={closeDelay} {...props} />
+function TooltipTrigger({ delay, ...props }: TooltipPrimitive.Trigger.Props) {
+  const inProvider = React.useContext(InProviderContext)
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" delay={delay ?? (inProvider ? undefined : 400)} {...props} />
 }
 
 function TooltipContent({

@@ -1,1 +1,63 @@
-{"name": "alert-dialog", "title": "Alert Dialog", "description": "Confirms an action that cannot be undone before it happens", "lead": "Asks for a decision before something permanent, like deleting a chat. It cannot be dismissed by clicking outside, and Cancel is a wash pill so the confirm reads first.", "tier": "base", "category": "Overlays", "release": "v0.1", "files": ["src/components/ui/alert-dialog.tsx"], "dependencies": ["@base-ui/react"], "registryDependencies": ["@poteto/button"], "inspiration": ["shadcn Alert Dialog", "ChatGPT delete chat confirm"], "demos": [{"id": "alert-dialog-1", "title": "Archive a chat", "description": "A confirm with one line of context, Cancel and an ink Archive pill"}, {"id": "alert-dialog-2", "title": "Media and small size", "description": "A confirm led by an icon, and a narrow one whose two pills split the footer"}, {"id": "alert-dialog-3", "title": "Destructive pending", "description": "Clear everything spins while it works, and Cancel waits until it is done"}, {"id": "alert-dialog-4", "title": "Delete from a list", "description": "Each chat row shows a trash button; confirming removes that row"}], "props": [{"name": "size", "type": "\"default\" | \"sm\"", "default": "\"default\"", "description": "On AlertDialogContent. sm narrows to 320px, centers the header and splits the footer into two equal pills."}, {"name": "variant", "type": "Button variant", "default": "\"secondary\"", "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."}]}
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "Confirms an action that cannot be undone before it happens",
+  "lead": "Asks for a decision before something permanent, like deleting a chat. It cannot be dismissed by clicking outside, and Cancel is a wash pill so the confirm reads first.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/alert-dialog.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@poteto/button"
+  ],
+  "inspiration": [
+    "shadcn Alert Dialog",
+    "ChatGPT delete chat confirm"
+  ],
+  "demos": [
+    {
+      "id": "alert-dialog-1",
+      "title": "Archive a chat",
+      "description": "A confirm with one line of context, Cancel and an ink Archive pill"
+    },
+    {
+      "id": "alert-dialog-2",
+      "title": "Media and small size",
+      "description": "A confirm led by an icon, and a narrow one whose two pills split the footer"
+    },
+    {
+      "id": "alert-dialog-3",
+      "title": "Destructive pending",
+      "description": "Clear everything spins while it works, and Cancel waits until it is done"
+    },
+    {
+      "id": "alert-dialog-4",
+      "title": "Delete from a list",
+      "description": "Each chat row shows a trash button; confirming removes that row"
+    }
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "default": "\"default\"",
+      "description": "On AlertDialogContent. sm narrows to 320px, centers the header and splits the footer into two equal pills."
+    },
+    {
+      "name": "variant",
+      "type": "Button variant",
+      "default": "\"secondary\"",
+      "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "description": "AlertDialogContent only. Portals into this element so the dialog covers it instead of the viewport, as a template inside a page does. The element must be relative."
+    }
+  ]
+}

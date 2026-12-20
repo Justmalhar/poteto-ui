@@ -66,6 +66,7 @@ function TreeView({
   onSelectedChange,
   guides = true,
   className,
+  onKeyDown: onKeyDownProp,
   ...props
 }: TreeViewProps) {
   const [expanded, setExpanded] = useControllable(expandedProp, defaultExpanded)
@@ -79,7 +80,7 @@ function TreeView({
   const tabId = rows.some((r) => r.item.id === focusId) ? focusId : (rows.find((r) => selected.includes(r.item.id)) ?? rows[0])?.item.id
 
   const setOpen = (item: TreeViewItem, next: boolean) => {
-    if (open.has(item.id) === next) return
+    if (item.disabled || open.has(item.id) === next) return
     const ids = next ? [...expanded, item.id] : expanded.filter((id) => id !== item.id)
     setExpanded(ids)
     onExpandedChange?.(ids, item)
@@ -100,6 +101,8 @@ function TreeView({
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    onKeyDownProp?.(e)
+    if (e.defaultPrevented) return
     const at = rows.findIndex((r) => r.item.id === tabId)
     const row = rows[at]
     if (!row || e.altKey || e.ctrlKey || e.metaKey) return
@@ -128,7 +131,7 @@ function TreeView({
         else if (item.children?.length) focus(item.children[0].id)
         break
       case "ArrowLeft":
-        if (isBranch(item) && open.has(item.id)) setOpen(item, false)
+        if (isBranch(item) && open.has(item.id) && !item.disabled) setOpen(item, false)
         else focus(row.parent)
         break
       case "Enter":
@@ -140,7 +143,7 @@ function TreeView({
         else select(item, "toggle")
         break
       case "*": {
-        const siblings = rows.filter((r) => r.parent === row.parent && isBranch(r.item) && !open.has(r.item.id))
+        const siblings = rows.filter((r) => r.parent === row.parent && isBranch(r.item) && !r.item.disabled && !open.has(r.item.id))
         siblings.forEach((r) => onExpandedChange?.([...expanded, ...siblings.map((s) => s.item.id)], r.item))
         setExpanded([...expanded, ...siblings.map((s) => s.item.id)])
         break
@@ -169,9 +172,9 @@ function TreeView({
       role="tree"
       data-slot="tree-view"
       aria-multiselectable={selectionMode === "multiple" || undefined}
-      onKeyDown={onKeyDown}
       className={cn("flex min-w-0 flex-col text-ui outline-none", className)}
       {...props}
+      onKeyDown={onKeyDown}
     >
       {items.map((item, i) => (
         <TreeNode key={item.id} item={item} level={1} pos={i + 1} size={items.length} ctx={ctx} />

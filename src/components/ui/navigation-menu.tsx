@@ -146,7 +146,7 @@ function NavigationMenuIndicator({
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-indicator"
       className={cn(
-        "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden transition-opacity duration-[160ms] data-[state=hidden]:opacity-0",
+        "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden transition-opacity duration-[160ms] not-data-popup-open:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}

@@ -43,13 +43,13 @@
       "name": "delay",
       "type": "number",
       "default": "400",
-      "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it opens."
+      "description": "On TooltipProvider, or on TooltipTrigger to override it. Milliseconds before it opens. A trigger outside a provider waits 400."
     },
     {
       "name": "closeDelay",
       "type": "number",
       "default": "0",
-      "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it closes."
+      "description": "On TooltipProvider, or on TooltipTrigger to override it. Milliseconds before it closes."
     },
     {
       "name": "side",

@@ -84,17 +84,21 @@ function Carousel({
     api?.scrollNext(reduce)
   }, [api, reduce])
 
+  const axis = orientation || (opts?.axis === "y" ? "vertical" : "horizontal")
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "ArrowLeft") {
+      // Arrows inside a text field move the caret, not the slides.
+      if ((event.target as HTMLElement).closest("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return
+      const [prev, next] = axis === "vertical" ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"]
+      if (event.key === prev) {
         event.preventDefault()
         scrollPrev()
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === next) {
         event.preventDefault()
         scrollNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [axis, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -108,8 +112,7 @@ function Carousel({
         carouselRef,
         api: api,
         opts,
-        orientation:
-          orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
+        orientation: axis,
         scrollPrev,
         scrollNext,
         canScrollPrev,

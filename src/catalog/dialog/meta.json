@@ -64,6 +64,11 @@
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
       "description": "On Dialog. Fires when Escape, the scrim or a Close button asks to close."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "description": "DialogContent only. Portals into this element so the dialog covers it instead of the viewport, as a template inside a page does. The element must be relative."
     }
   ]
 }
