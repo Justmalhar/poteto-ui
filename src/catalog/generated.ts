@@ -6,8 +6,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "accordion",
     "title": "Accordion",
-    "description": "Stacked disclosures separated by space, with a chevron that turns 180 degrees in 220ms.",
-    "lead": "A list of sections that open in place, for FAQs, settings groups and memory. Rows are separated by a 4px gap rather than rules, and an open row takes a faint wash. The chevron turns 180 degrees in 220ms while the height eases open.",
+    "description": "Stacked sections that open in place, separated by space",
+    "lead": "A list of sections that open in place, for FAQs, settings and memory. An open row takes a faint wash while the chevron turns and the height eases open.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -26,23 +26,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "accordion-1",
-        "title": "Default",
-        "description": "Three assistant FAQs, one open at a time, each row a 44px pill that washes on hover."
+        "title": "Assistant FAQ",
+        "description": "Three common questions, one open at a time"
       },
       {
         "id": "accordion-2",
         "title": "Multiple open",
-        "description": "Context window and Tools both start open; Rate limits opens alongside them instead of closing the others."
+        "description": "Context window and Tools start open, and Rate limits opens beside them"
       },
       {
         "id": "accordion-3",
         "title": "Disabled row",
-        "description": "A data controls list where the Single sign on row is faded with a lock icon and cannot open."
+        "description": "Single sign on is faded with a lock and cannot open"
       },
       {
         "id": "accordion-4",
         "title": "Memory groups",
-        "description": "A card of saved memories grouped as Work, Places and Preferences, each with an icon and a count."
+        "description": "Saved memories grouped as Work, Places and Preferences, each with a count"
       }
     ],
     "props": [
@@ -62,14 +62,130 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "On AccordionItem. Fades the row to half and blocks opening."
+      },
+      {
+        "name": "value",
+        "type": "any[]",
+        "description": "On Accordion. Open rows when controlled; pair with onValueChange."
+      }
+    ]
+  },
+  {
+    "name": "agent-limits",
+    "title": "Agent limits",
+    "description": "Shows how much of a plan is left and when it resets",
+    "lead": "A usage card with a bar for each limit that turns amber near the edge and red when it runs out. When a limit is hit mid-conversation, a notice takes the reply's place with a live reset countdown.",
+    "tier": "ai",
+    "category": "Observability",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/agent-limits.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/progress"
+    ],
+    "inspiration": [
+      "boardui (concept): Agent Limits"
+    ],
+    "demos": [
+      {
+        "id": "agent-limits-1",
+        "title": "Usage card",
+        "description": "Messages well inside the limit, tokens past 80 percent in amber, a reset countdown and Upgrade"
+      },
+      {
+        "id": "agent-limits-2",
+        "title": "Limit hit in the thread",
+        "description": "The notice that replaces a reply when the plan runs out, counting down to the reset"
+      },
+      {
+        "id": "agent-limits-3",
+        "title": "Watch it fill",
+        "description": "Send messages until the bar goes amber, then red. The limit resets itself after fifteen seconds"
+      }
+    ],
+    "props": [
+      {
+        "name": "AgentLimits.plan",
+        "type": "string",
+        "description": "Plan name, shown as a badge beside the title."
+      },
+      {
+        "name": "AgentLimits.meters",
+        "type": "{ label: string; used: number; limit: number; format?: (value: number) => string }[]",
+        "description": "One bar per limit. Format turns raw counts into text such as 1.74M."
+      },
+      {
+        "name": "AgentLimits.title",
+        "type": "string",
+        "default": "\"Usage\"",
+        "description": "Card heading."
+      },
+      {
+        "name": "AgentLimits.warnAt",
+        "type": "number",
+        "default": "0.8",
+        "description": "Share of a limit where its bar turns amber. A full limit is always red."
+      },
+      {
+        "name": "AgentLimits.resetIn",
+        "type": "number",
+        "description": "Seconds until the limits reset. Counts down in place with tabular numerals."
+      },
+      {
+        "name": "AgentLimits.onReset",
+        "type": "() => void",
+        "description": "Called when the countdown reaches zero."
+      },
+      {
+        "name": "AgentLimits.onUpgrade",
+        "type": "() => void",
+        "description": "Shows the Upgrade pill and handles its press."
+      },
+      {
+        "name": "AgentLimits.upgradeLabel",
+        "type": "string",
+        "default": "\"Upgrade\"",
+        "description": "Label for the Upgrade pill."
+      },
+      {
+        "name": "AgentLimits.stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "AgentLimitNotice.reason",
+        "type": "ReactNode",
+        "description": "One line on what ran out."
+      },
+      {
+        "name": "AgentLimitNotice.resetIn",
+        "type": "number",
+        "description": "Seconds until the limit resets, shown under the reason."
+      },
+      {
+        "name": "AgentLimitNotice.onReset",
+        "type": "() => void",
+        "description": "Called when the countdown reaches zero."
+      },
+      {
+        "name": "AgentLimitNotice.onUpgrade",
+        "type": "() => void",
+        "description": "Shows a 28px Upgrade pill at the right."
       }
     ]
   },
   {
     "name": "agent-plan",
     "title": "Agent plan",
-    "description": "A live step list with a glyph and a timer per step under a Step 3 of 7 bar.",
-    "lead": "The plan a running agent is working through, one 32px row per step. Each row carries a glyph that moves from an empty circle to a spinner to a green check, or a red x when it fails, and its elapsed time in mono. The active label shimmers, and a 4px bar under Step 3 of 7 fills as steps finish.",
+    "description": "Shows each step of a running agent as it starts, finishes or fails",
+    "lead": "The plan a running agent is working through, one row per step with a status glyph and its elapsed time. The active step shimmers, and the bar under Step 3 of 7 fills as steps finish.",
     "tier": "ai",
     "category": "Agents",
     "release": "v0.1",
@@ -94,12 +210,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "agent-plan-1",
         "title": "Live run",
-        "description": "Seven steps tick through one at a time: the active label shimmers beside a spinner and a counting timer, finished rows settle to grey with a green check, and the header climbs from Step 1 of 7 to 7 of 7 done. A Replay pill restarts it."
+        "description": "Seven steps tick through one by one while the header counts up; Replay starts it again"
       },
       {
         "id": "agent-plan-2",
         "title": "A step failed",
-        "description": "A migration plan stopped at Step 4 of 6: three checks, a red x on the production import at 63.4s, two empty circles, and the explanation below."
+        "description": "A migration stops at step four with a red x, leaving the later steps untouched"
       }
     ],
     "props": [
@@ -125,8 +241,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "agent-thinking",
     "title": "Agent thinking",
-    "description": "An ink indicator, a shimmering status label and an elapsed timer.",
-    "lead": "The status line that sits above the composer while a response is being worked on. Four indicators share one anatomy: a 16px mark, a label with a slow shimmer, and a monospace timer that counts in tenths. With reduced motion the grid rests at 36% ink and the label stops shimmering, while the timer keeps counting.",
+    "description": "Tells people the assistant is working, and for how long",
+    "lead": "The status line above the composer while a reply is in progress, with an indicator, a shimmering label and a timer that counts in tenths. With reduced motion everything rests and only the timer keeps counting.",
     "tier": "ai",
     "category": "Reasoning",
     "release": "v0.1",
@@ -143,13 +259,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "agent-thinking-1",
-        "title": "Variants",
-        "description": "Wave, orbit, pulse and bars stacked, each with a shimmering label and a ticking 0.0s timer."
+        "title": "Four indicators",
+        "description": "Wave, orbit, pulse and bars, each with a shimmering label and a live timer"
       },
       {
         "id": "agent-thinking-2",
         "title": "Changing status",
-        "description": "A wave line stepping through Thinking, Searching the codebase, Reading auth/session.ts and Writing the fix, above a muted pulse with no shimmer or timer."
+        "description": "The label steps from Thinking to Writing the fix as the agent moves, above a quiet muted line"
       }
     ],
     "props": [
@@ -188,8 +304,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "agent-workspace",
     "title": "Agent Workspace",
-    "description": "Three resizable panes: chat history, the thread, and a panel for artifacts and tool output.",
-    "lead": "A workspace for an agent that writes files and calls tools. Chat history sits on the left with search and date groups, the conversation in the middle, and the latest reply's artifact and tool call on the right. On phones the history becomes a sheet and the right panel a bottom drawer.",
+    "description": "A three-pane agent workspace that folds to fit any width",
+    "lead": "Chat history, the thread and a panel for the latest artifact and tool call. It measures its own width, so a narrow frame moves history into a sheet and a phone moves the panel into a drawer.",
     "tier": "template",
     "category": "Templates",
     "release": "v0.1",
@@ -206,12 +322,15 @@ export const catalog: CatalogMeta[] = [
       "@poteto/button",
       "@poteto/chat-starter",
       "@poteto/code-block",
+      "@poteto/composer-panel",
       "@poteto/drawer",
       "@poteto/empty-state",
       "@poteto/resizable",
+      "@poteto/sheet",
       "@poteto/sidebar",
       "@poteto/tabs",
       "@poteto/thread",
+      "@poteto/toast",
       "@poteto/tool-call"
     ],
     "inspiration": [
@@ -222,7 +341,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "agent-workspace-1",
         "title": "Workspace",
-        "description": "Seven past chats under Today, Yesterday, Previous 7 days and Previous 30 days with a search field; open one or send a prompt and the right panel fills with the code artifact and the tool call behind it."
+        "description": "Send a task or open a past chat, and its code and tool call fill the side panel"
       }
     ],
     "props": [
@@ -230,15 +349,20 @@ export const catalog: CatalogMeta[] = [
         "name": "defaultModel",
         "type": "string",
         "default": "\"poteto-large\"",
-        "description": "Model id selected in the composer's model picker on first render."
+        "description": "Model selected in the composer on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
   {
     "name": "alert",
     "title": "Alert",
-    "description": "An inline notice on a ringed slab, with tinted status versions and an action slot.",
-    "lead": "A notice that stays in the flow of the page. The default is a ringed slab with an ink-3 icon; destructive, warn and ok tint the slab and color only the icon, so the text keeps full contrast.",
+    "description": "An inline notice that explains what happened and what to do",
+    "lead": "An inline notice for model updates, failures and limits. Status versions tint the slab and color the icon, and an action slot holds one pill.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -256,23 +380,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "alert-1",
-        "title": "Default",
-        "description": "A ringed alert with an info icon, a title and a one line description about a model update."
+        "title": "Model update",
+        "description": "An info notice about a new default model"
       },
       {
         "id": "alert-2",
-        "title": "Status",
-        "description": "Three tinted alerts stacked: a red failed upload, an amber rate limit warning and a green export success."
+        "title": "Status tints",
+        "description": "A failed upload, a rate limit warning and a finished export, stacked"
       },
       {
         "id": "alert-3",
         "title": "Title only",
-        "description": "Compact alerts with just an icon and a title, for short notices such as an offline banner."
+        "description": "Short one line notices, such as a shared chat or an offline banner"
       },
       {
         "id": "alert-4",
         "title": "Context nearly full",
-        "description": "An amber alert above a composer saying the context is 92 percent full, with a Compact action pill on the right that clears it."
+        "description": "A warning above the composer whose Compact pill resolves it, with Undo"
       }
     ],
     "props": [
@@ -292,8 +416,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "alert-dialog",
     "title": "Alert Dialog",
-    "description": "A confirm slab for irreversible actions, with a wash cancel and an ink or destructive confirm.",
-    "lead": "Asks for a decision before something that cannot be undone, like deleting a chat or clearing history. It shares the dialog's scrim, float tier and 0.98 settle, but cannot be dismissed by clicking outside. Cancel is a wash pill so the confirm reads first.",
+    "description": "Confirms an action that cannot be undone before it happens",
+    "lead": "Asks for a decision before something permanent, like deleting a chat. It cannot be dismissed by clicking outside, and Cancel is a wash pill so the confirm reads first.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -313,23 +437,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "alert-dialog-1",
-        "title": "Default",
-        "description": "An archive conversation confirm with a title, one line of context, a wash Cancel and an ink Archive pill."
+        "title": "Archive a chat",
+        "description": "A confirm with one line of context, Cancel and an ink Archive pill"
       },
       {
         "id": "alert-dialog-2",
         "title": "Media and small size",
-        "description": "Two confirms: a default one with a brain icon in a wash circle, and a narrow sm one whose two pills split the footer in half."
+        "description": "A confirm led by an icon, and a narrow one whose two pills split the footer"
       },
       {
         "id": "alert-dialog-3",
         "title": "Destructive pending",
-        "description": "A clear all chats confirm whose red Clear everything pill spins for a moment while Cancel greys out."
+        "description": "Clear everything spins while it works, and Cancel waits until it is done"
       },
       {
         "id": "alert-dialog-4",
-        "title": "Delete conversation",
-        "description": "A chat history list where each row reveals a trash icon on hover; confirming removes that row."
+        "title": "Delete from a list",
+        "description": "Each chat row shows a trash button; confirming removes that row"
       }
     ],
     "props": [
@@ -350,8 +474,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "answer-card",
     "title": "Answer Card",
-    "description": "The shared 20px frame every generative answer is drawn in, with loading, ready, error and stale states.",
-    "lead": "One frame so a thread of mixed answers reads as one product. A header with a 20px icon, a title and a source line, a body for the answer and a footer of up to four 28px pills. Loading keeps the exact final shape with skeleton bars, error swaps the body for an alert with Retry, and stale adds an updated line to the source.",
+    "description": "One frame for every answer, from loading to stale",
+    "lead": "Every generative card sits in this frame, so a thread of mixed answers reads as one product. Loading keeps the final shape, error offers Retry, and stale says how old the data is.",
     "tier": "generative",
     "category": "Frame",
     "release": "v0.1",
@@ -372,13 +496,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "answer-card-1",
-        "title": "Ready",
-        "description": "A currency answer under a one line reply: the converted amount rolls in as a big figure beside a green up triangle pill, with Swap, Copy and Rate alert pills below."
+        "title": "Ready answer",
+        "description": "A currency conversion with a rolling figure, a change pill and three actions"
       },
       {
         "id": "answer-card-2",
-        "title": "All four states",
-        "description": "Pills above the card switch it between loading skeleton bars, the ready rate with a red down pill, an error alert with Retry, and a stale source line reading Updated 2h ago."
+        "title": "Every state",
+        "description": "Switch one card between loading, ready, error and stale"
       }
     ],
     "props": [
@@ -386,22 +510,42 @@ export const catalog: CatalogMeta[] = [
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
       },
       {
         "name": "updated",
         "type": "string",
-        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
       },
       {
         "name": "error",
         "type": "string",
-        "description": "Error copy shown in the body when state is \"error\"."
+        "description": "Error copy for the alert when state is \"error\"."
       },
       {
         "name": "onRetry",
         "type": "() => void",
-        "description": "Adds a Retry pill to the error body."
+        "description": "Adds a Retry pill to the error alert."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "On AnswerCardHeader: the lucide icon or logo before the title."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "On AnswerCardHeader: the card title, truncated to one line."
+      },
+      {
+        "name": "source",
+        "type": "ReactNode",
+        "description": "On AnswerCardHeader: the caption line under the title, such as the provider and time."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "On AnswerCardHeader: a trailing slot for a badge or menu button."
       },
       {
         "name": "skeleton",
@@ -409,17 +553,28 @@ export const catalog: CatalogMeta[] = [
         "description": "On AnswerCardBody: the loading shape of the body. Match the ready layout so nothing shifts."
       },
       {
+        "name": "value",
+        "type": "number",
+        "description": "On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
+      },
+      {
+        "name": "format",
+        "type": "(value: number) => string",
+        "default": "v => `${v.toFixed(2)}%`",
+        "description": "On AnswerCardDelta: formats the absolute value."
+      },
+      {
         "name": "pill",
         "type": "boolean",
         "default": "false",
-        "description": "On AnswerCardDelta: draws the change as a 22px tinted pill with its triangle."
+        "description": "On AnswerCardDelta: draws the change as a tinted pill."
       }
     ]
   },
   {
     "name": "aspect-ratio",
     "title": "Aspect Ratio",
-    "description": "A box that holds a fixed width to height ratio for images, video and previews.",
+    "description": "Keeps media at a fixed shape at any width",
     "lead": "Keeps a box at a fixed ratio as its width changes, so media never shifts the layout while it loads. Give it a width and a ratio, and put the image, video or placeholder inside.",
     "tier": "base",
     "category": "Layout",
@@ -437,23 +592,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "aspect-ratio-1",
-        "title": "Default",
-        "description": "A 16 by 9 video placeholder at 20px radius with a play icon centered on a wash."
+        "title": "Video poster",
+        "description": "A widescreen video poster with a glass play button and its running time"
       },
       {
         "id": "aspect-ratio-2",
-        "title": "Ratios",
-        "description": "Square, 4 by 3 and 9 by 16 boxes at the same width, each labeled with its ratio."
+        "title": "Common ratios",
+        "description": "Avatar, photo and story shapes at the same width, each labeled"
       },
       {
         "id": "aspect-ratio-3",
         "title": "Generating image",
-        "description": "A square image slot holding a shimmering skeleton and a glass percent pill while an image renders."
+        "description": "A square slot holding a skeleton and a glass percent pill while an image renders"
       },
       {
         "id": "aspect-ratio-4",
         "title": "Attachment grid",
-        "description": "Four square attachment thumbnails in a row, each a wash tile with a file type icon."
+        "description": "Four square file thumbnails with their names below"
       }
     ],
     "props": [
@@ -467,8 +622,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "attachments",
     "title": "Attachments",
-    "description": "File tiles and image thumbnails that land one by one with an upload ring.",
-    "lead": "The files waiting to go out with a message. Each tile lands 60ms after the one before it, carries a 16px ring while it uploads and lets the ring vanish once the file is in. A small glass remove button sits on the corner on hover and stays visible on touch.",
+    "description": "Shows the files going out with a message while they upload",
+    "lead": "File tiles and image thumbnails that land one after another above the composer. Each carries a ring while it uploads, and a remove button appears on hover and stays on touch screens.",
     "tier": "ai",
     "category": "Composer",
     "release": "v0.1",
@@ -493,17 +648,17 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "attachments-1",
         "title": "Files and images",
-        "description": "Two 56px gradient thumbnails and three 52px file tiles with type glyphs, sizes and a remove button on hover."
+        "description": "Two image thumbnails and three file tiles with type glyphs and sizes; hover a tile to remove it"
       },
       {
         "id": "attachments-2",
-        "title": "Uploading",
-        "description": "Three files landing in a 60ms stagger, each upload ring filling at its own pace and vanishing when done; Upload again replays it."
+        "title": "Upload in progress",
+        "description": "Three files land in a stagger and each ring fills at its own pace; Upload again replays it"
       },
       {
         "id": "attachments-3",
         "title": "Failed upload",
-        "description": "A finished Word file next to a PDF tile with a destructive ring and Upload failed in place of its size."
+        "description": "A finished document beside a PDF that failed, marked in red with the reason in place of its size"
       }
     ],
     "props": [
@@ -522,8 +677,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "avatar",
     "title": "Avatar",
-    "description": "Circles at 20, 24, 32 and 40px with initials on a wash and overlapping groups.",
-    "lead": "A circle for a person or an agent. Images get a hairline inset ring; without one, initials sit on a 6% wash. Groups overlap by 6px, each avatar cut out by a 2px ring in the card color.",
+    "description": "Shows who is in a chat with a photo, initials or an icon",
+    "lead": "A circle for a person or an agent, with initials on a wash when there is no photo. Groups overlap, each avatar cut out by a ring in the card color.",
     "tier": "base",
     "category": "Display",
     "release": "v0.1",
@@ -541,28 +696,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "avatar-1",
-        "title": "Sizes",
-        "description": "Initials avatars at 20, 24, 32 and 40px, left to right."
+        "title": "Four sizes",
+        "description": "Initials avatars from the smallest to the largest size"
       },
       {
         "id": "avatar-2",
-        "title": "Fallbacks",
-        "description": "An image that fails to load falls back to initials, next to an agent avatar with a bot icon and an ink avatar for the assistant."
+        "title": "Image fallbacks",
+        "description": "A broken image falls back to initials, beside an agent and an assistant avatar"
       },
       {
         "id": "avatar-3",
-        "title": "Presence",
-        "description": "Three avatars with a status dot: green for online, amber for away, and a 24px avatar whose dot hides its icon."
+        "title": "Presence dots",
+        "description": "Online and away dots, and a small avatar whose dot drops its icon"
       },
       {
         "id": "avatar-4",
-        "title": "Group",
-        "description": "Four overlapping avatars cut out by a 2px card ring, ending in a +5 count circle, at 24 and 32px."
+        "title": "Overlapping group",
+        "description": "Four collaborators and a count of the rest, at two sizes"
       },
       {
         "id": "avatar-5",
         "title": "Shared thread",
-        "description": "A thread header: the title, a group of three collaborators and a line saying who is viewing now."
+        "description": "A thread header with three collaborators and who is viewing now"
       }
     ],
     "props": [
@@ -587,8 +742,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "badge",
     "title": "Badge",
-    "description": "22px meta pills in ink, wash and outline, plus status pills with a solid dot.",
-    "lead": "A 22px pill for counts, labels and status. Ink and wash carry plain labels; ok, warn and destructive tint the pill and lead with a solid 6px dot, so status never rests on color alone.",
+    "description": "Small pills for counts, labels and status",
+    "lead": "A meta pill for counts, labels and status. Status versions tint the pill and lead with a solid dot, so status never rests on color alone.",
     "tier": "base",
     "category": "Display",
     "release": "v0.1",
@@ -607,28 +762,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "badge-1",
-        "title": "Variants",
-        "description": "Ink, wash, outline and ghost badges in a row, each 22px tall with 11px labels."
+        "title": "Four variants",
+        "description": "Ink, wash, outline and ghost badges in a row"
       },
       {
         "id": "badge-2",
-        "title": "Status",
-        "description": "Completed, Rate limited and Failed badges, each a tinted pill led by a solid green, amber or red dot."
+        "title": "Status dots",
+        "description": "Completed, Rate limited and Failed, each led by a solid colored dot"
       },
       {
         "id": "badge-3",
         "title": "With icons",
-        "description": "Badges with a leading 12px icon: Pro with sparkles, Verified with a check, and a trailing arrow on an outline link badge."
+        "description": "Pro with sparkles, Verified with a check and an outline link with an arrow"
       },
       {
         "id": "badge-4",
-        "title": "Counts",
-        "description": "Tabular count badges on a sidebar list: 12 unread chats in ink and 3 drafts in wash, aligned to the right edge."
+        "title": "Unread counts",
+        "description": "Tabular counts on a sidebar list, aligned to the right edge"
       },
       {
         "id": "badge-5",
         "title": "Message header",
-        "description": "An assistant message header with the model name, a New badge and a Completed status badge beside the timestamp."
+        "description": "A model name with New and Completed badges beside the timestamp"
       }
     ],
     "props": [
@@ -648,8 +803,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "branch-switcher",
     "title": "Branch switcher",
-    "description": "A 2 / 3 pager for moving between regenerated or edited versions of a turn.",
-    "lead": "Every regenerate or edit forks the conversation. The switcher steps through those versions with two ghost chevrons around a caption counter in tabular numerals, and hides itself when there is only one version.",
+    "description": "Steps between the regenerated or edited versions of a reply",
+    "lead": "Every regenerate or edit forks the conversation. Two chevrons around a 2 / 3 counter step through the versions, and the switcher hides itself when there is only one.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -668,12 +823,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "branch-switcher-1",
         "title": "Switching versions",
-        "description": "An assistant answer on version 3 of 3; each chevron press streams in that version of the travel tip."
+        "description": "An answer on version 3 of 3; each chevron press streams in that version of the travel tip"
       },
       {
         "id": "branch-switcher-2",
         "title": "Edge states",
-        "description": "One pager on version 1 with the left chevron faded, one on 4 / 4 with the right chevron faded."
+        "description": "The previous chevron fades on the first version, and next fades on the newest"
       }
     ],
     "props": [
@@ -697,8 +852,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "breadcrumb",
     "title": "Breadcrumb",
-    "description": "A 13px trail of muted links ending in the current page at full ink.",
-    "lead": "Shows where a chat lives, from workspace to project to conversation. Links are muted and step to full ink on hover; the current page is ink at weight 500 and truncates instead of wrapping. Separators are decorative chevrons at the faintest ink.",
+    "description": "Shows where a chat lives and links back up the trail",
+    "lead": "A trail from workspace to project to conversation. Links step to full ink on hover, and the current page truncates instead of wrapping.",
     "tier": "base",
     "category": "Navigation",
     "release": "v0.1",
@@ -717,23 +872,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "breadcrumb-1",
-        "title": "Default",
-        "description": "Projects, Launch week and the current Press release draft, split by faint chevrons."
+        "title": "Project trail",
+        "description": "Projects and Launch week, ending in the current draft"
       },
       {
         "id": "breadcrumb-2",
         "title": "Slash separator",
-        "description": "An agent path with slash separators, ending in a monospace agent slug."
+        "description": "An agent path with slash separators, ending in a monospace slug"
       },
       {
         "id": "breadcrumb-3",
         "title": "Collapsed and truncated",
-        "description": "Middle levels folded into an ellipsis, and a long final title cut off with an ellipsis at 192px."
+        "description": "Middle levels fold into an ellipsis and a long title truncates"
       },
       {
         "id": "breadcrumb-4",
         "title": "Chat header",
-        "description": "A glass pill header with a folder icon breadcrumb on the left and a ghost Share pill on the right."
+        "description": "A header with a folder trail on the left and a Share pill on the right"
       }
     ],
     "props": [
@@ -753,8 +908,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "button",
     "title": "Button",
-    "description": "Ink, wash, outline, ghost and destructive pills that press instead of lift.",
-    "lead": "The pill every action in Poteto is made of. Ink for the one primary action on a surface, wash for everything secondary, ghost for toolbars. It answers the pointer by shrinking to 0.96, never by lifting, and holds its width while loading.",
+    "description": "Pills for every action, from the one primary to quiet toolbars",
+    "lead": "The pill every action in Poteto is made of: ink for the one primary action, wash for the rest, ghost for toolbars. It presses instead of lifting and holds its width while loading.",
     "tier": "base",
     "category": "Actions",
     "release": "v0.1",
@@ -775,28 +930,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "button-1",
-        "title": "Variants",
-        "description": "Ink, wash, outline, ghost, destructive and link side by side at the default 36px size."
+        "title": "All variants",
+        "description": "Ink, wash, outline, ghost, destructive and link side by side"
       },
       {
         "id": "button-2",
-        "title": "Sizes",
-        "description": "The 24, 28, 36 and 42px sizes, labeled and as icon circles."
+        "title": "Four sizes",
+        "description": "Extra small to large, labeled and as icon circles"
       },
       {
         "id": "button-3",
         "title": "With icons",
-        "description": "Leading and trailing lucide icons at 16px, sitting inside tightened padding."
+        "description": "Leading and trailing icons with padding tightened on the icon side"
       },
       {
         "id": "button-4",
         "title": "Loading and disabled",
-        "description": "A loading pill keeps its width while a spinner replaces the label; disabled fades to half."
+        "description": "A spinner replaces the label without changing width; disabled fades to half"
       },
       {
         "id": "button-5",
         "title": "Message actions",
-        "description": "The 28px ghost icon row that sits under an assistant reply: copy, regenerate, like, dislike."
+        "description": "The quiet icon row under a reply: copy, regenerate, like and dislike"
       }
     ],
     "props": [
@@ -823,8 +978,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "button-group",
     "title": "Button Group",
-    "description": "Fused pills that share one outer radius with a hairline between segments.",
-    "lead": "Groups related actions into one fused pill. Outer corners stay round, inner corners go square, and a 1px hairline marks each seam. Use it for split buttons, branch switchers and compact toolbars.",
+    "description": "Joins related actions into one pill",
+    "lead": "Groups related actions into one fused pill, with a hairline at each seam. Use it for split buttons, branch switchers and compact toolbars.",
     "tier": "base",
     "category": "Actions",
     "release": "v0.1",
@@ -845,28 +1000,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "button-group-1",
-        "title": "Outline group",
-        "description": "Three outline pills fused into one: Copy, Share and Export, with a hairline at each seam."
+        "title": "Share actions",
+        "description": "Copy, Share and Export fused into one outline pill"
       },
       {
         "id": "button-group-2",
         "title": "Sizes and orientation",
-        "description": "Small and default outline groups on top, and a vertical group that stacks Edit, Retry and Delete below."
+        "description": "Small and default groups, and a vertical stack of Edit, Retry and Delete"
       },
       {
         "id": "button-group-3",
         "title": "Split button",
-        "description": "An ink Run tool pill fused to a chevron menu trigger, next to the same split button disabled at half opacity."
+        "description": "An ink Run tool pill fused to a menu chevron, beside a disabled copy"
       },
       {
         "id": "button-group-4",
         "title": "Branch switcher",
-        "description": "A wash group under a reply: previous arrow, a 2 / 3 counter and next arrow, which step through regenerated answers."
+        "description": "Previous and next arrows around a counter that step through regenerated answers"
       },
       {
         "id": "button-group-5",
         "title": "Composer toolbar",
-        "description": "Attach, Search and Think as one outline group in a composer, with Think toggled on in wash."
+        "description": "Attach, Search and Think as one group, with Think toggled on"
       }
     ],
     "props": [
@@ -891,8 +1046,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "calendar",
     "title": "Calendar",
-    "description": "A month grid of 36px day circles: today ringed, selected in ink, ranges in wash.",
-    "lead": "A month of 36px day circles for picking a date or a range. Today wears a thin ink ring, the chosen day fills with ink, and a range joins its two ink ends with a wash band. Put it in a Popover to make a date picker.",
+    "description": "Pick a day or a range from a month of day circles",
+    "lead": "A month of day circles for picking a date or a range. Today wears a thin ring, the pick fills with ink, and a range joins its ends with a soft band.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -914,27 +1069,27 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "calendar-1",
         "title": "Single day",
-        "description": "This month with today ringed and the day after tomorrow filled with ink."
+        "description": "Today ringed and a day two days away filled with ink"
       },
       {
         "id": "calendar-2",
-        "title": "Range",
-        "description": "A week long range with ink circles at both ends joined by a wash band, captioned with its dates."
+        "title": "Date range",
+        "description": "A week long range joined by a soft band, with its length below"
       },
       {
         "id": "calendar-3",
         "title": "Disabled days",
-        "description": "Past days and weekends are faded and cannot be picked, with a caption about scheduling agent runs."
+        "description": "Past days and weekends fade and cannot be picked"
       },
       {
         "id": "calendar-4",
         "title": "Schedule a prompt",
-        "description": "A card with a saved prompt and a Pick a day pill that opens the calendar in a popover and closes on pick."
+        "description": "A saved prompt whose day pill opens the calendar in a popover and closes on pick"
       },
       {
         "id": "calendar-5",
-        "title": "Month and year dropdowns",
-        "description": "The caption becomes month and year pills that open native lists between 2024 and 2027."
+        "title": "Month and year menus",
+        "description": "The caption becomes month and year menus for jumping between 2024 and 2027"
       }
     ],
     "props": [
@@ -944,16 +1099,43 @@ export const catalog: CatalogMeta[] = [
         "description": "Selection model, from react-day-picker."
       },
       {
+        "name": "selected",
+        "type": "Date | Date[] | DateRange",
+        "description": "The picked day, days or range, matching mode."
+      },
+      {
+        "name": "onSelect",
+        "type": "(value) => void",
+        "description": "Called with the new selection."
+      },
+      {
         "name": "captionLayout",
         "type": "\"label\" | \"dropdown\" | \"dropdown-months\" | \"dropdown-years\"",
         "default": "\"label\"",
-        "description": "Plain month label or month and year dropdowns."
+        "description": "Plain month label or month and year menus."
       },
       {
         "name": "showOutsideDays",
         "type": "boolean",
         "default": "true",
         "description": "Shows the trailing days of neighbouring months in a quiet ink."
+      },
+      {
+        "name": "fixedWeeks",
+        "type": "boolean",
+        "default": "true",
+        "description": "Always draws six weeks, so the calendar keeps its height from month to month."
+      },
+      {
+        "name": "today",
+        "type": "Date",
+        "default": "the viewer's clock",
+        "description": "The day that wears the ring. Pass it to render the real month on the server instead of a placeholder."
+      },
+      {
+        "name": "disabled",
+        "type": "Matcher | Matcher[]",
+        "description": "Days that fade and cannot be picked, such as { before: today } or weekends."
       },
       {
         "name": "buttonVariant",
@@ -966,8 +1148,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "card",
     "title": "Card",
-    "description": "A white slab at 20px radius, flat on the stage and ringed on white.",
-    "lead": "The slab every panel is cut from. It sits flat on the grey stage and takes a 1px hairline ring when it sits on white. Padding is 20px, or 16px at the small size.",
+    "description": "The slab that holds a panel, flat on grey or ringed on white",
+    "lead": "The slab every panel is cut from. It sits flat on the grey stage and takes a hairline ring on white, with a small size for dense lists.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -984,28 +1166,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "card-1",
-        "title": "Default",
-        "description": "A card with a title, a one line description, a paragraph and a footer holding Cancel and Save."
+        "title": "Custom instructions",
+        "description": "A title, a description, body text and a footer with Cancel and Save"
       },
       {
         "id": "card-2",
-        "title": "Sizes",
-        "description": "Default and small cards side by side: 20px padding with a 16px title, then 16px padding with a 14px title."
+        "title": "Two sizes",
+        "description": "Default and small cards side by side"
       },
       {
         "id": "card-3",
         "title": "Stroke and stage",
-        "description": "The same card twice on a grey stage: flat with stroke off, then with its hairline ring, which reads the same on white."
+        "description": "Flat on the grey stage, and with the hairline ring it needs on white"
       },
       {
         "id": "card-4",
         "title": "Usage with action",
-        "description": "A usage card with a Pro badge in the action slot, a 30px token figure and a progress track."
+        "description": "A Pro badge in the action slot, a big token figure and a progress track"
       },
       {
         "id": "card-5",
         "title": "Shared answer",
-        "description": "An answer card as it appears in a thread: avatar, the shared question, a two line excerpt and an Open chat footer link."
+        "description": "An answer card as it appears in a thread, with an Open chat link"
       }
     ],
     "props": [
@@ -1026,8 +1208,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "carousel",
     "title": "Carousel",
-    "description": "A swipeable row of slides with ringed arrow buttons, horizontal or vertical.",
-    "lead": "Embla underneath, Poteto on top: slides spaced 12px apart, ringed circular arrows that press instead of lift, and arrow keys once the region has focus. With reduced motion on, the arrows jump instead of gliding.",
+    "description": "Swipe through slides with arrows, keys or touch",
+    "lead": "A row of slides that swipes, drags and answers the arrow keys once it has focus. Arrows press instead of lifting, and with reduced motion they jump instead of gliding.",
     "tier": "base",
     "category": "Display",
     "release": "v0.1",
@@ -1051,22 +1233,22 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "carousel-1",
         "title": "Prompt starters",
-        "description": "One ringed card per slide, each a starter prompt like Plan a trip, with arrow buttons on either side."
+        "description": "One starter prompt per slide, with arrows on either side"
       },
       {
         "id": "carousel-2",
         "title": "Free scrolling chips",
-        "description": "A drag free row of wash suggestion chips at their natural widths, several visible at once."
+        "description": "Suggestion chips at their natural widths that drag freely"
       },
       {
         "id": "carousel-3",
-        "title": "Vertical",
-        "description": "Numbered research steps stacked two at a time, with up and down arrows above and below."
+        "title": "Vertical steps",
+        "description": "Research steps two at a time, with arrows above and below"
       },
       {
         "id": "carousel-4",
         "title": "Image variations",
-        "description": "An assistant reply with four generated tiles to swipe through, dots that stretch for the current one, and a Save 1 of 4 button."
+        "description": "Four generated images to swipe through, with dots and a Save button"
       }
     ],
     "props": [
@@ -1091,8 +1273,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "chart",
     "title": "Chart",
-    "description": "Recharts in the Poteto data palette, with a mono option and hover that dims the other series.",
-    "lead": "A thin wrapper around Recharts that colors series from the five step data palette: blue for chat, violet for files, orange for tools, yellow for system, green for memory. Hover a mark or a legend chip and every other series falls back to 22% opacity. Set mono for ink strengths instead of hues.",
+    "description": "Recharts in the Poteto palette, with mono ink and hover focus",
+    "lead": "Recharts colored from the five step data palette. Hover a mark or a legend chip and the other series fall back, or set mono to draw in ink strengths.",
     "tier": "base",
     "category": "Data",
     "release": "v0.1",
@@ -1112,40 +1294,51 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "chart-1",
         "title": "Stacked bars",
-        "description": "A week of token use stacked as chat, files and tools in blue, violet and orange; hovering a band dims the other two."
+        "description": "A week of token use stacked by kind; hover a band to dim the other two"
       },
       {
         "id": "chart-2",
-        "title": "Mono",
-        "description": "Grouped monthly bars for three models drawn in full, 76% and 54% ink instead of hues."
+        "title": "Mono ink",
+        "description": "Grouped monthly bars for three models drawn in ink strengths instead of hues"
       },
       {
         "id": "chart-3",
         "title": "Latency lines",
-        "description": "Two smooth lines for first token and full reply time across a working day, with a shared tooltip."
+        "description": "First token and full reply time across a working day, with a shared tooltip"
       },
       {
         "id": "chart-4",
         "title": "Context donut",
-        "description": "A donut of the context window split into all five kinds with the total in the middle; hovering a legend chip isolates its slice."
+        "description": "The context window split into five kinds, with the total in the middle"
       },
       {
         "id": "chart-5",
         "title": "Answer card",
-        "description": "An assistant reply about monthly spend above a ringed card with a big figure and four rounded weekly bars."
+        "description": "An assistant reply about monthly spend above a card with weekly bars"
+      },
+      {
+        "id": "chart-6",
+        "title": "Gradient areas",
+        "description": "Input and output tokens as gradient areas; hover one and the other fades back"
       }
     ],
     "props": [
       {
         "name": "config",
         "type": "ChartConfig",
-        "description": "On ChartContainer. Label and color per series key; colors become --color-<key>."
+        "description": "On ChartContainer. Label, icon and color or theme colors per series key; each color becomes --color-<key>."
       },
       {
         "name": "mono",
         "type": "boolean",
         "default": "false",
-        "description": "On ChartContainer. Swaps chart-1 to chart-5 for ink at 100, 76, 54, 36 and 22%."
+        "description": "On ChartContainer. Swaps the five hues for ink at 100, 76, 54, 36 and 22%."
+      },
+      {
+        "name": "initialDimension",
+        "type": "{ width: number; height: number }",
+        "default": "{ width: 320, height: 200 }",
+        "description": "On ChartContainer. Size used before the container is measured."
       },
       {
         "name": "indicator",
@@ -1154,17 +1347,40 @@ export const catalog: CatalogMeta[] = [
         "description": "On ChartTooltipContent. Shape of the series swatch."
       },
       {
+        "name": "hideLabel",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ChartTooltipContent. Hides the heading row."
+      },
+      {
+        "name": "hideIndicator",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ChartTooltipContent. Hides the series swatch."
+      },
+      {
+        "name": "hideIcon",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ChartLegendContent. Shows a color square even when the series has an icon."
+      },
+      {
         "name": "nameKey",
         "type": "string",
         "description": "On ChartTooltipContent and ChartLegendContent. Data field used to look up labels."
+      },
+      {
+        "name": "labelKey",
+        "type": "string",
+        "description": "On ChartTooltipContent. Data field used for the heading label."
       }
     ]
   },
   {
     "name": "chat-starter",
     "title": "Chat Starter",
-    "description": "A complete chat screen: empty state, streaming replies, stop, model picker and context ring.",
-    "lead": "A single chat page assembled only from Poteto Base and AI elements. It opens on an empty state, thinks, streams a markdown reply with code and a citation, and lets you stop, continue, copy or regenerate. Replies come from a small local scripted responder, so it runs with no network and no API key until you swap in your own endpoint.",
+    "description": "A finished chat page with streaming, files, branches and undo",
+    "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the plus button, regenerate keeps every version, and it all runs from a local script with no API key.",
     "tier": "template",
     "category": "Templates",
     "release": "v0.1",
@@ -1179,9 +1395,11 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/agent-thinking",
+      "@poteto/attachments",
+      "@poteto/branch-switcher",
       "@poteto/button",
       "@poteto/composer",
-      "@poteto/context-meter",
+      "@poteto/composer-panel",
       "@poteto/empty-state",
       "@poteto/inline-citation",
       "@poteto/markdown-text",
@@ -1192,7 +1410,8 @@ export const catalog: CatalogMeta[] = [
       "@poteto/stopped-run",
       "@poteto/streaming-text",
       "@poteto/suggestions",
-      "@poteto/thread"
+      "@poteto/thread",
+      "@poteto/toast"
     ],
     "inspiration": [
       "boardui:application/agent-chat"
@@ -1201,12 +1420,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "chat-starter-1",
         "title": "Chat screen",
-        "description": "An empty state with four suggestion chips; pick one or press Enter to see Thinking, then a streamed reply with a code block, a citation pill and message actions. The send button turns into stop while it streams."
+        "description": "Send a prompt or drop a file, then regenerate and step between the versions"
       },
       {
         "id": "chat-starter-2",
         "title": "Phone width",
-        "description": "The same screen at 375px with a debugging greeting, three chips and Poteto Fast selected; stopping mid reply leaves a Stopped by you marker with a Continue pill."
+        "description": "The same screen in a phone column, with its own greeting, chips and the fast model"
       }
     ],
     "props": [
@@ -1214,31 +1433,38 @@ export const catalog: CatalogMeta[] = [
         "name": "greeting",
         "type": "ReactNode",
         "default": "\"What are we building today?\"",
-        "description": "Display line on the empty state."
+        "description": "Large line on the empty state."
       },
       {
         "name": "description",
         "type": "ReactNode",
-        "description": "One muted line under the greeting."
+        "default": "\"Ask about code, data or docs. Replies come from a local script, so nothing leaves the page.\"",
+        "description": "Muted line under the greeting."
       },
       {
         "name": "suggestions",
         "type": "Suggestion[]",
+        "default": "SUGGESTIONS",
         "description": "Chips under the composer on the empty state. Picking one sends it."
       },
       {
         "name": "defaultModel",
         "type": "string",
         "default": "\"poteto-large\"",
-        "description": "Model id selected in the composer's model picker on first render."
+        "description": "Model selected in the composer on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
       }
     ]
   },
   {
     "name": "checkbox",
     "title": "Checkbox",
-    "description": "An 18px box that fills with ink and draws its tick over 220ms.",
-    "lead": "Checkbox sits on the track grey when off and fills with ink when on. The tick is drawn as a stroke over 220ms and erased faster on the way out, and the indeterminate state shows a short bar instead.",
+    "description": "Turns an option on or off, with a tick that draws itself",
+    "lead": "A box that fills with ink when on and draws its tick as a stroke. A mixed state shows a short bar when only some children are on.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -1256,23 +1482,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "checkbox-1",
-        "title": "Default",
-        "description": "One checkbox with its label; click it to watch the tick draw in."
+        "title": "With label",
+        "description": "One checkbox and its label; click either to draw the tick"
       },
       {
         "id": "checkbox-2",
-        "title": "Indeterminate",
-        "description": "A Select all parent that shows a bar while only some of its three tool checkboxes are on."
+        "title": "Select all",
+        "description": "A parent shows a bar while only some of its three tools are on"
       },
       {
         "id": "checkbox-3",
-        "title": "States",
-        "description": "Disabled off and on checkboxes faded to half, and an invalid unchecked box ringed in red with its error."
+        "title": "Disabled and invalid",
+        "description": "Disabled boxes fade to half, and an unchecked required box shows its error"
       },
       {
         "id": "checkbox-4",
         "title": "Agent task list",
-        "description": "An agent plan with four steps as checkboxes; checked steps strike through and the count updates."
+        "description": "Four plan steps; checked steps strike through and the count updates"
       }
     ],
     "props": [
@@ -1297,14 +1523,25 @@ export const catalog: CatalogMeta[] = [
         "name": "aria-invalid",
         "type": "boolean",
         "description": "Rings the box in the destructive hue."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "description": "Called when the box is toggled."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades the box to half and ignores input."
       }
     ]
   },
   {
     "name": "code-block",
     "title": "Code block",
-    "description": "Shiki-highlighted code on a wash slab with a language label and a copy button.",
-    "lead": "Fenced code from an assistant reply. It highlights line by line as the code streams, so finished lines never retokenize, and long lines scroll inside the block instead of the page. Copy swaps to a check for 1.6 seconds.",
+    "description": "Highlighted code that streams in cleanly and copies in one press",
+    "lead": "Fenced code from an assistant reply, highlighted line by line as it streams so finished lines never flicker. Long lines scroll inside the block, and Copy confirms with a check.",
     "tier": "ai",
     "category": "Renderers",
     "release": "v0.1",
@@ -1328,12 +1565,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "code-block-1",
         "title": "Streaming code",
-        "description": "A TypeScript retry helper typing itself into a block labeled retry.ts, highlighted as each line completes, looping."
+        "description": "A TypeScript retry helper types itself in, each line highlighted as it completes, on a loop"
       },
       {
         "id": "code-block-2",
-        "title": "Line numbers and headerless",
-        "description": "A Python function with a filename header and line numbers, above a one-line bash command whose copy button shows on hover."
+        "title": "Numbered and headerless",
+        "description": "A Python file with line numbers above a one-line command whose copy button appears on hover"
       }
     ],
     "props": [
@@ -1376,8 +1613,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "collapsible",
     "title": "Collapsible",
-    "description": "One disclosure that folds its panel open, for earlier messages, thoughts and tool details.",
-    "lead": "A single trigger and panel, unstyled at the trigger so it can be a pill, a row or a line of text. The panel eases its height and fades in over 260ms, and collapses instantly under reduced motion. Reasoning and tool call cards are built on it.",
+    "description": "Folds detail away until someone asks for it",
+    "lead": "One trigger and one panel, for earlier messages, reasoning and tool details. The panel eases its height open, and opens instantly under reduced motion.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -1395,23 +1632,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "collapsible-1",
-        "title": "Default",
-        "description": "A ghost Show 3 earlier messages pill above the latest user bubble unfolds three older bubbles."
+        "title": "Earlier messages",
+        "description": "A quiet pill unfolds three older messages and turns into Hide"
       },
       {
         "id": "collapsible-2",
         "title": "Open by default",
-        "description": "A Thought for 8 seconds line whose chevron points down and reveals the reasoning on a faint wash."
+        "description": "A Thought for 8 seconds line that starts open on its reasoning"
       },
       {
         "id": "collapsible-3",
-        "title": "Disabled",
-        "description": "A Reading 4 files card with a spinner, faded and locked shut while the step runs."
+        "title": "Disabled while running",
+        "description": "A Reading 4 files row stays shut while the step runs"
       },
       {
         "id": "collapsible-4",
         "title": "Tool call details",
-        "description": "A Searched the web card with a source count that opens into three source rows with their hosts."
+        "description": "A Searched the web row that opens into three sources with their hosts"
       }
     ],
     "props": [
@@ -1426,14 +1663,19 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "On Collapsible. Blocks the trigger from toggling."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Open state when controlled; pair with onOpenChange."
       }
     ]
   },
   {
     "name": "color",
     "title": "Color",
-    "description": "One ink mixed into one slab, a ten step wash ladder, and a five hue data palette.",
-    "lead": "Every grey in Poteto is a percentage of ink mixed into the slab it sits on, so the same token is right in light mode, dark mode and on any card. Color only appears when it carries information: a series in a chart or the status of a run. Every swatch on this page reads its CSS variable live, so toggle the theme and watch it flip.",
+    "description": "One ink mixed into one slab, a wash ladder and a data palette",
+    "lead": "Every grey is a percentage of ink mixed into the slab beneath it, so one token is right in light mode, dark mode and on any card. Color appears only when it carries meaning.",
     "tier": "foundation",
     "category": "Foundations",
     "release": "v0.1",
@@ -1449,31 +1691,31 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "color-1",
-        "title": "The ink model",
-        "description": "The same five wash utilities on a white card and on a card whose slab is set to the stage grey; each chip recomputes against its own slab."
+        "title": "Ink model",
+        "description": "The same wash chips on a white card and on the stage grey"
       },
       {
         "id": "color-2",
         "title": "Base tokens",
-        "description": "Labelled swatches for the shadcn variables and the --pt- extensions, each showing its token name and role."
+        "description": "Every shadcn variable and --pt- extension with its role, read live"
       },
       {
         "id": "color-3",
         "title": "Wash ladder",
-        "description": "A strip on a card stepping from wash-faint at 4% to ink-76 at 76%, each rung named with its mix and use."
+        "description": "Ten greys from wash-faint to ink-76, each with its mix and use"
       },
       {
         "id": "color-4",
         "title": "Data and status",
-        "description": "The chart-1 to chart-5 series as a stacked context bar with its mono ink alternative beside it, then the four solid status colours."
+        "description": "The five chart hues, their mono ink steps and the four status colors"
       }
     ]
   },
   {
     "name": "combobox",
     "title": "Combobox",
-    "description": "A text field that filters a floating list as you type, single or as chips.",
-    "lead": "Type to narrow a long list, then pick with the pointer or arrow keys. The list floats under the field with the same 36px rows and sliding wash highlight as every Poteto menu. With multiple, picks become wash chips that pop into the field.",
+    "description": "A field that narrows a long list as you type",
+    "lead": "Type to narrow a long list, then pick with the pointer or arrow keys. With multiple, picks become chips inside the field.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -1497,23 +1739,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "combobox-1",
-        "title": "Code block language",
-        "description": "An empty field that filters eight programming languages as you type and shows a quiet message when none match."
+        "title": "Filter as you type",
+        "description": "Eight languages narrow as you type, with a quiet line when none match"
       },
       {
         "id": "combobox-2",
-        "title": "Clearable",
-        "description": "A field prefilled with Rewrite in plain English and an x button that clears it."
+        "title": "Clearable value",
+        "description": "A prefilled field with an x button that clears it"
       },
       {
         "id": "combobox-3",
         "title": "Context files as chips",
-        "description": "Two file chips sit in the field; typing filters the rest and picking one adds another chip."
+        "description": "Two file chips in the field; picking another adds a chip"
       },
       {
         "id": "combobox-4",
-        "title": "Disabled",
-        "description": "A faded agent field that cannot open, with a caption explaining handoff is paused during a run."
+        "title": "Disabled field",
+        "description": "A faded agent field with a caption saying handoff is paused"
       }
     ],
     "props": [
@@ -1545,8 +1787,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "command",
     "title": "Command",
-    "description": "A searchable list of actions with a sliding highlight, inline or in a dialog.",
-    "lead": "The palette behind ⌘K and slash commands. A wash search row filters grouped 36px rows, and a single highlight springs between them as you type or arrow through. Shortcuts sit on the right as Kbd keys; wrap it in CommandDialog to float it over the app.",
+    "description": "Search and run any action from the keyboard",
+    "lead": "The palette behind Command K and slash commands. Typing filters grouped rows while one highlight follows the arrow keys, inline or in a dialog.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -1570,28 +1812,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "command-1",
-        "title": "Palette",
-        "description": "A floating palette with a wash search row over Start and Settings groups of iconed actions."
+        "title": "Command palette",
+        "description": "A search row over Start and Settings groups of actions"
       },
       {
         "id": "command-2",
-        "title": "Shortcuts",
-        "description": "Five actions such as New chat and Regenerate, each with its Kbd shortcut on the right."
+        "title": "Keyboard shortcuts",
+        "description": "Five actions, each with its shortcut on the right"
       },
       {
         "id": "command-3",
         "title": "Checked, disabled and empty",
-        "description": "Web search carries a tick, Terminal access is faded with a lock, and typing an unknown name shows the empty line."
+        "description": "Web search is ticked, Terminal access is locked, and unknown names show the empty line"
       },
       {
         "id": "command-4",
         "title": "Slash commands",
-        "description": "A composer holding a slash with a commands palette above it; typing narrows the list and Enter inserts the command."
+        "description": "A palette above the composer; typing narrows it and Enter inserts the command"
       },
       {
         "id": "command-5",
-        "title": "Dialog",
-        "description": "A Search chats button with a ⌘K key opens the palette in a centered dialog listing recent chats."
+        "title": "Palette in a dialog",
+        "description": "A Search chats button opens the palette over the page, as Command K does"
       }
     ],
     "props": [
@@ -1616,14 +1858,25 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "default": "\"Command Palette\"",
         "description": "On CommandDialog. Screen reader title for the dialog."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "On CommandDialog. Open state; pair with onOpenChange."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "On CommandItem. Fades the row and skips it during arrow navigation."
       }
     ]
   },
   {
     "name": "composer",
     "title": "Composer",
-    "description": "A 28px slab that grows to eight lines and morphs its send button into stop.",
-    "lead": "Where every message starts. The textarea grows line by line on a folding curve, files drop straight onto it, and the action circle morphs between disabled, send and stop in place instead of swapping buttons. Enter sends, Shift+Enter adds a line, Escape stops a reply that is streaming.",
+    "description": "Where every message starts, from one line to a full draft",
+    "lead": "The field grows with the draft, takes dropped files and turns its send button into stop while a reply streams. Enter sends, Shift+Enter adds a line and Escape stops the reply.",
     "tier": "ai",
     "category": "Composer",
     "release": "v0.1",
@@ -1644,28 +1897,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "composer-1",
-        "title": "Toolbar",
-        "description": "Single-line 52px composer with the plus, a Sonnet 5.5 model chip, the mic and a washed-out disabled send circle that turns ink once you type."
+        "title": "Full toolbar",
+        "description": "Attach, model, dictation and a send button that wakes up once you type"
       },
       {
         "id": "composer-2",
         "title": "Send and stop",
-        "description": "A prefilled prompt; pressing Enter morphs the send arrow into a 12px stop square that runs for four seconds or until Escape."
+        "description": "Press Enter and the arrow morphs into stop; Escape or the stop button cancels the reply"
       },
       {
         "id": "composer-3",
         "title": "Multi-line draft",
-        "description": "A seven-line email draft grown to its full height, with the buttons resting on the bottom line."
+        "description": "A long draft takes a row of its own and the controls settle on a toolbar beneath it"
       },
       {
         "id": "composer-4",
         "title": "Attachments and context",
-        "description": "Two file tiles above the textarea and a 16px context ring in the toolbar; files you add land with an upload ring that fills and disappears."
+        "description": "Files above the draft and a context ring in the toolbar; added files upload with a ring"
       },
       {
         "id": "composer-5",
-        "title": "Disabled",
-        "description": "The whole composer faded to half while the connection to the model comes back."
+        "title": "Disabled while reconnecting",
+        "description": "The whole composer dims while the connection to the model comes back"
       }
     ],
     "props": [
@@ -1711,14 +1964,264 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "The 1px hairline ring. Off removes it entirely."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled text. Pair with onValueChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Starting text when uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called on every edit."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Called by the stop button or Escape while streaming."
+      },
+      {
+        "name": "onEditLast",
+        "type": "() => void",
+        "description": "Called by the Up arrow in an empty composer, to edit the last message."
+      },
+      {
+        "name": "onMic",
+        "type": "() => void",
+        "description": "Shows the dictation button."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Ask anything\"",
+        "description": "Hint shown while the field is empty."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Dims the composer and blocks input."
+      },
+      {
+        "name": "accept",
+        "type": "string",
+        "description": "File types the plus button offers, as in an input accept attribute."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "description": "Focuses the field on mount."
+      }
+    ]
+  },
+  {
+    "name": "composer-loader",
+    "title": "Composer loader",
+    "description": "A light that circles the composer's rim while the agent works",
+    "lead": "A soft band of light travels around the composer while a reply is on its way. It fades in and out with the run, so the composer lights up instead of snapping.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/composer-loader.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"
+    ],
+    "demos": [
+      {
+        "id": "composer-loader-1",
+        "title": "While it works",
+        "description": "The light runs while Poteto replies. Stop it, then send a message to start another run"
+      },
+      {
+        "id": "composer-loader-2",
+        "title": "Spectrum tone",
+        "description": "The band sweeps through the five chart hues for brands that want color"
+      },
+      {
+        "id": "composer-loader-3",
+        "title": "Fades with the run",
+        "description": "Flip the switch to watch the light fade in and out. This one laps faster with a shorter band"
+      }
+    ],
+    "props": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the light. Toggling it fades the effect over 450ms."
+      },
+      {
+        "name": "tone",
+        "type": "\"ink\" | \"spectrum\"",
+        "default": "\"ink\"",
+        "description": "Ink is a quiet band at 36 percent ink. Spectrum runs through the chart palette."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "4.5",
+        "description": "Seconds per lap. The band keeps a constant speed around the corners."
+      },
+      {
+        "name": "arc",
+        "type": "number",
+        "default": "120",
+        "description": "How much of the rim the band covers, in degrees of 360."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "default": "28",
+        "description": "Corner radius of the wrapped surface in px. Match the composer's rounded-xl."
+      },
+      {
+        "name": "line",
+        "type": "number",
+        "default": "2.5",
+        "description": "Width of the crisp line in px. The tight glow scales with it."
+      },
+      {
+        "name": "bloom",
+        "type": "number",
+        "default": "16",
+        "description": "How far the soft bloom reaches inward from the rim, in px. Zero turns it off."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The composer or any rounded surface to wrap."
+      }
+    ]
+  },
+  {
+    "name": "composer-panel",
+    "title": "Composer panel",
+    "description": "Branch, project, mode and context in a quiet row under the composer",
+    "lead": "A thin status row that tells you where the next message will land. Chips that open a menu carry a chevron, and the context ring warns before the window runs out.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/composer-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/context-meter"
+    ],
+    "inspiration": [
+      "boardui (concept): Composer Panel",
+      "boardui:application/agent-chat status row"
+    ],
+    "demos": [
+      {
+        "id": "composer-panel-1",
+        "title": "Under the composer",
+        "description": "Project and branch on the left, agent mode and context on the right. Open the branch chip to switch"
+      },
+      {
+        "id": "composer-panel-2",
+        "title": "Mode sets the prompt",
+        "description": "Switch between Agent, Ask and Plan and the composer's placeholder follows"
+      },
+      {
+        "id": "composer-panel-3",
+        "title": "Context filling up",
+        "description": "The ring stays ink, turns amber past 80 percent and red past 95 percent"
+      }
+    ],
+    "props": [
+      {
+        "name": "ComposerPanel",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "The 28px row. Put one ComposerPanelGroup at each end."
+      },
+      {
+        "name": "ComposerPanelGroup",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "A cluster of chips. The first group truncates when space runs out; the last keeps its width."
+      },
+      {
+        "name": "ComposerPanelChip.icon",
+        "type": "ReactNode",
+        "description": "Leading icon, drawn at 14px."
+      },
+      {
+        "name": "ComposerPanelChip.label",
+        "type": "ReactNode",
+        "description": "Chip text when there are no options. Truncates on one line."
+      },
+      {
+        "name": "ComposerPanelChip.options",
+        "type": "{ value: string; label: string; icon?: ReactNode; description?: string }[]",
+        "description": "Turns the chip into a menu with a chevron. The chosen option's icon and label replace the chip's own."
+      },
+      {
+        "name": "ComposerPanelChip.value",
+        "type": "string",
+        "description": "Controlled choice. Pair with onValueChange."
+      },
+      {
+        "name": "ComposerPanelChip.defaultValue",
+        "type": "string",
+        "default": "first option",
+        "description": "Initial choice when uncontrolled."
+      },
+      {
+        "name": "ComposerPanelChip.onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called when an option is picked."
+      },
+      {
+        "name": "ComposerPanelChip.menuLabel",
+        "type": "string",
+        "description": "Heading shown above the options."
+      },
+      {
+        "name": "ComposerPanelMode.modes",
+        "type": "ComposerPanelOption[]",
+        "default": "AGENT_MODES",
+        "description": "Agent, Ask and Plan, each with an icon and a one-line description."
+      },
+      {
+        "name": "ComposerPanelMode.value",
+        "type": "\"agent\" | \"ask\" | \"plan\" | string",
+        "default": "\"agent\"",
+        "description": "Controlled mode. Uncontrolled starts on Agent."
+      },
+      {
+        "name": "ComposerPanelContext.used",
+        "type": "number",
+        "description": "Thousands of tokens in the window. Drives the ring and the percentage."
+      },
+      {
+        "name": "ComposerPanelContext.window",
+        "type": "number",
+        "default": "200",
+        "description": "Window size in thousands of tokens."
       }
     ]
   },
   {
     "name": "context-menu",
     "title": "Context Menu",
-    "description": "The dropdown menu, opened by right click or long press where the pointer is.",
-    "lead": "Every menu row from Dropdown Menu, opened at the pointer instead of under a button. Right click a message to copy, quote or delete it; long press does the same on touch. The wash highlight slides between rows just as it does in every other Poteto menu.",
+    "description": "Actions for whatever is under the pointer, by right click or long press",
+    "lead": "Menu rows opened at the pointer instead of under a button. Right click a message to copy, quote or delete it, or long press on touch.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -1739,23 +2242,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "context-menu-1",
-        "title": "Message menu",
-        "description": "Right clicking a user bubble opens Copy, Reply, Edit message and a red Delete row."
+        "title": "Message actions",
+        "description": "Right click a message for Copy, Reply, Edit and a red Delete row"
       },
       {
         "id": "context-menu-2",
         "title": "Shortcuts and submenu",
-        "description": "An assistant reply whose menu shows Kbd shortcuts and a Copy as submenu with Markdown, Plain text and HTML."
+        "description": "Shortcuts on the right and a Copy as submenu with three formats"
       },
       {
         "id": "context-menu-3",
         "title": "Checkbox and radio items",
-        "description": "A sidebar chat row whose menu toggles Pinned and Mute, and moves the chat between three folders."
+        "description": "Pin or mute a chat, and move it between three folders"
       },
       {
         "id": "context-menu-4",
         "title": "Disabled while streaming",
-        "description": "A reply still being written: Stop and Copy so far are live while Regenerate and Edit reply are faded out."
+        "description": "Stop and Copy so far stay live while Regenerate is faded"
       }
     ],
     "props": [
@@ -1776,8 +2279,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "context-meter",
     "title": "Context meter",
-    "description": "How full the context window is, by kind, with a Compact that squeezes it down.",
-    "lead": "A card that splits the model's context window into chat, files, tools, system and memory, as one stacked bar or a field of dots. Point at a kind and it holds while the rest fall back, and the figure rolls to its share. Compact folds the chat down with a squeeze; the 16px ring variant lives in the composer toolbar.",
+    "description": "Shows what fills the context window and frees room with Compact",
+    "lead": "A card that splits the context window by kind, as one stacked bar or a field of dots. Point at a kind to isolate it, and press Compact to fold the chat down with a squeeze.",
     "tier": "ai",
     "category": "Composer",
     "release": "v0.1",
@@ -1797,22 +2300,22 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "context-meter-1",
         "title": "Stacked bar",
-        "description": "175.6K of 200K in a 40px stacked bar with five colored kinds and grey room left; Compact folds the blue chat segment while the bar gives a squeeze and the figure rolls down."
+        "description": "Five kinds in one bar; Compact folds the chat segment down while the figure rolls with it"
       },
       {
         "id": "context-meter-2",
         "title": "Dot field",
-        "description": "The same window as 200 dots on a 20 by 10 grid; hovering a dot or chip dims every other kind to 0.22 and Compact ripples the freed dots back to grey."
+        "description": "One dot per thousand tokens; Compact ripples across the grid as dots change hands"
       },
       {
         "id": "context-meter-3",
         "title": "Mono, read only",
-        "description": "A 1000K session shown in four ink strengths instead of hues, with no Compact action."
+        "description": "A long session in shades of ink instead of hues, with no Compact action"
       },
       {
         "id": "context-meter-4",
         "title": "Composer ring",
-        "description": "A composer with the 16px context ring beside the send circle; each send moves it from 62% to 84% in amber and 97% in red, with the exact count on hover."
+        "description": "A ring beside the send button fills with every message and turns amber, then red, near the limit"
       }
     ],
     "props": [
@@ -1850,14 +2353,30 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "The 1px hairline ring. Off removes it entirely."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Context\"",
+        "description": "Card heading."
+      },
+      {
+        "name": "compacted",
+        "type": "boolean",
+        "description": "Controlled compaction state. Pair with onCompactedChange."
+      },
+      {
+        "name": "onCompactedChange",
+        "type": "(compacted: boolean) => void",
+        "description": "Called when Compact or Undo is pressed."
       }
     ]
   },
   {
     "name": "dialog",
     "title": "Dialog",
-    "description": "A 28px radius slab over a 32 percent scrim that settles in from 0.98 scale.",
-    "lead": "A modal window for one focused task, like renaming a chat or connecting a key. It floats on the float tier over a 32 percent black scrim and settles from 0.98 to full scale in 220ms. Footers carry pills, not a ruled tray.",
+    "description": "Focuses one task, like renaming a chat, over a soft scrim",
+    "lead": "A modal window for one focused task, like renaming a chat or connecting a key. It settles in over a soft scrim, traps focus until you finish, and returns it to the trigger when it closes.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -1878,23 +2397,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "dialog-1",
-        "title": "Default",
-        "description": "A rename conversation dialog with a prefilled field, a wash Cancel pill and an ink Save pill."
+        "title": "Rename chat",
+        "description": "A rename dialog with a prefilled title, a wash Cancel and an ink Save"
       },
       {
         "id": "dialog-2",
         "title": "Footer close",
-        "description": "A release notes dialog with no corner close button; a single wash Close pill in the footer dismisses it."
+        "description": "Release notes with no corner button; one Close pill in the footer dismisses it"
       },
       {
         "id": "dialog-3",
         "title": "Invalid and saving",
-        "description": "An API key dialog whose field turns destructive for a bad prefix, then holds open with a spinner while saving."
+        "description": "An API key field that flags a bad prefix, then stays open with a spinner while saving"
       },
       {
         "id": "dialog-4",
         "title": "Keyboard shortcuts",
-        "description": "A ghost keyboard icon opens a list of chat shortcuts, each row ending in Kbd keys."
+        "description": "A keyboard icon opens every chat shortcut, each row ending in keycaps"
       }
     ],
     "props": [
@@ -1914,14 +2433,19 @@ export const catalog: CatalogMeta[] = [
         "name": "open",
         "type": "boolean",
         "description": "Controls visibility. Pair with onOpenChange to block closing while work is pending."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "On Dialog. Fires when Escape, the scrim or a Close button asks to close."
       }
     ]
   },
   {
     "name": "drawer",
     "title": "Drawer",
-    "description": "A swipeable bottom sheet with a 36 by 4 grabber, the mobile home of chat actions.",
-    "lead": "The bottom sheet that carries message actions, feedback and the model picker on phones. It rises on the float tier with a 28px top radius and a 36 by 4 grabber, and follows the finger when swiped down. It can also open from the left, right or top.",
+    "description": "A bottom sheet that follows the finger, home of chat actions on phones",
+    "lead": "The sheet that carries message actions, feedback and the model picker on phones. It rises with a grabber, follows the finger when swiped down, and can also open from the left, right or top.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -1940,23 +2464,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "drawer-1",
-        "title": "Default",
-        "description": "A bottom sheet with the grabber on top and four full width ghost rows: copy, regenerate, edit prompt and share."
+        "title": "Reply actions",
+        "description": "A bottom sheet of four full width rows: copy, regenerate, edit prompt and share"
       },
       {
         "id": "drawer-2",
         "title": "Grabber and direction",
-        "description": "One bottom sheet with the grabber hidden, and one drawer that slides in from the right with a file list."
+        "description": "A sheet with the grabber hidden beside a drawer that slides in from the right"
       },
       {
         "id": "drawer-3",
-        "title": "Feedback states",
-        "description": "A thumbs down opens a sheet of reason chips; Send feedback stays disabled until one is picked, then spins."
+        "title": "Feedback reasons",
+        "description": "Thumbs down opens reason chips; Send feedback waits for a pick, then spins"
       },
       {
         "id": "drawer-4",
         "title": "Model picker",
-        "description": "A ghost model name pill opens a bottom sheet of four models, the current one washed and ticked."
+        "description": "The model name opens a sheet of four models with the current one ticked"
       }
     ],
     "props": [
@@ -1982,8 +2506,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "dropdown-menu",
     "title": "Dropdown Menu",
-    "description": "A floating menu of 36px rows where one wash highlight slides between items.",
-    "lead": "The menu behind every overflow button and model switcher. It floats on the float tier at 20px radius with 6px padding, and a single wash highlight springs from row to row instead of each row lighting up on its own. Shortcuts sit on the right as Kbd keys.",
+    "description": "A menu behind every overflow button, with one highlight that glides",
+    "lead": "The menu behind every overflow button and model switcher. One wash highlight springs from row to row instead of each row lighting up on its own, and shortcuts sit on the right as keycaps.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -2007,27 +2531,27 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "dropdown-menu-1",
         "title": "Chat actions",
-        "description": "A ghost icon button opens Rename, Pin, Share and Archive with a red Delete chat row below a hairline."
+        "description": "An overflow button opens Rename, Pin, Share and Archive above a red Delete chat"
       },
       {
         "id": "dropdown-menu-2",
         "title": "Shortcuts and submenu",
-        "description": "Copy, Regenerate and Edit prompt carry Kbd shortcuts; Export as opens a second menu to the right."
+        "description": "Copy, Regenerate and Edit prompt show shortcuts; Export as opens a second menu"
       },
       {
         "id": "dropdown-menu-3",
         "title": "Checkbox and radio items",
-        "description": "Two checkbox rows toggle what shows in the thread and a radio group picks the response length, each marked by a right-hand tick."
+        "description": "Checkbox rows toggle what the thread shows and a radio group sets reply length"
       },
       {
         "id": "dropdown-menu-4",
-        "title": "Labels, inset and disabled",
-        "description": "An attach menu with section labels, inset rows aligned to iconed rows, and two disabled rows faded to half."
+        "title": "Labels, inset, disabled",
+        "description": "An attach menu with section labels, inset rows and two disabled rows"
       },
       {
         "id": "dropdown-menu-5",
         "title": "Model picker",
-        "description": "A composer bar whose ghost Sonnet 5.5 pill opens a radio list of three models, each with a quiet note on the right."
+        "description": "A composer model pill opens three models, each with a quiet note on the right"
       }
     ],
     "props": [
@@ -2060,8 +2584,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "edit-message",
     "title": "Edit message",
-    "description": "Edit a sent message in place, with a note that saving starts a new branch.",
-    "lead": "Turns a sent user bubble back into a field without leaving the thread. A note under the field says that saving forks the conversation, so nothing is lost. Enter saves, Shift+Enter adds a line, and Escape cancels.",
+    "description": "Edits a sent message in place without losing the original",
+    "lead": "Turns a sent bubble back into a field right in the thread. Saving starts a new branch so the original reply stays one press away, and Escape cancels.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -2082,12 +2606,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "edit-message-1",
         "title": "Edit in place",
-        "description": "Hover the user bubble and press the pencil; saving a changed question adds a 2 / 2 branch switcher and streams a new answer."
+        "description": "Hover the question and press the pencil; saving adds a branch and streams a fresh answer"
       },
       {
         "id": "edit-message-2",
         "title": "Editor open",
-        "description": "The editor already open on a contract request, with the branch note, a ghost Cancel pill and an ink Save pill that stays disabled until the text changes."
+        "description": "The editor open on a request, with Save waiting until the text actually changes"
       }
     ],
     "props": [
@@ -2122,8 +2646,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "elevation",
     "title": "Elevation",
-    "description": "Flat, ring, inset ring, float and glass, one focus ring, and the radius scale.",
-    "lead": "Most surfaces are flat: a white slab on the warm stage needs no edge at all. A one pixel spread ring separates same-tone layers without shifting layout, a soft float shadow is reserved for menus and popovers, and glass only appears over content that moves underneath. Every corner comes from a seven step radius scale.",
+    "description": "Flat, ring, float and glass, one focus ring and the radius scale",
+    "lead": "Most surfaces are flat, a hairline ring separates same-tone layers, and float is kept for menus and popovers. Glass appears only over content that moves underneath.",
     "tier": "foundation",
     "category": "Foundations",
     "release": "v0.1",
@@ -2139,26 +2663,26 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "elevation-1",
-        "title": "Tiers",
-        "description": "Five tiles on the stage: a flat slab, a ring, an inset ring, a float and a glass layer over a moving colour field, each named with its utility."
+        "title": "Elevation tiers",
+        "description": "Flat, ring, inset ring and float tiles, plus glass over a moving field"
       },
       {
         "id": "elevation-2",
         "title": "Focus ring",
-        "description": "A wash pill, an input and an ink Send button showing the two band focus ring; the ink fill swaps its outer band to signal blue. Tab through to see it live."
+        "description": "The two band ring on a pill, an input and the ink Send button; press Tab to try it"
       },
       {
         "id": "elevation-3",
         "title": "Radius scale",
-        "description": "Seven squares from rounded-dot at 2px to rounded-full, each labelled with its token, value and typical use."
+        "description": "Seven corners from rounded-dot to rounded-full with their common uses"
       }
     ]
   },
   {
     "name": "empty",
     "title": "Empty",
-    "description": "A centered empty state with an icon circle, a title, a line of help and an action.",
-    "lead": "What a surface shows before it has content. An icon on a wash circle, a 16px title and one line that says what to do next, with the action right below.",
+    "description": "Tells people what belongs here and how to add the first one",
+    "lead": "What a surface shows before it has content. A quiet icon, a short title and one line that says what to do next, with the action right below.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -2176,23 +2700,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "empty-1",
-        "title": "Default",
-        "description": "No conversations yet: a chat icon in a wash circle, a title, one line of help and an ink New chat button."
+        "title": "No conversations",
+        "description": "A chat icon, a title, one line of help and an ink New chat button"
       },
       {
         "id": "empty-2",
         "title": "On a card",
-        "description": "An empty project files card on the grey stage with Upload and Connect Drive buttons."
+        "description": "An empty project files card with Upload and Connect Drive actions"
       },
       {
         "id": "empty-3",
         "title": "No results",
-        "description": "A search that matched nothing, showing the query in the description and a link style Clear search action."
+        "description": "A search that matched nothing, echoing the query with a Clear search link"
       },
       {
         "id": "empty-4",
         "title": "New chat greeting",
-        "description": "The first screen of a new chat: a display greeting and four wash suggestion chips, plain media with no icon circle."
+        "description": "The first screen of a new chat: a large greeting and four suggestion chips"
       }
     ],
     "props": [
@@ -2207,8 +2731,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "empty-state",
     "title": "Empty state",
-    "description": "A display greeting, one quiet line, the composer and a few suggestions.",
-    "lead": "The first screen of a new chat. A large greeting in the display family, one muted line of guidance, the composer ready for typing and three or four suggestions under it. No illustrations: the composer is the thing to look at.",
+    "description": "Greets people on a new chat and gets them typing",
+    "lead": "The first screen of a new chat, with a large greeting, one line of guidance, the composer and a few suggestions. No illustrations, so the composer is the thing to look at.",
     "tier": "ai",
     "category": "Thread",
     "release": "v0.1",
@@ -2229,20 +2753,20 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "empty-state-1",
-        "title": "Greeting",
-        "description": "Good morning in 52px display type, a muted question under it, the default composer and four suggestion chips; a chip or Enter starts the chat."
+        "title": "Morning greeting",
+        "description": "A greeting, the composer and four suggestions; a chip or Enter starts the chat"
       },
       {
         "id": "empty-state-2",
         "title": "Custom composer",
-        "description": "A personal greeting with a composer carrying the plus and an Opus 5.5 chip with effort, above three coding suggestions."
+        "description": "A personal greeting over a composer with attach and a model chip, plus coding suggestions"
       }
     ],
     "props": [
       {
         "name": "greeting",
         "type": "ReactNode",
-        "description": "The headline. 32px on mobile, 52px from md."
+        "description": "The headline. Display size once there is room, smaller on narrow screens."
       },
       {
         "name": "description",
@@ -2270,8 +2794,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "error-state",
     "title": "Error state",
-    "description": "An inline card with a red circle-x, one line of reason and a Retry pill.",
-    "lead": "What a failed turn leaves behind. A hairline card sits where the reply would have been, with a solid destructive icon, a plain reason and a 28px wash Retry pill. Rate limits count down in tabular numerals before Retry unlocks, and the card is never filled red.",
+    "description": "Explains why a reply failed and offers a way to try again",
+    "lead": "Sits where the reply would have been, with a plain reason and a Retry pill. Rate limits count down before Retry unlocks, and the card is never filled red.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -2289,12 +2813,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "error-state-1",
         "title": "Retry a dropped reply",
-        "description": "A dropped connection card under a billing question; Retry spins for a moment, then the answer streams in, and the error returns to loop."
+        "description": "A dropped connection under a question; Retry spins briefly, then the answer streams in"
       },
       {
         "id": "error-state-2",
-        "title": "Rate limit and no retry",
-        "description": "A rate limit card counting down Retry in 15s until the pill unlocks, above an unsupported file card with no action."
+        "title": "Rate limit, no action",
+        "description": "A countdown unlocks Retry after a rate limit, above an unsupported file with nothing to retry"
       }
     ],
     "props": [
@@ -2330,8 +2854,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "event-card",
     "title": "Event Card",
-    "description": "An event with a date block, time range and attendee stack, plus an editable create variant.",
-    "lead": "EventCard shows a calendar event from a tool: a date block, the title, day and time range, location or call link and an overlapping attendee stack, with Add to calendar as the primary pill. EventCreateCard is the draft an assistant proposes before saving, with editable title, date, start, end and removable guests.",
+    "description": "A calendar event with its time, place and guests, ready to add",
+    "lead": "EventCard shows an event from a calendar tool with one tap to add it. EventCreateCard is the editable draft an assistant proposes before it saves anything.",
     "tier": "generative",
     "category": "Calendar",
     "release": "v0.1",
@@ -2356,13 +2880,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "event-card-1",
-        "title": "Ready",
-        "description": "A design review on Tuesday, Dec 22 from 2:00 PM to 2:45 PM with a video link, four avatars plus a +2 count, and Add to calendar turning into a disabled Added pill."
+        "title": "Meeting invite",
+        "description": "A design review with a call link, six guests and Add to calendar"
       },
       {
         "id": "event-card-2",
-        "title": "Create event",
-        "description": "An editable draft with title, date, start and end fields and two removable guest chips; Create event replaces it with the saved event card."
+        "title": "Draft and save",
+        "description": "Edit the proposed 1:1, remove a guest, then create it"
       }
     ],
     "props": [
@@ -2383,22 +2907,59 @@ export const catalog: CatalogMeta[] = [
         "description": "Called by Add to calendar."
       },
       {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Add to calendar."
+      },
+      {
         "name": "draft",
         "type": "EventDraft",
         "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
       },
       {
+        "name": "calendar",
+        "type": "string",
+        "default": "\"Calendar\"",
+        "description": "On EventCreateCard: the calendar the event will be saved to."
+      },
+      {
         "name": "onCreate",
         "type": "(event: CalendarEventData) => void",
         "description": "On EventCreateCard: called with the edited event. Disabled while the title is empty or the end is not after the start."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "On EventCreateCard: called by Cancel."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "field",
     "title": "Field",
-    "description": "Label, control, hint and error stacked with consistent spacing and invalid state.",
-    "lead": "Field is the layout around a control: label, description and error in one group, vertical, horizontal or responsive. Mark a field invalid once and the label and error take the destructive hue together. Wrap a Field in FieldLabel to turn a whole option into a selectable card.",
+    "description": "Keeps a label, control, hint and error together as one unit",
+    "lead": "The layout around a control: label, hint and error in one group, stacked or side by side. Mark a field invalid once and the label and error turn red together.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -2419,23 +2980,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "field-1",
-        "title": "Default",
-        "description": "A vertical field: Assistant name label, a filled input and a muted description below."
+        "title": "Labeled field",
+        "description": "An Assistant name field with its label above and a hint below"
       },
       {
         "id": "field-2",
-        "title": "Fieldset",
-        "description": "A Connect a provider fieldset with a legend, two fields in a group, and an Or separator before a third."
+        "title": "Provider fieldset",
+        "description": "A Connect a provider fieldset with two grouped fields and an Or before a third"
       },
       {
         "id": "field-3",
         "title": "Invalid and disabled",
-        "description": "An invalid temperature field with a red label and error, above a disabled field faded to half."
+        "description": "A temperature field with a red label and error above a disabled field"
       },
       {
         "id": "field-4",
         "title": "Choice cards",
-        "description": "Two horizontal fields wrapped as selectable cards, each a checkbox beside a title and hint; the checked card takes the ink ring."
+        "description": "Two options wrapped as selectable cards; the checked card takes the ink ring"
       }
     ],
     "props": [
@@ -2448,7 +3009,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data-invalid",
         "type": "boolean",
-        "description": "On Field. Turns the label and error text destructive."
+        "description": "On Field. Turns the label and error text destructive. Presence is enough, so data-invalid works on its own."
       },
       {
         "name": "errors",
@@ -2464,10 +3025,99 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "generation-card",
+    "title": "Generation card",
+    "description": "An image that forms in front of you, coarse shapes first",
+    "lead": "A placeholder for image generation. Press Generate and the picture resolves the way a model makes it, big shapes first and fine grain last, with a glass percent pill counting up in the corner.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/generation-card.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "bencho:generate (MIT, Lorenzo Cabra)",
+      "boardui (concept): AI Image Generation"
+    ],
+    "demos": [
+      {
+        "id": "generation-card-1",
+        "title": "Press Generate",
+        "description": "The pill shrinks away and the image forms over five seconds. Hover the result to make it again"
+      },
+      {
+        "id": "generation-card-2",
+        "title": "Your own progress",
+        "description": "Pass progress from your job and the card shows exactly that far. Drag to scrub the run"
+      },
+      {
+        "id": "generation-card-3",
+        "title": "In the thread",
+        "description": "A smaller card inside an assistant reply that updates its caption when the image lands"
+      }
+    ],
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "description": "The finished image. It covers the card and forms during a run."
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "description": "Description of the finished image."
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "description": "Drives the run from 0 to 1. Leave it out and Generate plays a simulated run instead."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "5",
+        "description": "Seconds a simulated run takes."
+      },
+      {
+        "name": "onGenerate",
+        "type": "() => void",
+        "description": "Called when Generate is pressed. Start your job here."
+      },
+      {
+        "name": "onComplete",
+        "type": "() => void",
+        "description": "Called when the image lands."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Generate\"",
+        "description": "Text on the pill."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Size the card here. It defaults to 270 by 330."
+      }
+    ]
+  },
+  {
     "name": "hover-card",
     "title": "Hover Card",
-    "description": "A float tier preview that opens when the pointer rests on a link or mention.",
-    "lead": "A preview that appears after the pointer rests on a mention, citation or model name. It uses the same float tier panel as Popover but opens on hover and focus, so it never takes a click. Keep it to information the reader could live without.",
+    "description": "Previews a mention, source or model without taking a click",
+    "lead": "A preview that appears when the pointer rests on a mention, citation or model name, and on keyboard focus. Keep it to details the reader could live without.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -2484,23 +3134,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "hover-card-1",
-        "title": "Mention",
-        "description": "Resting on an underlined @maya in a sentence opens a card with initials, name, a short bio and last active time."
+        "title": "Mention preview",
+        "description": "Resting on @maya opens her initials, role and when she was last active"
       },
       {
         "id": "hover-card-2",
         "title": "Citation preview",
-        "description": "A small wash 1 citation chip in a reply opens a source card above it with domain, title and a three line excerpt."
+        "description": "A numbered citation chip opens its source with domain, title and excerpt"
       },
       {
         "id": "hover-card-3",
         "title": "Sides and delay",
-        "description": "Four wash pills that open a card on each side after a shorter 200ms rest."
+        "description": "Four pills that open a card on each side after a shorter rest"
       },
       {
         "id": "hover-card-4",
         "title": "Model details",
-        "description": "The model name under an answer opens a card with a one line summary and three wash stat tiles."
+        "description": "The model name under an answer opens a summary and three stat tiles"
       }
     ],
     "props": [
@@ -2527,8 +3177,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "iconography",
     "title": "Iconography",
-    "description": "Lucide at 14, 16, 18 and 20px, stroke 2, ink-3 at rest and full ink on hover.",
-    "lead": "Poteto draws every icon with lucide-react at a stroke width of 2. Size follows the control: 14 inside a 28px pill, 16 in most controls, 18 in the composer toolbar, 20 standing alone. Icons rest in ink-3 and take full ink on hover; status icons keep their solid status colour.",
+    "description": "Lucide at four sizes, stroke 2, ink-3 at rest and full ink on hover",
+    "lead": "Every icon is lucide-react at stroke 2, sized to its control: 14 in small pills, 16 in controls, 18 in the composer, 20 on its own. Status icons keep their solid status color.",
     "tier": "foundation",
     "category": "Foundations",
     "release": "v0.1",
@@ -2544,26 +3194,26 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "iconography-1",
-        "title": "Sizes",
-        "description": "The same five chat icons at 14, 16, 18 and 20px with stroke 2, each row labelled with its size and where it is used."
+        "title": "Icon sizes",
+        "description": "Five chat icons at each of the four sizes, labelled with where they go"
       },
       {
         "id": "iconography-2",
         "title": "Rest and hover",
-        "description": "A message action row whose icons rest in ink-3 and turn full ink with a wash circle on hover, beside a static pair showing both colours."
+        "description": "Message actions resting in ink-3 that take full ink and a wash on hover"
       },
       {
         "id": "iconography-3",
         "title": "Status icons",
-        "description": "Success, error, warning and info icons in their solid status colours next to the run states they mark."
+        "description": "Success, error, warning and info in their solid status colors"
       }
     ]
   },
   {
     "name": "inline-citation",
     "title": "Inline Citation",
-    "description": "An 18px numbered pill inside a sentence that opens its source on hover or focus.",
-    "lead": "A citation index set inline with the answer, in tabular numerals on a wash pill so a run of them never shifts the line. Hovering or focusing it opens a floating card with the site, the page title and a short excerpt. It is a real link, so a click opens the source.",
+    "description": "Credits a source right in the sentence, one hover from the page",
+    "lead": "A numbered pill inside the answer that never shifts the line. Hover or focus it to preview the site, title and excerpt, or press it to open the source.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -2584,12 +3234,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "inline-citation-1",
         "title": "In a paragraph",
-        "description": "Three numbered pills inside an assistant paragraph; hovering one floats a card with a letter favicon, domain, title and excerpt."
+        "description": "Three citations in an answer; hover one to preview its source"
       },
       {
         "id": "inline-citation-2",
         "title": "Stacked in a list",
-        "description": "A bulleted answer where one claim carries two adjacent pills and a source without an excerpt shows only its title."
+        "description": "One claim carries two citations, and a source without an excerpt shows only its title"
       }
     ],
     "props": [
@@ -2614,8 +3264,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "input",
     "title": "Input",
-    "description": "A 36px text field on a hairline ring that firms to ink when focused.",
-    "lead": "The single line field every form in Poteto starts from. It sits on the ring tier at rounded-sm, washes faintly on hover and draws a 45 percent ink ring when focused. Invalid fields swap the ring for the destructive hue without moving a pixel.",
+    "description": "A single line field that firms its ring when you start typing",
+    "lead": "The single line field every form starts from. It washes faintly on hover, draws an ink ring when focused, and flags errors in red without moving a pixel.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -2632,23 +3282,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "input-1",
-        "title": "Default",
-        "description": "A single 36px API key field with a placeholder, resting on a faint hairline ring."
+        "title": "API key",
+        "description": "A single API key field with a placeholder on a faint hairline"
       },
       {
         "id": "input-2",
-        "title": "Types",
-        "description": "Email, password, number and file inputs stacked, each at the same 36px height."
+        "title": "Input types",
+        "description": "Email, password, number and file inputs stacked at one shared height"
       },
       {
         "id": "input-3",
-        "title": "States",
-        "description": "A disabled field faded to half above an invalid field ringed in red with its error line."
+        "title": "Disabled and invalid",
+        "description": "A disabled field faded to half above an invalid field with its error line"
       },
       {
         "id": "input-4",
         "title": "Rename chat",
-        "description": "An inline rename row from a chat sidebar: the title field beside Cancel and Save pills."
+        "description": "An inline rename row from a chat sidebar with Cancel and Save"
       }
     ],
     "props": [
@@ -2674,8 +3324,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "input-group",
     "title": "Input Group",
-    "description": "A field with icons, text, kbd hints and pill buttons sitting inside its ring.",
-    "lead": "Input Group puts addons inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The whole group carries one ring and one focus state, so the field reads as a single object.",
+    "description": "Puts icons, units, shortcuts and buttons inside the field itself",
+    "lead": "Addons live inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The group carries one ring and one focus state, so it reads as a single object.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -2696,23 +3346,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "input-group-1",
-        "title": "Search",
-        "description": "A search field with a leading magnifier icon and a trailing Cmd K hint."
+        "title": "Search field",
+        "description": "A search field with a leading magnifier and a trailing Cmd K hint"
       },
       {
         "id": "input-group-2",
-        "title": "Addons",
-        "description": "Three fields with text addons: a https prefix, a tokens suffix and a dollar budget with a USD unit."
+        "title": "Text addons",
+        "description": "A https prefix, a tokens suffix and a dollar budget with a USD unit"
       },
       {
         "id": "input-group-3",
-        "title": "States",
-        "description": "A copyable share link with a ghost copy button that turns to a check, a disabled group and an invalid group."
+        "title": "Copy and states",
+        "description": "A share link with a copy button that turns to a check, then disabled and invalid"
       },
       {
         "id": "input-group-4",
         "title": "Prompt field",
-        "description": "A compact chat prompt: an auto-growing textarea with an attach button and a model label below, and an ink send circle."
+        "description": "A growing prompt with an attach button, a model label and an ink send circle"
       }
     ],
     "props": [
@@ -2739,8 +3389,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "input-otp",
     "title": "Input OTP",
-    "description": "44px code cells whose digits pop in with a small overshoot.",
-    "lead": "A one-time code field built on input-otp. Each cell is a 44px square on the ring tier; the active cell takes the ink ring and a blinking caret, and each digit pops in on the pop curve as it lands.",
+    "description": "Code cells that fill as you type and accept a pasted code",
+    "lead": "A one-time code field built on input-otp. The active cell shows a blinking caret and each digit pops in as it lands; paste a code and every cell fills at once.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -2757,23 +3407,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "input-otp-1",
-        "title": "Default",
-        "description": "Six empty 44px cells in one row, the first ringed with a blinking caret once focused."
+        "title": "Six digits",
+        "description": "Six empty cells in one row; the first shows a blinking caret once focused"
       },
       {
         "id": "input-otp-2",
-        "title": "Separated",
-        "description": "Two groups of three digit-only cells split by a short rule-colored dash."
+        "title": "Split groups",
+        "description": "Two groups of three digit-only cells split by a short dash"
       },
       {
         "id": "input-otp-3",
-        "title": "States",
-        "description": "A disabled code faded to half above a wrong code whose cells ring red with red digits and an error line."
+        "title": "Disabled and invalid",
+        "description": "A disabled code above a wrong code that rings red with an error line"
       },
       {
         "id": "input-otp-4",
         "title": "Verify sign in",
-        "description": "A sign-in card asking for the code sent by email; completing it shows a Verifying spinner, then Signed in."
+        "description": "A sign-in card that verifies the code once it is complete, then reads Signed in"
       }
     ],
     "props": [
@@ -2796,14 +3446,29 @@ export const catalog: CatalogMeta[] = [
         "name": "aria-invalid",
         "type": "boolean",
         "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
+      },
+      {
+        "name": "value / onChange",
+        "type": "string / (value: string) => void",
+        "description": "Controlled value. Leave value out and pass defaultValue for an uncontrolled field."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "Starting code for an uncontrolled field."
+      },
+      {
+        "name": "containerClassName",
+        "type": "string",
+        "description": "Class for the row that holds the groups."
       }
     ]
   },
   {
     "name": "item",
     "title": "Item",
-    "description": "A row with media, title, description and actions, for lists of chats, files and settings.",
-    "lead": "A flexible row for lists. Media sits on the left, actions on the right, and the title truncates to one line. Render it as a link or button and it gains a wash hover and a gentle press.",
+    "description": "A list row for chats, files and settings, with room for actions",
+    "lead": "A flexible row for lists, with media on the left, actions on the right and a title that truncates to one line. Render it as a link or button and it gains a wash hover and a gentle press.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -2824,28 +3489,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "item-1",
-        "title": "Default",
-        "description": "A ringed item with a file icon, a title, a one line description and a Review button on the right."
+        "title": "File row",
+        "description": "A ringed row with a file icon, a title, one line of detail and a Review button"
       },
       {
         "id": "item-2",
-        "title": "Variants",
-        "description": "The same memory row three ways: transparent, ringed outline and wash."
+        "title": "Three variants",
+        "description": "Three saved memories: transparent, ringed outline and wash"
       },
       {
         "id": "item-3",
-        "title": "Sizes",
-        "description": "Default, small and extra small items stacked, with padding stepping down from 16 to 12 to 8px."
+        "title": "Three sizes",
+        "description": "Three tool rows stepping down from default to small to extra small"
       },
       {
         "id": "item-4",
         "title": "Chat history",
-        "description": "A sidebar list of past chats rendered as links, each with a timestamp, and the active one sitting on wash."
+        "description": "A sidebar list of past chats as links, the active one sitting on a wash"
       },
       {
         "id": "item-5",
-        "title": "Attachments",
-        "description": "Two uploaded files listed under a composer, separated by a hairline, each with a remove button."
+        "title": "Attachment list",
+        "description": "Two uploaded files under a composer, split by a hairline, each removable"
       }
     ],
     "props": [
@@ -2877,8 +3542,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "kbd",
     "title": "Kbd",
-    "description": "20px mono keycaps on a wash, for shortcuts in menus, hints and tooltips.",
-    "lead": "A keycap for keyboard shortcuts. It is 20px tall, set in 11px mono on a 6% wash with a 6px radius. Group several to spell a chord.",
+    "description": "Shows a shortcut as keycaps in menus, hints and tooltips",
+    "lead": "A keycap for keyboard shortcuts in menus, buttons and composer hints. Group several to spell a chord.",
     "tier": "base",
     "category": "Display",
     "release": "v0.1",
@@ -2895,23 +3560,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "kbd-1",
-        "title": "Keys",
-        "description": "Single keycaps for Esc, Enter, Tab, the command symbol and the up arrow."
+        "title": "Single keys",
+        "description": "Keycaps for Esc, Enter, Tab, Command and the up arrow"
       },
       {
         "id": "kbd-2",
-        "title": "Chords",
-        "description": "Keycap groups spelling New chat, Search and Toggle sidebar, each with its label to the left."
+        "title": "Key chords",
+        "description": "Shortcuts for New chat, Search and Toggle sidebar, each beside its label"
       },
       {
         "id": "kbd-3",
         "title": "In a button",
-        "description": "A ghost Search button and an outline Stop button, each with a trailing keycap showing its shortcut."
+        "description": "A ghost Search button and an outline Stop button, each with its shortcut"
       },
       {
         "id": "kbd-4",
         "title": "Composer hint",
-        "description": "The caption under a composer: Enter to send, Shift Enter for a new line, Up to edit the last message."
+        "description": "The caption under a composer: send, new line and edit the last message"
       }
     ],
     "props": [
@@ -2925,8 +3590,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "label",
     "title": "Label",
-    "description": "A 13px medium caption that names a control and fades with it when disabled.",
-    "lead": "Label names a form control at text-ui weight 500. It follows its peer: when the control beside it is disabled, the label fades and stops taking the pointer.",
+    "description": "Names a control and fades with it when the control is disabled",
+    "lead": "Names a form control. Click it to focus or toggle the control, and when the control is disabled the label fades with it and stops taking the pointer.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -2941,23 +3606,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "label-1",
-        "title": "Default",
-        "description": "A Workspace name label sitting 8px above its input."
+        "title": "Above an input",
+        "description": "A Workspace name label sitting just above its input"
       },
       {
         "id": "label-2",
         "title": "With checkbox",
-        "description": "A label beside a checkbox, clickable as one 18px row."
+        "description": "A label beside a checkbox; click either to toggle"
       },
       {
         "id": "label-3",
-        "title": "Disabled",
-        "description": "A label beside a disabled checkbox, both faded to half."
+        "title": "Disabled control",
+        "description": "A label beside a disabled checkbox, both faded to half"
       },
       {
         "id": "label-4",
         "title": "Required with hint",
-        "description": "A Display name label with a muted Required tag on the right, above its field."
+        "description": "A Display name label with a quiet Required tag on the right"
       }
     ],
     "props": [
@@ -2971,8 +3636,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "link-preview",
     "title": "Link Preview",
-    "description": "A returned URL unfurled into a 20px card with favicon, title, two line description and domain.",
-    "lead": "When an answer hands back a link, this turns it into a card worth pressing. The domain and favicon sit on top, the title below on one line, and the description clamps at two lines. An optional image area takes any CSS background, and a loading state holds the card's shape with skeleton bars.",
+    "description": "Turns a link in an answer into a card worth pressing",
+    "lead": "Unfurls a returned URL into a card with its site, title and a short description. An optional image takes any CSS background, and a loading state keeps the card's shape.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -2992,12 +3657,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "link-preview-1",
         "title": "With image",
-        "description": "A reply ending in an unfurled card: a blue to violet gradient image beside the domain, title and two line description, stacking vertically on narrow screens."
+        "description": "A reply ending in a card with an image beside the text, stacking on narrow screens"
       },
       {
         "id": "link-preview-2",
         "title": "Loading, then filled",
-        "description": "Two cards, one text only and one with an image, show shimmering skeleton bars for a moment before their titles and descriptions fill in; Reload replays it."
+        "description": "Skeleton bars hold the shape for a moment before the titles fill in; Reload replays it"
       }
     ],
     "props": [
@@ -3033,8 +3698,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "markdown-text",
     "title": "Markdown text",
-    "description": "Assistant markdown rendered in prose type, safe to feed mid-stream.",
-    "lead": "A small renderer for the markdown models actually write: headings, lists, emphasis, inline code, links, tables, quotes and fenced code. It reparses on every chunk, so an unclosed code fence shows up as an open code block instead of raw backticks.",
+    "description": "Renders assistant markdown cleanly, even halfway through a stream",
+    "lead": "A small renderer for the markdown models actually write, from lists and tables to fenced code. It reparses every chunk, so an unclosed fence shows as an open code block, never raw backticks.",
     "tier": "ai",
     "category": "Renderers",
     "release": "v0.1",
@@ -3053,12 +3718,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "markdown-text-1",
         "title": "Streaming markdown",
-        "description": "A heading, a bulleted list with inline code and a tsx code block streaming in; the code block opens before its closing fence arrives."
+        "description": "A heading, a list and a code block stream in; the block opens before its closing fence arrives"
       },
       {
         "id": "markdown-text-2",
         "title": "Tables, quotes and links",
-        "description": "A pricing table with centered and right-aligned columns, a numbered list, an indented quote with no border, a blue link and struck-through text."
+        "description": "An aligned pricing table, a numbered list, a quote, a link and struck-through text"
       }
     ],
     "props": [
@@ -3078,8 +3743,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "memory-chips",
     "title": "Memory Chips",
-    "description": "Saved to memory chips written during a turn, each one forgettable with an inline undo.",
-    "lead": "When the assistant decides to remember something, it says so out loud as a chip under the reply. Each chip has a close button that turns it into a quiet Forgotten, Undo pill for a few seconds before the memory is actually dropped. New chips arrive with a small overshoot.",
+    "description": "Shows what the assistant will remember, with an easy way to forget",
+    "lead": "When the assistant decides to remember something, it says so as a chip under the reply. Forget a chip and it offers Undo for a few seconds before the memory goes.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -3100,12 +3765,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "memory-chips-1",
         "title": "Saved after a reply",
-        "description": "Three wash chips under a Saved to memory label; pressing a chip's close button swaps it for Forgotten with an Undo pill, and it disappears after five seconds."
+        "description": "Three saved preferences; forget one and Undo stays available for five seconds"
       },
       {
         "id": "memory-chips-2",
         "title": "Written during the turn",
-        "description": "Chips pop in one at a time as the assistant learns preferences, with a four second undo window and a Replay pill."
+        "description": "Chips arrive one by one as the assistant learns preferences; Replay runs it again"
       }
     ],
     "props": [
@@ -3136,8 +3801,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "menubar",
     "title": "Menubar",
-    "description": "A pill row of menu triggers for desktop chat apps, each opening a floating menu.",
-    "lead": "The desktop app bar: Chat, Edit, View, each a 32px pill inside a ringed track. Once one menu is open, moving across the bar opens its neighbours. Every menu is a Dropdown Menu, so rows, shortcuts and the sliding highlight match the rest of the library.",
+    "description": "Desktop app menus in one pill row, opening neighbours as you glide",
+    "lead": "The desktop app bar: Chat, Edit, Help, each a pill inside a ringed track. Once one menu is open, moving across the bar opens its neighbours, and every menu shares Dropdown Menu rows and shortcuts.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -3159,22 +3824,22 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "menubar-1",
         "title": "App menus",
-        "description": "Chat, Edit and Help pills; each opens a menu with Kbd shortcuts such as New chat and Search chats."
+        "description": "Chat, Edit and Help menus with shortcuts such as New chat and Search chats"
       },
       {
         "id": "menubar-2",
         "title": "Checkbox and radio items",
-        "description": "A View menu with two checkbox toggles and a Light, Dark or Match system theme radio group."
+        "description": "A View menu with two toggles and a Light, Dark or Match system choice"
       },
       {
         "id": "menubar-3",
         "title": "Submenus and disabled",
-        "description": "A File menu with an Export chat submenu, a disabled Print row and a red Clear history row, next to a disabled Team trigger."
+        "description": "A File menu with an Export submenu, a disabled Print and a red Clear history"
       },
       {
         "id": "menubar-4",
         "title": "Chat workspace bar",
-        "description": "A chat card topped by Chat, Model and Tools menus that switch models and toggle which tools the assistant may use."
+        "description": "A chat card topped by menus that switch models and choose allowed tools"
       }
     ],
     "props": [
@@ -3195,8 +3860,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "message",
     "title": "Message",
-    "description": "A wash bubble for the user and bubble-free prose for the assistant.",
-    "lead": "One turn of a conversation. The user speaks in a right-aligned wash bubble that lands with a small pop; the assistant writes straight onto the page at full column width. An optional 24px avatar sits beside the assistant on wide screens only.",
+    "description": "One turn of the conversation, from the user or the assistant",
+    "lead": "The user speaks in a right-aligned bubble that lands with a small pop. The assistant writes straight onto the page at full width, with an optional avatar on wide screens.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -3218,13 +3883,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "message-1",
-        "title": "Conversation",
-        "description": "A user question in a wash bubble and an assistant answer streaming beside a small sparkles avatar, looping."
+        "title": "A conversation",
+        "description": "A question in a bubble and an answer streaming in beside a small avatar, on a loop"
       },
       {
         "id": "message-2",
         "title": "Multi-line bubble",
-        "description": "A user bubble that keeps its line breaks and a quoted sentence, an assistant reply with no avatar, and a Replay pill that lands the bubble again."
+        "description": "A bubble keeps its line breaks, the reply has no avatar, and Replay lands it again"
       }
     ],
     "props": [
@@ -3254,8 +3919,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "message-actions",
     "title": "Message actions",
-    "description": "Copy, regenerate, like and dislike in a quiet row of 28px ghost icons.",
-    "lead": "The row under an assistant reply. It fades in when the turn is hovered or focused and stays visible on touch screens. Copy turns into a check for 1.6 seconds, and a like lands with a small ink burst.",
+    "description": "Copy, regenerate and rate a reply from a quiet row under it",
+    "lead": "The row under an assistant reply, revealed on hover or focus and always visible on touch. Copy confirms with a check, and a like lands with a small burst.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -3277,12 +3942,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "message-actions-1",
         "title": "Under a reply",
-        "description": "Hover the assistant answer to reveal the row; Regenerate streams the answer again and Copy swaps to a green check."
+        "description": "Hover the answer to reveal the row; Regenerate streams it again and Copy confirms with a check"
       },
       {
         "id": "message-actions-2",
         "title": "Feedback states",
-        "description": "Three always-visible rows: no feedback, a filled thumbs up, and a filled thumbs down."
+        "description": "Three rows showing no feedback, a like and a dislike"
       }
     ],
     "props": [
@@ -3318,8 +3983,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "model-picker",
     "title": "Model picker",
-    "description": "A wash chip that opens a menu of models with an optional effort row.",
-    "lead": "Picks which model answers next. The chip shows the current name; the menu lists each model with a short descriptor and a check, and the selection highlight slides between rows on a spring. Pass an effort to add a Low, Medium, High segmented row under the list.",
+    "description": "Chooses which model answers next, and how hard it thinks",
+    "lead": "A chip with the current model that opens a menu of models, each with a short descriptor. Add an effort to show a Low, Medium, High row under the list.",
     "tier": "ai",
     "category": "Composer",
     "release": "v0.1",
@@ -3341,13 +4006,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "model-picker-1",
-        "title": "Models",
-        "description": "A Sonnet 5.5 chip opening a floating menu of four models with descriptors; the wash highlight slides to the one you pick and the caption below updates."
+        "title": "Choosing a model",
+        "description": "Open the chip and pick a model; the highlight slides to it and the caption updates"
       },
       {
         "id": "model-picker-2",
         "title": "With effort",
-        "description": "Opus 5.5 selected with a Low, Medium, High segmented row under the list, Medium raised as a white segment."
+        "description": "A model list with a Low, Medium, High effort row; the menu stays open while you tune it"
       }
     ],
     "props": [
@@ -3371,14 +4036,51 @@ export const catalog: CatalogMeta[] = [
         "type": "\"top\" | \"bottom\"",
         "default": "\"top\"",
         "description": "Opens upward by default since the chip usually lives in the composer."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "first model",
+        "description": "Starting model id when uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(id: string) => void",
+        "description": "Called when a model is picked."
+      },
+      {
+        "name": "defaultEffort",
+        "type": "\"low\" | \"medium\" | \"high\"",
+        "description": "Starting effort when uncontrolled. Setting it shows the effort row."
+      },
+      {
+        "name": "onEffortChange",
+        "type": "(effort: \"low\" | \"medium\" | \"high\") => void",
+        "description": "Called when an effort is picked."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"start\"",
+        "description": "Menu alignment against the chip."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Disables the chip."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the chip."
       }
     ]
   },
   {
     "name": "motion",
     "title": "Motion",
-    "description": "Six easing curves, six durations, two springs and one press.",
-    "lead": "Poteto moves fast and settles soft: most transitions are 160ms on the ease-out curve, and nothing in the UI runs longer than 820ms except continuous states like streaming. Pressables shrink to 0.96 instead of lifting. With reduced motion on, state changes stay and travel goes.",
+    "description": "Six curves, six durations, two springs and one press",
+    "lead": "Most transitions run 160ms on the ease-out curve, and nothing outlasts 820ms except continuous states. Pressables shrink instead of lifting, and reduced motion keeps the change but drops the travel.",
     "tier": "foundation",
     "category": "Foundations",
     "release": "v0.1",
@@ -3395,30 +4097,30 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "motion-1",
         "title": "Easing curves",
-        "description": "Six dots on six tracks, one per --pt-ease- curve, that travel together over 820ms when you press Play so the overshoot and the slow fold are easy to compare."
+        "description": "Six dots race on six tracks, so the overshoot and the slow fold are easy to compare"
       },
       {
         "id": "motion-2",
-        "title": "Durations",
-        "description": "Bars for the six --pt-dur- tokens from 160 to 820ms, each filling over its own duration when you press Play."
+        "title": "Duration tokens",
+        "description": "Six bars fill over their own duration, from instant to fold"
       },
       {
         "id": "motion-3",
-        "title": "Springs",
-        "description": "The snappy and bouncy springs from motion/react side by side, each moving a chip across a track when you press Play."
+        "title": "Spring presets",
+        "description": "Snappy and bouncy springs moving the same chip across a track"
       },
       {
         "id": "motion-4",
-        "title": "Press",
-        "description": "An ink button, a wash chip and a card tile that shrink to 0.96 while held and spring back on release; nothing lifts on hover."
+        "title": "Press feedback",
+        "description": "A button, a chip and a tile that shrink while held; nothing lifts on hover"
       }
     ]
   },
   {
     "name": "native-select",
     "title": "Native Select",
-    "description": "The browser select, restyled to the 36px field with an ink-3 chevron.",
-    "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly: 36px, rounded-sm, ring tier, ink ring on focus, with a 28px small size for toolbars.",
+    "description": "The platform picker, styled to match every other field",
+    "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly and comes in a small size for toolbars.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -3435,23 +4137,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "native-select-1",
-        "title": "Default",
-        "description": "A model select at 36px showing Opus 5.5, with a chevron on the right."
+        "title": "Model select",
+        "description": "A model select showing Opus 5.5 with a chevron on the right"
       },
       {
         "id": "native-select-2",
         "title": "Sizes and groups",
-        "description": "A 28px small select beside a 36px select whose options are split into Fast and Deep optgroups."
+        "description": "A small select beside a default one whose options split into Fast and Deep"
       },
       {
         "id": "native-select-3",
-        "title": "States",
-        "description": "A disabled select faded to half beside an invalid select ringed in red."
+        "title": "Disabled and invalid",
+        "description": "A disabled select faded to half beside an invalid select ringed in red"
       },
       {
         "id": "native-select-4",
         "title": "Settings row",
-        "description": "A chat settings row: Reasoning effort with a muted hint on the left and a small select on the right."
+        "description": "Reasoning effort with a hint on the left and a small select on the right"
       }
     ],
     "props": [
@@ -3477,8 +4179,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "navigation-menu",
     "title": "Navigation Menu",
-    "description": "Pill triggers that open a float tier panel which morphs between menus.",
-    "lead": "Top navigation for the marketing or docs side of an AI product. Triggers are 36px pills that wash on hover and hold a firmer wash while open. The panel floats with a 20px radius and resizes smoothly as you move between menus.",
+    "description": "Site navigation whose panel glides and resizes between menus",
+    "lead": "Top navigation for the marketing or docs side of an AI product. Triggers wash on hover and hold while open, and the panel slides and resizes as you move between menus.",
     "tier": "base",
     "category": "Navigation",
     "release": "v0.1",
@@ -3498,23 +4200,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "navigation-menu-1",
-        "title": "Default",
-        "description": "Product opens a two column panel of four products with icons; Resources opens a narrow list, the panel resizing between them."
+        "title": "Product and resources",
+        "description": "Product opens four products in two columns; Resources opens a short list"
       },
       {
         "id": "navigation-menu-2",
         "title": "Links only",
-        "description": "Four pill links with no panels; the current page holds a firm wash."
+        "description": "Four pill links with no panels; the current page holds a firm wash"
       },
       {
         "id": "navigation-menu-3",
         "title": "Disabled trigger",
-        "description": "Models opens a list of three models; Enterprise is faded and will not open."
+        "description": "Models opens three models; Enterprise is faded and will not open"
       },
       {
         "id": "navigation-menu-4",
         "title": "Site header",
-        "description": "A ringed pill header with a wordmark, a Guides menu, two plain links and an ink Try it button."
+        "description": "A pill header with a wordmark, a Guides menu, two links and a Try it button"
       }
     ],
     "props": [
@@ -3535,15 +4237,17 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "number-ticker",
     "title": "Number Ticker",
-    "description": "Digits that roll into place like an odometer when a count changes.",
-    "lead": "Every digit is a wheel of 0 to 9 behind a one line window, and a new value rolls each wheel to its digit, the ones place first and each place to the left a beat later. Numerals are tabular so the width never shimmies, a visually hidden twin reads the final value, and reduced motion snaps straight to it.",
+    "description": "Counts that roll into place like an odometer, digit by digit",
+    "lead": "Each digit is a wheel that rolls forward as the count climbs and back as it falls, the ones place first. Widths never shimmy, and screen readers hear only the final value.",
     "tier": "ai",
     "category": "Structured output",
     "release": "v0.1",
     "files": [
       "src/components/ai/number-ticker.tsx"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "motion"
+    ],
     "inspiration": [
       "bencho:blocks/rolling-counter",
       "assistant-ui Number ticker"
@@ -3552,12 +4256,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "number-ticker-1",
         "title": "Live token count",
-        "description": "A 30px token count that rolls up every second while generating; Stop generating freezes it and Resume starts it again."
+        "description": "A session token count that climbs while it generates, with Stop and Resume"
       },
       {
         "id": "number-ticker-2",
         "title": "Formatted values",
-        "description": "Haiku, Sonnet and Opus pills swap a currency cost and a decimal latency, each digit wheel rolling while the dollar sign and decimal point hold still."
+        "description": "Currency and decimals roll per digit while the dollar sign and decimal point hold still"
       }
     ],
     "props": [
@@ -3581,15 +4285,15 @@ export const catalog: CatalogMeta[] = [
         "name": "stagger",
         "type": "number",
         "default": "40",
-        "description": "Milliseconds between one place moving and the place to its left."
+        "description": "Delay in milliseconds between each place and the one to its left."
       }
     ]
   },
   {
     "name": "order-status",
     "title": "Order Status",
-    "description": "Order tracking with a placed, packed, shipped, delivered step track, the ETA and the items.",
-    "lead": "The ETA leads as a heading, then a four step track fills ink up to the current step with dates under each reached one. The items list shows a swatch, variant and quantity with line totals and the order total, and the source line carries the carrier and tracking number.",
+    "description": "Where an order is, when it arrives and what is inside",
+    "lead": "The arrival day leads, a four step track shows progress, and the items end in the total. Carrier and tracking number ride in the source line.",
     "tier": "generative",
     "category": "Commerce",
     "release": "v0.1",
@@ -3610,13 +4314,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "order-status-1",
-        "title": "Shipped",
-        "description": "An order arriving Thursday, Dec 24: the track filled through Shipped with dates under three steps, a sweater and two pairs of socks, and Track package and Contact support pills."
+        "title": "In transit",
+        "description": "A shipped order arriving on Christmas Eve, with two items and a tracking action"
       },
       {
         "id": "order-status-2",
-        "title": "Delivered and stale",
-        "description": "A delivered order with the ETA in green, every step filled, one item, and Updated 2h ago beside the source line, with Start a return and Review pills."
+        "title": "Delivered order",
+        "description": "A delivered order with a stale source line and a return action"
       }
     ],
     "props": [
@@ -3634,20 +4338,30 @@ export const catalog: CatalogMeta[] = [
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
       },
       {
         "name": "updated",
         "type": "string",
-        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "pagination",
     "title": "Pagination",
-    "description": "Ghost page circles with tabular numerals and a washed circle for the current page.",
-    "lead": "Moves through long lists like chat history or a data table. Pages are 36px ghost circles in muted ink with tabular numerals, the current one held in a firm wash. Previous and Next collapse to bare chevrons on narrow screens.",
+    "description": "Moves through long lists one page at a time",
+    "lead": "Moves through long lists like chat history or a data table. The current page holds a firm wash, and Previous and Next shrink to bare chevrons on narrow screens.",
     "tier": "base",
     "category": "Navigation",
     "release": "v0.1",
@@ -3667,23 +4381,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "pagination-1",
-        "title": "Default",
-        "description": "Previous, pages 1 to 3 with page 2 washed, and Next."
+        "title": "Three pages",
+        "description": "Previous, pages 1 to 3 with page 2 current, and Next"
       },
       {
         "id": "pagination-2",
-        "title": "Ellipsis",
-        "description": "Page 8 of 24 with the first and last pages kept and the gaps folded into ellipses."
+        "title": "Folded ranges",
+        "description": "Page 8 of 24 with the first and last pages kept and the gaps folded"
       },
       {
         "id": "pagination-3",
         "title": "First page",
-        "description": "On page 1 the Previous pill is faded and unclickable, and Next reads Older."
+        "description": "On page 1 Previous is faded and unclickable, and Next reads Older"
       },
       {
         "id": "pagination-4",
         "title": "Chat history pages",
-        "description": "A card of four chats per page with a 1 to 4 of 12 count and small page circles that swap the list."
+        "description": "Four chats per page with a running count and page circles that swap the list"
       }
     ],
     "props": [
@@ -3704,14 +4418,19 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "default": "\"Previous\" or \"Next\"",
         "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint."
+      },
+      {
+        "name": "aria-disabled",
+        "type": "boolean",
+        "description": "On PaginationLink, PaginationPrevious or PaginationNext. Fades the link to half and stops clicks."
       }
     ]
   },
   {
     "name": "place-card",
     "title": "Place Card",
-    "description": "A place answer with a drawn map, rating, price band, hours, two reviews and Route, Call, Web, Share pills.",
-    "lead": "A drawn street grid with a pin stands in for a map without loading tiles. Below it sit the rating as stars and a number, the price band, the address and an Open now line that folds out the week's hours. Two review quotes close the body and four pills route, call, open the site or share.",
+    "description": "A place with its map, rating, hours and reviews, a tap from directions",
+    "lead": "A drawn map pins the spot without loading tiles. Rating, price, address and today's hours sit below, the week folds out, and Route, Call, Web and Share act on it.",
     "tier": "generative",
     "category": "Places",
     "release": "v0.1",
@@ -3733,20 +4452,25 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "place-card-1",
-        "title": "Ready",
-        "description": "A bakery card: a grey street grid with an ink pin, 4.5 amber stars, a $$ price band, Open now with hours that expand, two review quotes and Route, Call, Web, Share pills."
+        "title": "Nearby bakery",
+        "description": "A bakery with its rating, price band, hours that expand and two reviews"
       },
       {
         "id": "place-card-2",
-        "title": "Error",
-        "description": "The places search failed: a red alert line with the provider's 503 message and a Retry pill, which shows skeleton bars briefly before the error returns."
+        "title": "Search failed",
+        "description": "The provider error with Retry, which shows the loading shape before failing again"
       }
     ],
     "props": [
       {
         "name": "data",
         "type": "PlaceData",
-        "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, phone, website, openNow, hours and reviews."
+        "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, distance, phone, website, openNow, hours and reviews."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Overrides the source line, which defaults to the category and distance."
       },
       {
         "name": "onAction",
@@ -3757,30 +4481,30 @@ export const catalog: CatalogMeta[] = [
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
       },
       {
         "name": "updated",
         "type": "string",
-        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
       },
       {
         "name": "error",
         "type": "string",
-        "description": "Error copy shown in the body when state is \"error\"."
+        "description": "Error copy for the alert when state is \"error\"."
       },
       {
         "name": "onRetry",
         "type": "() => void",
-        "description": "Adds a Retry pill to the error body."
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "popover",
     "title": "Popover",
-    "description": "A float tier panel anchored to a trigger for small forms and details.",
-    "lead": "A floating panel for anything richer than a tooltip: a share link, a short form, a breakdown behind a number. It sits on the float tier at 20px radius with 16px padding and scales in from its trigger. Escape or a click outside closes it.",
+    "description": "A floating panel for a share link, a quick form or a breakdown",
+    "lead": "A floating panel for anything richer than a tooltip: a share link, a short form, the breakdown behind a number. It scales in from its trigger and closes on Escape or a click outside.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -3799,22 +4523,22 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "popover-1",
         "title": "Share link",
-        "description": "An outline Share chat pill opens a panel with a title, a privacy note and a wash link row with an ink Copy button."
+        "description": "Share chat opens a privacy note and a link row with an ink Copy button"
       },
       {
         "id": "popover-2",
-        "title": "Sides",
-        "description": "Four wash pills that open the same short panel on the top, right, bottom and left."
+        "title": "Four sides",
+        "description": "Four pills that open the same short panel on the top, right, bottom and left"
       },
       {
         "id": "popover-3",
-        "title": "Form",
-        "description": "A ghost Custom instructions button opens a textarea with Cancel and Save; Save closes the panel."
+        "title": "Quick form",
+        "description": "Custom instructions opens a textarea with Cancel and Save"
       },
       {
         "id": "popover-4",
         "title": "Context usage",
-        "description": "A composer percent pill opens upward to a stacked bar and legend breaking the context window down by kind."
+        "description": "A composer percent pill opens a breakdown of the context window by kind"
       }
     ],
     "props": [
@@ -3841,8 +4565,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "progress",
     "title": "Progress",
-    "description": "A 4px track with an ink fill, optional label and tabular value.",
-    "lead": "Shows how far along a known task is. The track is 4px of 8% grey and the ink fill eases to each new value over 420ms. Pass a null value for an indeterminate pulse.",
+    "description": "Shows how far a known task has come, or that it is still working",
+    "lead": "Shows how far along a known task is. The fill eases to each new value; pass a null value when the length is unknown and it pulses instead.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -3861,23 +4585,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "progress-1",
-        "title": "Default",
-        "description": "A labeled progress bar reading Indexing files with 64% right aligned above a 4px track."
+        "title": "Labeled bar",
+        "description": "Indexing files with its percentage right aligned above the track"
       },
       {
         "id": "progress-2",
-        "title": "States",
-        "description": "Four tracks stacked: empty at 0, partway at 38, complete at 100, and indeterminate with a pulsing fill."
+        "title": "Four states",
+        "description": "Four bars stacked: empty, partway, complete and indeterminate"
       },
       {
         "id": "progress-3",
-        "title": "Live",
-        "description": "A Start button that runs a simulated five second download, the fill easing forward in steps until it reads 100%."
+        "title": "Live download",
+        "description": "A Start button runs a simulated download that eases forward to 100%"
       },
       {
         "id": "progress-4",
         "title": "Attachment upload",
-        "description": "A PDF attachment chip in a composer with a thin progress track under its name and a cancel button."
+        "description": "A PDF chip in a composer with a thin progress track and a cancel button"
       }
     ],
     "props": [
@@ -3889,15 +4613,21 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "ProgressLabel / ProgressValue",
         "type": "component",
-        "description": "Children placed above the track: a 13px label and a right aligned tabular value."
+        "description": "Children placed above the track: a label on the left and a tabular value on the right."
+      },
+      {
+        "name": "min / max",
+        "type": "number",
+        "default": "0 / 100",
+        "description": "The range value is measured against."
       }
     ]
   },
   {
     "name": "question-flow",
     "title": "Question flow",
-    "description": "The agent asks one multiple choice question at a time, with number keys and an Other row.",
-    "lead": "When an agent needs input it asks inline, one question at a time, instead of a wall of text. Options are 40px rows with their number key shown, an Other row turns into a text field, and Skip and Continue pills move on. Several questions get step dots that stretch to mark the current one.",
+    "description": "Ask one question at a time, answered with a click or a number key",
+    "lead": "When an agent needs a decision, it asks inline instead of writing a wall of text. Press 1 to 9 to pick, Enter to continue, or choose Other to type your own.",
     "tier": "ai",
     "category": "Agents",
     "release": "v0.1",
@@ -3921,13 +4651,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "question-flow-1",
-        "title": "One question with Other",
-        "description": "A database question with Postgres, Supabase and SQLite rows keyed 1 to 3 and an Other row keyed 4 that opens a text field; Send collapses it to Answer sent with the choice."
+        "title": "One question",
+        "description": "Pick a database with a click or keys 1 to 4, or type your own under Other"
       },
       {
         "id": "question-flow-2",
         "title": "Three questions",
-        "description": "Step dots and 1 of 3 above a landing page brief; each Continue slides the next question in, and the last shows every answer with skipped ones marked."
+        "description": "Step dots track progress, and the summary marks any question you skipped"
       }
     ],
     "props": [
@@ -3952,8 +4682,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "radio-group",
     "title": "Radio Group",
-    "description": "Track grey circles that fill with ink and pop a dot in when chosen.",
-    "lead": "Radio Group picks one option from a short list. Each 18px circle rests on the track grey, turns ink when chosen and pops its dot in on the pop curve. Arrow keys move the choice, as the platform expects.",
+    "description": "Pick exactly one option, with the choice filled in ink",
+    "lead": "Picks one option from a short list. The chosen circle fills with ink and pops its dot in, and arrow keys move the choice.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -3971,23 +4701,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "radio-group-1",
-        "title": "Default",
-        "description": "Three response length options stacked, with Balanced chosen."
+        "title": "Response length",
+        "description": "Three length options stacked, with Balanced chosen"
       },
       {
         "id": "radio-group-2",
-        "title": "Horizontal",
-        "description": "Light, Dark and System theme options laid out in one row."
+        "title": "Horizontal row",
+        "description": "Light, Dark and System theme options side by side"
       },
       {
         "id": "radio-group-3",
-        "title": "States",
-        "description": "A group where one plan option is disabled and faded, above an invalid group ringed in red."
+        "title": "Disabled and invalid",
+        "description": "One plan option faded out, above a format group ringed in red with its error"
       },
       {
         "id": "radio-group-4",
         "title": "Model cards",
-        "description": "Three model choices as ring-tier cards with a name, a one-line trade-off and a radio on the right; the chosen card takes the ink ring."
+        "description": "Model choices as ringed cards; the chosen card takes an ink ring"
       }
     ],
     "props": [
@@ -4017,8 +4747,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "reasoning",
     "title": "Reasoning",
-    "description": "A Thinking disclosure that settles into Thought for 12s.",
-    "lead": "The model's reasoning, folded away until someone asks for it. While live the trigger shimmers Thinking; once done it reads Thought for 12s beside a chevron. Opened, the text sits at 13px in muted ink, set apart by a 12px indent and tone alone, never a border.",
+    "description": "The model's thinking, folded away until you want to read it",
+    "lead": "While the model thinks, a shimmering Thinking label shows it is working. When it is done, the thought folds to Thought for 12s and springs open on a press.",
     "tier": "ai",
     "category": "Reasoning",
     "release": "v0.1",
@@ -4026,6 +4756,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/reasoning.tsx"
     ],
     "dependencies": [
+      "motion",
       "@base-ui/react",
       "lucide-react"
     ],
@@ -4040,12 +4771,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "reasoning-1",
         "title": "Live, then done",
-        "description": "Open reasoning streams under a shimmering Thinking label, then folds to Thought for Ns as the answer streams below, with a Replay pill."
+        "description": "Reasoning streams in open, then folds away as the answer arrives"
       },
       {
         "id": "reasoning-2",
-        "title": "Collapsed after the fact",
-        "description": "A closed Thought for 12s trigger above the final answer; pressing it slides the indented reasoning open."
+        "title": "Folded after the fact",
+        "description": "A finished thought above the answer, one press from opening"
       }
     ],
     "props": [
@@ -4071,8 +4802,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "resizable",
     "title": "Resizable",
-    "description": "Draggable split panes on a hairline handle with an optional slab grip.",
-    "lead": "Split views the reader can rebalance, like a chat beside its canvas. Panels are divided by a 1px hairline that firms on hover, with a 12px invisible grab zone and an optional white grip. Sizes take percentages or pixels.",
+    "description": "Split panes the reader can drag to rebalance",
+    "lead": "Split views the reader can rebalance, like a chat beside its canvas. A hairline handle firms on hover and can carry a grip.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -4090,23 +4821,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "resizable-1",
-        "title": "Default",
-        "description": "A chat pane and a canvas pane split evenly by a hairline you can drag either way."
+        "title": "Chat and canvas",
+        "description": "A chat pane and a canvas pane split evenly by a hairline you can drag"
       },
       {
         "id": "resizable-2",
-        "title": "Vertical",
-        "description": "An editor above a test output pane, split by a horizontal hairline."
+        "title": "Vertical split",
+        "description": "An editor above its test output, split by a horizontal hairline"
       },
       {
         "id": "resizable-3",
         "title": "Grip and limits",
-        "description": "A white pill grip on the handle; the left pane stops at 20 and 60 percent."
+        "description": "A pill grip on the handle; the left pane stops at 20 and 60 percent"
       },
       {
         "id": "resizable-4",
         "title": "Chat workspace",
-        "description": "Three panes: a collapsible history list on the stage, the conversation, and a canvas with a gripped handle."
+        "description": "History, conversation and canvas panes; drag the history pane shut to collapse it"
       }
     ],
     "props": [
@@ -4125,15 +4856,15 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultSize",
         "type": "number | string",
-        "description": "On ResizablePanel. Numbers are pixels, strings like \"40%\" are percentages."
+        "description": "Starting size of the panel, as a percentage string or pixels."
       }
     ]
   },
   {
     "name": "retrieval-chunks",
     "title": "Retrieval Chunks",
-    "description": "The passages a retrieval answer stands on, each with a relevance bar and a quoted snippet.",
-    "lead": "A folded line under the answer says how many passages and documents it drew on. Opened, each passage shows its document and location, a 4px relevance bar in ink with the score beside it, and the quoted text clamped to three lines. Passages are set apart by tone alone, never a border.",
+    "description": "Show the passages behind an answer, ranked by relevance",
+    "lead": "A quiet line under the answer says how much it drew on. Open it to see each passage with its document, a relevance score and the quoted text.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -4151,13 +4882,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "retrieval-chunks-1",
-        "title": "Open with three passages",
-        "description": "An HR answer above three open passages from two documents, their relevance bars filled to 92, 81 and 58 percent."
+        "title": "Open passages",
+        "description": "An HR answer with three passages from two documents, best match first"
       },
       {
         "id": "retrieval-chunks-2",
         "title": "Collapsed by default",
-        "description": "A runbook answer with a closed Based on 5 passages from 5 documents trigger; pressing it reveals passages from 0.88 down to a faint 0.23."
+        "description": "A runbook answer that keeps its five passages one press away"
       }
     ],
     "props": [
@@ -4177,8 +4908,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "run-activity",
     "title": "Run activity",
-    "description": "Commentary and tool calls folded into Worked for 42s, 5 tool calls, the answer below.",
-    "lead": "Everything an agent did on the way to its answer, in one disclosure. While it works the trigger shimmers Working and the calls stream in underneath; when it finishes the list folds to Worked for 42s, 5 tool calls. The final answer always sits below, outside the fold.",
+    "description": "Everything an agent did on the way to its answer, in one fold",
+    "lead": "Notes and tool calls stream in while the agent works, then fold to a single line like Worked for 42s, 5 tool calls. The answer always stays in view below.",
     "tier": "ai",
     "category": "Tool use",
     "release": "v0.1",
@@ -4204,12 +4935,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "run-activity-1",
         "title": "Live, then folded",
-        "description": "Notes and tool calls stream in under a shimmering Working, 5 tool calls trigger, each call spinning then checking off; at the end it folds to Worked for 42s and the answer appears below. A Replay pill restarts it."
+        "description": "Calls spin and check off as they stream in, then fold away when the answer lands"
       },
       {
         "id": "run-activity-2",
         "title": "Folded after the fact",
-        "description": "A closed Worked for 42s, 5 tool calls trigger above a bug fix answer; opening it shows the notes, a failed test run in red and the passing rerun."
+        "description": "A bug fix answer with its run folded above, including a failed test and the passing rerun"
       }
     ],
     "props": [
@@ -4233,14 +4964,20 @@ export const catalog: CatalogMeta[] = [
         "name": "children",
         "type": "ReactNode",
         "description": "The final answer, always visible below the fold."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "status === \"running\"",
+        "description": "Initial state. Uncontrolled, it opens while running and folds when the run ends."
       }
     ]
   },
   {
     "name": "scroll-anchor",
     "title": "Scroll anchor",
-    "description": "The 36px glass circle that takes you back to the latest message.",
-    "lead": "Floats over the conversation when you have scrolled away from the bottom. It is glass because content moves underneath it, arrives with a small overshoot and leaves faster than it came. Give it a count and an ink badge tells you how many messages landed while you were away.",
+    "description": "A floating button that takes you back to the latest message",
+    "lead": "It appears when you scroll away from the newest message and floats on glass over the conversation. Give it a count and a badge shows what arrived while you were away.",
     "tier": "ai",
     "category": "Thread",
     "release": "v0.1",
@@ -4262,12 +4999,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "scroll-anchor-1",
         "title": "Glass button",
-        "description": "A glass arrow-down circle floating over a paragraph; it pops in and drains away as you toggle it or press it."
+        "description": "Floats over the conversation, popping in and draining away as you toggle it"
       },
       {
         "id": "scroll-anchor-2",
         "title": "Unread count",
-        "description": "The same circle with a small ink badge reading 3; each new message bumps the count and pressing the button clears it."
+        "description": "A badge counts new messages, and pressing the button clears it"
       }
     ],
     "props": [
@@ -4282,14 +5019,19 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "0",
         "description": "Unread messages. Shows a badge above zero, capped at 99+."
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "description": "Scroll the thread to the newest message here."
       }
     ]
   },
   {
     "name": "scroll-area",
     "title": "Scroll Area",
-    "description": "A scroll container that fades 24px at whichever edges have content clipped.",
-    "lead": "Wraps anything that scrolls inside a fixed box: chat history, suggestion rows, tool logs. Each clipped edge fades out over 24px, and the fade disappears at the start or end so the first and last rows read clean. The thin thumb only shows while you hover or scroll.",
+    "description": "Scrolls content in a fixed box, fading only the clipped edges",
+    "lead": "Wraps anything that scrolls inside a fixed box: history, chip rows, tool logs. Clipped edges fade out, and the thin thumb shows only while you hover or scroll.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -4307,23 +5049,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "scroll-area-1",
-        "title": "Default",
-        "description": "A chat history card of fourteen titles; the bottom edge fades until you reach the end."
+        "title": "Chat history",
+        "description": "Fourteen chat titles in a card; the bottom edge fades until you reach the end"
       },
       {
         "id": "scroll-area-2",
-        "title": "Horizontal",
-        "description": "A row of wash suggestion chips that scrolls sideways, fading at the right edge and then the left."
+        "title": "Horizontal chips",
+        "description": "Suggestion chips that scroll sideways, fading the right edge and then the left"
       },
       {
         "id": "scroll-area-3",
         "title": "Fade on and off",
-        "description": "The same tool log twice: with the 24px edge fade, and with fade turned off for a hard clip."
+        "description": "The same tool log with the edge fade, and with fade off for a hard clip"
       },
       {
         "id": "scroll-area-4",
-        "title": "Thread",
-        "description": "A short pricing conversation in a fixed height card, user bubbles right and assistant prose left."
+        "title": "Thread in a card",
+        "description": "A short pricing conversation scrolling inside a fixed height card"
       }
     ],
     "props": [
@@ -4331,15 +5073,15 @@ export const catalog: CatalogMeta[] = [
         "name": "fade",
         "type": "boolean",
         "default": "true",
-        "description": "Masks a 24px fade at every edge where content is clipped."
+        "description": "Fades every edge where content is clipped, and only those edges."
       }
     ]
   },
   {
     "name": "select",
     "title": "Select",
-    "description": "A 36px field that opens a floating list over itself, with the chosen row ticked.",
-    "lead": "Pick one value from a short list. The trigger is a 36px field on the input ring; the list opens over it so the chosen row lands where the value was. A wash highlight slides between rows as the pointer or arrow keys move.",
+    "description": "Choose one value from a list that opens right where it sits",
+    "lead": "Picks one value from a short list. The list opens over the field so the chosen row lands where the value was, and a highlight follows the pointer or arrow keys.",
     "tier": "base",
     "category": "Menus",
     "release": "v0.1",
@@ -4362,27 +5104,27 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "select-1",
         "title": "Reply tone",
-        "description": "A 192px field set to Balanced that opens a four row list of tones with a tick on the current one."
+        "description": "A tone field set to Balanced, with a tick on the current choice"
       },
       {
         "id": "select-2",
-        "title": "Sizes",
-        "description": "The default 36px field next to the 32px small field, both picking a reply language."
+        "title": "Two sizes",
+        "description": "The default field beside the small one, both picking a reply language"
       },
       {
         "id": "select-3",
-        "title": "Groups",
-        "description": "Voices split into Warm, Neutral and Yours sections by caption labels and hairlines, with the last voice disabled."
+        "title": "Grouped voices",
+        "description": "Voices under Warm, Neutral and Yours labels, with the cloned voice disabled"
       },
       {
         "id": "select-4",
         "title": "Invalid and disabled",
-        "description": "A field with a red ring, placeholder and error caption above a faded, disabled region field."
+        "description": "A required field ringed in red with its error, above a locked region field"
       },
       {
         "id": "select-5",
         "title": "Composer model switch",
-        "description": "A composer card whose borderless Sonnet 5.5 pill opens a model list below it, beside the ink Send button."
+        "description": "A borderless model pill in a composer opens its list below, beside Send"
       }
     ],
     "props": [
@@ -4390,7 +5132,7 @@ export const catalog: CatalogMeta[] = [
         "name": "size",
         "type": "\"default\" | \"sm\"",
         "default": "\"default\"",
-        "description": "On SelectTrigger. 36 or 32px tall."
+        "description": "On SelectTrigger. The default field or the smaller one for dense rows."
       },
       {
         "name": "alignItemWithTrigger",
@@ -4408,8 +5150,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "separator",
     "title": "Separator",
-    "description": "A 1px hairline in the border color, horizontal or vertical.",
-    "lead": "A 1px hairline that divides content when space alone is not enough. It uses the same border token as the ring tier, so it reads the same in light and dark.",
+    "description": "A hairline that divides content when space is not enough",
+    "lead": "A hairline that divides content when space alone is not enough. It uses the border token, so it reads the same in light and dark.",
     "tier": "base",
     "category": "Layout",
     "release": "v0.1",
@@ -4427,23 +5169,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "separator-1",
-        "title": "Horizontal",
-        "description": "A settings block with a title and description above a hairline, and two rows of text below it."
+        "title": "Settings block",
+        "description": "A title and description above a hairline, with two rows below it"
       },
       {
         "id": "separator-2",
-        "title": "Vertical",
-        "description": "Inline metadata under a reply split by full height vertical hairlines: model, duration and token count."
+        "title": "Vertical metadata",
+        "description": "Model, think time and token count under a reply, split by vertical hairlines"
       },
       {
         "id": "separator-3",
         "title": "Menu groups",
-        "description": "A small action list on a card with a hairline between the edit group and the destructive Delete chat row."
+        "description": "An action list with a hairline above the destructive Delete chat row"
       },
       {
         "id": "separator-4",
         "title": "Thread divider",
-        "description": "A labeled divider between turns: hairlines on both sides of a Today caption, then the newest message."
+        "description": "A Today caption between hairlines, separating older turns from the newest"
       }
     ],
     "props": [
@@ -4458,8 +5200,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "sheet",
     "title": "Sheet",
-    "description": "A side panel that floats 8px off any edge at a 28px radius over the scrim.",
-    "lead": "A panel for settings and details that belong beside the conversation, not over it. It slides in from any of the four edges, floats clear of that edge on the float tier and rounds every corner. Reduced motion swaps the slide for a fade.",
+    "description": "A side panel for details that belong beside the conversation",
+    "lead": "Holds settings and details that belong beside the conversation, not over it. It slides in from any edge and floats just clear of it.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -4480,23 +5222,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "sheet-1",
-        "title": "Default",
-        "description": "A right sheet listing a conversation's model, creation time, message count, tokens and files."
+        "title": "Chat details",
+        "description": "A right sheet listing the model, created time, messages, tokens and files"
       },
       {
         "id": "sheet-2",
-        "title": "Sides",
-        "description": "Four outline pills open a sheet from the top, right, bottom and left edges."
+        "title": "Four sides",
+        "description": "Four pills open a sheet from the top, right, bottom and left edges"
       },
       {
         "id": "sheet-3",
         "title": "Footer and saving",
-        "description": "A custom instructions sheet with no close circle; Save spins while the textarea and Cancel disable."
+        "description": "Custom instructions with Cancel and Save; Save spins while the form locks"
       },
       {
         "id": "sheet-4",
         "title": "Chat settings",
-        "description": "A settings icon opens a sheet of labelled switches for memory, web search, code interpreter and sounds."
+        "description": "A settings icon opens labelled switches for memory, search, code and sounds"
       }
     ],
     "props": [
@@ -4510,15 +5252,15 @@ export const catalog: CatalogMeta[] = [
         "name": "showCloseButton",
         "type": "boolean",
         "default": "true",
-        "description": "On SheetContent. Draws the 28px ghost close circle in the top right."
+        "description": "On SheetContent. Draws the ghost close circle in the top right."
       }
     ]
   },
   {
     "name": "sidebar",
     "title": "Sidebar",
-    "description": "The chat history rail on the warm stage, with white slab rows for the active chat.",
-    "lead": "The app shell's left rail: new chat, history grouped by day, projects and the account. It sits on the warm grey stage and marks the active chat as a white slab with a hairline ring. It folds to icons on desktop and becomes a floating sheet on mobile.",
+    "description": "The app rail for new chats, history, projects and the account",
+    "lead": "The app shell's left rail: new chat, history by day, projects and the account. It folds to icons on desktop and becomes a sheet on phones.",
     "tier": "base",
     "category": "Navigation",
     "release": "v0.1",
@@ -4544,22 +5286,22 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "sidebar-1",
         "title": "Chat history",
-        "description": "Chats grouped under Today, Yesterday and Previous 7 days; the active one is a white slab and rows reveal a more button on hover."
+        "description": "Chats under Today, Yesterday and Previous 7 days, with a more button on hover"
       },
       {
         "id": "sidebar-2",
-        "title": "Badges, nesting and footer",
-        "description": "A floating card rail with an outline search row, count badges, a nested project and the account in the footer."
+        "title": "Badges and nesting",
+        "description": "A floating rail with search, count badges, a nested project and the account"
       },
       {
         "id": "sidebar-3",
         "title": "Collapse to icons",
-        "description": "A trigger in the header folds the rail to a 48px icon strip, with tooltips naming each icon."
+        "description": "The panel button or Command B folds the rail to icons that name themselves on hover"
       },
       {
         "id": "sidebar-4",
-        "title": "Loading",
-        "description": "Skeleton rows of varied width stand in for history and projects while chats load."
+        "title": "Loading rows",
+        "description": "Skeleton rows of varied width stand in for history and projects"
       }
     ],
     "props": [
@@ -4592,8 +5334,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "skeleton",
     "title": "Skeleton",
-    "description": "Track grey placeholders with a slow 4% ink sheen while content loads.",
-    "lead": "Holds the shape of content that has not arrived. It is the 8% track grey with a slow sheen of 4% ink passing across, and it goes still for people who reduce motion.",
+    "description": "Placeholder shapes that hold the layout while content loads",
+    "lead": "Holds the layout steady while content loads, so nothing jumps when it arrives. A slow sheen says the wait is live.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -4610,28 +5352,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "skeleton-1",
-        "title": "Default",
-        "description": "Three text lines of decreasing width, 12px tall with a sheen sweeping across them."
+        "title": "Text lines",
+        "description": "Three lines of decreasing width with a sheen sweeping across"
       },
       {
         "id": "skeleton-2",
-        "title": "Shapes",
-        "description": "A circle, a pill, a square tile and a card block, the four shapes skeletons take most often."
+        "title": "Common shapes",
+        "description": "A circle, a pill, a tile and a card block, the shapes skeletons take most"
       },
       {
         "id": "skeleton-3",
         "title": "Assistant reply",
-        "description": "The placeholder for an assistant turn: a 24px avatar circle, a model name bar and four prose lines."
+        "description": "An avatar, a model name bar and four prose lines standing in for a reply"
       },
       {
         "id": "skeleton-4",
         "title": "Chat list",
-        "description": "A sidebar loading five chat rows of varied width under a real New chat heading."
+        "description": "Five chat rows of varied width under a Recent label"
       },
       {
         "id": "skeleton-5",
-        "title": "Card",
-        "description": "A source card loading: a 16 by 9 thumbnail block, a title bar and a domain line inside a ringed card."
+        "title": "Source card",
+        "description": "A thumbnail block, a title bar and a domain line inside a ringed card"
       }
     ],
     "props": [
@@ -4645,8 +5387,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "slider",
     "title": "Slider",
-    "description": "A 4px track with an ink fill and an ink thumb ringed by the card.",
-    "lead": "Slider sets a value along a range. The empty track is the track grey, the filled part and the thumb are ink, and the thumb carries a 2px card ring so it reads cleanly over the fill. Pass two values for a range.",
+    "description": "Set a value or a range by dragging along a track",
+    "lead": "Sets a value along a range by dragging or with arrow keys. Pass two values for a range with two thumbs.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -4664,30 +5406,30 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "slider-1",
-        "title": "Default",
-        "description": "A single thumb slider at 40 percent across a 280px track."
+        "title": "Single value",
+        "description": "One thumb resting at 40 percent"
       },
       {
         "id": "slider-2",
         "title": "Range and vertical",
-        "description": "A two-thumb range from 20 to 70 beside a 160px vertical slider."
+        "description": "A two thumb range from 20 to 70 beside a vertical slider"
       },
       {
         "id": "slider-3",
-        "title": "Disabled",
-        "description": "A slider locked at 75 percent and faded to half."
+        "title": "Disabled state",
+        "description": "A slider locked at 75 percent and faded to half"
       },
       {
         "id": "slider-4",
-        "title": "Temperature",
-        "description": "A Temperature settings row with Precise and Creative end labels and a live value that ticks as the thumb moves."
+        "title": "Temperature control",
+        "description": "Precise and Creative end labels, with a live value that ticks as you drag"
       }
     ],
     "props": [
       {
         "name": "defaultValue",
         "type": "number | number[]",
-        "description": "Uncontrolled value. An array of two renders a range with two thumbs."
+        "description": "Uncontrolled value. A number or one item array is a single thumb; two items make a range."
       },
       {
         "name": "value",
@@ -4711,8 +5453,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "sources",
     "title": "Sources",
-    "description": "Overlapping favicons and a 6 sources chip that opens into the list of pages.",
-    "lead": "The row that sits under an answer built from the web. Up to three favicons overlap beside a count, and pressing the chip slides the full list open, one row per page with its title and domain. Favicons are letters on a wash circle, so nothing loads from the network.",
+    "description": "Show where an answer came from, one press from the full list",
+    "lead": "Overlapping site icons and a count sit under an answer built from the web. Press the chip to see every page with its title and domain.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -4730,13 +5472,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "sources-1",
-        "title": "Collapsed under an answer",
-        "description": "Three overlapping letter favicons and a 6 sources chip under a reply; pressing it slides the six source rows open."
+        "title": "Under an answer",
+        "description": "Six sources folded into a chip, one press from the full list"
       },
       {
         "id": "sources-2",
         "title": "Open list",
-        "description": "A 3 sources chip already open, showing each page as a favicon, title and domain row that washes on hover."
+        "description": "Each page as a row with its icon, title and domain, ready to open"
       }
     ],
     "props": [
@@ -4762,8 +5504,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "spinner",
     "title": "Spinner",
-    "description": "A 270 degree ink arc turning on a track ring.",
-    "lead": "An indeterminate wait. A 270 degree ink arc turns on an 8% track ring, and takes the current text color so it works on ink and wash. Under reduced motion it turns at half speed instead of stopping, so the wait still reads.",
+    "description": "Shows that something is working when progress is unknown",
+    "lead": "An indeterminate wait. The arc is ink by default, and its track follows any text color you give it, so it reads on cards, washes and ink pills alike.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -4780,23 +5522,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "spinner-1",
-        "title": "Default",
-        "description": "A single 16px spinner: an ink arc turning on a faint track ring."
+        "title": "Default spinner",
+        "description": "A single arc turning on a faint track ring"
       },
       {
         "id": "spinner-2",
-        "title": "Sizes",
-        "description": "Spinners at 12, 16, 20 and 24px, left to right."
+        "title": "Four sizes",
+        "description": "Spinners from extra small to large, left to right"
       },
       {
         "id": "spinner-3",
-        "title": "Colors",
-        "description": "An ink-3 spinner for quiet waits, a destructive red one, and a white spinner inside an ink pill."
+        "title": "Spinner colors",
+        "description": "A quiet spinner, a destructive one, and one inside an ink pill"
       },
       {
         "id": "spinner-4",
         "title": "Tool status",
-        "description": "A tool call row in a thread: a spinner beside shimmering Searching the web text and a quiet query caption."
+        "description": "A tool call row: a spinner beside shimmering Searching the web text"
       }
     ],
     "props": [
@@ -4811,8 +5553,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "stock-card",
     "title": "Stock Card",
-    "description": "A quote with rolling price, change pill, sparkline and a six stat grid, plus a three ticker compare.",
-    "lead": "The price rolls in as a figure, the day's change sits in a pill with a triangle so direction never rides on color alone, and a sparkline tints green or red with the trend. Below, open, high, low, volume, market cap and P/E sit in caption labels over values. StockCompareCard rebases several tickers to percent change on one chart.",
+    "description": "A quote with its price, trend and key stats, plus a compare view",
+    "lead": "The price rolls in, the change pill carries a triangle so direction never rides on color alone, and the sparkline follows the trend. StockCompareCard puts several tickers on one chart.",
     "tier": "generative",
     "category": "Finance",
     "release": "v0.1",
@@ -4837,25 +5579,25 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "stock-card-1",
-        "title": "Ready",
-        "description": "NVDA at $182.46 with a green up 2.42% pill, a rising green sparkline and a stats grid of open, high, low, volume, market cap and P/E, then Watchlist and Price alert pills."
+        "title": "Stock quote",
+        "description": "NVIDIA closing up, with its sparkline and six key stats"
       },
       {
         "id": "stock-card-2",
-        "title": "Compare",
-        "description": "MSFT, GOOGL and AMZN rebased to percent change on one blue, violet and orange chart, with a row per ticker showing a mini sparkline, price and a colored triangle change."
+        "title": "Compare tickers",
+        "description": "Three tickers rebased to percent change on one chart"
       },
       {
         "id": "stock-card-3",
-        "title": "Loading",
-        "description": "A quote card in skeleton bars: the price, change pill, sparkline and six stat cells hold their final sizes, and the footer pills shimmer in place."
+        "title": "Loading state",
+        "description": "The quote's final shape held in skeleton bars while the tool runs"
       }
     ],
     "props": [
       {
         "name": "data",
         "type": "StockQuote",
-        "description": "The tool output: symbol, name, price, change, changePercent, series and stats. StockCompareCard takes an array of quotes."
+        "description": "The tool output: symbol, name, exchange, currency, price, change, changePercent, series, stats and asOf. StockCompareCard takes up to five StockCompareQuote rows."
       },
       {
         "name": "actions",
@@ -4868,18 +5610,38 @@ export const catalog: CatalogMeta[] = [
         "description": "Overrides the source line, which defaults to the exchange and as of time."
       },
       {
+        "name": "title",
+        "type": "string",
+        "description": "On StockCompareCard: overrides the title, which defaults to the tickers joined by vs."
+      },
+      {
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "stopped-run",
     "title": "Stopped run",
-    "description": "The half-written answer stays, with a quiet Stopped marker and a Continue pill.",
-    "lead": "What a turn looks like after the user presses Stop. Nothing is thrown away: the partial answer stays exactly as it was, followed by a small square marker reading Stopped and a wash Continue pill that picks up where the model left off.",
+    "description": "Keep a stopped answer and pick up right where it left off",
+    "lead": "Pressing Stop never throws work away. The partial answer stays as it was, marked Stopped, with a Continue pill that resumes from the last word.",
     "tier": "ai",
     "category": "Messages",
     "release": "v0.1",
@@ -4900,12 +5662,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "stopped-run-1",
         "title": "Stop and continue",
-        "description": "A packing list streams, stops mid-sentence with a Stopped marker and Continue pill; Continue streams the rest onto the same paragraph, then it loops."
+        "description": "A packing list stops mid sentence, then Continue finishes the same paragraph"
       },
       {
         "id": "stopped-run-2",
         "title": "Stopped inside code",
-        "description": "An answer cut off inside an unclosed code block, followed by the Stopped marker with no Continue pill."
+        "description": "An answer cut off inside a code block, kept intact with no Continue"
       }
     ],
     "props": [
@@ -4925,14 +5687,19 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "default": "\"Continue\"",
         "description": "Pill text."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The partial answer, kept exactly as it was when the run stopped."
       }
     ]
   },
   {
     "name": "streaming-text",
     "title": "Streaming text",
-    "description": "Chunks that fade in over 160ms behind a blinking ink caret.",
-    "lead": "Plain assistant text as it arrives. Each chunk fades in on its own while the text already on screen stays still, and a 2px caret blinks at the end until the stream completes. Screen readers hear the finished message, not every token.",
+    "description": "Replies that appear smoothly as they arrive, without jitter",
+    "lead": "Each new chunk fades in while the text already on screen holds still, and a caret blinks until the reply is complete. Screen readers hear the finished message, not every word.",
     "tier": "ai",
     "category": "Reasoning",
     "release": "v0.1",
@@ -4949,12 +5716,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "streaming-text-1",
         "title": "Streaming reply",
-        "description": "A paragraph about a database migration streaming in a few words at a time with a blinking caret, looping."
+        "description": "A reply about a database migration arriving a few words at a time"
       },
       {
         "id": "streaming-text-2",
         "title": "Chunk sizes",
-        "description": "The same sentence streamed one word at a time and five words at a time, with a Replay pill that restarts both."
+        "description": "The same answer streamed one word at a time and five words at a time"
       }
     ],
     "props": [
@@ -4980,8 +5747,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "suggestions",
     "title": "Suggestions",
-    "description": "A wrap row of 32px wash chips that arrive 40ms apart.",
-    "lead": "Starting points for a conversation or follow-ups after a reply. Chips wrap onto new lines, never truncate into each other, and arrive one after another with a small overshoot. A press gives a little under the pointer on a spring.",
+    "description": "Starting points people can send with a single tap",
+    "lead": "Suggested prompts for an empty conversation or a follow-up after a reply. Chips wrap onto new lines, arrive one after another and give a little under your finger.",
     "tier": "ai",
     "category": "Thread",
     "release": "v0.1",
@@ -5001,13 +5768,13 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "suggestions-1",
-        "title": "Prompts",
-        "description": "Four text chips wrapping on a card; picking one writes it into the caption below."
+        "title": "Starter prompts",
+        "description": "Four starting points; picking one sends it"
       },
       {
         "id": "suggestions-2",
         "title": "With icons",
-        "description": "Five centered chips with 14px leading icons; Replay entrance reruns the 40ms stagger."
+        "description": "Centered chips with leading icons, and a Replay that reruns the entrance"
       }
     ],
     "props": [
@@ -5026,8 +5793,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "switch",
     "title": "Switch",
-    "description": "An ink switch whose thumb stretches toward the middle while pressed.",
-    "lead": "Switch flips a setting that applies at once. The track is the track grey when off and ink when on, and the thumb stretches while pressed before springing across. Use Checkbox instead when the change waits for a Save.",
+    "description": "Turn a setting on or off, applied the moment you flip it",
+    "lead": "Flips a setting that applies at once. Use Checkbox instead when the change waits for a Save.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -5044,23 +5811,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "switch-1",
-        "title": "Default",
-        "description": "A single switch with its label; press and hold to see the thumb stretch."
+        "title": "Stream responses",
+        "description": "A labelled switch; press and hold to feel the thumb stretch"
       },
       {
         "id": "switch-2",
-        "title": "Sizes",
-        "description": "The 18px small switch beside the 24px default, both on."
+        "title": "Two sizes",
+        "description": "The small switch beside the default, both on"
       },
       {
         "id": "switch-3",
-        "title": "States",
-        "description": "Disabled off and on switches faded to half, and an invalid switch ringed in red."
+        "title": "Disabled and invalid",
+        "description": "Disabled switches faded to half, and an invalid one ringed in red"
       },
       {
         "id": "switch-4",
         "title": "Settings list",
-        "description": "A chat settings card with three rows of title, hint and switch, separated by space."
+        "description": "A chat settings card with a title, hint and switch on each row"
       }
     ],
     "props": [
@@ -5092,8 +5859,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "table",
     "title": "Table",
-    "description": "36px rows split by hairlines, with tabular numerals in numeric columns.",
-    "lead": "A plain data table. Rows are 36px with a hairline between them and no zebra stripes; headers are 12px muted labels. Mark a column numeric and it right aligns with tabular numerals so digits line up.",
+    "description": "Rows of data that line up, with numbers that align by digit",
+    "lead": "A plain data table with hairlines between rows and no stripes. Numeric columns right align with tabular figures so digits line up.",
     "tier": "base",
     "category": "Data",
     "release": "v0.1",
@@ -5110,23 +5877,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "table-1",
-        "title": "Default",
-        "description": "A three column table of recent chats with a header row and hairlines between rows."
+        "title": "Recent chats",
+        "description": "Chat, project and updated columns; long titles truncate on narrow screens"
       },
       {
         "id": "table-2",
         "title": "Numeric columns",
-        "description": "Token usage per model with right aligned tabular figures and a footer row totalling input, output and cost."
+        "description": "Token usage per model with aligned figures and a totals footer"
       },
       {
         "id": "table-3",
         "title": "Selectable rows",
-        "description": "Clicking a row selects it and puts it on a wash; rows also take a fainter wash on hover."
+        "description": "Click or press Enter on a row to select it; hover takes a fainter wash"
       },
       {
         "id": "table-4",
         "title": "In a reply",
-        "description": "An assistant answer that draws a comparison table on a ringed slab, with a caption naming the source."
+        "description": "An assistant answer with a comparison table and a source caption"
       }
     ],
     "props": [
@@ -5146,8 +5913,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "table-answer",
     "title": "Table Answer",
-    "description": "A sortable table answer with a sticky header, right aligned numeric columns and a Copy CSV pill.",
-    "lead": "For answers that are rows. Column headers sort ascending, then descending, then back to the tool's order, and announce it through aria-sort. Numeric columns align right with tabular numerals and take Intl number formats. Copy CSV copies the rows in their current sort.",
+    "description": "Rows from a tool as a sortable table you can copy as CSV",
+    "lead": "Headers sort ascending, then descending, then back to the tool's order. Numbers align right in tabular figures, and Copy CSV takes the rows in their current sort.",
     "tier": "generative",
     "category": "Data",
     "release": "v0.1",
@@ -5170,20 +5937,20 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "table-answer-1",
-        "title": "Ready",
-        "description": "Five models with input and output prices, context and latency, numbers right aligned; pressing a header sorts with an arrow, and Copy CSV flips to Copied."
+        "title": "Sortable table",
+        "description": "Five models by price, context and latency; press a header to sort"
       },
       {
         "id": "table-answer-2",
-        "title": "Loading",
-        "description": "Skeleton bars at the header and five row heights, with the Copy CSV pill shimmering in place, so the table drops in without shifting."
+        "title": "Loading state",
+        "description": "Skeleton rows at the final height so the table lands without a jump"
       }
     ],
     "props": [
       {
         "name": "data",
         "type": "TableAnswerData",
-        "description": "The tool output: title, source, columns with key, label, type and format, and rows as plain objects."
+        "description": "The tool output: title, source, columns (key, label, type \"text\" or \"number\", Intl format) and rows as plain objects."
       },
       {
         "name": "actions",
@@ -5194,15 +5961,30 @@ export const catalog: CatalogMeta[] = [
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "tabs",
     "title": "Tabs",
-    "description": "A wash track with a white slab thumb that slides between tabs, or a sliding ink underline.",
-    "lead": "Switches between views that share one place, like Preview and Code on an artifact. The default is a segmented wash track whose white thumb slides to the active tab; the line variant slides a 2px ink bar instead. Both work vertically for settings pages.",
+    "description": "Switch between views that share one place",
+    "lead": "Switches between views that share one place, like Preview and Code on an artifact. A white thumb or an ink underline slides to the active tab.",
     "tier": "base",
     "category": "Navigation",
     "release": "v0.1",
@@ -5222,28 +6004,28 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "tabs-1",
-        "title": "Segmented",
-        "description": "Chats, Projects and Artifacts on a wash pill track; the white thumb slides to the tab you pick."
+        "title": "Segmented track",
+        "description": "Chats, Projects and Artifacts; the white thumb slides to the tab you pick"
       },
       {
         "id": "tabs-2",
-        "title": "Line",
-        "description": "bun, pnpm and npm as plain labels with a 2px ink underline that slides under the active one."
+        "title": "Line variant",
+        "description": "bun, pnpm and npm with an ink underline that slides under the active one"
       },
       {
         "id": "tabs-3",
         "title": "Icons and disabled",
-        "description": "Text, Image and Voice tabs with leading icons in both variants; Voice is faded and cannot be selected."
+        "description": "Tabs with leading icons in both variants; Voice is disabled"
       },
       {
         "id": "tabs-4",
         "title": "Vertical settings",
-        "description": "A settings card with General, Personalization, Notifications and Data controls stacked on the left."
+        "description": "General, Personalization, Notifications and Data controls stacked on the left"
       },
       {
         "id": "tabs-5",
         "title": "Artifact preview",
-        "description": "An artifact header whose two icon tabs flip between a rendered pricing table and its source code."
+        "description": "Two icon tabs flip an artifact between its rendered view and its source"
       }
     ],
     "props": [
@@ -5267,10 +6049,92 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "task-list",
+    "title": "Task list",
+    "description": "The agent's plan as a checklist you can reorder, tick and rename",
+    "lead": "Before the agent runs, its plan is yours to shape. Drag a step by its grip, tick off what is already done, or click a step to rename it. Lock it once the run starts.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/task-list.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/checkbox",
+      "@poteto/input"
+    ],
+    "inspiration": [
+      "boardui (concept): Task List",
+      "bencho:todo-tower (MIT, Lorenzo Cabra)"
+    ],
+    "demos": [
+      {
+        "id": "task-list-1",
+        "title": "Edit the plan",
+        "description": "Drag steps by the grip, tick them, click one to rename it. Run plan locks the list"
+      },
+      {
+        "id": "task-list-2",
+        "title": "Locked while it runs",
+        "description": "With readOnly the grips hide and the steps stop taking edits"
+      },
+      {
+        "id": "task-list-3",
+        "title": "Shared with the agent",
+        "description": "Controlled items, so the line below always names the first step left to do"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: string; label: string; done: boolean }[]",
+        "description": "Controlled steps in order. Pair with onItemsChange."
+      },
+      {
+        "name": "defaultItems",
+        "type": "TaskListItem[]",
+        "default": "[]",
+        "description": "Initial steps when uncontrolled."
+      },
+      {
+        "name": "onItemsChange",
+        "type": "(items: TaskListItem[]) => void",
+        "description": "Called with the new list after a reorder, toggle or rename."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Plan\"",
+        "description": "Heading, with a done count beside it."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Locks the plan. Grips hide and steps cannot be ticked or renamed."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "description": "Actions under the list, aligned right, such as Run plan."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ]
+  },
+  {
     "name": "terminal-block",
     "title": "Terminal block",
-    "description": "Command output streaming line by line in mono, ending on an exit status pill.",
-    "lead": "What a shell command printed, as it printed it. Lines land one at a time in Geist Mono under the command, with a blinking block cursor while it runs, then an Exit 0 or Exit 1 pill takes the Running pill's place. Long output folds to its latest lines with a Show all toggle, and copy takes the whole transcript.",
+    "description": "Watch a command run live and see exactly how it ended",
+    "lead": "Output lands line by line under the command while a cursor blinks, then an exit status takes over. Long output folds behind Show all, and copy takes the whole transcript.",
     "tier": "ai",
     "category": "Tool use",
     "release": "v0.1",
@@ -5295,12 +6159,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "terminal-block-1",
         "title": "Streaming to Exit 0",
-        "description": "bun test output arrives line by line beside a Running pill and a blinking cursor, then settles on a green Exit 0 pill and 2.9s. A Replay pill runs it again."
+        "description": "A test run streams line by line, then settles on Exit 0"
       },
       {
         "id": "terminal-block-2",
         "title": "Long output that fails",
-        "description": "A build streams 20 lines with type errors in red, folds to the latest 8 with a Show all 20 lines toggle, and ends on a red Exit 1 pill."
+        "description": "A failing build streams type errors in red, folds its long output and ends on Exit 1"
       }
     ],
     "props": [
@@ -5341,8 +6205,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "textarea",
     "title": "Textarea",
-    "description": "A multiline field that grows with its content on the same ring tier as Input.",
-    "lead": "Textarea shares Input's ring, wash and focus treatment and grows with its content through field-sizing. Use it for system prompts, feedback and anything longer than a line.",
+    "description": "A multiline field that grows as you type",
+    "lead": "A multiline field for longer answers, on the same ring as Input. It grows with its content instead of scrolling a tiny box.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -5357,23 +6221,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "textarea-1",
-        "title": "Default",
-        "description": "An empty feedback textarea with a placeholder at its 80px minimum height."
+        "title": "Feedback field",
+        "description": "An empty feedback field with a placeholder"
       },
       {
         "id": "textarea-2",
         "title": "Auto grow",
-        "description": "A filled system prompt textarea that has grown to fit four lines of instructions."
+        "description": "A system prompt that has grown to fit four lines of instructions"
       },
       {
         "id": "textarea-3",
-        "title": "States",
-        "description": "A disabled textarea faded to half above an invalid one ringed in red with a character limit message."
+        "title": "Disabled and invalid",
+        "description": "A locked field faded to half above one ringed in red with a limit message"
       },
       {
         "id": "textarea-4",
         "title": "Feedback form",
-        "description": "The thumbs-down follow-up card: a heading, a textarea with a live character count and a Send feedback pill."
+        "description": "A thumbs down follow up with a live character count and a Send feedback pill"
       }
     ],
     "props": [
@@ -5398,8 +6262,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "thread",
     "title": "Thread",
-    "description": "The scroll container that follows a streaming reply and offers a way back down.",
-    "lead": "Holds the conversation in a 720px reading column. While a reply streams it keeps the newest line in view; scroll up more than 80px and it lets you read in peace, showing a 36px glass button to jump back to the bottom. The composer pins underneath through the footer slot.",
+    "description": "A conversation that follows new replies and lets you read back",
+    "lead": "The thread keeps a streaming reply in view and stops following the moment you scroll up to read. A glass button brings you back to the newest message.",
     "tier": "ai",
     "category": "Thread",
     "release": "v0.1",
@@ -5423,12 +6287,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "thread-1",
         "title": "Streaming reply",
-        "description": "A three message conversation about React re-renders where the assistant's answer streams in word by word and the thread follows it; scroll up to stop following and bring up the glass button."
+        "description": "A reply streams in and the thread follows; scroll up to stop following"
       },
       {
         "id": "thread-2",
         "title": "Long history",
-        "description": "Twelve messages planning a Kyoto trip opened at the bottom; scrolling up more than 80px brings in the glass scroll-to-bottom circle."
+        "description": "A long trip plan opened at the newest message; scroll up for the jump back button"
       }
     ],
     "props": [
@@ -5454,14 +6318,19 @@ export const catalog: CatalogMeta[] = [
         "name": "footer",
         "type": "ReactNode",
         "description": "Pinned under the scroll area, usually the composer."
+      },
+      {
+        "name": "contentClassName",
+        "type": "string",
+        "description": "Classes for the reading column, which defaults to 720px wide."
       }
     ]
   },
   {
     "name": "toast",
     "title": "Toast",
-    "description": "The bencho toast stack: a 20px slab in front, two washed slivers peeking behind, fanning out on hover.",
-    "lead": "Brief confirmations and failures that do not interrupt the chat. The newest toast is a 20px radius slab with a solid status icon, a 14px title and a muted 13px line; older ones tuck behind as washed slivers a step smaller. Hover or focus fans the stack into a list.",
+    "description": "Brief confirmations that never interrupt the chat",
+    "lead": "Confirms and reports without interrupting the chat. Older toasts tuck behind the newest, and hover or focus fans them into a list.",
     "tier": "base",
     "category": "Feedback",
     "release": "v0.1",
@@ -5482,23 +6351,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "toast-1",
-        "title": "Default",
-        "description": "Export chat raises a success toast in the bottom right with a green tick, a title and the file name."
+        "title": "Success toast",
+        "description": "Export chat raises a success toast with the file name"
       },
       {
         "id": "toast-2",
-        "title": "Types",
-        "description": "Five outline pills raise success, error, warning, info and a spinning loading toast, each icon in its solid status color."
+        "title": "Five types",
+        "description": "Success, error, warning, info and loading, each with its status icon"
       },
       {
         "id": "toast-3",
         "title": "Undo and promise",
-        "description": "Delete chat raises a toast with a wash Undo pill; Generate report spins, then turns into a success toast in place."
+        "description": "Delete chat offers Undo; Generate report spins, then turns into a success"
       },
       {
         "id": "toast-4",
-        "title": "Stack",
-        "description": "Three toasts stacked inline, the back two as washed slivers; hover fans them into a list and Add toast pushes a new one in front."
+        "title": "Toast stack",
+        "description": "Three stacked toasts; hover fans them out and Add toast pushes a new one in front"
       }
     ],
     "props": [
@@ -5525,8 +6394,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "toggle",
     "title": "Toggle",
-    "description": "A pill that stays pressed: wash when on, quiet ink-64 label when off.",
-    "lead": "Toggle is a button with a pressed state, announced with aria-pressed. Off, it is a quiet ink-64 label; on, it takes the wash and full ink. The outline variant adds the ring tier for toolbars that sit on the stage.",
+    "description": "A button that stays pressed until you press it again",
+    "lead": "A button with an on and off state, announced as pressed. Off it is a quiet label, on it takes the wash and full ink.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -5544,23 +6413,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "toggle-1",
-        "title": "Default",
-        "description": "A Web search toggle with a globe icon, pressed on so it shows the wash."
+        "title": "Web search",
+        "description": "A Web search toggle with a globe icon, pressed on"
       },
       {
         "id": "toggle-2",
         "title": "Variants and sizes",
-        "description": "Small, default and large toggles in the default variant above the same three in outline."
+        "description": "Three sizes in the default variant above the same three in outline"
       },
       {
         "id": "toggle-3",
-        "title": "Disabled",
-        "description": "An off and an on toggle, both disabled and faded to half."
+        "title": "Disabled toggles",
+        "description": "An off and an on toggle, both disabled and faded to half"
       },
       {
         "id": "toggle-4",
         "title": "Composer tools",
-        "description": "A composer toolbar under a prompt line: Think, Search and Canvas toggles you can switch on and off."
+        "description": "Think, Search and Canvas toggles under a prompt line"
       }
     ],
     "props": [
@@ -5592,8 +6461,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "toggle-group",
     "title": "Toggle Group",
-    "description": "A segmented wash track whose white thumb slides to the chosen item.",
-    "lead": "Toggle Group is a segmented control: a wash track holding a white slab thumb that slides between items on the snappy spring. Multi-select groups fade a thumb in under each pressed item instead, and the outline variant spaces items apart as separate ringed pills.",
+    "description": "A segmented control for picking one option or several",
+    "lead": "A segmented control: a white thumb slides to the chosen item. Multi-select groups mark each pressed item, and the outline variant spaces items apart.",
     "tier": "base",
     "category": "Inputs",
     "release": "v0.1",
@@ -5614,23 +6483,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "toggle-group-1",
-        "title": "Segmented",
-        "description": "Day, Week and Month on a wash track; picking one slides the white thumb across."
+        "title": "Segmented range",
+        "description": "Day, Week and Month; picking one slides the white thumb across"
       },
       {
         "id": "toggle-group-2",
         "title": "Sizes and outline",
-        "description": "Small and large icon segmented groups, then an outline group of separate ringed pills."
+        "description": "Small and large icon groups, then an outline group of separate pills"
       },
       {
         "id": "toggle-group-3",
         "title": "Multiple and disabled",
-        "description": "A multi-select format group with Bold and Code pressed, and a group whose items are all disabled."
+        "description": "A format group with Bold and Code pressed, and a fully disabled group"
       },
       {
         "id": "toggle-group-4",
         "title": "Reply mode",
-        "description": "A chat header switch between Chat, Research and Agent, with the hint line below changing to match."
+        "description": "Chat, Research and Agent, with the hint line below changing to match"
       }
     ],
     "props": [
@@ -5669,8 +6538,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "tool-approval",
     "title": "Tool approval",
-    "description": "Approve or deny a destructive call with the command in view, or slide to confirm.",
-    "lead": "The pause before an agent does something it cannot take back. The card shows the exact command as code, then asks with a Deny wash pill and an ink pill, or with a track you slide across. Enter approves and Escape denies while the card has focus.",
+    "description": "Ask before an agent does something it cannot take back",
+    "lead": "The exact command is in full view before anything runs. Approve with a press, a slide or Enter, or deny with Escape.",
     "tier": "ai",
     "category": "Tool use",
     "release": "v0.1",
@@ -5694,12 +6563,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "tool-approval-1",
         "title": "Approve or deny",
-        "description": "A Delete remote branch card with the git command, Deny and Delete pills carrying Esc and Enter keys; approving turns it into a running tool call that lands on a check."
+        "description": "Deleting a remote branch waits for Delete or Deny, then runs as a tool call"
       },
       {
         "id": "tool-approval-2",
         "title": "Slide to confirm",
-        "description": "An rm -rf command above a track with an ink thumb; drag it past the end to approve and it locks with a check, or press Deny."
+        "description": "Drag the thumb to the end to clear a cache, or press Deny"
       }
     ],
     "props": [
@@ -5740,14 +6609,37 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "Focuses the card on mount so Enter and Escape work at once."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "<WrenchIcon />",
+        "description": "Tool icon in the head."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One line under the name, such as what the command will do."
+      },
+      {
+        "name": "denyLabel",
+        "type": "string",
+        "default": "\"Deny\"",
+        "description": "Label of the deny pill."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
       }
     ]
   },
   {
     "name": "tool-call",
     "title": "Tool call",
-    "description": "A tool card that goes pending, running, done or failed, with its arguments folded away.",
-    "lead": "One call the agent made, as a card in the thread. The head carries a 28px wash icon, the tool name and a status that shimmers, spins, settles to a green check or fails with a red x. Arguments and result fold under the head as code, and secondary actions fan out of the top-right corner on hover.",
+    "description": "Show each tool an agent calls, from running to done or failed",
+    "lead": "Every call the agent makes appears as a card with its live status. Arguments and results fold away until you need them, and quick actions fan out from the corner.",
     "tier": "ai",
     "category": "Tool use",
     "release": "v0.1",
@@ -5773,17 +6665,17 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "tool-call-1",
         "title": "Pending, running, done",
-        "description": "A Search docs card shimmers Pending, spins Running, then lands on a green check with 2.2s; hover it and Run again, Copy and Open fan out of the corner. A Replay pill restarts it."
+        "description": "A docs search goes from pending to running to done; hover for quick actions"
       },
       {
         "id": "tool-call-2",
         "title": "Every status",
-        "description": "Five stacked cards: Pending shimmer, Running spinner, Needs approval with a yellow shield, done with a check and 1.4s, and Failed with a red x."
+        "description": "Pending, running, needs approval, done and failed, stacked for comparison"
       },
       {
         "id": "tool-call-3",
         "title": "Arguments and result open",
-        "description": "A Query database card opened to show its SQL arguments and JSON rows as code blocks with copy buttons, the answer below it."
+        "description": "A database query opened to show its SQL and the rows it returned"
       }
     ],
     "props": [
@@ -5828,14 +6720,31 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "<WrenchIcon />",
+        "description": "Tool icon in the head."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One line under the name, such as the query or file."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with the arguments and result open."
       }
     ]
   },
   {
     "name": "tool-failure",
     "title": "Tool failure",
-    "description": "One failed call with its error, the attempt count and a Retry that keeps the turn.",
-    "lead": "When a single call fails, only that call needs another go. The card names the tool, shows the error on a wash row with a red circle x, counts attempts in mono, and offers a 28px Retry pill. Retrying spins inside the card while the rest of the turn stays where it is.",
+    "description": "Retry one failed call without restarting the whole turn",
+    "lead": "When a single call fails, only that call needs another go. The card shows the error and the attempt count, and Retry runs just that call again.",
     "tier": "ai",
     "category": "Tool use",
     "release": "v0.1",
@@ -5856,12 +6765,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "tool-failure-1",
         "title": "Retry that succeeds",
-        "description": "Under a finished web search, a Fetch page card shows a timeout and Attempt 1 of 3; Retry spins in place, then the card becomes a done tool call. A Replay pill brings the failure back."
+        "description": "A page fetch times out, then succeeds on Retry and becomes a finished call"
       },
       {
         "id": "tool-failure-2",
         "title": "Attempts run out",
-        "description": "A Query database card whose error changes with each Retry while the count climbs to Attempt 3 of 3 and the note reads No automatic retries left."
+        "description": "Each Retry fails with a new error until no automatic retries are left"
       }
     ],
     "props": [
@@ -5873,7 +6782,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "error",
         "type": "string",
-        "description": "The reason, clamped to two lines."
+        "description": "The reason it failed, shown in full."
       },
       {
         "name": "attempt",
@@ -5895,14 +6804,31 @@ export const catalog: CatalogMeta[] = [
         "name": "onRetry",
         "type": "() => void",
         "description": "Retry this call only. The turn is not restarted."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "<WrenchIcon />",
+        "description": "Tool icon in the head."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One line under the name, such as the URL or query."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
       }
     ]
   },
   {
     "name": "tooltip",
     "title": "Tooltip",
-    "description": "A small ink label that names an icon after 400ms and vanishes the instant you leave.",
-    "lead": "Names an icon-only control. It waits 400ms so passing pointers do not set it off, then leaves instantly. Inside a TooltipProvider, moving from one icon to the next swaps labels without waiting again, which is what a row of message actions needs.",
+    "description": "Names an icon after a short rest and vanishes when you leave",
+    "lead": "Names an icon-only control after a short rest, then leaves instantly. Inside a provider, moving across a row of icons swaps labels without waiting again.",
     "tier": "base",
     "category": "Overlays",
     "release": "v0.1",
@@ -5919,23 +6845,23 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "tooltip-1",
-        "title": "Icon label",
-        "description": "A ghost paperclip button that shows an ink Attach files label above it after a short rest."
+        "title": "Icon button",
+        "description": "A ghost paperclip button that names itself Attach files"
       },
       {
         "id": "tooltip-2",
         "title": "With shortcut",
-        "description": "A wash new chat button whose label carries a ⌘N Kbd key inside the ink tooltip."
+        "description": "A new chat button whose tooltip carries its Command N key"
       },
       {
         "id": "tooltip-3",
-        "title": "Sides",
-        "description": "Four wash pills that show their tooltip on the top, right, bottom and left."
+        "title": "Four sides",
+        "description": "Four pills that show their tooltip on the top, right, bottom and left"
       },
       {
         "id": "tooltip-4",
         "title": "Message actions",
-        "description": "An assistant reply with Copy, Regenerate, Good and Bad response icons; sliding across them swaps labels instantly."
+        "description": "Copy, Regenerate, Good and Bad under a reply; sliding across swaps labels"
       }
     ],
     "props": [
@@ -5962,8 +6888,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "typing-indicator",
     "title": "Typing indicator",
-    "description": "Three dots that breathe in a 1.2s stagger, in a bubble or bare.",
-    "lead": "Presence before content: someone is about to speak. Three ink dots rise and brighten one after another, either inside a wash bubble where the reply will land or bare beside a caption. Reduced motion holds them still at 64% ink.",
+    "description": "Show that a reply is on its way before the first word",
+    "lead": "Three dots rise and brighten in turn, inside a bubble where the reply will land or beside a caption. With reduced motion they hold still.",
     "tier": "ai",
     "category": "Reasoning",
     "release": "v0.1",
@@ -5982,12 +6908,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "typing-indicator-1",
         "title": "In a thread",
-        "description": "A user request, then a wash bubble of three breathing dots that turns into the assistant reply after a moment, looping."
+        "description": "Dots hold the reply's place under a question, then give way to the answer"
       },
       {
         "id": "typing-indicator-2",
         "title": "Bare dots",
-        "description": "Dots without a bubble beside captions naming which agents are typing."
+        "description": "Dots without a bubble beside captions that name who is typing"
       }
     ],
     "props": [
@@ -6008,8 +6934,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "typography",
     "title": "Typography",
-    "description": "Nine type steps from 11px meta to 52px display, two UI weights, three families.",
-    "lead": "Inter carries the interface and the conversation, Plus Jakarta Sans is kept for the docs hero and empty-state greetings, and Geist Mono sets code, tokens and IDs. The UI uses 500 for everything and 400 only for message prose; 600 belongs to display. Tracking tightens as size grows.",
+    "description": "Nine steps from meta to display, two UI weights, three families",
+    "lead": "Inter carries the interface and the conversation, Plus Jakarta Sans greets, and Geist Mono sets code and IDs. UI text is 500, message prose is 400, and only display reaches 600.",
     "tier": "foundation",
     "category": "Foundations",
     "release": "v0.1",
@@ -6026,25 +6952,111 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "typography-1",
         "title": "Type scale",
-        "description": "Every step from text-meta to text-display rendered live, each row labelled with its token, size over line height, weight and tracking."
+        "description": "Every step rendered live with its size, line height, weight and tracking"
       },
       {
         "id": "typography-2",
         "title": "Family pairing",
-        "description": "An empty-state greeting in Plus Jakarta Sans display, an assistant reply in Inter prose, and a model ID and code line in Geist Mono, on one card."
+        "description": "A greeting, a reply and a code line, one in each family"
       },
       {
         "id": "typography-3",
-        "title": "Numerals",
-        "description": "A token counter ticking in tabular numerals beside the same counter in proportional numerals, which visibly shimmies as digits change."
+        "title": "Ticking numerals",
+        "description": "A ticking counter in tabular figures beside the same counter in proportional ones"
+      }
+    ]
+  },
+  {
+    "name": "voice-input",
+    "title": "Voice input",
+    "description": "Hold to record, slide left to cancel, let go to keep the clip",
+    "lead": "A pill that opens into a live waveform while you hold it. Slide left to throw the take away, or let go to keep it as a clip you can play and scrub, or to hand it off for transcription.",
+    "tier": "ai",
+    "category": "Voice",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/voice-input.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "bencho:voice-note (MIT, Lorenzo Cabra)"
+    ],
+    "demos": [
+      {
+        "id": "voice-input-1",
+        "title": "Hold to record",
+        "description": "Press and hold, then let go to play it back. Slide left while holding to cancel"
+      },
+      {
+        "id": "voice-input-2",
+        "title": "Dictate into the composer",
+        "description": "With playback off, letting go hands the take over and its transcript fills the composer"
+      },
+      {
+        "id": "voice-input-3",
+        "title": "Your microphone",
+        "description": "Feed real levels through getLevel and the waveform follows your voice"
+      }
+    ],
+    "props": [
+      {
+        "name": "getLevel",
+        "type": "() => number",
+        "description": "Returns the input level from 0 to 1, read every 70ms while recording. Defaults to a speech-shaped stand-in, so no microphone is needed."
+      },
+      {
+        "name": "playback",
+        "type": "boolean",
+        "default": "true",
+        "description": "Keeps the take as a clip with play, scrub and discard. Turn off to hand it over and close."
+      },
+      {
+        "name": "onRecord",
+        "type": "(clip: { levels: number[]; duration: number }) => void",
+        "description": "Called on release with the sampled levels and the length in ms. Takes under half a second are ignored."
+      },
+      {
+        "name": "onDiscard",
+        "type": "() => void",
+        "description": "Called when a take is slid away, escaped, or a clip is discarded."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Hold to record\"",
+        "description": "Text on the idle pill and its accessible name."
+      },
+      {
+        "name": "bars",
+        "type": "number",
+        "default": "28",
+        "description": "How many bars draw the waveform, from 12 to 48."
+      },
+      {
+        "name": "maxDuration",
+        "type": "number",
+        "default": "30000",
+        "description": "Milliseconds before recording stops on its own."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the inset hairline ring. Turn off on a grey stage."
       }
     ]
   },
   {
     "name": "weather-card",
     "title": "Weather Card",
-    "description": "Current temperature, condition, high and low, an hourly line and a 7 day row from a weather tool.",
-    "lead": "Bind it to a weather tool's output and it draws the current temperature as a rolling figure, the condition with high and low, an hourly temperature line and a 7 day row with today on a wash tile. Without data it holds the same shape in skeleton bars.",
+    "description": "Conditions now, the hours ahead and the week, from a weather tool",
+    "lead": "The temperature rolls in beside the sky, an hourly line shows where the day is heading, and the coming days sit in a row. Narrow cards show five days instead of seven.",
     "tier": "generative",
     "category": "Weather",
     "release": "v0.1",
@@ -6069,20 +7081,20 @@ export const catalog: CatalogMeta[] = [
     "demos": [
       {
         "id": "weather-card-1",
-        "title": "Ready",
-        "description": "Lisbon at 17 degrees and partly cloudy, an orange hourly line falling into the evening, and a 7 day row with rain icons on Monday and Tuesday."
+        "title": "Today in Lisbon",
+        "description": "Partly cloudy now, with rain ahead on Monday and Tuesday"
       },
       {
         "id": "weather-card-2",
         "title": "Loading, then ready",
-        "description": "The card shows skeleton bars and pill shaped placeholders for a moment, then Oslo at minus 4 with snow fills the same shape; Replay runs it again."
+        "description": "Skeleton bars hold the shape until the Oslo forecast arrives; Replay runs it again"
       }
     ],
     "props": [
       {
         "name": "data",
         "type": "WeatherData",
-        "description": "The tool output: location, unit, temperature, condition, high, low, hourly and daily. Omit while the tool runs."
+        "description": "The tool output: location, source, unit, temperature, condition, high, low, feelsLike, hourly and daily. Omit while the tool runs."
       },
       {
         "name": "actions",
@@ -6093,15 +7105,30 @@ export const catalog: CatalogMeta[] = [
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ]
   },
   {
     "name": "web-search",
     "title": "Web Search",
-    "description": "Queries stream in with the pages they found, then fold to Searched 3 queries, read 8 pages.",
-    "lead": "The searches an agent ran and the pages it opened, shown as they happen. Each query is a row with a search icon, and its results land underneath with a small overshoot. When the search ends the block folds to a one line summary that opens again on press.",
+    "description": "Follow the searches an agent runs and the pages it reads",
+    "lead": "Each query appears as the agent runs it, with the pages it found landing underneath. When it finishes, the search folds to a one line summary.",
     "tier": "ai",
     "category": "Knowledge",
     "release": "v0.1",
@@ -6123,12 +7150,12 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "web-search-1",
         "title": "Live search",
-        "description": "Three queries arrive one by one under a shimmering Searching the web label, their result rows popping in below, then the block folds to Searched 3 queries, read 8 pages with a Replay pill."
+        "description": "Three searches stream in with their results, then fold to a summary"
       },
       {
         "id": "web-search-2",
-        "title": "Finished",
-        "description": "A closed Searched 3 queries, read 8 pages trigger above the answer; pressing it opens every query with its favicon, title and domain rows."
+        "title": "Finished search",
+        "description": "A folded summary above the answer, one press from every query and page"
       }
     ],
     "props": [
@@ -6158,6 +7185,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "accordion/accordion-2": () => import("./accordion/demos/accordion-2"),
   "accordion/accordion-3": () => import("./accordion/demos/accordion-3"),
   "accordion/accordion-4": () => import("./accordion/demos/accordion-4"),
+  "agent-limits/agent-limits-1": () => import("./agent-limits/demos/agent-limits-1"),
+  "agent-limits/agent-limits-2": () => import("./agent-limits/demos/agent-limits-2"),
+  "agent-limits/agent-limits-3": () => import("./agent-limits/demos/agent-limits-3"),
   "agent-plan/agent-plan-1": () => import("./agent-plan/demos/agent-plan-1"),
   "agent-plan/agent-plan-2": () => import("./agent-plan/demos/agent-plan-2"),
   "agent-thinking/agent-thinking-1": () => import("./agent-thinking/demos/agent-thinking-1"),
@@ -6225,6 +7255,7 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "chart/chart-3": () => import("./chart/demos/chart-3"),
   "chart/chart-4": () => import("./chart/demos/chart-4"),
   "chart/chart-5": () => import("./chart/demos/chart-5"),
+  "chart/chart-6": () => import("./chart/demos/chart-6"),
   "chat-starter/chat-starter-1": () => import("./chat-starter/demos/chat-starter-1"),
   "chat-starter/chat-starter-2": () => import("./chat-starter/demos/chat-starter-2"),
   "checkbox/checkbox-1": () => import("./checkbox/demos/checkbox-1"),
@@ -6255,6 +7286,12 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "composer/composer-3": () => import("./composer/demos/composer-3"),
   "composer/composer-4": () => import("./composer/demos/composer-4"),
   "composer/composer-5": () => import("./composer/demos/composer-5"),
+  "composer-loader/composer-loader-1": () => import("./composer-loader/demos/composer-loader-1"),
+  "composer-loader/composer-loader-2": () => import("./composer-loader/demos/composer-loader-2"),
+  "composer-loader/composer-loader-3": () => import("./composer-loader/demos/composer-loader-3"),
+  "composer-panel/composer-panel-1": () => import("./composer-panel/demos/composer-panel-1"),
+  "composer-panel/composer-panel-2": () => import("./composer-panel/demos/composer-panel-2"),
+  "composer-panel/composer-panel-3": () => import("./composer-panel/demos/composer-panel-3"),
   "context-menu/context-menu-1": () => import("./context-menu/demos/context-menu-1"),
   "context-menu/context-menu-2": () => import("./context-menu/demos/context-menu-2"),
   "context-menu/context-menu-3": () => import("./context-menu/demos/context-menu-3"),
@@ -6295,6 +7332,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "field/field-2": () => import("./field/demos/field-2"),
   "field/field-3": () => import("./field/demos/field-3"),
   "field/field-4": () => import("./field/demos/field-4"),
+  "generation-card/generation-card-1": () => import("./generation-card/demos/generation-card-1"),
+  "generation-card/generation-card-2": () => import("./generation-card/demos/generation-card-2"),
+  "generation-card/generation-card-3": () => import("./generation-card/demos/generation-card-3"),
   "hover-card/hover-card-1": () => import("./hover-card/demos/hover-card-1"),
   "hover-card/hover-card-2": () => import("./hover-card/demos/hover-card-2"),
   "hover-card/hover-card-3": () => import("./hover-card/demos/hover-card-3"),
@@ -6453,6 +7493,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "tabs/tabs-3": () => import("./tabs/demos/tabs-3"),
   "tabs/tabs-4": () => import("./tabs/demos/tabs-4"),
   "tabs/tabs-5": () => import("./tabs/demos/tabs-5"),
+  "task-list/task-list-1": () => import("./task-list/demos/task-list-1"),
+  "task-list/task-list-2": () => import("./task-list/demos/task-list-2"),
+  "task-list/task-list-3": () => import("./task-list/demos/task-list-3"),
   "terminal-block/terminal-block-1": () => import("./terminal-block/demos/terminal-block-1"),
   "terminal-block/terminal-block-2": () => import("./terminal-block/demos/terminal-block-2"),
   "textarea/textarea-1": () => import("./textarea/demos/textarea-1"),
@@ -6489,6 +7532,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "typography/typography-1": () => import("./typography/demos/typography-1"),
   "typography/typography-2": () => import("./typography/demos/typography-2"),
   "typography/typography-3": () => import("./typography/demos/typography-3"),
+  "voice-input/voice-input-1": () => import("./voice-input/demos/voice-input-1"),
+  "voice-input/voice-input-2": () => import("./voice-input/demos/voice-input-2"),
+  "voice-input/voice-input-3": () => import("./voice-input/demos/voice-input-3"),
   "weather-card/weather-card-1": () => import("./weather-card/demos/weather-card-1"),
   "weather-card/weather-card-2": () => import("./weather-card/demos/weather-card-2"),
   "web-search/web-search-1": () => import("./web-search/demos/web-search-1"),
