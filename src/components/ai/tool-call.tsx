@@ -27,6 +27,8 @@ type ToolCallAction = {
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
 function formatDuration(seconds: number) {
+  // Under 0.05s the one-decimal form reads "0.0s", so short spans print whole milliseconds.
+  if (seconds > 0 && seconds < 0.05) return `${Math.max(1, Math.round(seconds * 1000))}ms`
   // 59.95 and up would print as "60.0s", so they take the minutes form.
   if (seconds < 59.95) return `${seconds.toFixed(1)}s`
   const whole = Math.round(seconds)
