@@ -5,7 +5,7 @@ import { FileCodeIcon, WrenchIcon } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CodeBlock } from "@/components/ai/code-block"
 import { ToolCall } from "@/components/ai/tool-call"
-import type { AssistantTurn } from "@/components/templates/use-scripted-chat"
+import { current, type AssistantTurn } from "@/components/templates/use-scripted-chat"
 
 function PanelEmpty({ children }: { children: React.ReactNode }) {
   return <p className="px-1 py-6 text-center text-ui text-muted-foreground">{children}</p>
@@ -14,7 +14,8 @@ function PanelEmpty({ children }: { children: React.ReactNode }) {
 function WorkspacePanel({ turn }: { turn?: AssistantTurn }) {
   const artifact = turn?.script.artifact
   const tool = turn?.script.tool
-  const codeReady = !!turn && turn.status === "done"
+  const status = turn && current(turn).status
+  const codeReady = status === "done"
   return (
     <Tabs defaultValue="artifact" className="flex h-full min-h-0 flex-col gap-3 p-3">
       <TabsList className="w-full">
@@ -39,10 +40,10 @@ function WorkspacePanel({ turn }: { turn?: AssistantTurn }) {
           <ToolCall
             name={tool.name}
             description={turn.script.title}
-            status={turn.status === "streaming" ? "running" : "done"}
+            status={status === "streaming" ? "running" : "done"}
             args={tool.args}
-            result={turn.status === "streaming" ? undefined : tool.result}
-            duration={turn.status === "streaming" ? undefined : 1.4}
+            result={status === "streaming" ? undefined : tool.result}
+            duration={status === "streaming" ? undefined : 1.4}
             defaultOpen
           />
         ) : (

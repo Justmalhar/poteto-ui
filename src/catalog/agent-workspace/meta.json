@@ -1,8 +1,8 @@
 {
   "name": "agent-workspace",
   "title": "Agent Workspace",
-  "description": "Three resizable panes: chat history, the thread, and a panel for artifacts and tool output.",
-  "lead": "A workspace for an agent that writes files and calls tools. Chat history sits on the left with search and date groups, the conversation in the middle, and the latest reply's artifact and tool call on the right. On phones the history becomes a sheet and the right panel a bottom drawer.",
+  "description": "A three-pane agent workspace that folds to fit any width",
+  "lead": "Chat history, the thread and a panel for the latest artifact and tool call. It measures its own width, so a narrow frame moves history into a sheet and a phone moves the panel into a drawer.",
   "tier": "template",
   "category": "Templates",
   "release": "v0.1",
@@ -11,24 +11,47 @@
     "src/components/templates/workspace-history.tsx",
     "src/components/templates/workspace-panel.tsx"
   ],
-  "dependencies": ["lucide-react", "react-resizable-panels"],
+  "dependencies": [
+    "lucide-react",
+    "react-resizable-panels"
+  ],
   "registryDependencies": [
     "@poteto/button",
     "@poteto/chat-starter",
     "@poteto/code-block",
+    "@poteto/composer-panel",
     "@poteto/drawer",
     "@poteto/empty-state",
     "@poteto/resizable",
+    "@poteto/sheet",
     "@poteto/sidebar",
     "@poteto/tabs",
     "@poteto/thread",
+    "@poteto/toast",
     "@poteto/tool-call"
   ],
-  "inspiration": ["boardui (concept): AI Chat", "boardui:application/agent-chat"],
+  "inspiration": [
+    "boardui (concept): AI Chat",
+    "boardui:application/agent-chat"
+  ],
   "demos": [
-    { "id": "agent-workspace-1", "title": "Workspace", "description": "Seven past chats under Today, Yesterday, Previous 7 days and Previous 30 days with a search field; open one or send a prompt and the right panel fills with the code artifact and the tool call behind it." }
+    {
+      "id": "agent-workspace-1",
+      "title": "Workspace",
+      "description": "Send a task or open a past chat, and its code and tool call fill the side panel"
+    }
   ],
   "props": [
-    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model id selected in the composer's model picker on first render." }
+    {
+      "name": "defaultModel",
+      "type": "string",
+      "default": "\"poteto-large\"",
+      "description": "Model selected in the composer on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
   ]
 }

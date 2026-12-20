@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import type { ComposerAttachment } from "@/components/ai/attachments"
 import type { Source } from "@/components/ai/sources"
 
 type Segment = { kind: "md"; text: string } | { kind: "cite"; text: string; source: Source }
@@ -9,23 +10,22 @@ type Script = {
   keywords: RegExp
   title: string
   intro: Segment
-  body: string
-  outro: string
+  /** Alternate wordings; each regenerate streams the next one. */
+  takes: { body: string; outro: string }[]
   artifact: { filename: string; language: string; code: string }
   tool: { name: string; args: Record<string, unknown>; result: unknown }
 }
 
-type UserTurn = { id: string; role: "user"; text: string }
-type AssistantTurn = {
-  id: string
-  role: "assistant"
+type UserTurn = { id: string; role: "user"; text: string; files: ComposerAttachment[] }
+type Version = {
   model: string
-  script: Script
   full: string
   segments: { segment: Segment; start: number; end: number }[]
   shown: number
   status: "streaming" | "done" | "stopped"
 }
+/** One reply with every regenerated version of it; `active` is the one on screen. */
+type AssistantTurn = { id: string; role: "assistant"; script: Script; versions: Version[]; active: number }
 type ChatTurn = UserTurn | AssistantTurn
 
 const SCRIPTS: Script[] = [
@@ -41,9 +41,18 @@ const SCRIPTS: Script[] = [
         description: "Effects let you run some code after rendering so that you can synchronize your component with a system outside of React.",
       },
     },
-    body: "Here is a small, typed version you can drop into any component:",
-    outro:
-      "Use it on the **search term**, not on the fetch itself, so every keystroke still updates the input instantly while the request waits for a pause. A delay of `300` ms feels responsive for search boxes.",
+    takes: [
+      {
+        body: "Here is a small, typed version you can drop into any component:",
+        outro:
+          "Use it on the **search term**, not on the fetch itself, so every keystroke still updates the input instantly while the request waits for a pause. A delay of `300` ms feels responsive for search boxes.",
+      },
+      {
+        body: "The whole hook is one state value and one effect:",
+        outro:
+          "Each new value clears the previous timer, so only the last keystroke survives. Pass the **debounced** value to your query key and leave the input bound to the raw one, and typing never feels laggy.",
+      },
+    ],
     artifact: {
       filename: "use-debounced-value.ts",
       language: "tsx",
@@ -78,9 +87,18 @@ export function useDebouncedValue<T>(value: T, delay = 300) {
         description: "An index can be defined on more than one column of a table. Order matters for which queries it can serve.",
       },
     },
-    body: "Check the plan first, then add an index that mirrors the query:",
-    outro:
-      "Run `EXPLAIN ANALYZE` again afterwards. You want to see an **Index Scan** instead of a Seq Scan followed by a Sort, and the execution time should drop from seconds to a few milliseconds.",
+    takes: [
+      {
+        body: "Check the plan first, then add an index that mirrors the query:",
+        outro:
+          "Run `EXPLAIN ANALYZE` again afterwards. You want to see an **Index Scan** instead of a Seq Scan followed by a Sort, and the execution time should drop from seconds to a few milliseconds.",
+      },
+      {
+        body: "Confirm the scan in the plan, then build the index without locking writes:",
+        outro:
+          "`CONCURRENTLY` keeps the table writable while the index builds. Put the **equality column first** and the sort column second, so one index serves both the filter and the order.",
+      },
+    ],
     artifact: {
       filename: "orders-index.sql",
       language: "sql",
@@ -112,9 +130,18 @@ CREATE INDEX CONCURRENTLY orders_customer_created_idx
         description: "The pandas I/O API is a set of top level reader functions accessed like pandas.read_csv().",
       },
     },
-    body: "This version reads the file, tidies it and writes a clean copy:",
-    outro:
-      "If the file is larger than memory, pass `chunksize=100_000` to `read_csv` and write each cleaned chunk with **mode=\"a\"** instead of loading it all at once.",
+    takes: [
+      {
+        body: "This version reads the file, tidies it and writes a clean copy:",
+        outro:
+          "If the file is larger than memory, pass `chunksize=100_000` to `read_csv` and write each cleaned chunk with **mode=\"a\"** instead of loading it all at once.",
+      },
+      {
+        body: "Five lines cover headers, duplicates, empty totals and rounding:",
+        outro:
+          "Keep the original file untouched and write to a **new name**, so you can diff the two and see exactly which rows were dropped.",
+      },
+    ],
     artifact: {
       filename: "clean_orders.py",
       language: "python",
@@ -144,9 +171,18 @@ df.to_csv("orders_clean.csv", index=False)`,
         description: "The Streams API allows JavaScript to programmatically access streams of data received over the network and process them as desired.",
       },
     },
-    body: "The client side of that loop is short:",
-    outro:
-      "This demo runs a **scripted responder** locally, so nothing leaves your browser. Swap it for a real endpoint and the same loop feeds `MarkdownText` token by token.",
+    takes: [
+      {
+        body: "The client side of that loop is short:",
+        outro:
+          "This demo runs a **scripted responder** locally, so nothing leaves your browser. Swap it for a real endpoint and the same loop feeds `MarkdownText` token by token.",
+      },
+      {
+        body: "Read the body as text chunks and render as they land:",
+        outro:
+          "Each chunk appends to the same string, so the UI simply re-renders a longer reply. Call `reader.cancel()` when the user presses **Stop** and the server sees the connection close.",
+      },
+    ],
     artifact: {
       filename: "read-stream.ts",
       language: "ts",
@@ -176,14 +212,18 @@ const SUGGESTIONS = [
   "How does token streaming work?",
 ]
 
-function pickScript(prompt: string) {
-  return SCRIPTS.find((script) => script.keywords.test(prompt)) ?? SCRIPTS[SCRIPTS.length - 1]
+/** Matches the prompt first and attached file names second, so "clean this CSV" beats a file called query-plan.png. */
+function pickScript(prompt: string, fileNames: string[] = []) {
+  const topical = SCRIPTS.slice(0, -1)
+  const match = (text: string) => topical.find((script) => script.keywords.test(text))
+  return match(prompt) ?? match(fileNames.join(" ")) ?? SCRIPTS[SCRIPTS.length - 1]
 }
 
-function layout(script: Script) {
+function layout(script: Script, take: number) {
+  const { body, outro } = script.takes[take % script.takes.length]
   const parts: Segment[] = [
     script.intro,
-    { kind: "md", text: `${script.body}\n\n\`\`\`${script.artifact.language}\n${script.artifact.code}\n\`\`\`\n\n${script.outro}` },
+    { kind: "md", text: `${body}\n\n\`\`\`${script.artifact.language}\n${script.artifact.code}\n\`\`\`\n\n${outro}` },
   ]
   let cursor = 0
   const segments = parts.map((segment) => {
@@ -202,18 +242,25 @@ function advance(full: string, from: number, words: number) {
 let seq = 0
 const nextId = (prefix: string) => `${prefix}${++seq}`
 
-function assistantTurn(script: Script, model: string, done: boolean): AssistantTurn {
-  const { full, segments } = layout(script)
-  return {
-    id: nextId("a"),
-    role: "assistant",
-    model,
-    script,
-    full,
-    segments,
-    shown: done ? full.length : 0,
-    status: done ? "done" : "streaming",
-  }
+function version(script: Script, take: number, model: string, status: Version["status"]): Version {
+  const { full, segments } = layout(script, take)
+  return { model, full, segments, shown: status === "done" ? full.length : 0, status }
+}
+
+function assistantTurn(script: Script, model: string, status: Version["status"]): AssistantTurn {
+  return { id: nextId("a"), role: "assistant", script, versions: [version(script, 0, model, status)], active: 0 }
+}
+
+const current = (turn: AssistantTurn) => turn.versions[turn.active]
+
+const scriptFor = (turn?: UserTurn) => pickScript(turn?.text ?? "", turn?.files.map((file) => file.name))
+
+function mapAssistant(turns: ChatTurn[], fn: (turn: AssistantTurn) => AssistantTurn) {
+  return turns.map((turn) => (turn.role === "assistant" ? fn(turn) : turn))
+}
+
+function mapVersions(turn: AssistantTurn, fn: (version: Version, index: number) => Version): AssistantTurn {
+  return { ...turn, versions: turn.versions.map(fn) }
 }
 
 const THINK_MS = 1100
@@ -224,90 +271,113 @@ function useScriptedChat({ model }: { model: string }) {
   const [thinking, setThinking] = React.useState(false)
   const pending = React.useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const activeId = turns.find((turn) => turn.role === "assistant" && turn.status === "streaming")?.id
+  const streaming = turns.some((turn) => turn.role === "assistant" && turn.versions.some((v) => v.status === "streaming"))
+  const busy = thinking || streaming
 
   React.useEffect(() => {
-    if (!activeId) return
+    if (!streaming) return
     const timer = setInterval(() => {
       setTurns((prev) =>
-        prev.map((turn) => {
-          if (turn.id !== activeId || turn.role !== "assistant") return turn
-          const shown = advance(turn.full, turn.shown, 3)
-          return shown >= turn.full.length ? { ...turn, shown, status: "done" } : { ...turn, shown }
-        })
+        mapAssistant(prev, (turn) =>
+          mapVersions(turn, (v) => {
+            if (v.status !== "streaming") return v
+            const shown = advance(v.full, v.shown, 3)
+            return shown >= v.full.length ? { ...v, shown, status: "done" } : { ...v, shown }
+          })
+        )
       )
     }, TICK_MS)
     return () => clearInterval(timer)
-  }, [activeId])
+  }, [streaming])
 
   React.useEffect(() => () => clearTimeout(pending.current), [])
 
-  const respond = (prompt: string) => {
+  const lastUser = () => [...turns].reverse().find((turn): turn is UserTurn => turn.role === "user")
+
+  const send = (text: string, files: ComposerAttachment[] = []) => {
+    const prompt = text.trim()
+    if (!prompt || busy) return
+    const user: UserTurn = { id: nextId("u"), role: "user", text: prompt, files }
+    setTurns((prev) => [...prev, user])
     setThinking(true)
     clearTimeout(pending.current)
     pending.current = setTimeout(() => {
       setThinking(false)
-      setTurns((prev) => [...prev, assistantTurn(pickScript(prompt), model, false)])
+      setTurns((prev) => [...prev, assistantTurn(scriptFor(user), model, "streaming")])
     }, THINK_MS)
-  }
-
-  const send = (text: string) => {
-    const prompt = text.trim()
-    if (!prompt || thinking || activeId) return
-    setTurns((prev) => [...prev, { id: nextId("u"), role: "user", text: prompt }])
-    respond(prompt)
   }
 
   const stop = () => {
     if (thinking) {
       clearTimeout(pending.current)
       setThinking(false)
-      const prompt = [...turns].reverse().find((turn) => turn.role === "user")
-      const script = pickScript(prompt?.role === "user" ? prompt.text : "")
-      setTurns((prev) => [...prev, { ...assistantTurn(script, model, false), status: "stopped" }])
+      setTurns((prev) => [...prev, assistantTurn(scriptFor(lastUser()), model, "stopped")])
       return
     }
-    setTurns((prev) => prev.map((turn) => (turn.id === activeId && turn.role === "assistant" ? { ...turn, status: "stopped" } : turn)))
+    setTurns((prev) => mapAssistant(prev, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v))))
   }
 
   const resume = (id: string) =>
-    setTurns((prev) => prev.map((turn) => (turn.id === id && turn.role === "assistant" ? { ...turn, status: "streaming" } : turn)))
-
-  const regenerate = (id: string) =>
-    !thinking &&
-    !activeId &&
+    !busy &&
     setTurns((prev) =>
-      prev.map((turn) => (turn.id === id && turn.role === "assistant" ? { ...turn, model, shown: 0, status: "streaming" } : turn))
+      mapAssistant(prev, (turn) =>
+        turn.id === id ? mapVersions(turn, (v, i) => (i === turn.active && v.status === "stopped" ? { ...v, status: "streaming" } : v)) : turn
+      )
     )
+
+  /** Streams a new version of the reply and keeps the old ones a step away in the branch switcher. */
+  const regenerate = (id: string) =>
+    !busy &&
+    setTurns((prev) =>
+      mapAssistant(prev, (turn) =>
+        turn.id === id
+          ? { ...turn, versions: [...turn.versions, version(turn.script, turn.versions.length, model, "streaming")], active: turn.versions.length }
+          : turn
+      )
+    )
+
+  const selectVersion = (id: string, index: number) =>
+    setTurns((prev) => mapAssistant(prev, (turn) => (turn.id === id ? { ...turn, active: index } : turn)))
 
   const load = (prompt: string) => {
     clearTimeout(pending.current)
     setThinking(false)
-    setTurns([{ id: nextId("u"), role: "user", text: prompt }, assistantTurn(pickScript(prompt), model, true)])
+    setTurns([{ id: nextId("u"), role: "user", text: prompt, files: [] }, assistantTurn(pickScript(prompt), model, "done")])
   }
 
+  /** Clears the thread and returns what was there, so the caller can offer Undo. */
   const reset = () => {
     clearTimeout(pending.current)
     setThinking(false)
+    const previous = mapAssistant(turns, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v)))
     setTurns([])
+    return previous
   }
 
-  const chars = turns.reduce((sum, turn) => sum + (turn.role === "user" ? turn.text.length : turn.shown), 0)
+  const restore = (previous: ChatTurn[]) => {
+    clearTimeout(pending.current)
+    setThinking(false)
+    setTurns(previous)
+  }
+
+  const chars = turns.reduce((sum, turn) => sum + (turn.role === "user" ? turn.text.length : current(turn).shown), 0)
 
   return {
     turns,
     thinking,
-    busy: thinking || !!activeId,
+    busy,
     // ponytail: rough token estimate scaled so the ring visibly moves in a short demo; use the API's usage field in a real app
     usedK: Math.round((2.4 + chars / 40) * 10) / 10,
     send,
     stop,
     resume,
     regenerate,
+    selectVersion,
     load,
     reset,
+    restore,
   }
 }
 
-export { useScriptedChat, pickScript, SUGGESTIONS }
-export type { ChatTurn, AssistantTurn, Script, Segment }
+export { useScriptedChat, pickScript, current, SUGGESTIONS }
+export type { ChatTurn, UserTurn, AssistantTurn, Version, Script, Segment }

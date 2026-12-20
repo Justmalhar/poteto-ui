@@ -1,8 +1,8 @@
 {
   "name": "chat-starter",
   "title": "Chat Starter",
-  "description": "A complete chat screen: empty state, streaming replies, stop, model picker and context ring.",
-  "lead": "A single chat page assembled only from Poteto Base and AI elements. It opens on an empty state, thinks, streams a markdown reply with code and a citation, and lets you stop, continue, copy or regenerate. Replies come from a small local scripted responder, so it runs with no network and no API key until you swap in your own endpoint.",
+  "description": "A finished chat page with streaming, files, branches and undo",
+  "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the plus button, regenerate keeps every version, and it all runs from a local script with no API key.",
   "tier": "template",
   "category": "Templates",
   "release": "v0.1",
@@ -12,12 +12,16 @@
     "src/components/templates/chat-turns.tsx",
     "src/components/templates/use-scripted-chat.tsx"
   ],
-  "dependencies": ["lucide-react"],
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@poteto/agent-thinking",
+    "@poteto/attachments",
+    "@poteto/branch-switcher",
     "@poteto/button",
     "@poteto/composer",
-    "@poteto/context-meter",
+    "@poteto/composer-panel",
     "@poteto/empty-state",
     "@poteto/inline-citation",
     "@poteto/markdown-text",
@@ -28,17 +32,53 @@
     "@poteto/stopped-run",
     "@poteto/streaming-text",
     "@poteto/suggestions",
-    "@poteto/thread"
+    "@poteto/thread",
+    "@poteto/toast"
   ],
-  "inspiration": ["boardui:application/agent-chat"],
+  "inspiration": [
+    "boardui:application/agent-chat"
+  ],
   "demos": [
-    { "id": "chat-starter-1", "title": "Chat screen", "description": "An empty state with four suggestion chips; pick one or press Enter to see Thinking, then a streamed reply with a code block, a citation pill and message actions. The send button turns into stop while it streams." },
-    { "id": "chat-starter-2", "title": "Phone width", "description": "The same screen at 375px with a debugging greeting, three chips and Poteto Fast selected; stopping mid reply leaves a Stopped by you marker with a Continue pill." }
+    {
+      "id": "chat-starter-1",
+      "title": "Chat screen",
+      "description": "Send a prompt or drop a file, then regenerate and step between the versions"
+    },
+    {
+      "id": "chat-starter-2",
+      "title": "Phone width",
+      "description": "The same screen in a phone column, with its own greeting, chips and the fast model"
+    }
   ],
   "props": [
-    { "name": "greeting", "type": "ReactNode", "default": "\"What are we building today?\"", "description": "Display line on the empty state." },
-    { "name": "description", "type": "ReactNode", "description": "One muted line under the greeting." },
-    { "name": "suggestions", "type": "Suggestion[]", "description": "Chips under the composer on the empty state. Picking one sends it." },
-    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model id selected in the composer's model picker on first render." }
+    {
+      "name": "greeting",
+      "type": "ReactNode",
+      "default": "\"What are we building today?\"",
+      "description": "Large line on the empty state."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": "\"Ask about code, data or docs. Replies come from a local script, so nothing leaves the page.\"",
+      "description": "Muted line under the greeting."
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "default": "SUGGESTIONS",
+      "description": "Chips under the composer on the empty state. Picking one sends it."
+    },
+    {
+      "name": "defaultModel",
+      "type": "string",
+      "default": "\"poteto-large\"",
+      "description": "Model selected in the composer on first render."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"div\">",
+      "description": "Spread onto the root element, which fills its parent's height."
+    }
   ]
 }

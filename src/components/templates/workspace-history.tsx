@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { MessageSquareIcon, SearchIcon, SquarePenIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
   Sidebar,
@@ -13,7 +14,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui/sidebar"
 
 type HistoryItem = { id: string; title: string; prompt: string; group: string }
@@ -34,24 +34,18 @@ type WorkspaceHistoryProps = {
   activeId?: string
   onSelect: (item: HistoryItem) => void
   onNewChat: () => void
-  mobile: boolean
+  className?: string
 }
 
-function WorkspaceHistory({ activeId, onSelect, onNewChat, mobile }: WorkspaceHistoryProps) {
+function WorkspaceHistory({ activeId, onSelect, onNewChat, className }: WorkspaceHistoryProps) {
   const [query, setQuery] = React.useState("")
-  const { setOpenMobile } = useSidebar()
   const needle = query.trim().toLowerCase()
   const items = needle ? HISTORY.filter((item) => item.title.toLowerCase().includes(needle)) : HISTORY
 
-  const pick = (action: () => void) => {
-    action()
-    setOpenMobile(false)
-  }
-
   return (
-    <Sidebar collapsible={mobile ? "offcanvas" : "none"} className={mobile ? undefined : "w-full bg-stage"}>
+    <Sidebar collapsible="none" className={cn("w-full bg-stage", className)}>
       <SidebarHeader className="gap-2 p-3">
-        <Button variant="secondary" className="justify-start bg-card shadow-ring hover:bg-wash-faint" onClick={() => pick(onNewChat)}>
+        <Button variant="secondary" className="justify-start bg-card shadow-ring hover:bg-wash-faint" onClick={onNewChat}>
           <SquarePenIcon aria-hidden data-icon="inline-start" />
           New chat
         </Button>
@@ -78,7 +72,7 @@ function WorkspaceHistory({ activeId, onSelect, onNewChat, mobile }: WorkspaceHi
               <SidebarMenu>
                 {groupItems.map((item) => (
                   <SidebarMenuItem key={item.id}>
-                    <SidebarMenuButton isActive={item.id === activeId} onClick={() => pick(() => onSelect(item))}>
+                    <SidebarMenuButton isActive={item.id === activeId} onClick={() => onSelect(item)}>
                       <MessageSquareIcon aria-hidden />
                       <span>{item.title}</span>
                     </SidebarMenuButton>

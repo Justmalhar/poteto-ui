@@ -1,36 +1,80 @@
 "use client"
 
 import * as React from "react"
-import { PanelRightIcon } from "lucide-react"
+import { FolderIcon, GitBranchIcon, PanelLeftIcon, PanelRightIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
-import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { SidebarProvider } from "@/components/ui/sidebar"
+import { Toaster, createToastManager } from "@/components/ui/toast"
+import type { ComposerAttachment } from "@/components/ai/attachments"
+import { ComposerPanelChip, ComposerPanelMode } from "@/components/ai/composer-panel"
 import { EmptyState } from "@/components/ai/empty-state"
 import { Thread } from "@/components/ai/thread"
-import { ChatComposer, MODELS, modelName } from "@/components/templates/chat-composer"
+import { ChatComposer, MODELS, modelName, useComposerFiles } from "@/components/templates/chat-composer"
 import { ChatTurns } from "@/components/templates/chat-turns"
 import { SUGGESTIONS, useScriptedChat, type AssistantTurn } from "@/components/templates/use-scripted-chat"
-import { WorkspaceHistory } from "@/components/templates/workspace-history"
+import { WorkspaceHistory, type HistoryItem } from "@/components/templates/workspace-history"
 import { WorkspacePanel } from "@/components/templates/workspace-panel"
+
+/**
+ * Layout follows the workspace's own width, not the viewport, so it holds up inside a docs frame or a split view.
+ * full: three panes. split: history moves to a sheet. compact: the panel moves to a bottom drawer too.
+ */
+type Layout = "compact" | "split" | "full"
+const layoutFor = (width: number): Layout => (width < 640 ? "compact" : width < 1040 ? "split" : "full")
+
+const PROJECTS = [
+  { value: "storefront", label: "storefront" },
+  { value: "analytics", label: "analytics" },
+]
+
+const BRANCHES = [
+  { value: "main", label: "main" },
+  { value: "search-debounce", label: "search-debounce" },
+  { value: "orders-index", label: "orders-index" },
+]
+
+function useLayout(ref: React.RefObject<HTMLElement | null>) {
+  const [layout, setLayout] = React.useState<Layout>("full")
+  React.useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => setLayout(layoutFor(el.getBoundingClientRect().width))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+  return layout
+}
 
 type AgentWorkspaceProps = React.ComponentProps<"div"> & {
   defaultModel?: string
 }
 
-function Workspace({ defaultModel = MODELS[0].id }: { defaultModel?: string }) {
-  const { isMobile } = useSidebar()
+function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: AgentWorkspaceProps) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const layout = useLayout(rootRef)
+  const compact = layout === "compact"
+  const [toasts] = React.useState(createToastManager)
   const [model, setModel] = React.useState(defaultModel)
+  const [project, setProject] = React.useState(PROJECTS[0].value)
+  const [branch, setBranch] = React.useState(BRANCHES[0].value)
+  const [mode, setMode] = React.useState("agent")
   const [activeId, setActiveId] = React.useState<string>()
+  const [historyOpen, setHistoryOpen] = React.useState(false)
   const [panelOpen, setPanelOpen] = React.useState(false)
   const chat = useScriptedChat({ model: modelName(model) })
+  const files = useComposerFiles((title, description) => toasts.add({ title, description, type: "error" }))
   const empty = chat.turns.length === 0 && !chat.thinking
   const latest = [...chat.turns].reverse().find((turn): turn is AssistantTurn => turn.role === "assistant")
 
-  const send = (text: string) => {
+  const send = (text: string, sent: ComposerAttachment[] = files.take()) => {
     if (empty) setActiveId(undefined)
-    chat.send(text)
+    chat.send(text, sent)
   }
 
   const composer = (
@@ -39,37 +83,66 @@ function Workspace({ defaultModel = MODELS[0].id }: { defaultModel?: string }) {
       onModelChange={setModel}
       usedK={chat.usedK}
       busy={chat.busy}
+      files={files}
       onSubmit={send}
       onStop={chat.stop}
       placeholder={empty ? "Ask the agent" : "Ask a follow-up"}
+      panel={
+        <>
+          <ComposerPanelChip
+            icon={<FolderIcon />}
+            options={PROJECTS}
+            value={project}
+            onValueChange={setProject}
+            menuLabel="Project"
+            aria-label={`Project, ${project}`}
+            className="@max-sm/panel:[&_[data-slot=composer-panel-chip-label]]:sr-only"
+          />
+          <ComposerPanelChip
+            icon={<GitBranchIcon />}
+            options={BRANCHES}
+            value={branch}
+            onValueChange={setBranch}
+            menuLabel="Branch"
+            aria-label={`Branch, ${branch}`}
+          />
+        </>
+      }
+      panelEnd={<ComposerPanelMode value={mode} onValueChange={setMode} />}
     />
   )
 
   const history = (
     <WorkspaceHistory
-      mobile={isMobile}
       activeId={activeId}
+      className={layout === "full" ? undefined : "bg-transparent"}
       onNewChat={() => {
         setActiveId(undefined)
         chat.reset()
+        setHistoryOpen(false)
       }}
-      onSelect={(item) => {
+      onSelect={(item: HistoryItem) => {
         setActiveId(item.id)
         chat.load(item.prompt)
+        setHistoryOpen(false)
       }}
     />
   )
 
   const main = (
-    <div className="flex h-full min-h-0 min-w-0 flex-col bg-background">
-      <header className="flex h-12 shrink-0 items-center gap-1 px-2 md:px-4">
-        {isMobile && <SidebarTrigger aria-label="Chat history" />}
-        <span className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col bg-background">
+      <header className="flex h-12 shrink-0 items-center gap-1 px-2">
+        {layout !== "full" && (
+          <Button variant="ghost" size="icon" aria-label="Chat history" onClick={() => setHistoryOpen(true)} className="text-ink-3 hover:text-foreground">
+            <PanelLeftIcon aria-hidden />
+          </Button>
+        )}
+        <span className="min-w-0 flex-1 truncate px-2 text-label font-medium text-foreground">
           {latest?.script.title ?? "New chat"}
         </span>
-        {isMobile && (
-          <Button variant="ghost" size="icon" aria-label="Open artifact and tool output" onClick={() => setPanelOpen(true)}>
-            <PanelRightIcon aria-hidden className="text-ink-3" />
+        {compact && (
+          <Button variant="ghost" size="icon" aria-label="Artifact and tool output" onClick={() => setPanelOpen(true)} className="text-ink-3 hover:text-foreground">
+            <PanelRightIcon aria-hidden />
           </Button>
         )}
       </header>
@@ -77,7 +150,7 @@ function Workspace({ defaultModel = MODELS[0].id }: { defaultModel?: string }) {
         <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
           <EmptyState
             greeting="Hand it a task."
-            description="The agent answers in the thread and puts files and tool output in the panel."
+            description="Replies land in the thread. Files and tool output collect in the panel."
             suggestions={SUGGESTIONS.slice(0, 3)}
             onSubmit={send}
             composer={composer}
@@ -85,60 +158,86 @@ function Workspace({ defaultModel = MODELS[0].id }: { defaultModel?: string }) {
         </div>
       ) : (
         <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1">
-          <ChatTurns turns={chat.turns} thinking={chat.thinking} onResume={chat.resume} onRegenerate={chat.regenerate} />
+          <ChatTurns
+            turns={chat.turns}
+            thinking={chat.thinking}
+            onResume={chat.resume}
+            onRegenerate={chat.regenerate}
+            onSelectVersion={chat.selectVersion}
+          />
         </Thread>
       )}
     </div>
   )
 
-  if (isMobile) {
-    return (
-      <>
-        {history}
-        <div className="min-w-0 flex-1">{main}</div>
-        <Drawer open={panelOpen} onOpenChange={setPanelOpen}>
-          <DrawerContent>
-            <DrawerHeader className="sr-only">
-              <DrawerTitle>Artifact and tool output</DrawerTitle>
-              <DrawerDescription>Files and tool calls from the latest reply.</DrawerDescription>
-            </DrawerHeader>
-            <div className="h-[60svh] pb-[env(safe-area-inset-bottom)]">
-              <WorkspacePanel turn={latest} />
-            </div>
-          </DrawerContent>
-        </Drawer>
-      </>
-    )
-  }
-
-  return (
-    <ResizablePanelGroup orientation="horizontal">
-      <ResizablePanel defaultSize="24%" minSize="18%" maxSize="34%">
-        {history}
-      </ResizablePanel>
-      <ResizableHandle />
-      <ResizablePanel defaultSize="46%" minSize="32%">
-        {main}
-      </ResizablePanel>
-      <ResizableHandle withHandle />
-      <ResizablePanel defaultSize="30%" minSize="22%">
-        <div className="h-full bg-surface">
-          <WorkspacePanel turn={latest} />
-        </div>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+  const panel = (
+    <div className="h-full bg-surface">
+      <WorkspacePanel turn={latest} />
+    </div>
   )
-}
 
-function AgentWorkspace({ defaultModel, className, ...props }: AgentWorkspaceProps) {
   return (
-    <SidebarProvider
-      data-slot="agent-workspace"
-      className={cn("h-full min-h-0 w-full overflow-hidden bg-background", className)}
-      {...props}
-    >
-      <Workspace defaultModel={defaultModel} />
-    </SidebarProvider>
+    <Toaster toastManager={toasts}>
+      <SidebarProvider
+        ref={rootRef}
+        data-slot="agent-workspace"
+        data-layout={layout}
+        className={cn("h-full min-h-0 w-full overflow-hidden bg-background", className)}
+        {...props}
+      >
+        {layout === "full" ? (
+          <ResizablePanelGroup key="full" orientation="horizontal">
+            <ResizablePanel defaultSize="24%" minSize="18%" maxSize="34%">
+              {history}
+            </ResizablePanel>
+            <ResizableHandle />
+            <ResizablePanel defaultSize="46%" minSize="32%">
+              {main}
+            </ResizablePanel>
+            <ResizableHandle withHandle />
+            <ResizablePanel defaultSize="30%" minSize="22%">
+              {panel}
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        ) : layout === "split" ? (
+          <ResizablePanelGroup key="split" orientation="horizontal">
+            <ResizablePanel defaultSize="60%" minSize="45%">
+              {main}
+            </ResizablePanel>
+            <ResizableHandle withHandle />
+            <ResizablePanel defaultSize="40%" minSize="30%">
+              {panel}
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        ) : (
+          main
+        )}
+        {layout !== "full" && (
+          <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+            <SheetContent side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-sidebar p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
+              <SheetHeader className="sr-only">
+                <SheetTitle>Chat history</SheetTitle>
+                <SheetDescription>Search past chats or start a new one.</SheetDescription>
+              </SheetHeader>
+              {history}
+            </SheetContent>
+          </Sheet>
+        )}
+        {compact && (
+          <Drawer open={panelOpen} onOpenChange={setPanelOpen}>
+            <DrawerContent>
+              <DrawerHeader className="sr-only">
+                <DrawerTitle>Artifact and tool output</DrawerTitle>
+                <DrawerDescription>Files and tool calls from the latest reply.</DrawerDescription>
+              </DrawerHeader>
+              <div className="h-[60svh] pb-[env(safe-area-inset-bottom)]">
+                <WorkspacePanel turn={latest} />
+              </div>
+            </DrawerContent>
+          </Drawer>
+        )}
+      </SidebarProvider>
+    </Toaster>
   )
 }
 
