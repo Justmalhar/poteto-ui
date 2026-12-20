@@ -1,0 +1,49 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "A 270 degree ink arc turning on a track ring.",
+  "lead": "An indeterminate wait. A 270 degree ink arc turns on an 8% track ring, and takes the current text color so it works on ink and wash. Under reduced motion it turns at half speed instead of stopping, so the wait still reads.",
+  "tier": "base",
+  "category": "Feedback",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/spinner.tsx"
+  ],
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "shadcn spinner"
+  ],
+  "demos": [
+    {
+      "id": "spinner-1",
+      "title": "Default",
+      "description": "A single 16px spinner: an ink arc turning on a faint track ring."
+    },
+    {
+      "id": "spinner-2",
+      "title": "Sizes",
+      "description": "Spinners at 12, 16, 20 and 24px, left to right."
+    },
+    {
+      "id": "spinner-3",
+      "title": "Colors",
+      "description": "An ink-3 spinner for quiet waits, a destructive red one, and a white spinner inside an ink pill."
+    },
+    {
+      "id": "spinner-4",
+      "title": "Tool status",
+      "description": "A tool call row in a thread: a spinner beside shimmering Searching the web text and a quiet query caption."
+    }
+  ],
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "\"size-4\"",
+      "description": "Size with size-*, color the arc with text-*."
+    }
+  ]
+}

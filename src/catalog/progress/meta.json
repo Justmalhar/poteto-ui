@@ -1,0 +1,55 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "A 4px track with an ink fill, optional label and tabular value.",
+  "lead": "Shows how far along a known task is. The track is 4px of 8% grey and the ink fill eases to each new value over 420ms. Pass a null value for an indeterminate pulse.",
+  "tier": "base",
+  "category": "Feedback",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/progress.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "boardui:base/progress",
+    "bencho:context-meter"
+  ],
+  "demos": [
+    {
+      "id": "progress-1",
+      "title": "Default",
+      "description": "A labeled progress bar reading Indexing files with 64% right aligned above a 4px track."
+    },
+    {
+      "id": "progress-2",
+      "title": "States",
+      "description": "Four tracks stacked: empty at 0, partway at 38, complete at 100, and indeterminate with a pulsing fill."
+    },
+    {
+      "id": "progress-3",
+      "title": "Live",
+      "description": "A Start button that runs a simulated five second download, the fill easing forward in steps until it reads 100%."
+    },
+    {
+      "id": "progress-4",
+      "title": "Attachment upload",
+      "description": "A PDF attachment chip in a composer with a thin progress track under its name and a cancel button."
+    }
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "0 to 100 by default. Null shows the indeterminate pulse."
+    },
+    {
+      "name": "ProgressLabel / ProgressValue",
+      "type": "component",
+      "description": "Children placed above the track: a 13px label and a right aligned tabular value."
+    }
+  ]
+}

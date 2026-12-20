@@ -1,0 +1,50 @@
+{
+  "name": "separator",
+  "title": "Separator",
+  "description": "A 1px hairline in the border color, horizontal or vertical.",
+  "lead": "A 1px hairline that divides content when space alone is not enough. It uses the same border token as the ring tier, so it reads the same in light and dark.",
+  "tier": "base",
+  "category": "Layout",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/separator.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "boardui:base/divider"
+  ],
+  "demos": [
+    {
+      "id": "separator-1",
+      "title": "Horizontal",
+      "description": "A settings block with a title and description above a hairline, and two rows of text below it."
+    },
+    {
+      "id": "separator-2",
+      "title": "Vertical",
+      "description": "Inline metadata under a reply split by full height vertical hairlines: model, duration and token count."
+    },
+    {
+      "id": "separator-3",
+      "title": "Menu groups",
+      "description": "A small action list on a card with a hairline between the edit group and the destructive Delete chat row."
+    },
+    {
+      "id": "separator-4",
+      "title": "Thread divider",
+      "description": "A labeled divider between turns: hairlines on both sides of a Today caption, then the newest message."
+    }
+  ],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "A full width rule, or a full height rule that stretches with its row."
+    }
+  ]
+}

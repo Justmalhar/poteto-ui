@@ -1,0 +1,53 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Track grey placeholders with a slow 4% ink sheen while content loads.",
+  "lead": "Holds the shape of content that has not arrived. It is the 8% track grey with a slow sheen of 4% ink passing across, and it goes still for people who reduce motion.",
+  "tier": "base",
+  "category": "Feedback",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/skeleton.tsx"
+  ],
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "shadcn skeleton"
+  ],
+  "demos": [
+    {
+      "id": "skeleton-1",
+      "title": "Default",
+      "description": "Three text lines of decreasing width, 12px tall with a sheen sweeping across them."
+    },
+    {
+      "id": "skeleton-2",
+      "title": "Shapes",
+      "description": "A circle, a pill, a square tile and a card block, the four shapes skeletons take most often."
+    },
+    {
+      "id": "skeleton-3",
+      "title": "Assistant reply",
+      "description": "The placeholder for an assistant turn: a 24px avatar circle, a model name bar and four prose lines."
+    },
+    {
+      "id": "skeleton-4",
+      "title": "Chat list",
+      "description": "A sidebar loading five chat rows of varied width under a real New chat heading."
+    },
+    {
+      "id": "skeleton-5",
+      "title": "Card",
+      "description": "A source card loading: a 16 by 9 thumbnail block, a title bar and a domain line inside a ringed card."
+    }
+  ],
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Set the size and radius to match the content it stands in for."
+    }
+  ]
+}

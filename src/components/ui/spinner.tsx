@@ -1,9 +1,22 @@
 import { cn } from "@/lib/utils"
-import { Loader2Icon } from "lucide-react"
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
-    <Loader2Icon data-slot="spinner" role="status" aria-label="Loading" className={cn("size-4 animate-spin", className)} {...props} />
+    <svg
+      data-slot="spinner"
+      role="status"
+      aria-label="Loading"
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      className={cn("size-4 shrink-0 animate-spin text-foreground motion-reduce:animate-[spin_1.6s_linear_infinite]", className)}
+      {...props}
+    >
+      <circle cx="12" cy="12" r="9" className="stroke-track" />
+      {/* 270 degrees of a 2πr = 56.55 circumference */}
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeDasharray="42.41 56.55" />
+    </svg>
   )
 }
 

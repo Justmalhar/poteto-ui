@@ -1,0 +1,75 @@
+{
+  "name": "item",
+  "title": "Item",
+  "description": "A row with media, title, description and actions, for lists of chats, files and settings.",
+  "lead": "A flexible row for lists. Media sits on the left, actions on the right, and the title truncates to one line. Render it as a link or button and it gains a wash hover and a gentle press.",
+  "tier": "base",
+  "category": "Layout",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/item.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@poteto/separator"
+  ],
+  "inspiration": [
+    "bencho slabs"
+  ],
+  "demos": [
+    {
+      "id": "item-1",
+      "title": "Default",
+      "description": "A ringed item with a file icon, a title, a one line description and a Review button on the right."
+    },
+    {
+      "id": "item-2",
+      "title": "Variants",
+      "description": "The same memory row three ways: transparent, ringed outline and wash."
+    },
+    {
+      "id": "item-3",
+      "title": "Sizes",
+      "description": "Default, small and extra small items stacked, with padding stepping down from 16 to 12 to 8px."
+    },
+    {
+      "id": "item-4",
+      "title": "Chat history",
+      "description": "A sidebar list of past chats rendered as links, each with a timestamp, and the active one sitting on wash."
+    },
+    {
+      "id": "item-5",
+      "title": "Attachments",
+      "description": "Two uploaded files listed under a composer, separated by a hairline, each with a remove button."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"outline\" | \"muted\"",
+      "default": "\"default\"",
+      "description": "Transparent, a ringed card slab, or a 6% wash."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"xs\"",
+      "default": "\"default\"",
+      "description": "16px, 12px or 8px padding. xs drops to a 10px radius for menus."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement",
+      "description": "Render as a link or button to get hover and press feedback."
+    },
+    {
+      "name": "ItemMedia variant",
+      "type": "\"default\" | \"icon\" | \"image\"",
+      "default": "\"default\"",
+      "description": "Icon wraps a lucide icon in a 32px wash circle; image crops to a 40px tile."
+    }
+  ]
+}

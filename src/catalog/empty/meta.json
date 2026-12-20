@@ -1,0 +1,50 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "description": "A centered empty state with an icon circle, a title, a line of help and an action.",
+  "lead": "What a surface shows before it has content. An icon on a wash circle, a 16px title and one line that says what to do next, with the action right below.",
+  "tier": "base",
+  "category": "Feedback",
+  "release": "v0.1",
+  "files": [
+    "src/components/ui/empty.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "inspiration": [
+    "bencho slabs"
+  ],
+  "demos": [
+    {
+      "id": "empty-1",
+      "title": "Default",
+      "description": "No conversations yet: a chat icon in a wash circle, a title, one line of help and an ink New chat button."
+    },
+    {
+      "id": "empty-2",
+      "title": "On a card",
+      "description": "An empty project files card on the grey stage with Upload and Connect Drive buttons."
+    },
+    {
+      "id": "empty-3",
+      "title": "No results",
+      "description": "A search that matched nothing, showing the query in the description and a link style Clear search action."
+    },
+    {
+      "id": "empty-4",
+      "title": "New chat greeting",
+      "description": "The first screen of a new chat: a display greeting and four wash suggestion chips, plain media with no icon circle."
+    }
+  ],
+  "props": [
+    {
+      "name": "EmptyMedia variant",
+      "type": "\"default\" | \"icon\"",
+      "default": "\"default\"",
+      "description": "Icon puts a 20px lucide icon in a 40px wash circle."
+    }
+  ]
+}
