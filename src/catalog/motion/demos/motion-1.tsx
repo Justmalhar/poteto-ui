@@ -19,14 +19,14 @@ export default function MotionEasing() {
 
   return (
     <Card className="w-full max-w-2xl">
-      <CardContent className="flex flex-col gap-4">
+      <CardContent className="@container flex flex-col gap-4">
         {curves.map((curve) => (
-          <div key={curve.name} className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-            <div className="flex shrink-0 items-baseline gap-2 sm:w-48">
+          <div key={curve.name} className="flex flex-col gap-2 @md:flex-row @md:items-center @md:gap-4">
+            <div className="flex shrink-0 items-baseline gap-2 whitespace-nowrap @md:w-52">
               <span className="font-mono text-caption">{curve.name}</span>
               <span className="text-caption text-muted-foreground">{curve.use}</span>
             </div>
-            <div className="relative h-3 flex-1 rounded-full bg-track">
+            <div className="relative h-3 w-full rounded-full bg-track @md:w-auto @md:flex-1">
               <span
                 className="absolute top-0 size-3 rounded-full bg-foreground motion-reduce:transition-none!"
                 style={{

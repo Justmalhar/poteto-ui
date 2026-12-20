@@ -10,12 +10,12 @@ const radii = [
 
 export default function ElevationRadius() {
   return (
-    <div className="grid w-full max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+    <div className="grid w-full max-w-3xl grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-x-3 gap-y-5">
       {radii.map((radius) => (
         <div key={radius.token} className="flex flex-col gap-2">
           <div className={`aspect-square w-full bg-card ${radius.className}`} />
           <div className="flex flex-col">
-            <span className="font-mono text-caption">{radius.token}</span>
+            <span className="font-mono text-caption whitespace-nowrap">{radius.token}</span>
             <span className="text-caption text-muted-foreground">
               {radius.value}, {radius.use}
             </span>

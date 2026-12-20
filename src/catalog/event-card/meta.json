@@ -1,8 +1,8 @@
 {
   "name": "event-card",
   "title": "Event Card",
-  "description": "An event with a date block, time range and attendee stack, plus an editable create variant.",
-  "lead": "EventCard shows a calendar event from a tool: a date block, the title, day and time range, location or call link and an overlapping attendee stack, with Add to calendar as the primary pill. EventCreateCard is the draft an assistant proposes before saving, with editable title, date, start, end and removable guests.",
+  "description": "A calendar event with its time, place and guests, ready to add",
+  "lead": "EventCard shows an event from a calendar tool with one tap to add it. EventCreateCard is the editable draft an assistant proposes before it saves anything.",
   "tier": "generative",
   "category": "Calendar",
   "release": "v0.1",
@@ -27,13 +27,13 @@
   "demos": [
     {
       "id": "event-card-1",
-      "title": "Ready",
-      "description": "A design review on Tuesday, Dec 22 from 2:00 PM to 2:45 PM with a video link, four avatars plus a +2 count, and Add to calendar turning into a disabled Added pill."
+      "title": "Meeting invite",
+      "description": "A design review with a call link, six guests and Add to calendar"
     },
     {
       "id": "event-card-2",
-      "title": "Create event",
-      "description": "An editable draft with title, date, start and end fields and two removable guest chips; Create event replaces it with the saved event card."
+      "title": "Draft and save",
+      "description": "Edit the proposed 1:1, remove a guest, then create it"
     }
   ],
   "props": [
@@ -54,14 +54,51 @@
       "description": "Called by Add to calendar."
     },
     {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Extra footer pills after Add to calendar."
+    },
+    {
       "name": "draft",
       "type": "EventDraft",
       "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
     },
     {
+      "name": "calendar",
+      "type": "string",
+      "default": "\"Calendar\"",
+      "description": "On EventCreateCard: the calendar the event will be saved to."
+    },
+    {
       "name": "onCreate",
       "type": "(event: CalendarEventData) => void",
       "description": "On EventCreateCard: called with the edited event. Disabled while the title is empty or the end is not after the start."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "description": "On EventCreateCard: called by Cancel."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

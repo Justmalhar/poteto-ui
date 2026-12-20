@@ -19,12 +19,12 @@ export default function MotionDurations() {
 
   return (
     <Card className="w-full max-w-2xl">
-      <CardContent className="flex flex-col gap-4">
+      <CardContent className="@container flex flex-col gap-4">
         {durations.map((duration) => (
           <div key={duration.name} className="flex flex-col gap-1.5">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-caption">{duration.name}</span>
-              <span className="truncate text-caption text-muted-foreground">
+            <div className="flex flex-col gap-0.5 @md:flex-row @md:items-baseline @md:justify-between @md:gap-3">
+              <span className="font-mono text-caption whitespace-nowrap">{duration.name}</span>
+              <span className="text-caption text-muted-foreground">
                 {duration.ms}ms, {duration.use}
               </span>
             </div>

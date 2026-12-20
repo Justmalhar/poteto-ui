@@ -18,7 +18,7 @@ function Slab({ title, note, style }: { title: string; note: string; style?: CSS
       </CardHeader>
       <CardContent className="flex flex-wrap gap-1.5">
         {steps.map((step) => (
-          <span key={step.name} className={`inline-flex h-8 items-center rounded-full px-3 text-ui font-medium ${step.className}`}>
+          <span key={step.name} className={`inline-flex h-8 items-center rounded-full px-3 text-ui font-medium whitespace-nowrap ${step.className}`}>
             {step.name} <span className="ml-1.5 font-mono text-caption text-muted-foreground">{step.mix}</span>
           </span>
         ))}
@@ -29,7 +29,7 @@ function Slab({ title, note, style }: { title: string; note: string; style?: CSS
 
 export default function ColorInkModel() {
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row">
+    <div className="@container flex w-full max-w-2xl flex-col gap-3 @xl:flex-row">
       <Slab title="Card slab" note="color-mix(ink 6%, var(--card))" />
       <Slab
         title="Stage slab"

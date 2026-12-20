@@ -6,7 +6,7 @@ import { EventCard, EventCreateCard, type CalendarEventData } from "@/components
 export default function EventCardCreate() {
   const [created, setCreated] = React.useState<CalendarEventData | null>(null)
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">
         {created ? "Done, it is on your calendar." : "I drafted the 1:1 with Kenji; adjust anything before I save it."}
       </p>

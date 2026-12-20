@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowUpIcon, CheckIcon, ChevronsUpDownIcon, CopyIcon, TableIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, CheckIcon, ChevronsUpDownIcon, CopyIcon, TableIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -39,6 +39,9 @@ type TableAnswerProps = Omit<React.ComponentProps<typeof AnswerCard>, "children"
   }
 
 type Sort = { key: string; dir: "asc" | "desc" } | null
+type CopyState = "idle" | "copied" | "failed"
+
+const COPY_LABEL: Record<CopyState, string> = { idle: "Copy CSV", copied: "Copied", failed: "Copy failed" }
 
 function toCsv(columns: TableAnswerColumn[], rows: Record<string, TableAnswerCell>[]) {
   const escape = (v: TableAnswerCell) => {
@@ -59,7 +62,7 @@ function compare(a: TableAnswerCell, b: TableAnswerCell) {
 function TableSkeleton() {
   return (
     <div className="flex flex-col">
-      <Skeleton className="mb-2 h-3 w-full rounded-full" />
+      <Skeleton className="my-3 h-3 w-full rounded-full" />
       {Array.from({ length: 5 }, (_, i) => (
         <Skeleton key={i} className="my-[11px] h-3.5 w-full rounded-full" />
       ))}
@@ -69,13 +72,13 @@ function TableSkeleton() {
 
 function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerProps) {
   const [sort, setSort] = React.useState<Sort>(null)
-  const [copied, setCopied] = React.useState(false)
+  const [copy, setCopy] = React.useState<CopyState>("idle")
 
   React.useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 1600)
+    if (copy === "idle") return
+    const timer = window.setTimeout(() => setCopy("idle"), 1600)
     return () => window.clearTimeout(timer)
-  }, [copied])
+  }, [copy])
 
   const rows = React.useMemo(() => {
     if (!data || !sort) return data?.rows ?? []
@@ -86,11 +89,17 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
   const toggle = (key: string) =>
     setSort((s) => (s?.key !== key ? { key, dir: "asc" } : s.dir === "asc" ? { key, dir: "desc" } : null))
 
-  const copy = async () => {
+  // The clipboard rejects when permission is denied or the page is not focused; show it on the pill instead of throwing.
+  const copyCsv = async () => {
     if (!data) return
-    await navigator.clipboard.writeText(toCsv(data.columns, rows))
-    setCopied(true)
+    try {
+      await navigator.clipboard.writeText(toCsv(data.columns, rows))
+      setCopy("copied")
+    } catch {
+      setCopy("failed")
+    }
   }
+  const CopyStateIcon = copy === "copied" ? CheckIcon : copy === "failed" ? XIcon : CopyIcon
 
   const display = (col: TableAnswerColumn, value: TableAnswerCell) =>
     value === null ? "" : typeof value === "number" ? new Intl.NumberFormat("en-US", col.format).format(value) : value
@@ -156,9 +165,9 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
         )}
       </AnswerCardBody>
       <AnswerCardFooter>
-        <AnswerCardAction onClick={copy} aria-live="polite">
-          {copied ? <CheckIcon data-icon="inline-start" aria-hidden /> : <CopyIcon data-icon="inline-start" aria-hidden />}
-          {copied ? "Copied" : "Copy CSV"}
+        <AnswerCardAction onClick={copyCsv} aria-live="polite" data-copy={copy}>
+          <CopyStateIcon data-icon="inline-start" aria-hidden />
+          {COPY_LABEL[copy]}
         </AnswerCardAction>
         {actions}
       </AnswerCardFooter>

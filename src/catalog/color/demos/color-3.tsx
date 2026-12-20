@@ -20,17 +20,17 @@ export default function ColorWashLadder() {
         <CardTitle>The wash ladder</CardTitle>
         <CardDescription>The only greys a component may use, as ink into slab.</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+      <CardContent className="@container flex flex-col gap-3">
         <div className="flex h-14 overflow-hidden rounded-sm">
           {ladder.map((step) => (
             <div key={step.name} className={`flex-1 ${step.className}`} title={`${step.name} ${step.mix}%`} />
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3 @xl:grid-cols-5">
           {ladder.map((step) => (
             <div key={step.name} className="flex min-w-0 flex-col">
-              <span className="truncate font-mono text-caption">{step.name}</span>
-              <span className="truncate text-caption text-muted-foreground">
+              <span className="font-mono text-caption whitespace-nowrap">{step.name}</span>
+              <span className="text-caption text-muted-foreground">
                 {step.mix}%, {step.use}
               </span>
             </div>

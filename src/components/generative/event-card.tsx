@@ -47,7 +47,7 @@ function DateBlock({ date }: { date: Date }) {
   return (
     <div
       aria-hidden
-      className="flex w-14 shrink-0 flex-col items-center rounded-sm bg-wash py-1.5 text-center"
+      className="flex w-14 shrink-0 flex-col items-center self-start rounded-sm bg-wash py-1.5 text-center"
     >
       <span className="text-meta font-medium text-destructive uppercase">{format(date, "MMM")}</span>
       <span className="text-heading font-medium text-foreground tabular-nums">{format(date, "d")}</span>
@@ -60,18 +60,20 @@ function AttendeeStack({ attendees, max = 4 }: { attendees: EventAttendee[]; max
   const shown = attendees.slice(0, max)
   const rest = attendees.length - shown.length
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <AvatarGroup>
         {shown.map((a) => (
-          <Avatar key={a.email ?? a.name} size="sm" title={a.name}>
+          <Avatar key={a.email ?? a.name} title={a.name}>
             {a.avatarUrl && <AvatarImage src={a.avatarUrl} alt={a.name} />}
             <AvatarFallback>{initials(a.name)}</AvatarFallback>
           </Avatar>
         ))}
         {rest > 0 && <AvatarGroupCount>+{rest}</AvatarGroupCount>}
       </AvatarGroup>
-      <span className="truncate text-caption font-medium text-muted-foreground">
-        {attendees.length === 1 ? attendees[0].name : `${attendees[0]?.name} and ${attendees.length - 1} others`}
+      <span className="text-caption font-medium text-muted-foreground">
+        {attendees.length === 1
+          ? attendees[0].name
+          : `${attendees[0]?.name} and ${attendees.length - 1} ${attendees.length === 2 ? "other" : "others"}`}
       </span>
     </div>
   )
@@ -80,12 +82,11 @@ function AttendeeStack({ attendees, max = 4 }: { attendees: EventAttendee[]; max
 function EventSkeleton() {
   return (
     <div className="flex gap-3">
-      <Skeleton className="h-[74px] w-14 shrink-0 rounded-sm" />
-      <div className="flex min-w-0 flex-1 flex-col gap-2 py-0.5">
-        <Skeleton className="h-4 w-48 max-w-full rounded-full" />
-        <Skeleton className="h-3.5 w-36 max-w-full rounded-full" />
-        <Skeleton className="h-3.5 w-28 max-w-full rounded-full" />
-        <Skeleton className="mt-1 h-6 w-40 max-w-full rounded-full" />
+      <Skeleton className="h-[66px] w-14 shrink-0 rounded-sm" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <Skeleton className="my-[1.5px] h-3.5 w-56 max-w-full rounded-full" />
+        <Skeleton className="my-[1.5px] h-3.5 w-44 max-w-full rounded-full" />
+        <Skeleton className="mt-1 h-8 w-40 max-w-full rounded-full" />
       </div>
     </div>
   )
@@ -100,17 +101,18 @@ function EventCard({ data, added = false, onAdd, actions, state = "ready", ...pr
   const end = data ? new Date(data.end) : null
   return (
     <AnswerCard state={data || state === "error" ? state : "loading"} {...props}>
-      <AnswerCardHeader icon={<CalendarIcon />} title="Event" source={data?.calendar ?? "Calendar"} />
+      <AnswerCardHeader icon={<CalendarIcon />} title={data?.title ?? "Event"} source={data?.calendar ?? "Calendar"} />
       <AnswerCardBody skeleton={<EventSkeleton />}>
         {data && start && end && (
           <div className="flex gap-3">
             <DateBlock date={start} />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <p className="text-title font-medium text-foreground">{data.title}</p>
-              <p className="flex items-center gap-1.5 text-ui font-medium text-muted-foreground">
-                <ClockIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
-                <time dateTime={data.start}>{format(start, "EEEE, MMMM d")}</time>
-                <span className="tabular-nums">{timeRange(start, end)}</span>
+              <p className="flex min-w-0 items-start gap-1.5 text-ui font-medium text-muted-foreground">
+                <ClockIcon aria-hidden className="mt-[1.5px] size-3.5 shrink-0 text-ink-3" />
+                <span>
+                  <time dateTime={data.start}>{format(start, "EEEE, MMMM d")}</time>,{" "}
+                  <span className="whitespace-nowrap tabular-nums">{timeRange(start, end)}</span>
+                </span>
               </p>
               {(data.location || data.conference) && (
                 <p className="flex min-w-0 items-center gap-1.5 text-ui font-medium text-muted-foreground">
@@ -178,14 +180,14 @@ function EventCreateCard({ draft, calendar = "Calendar", onCreate, onCancel, ...
 
   return (
     <AnswerCard {...props}>
-      <AnswerCardHeader icon={<CalendarPlusIcon />} title="New event" source={`Draft for ${calendar}, not saved yet`} />
+      <AnswerCardHeader icon={<CalendarPlusIcon />} title="New event" source={`${calendar}, not saved yet`} />
       <AnswerCardBody>
         <form id={id} onSubmit={submit} className="flex flex-col gap-3">
           <Field label="Title">
             <Input value={form.title} onChange={(e) => set({ title: e.target.value })} required />
           </Field>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1.4fr_1fr_1fr]">
-            <div className="col-span-2 sm:col-span-1">
+          <div className="grid grid-cols-1 gap-3 @2xs/answer-card:grid-cols-2 @md/answer-card:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="col-span-full @md/answer-card:col-span-1">
               <Field label="Date">
                 <Input type="date" value={form.date} onChange={(e) => set({ date: e.target.value })} required />
               </Field>

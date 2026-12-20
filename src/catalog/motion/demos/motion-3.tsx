@@ -16,8 +16,8 @@ export default function MotionSprings() {
   const reduce = useReducedMotion()
 
   return (
-    <div className="flex w-full max-w-2xl flex-col items-end gap-3">
-      <div className="flex w-full flex-col gap-3 sm:flex-row">
+    <div className="@container flex w-full max-w-2xl flex-col items-end gap-3">
+      <div className="flex w-full flex-col gap-3 @lg:flex-row">
         {springs.map((spring) => (
           <Card key={spring.name} size="sm" className="flex-1">
             <CardHeader>
@@ -37,7 +37,7 @@ export default function MotionSprings() {
           </Card>
         ))}
       </div>
-      <Button variant="outline" size="sm" onClick={() => setOn((value) => !value)}>
+      <Button variant="secondary" size="sm" onClick={() => setOn((value) => !value)}>
         {on ? <RotateCcw /> : <Play />}
         {on ? "Reset" : "Play"}
       </Button>

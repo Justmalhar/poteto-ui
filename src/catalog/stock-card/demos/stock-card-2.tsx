@@ -31,9 +31,9 @@ const quotes: StockCompareQuote[] = [
 
 export default function StockCardCompare() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">Microsoft led the three today while Amazon slipped about 1.3%.</p>
-      <StockCompareCard data={quotes} source="NASDAQ, percent change since open" />
+      <StockCompareCard data={quotes} source="NASDAQ, change since open" />
     </div>
   )
 }

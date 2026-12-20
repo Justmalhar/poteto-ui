@@ -11,12 +11,14 @@ const states = [
 export default function IconographyStatus() {
   return (
     <Card className="w-full max-w-md">
-      <CardContent className="flex flex-col gap-3">
+      <CardContent className="@container flex flex-col gap-3">
         {states.map(({ Icon, className, label, token }) => (
-          <div key={token} className="flex items-center gap-2.5">
-            <Icon size={16} strokeWidth={2} className={`shrink-0 ${className}`} />
-            <span className="flex-1 truncate text-ui font-medium">{label}</span>
-            <span className="font-mono text-caption text-muted-foreground">{token}</span>
+          <div key={token} className="flex items-start gap-2.5">
+            <Icon size={16} strokeWidth={2} className={`mt-px shrink-0 ${className}`} />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5 @sm:flex-row @sm:items-baseline @sm:gap-3">
+              <span className="min-w-0 flex-1 text-ui font-medium">{label}</span>
+              <span className="font-mono text-caption whitespace-nowrap text-muted-foreground">{token}</span>
+            </div>
           </div>
         ))}
       </CardContent>

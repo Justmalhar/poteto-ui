@@ -40,7 +40,7 @@ const tartine: PlaceData = {
 
 export default function PlaceCardReady() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">
         The closest spot with seating and good pastries is Tartine Manufactory, about a 12 minute walk.
       </p>

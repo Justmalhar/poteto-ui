@@ -18,7 +18,7 @@ const nvda: StockQuote = {
 
 export default function StockCardReady() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">NVIDIA closed up 2.4% yesterday, finishing near the top of its range.</p>
       <StockCard
         data={nvda}

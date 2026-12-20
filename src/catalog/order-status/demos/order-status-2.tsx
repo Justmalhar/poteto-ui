@@ -17,7 +17,7 @@ const order: OrderData = {
 
 export default function OrderStatusDelivered() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">The headphones were delivered last Monday, so you are still inside the 30 day return window.</p>
       <OrderStatus
         data={order}

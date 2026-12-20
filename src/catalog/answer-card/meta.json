@@ -1,8 +1,8 @@
 {
   "name": "answer-card",
   "title": "Answer Card",
-  "description": "The shared 20px frame every generative answer is drawn in, with loading, ready, error and stale states.",
-  "lead": "One frame so a thread of mixed answers reads as one product. A header with a 20px icon, a title and a source line, a body for the answer and a footer of up to four 28px pills. Loading keeps the exact final shape with skeleton bars, error swaps the body for an alert with Retry, and stale adds an updated line to the source.",
+  "description": "One frame for every answer, from loading to stale",
+  "lead": "Every generative card sits in this frame, so a thread of mixed answers reads as one product. Loading keeps the final shape, error offers Retry, and stale says how old the data is.",
   "tier": "generative",
   "category": "Frame",
   "release": "v0.1",
@@ -23,13 +23,13 @@
   "demos": [
     {
       "id": "answer-card-1",
-      "title": "Ready",
-      "description": "A currency answer under a one line reply: the converted amount rolls in as a big figure beside a green up triangle pill, with Swap, Copy and Rate alert pills below."
+      "title": "Ready answer",
+      "description": "A currency conversion with a rolling figure, a change pill and three actions"
     },
     {
       "id": "answer-card-2",
-      "title": "All four states",
-      "description": "Pills above the card switch it between loading skeleton bars, the ready rate with a red down pill, an error alert with Retry, and a stale source line reading Updated 2h ago."
+      "title": "Every state",
+      "description": "Switch one card between loading, ready, error and stale"
     }
   ],
   "props": [
@@ -37,22 +37,42 @@
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
     },
     {
       "name": "updated",
       "type": "string",
-      "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
     },
     {
       "name": "error",
       "type": "string",
-      "description": "Error copy shown in the body when state is \"error\"."
+      "description": "Error copy for the alert when state is \"error\"."
     },
     {
       "name": "onRetry",
       "type": "() => void",
-      "description": "Adds a Retry pill to the error body."
+      "description": "Adds a Retry pill to the error alert."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "On AnswerCardHeader: the lucide icon or logo before the title."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "description": "On AnswerCardHeader: the card title, truncated to one line."
+    },
+    {
+      "name": "source",
+      "type": "ReactNode",
+      "description": "On AnswerCardHeader: the caption line under the title, such as the provider and time."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "description": "On AnswerCardHeader: a trailing slot for a badge or menu button."
     },
     {
       "name": "skeleton",
@@ -60,10 +80,21 @@
       "description": "On AnswerCardBody: the loading shape of the body. Match the ready layout so nothing shifts."
     },
     {
+      "name": "value",
+      "type": "number",
+      "description": "On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "default": "v => `${v.toFixed(2)}%`",
+      "description": "On AnswerCardDelta: formats the absolute value."
+    },
+    {
       "name": "pill",
       "type": "boolean",
       "default": "false",
-      "description": "On AnswerCardDelta: draws the change as a 22px tinted pill with its triangle."
+      "description": "On AnswerCardDelta: draws the change as a tinted pill."
     }
   ]
 }

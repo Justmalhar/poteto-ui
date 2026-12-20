@@ -32,16 +32,16 @@ const groups = [
 
 export default function ColorBaseTokens() {
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-5">
+    <div className="@container flex w-full max-w-3xl flex-col gap-5">
       {groups.map((group) => (
         <section key={group.title} className="flex flex-col gap-2">
           <h3 className="text-label font-medium">{group.title}</h3>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2 @md:grid-cols-2 @2xl:grid-cols-3">
             {group.tokens.map((token) => (
               <div key={token.name} className="flex items-center gap-2.5 rounded-sm bg-card p-2">
                 <span className="size-9 shrink-0 rounded-xs shadow-ring" style={{ background: `var(${token.name})` }} />
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-mono text-caption">{token.name}</span>
+                  <span className="font-mono text-caption whitespace-nowrap">{token.name}</span>
                   <span className="truncate text-caption text-muted-foreground">{token.role}</span>
                 </span>
               </div>

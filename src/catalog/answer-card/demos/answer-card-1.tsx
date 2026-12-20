@@ -13,7 +13,7 @@ import {
 
 export default function AnswerCardReady() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">At today&apos;s mid-market rate, your 1,000 dollars comes to about 156 thousand yen.</p>
       <AnswerCard>
         <AnswerCardHeader icon={<ArrowLeftRightIcon />} title="1,000 USD in JPY" source="Open Exchange Rates, 09:42 UTC" />

@@ -1,18 +1,35 @@
 {
   "name": "typography",
   "title": "Typography",
-  "description": "Nine type steps from 11px meta to 52px display, two UI weights, three families.",
-  "lead": "Inter carries the interface and the conversation, Plus Jakarta Sans is kept for the docs hero and empty-state greetings, and Geist Mono sets code, tokens and IDs. The UI uses 500 for everything and 400 only for message prose; 600 belongs to display. Tracking tightens as size grows.",
+  "description": "Nine steps from meta to display, two UI weights, three families",
+  "lead": "Inter carries the interface and the conversation, Plus Jakarta Sans greets, and Geist Mono sets code and IDs. UI text is 500, message prose is 400, and only display reaches 600.",
   "tier": "foundation",
   "category": "Foundations",
   "release": "v0.1",
-  "files": ["src/app/globals.css"],
+  "files": [
+    "src/app/globals.css"
+  ],
   "dependencies": [],
   "registryDependencies": [],
-  "inspiration": ["bencho type measurements", "boardui:foundations/typography"],
+  "inspiration": [
+    "bencho type measurements",
+    "boardui:foundations/typography"
+  ],
   "demos": [
-    { "id": "typography-1", "title": "Type scale", "description": "Every step from text-meta to text-display rendered live, each row labelled with its token, size over line height, weight and tracking." },
-    { "id": "typography-2", "title": "Family pairing", "description": "An empty-state greeting in Plus Jakarta Sans display, an assistant reply in Inter prose, and a model ID and code line in Geist Mono, on one card." },
-    { "id": "typography-3", "title": "Numerals", "description": "A token counter ticking in tabular numerals beside the same counter in proportional numerals, which visibly shimmies as digits change." }
+    {
+      "id": "typography-1",
+      "title": "Type scale",
+      "description": "Every step rendered live with its size, line height, weight and tracking"
+    },
+    {
+      "id": "typography-2",
+      "title": "Family pairing",
+      "description": "A greeting, a reply and a code line, one in each family"
+    },
+    {
+      "id": "typography-3",
+      "title": "Ticking numerals",
+      "description": "A ticking counter in tabular figures beside the same counter in proportional ones"
+    }
   ]
 }

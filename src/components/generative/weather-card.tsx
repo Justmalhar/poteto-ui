@@ -57,6 +57,10 @@ const CONDITIONS: Record<WeatherCondition, { label: string; icon: LucideIcon }> 
   fog: { label: "Fog", icon: CloudFogIcon },
 }
 
+// Five days in a narrow card so every label keeps its width, all seven once the card has room.
+const DAILY_GRID = "grid grid-cols-5 gap-1 @xs/answer-card:grid-cols-7"
+const DAILY_EXTRA = "hidden @xs/answer-card:flex"
+
 const chartConfig = { temperature: { label: "Temperature", color: "var(--chart-3)" } } satisfies ChartConfig
 
 function WeatherSkeleton() {
@@ -65,14 +69,14 @@ function WeatherSkeleton() {
       <div className="flex items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-8 w-24 rounded-xs" />
-          <Skeleton className="h-4 w-28 rounded-full" />
+          <Skeleton className="my-px h-[15px] w-40 max-w-full rounded-full" />
         </div>
         <Skeleton className="size-10 rounded-full" />
       </div>
       <Skeleton className="h-24 w-full rounded-sm" />
-      <div className="grid grid-cols-7 gap-1">
+      <div className={DAILY_GRID}>
         {Array.from({ length: 7 }, (_, i) => (
-          <Skeleton key={i} className="h-[76px] rounded-sm" />
+          <Skeleton key={i} className={cn("h-[90px] rounded-sm", i >= 5 && DAILY_EXTRA)} />
         ))}
       </div>
     </>
@@ -98,7 +102,8 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
                 <div className="flex items-start text-figure font-medium text-foreground">
                   <NumberTicker value={Math.round(data.temperature)} />
                   <span aria-hidden>{"\u00B0"}</span>
-                  <span className="mt-1 text-label text-muted-foreground">{data.unit}</span>
+                  <span aria-hidden className="mt-1 text-label text-muted-foreground">{data.unit}</span>
+                  <span className="sr-only">{data.unit === "C" ? "degrees Celsius" : "degrees Fahrenheit"}</span>
                 </div>
                 <p className="flex flex-wrap items-center gap-x-2 text-ui text-muted-foreground">
                   <span className="text-foreground">{current.label}</span>
@@ -109,7 +114,12 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
               </div>
               <current.icon aria-hidden strokeWidth={2} className="size-10 shrink-0 text-ink-3" />
             </div>
-            <ChartContainer config={chartConfig} className="aspect-auto h-24 w-full" aria-label="Hourly temperature">
+            <ChartContainer
+              config={chartConfig}
+              initialDimension={{ width: 320, height: 96 }}
+              className="aspect-auto h-24 w-full"
+              aria-label="Hourly temperature"
+            >
               <LineChart data={data.hourly} margin={{ top: 8, right: 4, bottom: 0, left: 4 }}>
                 <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={6} interval="preserveStartEnd" minTickGap={16} />
                 <YAxis hide domain={["dataMin - 2", "dataMax + 2"]} />
@@ -124,7 +134,7 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
                 />
               </LineChart>
             </ChartContainer>
-            <ol className="grid grid-cols-7 gap-1" aria-label="7 day forecast">
+            <ol className={DAILY_GRID} aria-label="Daily forecast">
               {data.daily.slice(0, 7).map((d, i) => {
                 const c = CONDITIONS[d.condition]
                 return (
@@ -132,14 +142,21 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
                     key={d.day}
                     className={cn(
                       "flex min-w-0 flex-col items-center gap-1.5 rounded-sm py-2 text-caption font-medium",
-                      i === 0 && "bg-wash"
+                      i === 0 && "bg-wash",
+                      i >= 5 && DAILY_EXTRA
                     )}
                   >
                     <span className="text-muted-foreground">{d.day}</span>
                     <c.icon aria-label={c.label} strokeWidth={2} className="size-4 text-ink-3" />
                     <span className="flex flex-col items-center leading-tight tabular-nums">
-                      <span className="text-foreground">{deg(d.high)}</span>
-                      <span className="text-muted-foreground">{deg(d.low)}</span>
+                      <span className="text-foreground">
+                        <span className="sr-only">High </span>
+                        {deg(d.high)}
+                      </span>
+                      <span className="text-muted-foreground">
+                        <span className="sr-only">Low </span>
+                        {deg(d.low)}
+                      </span>
                     </span>
                   </li>
                 )

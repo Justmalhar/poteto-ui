@@ -1,8 +1,8 @@
 {
   "name": "weather-card",
   "title": "Weather Card",
-  "description": "Current temperature, condition, high and low, an hourly line and a 7 day row from a weather tool.",
-  "lead": "Bind it to a weather tool's output and it draws the current temperature as a rolling figure, the condition with high and low, an hourly temperature line and a 7 day row with today on a wash tile. Without data it holds the same shape in skeleton bars.",
+  "description": "Conditions now, the hours ahead and the week, from a weather tool",
+  "lead": "The temperature rolls in beside the sky, an hourly line shows where the day is heading, and the coming days sit in a row. Narrow cards show five days instead of seven.",
   "tier": "generative",
   "category": "Weather",
   "release": "v0.1",
@@ -27,20 +27,20 @@
   "demos": [
     {
       "id": "weather-card-1",
-      "title": "Ready",
-      "description": "Lisbon at 17 degrees and partly cloudy, an orange hourly line falling into the evening, and a 7 day row with rain icons on Monday and Tuesday."
+      "title": "Today in Lisbon",
+      "description": "Partly cloudy now, with rain ahead on Monday and Tuesday"
     },
     {
       "id": "weather-card-2",
       "title": "Loading, then ready",
-      "description": "The card shows skeleton bars and pill shaped placeholders for a moment, then Oslo at minus 4 with snow fills the same shape; Replay runs it again."
+      "description": "Skeleton bars hold the shape until the Oslo forecast arrives; Replay runs it again"
     }
   ],
   "props": [
     {
       "name": "data",
       "type": "WeatherData",
-      "description": "The tool output: location, unit, temperature, condition, high, low, hourly and daily. Omit while the tool runs."
+      "description": "The tool output: location, source, unit, temperature, condition, high, low, feelsLike, hourly and daily. Omit while the tool runs."
     },
     {
       "name": "actions",
@@ -51,7 +51,22 @@
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

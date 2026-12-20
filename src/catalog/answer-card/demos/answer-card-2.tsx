@@ -19,7 +19,7 @@ const STATES: AnswerCardState[] = ["loading", "ready", "error", "stale"]
 export default function AnswerCardStates() {
   const [state, setState] = React.useState<AnswerCardState>("loading")
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Card state">
         {STATES.map((s) => (
           <Button

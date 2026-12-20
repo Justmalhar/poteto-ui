@@ -15,16 +15,16 @@ const steps = [
 export default function TypographyScale() {
   return (
     <Card className="w-full max-w-3xl">
-      <CardContent className="flex flex-col">
+      <CardContent className="@container flex flex-col">
         {steps.map((step) => (
-          <div key={step.token} className="flex flex-col gap-1 border-b border-border py-3 first:pt-0 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6">
-            <div className="flex shrink-0 gap-3 font-mono text-caption text-muted-foreground sm:w-56">
-              <span className="w-24 text-foreground">{step.token}</span>
-              <span className="w-12">{step.spec}</span>
-              <span className="w-8">{step.weight}</span>
+          <div key={step.token} className="flex flex-col gap-1.5 border-b border-border py-3 first:pt-0 last:border-0 last:pb-0 @xl:flex-row @xl:items-baseline @xl:gap-6">
+            <div className="flex shrink-0 flex-wrap gap-x-3 font-mono text-caption whitespace-nowrap text-muted-foreground @xl:grid @xl:w-72 @xl:grid-cols-[6.5rem_3.5rem_1.75rem_auto]">
+              <span className="text-foreground">{step.token}</span>
+              <span>{step.spec}</span>
+              <span>{step.weight}</span>
               <span>{step.tracking}</span>
             </div>
-            <span className={`min-w-0 truncate ${step.className}`}>{step.sample}</span>
+            <span className={`min-w-0 text-pretty break-words ${step.className}`}>{step.sample}</span>
           </div>
         ))}
       </CardContent>

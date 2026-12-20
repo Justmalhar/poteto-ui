@@ -1,8 +1,8 @@
 {
   "name": "order-status",
   "title": "Order Status",
-  "description": "Order tracking with a placed, packed, shipped, delivered step track, the ETA and the items.",
-  "lead": "The ETA leads as a heading, then a four step track fills ink up to the current step with dates under each reached one. The items list shows a swatch, variant and quantity with line totals and the order total, and the source line carries the carrier and tracking number.",
+  "description": "Where an order is, when it arrives and what is inside",
+  "lead": "The arrival day leads, a four step track shows progress, and the items end in the total. Carrier and tracking number ride in the source line.",
   "tier": "generative",
   "category": "Commerce",
   "release": "v0.1",
@@ -23,13 +23,13 @@
   "demos": [
     {
       "id": "order-status-1",
-      "title": "Shipped",
-      "description": "An order arriving Thursday, Dec 24: the track filled through Shipped with dates under three steps, a sweater and two pairs of socks, and Track package and Contact support pills."
+      "title": "In transit",
+      "description": "A shipped order arriving on Christmas Eve, with two items and a tracking action"
     },
     {
       "id": "order-status-2",
-      "title": "Delivered and stale",
-      "description": "A delivered order with the ETA in green, every step filled, one item, and Updated 2h ago beside the source line, with Start a return and Review pills."
+      "title": "Delivered order",
+      "description": "A delivered order with a stale source line and a return action"
     }
   ],
   "props": [
@@ -47,12 +47,22 @@
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
     },
     {
       "name": "updated",
       "type": "string",
-      "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

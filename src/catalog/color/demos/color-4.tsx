@@ -42,7 +42,7 @@ function Palette({ title, mono }: { title: string; mono?: boolean }) {
                 style={{ background: mono ? `color-mix(in srgb, var(--foreground) ${item.ink}%, var(--card))` : item.hue }}
               />
               <span className="flex-1 truncate">{item.kind}</span>
-              <span className="font-mono text-caption text-muted-foreground">
+              <span className="font-mono text-caption whitespace-nowrap text-muted-foreground">
                 {mono ? `ink ${item.ink}%` : `chart-${index + 1}`}
               </span>
             </li>
@@ -55,19 +55,19 @@ function Palette({ title, mono }: { title: string; mono?: boolean }) {
 
 export default function ColorDataPalette() {
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-3">
-      <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="@container flex w-full max-w-2xl flex-col gap-3">
+      <div className="flex flex-col gap-3 @xl:flex-row">
         <Palette title="Hue" />
         <Palette title="Mono" mono />
       </div>
       <Card size="sm">
-        <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <CardContent className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
           {status.map((item) => (
             <div key={item.name} className="flex items-center gap-2">
-              <span className="size-3 rounded-full" style={{ background: `var(${item.token})` }} />
-              <span className="flex flex-col">
+              <span className="size-3 shrink-0 rounded-full" style={{ background: `var(${item.token})` }} />
+              <span className="flex min-w-0 flex-col">
                 <span className="text-ui font-medium">{item.name}</span>
-                <span className="font-mono text-caption text-muted-foreground">{item.token}</span>
+                <span className="font-mono text-caption whitespace-nowrap text-muted-foreground">{item.token}</span>
               </span>
             </div>
           ))}

@@ -1,8 +1,8 @@
 {
   "name": "place-card",
   "title": "Place Card",
-  "description": "A place answer with a drawn map, rating, price band, hours, two reviews and Route, Call, Web, Share pills.",
-  "lead": "A drawn street grid with a pin stands in for a map without loading tiles. Below it sit the rating as stars and a number, the price band, the address and an Open now line that folds out the week's hours. Two review quotes close the body and four pills route, call, open the site or share.",
+  "description": "A place with its map, rating, hours and reviews, a tap from directions",
+  "lead": "A drawn map pins the spot without loading tiles. Rating, price, address and today's hours sit below, the week folds out, and Route, Call, Web and Share act on it.",
   "tier": "generative",
   "category": "Places",
   "release": "v0.1",
@@ -24,20 +24,25 @@
   "demos": [
     {
       "id": "place-card-1",
-      "title": "Ready",
-      "description": "A bakery card: a grey street grid with an ink pin, 4.5 amber stars, a $$ price band, Open now with hours that expand, two review quotes and Route, Call, Web, Share pills."
+      "title": "Nearby bakery",
+      "description": "A bakery with its rating, price band, hours that expand and two reviews"
     },
     {
       "id": "place-card-2",
-      "title": "Error",
-      "description": "The places search failed: a red alert line with the provider's 503 message and a Retry pill, which shows skeleton bars briefly before the error returns."
+      "title": "Search failed",
+      "description": "The provider error with Retry, which shows the loading shape before failing again"
     }
   ],
   "props": [
     {
       "name": "data",
       "type": "PlaceData",
-      "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, phone, website, openNow, hours and reviews."
+      "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, distance, phone, website, openNow, hours and reviews."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Overrides the source line, which defaults to the category and distance."
     },
     {
       "name": "onAction",
@@ -48,22 +53,22 @@
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
     },
     {
       "name": "updated",
       "type": "string",
-      "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
     },
     {
       "name": "error",
       "type": "string",
-      "description": "Error copy shown in the body when state is \"error\"."
+      "description": "Error copy for the alert when state is \"error\"."
     },
     {
       "name": "onRetry",
       "type": "() => void",
-      "description": "Adds a Retry pill to the error body."
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

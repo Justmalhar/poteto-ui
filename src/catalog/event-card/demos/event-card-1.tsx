@@ -22,7 +22,7 @@ const event: CalendarEventData = {
 export default function EventCardReady() {
   const [added, setAdded] = React.useState(false)
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">Ana sent an invite for Tuesday afternoon; it fits between your 1:00 and 3:30.</p>
       <EventCard data={event} added={added} onAdd={() => setAdded(true)} />
     </div>

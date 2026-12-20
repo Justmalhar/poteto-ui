@@ -14,7 +14,7 @@ export default function TypographyNumerals() {
   const formatted = tokens.toLocaleString("en-US")
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+    <div className="@container flex w-full max-w-xl flex-col gap-3 @md:flex-row">
       <Card size="sm" className="flex-1">
         <CardHeader>
           <CardTitle>Tabular</CardTitle>

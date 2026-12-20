@@ -1,8 +1,8 @@
 {
   "name": "stock-card",
   "title": "Stock Card",
-  "description": "A quote with rolling price, change pill, sparkline and a six stat grid, plus a three ticker compare.",
-  "lead": "The price rolls in as a figure, the day's change sits in a pill with a triangle so direction never rides on color alone, and a sparkline tints green or red with the trend. Below, open, high, low, volume, market cap and P/E sit in caption labels over values. StockCompareCard rebases several tickers to percent change on one chart.",
+  "description": "A quote with its price, trend and key stats, plus a compare view",
+  "lead": "The price rolls in, the change pill carries a triangle so direction never rides on color alone, and the sparkline follows the trend. StockCompareCard puts several tickers on one chart.",
   "tier": "generative",
   "category": "Finance",
   "release": "v0.1",
@@ -27,25 +27,25 @@
   "demos": [
     {
       "id": "stock-card-1",
-      "title": "Ready",
-      "description": "NVDA at $182.46 with a green up 2.42% pill, a rising green sparkline and a stats grid of open, high, low, volume, market cap and P/E, then Watchlist and Price alert pills."
+      "title": "Stock quote",
+      "description": "NVIDIA closing up, with its sparkline and six key stats"
     },
     {
       "id": "stock-card-2",
-      "title": "Compare",
-      "description": "MSFT, GOOGL and AMZN rebased to percent change on one blue, violet and orange chart, with a row per ticker showing a mini sparkline, price and a colored triangle change."
+      "title": "Compare tickers",
+      "description": "Three tickers rebased to percent change on one chart"
     },
     {
       "id": "stock-card-3",
-      "title": "Loading",
-      "description": "A quote card in skeleton bars: the price, change pill, sparkline and six stat cells hold their final sizes, and the footer pills shimmer in place."
+      "title": "Loading state",
+      "description": "The quote's final shape held in skeleton bars while the tool runs"
     }
   ],
   "props": [
     {
       "name": "data",
       "type": "StockQuote",
-      "description": "The tool output: symbol, name, price, change, changePercent, series and stats. StockCompareCard takes an array of quotes."
+      "description": "The tool output: symbol, name, exchange, currency, price, change, changePercent, series, stats and asOf. StockCompareCard takes up to five StockCompareQuote rows."
     },
     {
       "name": "actions",
@@ -58,10 +58,30 @@
       "description": "Overrides the source line, which defaults to the exchange and as of time."
     },
     {
+      "name": "title",
+      "type": "string",
+      "description": "On StockCompareCard: overrides the title, which defaults to the tickers joined by vs."
+    },
+    {
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

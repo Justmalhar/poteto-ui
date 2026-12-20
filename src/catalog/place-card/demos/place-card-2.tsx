@@ -12,7 +12,7 @@ export default function PlaceCardError() {
   }, [state])
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">I tried to look up ramen near Shibuya Station, but the places search failed.</p>
       <PlaceCard
         state={state}

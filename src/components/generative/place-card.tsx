@@ -82,14 +82,14 @@ function PlaceSkeleton() {
   return (
     <>
       <Skeleton className="h-32 w-full rounded-sm" />
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-4 w-48 max-w-full rounded-full" />
-        <Skeleton className="h-4 w-64 max-w-full rounded-full" />
-        <Skeleton className="h-4 w-40 max-w-full rounded-full" />
+      <div className="flex flex-col gap-1.5">
+        <Skeleton className="my-[1.5px] h-3.5 w-48 max-w-full rounded-full" />
+        <Skeleton className="my-[1.5px] h-3.5 w-64 max-w-full rounded-full" />
+        <Skeleton className="my-[1.5px] h-3.5 w-40 max-w-full rounded-full" />
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
-        <Skeleton className="h-[88px] rounded-sm" />
-        <Skeleton className="h-[88px] rounded-sm" />
+        <Skeleton className="h-[99px] rounded-sm" />
+        <Skeleton className="h-[99px] rounded-sm" />
       </div>
     </>
   )
@@ -102,7 +102,7 @@ function PlaceCard({ data, source, onAction, state = "ready", ...props }: PlaceC
       <AnswerCardHeader
         icon={<MapPinIcon />}
         title={data?.name ?? "Place"}
-        source={source ?? [data?.category, data?.distance].filter(Boolean).join(", ")}
+        source={source ?? (data ? [data.category, data.distance].filter(Boolean).join(", ") : "Places")}
       />
       <AnswerCardBody skeleton={<PlaceSkeleton />}>
         {data && (
@@ -146,8 +146,8 @@ function PlaceCard({ data, source, onAction, state = "ready", ...props }: PlaceC
                 {data.reviews.slice(0, 2).map((r) => (
                   <figure key={r.author} className="flex flex-col gap-2 rounded-sm bg-wash-faint p-3">
                     <blockquote className="line-clamp-3 text-ui font-normal text-foreground">{r.text}</blockquote>
-                    <figcaption className="mt-auto flex items-center gap-2 text-caption font-medium text-muted-foreground">
-                      <span className="truncate text-foreground">{r.author}</span>
+                    <figcaption className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption font-medium text-muted-foreground">
+                      <span className="text-foreground">{r.author}</span>
                       <Stars value={r.rating} className="[&_svg]:size-3" />
                       <span className="sr-only">{r.rating} stars</span>
                       <span className="ml-auto shrink-0">{r.when}</span>

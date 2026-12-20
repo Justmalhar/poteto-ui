@@ -20,7 +20,7 @@ const order: OrderData = {
 
 export default function OrderStatusShipped() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-5">
+    <div className="flex w-full max-w-xl flex-col gap-3 rounded-xl bg-card p-3 @md:p-5">
       <p className="text-prose font-normal text-foreground">Your order shipped yesterday and should arrive on Christmas Eve.</p>
       <OrderStatus
         data={order}

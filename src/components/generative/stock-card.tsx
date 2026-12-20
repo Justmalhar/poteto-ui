@@ -54,13 +54,28 @@ function trendColor(change: number) {
   return change >= 0 ? "var(--pt-ok)" : "var(--destructive)"
 }
 
-function Sparkline({ series, change, className }: { series: number[]; change: number; className?: string }) {
+function Sparkline({
+  series,
+  change,
+  className,
+  initialDimension,
+}: {
+  series: number[]
+  change: number
+  className?: string
+  initialDimension?: { width: number; height: number }
+}) {
   const reduce = useReducedMotion()
   const id = React.useId().replace(/:/g, "")
   const config = { price: { label: "Price", color: trendColor(change) } } satisfies ChartConfig
   const data = series.map((price, i) => ({ i, price }))
   return (
-    <ChartContainer config={config} className={className ?? "aspect-auto h-16 w-full"} aria-hidden>
+    <ChartContainer
+      config={config}
+      initialDimension={initialDimension ?? { width: 320, height: 64 }}
+      className={className ?? "aspect-auto h-16 w-full"}
+      aria-hidden
+    >
       <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 2, left: 0 }}>
         <defs>
           <linearGradient id={`fill-${id}`} x1="0" y1="0" x2="0" y2="1">
@@ -99,11 +114,11 @@ function StockSkeleton() {
         <Skeleton className="h-[22px] w-28 rounded-full" />
       </div>
       <Skeleton className="h-16 w-full rounded-sm" />
-      <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-3 @sm/answer-card:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-1">
-            <Skeleton className="h-3 w-12 rounded-full" />
-            <Skeleton className="h-3.5 w-16 rounded-full" />
+          <div key={i} className="flex flex-col">
+            <Skeleton className="my-0.5 h-3 w-12 rounded-full" />
+            <Skeleton className="my-[1.5px] h-3.5 w-16 rounded-full" />
           </div>
         ))}
       </div>
@@ -118,7 +133,7 @@ function StockCard({ data, actions, source, state = "ready", ...props }: StockCa
       <AnswerCardHeader
         icon={<ChartLineIcon />}
         title={data ? `${data.symbol} ${data.name}` : "Quote"}
-        source={source ?? [data?.exchange, data?.asOf].filter(Boolean).join(", ")}
+        source={source ?? (data ? [data.exchange, data.asOf].filter(Boolean).join(", ") : "Market data")}
       />
       <AnswerCardBody skeleton={<StockSkeleton />}>
         {data && (
@@ -139,7 +154,7 @@ function StockCard({ data, actions, source, state = "ready", ...props }: StockCa
               </div>
             </div>
             <Sparkline series={data.series} change={data.change} />
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 @sm/answer-card:grid-cols-3">
               <Stat label="Open" value={money(data.stats.open, currency)} />
               <Stat label="High" value={money(data.stats.high, currency)} />
               <Stat label="Low" value={money(data.stats.low, currency)} />
@@ -161,9 +176,9 @@ function CompareSkeleton() {
   return (
     <>
       <Skeleton className="h-28 w-full rounded-sm" />
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col">
         {Array.from({ length: 3 }, (_, i) => (
-          <Skeleton key={i} className="h-11 w-full rounded-sm" />
+          <Skeleton key={i} className="my-1 h-[43px] w-full rounded-sm" />
         ))}
       </div>
     </>
@@ -191,7 +206,12 @@ function StockCompareCard({ data, actions, source, title, state = "ready", ...pr
       <AnswerCardBody skeleton={<CompareSkeleton />}>
         {quotes.length > 0 && (
           <>
-            <ChartContainer config={config} className="aspect-auto h-28 w-full" aria-label="Percent change today by ticker">
+            <ChartContainer
+              config={config}
+              initialDimension={{ width: 320, height: 112 }}
+              className="aspect-auto h-28 w-full"
+              aria-label="Percent change today by ticker"
+            >
               <LineChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: 4 }}>
                 <XAxis dataKey="i" hide />
                 <YAxis hide domain={["dataMin - 0.5", "dataMax + 0.5"]} />
@@ -217,7 +237,13 @@ function StockCompareCard({ data, actions, source, title, state = "ready", ...pr
                     <span className="text-ui font-medium text-foreground">{q.symbol}</span>
                     <span className="truncate text-caption font-medium text-muted-foreground">{q.name}</span>
                   </div>
-                  <Sparkline series={q.series} change={q.change} className="hidden aspect-auto h-8 w-20 sm:flex" />
+                  {/* Always mounted: a chart under display:none measures 0 by 0 and recharts warns on every render. */}
+                  <Sparkline
+                    series={q.series}
+                    change={q.change}
+                    initialDimension={{ width: 48, height: 32 }}
+                    className="aspect-auto h-8 w-12 shrink-0 @sm/answer-card:w-20"
+                  />
                   <div className="flex shrink-0 flex-col items-end gap-0.5">
                     <span className="text-ui font-medium text-foreground tabular-nums">{money(q.price, q.currency)}</span>
                     <AnswerCardDelta value={q.changePercent} className="text-caption" />

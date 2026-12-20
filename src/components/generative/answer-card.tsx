@@ -36,7 +36,7 @@ function AnswerCard({ state = "ready", updated, error, onRetry, className, child
         data-state={state}
         aria-busy={state === "loading" || undefined}
         className={cn(
-          "group/answer-card flex w-full min-w-0 flex-col gap-4 rounded-lg bg-card p-4 text-card-foreground shadow-ring",
+          "group/answer-card @container/answer-card flex w-full min-w-0 flex-col gap-4 rounded-lg bg-card p-4 text-card-foreground shadow-ring",
           className
         )}
         {...props}
@@ -61,7 +61,7 @@ function AnswerCardHeader({ icon, title, source, action, className, ...props }: 
     return (
       <header data-slot="answer-card-header" className={cn("flex items-center gap-3", className)} {...props}>
         {icon && <Skeleton className="size-5 shrink-0 rounded-full" />}
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col">
           <Skeleton className="my-0.5 h-4 w-40 max-w-full rounded-full" />
           {source && <Skeleton className="my-0.5 h-3 w-24 max-w-full rounded-full" />}
         </div>
