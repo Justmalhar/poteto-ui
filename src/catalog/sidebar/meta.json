@@ -1,0 +1,25 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "The chat history rail on the warm stage, with white slab rows for the active chat.",
+  "lead": "The app shell's left rail: new chat, history grouped by day, projects and the account. It sits on the warm grey stage and marks the active chat as a white slab with a hairline ring. It folds to icons on desktop and becomes a floating sheet on mobile.",
+  "tier": "base",
+  "category": "Navigation",
+  "release": "v0.1",
+  "files": ["src/components/ui/sidebar.tsx", "src/hooks/use-mobile.ts"],
+  "dependencies": ["@base-ui/react", "class-variance-authority", "lucide-react"],
+  "registryDependencies": ["@poteto/button", "@poteto/sheet", "@poteto/input"],
+  "inspiration": ["shadcn Sidebar", "ChatGPT and Claude history rails"],
+  "demos": [
+    { "id": "sidebar-1", "title": "Chat history", "description": "Chats grouped under Today, Yesterday and Previous 7 days; the active one is a white slab and rows reveal a more button on hover." },
+    { "id": "sidebar-2", "title": "Badges, nesting and footer", "description": "A floating card rail with an outline search row, count badges, a nested project and the account in the footer." },
+    { "id": "sidebar-3", "title": "Collapse to icons", "description": "A trigger in the header folds the rail to a 48px icon strip, with tooltips naming each icon." },
+    { "id": "sidebar-4", "title": "Loading", "description": "Skeleton rows of varied width stand in for history and projects while chats load." }
+  ],
+  "props": [
+    { "name": "variant", "type": "\"sidebar\" | \"floating\" | \"inset\"", "default": "\"sidebar\"", "description": "On Sidebar. floating rings the rail as a card; inset rings the main area instead." },
+    { "name": "collapsible", "type": "\"offcanvas\" | \"icon\" | \"none\"", "default": "\"offcanvas\"", "description": "On Sidebar. How the rail hides on desktop: slide away, fold to icons, or never." },
+    { "name": "isActive", "type": "boolean", "default": "false", "description": "On SidebarMenuButton. Draws the white slab with a hairline ring." },
+    { "name": "showOnHover", "type": "boolean", "default": "false", "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only." }
+  ]
+}

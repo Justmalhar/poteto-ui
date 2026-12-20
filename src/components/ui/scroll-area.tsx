@@ -4,11 +4,25 @@ import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 import { cn } from "@/lib/utils"
 
+const edge = (axis: "x" | "y", side: "start" | "end") =>
+  `min(24px, var(--scroll-area-overflow-${axis}-${side}, 0px))`
+
+const fadeMask: React.CSSProperties = {
+  maskImage: [
+    `linear-gradient(to bottom, transparent, black ${edge("y", "start")}, black calc(100% - ${edge("y", "end")}), transparent)`,
+    `linear-gradient(to right, transparent, black ${edge("x", "start")}, black calc(100% - ${edge("x", "end")}), transparent)`,
+  ].join(", "),
+  maskComposite: "intersect",
+}
+
 function ScrollArea({
   className,
   children,
+  fade = true,
   ...props
-}: ScrollAreaPrimitive.Root.Props) {
+}: ScrollAreaPrimitive.Root.Props & {
+  fade?: boolean
+}) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -17,11 +31,14 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+        data-fade={fade || undefined}
+        style={fade ? fadeMask : undefined}
+        className="size-full rounded-[inherit] outline-none transition-shadow duration-[160ms] focus-visible:shadow-focus"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
       <ScrollBar />
+      <ScrollBar orientation="horizontal" />
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   )
@@ -38,14 +55,14 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+        "flex touch-none p-0.5 opacity-0 transition-opacity duration-[220ms] ease-out-soft select-none data-hovering:opacity-100 data-scrolling:opacity-100 data-scrolling:duration-0 data-horizontal:h-2.5 data-horizontal:flex-col data-vertical:h-full data-vertical:w-2.5",
         className
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-border"
+        className="relative flex-1 rounded-full bg-rule transition-colors duration-[160ms] hover:bg-ink-36"
       />
     </ScrollAreaPrimitive.Scrollbar>
   )

@@ -1,0 +1,22 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "A scroll container that fades 24px at whichever edges have content clipped.",
+  "lead": "Wraps anything that scrolls inside a fixed box: chat history, suggestion rows, tool logs. Each clipped edge fades out over 24px, and the fade disappears at the start or end so the first and last rows read clean. The thin thumb only shows while you hover or scroll.",
+  "tier": "base",
+  "category": "Layout",
+  "release": "v0.1",
+  "files": ["src/components/ui/scroll-area.tsx"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [],
+  "inspiration": ["boardui:foundations/scroll-fade", "shadcn Scroll Area"],
+  "demos": [
+    { "id": "scroll-area-1", "title": "Default", "description": "A chat history card of fourteen titles; the bottom edge fades until you reach the end." },
+    { "id": "scroll-area-2", "title": "Horizontal", "description": "A row of wash suggestion chips that scrolls sideways, fading at the right edge and then the left." },
+    { "id": "scroll-area-3", "title": "Fade on and off", "description": "The same tool log twice: with the 24px edge fade, and with fade turned off for a hard clip." },
+    { "id": "scroll-area-4", "title": "Thread", "description": "A short pricing conversation in a fixed height card, user bubbles right and assistant prose left." }
+  ],
+  "props": [
+    { "name": "fade", "type": "boolean", "default": "true", "description": "Masks a 24px fade at every edge where content is clipped." }
+  ]
+}

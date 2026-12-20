@@ -1,0 +1,23 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A confirm slab for irreversible actions, with a wash cancel and an ink or destructive confirm.",
+  "lead": "Asks for a decision before something that cannot be undone, like deleting a chat or clearing history. It shares the dialog's scrim, float tier and 0.98 settle, but cannot be dismissed by clicking outside. Cancel is a wash pill so the confirm reads first.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": ["src/components/ui/alert-dialog.tsx"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["shadcn Alert Dialog", "ChatGPT delete chat confirm"],
+  "demos": [
+    { "id": "alert-dialog-1", "title": "Default", "description": "An archive conversation confirm with a title, one line of context, a wash Cancel and an ink Archive pill." },
+    { "id": "alert-dialog-2", "title": "Media and small size", "description": "Two confirms: a default one with a brain icon in a wash circle, and a narrow sm one whose two pills split the footer in half." },
+    { "id": "alert-dialog-3", "title": "Destructive pending", "description": "A clear all chats confirm whose red Clear everything pill spins for a moment while Cancel greys out." },
+    { "id": "alert-dialog-4", "title": "Delete conversation", "description": "A chat history list where each row reveals a trash icon on hover; confirming removes that row." }
+  ],
+  "props": [
+    { "name": "size", "type": "\"default\" | \"sm\"", "default": "\"default\"", "description": "On AlertDialogContent. sm narrows to 320px, centers the header and splits the footer into two equal pills." },
+    { "name": "variant", "type": "Button variant", "default": "\"secondary\"", "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first." }
+  ]
+}

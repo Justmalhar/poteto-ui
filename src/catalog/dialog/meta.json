@@ -1,0 +1,24 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A 28px radius slab over a 32 percent scrim that settles in from 0.98 scale.",
+  "lead": "A modal window for one focused task, like renaming a chat or connecting a key. It floats on the float tier over a 32 percent black scrim and settles from 0.98 to full scale in 220ms. Footers carry pills, not a ruled tray.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": ["src/components/ui/dialog.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "registryDependencies": ["@poteto/button"],
+  "inspiration": ["shadcn Dialog", "Watermelon Dialog"],
+  "demos": [
+    { "id": "dialog-1", "title": "Default", "description": "A rename conversation dialog with a prefilled field, a wash Cancel pill and an ink Save pill." },
+    { "id": "dialog-2", "title": "Footer close", "description": "A release notes dialog with no corner close button; a single wash Close pill in the footer dismisses it." },
+    { "id": "dialog-3", "title": "Invalid and saving", "description": "An API key dialog whose field turns destructive for a bad prefix, then holds open with a spinner while saving." },
+    { "id": "dialog-4", "title": "Keyboard shortcuts", "description": "A ghost keyboard icon opens a list of chat shortcuts, each row ending in Kbd keys." }
+  ],
+  "props": [
+    { "name": "showCloseButton", "type": "boolean", "default": "true", "description": "On DialogContent. Draws the 28px ghost close circle in the top right corner." },
+    { "name": "showCloseButton (footer)", "type": "boolean", "default": "false", "description": "On DialogFooter. Appends a wash Close pill after the footer children." },
+    { "name": "open", "type": "boolean", "description": "Controls visibility. Pair with onOpenChange to block closing while work is pending." }
+  ]
+}

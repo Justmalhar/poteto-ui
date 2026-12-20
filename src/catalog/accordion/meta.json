@@ -1,0 +1,24 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Stacked disclosures separated by space, with a chevron that turns 180 degrees in 220ms.",
+  "lead": "A list of sections that open in place, for FAQs, settings groups and memory. Rows are separated by a 4px gap rather than rules, and an open row takes a faint wash. The chevron turns 180 degrees in 220ms while the height eases open.",
+  "tier": "base",
+  "category": "Layout",
+  "release": "v0.1",
+  "files": ["src/components/ui/accordion.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "registryDependencies": [],
+  "inspiration": ["shadcn Accordion", "ChatGPT memory manager"],
+  "demos": [
+    { "id": "accordion-1", "title": "Default", "description": "Three assistant FAQs, one open at a time, each row a 44px pill that washes on hover." },
+    { "id": "accordion-2", "title": "Multiple open", "description": "Context window and Tools both start open; Rate limits opens alongside them instead of closing the others." },
+    { "id": "accordion-3", "title": "Disabled row", "description": "A data controls list where the Single sign on row is faded with a lock icon and cannot open." },
+    { "id": "accordion-4", "title": "Memory groups", "description": "A card of saved memories grouped as Work, Places and Preferences, each with an icon and a count." }
+  ],
+  "props": [
+    { "name": "multiple", "type": "boolean", "default": "false", "description": "On Accordion. Lets several rows stay open at once." },
+    { "name": "defaultValue", "type": "any[]", "description": "On Accordion. Values of the rows open on first render." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "On AccordionItem. Fades the row to half and blocks opening." }
+  ]
+}

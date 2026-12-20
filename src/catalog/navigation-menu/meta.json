@@ -1,0 +1,23 @@
+{
+  "name": "navigation-menu",
+  "title": "Navigation Menu",
+  "description": "Pill triggers that open a float tier panel which morphs between menus.",
+  "lead": "Top navigation for the marketing or docs side of an AI product. Triggers are 36px pills that wash on hover and hold a firmer wash while open. The panel floats with a 20px radius and resizes smoothly as you move between menus.",
+  "tier": "base",
+  "category": "Navigation",
+  "release": "v0.1",
+  "files": ["src/components/ui/navigation-menu.tsx"],
+  "dependencies": ["@base-ui/react", "class-variance-authority", "lucide-react"],
+  "registryDependencies": [],
+  "inspiration": ["shadcn Navigation Menu", "bencho slab pills"],
+  "demos": [
+    { "id": "navigation-menu-1", "title": "Default", "description": "Product opens a two column panel of four products with icons; Resources opens a narrow list, the panel resizing between them." },
+    { "id": "navigation-menu-2", "title": "Links only", "description": "Four pill links with no panels; the current page holds a firm wash." },
+    { "id": "navigation-menu-3", "title": "Disabled trigger", "description": "Models opens a list of three models; Enterprise is faded and will not open." },
+    { "id": "navigation-menu-4", "title": "Site header", "description": "A ringed pill header with a wordmark, a Guides menu, two plain links and an ink Try it button." }
+  ],
+  "props": [
+    { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": "On NavigationMenu. How the floating panel aligns to its trigger." },
+    { "name": "active", "type": "boolean", "default": "false", "description": "On NavigationMenuLink. Marks the link for the current page." }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A swipeable bottom sheet with a 36 by 4 grabber, the mobile home of chat actions.",
+  "lead": "The bottom sheet that carries message actions, feedback and the model picker on phones. It rises on the float tier with a 28px top radius and a 36 by 4 grabber, and follows the finger when swiped down. It can also open from the left, right or top.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.1",
+  "files": ["src/components/ui/drawer.tsx"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [],
+  "inspiration": ["vaul", "iOS sheets", "ChatGPT mobile model picker"],
+  "demos": [
+    { "id": "drawer-1", "title": "Default", "description": "A bottom sheet with the grabber on top and four full width ghost rows: copy, regenerate, edit prompt and share." },
+    { "id": "drawer-2", "title": "Grabber and direction", "description": "One bottom sheet with the grabber hidden, and one drawer that slides in from the right with a file list." },
+    { "id": "drawer-3", "title": "Feedback states", "description": "A thumbs down opens a sheet of reason chips; Send feedback stays disabled until one is picked, then spins." },
+    { "id": "drawer-4", "title": "Model picker", "description": "A ghost model name pill opens a bottom sheet of four models, the current one washed and ticked." }
+  ],
+  "props": [
+    { "name": "showSwipeHandle", "type": "boolean", "default": "true", "description": "On Drawer. Draws the 36 by 4 grabber at the leading edge." },
+    { "name": "swipeDirection", "type": "\"down\" | \"up\" | \"left\" | \"right\"", "default": "\"down\"", "description": "On Drawer. The edge it closes toward; down makes it a bottom sheet." },
+    { "name": "snapPoints", "type": "DrawerSnapPoint[]", "description": "On Drawer. Heights the sheet rests at between closed and full." }
+  ]
+}

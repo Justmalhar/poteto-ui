@@ -1,0 +1,24 @@
+{
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Draggable split panes on a hairline handle with an optional slab grip.",
+  "lead": "Split views the reader can rebalance, like a chat beside its canvas. Panels are divided by a 1px hairline that firms on hover, with a 12px invisible grab zone and an optional white grip. Sizes take percentages or pixels.",
+  "tier": "base",
+  "category": "Layout",
+  "release": "v0.1",
+  "files": ["src/components/ui/resizable.tsx"],
+  "dependencies": ["react-resizable-panels"],
+  "registryDependencies": [],
+  "inspiration": ["shadcn Resizable", "ChatGPT canvas split view"],
+  "demos": [
+    { "id": "resizable-1", "title": "Default", "description": "A chat pane and a canvas pane split evenly by a hairline you can drag either way." },
+    { "id": "resizable-2", "title": "Vertical", "description": "An editor above a test output pane, split by a horizontal hairline." },
+    { "id": "resizable-3", "title": "Grip and limits", "description": "A white pill grip on the handle; the left pane stops at 20 and 60 percent." },
+    { "id": "resizable-4", "title": "Chat workspace", "description": "Three panes: a collapsible history list on the stage, the conversation, and a canvas with a gripped handle." }
+  ],
+  "props": [
+    { "name": "withHandle", "type": "boolean", "default": "false", "description": "On ResizableHandle. Draws a 6 by 32 white grip on the hairline." },
+    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "On ResizablePanelGroup. The axis panels are laid out along." },
+    { "name": "defaultSize", "type": "number | string", "description": "On ResizablePanel. Numbers are pixels, strings like \"40%\" are percentages." }
+  ]
+}
