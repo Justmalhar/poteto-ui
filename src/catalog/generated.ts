@@ -4,6 +4,753 @@ import type { CatalogMeta } from "./types"
 
 export const catalog: CatalogMeta[] = [
   {
+    "name": "accordion",
+    "title": "Accordion",
+    "description": "Stacked disclosures separated by space, with a chevron that turns 180 degrees in 220ms.",
+    "lead": "A list of sections that open in place, for FAQs, settings groups and memory. Rows are separated by a 4px gap rather than rules, and an open row takes a faint wash. The chevron turns 180 degrees in 220ms while the height eases open.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn Accordion",
+      "ChatGPT memory manager"
+    ],
+    "demos": [
+      {
+        "id": "accordion-1",
+        "title": "Default",
+        "description": "Three assistant FAQs, one open at a time, each row a 44px pill that washes on hover."
+      },
+      {
+        "id": "accordion-2",
+        "title": "Multiple open",
+        "description": "Context window and Tools both start open; Rate limits opens alongside them instead of closing the others."
+      },
+      {
+        "id": "accordion-3",
+        "title": "Disabled row",
+        "description": "A data controls list where the Single sign on row is faded with a lock icon and cannot open."
+      },
+      {
+        "id": "accordion-4",
+        "title": "Memory groups",
+        "description": "A card of saved memories grouped as Work, Places and Preferences, each with an icon and a count."
+      }
+    ],
+    "props": [
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "On Accordion. Lets several rows stay open at once."
+      },
+      {
+        "name": "defaultValue",
+        "type": "any[]",
+        "description": "On Accordion. Values of the rows open on first render."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "On AccordionItem. Fades the row to half and blocks opening."
+      }
+    ]
+  },
+  {
+    "name": "agent-plan",
+    "title": "Agent plan",
+    "description": "A live step list with a glyph and a timer per step under a Step 3 of 7 bar.",
+    "lead": "The plan a running agent is working through, one 32px row per step. Each row carries a glyph that moves from an empty circle to a spinner to a green check, or a red x when it fails, and its elapsed time in mono. The active label shimmers, and a 4px bar under Step 3 of 7 fills as steps finish.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/agent-plan.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/progress",
+      "@poteto/spinner",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "boardui (concept): Agent Progress",
+      "bencho:checklist",
+      "bencho:step-player"
+    ],
+    "demos": [
+      {
+        "id": "agent-plan-1",
+        "title": "Live run",
+        "description": "Seven steps tick through one at a time: the active label shimmers beside a spinner and a counting timer, finished rows settle to grey with a green check, and the header climbs from Step 1 of 7 to 7 of 7 done. A Replay pill restarts it."
+      },
+      {
+        "id": "agent-plan-2",
+        "title": "A step failed",
+        "description": "A migration plan stopped at Step 4 of 6: three checks, a red x on the production import at 63.4s, two empty circles, and the explanation below."
+      }
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
+        "description": "The plan in order. Elapsed is in seconds and hidden while pending."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Plan\"",
+        "description": "Heading at the top left."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring."
+      }
+    ]
+  },
+  {
+    "name": "agent-thinking",
+    "title": "Agent thinking",
+    "description": "An ink indicator, a shimmering status label and an elapsed timer.",
+    "lead": "The status line that sits above the composer while a response is being worked on. Four indicators share one anatomy: a 16px mark, a label with a slow shimmer, and a monospace timer that counts in tenths. With reduced motion the grid rests at 36% ink and the label stops shimmering, while the timer keeps counting.",
+    "tier": "ai",
+    "category": "Reasoning",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/agent-thinking.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:application/agent-thinking"
+    ],
+    "demos": [
+      {
+        "id": "agent-thinking-1",
+        "title": "Variants",
+        "description": "Wave, orbit, pulse and bars stacked, each with a shimmering label and a ticking 0.0s timer."
+      },
+      {
+        "id": "agent-thinking-2",
+        "title": "Changing status",
+        "description": "A wave line stepping through Thinking, Searching the codebase, Reading auth/session.ts and Writing the fix, above a muted pulse with no shimmer or timer."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"wave\" | \"orbit\" | \"pulse\" | \"bars\"",
+        "default": "\"wave\"",
+        "description": "Wave sweeps a diagonal band across a 3 by 3 grid; orbit circles it; pulse breathes one dot; bars is a tiny waveform."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Thinking\"",
+        "description": "What the agent is doing right now."
+      },
+      {
+        "name": "showTimer",
+        "type": "boolean",
+        "default": "true",
+        "description": "Elapsed seconds since mount in tabular numerals."
+      },
+      {
+        "name": "shimmer",
+        "type": "boolean",
+        "default": "true",
+        "description": "Sweeps a highlight across the label every 3.4s."
+      },
+      {
+        "name": "tone",
+        "type": "\"ink\" | \"muted\"",
+        "default": "\"ink\"",
+        "description": "Ink for the active step, muted for a quieter waiting state."
+      }
+    ]
+  },
+  {
+    "name": "agent-workspace",
+    "title": "Agent Workspace",
+    "description": "Three resizable panes: chat history, the thread, and a panel for artifacts and tool output.",
+    "lead": "A workspace for an agent that writes files and calls tools. Chat history sits on the left with search and date groups, the conversation in the middle, and the latest reply's artifact and tool call on the right. On phones the history becomes a sheet and the right panel a bottom drawer.",
+    "tier": "template",
+    "category": "Templates",
+    "release": "v0.1",
+    "files": [
+      "src/components/templates/agent-workspace.tsx",
+      "src/components/templates/workspace-history.tsx",
+      "src/components/templates/workspace-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "react-resizable-panels"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/code-block",
+      "@poteto/drawer",
+      "@poteto/empty-state",
+      "@poteto/resizable",
+      "@poteto/sidebar",
+      "@poteto/tabs",
+      "@poteto/thread",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "boardui (concept): AI Chat",
+      "boardui:application/agent-chat"
+    ],
+    "demos": [
+      {
+        "id": "agent-workspace-1",
+        "title": "Workspace",
+        "description": "Seven past chats under Today, Yesterday, Previous 7 days and Previous 30 days with a search field; open one or send a prompt and the right panel fills with the code artifact and the tool call behind it."
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultModel",
+        "type": "string",
+        "default": "\"poteto-large\"",
+        "description": "Model id selected in the composer's model picker on first render."
+      }
+    ]
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "description": "An inline notice on a ringed slab, with tinted status versions and an action slot.",
+    "lead": "A notice that stays in the flow of the page. The default is a ringed slab with an ink-3 icon; destructive, warn and ok tint the slab and color only the icon, so the text keeps full contrast.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/alert.tsx"
+    ],
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:base/notification"
+    ],
+    "demos": [
+      {
+        "id": "alert-1",
+        "title": "Default",
+        "description": "A ringed alert with an info icon, a title and a one line description about a model update."
+      },
+      {
+        "id": "alert-2",
+        "title": "Status",
+        "description": "Three tinted alerts stacked: a red failed upload, an amber rate limit warning and a green export success."
+      },
+      {
+        "id": "alert-3",
+        "title": "Title only",
+        "description": "Compact alerts with just an icon and a title, for short notices such as an offline banner."
+      },
+      {
+        "id": "alert-4",
+        "title": "Context nearly full",
+        "description": "An amber alert above a composer saying the context is 92 percent full, with a Compact action pill on the right that clears it."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"destructive\" | \"warn\" | \"ok\"",
+        "default": "\"default\"",
+        "description": "Status variants tint the slab and color the icon solid."
+      },
+      {
+        "name": "AlertAction",
+        "type": "component",
+        "description": "Pins buttons to the right edge, vertically centered."
+      }
+    ]
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "description": "A confirm slab for irreversible actions, with a wash cancel and an ink or destructive confirm.",
+    "lead": "Asks for a decision before something that cannot be undone, like deleting a chat or clearing history. It shares the dialog's scrim, float tier and 0.98 settle, but cannot be dismissed by clicking outside. Cancel is a wash pill so the confirm reads first.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/alert-dialog.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "shadcn Alert Dialog",
+      "ChatGPT delete chat confirm"
+    ],
+    "demos": [
+      {
+        "id": "alert-dialog-1",
+        "title": "Default",
+        "description": "An archive conversation confirm with a title, one line of context, a wash Cancel and an ink Archive pill."
+      },
+      {
+        "id": "alert-dialog-2",
+        "title": "Media and small size",
+        "description": "Two confirms: a default one with a brain icon in a wash circle, and a narrow sm one whose two pills split the footer in half."
+      },
+      {
+        "id": "alert-dialog-3",
+        "title": "Destructive pending",
+        "description": "A clear all chats confirm whose red Clear everything pill spins for a moment while Cancel greys out."
+      },
+      {
+        "id": "alert-dialog-4",
+        "title": "Delete conversation",
+        "description": "A chat history list where each row reveals a trash icon on hover; confirming removes that row."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\"",
+        "default": "\"default\"",
+        "description": "On AlertDialogContent. sm narrows to 320px, centers the header and splits the footer into two equal pills."
+      },
+      {
+        "name": "variant",
+        "type": "Button variant",
+        "default": "\"secondary\"",
+        "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."
+      }
+    ]
+  },
+  {
+    "name": "answer-card",
+    "title": "Answer Card",
+    "description": "The shared 20px frame every generative answer is drawn in, with loading, ready, error and stale states.",
+    "lead": "One frame so a thread of mixed answers reads as one product. A header with a 20px icon, a title and a source line, a body for the answer and a footer of up to four 28px pills. Loading keeps the exact final shape with skeleton bars, error swaps the body for an alert with Retry, and stale adds an updated line to the source.",
+    "tier": "generative",
+    "category": "Frame",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/answer-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/skeleton"
+    ],
+    "inspiration": [
+      "assistant-ui generative UI examples",
+      "boardui (concept): generative cards"
+    ],
+    "demos": [
+      {
+        "id": "answer-card-1",
+        "title": "Ready",
+        "description": "A currency answer under a one line reply: the converted amount rolls in as a big figure beside a green up triangle pill, with Swap, Copy and Rate alert pills below."
+      },
+      {
+        "id": "answer-card-2",
+        "title": "All four states",
+        "description": "Pills above the card switch it between loading skeleton bars, the ready rate with a red down pill, an error alert with Retry, and a stale source line reading Updated 2h ago."
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy shown in the body when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error body."
+      },
+      {
+        "name": "skeleton",
+        "type": "ReactNode",
+        "description": "On AnswerCardBody: the loading shape of the body. Match the ready layout so nothing shifts."
+      },
+      {
+        "name": "pill",
+        "type": "boolean",
+        "default": "false",
+        "description": "On AnswerCardDelta: draws the change as a 22px tinted pill with its triangle."
+      }
+    ]
+  },
+  {
+    "name": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "description": "A box that holds a fixed width to height ratio for images, video and previews.",
+    "lead": "Keeps a box at a fixed ratio as its width changes, so media never shifts the layout while it loads. Give it a width and a ratio, and put the image, video or placeholder inside.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/aspect-ratio.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn aspect-ratio"
+    ],
+    "demos": [
+      {
+        "id": "aspect-ratio-1",
+        "title": "Default",
+        "description": "A 16 by 9 video placeholder at 20px radius with a play icon centered on a wash."
+      },
+      {
+        "id": "aspect-ratio-2",
+        "title": "Ratios",
+        "description": "Square, 4 by 3 and 9 by 16 boxes at the same width, each labeled with its ratio."
+      },
+      {
+        "id": "aspect-ratio-3",
+        "title": "Generating image",
+        "description": "A square image slot holding a shimmering skeleton and a glass percent pill while an image renders."
+      },
+      {
+        "id": "aspect-ratio-4",
+        "title": "Attachment grid",
+        "description": "Four square attachment thumbnails in a row, each a wash tile with a file type icon."
+      }
+    ],
+    "props": [
+      {
+        "name": "ratio",
+        "type": "number",
+        "description": "Width divided by height, such as 16 / 9."
+      }
+    ]
+  },
+  {
+    "name": "attachments",
+    "title": "Attachments",
+    "description": "File tiles and image thumbnails that land one by one with an upload ring.",
+    "lead": "The files waiting to go out with a message. Each tile lands 60ms after the one before it, carries a 16px ring while it uploads and lets the ring vanish once the file is in. A small glass remove button sits on the corner on hover and stays visible on touch.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/attachments.tsx",
+      "src/components/ui/attachment.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "@base-ui/react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "boardui (concept): Composer Attachments",
+      "shadcn attachment"
+    ],
+    "demos": [
+      {
+        "id": "attachments-1",
+        "title": "Files and images",
+        "description": "Two 56px gradient thumbnails and three 52px file tiles with type glyphs, sizes and a remove button on hover."
+      },
+      {
+        "id": "attachments-2",
+        "title": "Uploading",
+        "description": "Three files landing in a 60ms stagger, each upload ring filling at its own pace and vanishing when done; Upload again replays it."
+      },
+      {
+        "id": "attachments-3",
+        "title": "Failed upload",
+        "description": "A finished Word file next to a PDF tile with a destructive ring and Upload failed in place of its size."
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ComposerAttachment[]",
+        "description": "id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Shows the remove button on every tile."
+      }
+    ]
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "description": "Circles at 20, 24, 32 and 40px with initials on a wash and overlapping groups.",
+    "lead": "A circle for a person or an agent. Images get a hairline inset ring; without one, initials sit on a 6% wash. Groups overlap by 6px, each avatar cut out by a 2px ring in the card color.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:huddle"
+    ],
+    "demos": [
+      {
+        "id": "avatar-1",
+        "title": "Sizes",
+        "description": "Initials avatars at 20, 24, 32 and 40px, left to right."
+      },
+      {
+        "id": "avatar-2",
+        "title": "Fallbacks",
+        "description": "An image that fails to load falls back to initials, next to an agent avatar with a bot icon and an ink avatar for the assistant."
+      },
+      {
+        "id": "avatar-3",
+        "title": "Presence",
+        "description": "Three avatars with a status dot: green for online, amber for away, and a 24px avatar whose dot hides its icon."
+      },
+      {
+        "id": "avatar-4",
+        "title": "Group",
+        "description": "Four overlapping avatars cut out by a 2px card ring, ending in a +5 count circle, at 24 and 32px."
+      },
+      {
+        "id": "avatar-5",
+        "title": "Shared thread",
+        "description": "A thread header: the title, a group of three collaborators and a line saying who is viewing now."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"",
+        "default": "\"default\"",
+        "description": "20, 24, 32 or 40px. Initials and badges scale with it."
+      },
+      {
+        "name": "AvatarBadge",
+        "type": "component",
+        "description": "A dot at the bottom right, ringed in the card color. Color it with a className such as bg-ok."
+      },
+      {
+        "name": "AvatarGroupCount",
+        "type": "component",
+        "description": "A trailing wash circle for the overflow count."
+      }
+    ]
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "description": "22px meta pills in ink, wash and outline, plus status pills with a solid dot.",
+    "lead": "A 22px pill for counts, labels and status. Ink and wash carry plain labels; ok, warn and destructive tint the pill and lead with a solid 6px dot, so status never rests on color alone.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:base/badges"
+    ],
+    "demos": [
+      {
+        "id": "badge-1",
+        "title": "Variants",
+        "description": "Ink, wash, outline and ghost badges in a row, each 22px tall with 11px labels."
+      },
+      {
+        "id": "badge-2",
+        "title": "Status",
+        "description": "Completed, Rate limited and Failed badges, each a tinted pill led by a solid green, amber or red dot."
+      },
+      {
+        "id": "badge-3",
+        "title": "With icons",
+        "description": "Badges with a leading 12px icon: Pro with sparkles, Verified with a check, and a trailing arrow on an outline link badge."
+      },
+      {
+        "id": "badge-4",
+        "title": "Counts",
+        "description": "Tabular count badges on a sidebar list: 12 unread chats in ink and 3 drafts in wash, aligned to the right edge."
+      },
+      {
+        "id": "badge-5",
+        "title": "Message header",
+        "description": "An assistant message header with the model name, a New badge and a Completed status badge beside the timestamp."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"ink\" | \"secondary\" | \"wash\" | \"outline\" | \"ghost\" | \"link\" | \"ok\" | \"warn\" | \"destructive\"",
+        "default": "\"default\"",
+        "description": "Default and ink are the same solid pill; secondary and wash are the same 6% wash. Status variants add a dot."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "description": "Render as another element, such as a link, which gains a hover wash."
+      }
+    ]
+  },
+  {
+    "name": "branch-switcher",
+    "title": "Branch switcher",
+    "description": "A 2 / 3 pager for moving between regenerated or edited versions of a turn.",
+    "lead": "Every regenerate or edit forks the conversation. The switcher steps through those versions with two ghost chevrons around a caption counter in tabular numerals, and hides itself when there is only one version.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/branch-switcher.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:application/agent-chat",
+      "assistant-ui Branches"
+    ],
+    "demos": [
+      {
+        "id": "branch-switcher-1",
+        "title": "Switching versions",
+        "description": "An assistant answer on version 3 of 3; each chevron press streams in that version of the travel tip."
+      },
+      {
+        "id": "branch-switcher-2",
+        "title": "Edge states",
+        "description": "One pager on version 1 with the left chevron faded, one on 4 / 4 with the right chevron faded."
+      }
+    ],
+    "props": [
+      {
+        "name": "index",
+        "type": "number",
+        "description": "Zero-based index of the version on screen."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "description": "Total versions. Below 2 the switcher renders nothing."
+      },
+      {
+        "name": "onIndexChange",
+        "type": "(index: number) => void",
+        "description": "Called with the next or previous index."
+      }
+    ]
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "description": "A 13px trail of muted links ending in the current page at full ink.",
+    "lead": "Shows where a chat lives, from workspace to project to conversation. Links are muted and step to full ink on hover; the current page is ink at weight 500 and truncates instead of wrapping. Separators are decorative chevrons at the faintest ink.",
+    "tier": "base",
+    "category": "Navigation",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/breadcrumb.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn Breadcrumb",
+      "Claude project chat header"
+    ],
+    "demos": [
+      {
+        "id": "breadcrumb-1",
+        "title": "Default",
+        "description": "Projects, Launch week and the current Press release draft, split by faint chevrons."
+      },
+      {
+        "id": "breadcrumb-2",
+        "title": "Slash separator",
+        "description": "An agent path with slash separators, ending in a monospace agent slug."
+      },
+      {
+        "id": "breadcrumb-3",
+        "title": "Collapsed and truncated",
+        "description": "Middle levels folded into an ellipsis, and a long final title cut off with an ellipsis at 192px."
+      },
+      {
+        "id": "breadcrumb-4",
+        "title": "Chat header",
+        "description": "A glass pill header with a folder icon breadcrumb on the left and a ghost Share pill on the right."
+      }
+    ],
+    "props": [
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "description": "On BreadcrumbLink. Renders a router link instead of a plain anchor."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "<ChevronRightIcon />",
+        "description": "On BreadcrumbSeparator. Replaces the chevron, for example with a slash."
+      }
+    ]
+  },
+  {
     "name": "button",
     "title": "Button",
     "description": "Ink, wash, outline, ghost and destructive pills that press instead of lift.",
@@ -72,13 +819,5678 @@ export const catalog: CatalogMeta[] = [
         "description": "Swaps the label for a spinner without changing width, and disables the button."
       }
     ]
+  },
+  {
+    "name": "button-group",
+    "title": "Button Group",
+    "description": "Fused pills that share one outer radius with a hairline between segments.",
+    "lead": "Groups related actions into one fused pill. Outer corners stay round, inner corners go square, and a 1px hairline marks each seam. Use it for split buttons, branch switchers and compact toolbars.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/button-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/separator"
+    ],
+    "inspiration": [
+      "boardui:base/buttons"
+    ],
+    "demos": [
+      {
+        "id": "button-group-1",
+        "title": "Outline group",
+        "description": "Three outline pills fused into one: Copy, Share and Export, with a hairline at each seam."
+      },
+      {
+        "id": "button-group-2",
+        "title": "Sizes and orientation",
+        "description": "Small and default outline groups on top, and a vertical group that stacks Edit, Retry and Delete below."
+      },
+      {
+        "id": "button-group-3",
+        "title": "Split button",
+        "description": "An ink Run tool pill fused to a chevron menu trigger, next to the same split button disabled at half opacity."
+      },
+      {
+        "id": "button-group-4",
+        "title": "Branch switcher",
+        "description": "A wash group under a reply: previous arrow, a 2 / 3 counter and next arrow, which step through regenerated answers."
+      },
+      {
+        "id": "button-group-5",
+        "title": "Composer toolbar",
+        "description": "Attach, Search and Think as one outline group in a composer, with Think toggled on in wash."
+      }
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Fuses segments side by side or stacked."
+      },
+      {
+        "name": "ButtonGroupSeparator",
+        "type": "component",
+        "description": "A 1px rule between wash or ink segments, which have no ring of their own."
+      },
+      {
+        "name": "ButtonGroupText",
+        "type": "component",
+        "description": "A wash segment for static text such as a counter or a label."
+      }
+    ]
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "description": "A month grid of 36px day circles: today ringed, selected in ink, ranges in wash.",
+    "lead": "A month of 36px day circles for picking a date or a range. Today wears a thin ink ring, the chosen day fills with ink, and a range joins its two ink ends with a wash band. Put it in a Popover to make a date picker.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "react-day-picker",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "shadcn Calendar"
+    ],
+    "demos": [
+      {
+        "id": "calendar-1",
+        "title": "Single day",
+        "description": "This month with today ringed and the day after tomorrow filled with ink."
+      },
+      {
+        "id": "calendar-2",
+        "title": "Range",
+        "description": "A week long range with ink circles at both ends joined by a wash band, captioned with its dates."
+      },
+      {
+        "id": "calendar-3",
+        "title": "Disabled days",
+        "description": "Past days and weekends are faded and cannot be picked, with a caption about scheduling agent runs."
+      },
+      {
+        "id": "calendar-4",
+        "title": "Schedule a prompt",
+        "description": "A card with a saved prompt and a Pick a day pill that opens the calendar in a popover and closes on pick."
+      },
+      {
+        "id": "calendar-5",
+        "title": "Month and year dropdowns",
+        "description": "The caption becomes month and year pills that open native lists between 2024 and 2027."
+      }
+    ],
+    "props": [
+      {
+        "name": "mode",
+        "type": "\"single\" | \"multiple\" | \"range\"",
+        "description": "Selection model, from react-day-picker."
+      },
+      {
+        "name": "captionLayout",
+        "type": "\"label\" | \"dropdown\" | \"dropdown-months\" | \"dropdown-years\"",
+        "default": "\"label\"",
+        "description": "Plain month label or month and year dropdowns."
+      },
+      {
+        "name": "showOutsideDays",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the trailing days of neighbouring months in a quiet ink."
+      },
+      {
+        "name": "buttonVariant",
+        "type": "Button variant",
+        "default": "\"ghost\"",
+        "description": "Variant of the previous and next month buttons."
+      }
+    ]
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "description": "A white slab at 20px radius, flat on the stage and ringed on white.",
+    "lead": "The slab every panel is cut from. It sits flat on the grey stage and takes a 1px hairline ring when it sits on white. Padding is 20px, or 16px at the small size.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/card.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho slabs"
+    ],
+    "demos": [
+      {
+        "id": "card-1",
+        "title": "Default",
+        "description": "A card with a title, a one line description, a paragraph and a footer holding Cancel and Save."
+      },
+      {
+        "id": "card-2",
+        "title": "Sizes",
+        "description": "Default and small cards side by side: 20px padding with a 16px title, then 16px padding with a 14px title."
+      },
+      {
+        "id": "card-3",
+        "title": "Stroke and stage",
+        "description": "The same card twice on a grey stage: flat with stroke off, then with its hairline ring, which reads the same on white."
+      },
+      {
+        "id": "card-4",
+        "title": "Usage with action",
+        "description": "A usage card with a Pro badge in the action slot, a 30px token figure and a progress track."
+      },
+      {
+        "id": "card-5",
+        "title": "Shared answer",
+        "description": "An answer card as it appears in a thread: avatar, the shared question, a two line excerpt and an Open chat footer link."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\"",
+        "default": "\"default\"",
+        "description": "20px or 16px padding and gaps."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px hairline ring. Turn it off for a flat slab on the stage."
+      }
+    ]
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "description": "A swipeable row of slides with ringed arrow buttons, horizontal or vertical.",
+    "lead": "Embla underneath, Poteto on top: slides spaced 12px apart, ringed circular arrows that press instead of lift, and arrow keys once the region has focus. With reduced motion on, the arrows jump instead of gliding.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/carousel.tsx"
+    ],
+    "dependencies": [
+      "embla-carousel-react",
+      "motion",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "bencho:carousel",
+      "shadcn Carousel"
+    ],
+    "demos": [
+      {
+        "id": "carousel-1",
+        "title": "Prompt starters",
+        "description": "One ringed card per slide, each a starter prompt like Plan a trip, with arrow buttons on either side."
+      },
+      {
+        "id": "carousel-2",
+        "title": "Free scrolling chips",
+        "description": "A drag free row of wash suggestion chips at their natural widths, several visible at once."
+      },
+      {
+        "id": "carousel-3",
+        "title": "Vertical",
+        "description": "Numbered research steps stacked two at a time, with up and down arrows above and below."
+      },
+      {
+        "id": "carousel-4",
+        "title": "Image variations",
+        "description": "An assistant reply with four generated tiles to swipe through, dots that stretch for the current one, and a Save 1 of 4 button."
+      }
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Scroll axis."
+      },
+      {
+        "name": "opts",
+        "type": "EmblaOptionsType",
+        "description": "Embla options such as align, loop and dragFree."
+      },
+      {
+        "name": "setApi",
+        "type": "(api: CarouselApi) => void",
+        "description": "Receives the Embla API for custom dots or counters."
+      }
+    ]
+  },
+  {
+    "name": "chart",
+    "title": "Chart",
+    "description": "Recharts in the Poteto data palette, with a mono option and hover that dims the other series.",
+    "lead": "A thin wrapper around Recharts that colors series from the five step data palette: blue for chat, violet for files, orange for tools, yellow for system, green for memory. Hover a mark or a legend chip and every other series falls back to 22% opacity. Set mono for ink strengths instead of hues.",
+    "tier": "base",
+    "category": "Data",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/chart.tsx"
+    ],
+    "dependencies": [
+      "recharts",
+      "cn"
+    ],
+    "inspiration": [
+      "bencho:stacked-bars",
+      "bencho:budget-donut",
+      "shadcn Chart"
+    ],
+    "demos": [
+      {
+        "id": "chart-1",
+        "title": "Stacked bars",
+        "description": "A week of token use stacked as chat, files and tools in blue, violet and orange; hovering a band dims the other two."
+      },
+      {
+        "id": "chart-2",
+        "title": "Mono",
+        "description": "Grouped monthly bars for three models drawn in full, 76% and 54% ink instead of hues."
+      },
+      {
+        "id": "chart-3",
+        "title": "Latency lines",
+        "description": "Two smooth lines for first token and full reply time across a working day, with a shared tooltip."
+      },
+      {
+        "id": "chart-4",
+        "title": "Context donut",
+        "description": "A donut of the context window split into all five kinds with the total in the middle; hovering a legend chip isolates its slice."
+      },
+      {
+        "id": "chart-5",
+        "title": "Answer card",
+        "description": "An assistant reply about monthly spend above a ringed card with a big figure and four rounded weekly bars."
+      }
+    ],
+    "props": [
+      {
+        "name": "config",
+        "type": "ChartConfig",
+        "description": "On ChartContainer. Label and color per series key; colors become --color-<key>."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ChartContainer. Swaps chart-1 to chart-5 for ink at 100, 76, 54, 36 and 22%."
+      },
+      {
+        "name": "indicator",
+        "type": "\"dot\" | \"line\" | \"dashed\"",
+        "default": "\"dot\"",
+        "description": "On ChartTooltipContent. Shape of the series swatch."
+      },
+      {
+        "name": "nameKey",
+        "type": "string",
+        "description": "On ChartTooltipContent and ChartLegendContent. Data field used to look up labels."
+      }
+    ]
+  },
+  {
+    "name": "chat-starter",
+    "title": "Chat Starter",
+    "description": "A complete chat screen: empty state, streaming replies, stop, model picker and context ring.",
+    "lead": "A single chat page assembled only from Poteto Base and AI elements. It opens on an empty state, thinks, streams a markdown reply with code and a citation, and lets you stop, continue, copy or regenerate. Replies come from a small local scripted responder, so it runs with no network and no API key until you swap in your own endpoint.",
+    "tier": "template",
+    "category": "Templates",
+    "release": "v0.1",
+    "files": [
+      "src/components/templates/chat-starter.tsx",
+      "src/components/templates/chat-composer.tsx",
+      "src/components/templates/chat-turns.tsx",
+      "src/components/templates/use-scripted-chat.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/context-meter",
+      "@poteto/empty-state",
+      "@poteto/inline-citation",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/model-picker",
+      "@poteto/sources",
+      "@poteto/stopped-run",
+      "@poteto/streaming-text",
+      "@poteto/suggestions",
+      "@poteto/thread"
+    ],
+    "inspiration": [
+      "boardui:application/agent-chat"
+    ],
+    "demos": [
+      {
+        "id": "chat-starter-1",
+        "title": "Chat screen",
+        "description": "An empty state with four suggestion chips; pick one or press Enter to see Thinking, then a streamed reply with a code block, a citation pill and message actions. The send button turns into stop while it streams."
+      },
+      {
+        "id": "chat-starter-2",
+        "title": "Phone width",
+        "description": "The same screen at 375px with a debugging greeting, three chips and Poteto Fast selected; stopping mid reply leaves a Stopped by you marker with a Continue pill."
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "default": "\"What are we building today?\"",
+        "description": "Display line on the empty state."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One muted line under the greeting."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "description": "Chips under the composer on the empty state. Picking one sends it."
+      },
+      {
+        "name": "defaultModel",
+        "type": "string",
+        "default": "\"poteto-large\"",
+        "description": "Model id selected in the composer's model picker on first render."
+      }
+    ]
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "description": "An 18px box that fills with ink and draws its tick over 220ms.",
+    "lead": "Checkbox sits on the track grey when off and fills with ink when on. The tick is drawn as a stroke over 220ms and erased faster on the way out, and the indeterminate state shows a short bar instead.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/checkbox.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:checklist",
+      "bencho:liq-toggle"
+    ],
+    "demos": [
+      {
+        "id": "checkbox-1",
+        "title": "Default",
+        "description": "One checkbox with its label; click it to watch the tick draw in."
+      },
+      {
+        "id": "checkbox-2",
+        "title": "Indeterminate",
+        "description": "A Select all parent that shows a bar while only some of its three tool checkboxes are on."
+      },
+      {
+        "id": "checkbox-3",
+        "title": "States",
+        "description": "Disabled off and on checkboxes faded to half, and an invalid unchecked box ringed in red with its error."
+      },
+      {
+        "id": "checkbox-4",
+        "title": "Agent task list",
+        "description": "An agent plan with four steps as checkboxes; checked steps strike through and the count updates."
+      }
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "Controlled state. Pair with onCheckedChange."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a bar instead of a tick for a partly selected group."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "description": "Rings the box in the destructive hue."
+      }
+    ]
+  },
+  {
+    "name": "code-block",
+    "title": "Code block",
+    "description": "Shiki-highlighted code on a wash slab with a language label and a copy button.",
+    "lead": "Fenced code from an assistant reply. It highlights line by line as the code streams, so finished lines never retokenize, and long lines scroll inside the block instead of the page. Copy swaps to a check for 1.6 seconds.",
+    "tier": "ai",
+    "category": "Renderers",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/code-block.tsx",
+      "src/components/ui/code-block.tsx",
+      "src/hooks/use-highlighted-code.ts",
+      "src/lib/highlighter.tsx"
+    ],
+    "dependencies": [
+      "shiki",
+      "lucide-react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho code panes",
+      "assistant-ui Code block"
+    ],
+    "demos": [
+      {
+        "id": "code-block-1",
+        "title": "Streaming code",
+        "description": "A TypeScript retry helper typing itself into a block labeled retry.ts, highlighted as each line completes, looping."
+      },
+      {
+        "id": "code-block-2",
+        "title": "Line numbers and headerless",
+        "description": "A Python function with a filename header and line numbers, above a one-line bash command whose copy button shows on hover."
+      }
+    ],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "description": "The source. It can grow while streaming."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "\"text\"",
+        "description": "Shiki language id or alias such as ts, py or sh. Unknown languages render plain."
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "description": "Shown in the header in place of the language."
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds a gutter of line numbers."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": "false",
+        "description": "Wraps long lines instead of scrolling them."
+      },
+      {
+        "name": "showHeader",
+        "type": "boolean",
+        "default": "true",
+        "description": "Without a header the copy button floats in the corner on hover."
+      }
+    ]
+  },
+  {
+    "name": "collapsible",
+    "title": "Collapsible",
+    "description": "One disclosure that folds its panel open, for earlier messages, thoughts and tool details.",
+    "lead": "A single trigger and panel, unstyled at the trigger so it can be a pill, a row or a line of text. The panel eases its height and fades in over 260ms, and collapses instantly under reduced motion. Reasoning and tool call cards are built on it.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/collapsible.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn Collapsible",
+      "Claude thinking disclosure"
+    ],
+    "demos": [
+      {
+        "id": "collapsible-1",
+        "title": "Default",
+        "description": "A ghost Show 3 earlier messages pill above the latest user bubble unfolds three older bubbles."
+      },
+      {
+        "id": "collapsible-2",
+        "title": "Open by default",
+        "description": "A Thought for 8 seconds line whose chevron points down and reveals the reasoning on a faint wash."
+      },
+      {
+        "id": "collapsible-3",
+        "title": "Disabled",
+        "description": "A Reading 4 files card with a spinner, faded and locked shut while the step runs."
+      },
+      {
+        "id": "collapsible-4",
+        "title": "Tool call details",
+        "description": "A Searched the web card with a source count that opens into three source rows with their hosts."
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "On Collapsible. Starts with the panel open."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "On Collapsible. Blocks the trigger from toggling."
+      }
+    ]
+  },
+  {
+    "name": "color",
+    "title": "Color",
+    "description": "One ink mixed into one slab, a ten step wash ladder, and a five hue data palette.",
+    "lead": "Every grey in Poteto is a percentage of ink mixed into the slab it sits on, so the same token is right in light mode, dark mode and on any card. Color only appears when it carries information: a series in a chart or the status of a run. Every swatch on this page reads its CSS variable live, so toggle the theme and watch it flip.",
+    "tier": "foundation",
+    "category": "Foundations",
+    "release": "v0.1",
+    "files": [
+      "src/app/globals.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho pane tokens",
+      "boardui:foundations/color"
+    ],
+    "demos": [
+      {
+        "id": "color-1",
+        "title": "The ink model",
+        "description": "The same five wash utilities on a white card and on a card whose slab is set to the stage grey; each chip recomputes against its own slab."
+      },
+      {
+        "id": "color-2",
+        "title": "Base tokens",
+        "description": "Labelled swatches for the shadcn variables and the --pt- extensions, each showing its token name and role."
+      },
+      {
+        "id": "color-3",
+        "title": "Wash ladder",
+        "description": "A strip on a card stepping from wash-faint at 4% to ink-76 at 76%, each rung named with its mix and use."
+      },
+      {
+        "id": "color-4",
+        "title": "Data and status",
+        "description": "The chart-1 to chart-5 series as a stacked context bar with its mono ink alternative beside it, then the four solid status colours."
+      }
+    ]
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "description": "A text field that filters a floating list as you type, single or as chips.",
+    "lead": "Type to narrow a long list, then pick with the pointer or arrow keys. The list floats under the field with the same 36px rows and sliding wash highlight as every Poteto menu. With multiple, picks become wash chips that pop into the field.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/combobox.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu",
+      "@poteto/button",
+      "@poteto/input-group"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Combobox"
+    ],
+    "demos": [
+      {
+        "id": "combobox-1",
+        "title": "Code block language",
+        "description": "An empty field that filters eight programming languages as you type and shows a quiet message when none match."
+      },
+      {
+        "id": "combobox-2",
+        "title": "Clearable",
+        "description": "A field prefilled with Rewrite in plain English and an x button that clears it."
+      },
+      {
+        "id": "combobox-3",
+        "title": "Context files as chips",
+        "description": "Two file chips sit in the field; typing filters the rest and picking one adds another chip."
+      },
+      {
+        "id": "combobox-4",
+        "title": "Disabled",
+        "description": "A faded agent field that cannot open, with a caption explaining handoff is paused during a run."
+      }
+    ],
+    "props": [
+      {
+        "name": "showTrigger",
+        "type": "boolean",
+        "default": "true",
+        "description": "On ComboboxInput. Shows the chevron button that opens the list."
+      },
+      {
+        "name": "showClear",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ComboboxInput. Shows an x button that clears the value."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "On Combobox. Keeps the list open and collects values, shown with ComboboxChips."
+      },
+      {
+        "name": "anchor",
+        "type": "RefObject<HTMLElement>",
+        "description": "On ComboboxContent. Element the list aligns to, from useComboboxAnchor when using chips."
+      }
+    ]
+  },
+  {
+    "name": "command",
+    "title": "Command",
+    "description": "A searchable list of actions with a sliding highlight, inline or in a dialog.",
+    "lead": "The palette behind ⌘K and slash commands. A wash search row filters grouped 36px rows, and a single highlight springs between them as you type or arrow through. Shortcuts sit on the right as Kbd keys; wrap it in CommandDialog to float it over the app.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/command.tsx"
+    ],
+    "dependencies": [
+      "cmdk",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu",
+      "@poteto/dialog",
+      "@poteto/kbd"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Command"
+    ],
+    "demos": [
+      {
+        "id": "command-1",
+        "title": "Palette",
+        "description": "A floating palette with a wash search row over Start and Settings groups of iconed actions."
+      },
+      {
+        "id": "command-2",
+        "title": "Shortcuts",
+        "description": "Five actions such as New chat and Regenerate, each with its Kbd shortcut on the right."
+      },
+      {
+        "id": "command-3",
+        "title": "Checked, disabled and empty",
+        "description": "Web search carries a tick, Terminal access is faded with a lock, and typing an unknown name shows the empty line."
+      },
+      {
+        "id": "command-4",
+        "title": "Slash commands",
+        "description": "A composer holding a slash with a commands palette above it; typing narrows the list and Enter inserts the command."
+      },
+      {
+        "id": "command-5",
+        "title": "Dialog",
+        "description": "A Search chats button with a ⌘K key opens the palette in a centered dialog listing recent chats."
+      }
+    ],
+    "props": [
+      {
+        "name": "shouldFilter",
+        "type": "boolean",
+        "default": "true",
+        "description": "On Command. Set false to filter the items yourself."
+      },
+      {
+        "name": "heading",
+        "type": "ReactNode",
+        "description": "On CommandGroup. Caption shown above the group."
+      },
+      {
+        "name": "onSelect",
+        "type": "(value: string) => void",
+        "description": "On CommandItem. Runs on click or Enter."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Command Palette\"",
+        "description": "On CommandDialog. Screen reader title for the dialog."
+      }
+    ]
+  },
+  {
+    "name": "composer",
+    "title": "Composer",
+    "description": "A 28px slab that grows to eight lines and morphs its send button into stop.",
+    "lead": "Where every message starts. The textarea grows line by line on a folding curve, files drop straight onto it, and the action circle morphs between disabled, send and stop in place instead of swapping buttons. Enter sends, Shift+Enter adds a line, Escape stops a reply that is streaming.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/composer.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "boardui:application/agent-chat (agent-composer)",
+      "boardui (concept): Composer"
+    ],
+    "demos": [
+      {
+        "id": "composer-1",
+        "title": "Toolbar",
+        "description": "Single-line 52px composer with the plus, a Sonnet 5.5 model chip, the mic and a washed-out disabled send circle that turns ink once you type."
+      },
+      {
+        "id": "composer-2",
+        "title": "Send and stop",
+        "description": "A prefilled prompt; pressing Enter morphs the send arrow into a 12px stop square that runs for four seconds or until Escape."
+      },
+      {
+        "id": "composer-3",
+        "title": "Multi-line draft",
+        "description": "A seven-line email draft grown to its full height, with the buttons resting on the bottom line."
+      },
+      {
+        "id": "composer-4",
+        "title": "Attachments and context",
+        "description": "Two file tiles above the textarea and a 16px context ring in the toolbar; files you add land with an upload ring that fills and disappears."
+      },
+      {
+        "id": "composer-5",
+        "title": "Disabled",
+        "description": "The whole composer faded to half while the connection to the model comes back."
+      }
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "\"idle\" | \"streaming\"",
+        "default": "\"idle\"",
+        "description": "Streaming turns the action circle into a stop square and makes Escape call onStop."
+      },
+      {
+        "name": "onSubmit",
+        "type": "(value: string) => void",
+        "description": "Called on Enter or the send circle with the current text. The composer clears itself afterwards."
+      },
+      {
+        "name": "onFiles",
+        "type": "(files: File[]) => void",
+        "description": "Shows the plus button and enables dropping files onto the composer."
+      },
+      {
+        "name": "model",
+        "type": "ReactNode",
+        "description": "Slot for a model chip, usually ModelPicker."
+      },
+      {
+        "name": "tools",
+        "type": "ReactNode",
+        "description": "Slot for extra toolbar controls such as ContextRing."
+      },
+      {
+        "name": "attachments",
+        "type": "ReactNode",
+        "description": "Slot rendered above the textarea, usually Attachments."
+      },
+      {
+        "name": "maxRows",
+        "type": "number",
+        "default": "8",
+        "description": "Lines the textarea grows to before it scrolls."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "The 1px hairline ring. Off removes it entirely."
+      }
+    ]
+  },
+  {
+    "name": "context-menu",
+    "title": "Context Menu",
+    "description": "The dropdown menu, opened by right click or long press where the pointer is.",
+    "lead": "Every menu row from Dropdown Menu, opened at the pointer instead of under a button. Right click a message to copy, quote or delete it; long press does the same on touch. The wash highlight slides between rows just as it does in every other Poteto menu.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/context-menu.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Context Menu"
+    ],
+    "demos": [
+      {
+        "id": "context-menu-1",
+        "title": "Message menu",
+        "description": "Right clicking a user bubble opens Copy, Reply, Edit message and a red Delete row."
+      },
+      {
+        "id": "context-menu-2",
+        "title": "Shortcuts and submenu",
+        "description": "An assistant reply whose menu shows Kbd shortcuts and a Copy as submenu with Markdown, Plain text and HTML."
+      },
+      {
+        "id": "context-menu-3",
+        "title": "Checkbox and radio items",
+        "description": "A sidebar chat row whose menu toggles Pinned and Mute, and moves the chat between three folders."
+      },
+      {
+        "id": "context-menu-4",
+        "title": "Disabled while streaming",
+        "description": "A reply still being written: Stop and Copy so far are live while Regenerate and Edit reply are faded out."
+      }
+    ],
+    "props": [
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"right\"",
+        "description": "On ContextMenuContent. Which side of the pointer the menu opens to."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"destructive\"",
+        "default": "\"default\"",
+        "description": "On ContextMenuItem. Destructive turns the row red."
+      }
+    ]
+  },
+  {
+    "name": "context-meter",
+    "title": "Context meter",
+    "description": "How full the context window is, by kind, with a Compact that squeezes it down.",
+    "lead": "A card that splits the model's context window into chat, files, tools, system and memory, as one stacked bar or a field of dots. Point at a kind and it holds while the rest fall back, and the figure rolls to its share. Compact folds the chat down with a squeeze; the 16px ring variant lives in the composer toolbar.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/context-meter.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "bencho:context-meter (MIT, ported)"
+    ],
+    "demos": [
+      {
+        "id": "context-meter-1",
+        "title": "Stacked bar",
+        "description": "175.6K of 200K in a 40px stacked bar with five colored kinds and grey room left; Compact folds the blue chat segment while the bar gives a squeeze and the figure rolls down."
+      },
+      {
+        "id": "context-meter-2",
+        "title": "Dot field",
+        "description": "The same window as 200 dots on a 20 by 10 grid; hovering a dot or chip dims every other kind to 0.22 and Compact ripples the freed dots back to grey."
+      },
+      {
+        "id": "context-meter-3",
+        "title": "Mono, read only",
+        "description": "A 1000K session shown in four ink strengths instead of hues, with no Compact action."
+      },
+      {
+        "id": "context-meter-4",
+        "title": "Composer ring",
+        "description": "A composer with the 16px context ring beside the send circle; each send moves it from 62% to 84% in amber and 97% in red, with the exact count on hover."
+      }
+    ],
+    "props": [
+      {
+        "name": "kinds",
+        "type": "{ id: string; name: string; k: number; compactTo?: number; color?: string }[]",
+        "description": "Token counts in thousands. Kinds with compactTo shrink on Compact."
+      },
+      {
+        "name": "window",
+        "type": "number",
+        "default": "200",
+        "description": "Context window size in thousands of tokens."
+      },
+      {
+        "name": "variant",
+        "type": "\"bar\" | \"field\"",
+        "default": "\"bar\"",
+        "description": "One stacked bar or a 20 by 10 field of dots."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swap the chart hues for ink strengths."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hide the Compact action."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "The 1px hairline ring. Off removes it entirely."
+      }
+    ]
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "description": "A 28px radius slab over a 32 percent scrim that settles in from 0.98 scale.",
+    "lead": "A modal window for one focused task, like renaming a chat or connecting a key. It floats on the float tier over a 32 percent black scrim and settles from 0.98 to full scale in 220ms. Footers carry pills, not a ruled tray.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/dialog.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "shadcn Dialog",
+      "Watermelon Dialog"
+    ],
+    "demos": [
+      {
+        "id": "dialog-1",
+        "title": "Default",
+        "description": "A rename conversation dialog with a prefilled field, a wash Cancel pill and an ink Save pill."
+      },
+      {
+        "id": "dialog-2",
+        "title": "Footer close",
+        "description": "A release notes dialog with no corner close button; a single wash Close pill in the footer dismisses it."
+      },
+      {
+        "id": "dialog-3",
+        "title": "Invalid and saving",
+        "description": "An API key dialog whose field turns destructive for a bad prefix, then holds open with a spinner while saving."
+      },
+      {
+        "id": "dialog-4",
+        "title": "Keyboard shortcuts",
+        "description": "A ghost keyboard icon opens a list of chat shortcuts, each row ending in Kbd keys."
+      }
+    ],
+    "props": [
+      {
+        "name": "showCloseButton",
+        "type": "boolean",
+        "default": "true",
+        "description": "On DialogContent. Draws the 28px ghost close circle in the top right corner."
+      },
+      {
+        "name": "showCloseButton (footer)",
+        "type": "boolean",
+        "default": "false",
+        "description": "On DialogFooter. Appends a wash Close pill after the footer children."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controls visibility. Pair with onOpenChange to block closing while work is pending."
+      }
+    ]
+  },
+  {
+    "name": "drawer",
+    "title": "Drawer",
+    "description": "A swipeable bottom sheet with a 36 by 4 grabber, the mobile home of chat actions.",
+    "lead": "The bottom sheet that carries message actions, feedback and the model picker on phones. It rises on the float tier with a 28px top radius and a 36 by 4 grabber, and follows the finger when swiped down. It can also open from the left, right or top.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/drawer.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "vaul",
+      "iOS sheets",
+      "ChatGPT mobile model picker"
+    ],
+    "demos": [
+      {
+        "id": "drawer-1",
+        "title": "Default",
+        "description": "A bottom sheet with the grabber on top and four full width ghost rows: copy, regenerate, edit prompt and share."
+      },
+      {
+        "id": "drawer-2",
+        "title": "Grabber and direction",
+        "description": "One bottom sheet with the grabber hidden, and one drawer that slides in from the right with a file list."
+      },
+      {
+        "id": "drawer-3",
+        "title": "Feedback states",
+        "description": "A thumbs down opens a sheet of reason chips; Send feedback stays disabled until one is picked, then spins."
+      },
+      {
+        "id": "drawer-4",
+        "title": "Model picker",
+        "description": "A ghost model name pill opens a bottom sheet of four models, the current one washed and ticked."
+      }
+    ],
+    "props": [
+      {
+        "name": "showSwipeHandle",
+        "type": "boolean",
+        "default": "true",
+        "description": "On Drawer. Draws the 36 by 4 grabber at the leading edge."
+      },
+      {
+        "name": "swipeDirection",
+        "type": "\"down\" | \"up\" | \"left\" | \"right\"",
+        "default": "\"down\"",
+        "description": "On Drawer. The edge it closes toward; down makes it a bottom sheet."
+      },
+      {
+        "name": "snapPoints",
+        "type": "DrawerSnapPoint[]",
+        "description": "On Drawer. Heights the sheet rests at between closed and full."
+      }
+    ]
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "description": "A floating menu of 36px rows where one wash highlight slides between items.",
+    "lead": "The menu behind every overflow button and model switcher. It floats on the float tier at 20px radius with 6px padding, and a single wash highlight springs from row to row instead of each row lighting up on its own. Shortcuts sit on the right as Kbd keys.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/dropdown-menu.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "motion",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/kbd"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Dropdown Menu"
+    ],
+    "demos": [
+      {
+        "id": "dropdown-menu-1",
+        "title": "Chat actions",
+        "description": "A ghost icon button opens Rename, Pin, Share and Archive with a red Delete chat row below a hairline."
+      },
+      {
+        "id": "dropdown-menu-2",
+        "title": "Shortcuts and submenu",
+        "description": "Copy, Regenerate and Edit prompt carry Kbd shortcuts; Export as opens a second menu to the right."
+      },
+      {
+        "id": "dropdown-menu-3",
+        "title": "Checkbox and radio items",
+        "description": "Two checkbox rows toggle what shows in the thread and a radio group picks the response length, each marked by a right-hand tick."
+      },
+      {
+        "id": "dropdown-menu-4",
+        "title": "Labels, inset and disabled",
+        "description": "An attach menu with section labels, inset rows aligned to iconed rows, and two disabled rows faded to half."
+      },
+      {
+        "id": "dropdown-menu-5",
+        "title": "Model picker",
+        "description": "A composer bar whose ghost Sonnet 5.5 pill opens a radio list of three models, each with a quiet note on the right."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"destructive\"",
+        "default": "\"default\"",
+        "description": "On DropdownMenuItem. Destructive turns the label, icon and highlight red."
+      },
+      {
+        "name": "inset",
+        "type": "boolean",
+        "default": "false",
+        "description": "On items and labels. Indents the text to line up with rows that have a 16px icon."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"start\"",
+        "description": "On DropdownMenuContent. Edge of the trigger the menu lines up with."
+      },
+      {
+        "name": "sideOffset",
+        "type": "number",
+        "default": "6",
+        "description": "On DropdownMenuContent. Gap between trigger and menu in pixels."
+      }
+    ]
+  },
+  {
+    "name": "edit-message",
+    "title": "Edit message",
+    "description": "Edit a sent message in place, with a note that saving starts a new branch.",
+    "lead": "Turns a sent user bubble back into a field without leaving the thread. A note under the field says that saving forks the conversation, so nothing is lost. Enter saves, Shift+Enter adds a line, and Escape cancels.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/edit-message.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/branch-switcher",
+      "@poteto/message"
+    ],
+    "inspiration": [
+      "assistant-ui Edit message"
+    ],
+    "demos": [
+      {
+        "id": "edit-message-1",
+        "title": "Edit in place",
+        "description": "Hover the user bubble and press the pencil; saving a changed question adds a 2 / 2 branch switcher and streams a new answer."
+      },
+      {
+        "id": "edit-message-2",
+        "title": "Editor open",
+        "description": "The editor already open on a contract request, with the branch note, a ghost Cancel pill and an ink Save pill that stays disabled until the text changes."
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "The message as originally sent."
+      },
+      {
+        "name": "onSave",
+        "type": "(value: string) => void",
+        "description": "Called with the trimmed new text. Save is disabled until the text changes."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "Called by Cancel or Escape."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "Text beside the branch icon explaining what saving does."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "default": "true",
+        "description": "Focuses the field with the caret at the end on mount."
+      }
+    ]
+  },
+  {
+    "name": "elevation",
+    "title": "Elevation",
+    "description": "Flat, ring, inset ring, float and glass, one focus ring, and the radius scale.",
+    "lead": "Most surfaces are flat: a white slab on the warm stage needs no edge at all. A one pixel spread ring separates same-tone layers without shifting layout, a soft float shadow is reserved for menus and popovers, and glass only appears over content that moves underneath. Every corner comes from a seven step radius scale.",
+    "tier": "foundation",
+    "category": "Foundations",
+    "release": "v0.1",
+    "files": [
+      "src/app/globals.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho pane edge",
+      "boardui:foundations/elevation"
+    ],
+    "demos": [
+      {
+        "id": "elevation-1",
+        "title": "Tiers",
+        "description": "Five tiles on the stage: a flat slab, a ring, an inset ring, a float and a glass layer over a moving colour field, each named with its utility."
+      },
+      {
+        "id": "elevation-2",
+        "title": "Focus ring",
+        "description": "A wash pill, an input and an ink Send button showing the two band focus ring; the ink fill swaps its outer band to signal blue. Tab through to see it live."
+      },
+      {
+        "id": "elevation-3",
+        "title": "Radius scale",
+        "description": "Seven squares from rounded-dot at 2px to rounded-full, each labelled with its token, value and typical use."
+      }
+    ]
+  },
+  {
+    "name": "empty",
+    "title": "Empty",
+    "description": "A centered empty state with an icon circle, a title, a line of help and an action.",
+    "lead": "What a surface shows before it has content. An icon on a wash circle, a 16px title and one line that says what to do next, with the action right below.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/empty.tsx"
+    ],
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho slabs"
+    ],
+    "demos": [
+      {
+        "id": "empty-1",
+        "title": "Default",
+        "description": "No conversations yet: a chat icon in a wash circle, a title, one line of help and an ink New chat button."
+      },
+      {
+        "id": "empty-2",
+        "title": "On a card",
+        "description": "An empty project files card on the grey stage with Upload and Connect Drive buttons."
+      },
+      {
+        "id": "empty-3",
+        "title": "No results",
+        "description": "A search that matched nothing, showing the query in the description and a link style Clear search action."
+      },
+      {
+        "id": "empty-4",
+        "title": "New chat greeting",
+        "description": "The first screen of a new chat: a display greeting and four wash suggestion chips, plain media with no icon circle."
+      }
+    ],
+    "props": [
+      {
+        "name": "EmptyMedia variant",
+        "type": "\"default\" | \"icon\"",
+        "default": "\"default\"",
+        "description": "Icon puts a 20px lucide icon in a 40px wash circle."
+      }
+    ]
+  },
+  {
+    "name": "empty-state",
+    "title": "Empty state",
+    "description": "A display greeting, one quiet line, the composer and a few suggestions.",
+    "lead": "The first screen of a new chat. A large greeting in the display family, one muted line of guidance, the composer ready for typing and three or four suggestions under it. No illustrations: the composer is the thing to look at.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/empty-state.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/composer",
+      "@poteto/suggestions"
+    ],
+    "inspiration": [
+      "boardui (concept): Empty state",
+      "assistant-ui (concept): Welcome"
+    ],
+    "demos": [
+      {
+        "id": "empty-state-1",
+        "title": "Greeting",
+        "description": "Good morning in 52px display type, a muted question under it, the default composer and four suggestion chips; a chip or Enter starts the chat."
+      },
+      {
+        "id": "empty-state-2",
+        "title": "Custom composer",
+        "description": "A personal greeting with a composer carrying the plus and an Opus 5.5 chip with effort, above three coding suggestions."
+      }
+    ],
+    "props": [
+      {
+        "name": "greeting",
+        "type": "ReactNode",
+        "description": "The headline. 32px on mobile, 52px from md."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One line of muted guidance."
+      },
+      {
+        "name": "suggestions",
+        "type": "Suggestion[]",
+        "default": "[]",
+        "description": "Chips under the composer."
+      },
+      {
+        "name": "onSubmit",
+        "type": "(value: string) => void",
+        "description": "Receives the composer text or the picked suggestion."
+      },
+      {
+        "name": "composer",
+        "type": "ReactNode",
+        "description": "Replaces the default composer."
+      }
+    ]
+  },
+  {
+    "name": "error-state",
+    "title": "Error state",
+    "description": "An inline card with a red circle-x, one line of reason and a Retry pill.",
+    "lead": "What a failed turn leaves behind. A hairline card sits where the reply would have been, with a solid destructive icon, a plain reason and a 28px wash Retry pill. Rate limits count down in tabular numerals before Retry unlocks, and the card is never filled red.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/error-state.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "assistant-ui Error state"
+    ],
+    "demos": [
+      {
+        "id": "error-state-1",
+        "title": "Retry a dropped reply",
+        "description": "A dropped connection card under a billing question; Retry spins for a moment, then the answer streams in, and the error returns to loop."
+      },
+      {
+        "id": "error-state-2",
+        "title": "Rate limit and no retry",
+        "description": "A rate limit card counting down Retry in 15s until the pill unlocks, above an unsupported file card with no action."
+      }
+    ],
+    "props": [
+      {
+        "name": "reason",
+        "type": "ReactNode",
+        "description": "One plain sentence saying what went wrong."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Shows the Retry pill when set."
+      },
+      {
+        "name": "retryAfter",
+        "type": "number",
+        "description": "Seconds to wait. Retry stays disabled and counts down until zero."
+      },
+      {
+        "name": "retrying",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swaps the pill label for a spinner while the retry runs."
+      },
+      {
+        "name": "retryLabel",
+        "type": "string",
+        "default": "\"Retry\"",
+        "description": "Label of the pill."
+      }
+    ]
+  },
+  {
+    "name": "event-card",
+    "title": "Event Card",
+    "description": "An event with a date block, time range and attendee stack, plus an editable create variant.",
+    "lead": "EventCard shows a calendar event from a tool: a date block, the title, day and time range, location or call link and an overlapping attendee stack, with Add to calendar as the primary pill. EventCreateCard is the draft an assistant proposes before saving, with editable title, date, start, end and removable guests.",
+    "tier": "generative",
+    "category": "Calendar",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/event-card.tsx"
+    ],
+    "dependencies": [
+      "date-fns",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/avatar",
+      "@poteto/input",
+      "@poteto/skeleton",
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "Poteto",
+      "assistant-ui generative calendar example"
+    ],
+    "demos": [
+      {
+        "id": "event-card-1",
+        "title": "Ready",
+        "description": "A design review on Tuesday, Dec 22 from 2:00 PM to 2:45 PM with a video link, four avatars plus a +2 count, and Add to calendar turning into a disabled Added pill."
+      },
+      {
+        "id": "event-card-2",
+        "title": "Create event",
+        "description": "An editable draft with title, date, start and end fields and two removable guest chips; Create event replaces it with the saved event card."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "CalendarEventData",
+        "description": "The tool output: title, start and end as local ISO strings, calendar, location, conference and attendees."
+      },
+      {
+        "name": "added",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the primary pill into a disabled Added to calendar."
+      },
+      {
+        "name": "onAdd",
+        "type": "() => void",
+        "description": "Called by Add to calendar."
+      },
+      {
+        "name": "draft",
+        "type": "EventDraft",
+        "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
+      },
+      {
+        "name": "onCreate",
+        "type": "(event: CalendarEventData) => void",
+        "description": "On EventCreateCard: called with the edited event. Disabled while the title is empty or the end is not after the start."
+      }
+    ]
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "description": "Label, control, hint and error stacked with consistent spacing and invalid state.",
+    "lead": "Field is the layout around a control: label, description and error in one group, vertical, horizontal or responsive. Mark a field invalid once and the label and error take the destructive hue together. Wrap a Field in FieldLabel to turn a whole option into a selectable card.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/field.tsx"
+    ],
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "@poteto/label",
+      "@poteto/separator"
+    ],
+    "inspiration": [
+      "bencho:label-input",
+      "Watermelon Field"
+    ],
+    "demos": [
+      {
+        "id": "field-1",
+        "title": "Default",
+        "description": "A vertical field: Assistant name label, a filled input and a muted description below."
+      },
+      {
+        "id": "field-2",
+        "title": "Fieldset",
+        "description": "A Connect a provider fieldset with a legend, two fields in a group, and an Or separator before a third."
+      },
+      {
+        "id": "field-3",
+        "title": "Invalid and disabled",
+        "description": "An invalid temperature field with a red label and error, above a disabled field faded to half."
+      },
+      {
+        "id": "field-4",
+        "title": "Choice cards",
+        "description": "Two horizontal fields wrapped as selectable cards, each a checkbox beside a title and hint; the checked card takes the ink ring."
+      }
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+        "default": "\"vertical\"",
+        "description": "On Field. Responsive stacks until its FieldGroup container is md wide."
+      },
+      {
+        "name": "data-invalid",
+        "type": "boolean",
+        "description": "On Field. Turns the label and error text destructive."
+      },
+      {
+        "name": "errors",
+        "type": "Array<{ message?: string } | undefined>",
+        "description": "On FieldError. Deduplicated; several render as a list."
+      },
+      {
+        "name": "variant",
+        "type": "\"legend\" | \"label\"",
+        "default": "\"legend\"",
+        "description": "On FieldLegend. Legend is 16px, label matches FieldLabel."
+      }
+    ]
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover Card",
+    "description": "A float tier preview that opens when the pointer rests on a link or mention.",
+    "lead": "A preview that appears after the pointer rests on a mention, citation or model name. It uses the same float tier panel as Popover but opens on hover and focus, so it never takes a click. Keep it to information the reader could live without.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/hover-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "inspiration": [
+      "shadcn Hover Card"
+    ],
+    "demos": [
+      {
+        "id": "hover-card-1",
+        "title": "Mention",
+        "description": "Resting on an underlined @maya in a sentence opens a card with initials, name, a short bio and last active time."
+      },
+      {
+        "id": "hover-card-2",
+        "title": "Citation preview",
+        "description": "A small wash 1 citation chip in a reply opens a source card above it with domain, title and a three line excerpt."
+      },
+      {
+        "id": "hover-card-3",
+        "title": "Sides and delay",
+        "description": "Four wash pills that open a card on each side after a shorter 200ms rest."
+      },
+      {
+        "id": "hover-card-4",
+        "title": "Model details",
+        "description": "The model name under an answer opens a card with a one line summary and three wash stat tiles."
+      }
+    ],
+    "props": [
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "600",
+        "description": "On HoverCardTrigger. Milliseconds of rest before opening."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"bottom\"",
+        "description": "On HoverCardContent. Preferred side."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"center\"",
+        "description": "On HoverCardContent. Alignment against the trigger."
+      }
+    ]
+  },
+  {
+    "name": "iconography",
+    "title": "Iconography",
+    "description": "Lucide at 14, 16, 18 and 20px, stroke 2, ink-3 at rest and full ink on hover.",
+    "lead": "Poteto draws every icon with lucide-react at a stroke width of 2. Size follows the control: 14 inside a 28px pill, 16 in most controls, 18 in the composer toolbar, 20 standing alone. Icons rest in ink-3 and take full ink on hover; status icons keep their solid status colour.",
+    "tier": "foundation",
+    "category": "Foundations",
+    "release": "v0.1",
+    "files": [
+      "src/app/globals.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho icon buttons",
+      "boardui:foundations/iconography"
+    ],
+    "demos": [
+      {
+        "id": "iconography-1",
+        "title": "Sizes",
+        "description": "The same five chat icons at 14, 16, 18 and 20px with stroke 2, each row labelled with its size and where it is used."
+      },
+      {
+        "id": "iconography-2",
+        "title": "Rest and hover",
+        "description": "A message action row whose icons rest in ink-3 and turn full ink with a wash circle on hover, beside a static pair showing both colours."
+      },
+      {
+        "id": "iconography-3",
+        "title": "Status icons",
+        "description": "Success, error, warning and info icons in their solid status colours next to the run states they mark."
+      }
+    ]
+  },
+  {
+    "name": "inline-citation",
+    "title": "Inline Citation",
+    "description": "An 18px numbered pill inside a sentence that opens its source on hover or focus.",
+    "lead": "A citation index set inline with the answer, in tabular numerals on a wash pill so a run of them never shifts the line. Hovering or focusing it opens a floating card with the site, the page title and a short excerpt. It is a real link, so a click opens the source.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/inline-citation.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "@poteto/sources"
+    ],
+    "inspiration": [
+      "assistant-ui Inline citation",
+      "Perplexity answer citations"
+    ],
+    "demos": [
+      {
+        "id": "inline-citation-1",
+        "title": "In a paragraph",
+        "description": "Three numbered pills inside an assistant paragraph; hovering one floats a card with a letter favicon, domain, title and excerpt."
+      },
+      {
+        "id": "inline-citation-2",
+        "title": "Stacked in a list",
+        "description": "A bulleted answer where one claim carries two adjacent pills and a source without an excerpt shows only its title."
+      }
+    ],
+    "props": [
+      {
+        "name": "index",
+        "type": "number",
+        "description": "The number shown in the pill, matching the source's position in the Sources row."
+      },
+      {
+        "name": "source",
+        "type": "{ url: string; title: string; description?: string }",
+        "description": "The page the claim rests on. The domain and favicon letter come from url."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "200",
+        "description": "Milliseconds of hover before the card opens. Focus opens it at once."
+      }
+    ]
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "description": "A 36px text field on a hairline ring that firms to ink when focused.",
+    "lead": "The single line field every form in Poteto starts from. It sits on the ring tier at rounded-sm, washes faintly on hover and draws a 45 percent ink ring when focused. Invalid fields swap the ring for the destructive hue without moving a pixel.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/input.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:label-input"
+    ],
+    "demos": [
+      {
+        "id": "input-1",
+        "title": "Default",
+        "description": "A single 36px API key field with a placeholder, resting on a faint hairline ring."
+      },
+      {
+        "id": "input-2",
+        "title": "Types",
+        "description": "Email, password, number and file inputs stacked, each at the same 36px height."
+      },
+      {
+        "id": "input-3",
+        "title": "States",
+        "description": "A disabled field faded to half above an invalid field ringed in red with its error line."
+      },
+      {
+        "id": "input-4",
+        "title": "Rename chat",
+        "description": "An inline rename row from a chat sidebar: the title field beside Cancel and Save pills."
+      }
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "React.HTMLInputTypeAttribute",
+        "default": "\"text\"",
+        "description": "Any native input type; file inputs style their button as inline text."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "description": "Swaps the hairline for a destructive ring."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades to half and stops pointer events."
+      }
+    ]
+  },
+  {
+    "name": "input-group",
+    "title": "Input Group",
+    "description": "A field with icons, text, kbd hints and pill buttons sitting inside its ring.",
+    "lead": "Input Group puts addons inside the field instead of beside it: a search icon, a unit, a shortcut, a send button. The whole group carries one ring and one focus state, so the field reads as a single object.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/textarea"
+    ],
+    "inspiration": [
+      "bencho:label-input"
+    ],
+    "demos": [
+      {
+        "id": "input-group-1",
+        "title": "Search",
+        "description": "A search field with a leading magnifier icon and a trailing Cmd K hint."
+      },
+      {
+        "id": "input-group-2",
+        "title": "Addons",
+        "description": "Three fields with text addons: a https prefix, a tokens suffix and a dollar budget with a USD unit."
+      },
+      {
+        "id": "input-group-3",
+        "title": "States",
+        "description": "A copyable share link with a ghost copy button that turns to a check, a disabled group and an invalid group."
+      },
+      {
+        "id": "input-group-4",
+        "title": "Prompt field",
+        "description": "A compact chat prompt: an auto-growing textarea with an attach button and a model label below, and an ink send circle."
+      }
+    ],
+    "props": [
+      {
+        "name": "align",
+        "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+        "default": "\"inline-start\"",
+        "description": "On InputGroupAddon. Inline addons sit beside the control; block addons stack above or below it."
+      },
+      {
+        "name": "size",
+        "type": "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\"",
+        "default": "\"xs\"",
+        "description": "On InputGroupButton. 24 or 28px pills and circles that fit inside the 36px field."
+      },
+      {
+        "name": "variant",
+        "type": "ButtonProps[\"variant\"]",
+        "default": "\"ghost\"",
+        "description": "On InputGroupButton. Any Button variant."
+      }
+    ]
+  },
+  {
+    "name": "input-otp",
+    "title": "Input OTP",
+    "description": "44px code cells whose digits pop in with a small overshoot.",
+    "lead": "A one-time code field built on input-otp. Each cell is a 44px square on the ring tier; the active cell takes the ink ring and a blinking caret, and each digit pops in on the pop curve as it lands.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/input-otp.tsx"
+    ],
+    "dependencies": [
+      "input-otp"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:one-time-code"
+    ],
+    "demos": [
+      {
+        "id": "input-otp-1",
+        "title": "Default",
+        "description": "Six empty 44px cells in one row, the first ringed with a blinking caret once focused."
+      },
+      {
+        "id": "input-otp-2",
+        "title": "Separated",
+        "description": "Two groups of three digit-only cells split by a short rule-colored dash."
+      },
+      {
+        "id": "input-otp-3",
+        "title": "States",
+        "description": "A disabled code faded to half above a wrong code whose cells ring red with red digits and an error line."
+      },
+      {
+        "id": "input-otp-4",
+        "title": "Verify sign in",
+        "description": "A sign-in card asking for the code sent by email; completing it shows a Verifying spinner, then Signed in."
+      }
+    ],
+    "props": [
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "Number of cells. Required by input-otp."
+      },
+      {
+        "name": "pattern",
+        "type": "string",
+        "description": "A regex source that limits input, such as REGEXP_ONLY_DIGITS."
+      },
+      {
+        "name": "onComplete",
+        "type": "(value: string) => void",
+        "description": "Fires once every cell is filled."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
+      }
+    ]
+  },
+  {
+    "name": "item",
+    "title": "Item",
+    "description": "A row with media, title, description and actions, for lists of chats, files and settings.",
+    "lead": "A flexible row for lists. Media sits on the left, actions on the right, and the title truncates to one line. Render it as a link or button and it gains a wash hover and a gentle press.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/item.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/separator"
+    ],
+    "inspiration": [
+      "bencho slabs"
+    ],
+    "demos": [
+      {
+        "id": "item-1",
+        "title": "Default",
+        "description": "A ringed item with a file icon, a title, a one line description and a Review button on the right."
+      },
+      {
+        "id": "item-2",
+        "title": "Variants",
+        "description": "The same memory row three ways: transparent, ringed outline and wash."
+      },
+      {
+        "id": "item-3",
+        "title": "Sizes",
+        "description": "Default, small and extra small items stacked, with padding stepping down from 16 to 12 to 8px."
+      },
+      {
+        "id": "item-4",
+        "title": "Chat history",
+        "description": "A sidebar list of past chats rendered as links, each with a timestamp, and the active one sitting on wash."
+      },
+      {
+        "id": "item-5",
+        "title": "Attachments",
+        "description": "Two uploaded files listed under a composer, separated by a hairline, each with a remove button."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"outline\" | \"muted\"",
+        "default": "\"default\"",
+        "description": "Transparent, a ringed card slab, or a 6% wash."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\" | \"xs\"",
+        "default": "\"default\"",
+        "description": "16px, 12px or 8px padding. xs drops to a 10px radius for menus."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "description": "Render as a link or button to get hover and press feedback."
+      },
+      {
+        "name": "ItemMedia variant",
+        "type": "\"default\" | \"icon\" | \"image\"",
+        "default": "\"default\"",
+        "description": "Icon wraps a lucide icon in a 32px wash circle; image crops to a 40px tile."
+      }
+    ]
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "description": "20px mono keycaps on a wash, for shortcuts in menus, hints and tooltips.",
+    "lead": "A keycap for keyboard shortcuts. It is 20px tall, set in 11px mono on a 6% wash with a 6px radius. Group several to spell a chord.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/kbd.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:base/kbd"
+    ],
+    "demos": [
+      {
+        "id": "kbd-1",
+        "title": "Keys",
+        "description": "Single keycaps for Esc, Enter, Tab, the command symbol and the up arrow."
+      },
+      {
+        "id": "kbd-2",
+        "title": "Chords",
+        "description": "Keycap groups spelling New chat, Search and Toggle sidebar, each with its label to the left."
+      },
+      {
+        "id": "kbd-3",
+        "title": "In a button",
+        "description": "A ghost Search button and an outline Stop button, each with a trailing keycap showing its shortcut."
+      },
+      {
+        "id": "kbd-4",
+        "title": "Composer hint",
+        "description": "The caption under a composer: Enter to send, Shift Enter for a new line, Up to edit the last message."
+      }
+    ],
+    "props": [
+      {
+        "name": "KbdGroup",
+        "type": "component",
+        "description": "Lays out several keycaps with a 4px gap to spell a chord."
+      }
+    ]
+  },
+  {
+    "name": "label",
+    "title": "Label",
+    "description": "A 13px medium caption that names a control and fades with it when disabled.",
+    "lead": "Label names a form control at text-ui weight 500. It follows its peer: when the control beside it is disabled, the label fades and stops taking the pointer.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/label.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:label-input"
+    ],
+    "demos": [
+      {
+        "id": "label-1",
+        "title": "Default",
+        "description": "A Workspace name label sitting 8px above its input."
+      },
+      {
+        "id": "label-2",
+        "title": "With checkbox",
+        "description": "A label beside a checkbox, clickable as one 18px row."
+      },
+      {
+        "id": "label-3",
+        "title": "Disabled",
+        "description": "A label beside a disabled checkbox, both faded to half."
+      },
+      {
+        "id": "label-4",
+        "title": "Required with hint",
+        "description": "A Display name label with a muted Required tag on the right, above its field."
+      }
+    ],
+    "props": [
+      {
+        "name": "htmlFor",
+        "type": "string",
+        "description": "The id of the control this label names."
+      }
+    ]
+  },
+  {
+    "name": "link-preview",
+    "title": "Link Preview",
+    "description": "A returned URL unfurled into a 20px card with favicon, title, two line description and domain.",
+    "lead": "When an answer hands back a link, this turns it into a card worth pressing. The domain and favicon sit on top, the title below on one line, and the description clamps at two lines. An optional image area takes any CSS background, and a loading state holds the card's shape with skeleton bars.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/link-preview.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "@poteto/sources",
+      "@poteto/skeleton"
+    ],
+    "inspiration": [
+      "assistant-ui Link preview",
+      "Slack link unfurls"
+    ],
+    "demos": [
+      {
+        "id": "link-preview-1",
+        "title": "With image",
+        "description": "A reply ending in an unfurled card: a blue to violet gradient image beside the domain, title and two line description, stacking vertically on narrow screens."
+      },
+      {
+        "id": "link-preview-2",
+        "title": "Loading, then filled",
+        "description": "Two cards, one text only and one with an image, show shimmering skeleton bars for a moment before their titles and descriptions fill in; Reload replays it."
+      }
+    ],
+    "props": [
+      {
+        "name": "url",
+        "type": "string",
+        "description": "The link. The domain and favicon letter are derived from it."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "domain",
+        "description": "Page title, truncated to one line."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Page summary, clamped to two lines."
+      },
+      {
+        "name": "image",
+        "type": "string",
+        "description": "Any CSS background image, such as url(...) or a gradient. Omit for a text only card."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows skeleton bars in place of the title, description and image."
+      }
+    ]
+  },
+  {
+    "name": "markdown-text",
+    "title": "Markdown text",
+    "description": "Assistant markdown rendered in prose type, safe to feed mid-stream.",
+    "lead": "A small renderer for the markdown models actually write: headings, lists, emphasis, inline code, links, tables, quotes and fenced code. It reparses on every chunk, so an unclosed code fence shows up as an open code block instead of raw backticks.",
+    "tier": "ai",
+    "category": "Renderers",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/markdown-text.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "@poteto/code-block",
+      "@poteto/streaming-text"
+    ],
+    "inspiration": [
+      "assistant-ui Markdown text"
+    ],
+    "demos": [
+      {
+        "id": "markdown-text-1",
+        "title": "Streaming markdown",
+        "description": "A heading, a bulleted list with inline code and a tsx code block streaming in; the code block opens before its closing fence arrives."
+      },
+      {
+        "id": "markdown-text-2",
+        "title": "Tables, quotes and links",
+        "description": "A pricing table with centered and right-aligned columns, a numbered list, an indented quote with no border, a blue link and struck-through text."
+      }
+    ],
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Markdown received so far."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the caret after the last block and sets aria-busy."
+      }
+    ]
+  },
+  {
+    "name": "memory-chips",
+    "title": "Memory Chips",
+    "description": "Saved to memory chips written during a turn, each one forgettable with an inline undo.",
+    "lead": "When the assistant decides to remember something, it says so out loud as a chip under the reply. Each chip has a close button that turns it into a quiet Forgotten, Undo pill for a few seconds before the memory is actually dropped. New chips arrive with a small overshoot.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/memory-chips.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "assistant-ui Memory chips",
+      "ChatGPT memory updated notice"
+    ],
+    "demos": [
+      {
+        "id": "memory-chips-1",
+        "title": "Saved after a reply",
+        "description": "Three wash chips under a Saved to memory label; pressing a chip's close button swaps it for Forgotten with an Undo pill, and it disappears after five seconds."
+      },
+      {
+        "id": "memory-chips-2",
+        "title": "Written during the turn",
+        "description": "Chips pop in one at a time as the assistant learns preferences, with a four second undo window and a Replay pill."
+      }
+    ],
+    "props": [
+      {
+        "name": "memories",
+        "type": "{ id: string; text: string }[]",
+        "description": "The memories written this turn. Renders nothing when empty."
+      },
+      {
+        "name": "onForget",
+        "type": "(id: string) => void",
+        "description": "Called once the undo window closes. Remove the memory from your list here."
+      },
+      {
+        "name": "undoWindow",
+        "type": "number",
+        "default": "5000",
+        "description": "Milliseconds the Forgotten, Undo state lasts before onForget fires."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Saved to memory\"",
+        "description": "Caption above the chips."
+      }
+    ]
+  },
+  {
+    "name": "menubar",
+    "title": "Menubar",
+    "description": "A pill row of menu triggers for desktop chat apps, each opening a floating menu.",
+    "lead": "The desktop app bar: Chat, Edit, View, each a 32px pill inside a ringed track. Once one menu is open, moving across the bar opens its neighbours. Every menu is a Dropdown Menu, so rows, shortcuts and the sliding highlight match the rest of the library.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/menubar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Menubar"
+    ],
+    "demos": [
+      {
+        "id": "menubar-1",
+        "title": "App menus",
+        "description": "Chat, Edit and Help pills; each opens a menu with Kbd shortcuts such as New chat and Search chats."
+      },
+      {
+        "id": "menubar-2",
+        "title": "Checkbox and radio items",
+        "description": "A View menu with two checkbox toggles and a Light, Dark or Match system theme radio group."
+      },
+      {
+        "id": "menubar-3",
+        "title": "Submenus and disabled",
+        "description": "A File menu with an Export chat submenu, a disabled Print row and a red Clear history row, next to a disabled Team trigger."
+      },
+      {
+        "id": "menubar-4",
+        "title": "Chat workspace bar",
+        "description": "A chat card topped by Chat, Model and Tools menus that switch models and toggle which tools the assistant may use."
+      }
+    ],
+    "props": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "On MenubarMenu or Menubar. Disables one menu or the whole bar."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "On Menubar. Arrow key direction between triggers."
+      }
+    ]
+  },
+  {
+    "name": "message",
+    "title": "Message",
+    "description": "A wash bubble for the user and bubble-free prose for the assistant.",
+    "lead": "One turn of a conversation. The user speaks in a right-aligned wash bubble that lands with a small pop; the assistant writes straight onto the page at full column width. An optional 24px avatar sits beside the assistant on wide screens only.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/message.tsx",
+      "src/components/ui/message.tsx",
+      "src/components/ui/bubble.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "@base-ui/react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:application/agent-chat",
+      "assistant-ui Message"
+    ],
+    "demos": [
+      {
+        "id": "message-1",
+        "title": "Conversation",
+        "description": "A user question in a wash bubble and an assistant answer streaming beside a small sparkles avatar, looping."
+      },
+      {
+        "id": "message-2",
+        "title": "Multi-line bubble",
+        "description": "A user bubble that keeps its line breaks and a quoted sentence, an assistant reply with no avatar, and a Replay pill that lands the bubble again."
+      }
+    ],
+    "props": [
+      {
+        "name": "role",
+        "type": "\"user\" | \"assistant\"",
+        "description": "User renders a right-aligned wash bubble; assistant renders plain prose."
+      },
+      {
+        "name": "avatar",
+        "type": "ReactNode",
+        "description": "Assistant only. A 24px mark at the top left, hidden below the sm breakpoint."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "description": "A row under the content, usually message actions or a branch switcher."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "true",
+        "description": "Lands the user bubble with an 8px rise over 260ms."
+      }
+    ]
+  },
+  {
+    "name": "message-actions",
+    "title": "Message actions",
+    "description": "Copy, regenerate, like and dislike in a quiet row of 28px ghost icons.",
+    "lead": "The row under an assistant reply. It fades in when the turn is hovered or focused and stays visible on touch screens. Copy turns into a check for 1.6 seconds, and a like lands with a small ink burst.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/message-actions.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/message"
+    ],
+    "inspiration": [
+      "bencho:like",
+      "boardui:application/agent-chat"
+    ],
+    "demos": [
+      {
+        "id": "message-actions-1",
+        "title": "Under a reply",
+        "description": "Hover the assistant answer to reveal the row; Regenerate streams the answer again and Copy swaps to a green check."
+      },
+      {
+        "id": "message-actions-2",
+        "title": "Feedback states",
+        "description": "Three always-visible rows: no feedback, a filled thumbs up, and a filled thumbs down."
+      }
+    ],
+    "props": [
+      {
+        "name": "content",
+        "type": "string",
+        "description": "Text written to the clipboard. Omit to hide Copy."
+      },
+      {
+        "name": "onRegenerate",
+        "type": "() => void",
+        "description": "Shows the Regenerate button when set."
+      },
+      {
+        "name": "defaultFeedback",
+        "type": "\"like\" | \"dislike\" | null",
+        "default": "null",
+        "description": "Initial vote. Pressing the active vote clears it."
+      },
+      {
+        "name": "onFeedback",
+        "type": "(feedback) => void",
+        "description": "Called with the new vote, or null when cleared."
+      },
+      {
+        "name": "reveal",
+        "type": "\"hover\" | \"always\"",
+        "default": "\"hover\"",
+        "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it."
+      }
+    ]
+  },
+  {
+    "name": "model-picker",
+    "title": "Model picker",
+    "description": "A wash chip that opens a menu of models with an optional effort row.",
+    "lead": "Picks which model answers next. The chip shows the current name; the menu lists each model with a short descriptor and a check, and the selection highlight slides between rows on a spring. Pass an effort to add a Low, Medium, High segmented row under the list.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/model-picker.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/toggle-group"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "boardui:base/dropdown"
+    ],
+    "demos": [
+      {
+        "id": "model-picker-1",
+        "title": "Models",
+        "description": "A Sonnet 5.5 chip opening a floating menu of four models with descriptors; the wash highlight slides to the one you pick and the caption below updates."
+      },
+      {
+        "id": "model-picker-2",
+        "title": "With effort",
+        "description": "Opus 5.5 selected with a Low, Medium, High segmented row under the list, Medium raised as a white segment."
+      }
+    ],
+    "props": [
+      {
+        "name": "models",
+        "type": "{ id: string; name: string; description?: string }[]",
+        "description": "The options, in menu order."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Selected model id. Use defaultValue for uncontrolled."
+      },
+      {
+        "name": "effort",
+        "type": "\"low\" | \"medium\" | \"high\"",
+        "description": "Shows the effort row when set. Use defaultEffort for uncontrolled."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"bottom\"",
+        "default": "\"top\"",
+        "description": "Opens upward by default since the chip usually lives in the composer."
+      }
+    ]
+  },
+  {
+    "name": "motion",
+    "title": "Motion",
+    "description": "Six easing curves, six durations, two springs and one press.",
+    "lead": "Poteto moves fast and settles soft: most transitions are 160ms on the ease-out curve, and nothing in the UI runs longer than 820ms except continuous states like streaming. Pressables shrink to 0.96 instead of lifting. With reduced motion on, state changes stay and travel goes.",
+    "tier": "foundation",
+    "category": "Foundations",
+    "release": "v0.1",
+    "files": [
+      "src/app/globals.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho motion tokens",
+      "boardui:foundations/motion"
+    ],
+    "demos": [
+      {
+        "id": "motion-1",
+        "title": "Easing curves",
+        "description": "Six dots on six tracks, one per --pt-ease- curve, that travel together over 820ms when you press Play so the overshoot and the slow fold are easy to compare."
+      },
+      {
+        "id": "motion-2",
+        "title": "Durations",
+        "description": "Bars for the six --pt-dur- tokens from 160 to 820ms, each filling over its own duration when you press Play."
+      },
+      {
+        "id": "motion-3",
+        "title": "Springs",
+        "description": "The snappy and bouncy springs from motion/react side by side, each moving a chip across a track when you press Play."
+      },
+      {
+        "id": "motion-4",
+        "title": "Press",
+        "description": "An ink button, a wash chip and a card tile that shrink to 0.96 while held and spring back on release; nothing lifts on hover."
+      }
+    ]
+  },
+  {
+    "name": "native-select",
+    "title": "Native Select",
+    "description": "The browser select, restyled to the 36px field with an ink-3 chevron.",
+    "lead": "When a full menu is too much, Native Select keeps the platform picker and its accessibility for free. It matches Input exactly: 36px, rounded-sm, ring tier, ink ring on focus, with a 28px small size for toolbars.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/native-select.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:magnet-select"
+    ],
+    "demos": [
+      {
+        "id": "native-select-1",
+        "title": "Default",
+        "description": "A model select at 36px showing Opus 5.5, with a chevron on the right."
+      },
+      {
+        "id": "native-select-2",
+        "title": "Sizes and groups",
+        "description": "A 28px small select beside a 36px select whose options are split into Fast and Deep optgroups."
+      },
+      {
+        "id": "native-select-3",
+        "title": "States",
+        "description": "A disabled select faded to half beside an invalid select ringed in red."
+      },
+      {
+        "id": "native-select-4",
+        "title": "Settings row",
+        "description": "A chat settings row: Reasoning effort with a muted hint on the left and a small select on the right."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"sm\" | \"default\"",
+        "default": "\"default\"",
+        "description": "28 or 36px tall."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "description": "Swaps the hairline for a destructive ring."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades the whole control to half."
+      }
+    ]
+  },
+  {
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "description": "Pill triggers that open a float tier panel which morphs between menus.",
+    "lead": "Top navigation for the marketing or docs side of an AI product. Triggers are 36px pills that wash on hover and hold a firmer wash while open. The panel floats with a 20px radius and resizes smoothly as you move between menus.",
+    "tier": "base",
+    "category": "Navigation",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/navigation-menu.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn Navigation Menu",
+      "bencho slab pills"
+    ],
+    "demos": [
+      {
+        "id": "navigation-menu-1",
+        "title": "Default",
+        "description": "Product opens a two column panel of four products with icons; Resources opens a narrow list, the panel resizing between them."
+      },
+      {
+        "id": "navigation-menu-2",
+        "title": "Links only",
+        "description": "Four pill links with no panels; the current page holds a firm wash."
+      },
+      {
+        "id": "navigation-menu-3",
+        "title": "Disabled trigger",
+        "description": "Models opens a list of three models; Enterprise is faded and will not open."
+      },
+      {
+        "id": "navigation-menu-4",
+        "title": "Site header",
+        "description": "A ringed pill header with a wordmark, a Guides menu, two plain links and an ink Try it button."
+      }
+    ],
+    "props": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"start\"",
+        "description": "On NavigationMenu. How the floating panel aligns to its trigger."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "description": "On NavigationMenuLink. Marks the link for the current page."
+      }
+    ]
+  },
+  {
+    "name": "number-ticker",
+    "title": "Number Ticker",
+    "description": "Digits that roll into place like an odometer when a count changes.",
+    "lead": "Every digit is a wheel of 0 to 9 behind a one line window, and a new value rolls each wheel to its digit, the ones place first and each place to the left a beat later. Numerals are tabular so the width never shimmies, a visually hidden twin reads the final value, and reduced motion snaps straight to it.",
+    "tier": "ai",
+    "category": "Structured output",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/number-ticker.tsx"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "bencho:blocks/rolling-counter",
+      "assistant-ui Number ticker"
+    ],
+    "demos": [
+      {
+        "id": "number-ticker-1",
+        "title": "Live token count",
+        "description": "A 30px token count that rolls up every second while generating; Stop generating freezes it and Resume starts it again."
+      },
+      {
+        "id": "number-ticker-2",
+        "title": "Formatted values",
+        "description": "Haiku, Sonnet and Opus pills swap a currency cost and a decimal latency, each digit wheel rolling while the dollar sign and decimal point hold still."
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "description": "The number to show. Changing it rolls the digits."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "Currency, percent, fraction digits and grouping, passed to Intl.NumberFormat."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-US\"",
+        "description": "Locale for formatting."
+      },
+      {
+        "name": "stagger",
+        "type": "number",
+        "default": "40",
+        "description": "Milliseconds between one place moving and the place to its left."
+      }
+    ]
+  },
+  {
+    "name": "order-status",
+    "title": "Order Status",
+    "description": "Order tracking with a placed, packed, shipped, delivered step track, the ETA and the items.",
+    "lead": "The ETA leads as a heading, then a four step track fills ink up to the current step with dates under each reached one. The items list shows a swatch, variant and quantity with line totals and the order total, and the source line carries the carrier and tracking number.",
+    "tier": "generative",
+    "category": "Commerce",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/order-status.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/skeleton"
+    ],
+    "inspiration": [
+      "Poteto",
+      "assistant-ui generative order tracking example"
+    ],
+    "demos": [
+      {
+        "id": "order-status-1",
+        "title": "Shipped",
+        "description": "An order arriving Thursday, Dec 24: the track filled through Shipped with dates under three steps, a sweater and two pairs of socks, and Track package and Contact support pills."
+      },
+      {
+        "id": "order-status-2",
+        "title": "Delivered and stale",
+        "description": "A delivered order with the ETA in green, every step filled, one item, and Updated 2h ago beside the source line, with Start a return and Review pills."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "OrderData",
+        "description": "The tool output: orderId, merchant, status, eta, carrier, trackingNumber, timeline, currency and items."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Footer pills, up to four AnswerCardAction elements. Give the first variant=\"default\" to make it primary."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      }
+    ]
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "description": "Ghost page circles with tabular numerals and a washed circle for the current page.",
+    "lead": "Moves through long lists like chat history or a data table. Pages are 36px ghost circles in muted ink with tabular numerals, the current one held in a firm wash. Previous and Next collapse to bare chevrons on narrow screens.",
+    "tier": "base",
+    "category": "Navigation",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/pagination.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "shadcn Pagination",
+      "boardui:application/data-table"
+    ],
+    "demos": [
+      {
+        "id": "pagination-1",
+        "title": "Default",
+        "description": "Previous, pages 1 to 3 with page 2 washed, and Next."
+      },
+      {
+        "id": "pagination-2",
+        "title": "Ellipsis",
+        "description": "Page 8 of 24 with the first and last pages kept and the gaps folded into ellipses."
+      },
+      {
+        "id": "pagination-3",
+        "title": "First page",
+        "description": "On page 1 the Previous pill is faded and unclickable, and Next reads Older."
+      },
+      {
+        "id": "pagination-4",
+        "title": "Chat history pages",
+        "description": "A card of four chats per page with a 1 to 4 of 12 count and small page circles that swap the list."
+      }
+    ],
+    "props": [
+      {
+        "name": "isActive",
+        "type": "boolean",
+        "default": "false",
+        "description": "On PaginationLink. Marks the current page with a firm wash and aria-current."
+      },
+      {
+        "name": "size",
+        "type": "Button size",
+        "default": "\"icon\"",
+        "description": "On PaginationLink. icon is 36px; icon-sm fits dense footers."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "default": "\"Previous\" or \"Next\"",
+        "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint."
+      }
+    ]
+  },
+  {
+    "name": "place-card",
+    "title": "Place Card",
+    "description": "A place answer with a drawn map, rating, price band, hours, two reviews and Route, Call, Web, Share pills.",
+    "lead": "A drawn street grid with a pin stands in for a map without loading tiles. Below it sit the rating as stars and a number, the price band, the address and an Open now line that folds out the week's hours. Two review quotes close the body and four pills route, call, open the site or share.",
+    "tier": "generative",
+    "category": "Places",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/place-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/skeleton",
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "boardui (concept): Places Map",
+      "assistant-ui generative places example"
+    ],
+    "demos": [
+      {
+        "id": "place-card-1",
+        "title": "Ready",
+        "description": "A bakery card: a grey street grid with an ink pin, 4.5 amber stars, a $$ price band, Open now with hours that expand, two review quotes and Route, Call, Web, Share pills."
+      },
+      {
+        "id": "place-card-2",
+        "title": "Error",
+        "description": "The places search failed: a red alert line with the provider's 503 message and a Retry pill, which shows skeleton bars briefly before the error returns."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "PlaceData",
+        "description": "The tool output: name, category, rating, reviewCount, priceLevel, address, phone, website, openNow, hours and reviews."
+      },
+      {
+        "name": "onAction",
+        "type": "(action: \"route\" | \"call\" | \"web\" | \"share\") => void",
+        "description": "Called by the footer pills. Call and Web disable when the place has no phone or website."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Copy for the stale state, such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy shown in the body when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error body."
+      }
+    ]
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "description": "A float tier panel anchored to a trigger for small forms and details.",
+    "lead": "A floating panel for anything richer than a tooltip: a share link, a short form, a breakdown behind a number. It sits on the float tier at 20px radius with 16px padding and scales in from its trigger. Escape or a click outside closes it.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/popover.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "inspiration": [
+      "shadcn Popover",
+      "bencho:context-meter"
+    ],
+    "demos": [
+      {
+        "id": "popover-1",
+        "title": "Share link",
+        "description": "An outline Share chat pill opens a panel with a title, a privacy note and a wash link row with an ink Copy button."
+      },
+      {
+        "id": "popover-2",
+        "title": "Sides",
+        "description": "Four wash pills that open the same short panel on the top, right, bottom and left."
+      },
+      {
+        "id": "popover-3",
+        "title": "Form",
+        "description": "A ghost Custom instructions button opens a textarea with Cancel and Save; Save closes the panel."
+      },
+      {
+        "id": "popover-4",
+        "title": "Context usage",
+        "description": "A composer percent pill opens upward to a stacked bar and legend breaking the context window down by kind."
+      }
+    ],
+    "props": [
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"bottom\"",
+        "description": "On PopoverContent. Preferred side; flips when clipped."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"center\"",
+        "description": "On PopoverContent. Alignment against the trigger."
+      },
+      {
+        "name": "sideOffset",
+        "type": "number",
+        "default": "6",
+        "description": "On PopoverContent. Gap to the trigger in pixels."
+      }
+    ]
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "description": "A 4px track with an ink fill, optional label and tabular value.",
+    "lead": "Shows how far along a known task is. The track is 4px of 8% grey and the ink fill eases to each new value over 420ms. Pass a null value for an indeterminate pulse.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/progress.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:base/progress",
+      "bencho:context-meter"
+    ],
+    "demos": [
+      {
+        "id": "progress-1",
+        "title": "Default",
+        "description": "A labeled progress bar reading Indexing files with 64% right aligned above a 4px track."
+      },
+      {
+        "id": "progress-2",
+        "title": "States",
+        "description": "Four tracks stacked: empty at 0, partway at 38, complete at 100, and indeterminate with a pulsing fill."
+      },
+      {
+        "id": "progress-3",
+        "title": "Live",
+        "description": "A Start button that runs a simulated five second download, the fill easing forward in steps until it reads 100%."
+      },
+      {
+        "id": "progress-4",
+        "title": "Attachment upload",
+        "description": "A PDF attachment chip in a composer with a thin progress track under its name and a cancel button."
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "0 to 100 by default. Null shows the indeterminate pulse."
+      },
+      {
+        "name": "ProgressLabel / ProgressValue",
+        "type": "component",
+        "description": "Children placed above the track: a 13px label and a right aligned tabular value."
+      }
+    ]
+  },
+  {
+    "name": "question-flow",
+    "title": "Question flow",
+    "description": "The agent asks one multiple choice question at a time, with number keys and an Other row.",
+    "lead": "When an agent needs input it asks inline, one question at a time, instead of a wall of text. Options are 40px rows with their number key shown, an Other row turns into a text field, and Skip and Continue pills move on. Several questions get step dots that stretch to mark the current one.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/question-flow.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/kbd"
+    ],
+    "inspiration": [
+      "boardui (concept): Questionnaire",
+      "bencho:step-player",
+      "assistant-ui Question flow"
+    ],
+    "demos": [
+      {
+        "id": "question-flow-1",
+        "title": "One question with Other",
+        "description": "A database question with Postgres, Supabase and SQLite rows keyed 1 to 3 and an Other row keyed 4 that opens a text field; Send collapses it to Answer sent with the choice."
+      },
+      {
+        "id": "question-flow-2",
+        "title": "Three questions",
+        "description": "Step dots and 1 of 3 above a landing page brief; each Continue slides the next question in, and the last shows every answer with skipped ones marked."
+      }
+    ],
+    "props": [
+      {
+        "name": "questions",
+        "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]",
+        "description": "Asked in order. Keys 1 to 9 pick an option; Enter continues."
+      },
+      {
+        "name": "onComplete",
+        "type": "(answers: Record<string, string | null>) => void",
+        "description": "Called after the last question. Skipped questions are null."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring."
+      }
+    ]
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "description": "Track grey circles that fill with ink and pop a dot in when chosen.",
+    "lead": "Radio Group picks one option from a short list. Each 18px circle rests on the track grey, turns ink when chosen and pops its dot in on the pop curve. Arrow keys move the choice, as the platform expects.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/radio-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:liq-toggle",
+      "bencho:checklist"
+    ],
+    "demos": [
+      {
+        "id": "radio-group-1",
+        "title": "Default",
+        "description": "Three response length options stacked, with Balanced chosen."
+      },
+      {
+        "id": "radio-group-2",
+        "title": "Horizontal",
+        "description": "Light, Dark and System theme options laid out in one row."
+      },
+      {
+        "id": "radio-group-3",
+        "title": "States",
+        "description": "A group where one plan option is disabled and faded, above an invalid group ringed in red."
+      },
+      {
+        "id": "radio-group-4",
+        "title": "Model cards",
+        "description": "Three model choices as ring-tier cards with a name, a one-line trade-off and a radio on the right; the chosen card takes the ink ring."
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "unknown",
+        "description": "On RadioGroup. Controlled value; pair with onValueChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "unknown",
+        "description": "On RadioGroup. Uncontrolled starting value."
+      },
+      {
+        "name": "RadioGroupItem value",
+        "type": "unknown",
+        "description": "On RadioGroupItem. The value this item selects."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "On either part. Fades to half and skips keyboard focus."
+      }
+    ]
+  },
+  {
+    "name": "reasoning",
+    "title": "Reasoning",
+    "description": "A Thinking disclosure that settles into Thought for 12s.",
+    "lead": "The model's reasoning, folded away until someone asks for it. While live the trigger shimmers Thinking; once done it reads Thought for 12s beside a chevron. Opened, the text sits at 13px in muted ink, set apart by a 12px indent and tone alone, never a border.",
+    "tier": "ai",
+    "category": "Reasoning",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/reasoning.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking"
+    ],
+    "inspiration": [
+      "assistant-ui Reasoning",
+      "boardui:application/agent-thinking"
+    ],
+    "demos": [
+      {
+        "id": "reasoning-1",
+        "title": "Live, then done",
+        "description": "Open reasoning streams under a shimmering Thinking label, then folds to Thought for Ns as the answer streams below, with a Replay pill."
+      },
+      {
+        "id": "reasoning-2",
+        "title": "Collapsed after the fact",
+        "description": "A closed Thought for 12s trigger above the final answer; pressing it slides the indented reasoning open."
+      }
+    ],
+    "props": [
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the shimmering Thinking label and counts elapsed time."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Seconds spent thinking. Defaults to the time measured while streaming."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "streaming",
+        "description": "Initial state. Uncontrolled, it opens while streaming and folds when streaming ends. Pass open and onOpenChange to control it."
+      }
+    ]
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "description": "Draggable split panes on a hairline handle with an optional slab grip.",
+    "lead": "Split views the reader can rebalance, like a chat beside its canvas. Panels are divided by a 1px hairline that firms on hover, with a 12px invisible grab zone and an optional white grip. Sizes take percentages or pixels.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/resizable.tsx"
+    ],
+    "dependencies": [
+      "react-resizable-panels"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn Resizable",
+      "ChatGPT canvas split view"
+    ],
+    "demos": [
+      {
+        "id": "resizable-1",
+        "title": "Default",
+        "description": "A chat pane and a canvas pane split evenly by a hairline you can drag either way."
+      },
+      {
+        "id": "resizable-2",
+        "title": "Vertical",
+        "description": "An editor above a test output pane, split by a horizontal hairline."
+      },
+      {
+        "id": "resizable-3",
+        "title": "Grip and limits",
+        "description": "A white pill grip on the handle; the left pane stops at 20 and 60 percent."
+      },
+      {
+        "id": "resizable-4",
+        "title": "Chat workspace",
+        "description": "Three panes: a collapsible history list on the stage, the conversation, and a canvas with a gripped handle."
+      }
+    ],
+    "props": [
+      {
+        "name": "withHandle",
+        "type": "boolean",
+        "default": "false",
+        "description": "On ResizableHandle. Draws a 6 by 32 white grip on the hairline."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "On ResizablePanelGroup. The axis panels are laid out along."
+      },
+      {
+        "name": "defaultSize",
+        "type": "number | string",
+        "description": "On ResizablePanel. Numbers are pixels, strings like \"40%\" are percentages."
+      }
+    ]
+  },
+  {
+    "name": "retrieval-chunks",
+    "title": "Retrieval Chunks",
+    "description": "The passages a retrieval answer stands on, each with a relevance bar and a quoted snippet.",
+    "lead": "A folded line under the answer says how many passages and documents it drew on. Opened, each passage shows its document and location, a 4px relevance bar in ink with the score beside it, and the quoted text clamped to three lines. Passages are set apart by tone alone, never a border.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/retrieval-chunks.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "assistant-ui Retrieval chunks",
+      "NotebookLM source passages"
+    ],
+    "demos": [
+      {
+        "id": "retrieval-chunks-1",
+        "title": "Open with three passages",
+        "description": "An HR answer above three open passages from two documents, their relevance bars filled to 92, 81 and 58 percent."
+      },
+      {
+        "id": "retrieval-chunks-2",
+        "title": "Collapsed by default",
+        "description": "A runbook answer with a closed Based on 5 passages from 5 documents trigger; pressing it reveals passages from 0.88 down to a faint 0.23."
+      }
+    ],
+    "props": [
+      {
+        "name": "chunks",
+        "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]",
+        "description": "The passages, best first. score runs 0 to 1."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with the passages open. Pass open and onOpenChange to control it."
+      }
+    ]
+  },
+  {
+    "name": "run-activity",
+    "title": "Run activity",
+    "description": "Commentary and tool calls folded into Worked for 42s, 5 tool calls, the answer below.",
+    "lead": "Everything an agent did on the way to its answer, in one disclosure. While it works the trigger shimmers Working and the calls stream in underneath; when it finishes the list folds to Worked for 42s, 5 tool calls. The final answer always sits below, outside the fold.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/run-activity.tsx",
+      "src/components/ui/trace.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/collapsible",
+      "@poteto/spinner",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "assistant-ui Run activity",
+      "shadcn Trace"
+    ],
+    "demos": [
+      {
+        "id": "run-activity-1",
+        "title": "Live, then folded",
+        "description": "Notes and tool calls stream in under a shimmering Working, 5 tool calls trigger, each call spinning then checking off; at the end it folds to Worked for 42s and the answer appears below. A Replay pill restarts it."
+      },
+      {
+        "id": "run-activity-2",
+        "title": "Folded after the fact",
+        "description": "A closed Worked for 42s, 5 tool calls trigger above a bug fix answer; opening it shows the notes, a failed test run in red and the passing rerun."
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "({ type: \"note\"; text: string } | { type: \"tool\"; name: string; detail?: string; icon?: ReactNode; status?: \"pending\" | \"running\" | \"done\" | \"error\"; duration?: number })[]",
+        "description": "Commentary and tool calls in order."
+      },
+      {
+        "name": "status",
+        "type": "\"running\" | \"done\"",
+        "default": "\"done\"",
+        "description": "Running shimmers the trigger and keeps the list open; done folds it."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Seconds the run took, for Worked for 42s."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The final answer, always visible below the fold."
+      }
+    ]
+  },
+  {
+    "name": "scroll-anchor",
+    "title": "Scroll anchor",
+    "description": "The 36px glass circle that takes you back to the latest message.",
+    "lead": "Floats over the conversation when you have scrolled away from the bottom. It is glass because content moves underneath it, arrives with a small overshoot and leaves faster than it came. Give it a count and an ink badge tells you how many messages landed while you were away.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/scroll-anchor.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Scroll anchor",
+      "shadcn message-scroller"
+    ],
+    "demos": [
+      {
+        "id": "scroll-anchor-1",
+        "title": "Glass button",
+        "description": "A glass arrow-down circle floating over a paragraph; it pops in and drains away as you toggle it or press it."
+      },
+      {
+        "id": "scroll-anchor-2",
+        "title": "Unread count",
+        "description": "The same circle with a small ink badge reading 3; each new message bumps the count and pressing the button clears it."
+      }
+    ],
+    "props": [
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "true",
+        "description": "Animates the button in and out."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": "0",
+        "description": "Unread messages. Shows a badge above zero, capped at 99+."
+      }
+    ]
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll Area",
+    "description": "A scroll container that fades 24px at whichever edges have content clipped.",
+    "lead": "Wraps anything that scrolls inside a fixed box: chat history, suggestion rows, tool logs. Each clipped edge fades out over 24px, and the fade disappears at the start or end so the first and last rows read clean. The thin thumb only shows while you hover or scroll.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/scroll-area.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:foundations/scroll-fade",
+      "shadcn Scroll Area"
+    ],
+    "demos": [
+      {
+        "id": "scroll-area-1",
+        "title": "Default",
+        "description": "A chat history card of fourteen titles; the bottom edge fades until you reach the end."
+      },
+      {
+        "id": "scroll-area-2",
+        "title": "Horizontal",
+        "description": "A row of wash suggestion chips that scrolls sideways, fading at the right edge and then the left."
+      },
+      {
+        "id": "scroll-area-3",
+        "title": "Fade on and off",
+        "description": "The same tool log twice: with the 24px edge fade, and with fade turned off for a hard clip."
+      },
+      {
+        "id": "scroll-area-4",
+        "title": "Thread",
+        "description": "A short pricing conversation in a fixed height card, user bubbles right and assistant prose left."
+      }
+    ],
+    "props": [
+      {
+        "name": "fade",
+        "type": "boolean",
+        "default": "true",
+        "description": "Masks a 24px fade at every edge where content is clipped."
+      }
+    ]
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "description": "A 36px field that opens a floating list over itself, with the chosen row ticked.",
+    "lead": "Pick one value from a short list. The trigger is a 36px field on the input ring; the list opens over it so the chosen row lands where the value was. A wash highlight slides between rows as the pointer or arrow keys move.",
+    "tier": "base",
+    "category": "Menus",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@poteto/dropdown-menu"
+    ],
+    "inspiration": [
+      "bencho:magnet-select",
+      "shadcn Select"
+    ],
+    "demos": [
+      {
+        "id": "select-1",
+        "title": "Reply tone",
+        "description": "A 192px field set to Balanced that opens a four row list of tones with a tick on the current one."
+      },
+      {
+        "id": "select-2",
+        "title": "Sizes",
+        "description": "The default 36px field next to the 32px small field, both picking a reply language."
+      },
+      {
+        "id": "select-3",
+        "title": "Groups",
+        "description": "Voices split into Warm, Neutral and Yours sections by caption labels and hairlines, with the last voice disabled."
+      },
+      {
+        "id": "select-4",
+        "title": "Invalid and disabled",
+        "description": "A field with a red ring, placeholder and error caption above a faded, disabled region field."
+      },
+      {
+        "id": "select-5",
+        "title": "Composer model switch",
+        "description": "A composer card whose borderless Sonnet 5.5 pill opens a model list below it, beside the ink Send button."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\"",
+        "default": "\"default\"",
+        "description": "On SelectTrigger. 36 or 32px tall."
+      },
+      {
+        "name": "alignItemWithTrigger",
+        "type": "boolean",
+        "default": "true",
+        "description": "On SelectContent. Opens the list over the trigger so the selected row sits on it. Set false to drop it below."
+      },
+      {
+        "name": "items",
+        "type": "{ value: string; label: ReactNode }[]",
+        "description": "On Select. Lets SelectValue show the label instead of the raw value."
+      }
+    ]
+  },
+  {
+    "name": "separator",
+    "title": "Separator",
+    "description": "A 1px hairline in the border color, horizontal or vertical.",
+    "lead": "A 1px hairline that divides content when space alone is not enough. It uses the same border token as the ring tier, so it reads the same in light and dark.",
+    "tier": "base",
+    "category": "Layout",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/separator.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:base/divider"
+    ],
+    "demos": [
+      {
+        "id": "separator-1",
+        "title": "Horizontal",
+        "description": "A settings block with a title and description above a hairline, and two rows of text below it."
+      },
+      {
+        "id": "separator-2",
+        "title": "Vertical",
+        "description": "Inline metadata under a reply split by full height vertical hairlines: model, duration and token count."
+      },
+      {
+        "id": "separator-3",
+        "title": "Menu groups",
+        "description": "A small action list on a card with a hairline between the edit group and the destructive Delete chat row."
+      },
+      {
+        "id": "separator-4",
+        "title": "Thread divider",
+        "description": "A labeled divider between turns: hairlines on both sides of a Today caption, then the newest message."
+      }
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "A full width rule, or a full height rule that stretches with its row."
+      }
+    ]
+  },
+  {
+    "name": "sheet",
+    "title": "Sheet",
+    "description": "A side panel that floats 8px off any edge at a 28px radius over the scrim.",
+    "lead": "A panel for settings and details that belong beside the conversation, not over it. It slides in from any of the four edges, floats clear of that edge on the float tier and rounds every corner. Reduced motion swaps the slide for a fade.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/sheet.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "shadcn Sheet",
+      "Claude project settings panel"
+    ],
+    "demos": [
+      {
+        "id": "sheet-1",
+        "title": "Default",
+        "description": "A right sheet listing a conversation's model, creation time, message count, tokens and files."
+      },
+      {
+        "id": "sheet-2",
+        "title": "Sides",
+        "description": "Four outline pills open a sheet from the top, right, bottom and left edges."
+      },
+      {
+        "id": "sheet-3",
+        "title": "Footer and saving",
+        "description": "A custom instructions sheet with no close circle; Save spins while the textarea and Cancel disable."
+      },
+      {
+        "id": "sheet-4",
+        "title": "Chat settings",
+        "description": "A settings icon opens a sheet of labelled switches for memory, web search, code interpreter and sounds."
+      }
+    ],
+    "props": [
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"right\"",
+        "description": "On SheetContent. The edge the sheet slides from."
+      },
+      {
+        "name": "showCloseButton",
+        "type": "boolean",
+        "default": "true",
+        "description": "On SheetContent. Draws the 28px ghost close circle in the top right."
+      }
+    ]
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "description": "The chat history rail on the warm stage, with white slab rows for the active chat.",
+    "lead": "The app shell's left rail: new chat, history grouped by day, projects and the account. It sits on the warm grey stage and marks the active chat as a white slab with a hairline ring. It folds to icons on desktop and becomes a floating sheet on mobile.",
+    "tier": "base",
+    "category": "Navigation",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/sidebar.tsx",
+      "src/hooks/use-mobile.ts"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/sheet",
+      "@poteto/input"
+    ],
+    "inspiration": [
+      "shadcn Sidebar",
+      "ChatGPT and Claude history rails"
+    ],
+    "demos": [
+      {
+        "id": "sidebar-1",
+        "title": "Chat history",
+        "description": "Chats grouped under Today, Yesterday and Previous 7 days; the active one is a white slab and rows reveal a more button on hover."
+      },
+      {
+        "id": "sidebar-2",
+        "title": "Badges, nesting and footer",
+        "description": "A floating card rail with an outline search row, count badges, a nested project and the account in the footer."
+      },
+      {
+        "id": "sidebar-3",
+        "title": "Collapse to icons",
+        "description": "A trigger in the header folds the rail to a 48px icon strip, with tooltips naming each icon."
+      },
+      {
+        "id": "sidebar-4",
+        "title": "Loading",
+        "description": "Skeleton rows of varied width stand in for history and projects while chats load."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"sidebar\" | \"floating\" | \"inset\"",
+        "default": "\"sidebar\"",
+        "description": "On Sidebar. floating rings the rail as a card; inset rings the main area instead."
+      },
+      {
+        "name": "collapsible",
+        "type": "\"offcanvas\" | \"icon\" | \"none\"",
+        "default": "\"offcanvas\"",
+        "description": "On Sidebar. How the rail hides on desktop: slide away, fold to icons, or never."
+      },
+      {
+        "name": "isActive",
+        "type": "boolean",
+        "default": "false",
+        "description": "On SidebarMenuButton. Draws the white slab with a hairline ring."
+      },
+      {
+        "name": "showOnHover",
+        "type": "boolean",
+        "default": "false",
+        "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only."
+      }
+    ]
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "description": "Track grey placeholders with a slow 4% ink sheen while content loads.",
+    "lead": "Holds the shape of content that has not arrived. It is the 8% track grey with a slow sheen of 4% ink passing across, and it goes still for people who reduce motion.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn skeleton"
+    ],
+    "demos": [
+      {
+        "id": "skeleton-1",
+        "title": "Default",
+        "description": "Three text lines of decreasing width, 12px tall with a sheen sweeping across them."
+      },
+      {
+        "id": "skeleton-2",
+        "title": "Shapes",
+        "description": "A circle, a pill, a square tile and a card block, the four shapes skeletons take most often."
+      },
+      {
+        "id": "skeleton-3",
+        "title": "Assistant reply",
+        "description": "The placeholder for an assistant turn: a 24px avatar circle, a model name bar and four prose lines."
+      },
+      {
+        "id": "skeleton-4",
+        "title": "Chat list",
+        "description": "A sidebar loading five chat rows of varied width under a real New chat heading."
+      },
+      {
+        "id": "skeleton-5",
+        "title": "Card",
+        "description": "A source card loading: a 16 by 9 thumbnail block, a title bar and a domain line inside a ringed card."
+      }
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Set the size and radius to match the content it stands in for."
+      }
+    ]
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "description": "A 4px track with an ink fill and an ink thumb ringed by the card.",
+    "lead": "Slider sets a value along a range. The empty track is the track grey, the filled part and the thumb are ink, and the thumb carries a 2px card ring so it reads cleanly over the fill. Pass two values for a range.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/slider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:wake-slider",
+      "bencho:liq-toggle"
+    ],
+    "demos": [
+      {
+        "id": "slider-1",
+        "title": "Default",
+        "description": "A single thumb slider at 40 percent across a 280px track."
+      },
+      {
+        "id": "slider-2",
+        "title": "Range and vertical",
+        "description": "A two-thumb range from 20 to 70 beside a 160px vertical slider."
+      },
+      {
+        "id": "slider-3",
+        "title": "Disabled",
+        "description": "A slider locked at 75 percent and faded to half."
+      },
+      {
+        "id": "slider-4",
+        "title": "Temperature",
+        "description": "A Temperature settings row with Precise and Creative end labels and a live value that ticks as the thumb moves."
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultValue",
+        "type": "number | number[]",
+        "description": "Uncontrolled value. An array of two renders a range with two thumbs."
+      },
+      {
+        "name": "value",
+        "type": "number | number[]",
+        "description": "Controlled value; pair with onValueChange."
+      },
+      {
+        "name": "min, max, step",
+        "type": "number",
+        "default": "0, 100, 1",
+        "description": "The range and its increment."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Vertical sliders need a height from their parent."
+      }
+    ]
+  },
+  {
+    "name": "sources",
+    "title": "Sources",
+    "description": "Overlapping favicons and a 6 sources chip that opens into the list of pages.",
+    "lead": "The row that sits under an answer built from the web. Up to three favicons overlap beside a count, and pressing the chip slides the full list open, one row per page with its title and domain. Favicons are letters on a wash circle, so nothing loads from the network.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/sources.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "assistant-ui Sources",
+      "ChatGPT search sources pill"
+    ],
+    "demos": [
+      {
+        "id": "sources-1",
+        "title": "Collapsed under an answer",
+        "description": "Three overlapping letter favicons and a 6 sources chip under a reply; pressing it slides the six source rows open."
+      },
+      {
+        "id": "sources-2",
+        "title": "Open list",
+        "description": "A 3 sources chip already open, showing each page as a favicon, title and domain row that washes on hover."
+      }
+    ],
+    "props": [
+      {
+        "name": "sources",
+        "type": "{ url: string; title: string; description?: string }[]",
+        "description": "The pages, in citation order."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "3",
+        "description": "How many favicons overlap in the chip."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with the list open. Pass open and onOpenChange to control it."
+      }
+    ]
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "description": "A 270 degree ink arc turning on a track ring.",
+    "lead": "An indeterminate wait. A 270 degree ink arc turns on an 8% track ring, and takes the current text color so it works on ink and wash. Under reduced motion it turns at half speed instead of stopping, so the wait still reads.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "shadcn spinner"
+    ],
+    "demos": [
+      {
+        "id": "spinner-1",
+        "title": "Default",
+        "description": "A single 16px spinner: an ink arc turning on a faint track ring."
+      },
+      {
+        "id": "spinner-2",
+        "title": "Sizes",
+        "description": "Spinners at 12, 16, 20 and 24px, left to right."
+      },
+      {
+        "id": "spinner-3",
+        "title": "Colors",
+        "description": "An ink-3 spinner for quiet waits, a destructive red one, and a white spinner inside an ink pill."
+      },
+      {
+        "id": "spinner-4",
+        "title": "Tool status",
+        "description": "A tool call row in a thread: a spinner beside shimmering Searching the web text and a quiet query caption."
+      }
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"size-4\"",
+        "description": "Size with size-*, color the arc with text-*."
+      }
+    ]
+  },
+  {
+    "name": "stock-card",
+    "title": "Stock Card",
+    "description": "A quote with rolling price, change pill, sparkline and a six stat grid, plus a three ticker compare.",
+    "lead": "The price rolls in as a figure, the day's change sits in a pill with a triangle so direction never rides on color alone, and a sparkline tints green or red with the trend. Below, open, high, low, volume, market cap and P/E sit in caption labels over values. StockCompareCard rebases several tickers to percent change on one chart.",
+    "tier": "generative",
+    "category": "Finance",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/stock-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/chart",
+      "@poteto/skeleton",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "boardui (concept): Stocks",
+      "assistant-ui generative stock example"
+    ],
+    "demos": [
+      {
+        "id": "stock-card-1",
+        "title": "Ready",
+        "description": "NVDA at $182.46 with a green up 2.42% pill, a rising green sparkline and a stats grid of open, high, low, volume, market cap and P/E, then Watchlist and Price alert pills."
+      },
+      {
+        "id": "stock-card-2",
+        "title": "Compare",
+        "description": "MSFT, GOOGL and AMZN rebased to percent change on one blue, violet and orange chart, with a row per ticker showing a mini sparkline, price and a colored triangle change."
+      },
+      {
+        "id": "stock-card-3",
+        "title": "Loading",
+        "description": "A quote card in skeleton bars: the price, change pill, sparkline and six stat cells hold their final sizes, and the footer pills shimmer in place."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "StockQuote",
+        "description": "The tool output: symbol, name, price, change, changePercent, series and stats. StockCompareCard takes an array of quotes."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Footer pills, up to four AnswerCardAction elements. Give the first variant=\"default\" to make it primary."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Overrides the source line, which defaults to the exchange and as of time."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      }
+    ]
+  },
+  {
+    "name": "stopped-run",
+    "title": "Stopped run",
+    "description": "The half-written answer stays, with a quiet Stopped marker and a Continue pill.",
+    "lead": "What a turn looks like after the user presses Stop. Nothing is thrown away: the partial answer stays exactly as it was, followed by a small square marker reading Stopped and a wash Continue pill that picks up where the model left off.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/stopped-run.tsx",
+      "src/components/ui/marker.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "@base-ui/react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "assistant-ui Stopped run"
+    ],
+    "demos": [
+      {
+        "id": "stopped-run-1",
+        "title": "Stop and continue",
+        "description": "A packing list streams, stops mid-sentence with a Stopped marker and Continue pill; Continue streams the rest onto the same paragraph, then it loops."
+      },
+      {
+        "id": "stopped-run-2",
+        "title": "Stopped inside code",
+        "description": "An answer cut off inside an unclosed code block, followed by the Stopped marker with no Continue pill."
+      }
+    ],
+    "props": [
+      {
+        "name": "onContinue",
+        "type": "() => void",
+        "description": "Shows the Continue pill when set."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Stopped\"",
+        "description": "Marker text."
+      },
+      {
+        "name": "continueLabel",
+        "type": "string",
+        "default": "\"Continue\"",
+        "description": "Pill text."
+      }
+    ]
+  },
+  {
+    "name": "streaming-text",
+    "title": "Streaming text",
+    "description": "Chunks that fade in over 160ms behind a blinking ink caret.",
+    "lead": "Plain assistant text as it arrives. Each chunk fades in on its own while the text already on screen stays still, and a 2px caret blinks at the end until the stream completes. Screen readers hear the finished message, not every token.",
+    "tier": "ai",
+    "category": "Reasoning",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/streaming-text.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "assistant-ui Streaming text",
+      "bencho motion tokens"
+    ],
+    "demos": [
+      {
+        "id": "streaming-text-1",
+        "title": "Streaming reply",
+        "description": "A paragraph about a database migration streaming in a few words at a time with a blinking caret, looping."
+      },
+      {
+        "id": "streaming-text-2",
+        "title": "Chunk sizes",
+        "description": "The same sentence streamed one word at a time and five words at a time, with a Replay pill that restarts both."
+      }
+    ],
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Everything received so far. Appending to it fades in only the new part."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the caret and sets aria-busy."
+      },
+      {
+        "name": "caret",
+        "type": "boolean",
+        "default": "true",
+        "description": "Turn off to stream without the caret."
+      }
+    ]
+  },
+  {
+    "name": "suggestions",
+    "title": "Suggestions",
+    "description": "A wrap row of 32px wash chips that arrive 40ms apart.",
+    "lead": "Starting points for a conversation or follow-ups after a reply. Chips wrap onto new lines, never truncate into each other, and arrive one after another with a small overshoot. A press gives a little under the pointer on a spring.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/suggestions.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "boardui (concept): Suggestions",
+      "assistant-ui (concept): Suggestions"
+    ],
+    "demos": [
+      {
+        "id": "suggestions-1",
+        "title": "Prompts",
+        "description": "Four text chips wrapping on a card; picking one writes it into the caption below."
+      },
+      {
+        "id": "suggestions-2",
+        "title": "With icons",
+        "description": "Five centered chips with 14px leading icons; Replay entrance reruns the 40ms stagger."
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "(string | { label: string; icon?: ReactNode; value?: string })[]",
+        "description": "Chip labels, optionally with an icon and a value to send instead of the label."
+      },
+      {
+        "name": "onSelect",
+        "type": "(value: string) => void",
+        "description": "Called with the chip's value when pressed."
+      }
+    ]
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "description": "An ink switch whose thumb stretches toward the middle while pressed.",
+    "lead": "Switch flips a setting that applies at once. The track is the track grey when off and ink when on, and the thumb stretches while pressed before springing across. Use Checkbox instead when the change waits for a Save.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/switch.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:liq-toggle"
+    ],
+    "demos": [
+      {
+        "id": "switch-1",
+        "title": "Default",
+        "description": "A single switch with its label; press and hold to see the thumb stretch."
+      },
+      {
+        "id": "switch-2",
+        "title": "Sizes",
+        "description": "The 18px small switch beside the 24px default, both on."
+      },
+      {
+        "id": "switch-3",
+        "title": "States",
+        "description": "Disabled off and on switches faded to half, and an invalid switch ringed in red."
+      },
+      {
+        "id": "switch-4",
+        "title": "Settings list",
+        "description": "A chat settings card with three rows of title, hint and switch, separated by space."
+      }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"sm\" | \"default\"",
+        "default": "\"default\"",
+        "description": "18 by 32 or 24 by 40px."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "Controlled state. Pair with onCheckedChange."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades to half and ignores presses."
+      }
+    ]
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "description": "36px rows split by hairlines, with tabular numerals in numeric columns.",
+    "lead": "A plain data table. Rows are 36px with a hairline between them and no zebra stripes; headers are 12px muted labels. Mark a column numeric and it right aligns with tabular numerals so digits line up.",
+    "tier": "base",
+    "category": "Data",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "boardui:application/data-table"
+    ],
+    "demos": [
+      {
+        "id": "table-1",
+        "title": "Default",
+        "description": "A three column table of recent chats with a header row and hairlines between rows."
+      },
+      {
+        "id": "table-2",
+        "title": "Numeric columns",
+        "description": "Token usage per model with right aligned tabular figures and a footer row totalling input, output and cost."
+      },
+      {
+        "id": "table-3",
+        "title": "Selectable rows",
+        "description": "Clicking a row selects it and puts it on a wash; rows also take a fainter wash on hover."
+      },
+      {
+        "id": "table-4",
+        "title": "In a reply",
+        "description": "An assistant answer that draws a comparison table on a ringed slab, with a caption naming the source."
+      }
+    ],
+    "props": [
+      {
+        "name": "numeric",
+        "type": "boolean",
+        "default": "false",
+        "description": "On TableHead and TableCell: right aligns and, on cells, uses tabular numerals."
+      },
+      {
+        "name": "TableRow aria-selected",
+        "type": "boolean",
+        "description": "Selected rows sit on a 6% wash."
+      }
+    ]
+  },
+  {
+    "name": "table-answer",
+    "title": "Table Answer",
+    "description": "A sortable table answer with a sticky header, right aligned numeric columns and a Copy CSV pill.",
+    "lead": "For answers that are rows. Column headers sort ascending, then descending, then back to the tool's order, and announce it through aria-sort. Numeric columns align right with tabular numerals and take Intl number formats. Copy CSV copies the rows in their current sort.",
+    "tier": "generative",
+    "category": "Data",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/table-answer.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/table",
+      "@poteto/skeleton",
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "boardui:application/data-table",
+      "assistant-ui generative table example"
+    ],
+    "demos": [
+      {
+        "id": "table-answer-1",
+        "title": "Ready",
+        "description": "Five models with input and output prices, context and latency, numbers right aligned; pressing a header sorts with an arrow, and Copy CSV flips to Copied."
+      },
+      {
+        "id": "table-answer-2",
+        "title": "Loading",
+        "description": "Skeleton bars at the header and five row heights, with the Copy CSV pill shimmering in place, so the table drops in without shifting."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "TableAnswerData",
+        "description": "The tool output: title, source, columns with key, label, type and format, and rows as plain objects."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Copy CSV."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      }
+    ]
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "description": "A wash track with a white slab thumb that slides between tabs, or a sliding ink underline.",
+    "lead": "Switches between views that share one place, like Preview and Code on an artifact. The default is a segmented wash track whose white thumb slides to the active tab; the line variant slides a 2px ink bar instead. Both work vertically for settings pages.",
+    "tier": "base",
+    "category": "Navigation",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:liq-toggle",
+      "shadcn Tabs",
+      "ChatGPT settings"
+    ],
+    "demos": [
+      {
+        "id": "tabs-1",
+        "title": "Segmented",
+        "description": "Chats, Projects and Artifacts on a wash pill track; the white thumb slides to the tab you pick."
+      },
+      {
+        "id": "tabs-2",
+        "title": "Line",
+        "description": "bun, pnpm and npm as plain labels with a 2px ink underline that slides under the active one."
+      },
+      {
+        "id": "tabs-3",
+        "title": "Icons and disabled",
+        "description": "Text, Image and Voice tabs with leading icons in both variants; Voice is faded and cannot be selected."
+      },
+      {
+        "id": "tabs-4",
+        "title": "Vertical settings",
+        "description": "A settings card with General, Personalization, Notifications and Data controls stacked on the left."
+      },
+      {
+        "id": "tabs-5",
+        "title": "Artifact preview",
+        "description": "An artifact header whose two icon tabs flip between a rendered pricing table and its source code."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"line\"",
+        "default": "\"default\"",
+        "description": "On TabsList. default is the segmented wash track with a slab thumb; line slides an ink underline."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "On Tabs. Vertical stacks the triggers and moves the line indicator to the right edge."
+      },
+      {
+        "name": "defaultValue",
+        "type": "any",
+        "description": "On Tabs. The tab selected on first render."
+      }
+    ]
+  },
+  {
+    "name": "terminal-block",
+    "title": "Terminal block",
+    "description": "Command output streaming line by line in mono, ending on an exit status pill.",
+    "lead": "What a shell command printed, as it printed it. Lines land one at a time in Geist Mono under the command, with a blinking block cursor while it runs, then an Exit 0 or Exit 1 pill takes the Running pill's place. Long output folds to its latest lines with a Show all toggle, and copy takes the whole transcript.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/terminal-block.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/spinner",
+      "@poteto/code-block",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "assistant-ui Terminal block"
+    ],
+    "demos": [
+      {
+        "id": "terminal-block-1",
+        "title": "Streaming to Exit 0",
+        "description": "bun test output arrives line by line beside a Running pill and a blinking cursor, then settles on a green Exit 0 pill and 2.9s. A Replay pill runs it again."
+      },
+      {
+        "id": "terminal-block-2",
+        "title": "Long output that fails",
+        "description": "A build streams 20 lines with type errors in red, folds to the latest 8 with a Show all 20 lines toggle, and ends on a red Exit 1 pill."
+      }
+    ],
+    "props": [
+      {
+        "name": "command",
+        "type": "string",
+        "description": "The command, shown after a muted $ in the header."
+      },
+      {
+        "name": "lines",
+        "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]",
+        "description": "Output so far. Append to stream."
+      },
+      {
+        "name": "status",
+        "type": "\"running\" | \"ok\" | \"error\"",
+        "default": "\"ok\"",
+        "description": "Running shows a spinner pill and cursor and keeps the view pinned to the newest line."
+      },
+      {
+        "name": "exitCode",
+        "type": "number",
+        "description": "Shown in the exit pill. Defaults to 0 for ok and 1 for error."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Seconds the command ran, shown once it ends."
+      },
+      {
+        "name": "collapseAfter",
+        "type": "number",
+        "default": "12",
+        "description": "Line count above which the output folds behind a Show all toggle."
+      }
+    ]
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "description": "A multiline field that grows with its content on the same ring tier as Input.",
+    "lead": "Textarea shares Input's ring, wash and focus treatment and grows with its content through field-sizing. Use it for system prompts, feedback and anything longer than a line.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/textarea.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:label-input"
+    ],
+    "demos": [
+      {
+        "id": "textarea-1",
+        "title": "Default",
+        "description": "An empty feedback textarea with a placeholder at its 80px minimum height."
+      },
+      {
+        "id": "textarea-2",
+        "title": "Auto grow",
+        "description": "A filled system prompt textarea that has grown to fit four lines of instructions."
+      },
+      {
+        "id": "textarea-3",
+        "title": "States",
+        "description": "A disabled textarea faded to half above an invalid one ringed in red with a character limit message."
+      },
+      {
+        "id": "textarea-4",
+        "title": "Feedback form",
+        "description": "The thumbs-down follow-up card: a heading, a textarea with a live character count and a Send feedback pill."
+      }
+    ],
+    "props": [
+      {
+        "name": "rows",
+        "type": "number",
+        "description": "Sets a starting height; the field still grows with content."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "description": "Swaps the hairline for a destructive ring."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Fades to half."
+      }
+    ]
+  },
+  {
+    "name": "thread",
+    "title": "Thread",
+    "description": "The scroll container that follows a streaming reply and offers a way back down.",
+    "lead": "Holds the conversation in a 720px reading column. While a reply streams it keeps the newest line in view; scroll up more than 80px and it lets you read in peace, showing a 36px glass button to jump back to the bottom. The composer pins underneath through the footer slot.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/thread.tsx",
+      "src/components/ui/message-scroller.tsx"
+    ],
+    "dependencies": [
+      "@shadcn/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/composer"
+    ],
+    "inspiration": [
+      "shadcn message-scroller",
+      "boardui:application/agent-chat"
+    ],
+    "demos": [
+      {
+        "id": "thread-1",
+        "title": "Streaming reply",
+        "description": "A three message conversation about React re-renders where the assistant's answer streams in word by word and the thread follows it; scroll up to stop following and bring up the glass button."
+      },
+      {
+        "id": "thread-2",
+        "title": "Long history",
+        "description": "Twelve messages planning a Kyoto trip opened at the bottom; scrolling up more than 80px brings in the glass scroll-to-bottom circle."
+      }
+    ],
+    "props": [
+      {
+        "name": "autoScroll",
+        "type": "boolean",
+        "default": "true",
+        "description": "Follow the newest content while the reader is near the bottom."
+      },
+      {
+        "name": "threshold",
+        "type": "number",
+        "default": "80",
+        "description": "Pixels from the bottom before following stops and the scroll button shows."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "Sets aria-busy on the conversation while a reply streams."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "description": "Pinned under the scroll area, usually the composer."
+      }
+    ]
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "description": "The bencho toast stack: a 20px slab in front, two washed slivers peeking behind, fanning out on hover.",
+    "lead": "Brief confirmations and failures that do not interrupt the chat. The newest toast is a 20px radius slab with a solid status icon, a 14px title and a muted 13px line; older ones tuck behind as washed slivers a step smaller. Hover or focus fans the stack into a list.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/toast.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ],
+    "inspiration": [
+      "bencho:toast-stack",
+      "sonner"
+    ],
+    "demos": [
+      {
+        "id": "toast-1",
+        "title": "Default",
+        "description": "Export chat raises a success toast in the bottom right with a green tick, a title and the file name."
+      },
+      {
+        "id": "toast-2",
+        "title": "Types",
+        "description": "Five outline pills raise success, error, warning, info and a spinning loading toast, each icon in its solid status color."
+      },
+      {
+        "id": "toast-3",
+        "title": "Undo and promise",
+        "description": "Delete chat raises a toast with a wash Undo pill; Generate report spins, then turns into a success toast in place."
+      },
+      {
+        "id": "toast-4",
+        "title": "Stack",
+        "description": "Three toasts stacked inline, the back two as washed slivers; hover fans them into a list and Add toast pushes a new one in front."
+      }
+    ],
+    "props": [
+      {
+        "name": "toastManager",
+        "type": "ToastManager",
+        "default": "toast",
+        "description": "On Toaster. The manager whose add, close, update and promise calls this toaster renders."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "3",
+        "description": "On Toaster. How many toasts stay in the stack before the oldest drops."
+      },
+      {
+        "name": "timeout",
+        "type": "number",
+        "default": "5000",
+        "description": "On toast.add. Milliseconds before auto dismiss; 0 keeps it until closed."
+      }
+    ]
+  },
+  {
+    "name": "toggle",
+    "title": "Toggle",
+    "description": "A pill that stays pressed: wash when on, quiet ink-64 label when off.",
+    "lead": "Toggle is a button with a pressed state, announced with aria-pressed. Off, it is a quiet ink-64 label; on, it takes the wash and full ink. The outline variant adds the ring tier for toolbars that sit on the stage.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/toggle.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho:liq-toggle"
+    ],
+    "demos": [
+      {
+        "id": "toggle-1",
+        "title": "Default",
+        "description": "A Web search toggle with a globe icon, pressed on so it shows the wash."
+      },
+      {
+        "id": "toggle-2",
+        "title": "Variants and sizes",
+        "description": "Small, default and large toggles in the default variant above the same three in outline."
+      },
+      {
+        "id": "toggle-3",
+        "title": "Disabled",
+        "description": "An off and an on toggle, both disabled and faded to half."
+      },
+      {
+        "id": "toggle-4",
+        "title": "Composer tools",
+        "description": "A composer toolbar under a prompt line: Think, Search and Canvas toggles you can switch on and off."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"outline\"",
+        "default": "\"default\"",
+        "description": "Outline adds the hairline ring; pressed outline toggles take the ink ring."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"default\" | \"lg\"",
+        "default": "\"default\"",
+        "description": "28, 32 or 36px tall."
+      },
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "description": "Controlled state; pair with onPressedChange."
+      },
+      {
+        "name": "defaultPressed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncontrolled starting state."
+      }
+    ]
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "description": "A segmented wash track whose white thumb slides to the chosen item.",
+    "lead": "Toggle Group is a segmented control: a wash track holding a white slab thumb that slides between items on the snappy spring. Multi-select groups fade a thumb in under each pressed item instead, and the outline variant spaces items apart as separate ringed pills.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/toggle-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@poteto/toggle"
+    ],
+    "inspiration": [
+      "bencho:liq-toggle"
+    ],
+    "demos": [
+      {
+        "id": "toggle-group-1",
+        "title": "Segmented",
+        "description": "Day, Week and Month on a wash track; picking one slides the white thumb across."
+      },
+      {
+        "id": "toggle-group-2",
+        "title": "Sizes and outline",
+        "description": "Small and large icon segmented groups, then an outline group of separate ringed pills."
+      },
+      {
+        "id": "toggle-group-3",
+        "title": "Multiple and disabled",
+        "description": "A multi-select format group with Bold and Code pressed, and a group whose items are all disabled."
+      },
+      {
+        "id": "toggle-group-4",
+        "title": "Reply mode",
+        "description": "A chat header switch between Chat, Research and Agent, with the hint line below changing to match."
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"outline\"",
+        "default": "\"default\"",
+        "description": "Default is the segmented track with a sliding thumb. Outline renders separate ringed pills."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"default\" | \"lg\"",
+        "default": "\"default\"",
+        "description": "Item height: 28, 32 or 36px."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Lets several items be pressed; each fades its own thumb in."
+      },
+      {
+        "name": "spacing",
+        "type": "number",
+        "default": "0, or 2 for outline",
+        "description": "Gap between items in Tailwind spacing units."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Stacks items and slides the thumb vertically."
+      }
+    ]
+  },
+  {
+    "name": "tool-approval",
+    "title": "Tool approval",
+    "description": "Approve or deny a destructive call with the command in view, or slide to confirm.",
+    "lead": "The pause before an agent does something it cannot take back. The card shows the exact command as code, then asks with a Deny wash pill and an ink pill, or with a track you slide across. Enter approves and Escape denies while the card has focus.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/tool-approval.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "assistant-ui Approval card",
+      "bencho:slide-confirm"
+    ],
+    "demos": [
+      {
+        "id": "tool-approval-1",
+        "title": "Approve or deny",
+        "description": "A Delete remote branch card with the git command, Deny and Delete pills carrying Esc and Enter keys; approving turns it into a running tool call that lands on a check."
+      },
+      {
+        "id": "tool-approval-2",
+        "title": "Slide to confirm",
+        "description": "An rm -rf command above a track with an ink thumb; drag it past the end to approve and it locks with a check, or press Deny."
+      }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Tool name in the head."
+      },
+      {
+        "name": "command",
+        "type": "string",
+        "description": "The exact command or payload, shown as code with a copy button."
+      },
+      {
+        "name": "variant",
+        "type": "\"buttons\" | \"slide\"",
+        "default": "\"buttons\"",
+        "description": "Pill pair, or a slide-to-confirm track beside a Deny pill."
+      },
+      {
+        "name": "approveLabel",
+        "type": "string",
+        "default": "\"Run\"",
+        "description": "Label of the approve pill, also used as Slide to <label>."
+      },
+      {
+        "name": "onApprove",
+        "type": "() => void",
+        "description": "Called once on approve, by press, slide or Enter."
+      },
+      {
+        "name": "onDeny",
+        "type": "() => void",
+        "description": "Called once on deny, by press or Escape."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "default": "false",
+        "description": "Focuses the card on mount so Enter and Escape work at once."
+      }
+    ]
+  },
+  {
+    "name": "tool-call",
+    "title": "Tool call",
+    "description": "A tool card that goes pending, running, done or failed, with its arguments folded away.",
+    "lead": "One call the agent made, as a card in the thread. The head carries a 28px wash icon, the tool name and a status that shimmers, spins, settles to a green check or fails with a red x. Arguments and result fold under the head as code, and secondary actions fan out of the top-right corner on hover.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/tool-call.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner",
+      "@poteto/collapsible",
+      "@poteto/code-block"
+    ],
+    "inspiration": [
+      "assistant-ui Tool call",
+      "bencho:action-node"
+    ],
+    "demos": [
+      {
+        "id": "tool-call-1",
+        "title": "Pending, running, done",
+        "description": "A Search docs card shimmers Pending, spins Running, then lands on a green check with 2.2s; hover it and Run again, Copy and Open fan out of the corner. A Replay pill restarts it."
+      },
+      {
+        "id": "tool-call-2",
+        "title": "Every status",
+        "description": "Five stacked cards: Pending shimmer, Running spinner, Needs approval with a yellow shield, done with a check and 1.4s, and Failed with a red x."
+      },
+      {
+        "id": "tool-call-3",
+        "title": "Arguments and result open",
+        "description": "A Query database card opened to show its SQL arguments and JSON rows as code blocks with copy buttons, the answer below it."
+      }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Tool name shown in the head at 14px."
+      },
+      {
+        "name": "status",
+        "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\"",
+        "default": "\"done\"",
+        "description": "Drives the status at the right of the head."
+      },
+      {
+        "name": "args",
+        "type": "unknown",
+        "description": "Arguments. Strings render as is, anything else as formatted JSON."
+      },
+      {
+        "name": "result",
+        "type": "unknown",
+        "description": "Result, rendered under the arguments when the card opens."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error output, rendered as a red code block."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Seconds the call took, shown beside the check when done."
+      },
+      {
+        "name": "actions",
+        "type": "{ label: string; icon: ReactNode; onClick?: () => void }[]",
+        "description": "Up to three secondary actions that fan out of the top-right corner on hover or focus. Always visible on touch."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ]
+  },
+  {
+    "name": "tool-failure",
+    "title": "Tool failure",
+    "description": "One failed call with its error, the attempt count and a Retry that keeps the turn.",
+    "lead": "When a single call fails, only that call needs another go. The card names the tool, shows the error on a wash row with a red circle x, counts attempts in mono, and offers a 28px Retry pill. Retrying spins inside the card while the rest of the turn stays where it is.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/tool-failure.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/tool-call"
+    ],
+    "inspiration": [
+      "assistant-ui Tool failure"
+    ],
+    "demos": [
+      {
+        "id": "tool-failure-1",
+        "title": "Retry that succeeds",
+        "description": "Under a finished web search, a Fetch page card shows a timeout and Attempt 1 of 3; Retry spins in place, then the card becomes a done tool call. A Replay pill brings the failure back."
+      },
+      {
+        "id": "tool-failure-2",
+        "title": "Attempts run out",
+        "description": "A Query database card whose error changes with each Retry while the count climbs to Attempt 3 of 3 and the note reads No automatic retries left."
+      }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Tool name in the head."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "The reason, clamped to two lines."
+      },
+      {
+        "name": "attempt",
+        "type": "number",
+        "description": "Which attempt just failed, starting at 1."
+      },
+      {
+        "name": "maxAttempts",
+        "type": "number",
+        "description": "Shows Attempt n of max and notes when no automatic retries are left."
+      },
+      {
+        "name": "retrying",
+        "type": "boolean",
+        "default": "false",
+        "description": "Spins the Retry pill and swaps the status to Running."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Retry this call only. The turn is not restarted."
+      }
+    ]
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "description": "A small ink label that names an icon after 400ms and vanishes the instant you leave.",
+    "lead": "Names an icon-only control. It waits 400ms so passing pointers do not set it off, then leaves instantly. Inside a TooltipProvider, moving from one icon to the next swaps labels without waiting again, which is what a row of message actions needs.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.1",
+    "files": [
+      "src/components/ui/tooltip.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "inspiration": [
+      "shadcn Tooltip"
+    ],
+    "demos": [
+      {
+        "id": "tooltip-1",
+        "title": "Icon label",
+        "description": "A ghost paperclip button that shows an ink Attach files label above it after a short rest."
+      },
+      {
+        "id": "tooltip-2",
+        "title": "With shortcut",
+        "description": "A wash new chat button whose label carries a ⌘N Kbd key inside the ink tooltip."
+      },
+      {
+        "id": "tooltip-3",
+        "title": "Sides",
+        "description": "Four wash pills that show their tooltip on the top, right, bottom and left."
+      },
+      {
+        "id": "tooltip-4",
+        "title": "Message actions",
+        "description": "An assistant reply with Copy, Regenerate, Good and Bad response icons; sliding across them swaps labels instantly."
+      }
+    ],
+    "props": [
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "400",
+        "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it opens."
+      },
+      {
+        "name": "closeDelay",
+        "type": "number",
+        "default": "0",
+        "description": "On TooltipTrigger and TooltipProvider. Milliseconds before it closes."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"top\"",
+        "description": "On TooltipContent. Preferred side."
+      }
+    ]
+  },
+  {
+    "name": "typing-indicator",
+    "title": "Typing indicator",
+    "description": "Three dots that breathe in a 1.2s stagger, in a bubble or bare.",
+    "lead": "Presence before content: someone is about to speak. Three ink dots rise and brighten one after another, either inside a wash bubble where the reply will land or bare beside a caption. Reduced motion holds them still at 64% ink.",
+    "tier": "ai",
+    "category": "Reasoning",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/typing-indicator.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "inspiration": [
+      "assistant-ui Typing indicator",
+      "bencho presence dots"
+    ],
+    "demos": [
+      {
+        "id": "typing-indicator-1",
+        "title": "In a thread",
+        "description": "A user request, then a wash bubble of three breathing dots that turns into the assistant reply after a moment, looping."
+      },
+      {
+        "id": "typing-indicator-2",
+        "title": "Bare dots",
+        "description": "Dots without a bubble beside captions naming which agents are typing."
+      }
+    ],
+    "props": [
+      {
+        "name": "bubble",
+        "type": "boolean",
+        "default": "true",
+        "description": "Wraps the dots in a 44px wash bubble."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Assistant is typing\"",
+        "description": "Accessible name of the status."
+      }
+    ]
+  },
+  {
+    "name": "typography",
+    "title": "Typography",
+    "description": "Nine type steps from 11px meta to 52px display, two UI weights, three families.",
+    "lead": "Inter carries the interface and the conversation, Plus Jakarta Sans is kept for the docs hero and empty-state greetings, and Geist Mono sets code, tokens and IDs. The UI uses 500 for everything and 400 only for message prose; 600 belongs to display. Tracking tightens as size grows.",
+    "tier": "foundation",
+    "category": "Foundations",
+    "release": "v0.1",
+    "files": [
+      "src/app/globals.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "inspiration": [
+      "bencho type measurements",
+      "boardui:foundations/typography"
+    ],
+    "demos": [
+      {
+        "id": "typography-1",
+        "title": "Type scale",
+        "description": "Every step from text-meta to text-display rendered live, each row labelled with its token, size over line height, weight and tracking."
+      },
+      {
+        "id": "typography-2",
+        "title": "Family pairing",
+        "description": "An empty-state greeting in Plus Jakarta Sans display, an assistant reply in Inter prose, and a model ID and code line in Geist Mono, on one card."
+      },
+      {
+        "id": "typography-3",
+        "title": "Numerals",
+        "description": "A token counter ticking in tabular numerals beside the same counter in proportional numerals, which visibly shimmies as digits change."
+      }
+    ]
+  },
+  {
+    "name": "weather-card",
+    "title": "Weather Card",
+    "description": "Current temperature, condition, high and low, an hourly line and a 7 day row from a weather tool.",
+    "lead": "Bind it to a weather tool's output and it draws the current temperature as a rolling figure, the condition with high and low, an hourly temperature line and a 7 day row with today on a wash tile. Without data it holds the same shape in skeleton bars.",
+    "tier": "generative",
+    "category": "Weather",
+    "release": "v0.1",
+    "files": [
+      "src/components/generative/weather-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/chart",
+      "@poteto/skeleton",
+      "@poteto/number-ticker"
+    ],
+    "inspiration": [
+      "boardui (concept): Weather",
+      "assistant-ui generative weather example"
+    ],
+    "demos": [
+      {
+        "id": "weather-card-1",
+        "title": "Ready",
+        "description": "Lisbon at 17 degrees and partly cloudy, an orange hourly line falling into the evening, and a 7 day row with rain icons on Monday and Tuesday."
+      },
+      {
+        "id": "weather-card-2",
+        "title": "Loading, then ready",
+        "description": "The card shows skeleton bars and pill shaped placeholders for a moment, then Oslo at minus 4 with snow fills the same shape; Replay runs it again."
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "WeatherData",
+        "description": "The tool output: location, unit, temperature, condition, high, low, hourly and daily. Omit while the tool runs."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Footer pills, up to four AnswerCardAction elements. Give the first variant=\"default\" to make it primary."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading draws a skeleton in the final shape, error swaps the body for an alert with Retry, stale adds the updated line to the source."
+      }
+    ]
+  },
+  {
+    "name": "web-search",
+    "title": "Web Search",
+    "description": "Queries stream in with the pages they found, then fold to Searched 3 queries, read 8 pages.",
+    "lead": "The searches an agent ran and the pages it opened, shown as they happen. Each query is a row with a search icon, and its results land underneath with a small overshoot. When the search ends the block folds to a one line summary that opens again on press.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.1",
+    "files": [
+      "src/components/ai/web-search.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@poteto/sources"
+    ],
+    "inspiration": [
+      "boardui (concept): Web Search",
+      "assistant-ui Web search"
+    ],
+    "demos": [
+      {
+        "id": "web-search-1",
+        "title": "Live search",
+        "description": "Three queries arrive one by one under a shimmering Searching the web label, their result rows popping in below, then the block folds to Searched 3 queries, read 8 pages with a Replay pill."
+      },
+      {
+        "id": "web-search-2",
+        "title": "Finished",
+        "description": "A closed Searched 3 queries, read 8 pages trigger above the answer; pressing it opens every query with its favicon, title and domain rows."
+      }
+    ],
+    "props": [
+      {
+        "name": "queries",
+        "type": "{ query: string; results: Source[] }[]",
+        "description": "The searches in order. Append queries and results as they stream; new rows animate in."
+      },
+      {
+        "name": "searching",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "searching",
+        "description": "Initial state. Pass open and onOpenChange to control it."
+      }
+    ]
   }
 ]
 
 export const demoLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
+  "accordion/accordion-1": () => import("./accordion/demos/accordion-1"),
+  "accordion/accordion-2": () => import("./accordion/demos/accordion-2"),
+  "accordion/accordion-3": () => import("./accordion/demos/accordion-3"),
+  "accordion/accordion-4": () => import("./accordion/demos/accordion-4"),
+  "agent-plan/agent-plan-1": () => import("./agent-plan/demos/agent-plan-1"),
+  "agent-plan/agent-plan-2": () => import("./agent-plan/demos/agent-plan-2"),
+  "agent-thinking/agent-thinking-1": () => import("./agent-thinking/demos/agent-thinking-1"),
+  "agent-thinking/agent-thinking-2": () => import("./agent-thinking/demos/agent-thinking-2"),
+  "agent-workspace/agent-workspace-1": () => import("./agent-workspace/demos/agent-workspace-1"),
+  "alert/alert-1": () => import("./alert/demos/alert-1"),
+  "alert/alert-2": () => import("./alert/demos/alert-2"),
+  "alert/alert-3": () => import("./alert/demos/alert-3"),
+  "alert/alert-4": () => import("./alert/demos/alert-4"),
+  "alert-dialog/alert-dialog-1": () => import("./alert-dialog/demos/alert-dialog-1"),
+  "alert-dialog/alert-dialog-2": () => import("./alert-dialog/demos/alert-dialog-2"),
+  "alert-dialog/alert-dialog-3": () => import("./alert-dialog/demos/alert-dialog-3"),
+  "alert-dialog/alert-dialog-4": () => import("./alert-dialog/demos/alert-dialog-4"),
+  "answer-card/answer-card-1": () => import("./answer-card/demos/answer-card-1"),
+  "answer-card/answer-card-2": () => import("./answer-card/demos/answer-card-2"),
+  "aspect-ratio/aspect-ratio-1": () => import("./aspect-ratio/demos/aspect-ratio-1"),
+  "aspect-ratio/aspect-ratio-2": () => import("./aspect-ratio/demos/aspect-ratio-2"),
+  "aspect-ratio/aspect-ratio-3": () => import("./aspect-ratio/demos/aspect-ratio-3"),
+  "aspect-ratio/aspect-ratio-4": () => import("./aspect-ratio/demos/aspect-ratio-4"),
+  "attachments/attachments-1": () => import("./attachments/demos/attachments-1"),
+  "attachments/attachments-2": () => import("./attachments/demos/attachments-2"),
+  "attachments/attachments-3": () => import("./attachments/demos/attachments-3"),
+  "avatar/avatar-1": () => import("./avatar/demos/avatar-1"),
+  "avatar/avatar-2": () => import("./avatar/demos/avatar-2"),
+  "avatar/avatar-3": () => import("./avatar/demos/avatar-3"),
+  "avatar/avatar-4": () => import("./avatar/demos/avatar-4"),
+  "avatar/avatar-5": () => import("./avatar/demos/avatar-5"),
+  "badge/badge-1": () => import("./badge/demos/badge-1"),
+  "badge/badge-2": () => import("./badge/demos/badge-2"),
+  "badge/badge-3": () => import("./badge/demos/badge-3"),
+  "badge/badge-4": () => import("./badge/demos/badge-4"),
+  "badge/badge-5": () => import("./badge/demos/badge-5"),
+  "branch-switcher/branch-switcher-1": () => import("./branch-switcher/demos/branch-switcher-1"),
+  "branch-switcher/branch-switcher-2": () => import("./branch-switcher/demos/branch-switcher-2"),
+  "breadcrumb/breadcrumb-1": () => import("./breadcrumb/demos/breadcrumb-1"),
+  "breadcrumb/breadcrumb-2": () => import("./breadcrumb/demos/breadcrumb-2"),
+  "breadcrumb/breadcrumb-3": () => import("./breadcrumb/demos/breadcrumb-3"),
+  "breadcrumb/breadcrumb-4": () => import("./breadcrumb/demos/breadcrumb-4"),
   "button/button-1": () => import("./button/demos/button-1"),
   "button/button-2": () => import("./button/demos/button-2"),
   "button/button-3": () => import("./button/demos/button-3"),
   "button/button-4": () => import("./button/demos/button-4"),
   "button/button-5": () => import("./button/demos/button-5"),
+  "button-group/button-group-1": () => import("./button-group/demos/button-group-1"),
+  "button-group/button-group-2": () => import("./button-group/demos/button-group-2"),
+  "button-group/button-group-3": () => import("./button-group/demos/button-group-3"),
+  "button-group/button-group-4": () => import("./button-group/demos/button-group-4"),
+  "button-group/button-group-5": () => import("./button-group/demos/button-group-5"),
+  "calendar/calendar-1": () => import("./calendar/demos/calendar-1"),
+  "calendar/calendar-2": () => import("./calendar/demos/calendar-2"),
+  "calendar/calendar-3": () => import("./calendar/demos/calendar-3"),
+  "calendar/calendar-4": () => import("./calendar/demos/calendar-4"),
+  "calendar/calendar-5": () => import("./calendar/demos/calendar-5"),
+  "card/card-1": () => import("./card/demos/card-1"),
+  "card/card-2": () => import("./card/demos/card-2"),
+  "card/card-3": () => import("./card/demos/card-3"),
+  "card/card-4": () => import("./card/demos/card-4"),
+  "card/card-5": () => import("./card/demos/card-5"),
+  "carousel/carousel-1": () => import("./carousel/demos/carousel-1"),
+  "carousel/carousel-2": () => import("./carousel/demos/carousel-2"),
+  "carousel/carousel-3": () => import("./carousel/demos/carousel-3"),
+  "carousel/carousel-4": () => import("./carousel/demos/carousel-4"),
+  "chart/chart-1": () => import("./chart/demos/chart-1"),
+  "chart/chart-2": () => import("./chart/demos/chart-2"),
+  "chart/chart-3": () => import("./chart/demos/chart-3"),
+  "chart/chart-4": () => import("./chart/demos/chart-4"),
+  "chart/chart-5": () => import("./chart/demos/chart-5"),
+  "chat-starter/chat-starter-1": () => import("./chat-starter/demos/chat-starter-1"),
+  "chat-starter/chat-starter-2": () => import("./chat-starter/demos/chat-starter-2"),
+  "checkbox/checkbox-1": () => import("./checkbox/demos/checkbox-1"),
+  "checkbox/checkbox-2": () => import("./checkbox/demos/checkbox-2"),
+  "checkbox/checkbox-3": () => import("./checkbox/demos/checkbox-3"),
+  "checkbox/checkbox-4": () => import("./checkbox/demos/checkbox-4"),
+  "code-block/code-block-1": () => import("./code-block/demos/code-block-1"),
+  "code-block/code-block-2": () => import("./code-block/demos/code-block-2"),
+  "collapsible/collapsible-1": () => import("./collapsible/demos/collapsible-1"),
+  "collapsible/collapsible-2": () => import("./collapsible/demos/collapsible-2"),
+  "collapsible/collapsible-3": () => import("./collapsible/demos/collapsible-3"),
+  "collapsible/collapsible-4": () => import("./collapsible/demos/collapsible-4"),
+  "color/color-1": () => import("./color/demos/color-1"),
+  "color/color-2": () => import("./color/demos/color-2"),
+  "color/color-3": () => import("./color/demos/color-3"),
+  "color/color-4": () => import("./color/demos/color-4"),
+  "combobox/combobox-1": () => import("./combobox/demos/combobox-1"),
+  "combobox/combobox-2": () => import("./combobox/demos/combobox-2"),
+  "combobox/combobox-3": () => import("./combobox/demos/combobox-3"),
+  "combobox/combobox-4": () => import("./combobox/demos/combobox-4"),
+  "command/command-1": () => import("./command/demos/command-1"),
+  "command/command-2": () => import("./command/demos/command-2"),
+  "command/command-3": () => import("./command/demos/command-3"),
+  "command/command-4": () => import("./command/demos/command-4"),
+  "command/command-5": () => import("./command/demos/command-5"),
+  "composer/composer-1": () => import("./composer/demos/composer-1"),
+  "composer/composer-2": () => import("./composer/demos/composer-2"),
+  "composer/composer-3": () => import("./composer/demos/composer-3"),
+  "composer/composer-4": () => import("./composer/demos/composer-4"),
+  "composer/composer-5": () => import("./composer/demos/composer-5"),
+  "context-menu/context-menu-1": () => import("./context-menu/demos/context-menu-1"),
+  "context-menu/context-menu-2": () => import("./context-menu/demos/context-menu-2"),
+  "context-menu/context-menu-3": () => import("./context-menu/demos/context-menu-3"),
+  "context-menu/context-menu-4": () => import("./context-menu/demos/context-menu-4"),
+  "context-meter/context-meter-1": () => import("./context-meter/demos/context-meter-1"),
+  "context-meter/context-meter-2": () => import("./context-meter/demos/context-meter-2"),
+  "context-meter/context-meter-3": () => import("./context-meter/demos/context-meter-3"),
+  "context-meter/context-meter-4": () => import("./context-meter/demos/context-meter-4"),
+  "dialog/dialog-1": () => import("./dialog/demos/dialog-1"),
+  "dialog/dialog-2": () => import("./dialog/demos/dialog-2"),
+  "dialog/dialog-3": () => import("./dialog/demos/dialog-3"),
+  "dialog/dialog-4": () => import("./dialog/demos/dialog-4"),
+  "drawer/drawer-1": () => import("./drawer/demos/drawer-1"),
+  "drawer/drawer-2": () => import("./drawer/demos/drawer-2"),
+  "drawer/drawer-3": () => import("./drawer/demos/drawer-3"),
+  "drawer/drawer-4": () => import("./drawer/demos/drawer-4"),
+  "dropdown-menu/dropdown-menu-1": () => import("./dropdown-menu/demos/dropdown-menu-1"),
+  "dropdown-menu/dropdown-menu-2": () => import("./dropdown-menu/demos/dropdown-menu-2"),
+  "dropdown-menu/dropdown-menu-3": () => import("./dropdown-menu/demos/dropdown-menu-3"),
+  "dropdown-menu/dropdown-menu-4": () => import("./dropdown-menu/demos/dropdown-menu-4"),
+  "dropdown-menu/dropdown-menu-5": () => import("./dropdown-menu/demos/dropdown-menu-5"),
+  "edit-message/edit-message-1": () => import("./edit-message/demos/edit-message-1"),
+  "edit-message/edit-message-2": () => import("./edit-message/demos/edit-message-2"),
+  "elevation/elevation-1": () => import("./elevation/demos/elevation-1"),
+  "elevation/elevation-2": () => import("./elevation/demos/elevation-2"),
+  "elevation/elevation-3": () => import("./elevation/demos/elevation-3"),
+  "empty/empty-1": () => import("./empty/demos/empty-1"),
+  "empty/empty-2": () => import("./empty/demos/empty-2"),
+  "empty/empty-3": () => import("./empty/demos/empty-3"),
+  "empty/empty-4": () => import("./empty/demos/empty-4"),
+  "empty-state/empty-state-1": () => import("./empty-state/demos/empty-state-1"),
+  "empty-state/empty-state-2": () => import("./empty-state/demos/empty-state-2"),
+  "error-state/error-state-1": () => import("./error-state/demos/error-state-1"),
+  "error-state/error-state-2": () => import("./error-state/demos/error-state-2"),
+  "event-card/event-card-1": () => import("./event-card/demos/event-card-1"),
+  "event-card/event-card-2": () => import("./event-card/demos/event-card-2"),
+  "field/field-1": () => import("./field/demos/field-1"),
+  "field/field-2": () => import("./field/demos/field-2"),
+  "field/field-3": () => import("./field/demos/field-3"),
+  "field/field-4": () => import("./field/demos/field-4"),
+  "hover-card/hover-card-1": () => import("./hover-card/demos/hover-card-1"),
+  "hover-card/hover-card-2": () => import("./hover-card/demos/hover-card-2"),
+  "hover-card/hover-card-3": () => import("./hover-card/demos/hover-card-3"),
+  "hover-card/hover-card-4": () => import("./hover-card/demos/hover-card-4"),
+  "iconography/iconography-1": () => import("./iconography/demos/iconography-1"),
+  "iconography/iconography-2": () => import("./iconography/demos/iconography-2"),
+  "iconography/iconography-3": () => import("./iconography/demos/iconography-3"),
+  "inline-citation/inline-citation-1": () => import("./inline-citation/demos/inline-citation-1"),
+  "inline-citation/inline-citation-2": () => import("./inline-citation/demos/inline-citation-2"),
+  "input/input-1": () => import("./input/demos/input-1"),
+  "input/input-2": () => import("./input/demos/input-2"),
+  "input/input-3": () => import("./input/demos/input-3"),
+  "input/input-4": () => import("./input/demos/input-4"),
+  "input-group/input-group-1": () => import("./input-group/demos/input-group-1"),
+  "input-group/input-group-2": () => import("./input-group/demos/input-group-2"),
+  "input-group/input-group-3": () => import("./input-group/demos/input-group-3"),
+  "input-group/input-group-4": () => import("./input-group/demos/input-group-4"),
+  "input-otp/input-otp-1": () => import("./input-otp/demos/input-otp-1"),
+  "input-otp/input-otp-2": () => import("./input-otp/demos/input-otp-2"),
+  "input-otp/input-otp-3": () => import("./input-otp/demos/input-otp-3"),
+  "input-otp/input-otp-4": () => import("./input-otp/demos/input-otp-4"),
+  "item/item-1": () => import("./item/demos/item-1"),
+  "item/item-2": () => import("./item/demos/item-2"),
+  "item/item-3": () => import("./item/demos/item-3"),
+  "item/item-4": () => import("./item/demos/item-4"),
+  "item/item-5": () => import("./item/demos/item-5"),
+  "kbd/kbd-1": () => import("./kbd/demos/kbd-1"),
+  "kbd/kbd-2": () => import("./kbd/demos/kbd-2"),
+  "kbd/kbd-3": () => import("./kbd/demos/kbd-3"),
+  "kbd/kbd-4": () => import("./kbd/demos/kbd-4"),
+  "label/label-1": () => import("./label/demos/label-1"),
+  "label/label-2": () => import("./label/demos/label-2"),
+  "label/label-3": () => import("./label/demos/label-3"),
+  "label/label-4": () => import("./label/demos/label-4"),
+  "link-preview/link-preview-1": () => import("./link-preview/demos/link-preview-1"),
+  "link-preview/link-preview-2": () => import("./link-preview/demos/link-preview-2"),
+  "markdown-text/markdown-text-1": () => import("./markdown-text/demos/markdown-text-1"),
+  "markdown-text/markdown-text-2": () => import("./markdown-text/demos/markdown-text-2"),
+  "memory-chips/memory-chips-1": () => import("./memory-chips/demos/memory-chips-1"),
+  "memory-chips/memory-chips-2": () => import("./memory-chips/demos/memory-chips-2"),
+  "menubar/menubar-1": () => import("./menubar/demos/menubar-1"),
+  "menubar/menubar-2": () => import("./menubar/demos/menubar-2"),
+  "menubar/menubar-3": () => import("./menubar/demos/menubar-3"),
+  "menubar/menubar-4": () => import("./menubar/demos/menubar-4"),
+  "message/message-1": () => import("./message/demos/message-1"),
+  "message/message-2": () => import("./message/demos/message-2"),
+  "message-actions/message-actions-1": () => import("./message-actions/demos/message-actions-1"),
+  "message-actions/message-actions-2": () => import("./message-actions/demos/message-actions-2"),
+  "model-picker/model-picker-1": () => import("./model-picker/demos/model-picker-1"),
+  "model-picker/model-picker-2": () => import("./model-picker/demos/model-picker-2"),
+  "motion/motion-1": () => import("./motion/demos/motion-1"),
+  "motion/motion-2": () => import("./motion/demos/motion-2"),
+  "motion/motion-3": () => import("./motion/demos/motion-3"),
+  "motion/motion-4": () => import("./motion/demos/motion-4"),
+  "native-select/native-select-1": () => import("./native-select/demos/native-select-1"),
+  "native-select/native-select-2": () => import("./native-select/demos/native-select-2"),
+  "native-select/native-select-3": () => import("./native-select/demos/native-select-3"),
+  "native-select/native-select-4": () => import("./native-select/demos/native-select-4"),
+  "navigation-menu/navigation-menu-1": () => import("./navigation-menu/demos/navigation-menu-1"),
+  "navigation-menu/navigation-menu-2": () => import("./navigation-menu/demos/navigation-menu-2"),
+  "navigation-menu/navigation-menu-3": () => import("./navigation-menu/demos/navigation-menu-3"),
+  "navigation-menu/navigation-menu-4": () => import("./navigation-menu/demos/navigation-menu-4"),
+  "number-ticker/number-ticker-1": () => import("./number-ticker/demos/number-ticker-1"),
+  "number-ticker/number-ticker-2": () => import("./number-ticker/demos/number-ticker-2"),
+  "order-status/order-status-1": () => import("./order-status/demos/order-status-1"),
+  "order-status/order-status-2": () => import("./order-status/demos/order-status-2"),
+  "pagination/pagination-1": () => import("./pagination/demos/pagination-1"),
+  "pagination/pagination-2": () => import("./pagination/demos/pagination-2"),
+  "pagination/pagination-3": () => import("./pagination/demos/pagination-3"),
+  "pagination/pagination-4": () => import("./pagination/demos/pagination-4"),
+  "place-card/place-card-1": () => import("./place-card/demos/place-card-1"),
+  "place-card/place-card-2": () => import("./place-card/demos/place-card-2"),
+  "popover/popover-1": () => import("./popover/demos/popover-1"),
+  "popover/popover-2": () => import("./popover/demos/popover-2"),
+  "popover/popover-3": () => import("./popover/demos/popover-3"),
+  "popover/popover-4": () => import("./popover/demos/popover-4"),
+  "progress/progress-1": () => import("./progress/demos/progress-1"),
+  "progress/progress-2": () => import("./progress/demos/progress-2"),
+  "progress/progress-3": () => import("./progress/demos/progress-3"),
+  "progress/progress-4": () => import("./progress/demos/progress-4"),
+  "question-flow/question-flow-1": () => import("./question-flow/demos/question-flow-1"),
+  "question-flow/question-flow-2": () => import("./question-flow/demos/question-flow-2"),
+  "radio-group/radio-group-1": () => import("./radio-group/demos/radio-group-1"),
+  "radio-group/radio-group-2": () => import("./radio-group/demos/radio-group-2"),
+  "radio-group/radio-group-3": () => import("./radio-group/demos/radio-group-3"),
+  "radio-group/radio-group-4": () => import("./radio-group/demos/radio-group-4"),
+  "reasoning/reasoning-1": () => import("./reasoning/demos/reasoning-1"),
+  "reasoning/reasoning-2": () => import("./reasoning/demos/reasoning-2"),
+  "resizable/resizable-1": () => import("./resizable/demos/resizable-1"),
+  "resizable/resizable-2": () => import("./resizable/demos/resizable-2"),
+  "resizable/resizable-3": () => import("./resizable/demos/resizable-3"),
+  "resizable/resizable-4": () => import("./resizable/demos/resizable-4"),
+  "retrieval-chunks/retrieval-chunks-1": () => import("./retrieval-chunks/demos/retrieval-chunks-1"),
+  "retrieval-chunks/retrieval-chunks-2": () => import("./retrieval-chunks/demos/retrieval-chunks-2"),
+  "run-activity/run-activity-1": () => import("./run-activity/demos/run-activity-1"),
+  "run-activity/run-activity-2": () => import("./run-activity/demos/run-activity-2"),
+  "scroll-anchor/scroll-anchor-1": () => import("./scroll-anchor/demos/scroll-anchor-1"),
+  "scroll-anchor/scroll-anchor-2": () => import("./scroll-anchor/demos/scroll-anchor-2"),
+  "scroll-area/scroll-area-1": () => import("./scroll-area/demos/scroll-area-1"),
+  "scroll-area/scroll-area-2": () => import("./scroll-area/demos/scroll-area-2"),
+  "scroll-area/scroll-area-3": () => import("./scroll-area/demos/scroll-area-3"),
+  "scroll-area/scroll-area-4": () => import("./scroll-area/demos/scroll-area-4"),
+  "select/select-1": () => import("./select/demos/select-1"),
+  "select/select-2": () => import("./select/demos/select-2"),
+  "select/select-3": () => import("./select/demos/select-3"),
+  "select/select-4": () => import("./select/demos/select-4"),
+  "select/select-5": () => import("./select/demos/select-5"),
+  "separator/separator-1": () => import("./separator/demos/separator-1"),
+  "separator/separator-2": () => import("./separator/demos/separator-2"),
+  "separator/separator-3": () => import("./separator/demos/separator-3"),
+  "separator/separator-4": () => import("./separator/demos/separator-4"),
+  "sheet/sheet-1": () => import("./sheet/demos/sheet-1"),
+  "sheet/sheet-2": () => import("./sheet/demos/sheet-2"),
+  "sheet/sheet-3": () => import("./sheet/demos/sheet-3"),
+  "sheet/sheet-4": () => import("./sheet/demos/sheet-4"),
+  "sidebar/sidebar-1": () => import("./sidebar/demos/sidebar-1"),
+  "sidebar/sidebar-2": () => import("./sidebar/demos/sidebar-2"),
+  "sidebar/sidebar-3": () => import("./sidebar/demos/sidebar-3"),
+  "sidebar/sidebar-4": () => import("./sidebar/demos/sidebar-4"),
+  "skeleton/skeleton-1": () => import("./skeleton/demos/skeleton-1"),
+  "skeleton/skeleton-2": () => import("./skeleton/demos/skeleton-2"),
+  "skeleton/skeleton-3": () => import("./skeleton/demos/skeleton-3"),
+  "skeleton/skeleton-4": () => import("./skeleton/demos/skeleton-4"),
+  "skeleton/skeleton-5": () => import("./skeleton/demos/skeleton-5"),
+  "slider/slider-1": () => import("./slider/demos/slider-1"),
+  "slider/slider-2": () => import("./slider/demos/slider-2"),
+  "slider/slider-3": () => import("./slider/demos/slider-3"),
+  "slider/slider-4": () => import("./slider/demos/slider-4"),
+  "sources/sources-1": () => import("./sources/demos/sources-1"),
+  "sources/sources-2": () => import("./sources/demos/sources-2"),
+  "spinner/spinner-1": () => import("./spinner/demos/spinner-1"),
+  "spinner/spinner-2": () => import("./spinner/demos/spinner-2"),
+  "spinner/spinner-3": () => import("./spinner/demos/spinner-3"),
+  "spinner/spinner-4": () => import("./spinner/demos/spinner-4"),
+  "stock-card/stock-card-1": () => import("./stock-card/demos/stock-card-1"),
+  "stock-card/stock-card-2": () => import("./stock-card/demos/stock-card-2"),
+  "stock-card/stock-card-3": () => import("./stock-card/demos/stock-card-3"),
+  "stopped-run/stopped-run-1": () => import("./stopped-run/demos/stopped-run-1"),
+  "stopped-run/stopped-run-2": () => import("./stopped-run/demos/stopped-run-2"),
+  "streaming-text/streaming-text-1": () => import("./streaming-text/demos/streaming-text-1"),
+  "streaming-text/streaming-text-2": () => import("./streaming-text/demos/streaming-text-2"),
+  "suggestions/suggestions-1": () => import("./suggestions/demos/suggestions-1"),
+  "suggestions/suggestions-2": () => import("./suggestions/demos/suggestions-2"),
+  "switch/switch-1": () => import("./switch/demos/switch-1"),
+  "switch/switch-2": () => import("./switch/demos/switch-2"),
+  "switch/switch-3": () => import("./switch/demos/switch-3"),
+  "switch/switch-4": () => import("./switch/demos/switch-4"),
+  "table/table-1": () => import("./table/demos/table-1"),
+  "table/table-2": () => import("./table/demos/table-2"),
+  "table/table-3": () => import("./table/demos/table-3"),
+  "table/table-4": () => import("./table/demos/table-4"),
+  "table-answer/table-answer-1": () => import("./table-answer/demos/table-answer-1"),
+  "table-answer/table-answer-2": () => import("./table-answer/demos/table-answer-2"),
+  "tabs/tabs-1": () => import("./tabs/demos/tabs-1"),
+  "tabs/tabs-2": () => import("./tabs/demos/tabs-2"),
+  "tabs/tabs-3": () => import("./tabs/demos/tabs-3"),
+  "tabs/tabs-4": () => import("./tabs/demos/tabs-4"),
+  "tabs/tabs-5": () => import("./tabs/demos/tabs-5"),
+  "terminal-block/terminal-block-1": () => import("./terminal-block/demos/terminal-block-1"),
+  "terminal-block/terminal-block-2": () => import("./terminal-block/demos/terminal-block-2"),
+  "textarea/textarea-1": () => import("./textarea/demos/textarea-1"),
+  "textarea/textarea-2": () => import("./textarea/demos/textarea-2"),
+  "textarea/textarea-3": () => import("./textarea/demos/textarea-3"),
+  "textarea/textarea-4": () => import("./textarea/demos/textarea-4"),
+  "thread/thread-1": () => import("./thread/demos/thread-1"),
+  "thread/thread-2": () => import("./thread/demos/thread-2"),
+  "toast/toast-1": () => import("./toast/demos/toast-1"),
+  "toast/toast-2": () => import("./toast/demos/toast-2"),
+  "toast/toast-3": () => import("./toast/demos/toast-3"),
+  "toast/toast-4": () => import("./toast/demos/toast-4"),
+  "toggle/toggle-1": () => import("./toggle/demos/toggle-1"),
+  "toggle/toggle-2": () => import("./toggle/demos/toggle-2"),
+  "toggle/toggle-3": () => import("./toggle/demos/toggle-3"),
+  "toggle/toggle-4": () => import("./toggle/demos/toggle-4"),
+  "toggle-group/toggle-group-1": () => import("./toggle-group/demos/toggle-group-1"),
+  "toggle-group/toggle-group-2": () => import("./toggle-group/demos/toggle-group-2"),
+  "toggle-group/toggle-group-3": () => import("./toggle-group/demos/toggle-group-3"),
+  "toggle-group/toggle-group-4": () => import("./toggle-group/demos/toggle-group-4"),
+  "tool-approval/tool-approval-1": () => import("./tool-approval/demos/tool-approval-1"),
+  "tool-approval/tool-approval-2": () => import("./tool-approval/demos/tool-approval-2"),
+  "tool-call/tool-call-1": () => import("./tool-call/demos/tool-call-1"),
+  "tool-call/tool-call-2": () => import("./tool-call/demos/tool-call-2"),
+  "tool-call/tool-call-3": () => import("./tool-call/demos/tool-call-3"),
+  "tool-failure/tool-failure-1": () => import("./tool-failure/demos/tool-failure-1"),
+  "tool-failure/tool-failure-2": () => import("./tool-failure/demos/tool-failure-2"),
+  "tooltip/tooltip-1": () => import("./tooltip/demos/tooltip-1"),
+  "tooltip/tooltip-2": () => import("./tooltip/demos/tooltip-2"),
+  "tooltip/tooltip-3": () => import("./tooltip/demos/tooltip-3"),
+  "tooltip/tooltip-4": () => import("./tooltip/demos/tooltip-4"),
+  "typing-indicator/typing-indicator-1": () => import("./typing-indicator/demos/typing-indicator-1"),
+  "typing-indicator/typing-indicator-2": () => import("./typing-indicator/demos/typing-indicator-2"),
+  "typography/typography-1": () => import("./typography/demos/typography-1"),
+  "typography/typography-2": () => import("./typography/demos/typography-2"),
+  "typography/typography-3": () => import("./typography/demos/typography-3"),
+  "weather-card/weather-card-1": () => import("./weather-card/demos/weather-card-1"),
+  "weather-card/weather-card-2": () => import("./weather-card/demos/weather-card-2"),
+  "web-search/web-search-1": () => import("./web-search/demos/web-search-1"),
+  "web-search/web-search-2": () => import("./web-search/demos/web-search-2"),
 }

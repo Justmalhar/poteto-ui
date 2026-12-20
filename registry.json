@@ -20,6 +20,281 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stacked disclosures separated by space, with a chevron that turns 180 degrees in 220ms.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:component",
+      "title": "Agent plan",
+      "description": "A live step list with a glyph and a timer per step under a Step 3 of 7 bar.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/progress",
+        "@poteto/spinner",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/agent-plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-thinking",
+      "type": "registry:component",
+      "title": "Agent thinking",
+      "description": "An ink indicator, a shimmering status label and an elapsed timer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/agent-thinking.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-workspace",
+      "type": "registry:block",
+      "title": "Agent Workspace",
+      "description": "Three resizable panes: chat history, the thread, and a panel for artifacts and tool output.",
+      "dependencies": [
+        "lucide-react",
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/code-block",
+        "@poteto/drawer",
+        "@poteto/empty-state",
+        "@poteto/resizable",
+        "@poteto/sidebar",
+        "@poteto/tabs",
+        "@poteto/thread",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/agent-workspace.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workspace-history.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workspace-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "An inline notice on a ringed slab, with tinted status versions and an action slot.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A confirm slab for irreversible actions, with a wash cancel and an ink or destructive confirm.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "answer-card",
+      "type": "registry:component",
+      "title": "Answer Card",
+      "description": "The shared 20px frame every generative answer is drawn in, with loading, ready, error and stale states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/answer-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A box that holds a fixed width to height ratio for images, video and previews.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachments",
+      "type": "registry:component",
+      "title": "Attachments",
+      "description": "File tiles and image thumbnails that land one by one with an upload ring.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/attachments.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Circles at 20, 24, 32 and 40px with initials on a wash and overlapping groups.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "22px meta pills in ink, wash and outline, plus status pills with a solid dot.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "branch-switcher",
+      "type": "registry:component",
+      "title": "Branch switcher",
+      "description": "A 2 / 3 pager for moving between regenerated or edited versions of a turn.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/branch-switcher.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "A 13px trail of muted links ending in the current page at full ink.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -37,6 +312,1722 @@
         {
           "path": "src/components/ui/button.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Fused pills that share one outer radius with a hairline between segments.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid of 36px day circles: today ringed, selected in ink, ranges in wash.",
+      "dependencies": [
+        "react-day-picker",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A white slab at 20px radius, flat on the stage and ringed on white.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A swipeable row of slides with ringed arrow buttons, horizontal or vertical.",
+      "dependencies": [
+        "embla-carousel-react",
+        "motion",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts in the Poteto data palette, with a mono option and hover that dims the other series.",
+      "dependencies": [
+        "recharts",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-starter",
+      "type": "registry:block",
+      "title": "Chat Starter",
+      "description": "A complete chat screen: empty state, streaming replies, stop, model picker and context ring.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/context-meter",
+        "@poteto/empty-state",
+        "@poteto/inline-citation",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/model-picker",
+        "@poteto/sources",
+        "@poteto/stopped-run",
+        "@poteto/streaming-text",
+        "@poteto/suggestions",
+        "@poteto/thread"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/chat-starter.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-composer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/chat-turns.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-scripted-chat.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "An 18px box that fills with ink and draws its tick over 220ms.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code block",
+      "description": "Shiki-highlighted code on a wash slab with a language label and a copy button.",
+      "dependencies": [
+        "shiki",
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/code-block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-highlighted-code.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/highlighter.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One disclosure that folds its panel open, for earlier messages, thoughts and tool details.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text field that filters a floating list as you type, single or as chips.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/dropdown-menu",
+        "@poteto/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A searchable list of actions with a sliding highlight, inline or in a dialog.",
+      "dependencies": [
+        "cmdk",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dialog",
+        "@poteto/dropdown-menu",
+        "@poteto/kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "description": "A 28px slab that grows to eight lines and morphs its send button into stop.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/composer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "The dropdown menu, opened by right click or long press where the pointer is.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context meter",
+      "description": "How full the context window is, by kind, with a Compact that squeezes it down.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/context-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A 28px radius slab over a 32 percent scrim that settles in from 0.98 scale.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A swipeable bottom sheet with a 36 by 4 grabber, the mobile home of chat actions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A floating menu of 36px rows where one wash highlight slides between items.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "edit-message",
+      "type": "registry:component",
+      "title": "Edit message",
+      "description": "Edit a sent message in place, with a note that saving starts a new branch.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/branch-switcher",
+        "@poteto/button",
+        "@poteto/message",
+        "@poteto/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/edit-message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "A centered empty state with an icon circle, a title, a line of help and an action.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty state",
+      "description": "A display greeting, one quiet line, the composer and a few suggestions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/composer",
+        "@poteto/suggestions"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:component",
+      "title": "Error state",
+      "description": "An inline card with a red circle-x, one line of reason and a Retry pill.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/error-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "event-card",
+      "type": "registry:component",
+      "title": "Event Card",
+      "description": "An event with a date block, time range and attendee stack, plus an editable create variant.",
+      "dependencies": [
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/avatar",
+        "@poteto/button",
+        "@poteto/input",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/event-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, control, hint and error stacked with consistent spacing and invalid state.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/label",
+        "@poteto/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A float tier preview that opens when the pointer rests on a link or mention.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-citation",
+      "type": "registry:component",
+      "title": "Inline Citation",
+      "description": "An 18px numbered pill inside a sentence that opens its source on hover or focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/hover-card",
+        "@poteto/sources"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/inline-citation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A 36px text field on a hairline ring that firms to ink when focused.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A field with icons, text, kbd hints and pill buttons sitting inside its ring.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/input",
+        "@poteto/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "44px code cells whose digits pop in with a small overshoot.",
+      "dependencies": [
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with media, title, description and actions, for lists of chats, files and settings.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "20px mono keycaps on a wash, for shortcuts in menus, hints and tooltips.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A 13px medium caption that names a control and fades with it when disabled.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:component",
+      "title": "Link Preview",
+      "description": "A returned URL unfurled into a 20px card with favicon, title, two line description and domain.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/skeleton",
+        "@poteto/sources"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "markdown-text",
+      "type": "registry:component",
+      "title": "Markdown text",
+      "description": "Assistant markdown rendered in prose type, safe to feed mid-stream.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/code-block",
+        "@poteto/streaming-text"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/markdown-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "memory-chips",
+      "type": "registry:component",
+      "title": "Memory Chips",
+      "description": "Saved to memory chips written during a turn, each one forgettable with an inline undo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/memory-chips.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A pill row of menu triggers for desktop chat apps, each opening a floating menu.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "A wash bubble for the user and bubble-free prose for the assistant.",
+      "dependencies": [
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message actions",
+      "description": "Copy, regenerate, like and dislike in a quiet row of 28px ghost icons.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/message"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/message-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model picker",
+      "description": "A wash chip that opens a menu of models with an optional effort row.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/popover",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/model-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The browser select, restyled to the 36px field with an ink-3 chevron.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Pill triggers that open a float tier panel which morphs between menus.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "Digits that roll into place like an odometer when a count changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/number-ticker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-status",
+      "type": "registry:component",
+      "title": "Order Status",
+      "description": "Order tracking with a placed, packed, shipped, delivered step track, the ETA and the items.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/order-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Ghost page circles with tabular numerals and a washed circle for the current page.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "place-card",
+      "type": "registry:component",
+      "title": "Place Card",
+      "description": "A place answer with a drawn map, rating, price band, hours, two reviews and Route, Call, Web, Share pills.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/button",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/place-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A float tier panel anchored to a trigger for small forms and details.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A 4px track with an ink fill, optional label and tabular value.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-flow",
+      "type": "registry:component",
+      "title": "Question flow",
+      "description": "The agent asks one multiple choice question at a time, with number keys and an Other row.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/input",
+        "@poteto/kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/question-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Track grey circles that fill with ink and pop a dot in when chosen.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "A Thinking disclosure that settles into Thought for 12s.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/reasoning.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Draggable split panes on a hairline handle with an optional slab grip.",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "retrieval-chunks",
+      "type": "registry:component",
+      "title": "Retrieval Chunks",
+      "description": "The passages a retrieval answer stands on, each with a relevance bar and a quoted snippet.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/retrieval-chunks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-activity",
+      "type": "registry:component",
+      "title": "Run activity",
+      "description": "Commentary and tool calls folded into Worked for 42s, 5 tool calls, the answer below.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/collapsible",
+        "@poteto/spinner",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/run-activity.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/trace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-anchor",
+      "type": "registry:component",
+      "title": "Scroll anchor",
+      "description": "The 36px glass circle that takes you back to the latest message.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/scroll-anchor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scroll container that fades 24px at whichever edges have content clipped.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A 36px field that opens a floating list over itself, with the chosen row ticked.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A 1px hairline in the border color, horizontal or vertical.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A side panel that floats 8px off any edge at a 28px radius over the scrim.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The chat history rail on the warm stage, with white slab rows for the active chat.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/input",
+        "@poteto/separator",
+        "@poteto/sheet",
+        "@poteto/skeleton",
+        "@poteto/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Track grey placeholders with a slow 4% ink sheen while content loads.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A 4px track with an ink fill and an ink thumb ringed by the card.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:component",
+      "title": "Sources",
+      "description": "Overlapping favicons and a 6 sources chip that opens into the list of pages.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/sources.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A 270 degree ink arc turning on a track ring.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stock-card",
+      "type": "registry:component",
+      "title": "Stock Card",
+      "description": "A quote with rolling price, change pill, sparkline and a six stat grid, plus a three ticker compare.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/chart",
+        "@poteto/number-ticker",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/stock-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stopped-run",
+      "type": "registry:component",
+      "title": "Stopped run",
+      "description": "The half-written answer stays, with a quiet Stopped marker and a Continue pill.",
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/stopped-run.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "title": "Streaming text",
+      "description": "Chunks that fade in over 160ms behind a blinking ink caret.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/streaming-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:component",
+      "title": "Suggestions",
+      "description": "A wrap row of 32px wash chips that arrive 40ms apart.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/suggestions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An ink switch whose thumb stretches toward the middle while pressed.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "36px rows split by hairlines, with tabular numerals in numeric columns.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-answer",
+      "type": "registry:component",
+      "title": "Table Answer",
+      "description": "A sortable table answer with a sticky header, right aligned numeric columns and a Copy CSV pill.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/button",
+        "@poteto/skeleton",
+        "@poteto/table"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/table-answer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A wash track with a white slab thumb that slides between tabs, or a sliding ink underline.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal-block",
+      "type": "registry:component",
+      "title": "Terminal block",
+      "description": "Command output streaming line by line in mono, ending on an exit status pill.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/spinner",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/terminal-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multiline field that grows with its content on the same ring tier as Input.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thread",
+      "type": "registry:component",
+      "title": "Thread",
+      "description": "The scroll container that follows a streaming reply and offers a way back down.",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/composer"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "The bencho toast stack: a 20px slab in front, two washed slivers peeking behind, fanning out on hover.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A pill that stays pressed: wash when on, quiet ink-64 label when off.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A segmented wash track whose white thumb slides to the chosen item.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-approval",
+      "type": "registry:component",
+      "title": "Tool approval",
+      "description": "Approve or deny a destructive call with the command in view, or slide to confirm.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/kbd",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/tool-approval.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool call",
+      "description": "A tool card that goes pending, running, done or failed, with its arguments folded away.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/collapsible",
+        "@poteto/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/tool-call.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-failure",
+      "type": "registry:component",
+      "title": "Tool failure",
+      "description": "One failed call with its error, the attempt count and a Retry that keeps the turn.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/tool-failure.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A small ink label that names an icon after 400ms and vanishes the instant you leave.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "type": "registry:component",
+      "title": "Typing indicator",
+      "description": "Three dots that breathe in a 1.2s stagger, in a bubble or bare.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/typing-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "weather-card",
+      "type": "registry:component",
+      "title": "Weather Card",
+      "description": "Current temperature, condition, high and low, an hourly line and a 7 day row from a weather tool.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/chart",
+        "@poteto/number-ticker",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/weather-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:component",
+      "title": "Web Search",
+      "description": "Queries stream in with the pages they found, then fold to Searched 3 queries, read 8 pages.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/collapsible",
+        "@poteto/sources"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/web-search.tsx",
+          "type": "registry:component"
         }
       ]
     }

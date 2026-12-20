@@ -22,12 +22,12 @@ export function DocsTopbar({ groups }: { groups: SidebarGroup[] }) {
           <MenuIcon />
         </Button>
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-ui text-muted-foreground">
-          <Link href="/components" className="hover:text-foreground">Poteto UI</Link>
-          <ChevronRightIcon className="size-3.5 shrink-0" />
-          <Link href="/components" className={current ? "hover:text-foreground" : "text-foreground"}>Components</Link>
+          <Link href="/components" className="hidden whitespace-nowrap hover:text-foreground sm:inline">Poteto UI</Link>
+          <ChevronRightIcon className="hidden size-3.5 shrink-0 sm:block" />
+          <Link href="/components" className={current ? "hidden hover:text-foreground sm:inline" : "text-foreground"}>Components</Link>
           {current && (
             <>
-              <ChevronRightIcon className="size-3.5 shrink-0" />
+              <ChevronRightIcon className="hidden size-3.5 shrink-0 sm:block" />
               <span className="truncate text-foreground">{current.title}</span>
             </>
           )}
