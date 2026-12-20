@@ -11,6 +11,7 @@ src/components/ai/*          AI Elements: composed only from ui/*
 src/components/generative/*  Answer cards: composed from ui/* and ai/*
 src/components/dashboard/*   Dashboards tier: shells, blocks and pages
 src/components/templates/*   Full screens: <slug>.tsx plus <slug>-<part>.tsx helpers and <slug>-data.ts sample data
+src/components/sections/*    Marketing sections; marketing-copy.tsx is an unlisted shared helper copied into each item
         |
 src/catalog/<name>/          meta.json + demos, one folder per catalog item
         |
@@ -47,8 +48,8 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 |---|---|---|
 | `name` | kebab string | Equals the folder name and the registry name. |
 | `title`, `description`, `lead` | string | Shown on index cards and the detail header. |
-| `tier` | `foundation` `base` `ai` `generative` `dashboard` `template` | Maps to registry type: base is `registry:ui`, full screens (`isScreen`: templates, dashboard Shells and Pages) are `registry:block`, others `registry:component`. Foundations are docs only. |
-| `category` | string | Shown as the detail page eyebrow. Template and dashboard items must use one of `TIER_CATEGORIES` for their tier; the sidebar and index group those tiers under the headings, and the catalog check enforces it. |
+| `tier` | `foundation` `base` `ai` `generative` `dashboard` `template` `section` | Maps to registry type through `registryType`: base is `registry:ui`, full screens (`isScreen`: templates, dashboard Shells and Pages) and sections are `registry:block`, others `registry:component`. Foundations are docs only. |
+| `category` | string | Shown as the detail page eyebrow. Template, dashboard and section items must use one of `TIER_CATEGORIES` for their tier; the sidebar and index group those tiers under the headings, and the catalog check enforces it. |
 | `release` | `v0.1` `v0.2` `later` | v0.2 items show a New badge, later items a Soon badge (`RELEASE_BADGE` in `src/catalog/types.ts`). |
 | `files` | string[] | Source files the item owns. |
 | `dependencies` | string[] | npm packages. |
@@ -68,13 +69,14 @@ See [PRD.md](PRD.md). In short: per-component install through the shadcn registr
 
 | Route | Rendering |
 |---|---|
-| `/` | Home: pitch, four live demos, the tiers with counts. |
+| `/` | Landing page: live hero chat, pinned anatomy story, tier chapters with live screens, design system and component index. |
 | `/docs/introduction`, `/docs/installation`, `/docs/theming` | Getting started guides. |
-| `/components` | Static index grouped by tier. Thumbnails render each first demo in a 420px canvas scaled to the card and mount when visible. |
+| `/components` | Static gallery of every tier, grouped by category with a hash-driven chip filter. Thumbnails mount near the viewport; screens and sections render as scaled 1280x800 thumbnails. |
+| `/components/ai`, `/components/generative`, `/components/base`, `/templates`, `/dashboards`, `/sections` | One gallery per tier (`tier-index.tsx`), linked from the mega menu and each sidebar Overview row. |
 | `/components/[slug]` | Static per item: demo 1 as the hero, Installation, a Usage import generated from each file's `export { }` list, Examples (demos 2..n), API reference. Every demo sits in `section[id="<demo-id>"]` inside a Preview/Code frame. |
 | `/preview/[slug]/[demo]` | One demo full screen, opened from its frame. Template demos fill the viewport. |
 
-Command K opens a palette over every guide and catalog item from anywhere in the docs.
+Command K opens a palette over every guide and catalog item from anywhere in the docs. The shared `SiteHeader` (docs and landing) carries a mega menu per tier with category counts and featured previews; below lg it opens the sidebar tree in a sheet. The sidebar collapses tiers and categories with persisted state, filters with `/`, and leads with a New in v0.2 group.
 
 ### Registry endpoints
 

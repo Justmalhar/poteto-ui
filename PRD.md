@@ -23,9 +23,10 @@ One owned, open component library in which the AI elements are built only from t
 | Foundations | Color, typography, motion, elevation, iconography pages | Yes |
 | Base | The full shadcn base-nova catalog restyled, with at least 4 demos each | Yes |
 | AI Elements | Message, streaming, reasoning, composer, thread, attachments, model picker, suggestions, tool calls, agent plan, sources and citations, context meter and more | Yes |
-| Generative UI | Answer cards rendered from tool output: weather, stock, place, table, event, order | Yes |
+| Generative UI | Answer cards rendered from tool output: weather, stock, place, table, event, order; v0.2 adds flight, product, chart answer, route, recipe, news brief | Yes |
 | Dashboards | Shells, metric cards, charts, tables and lists, activity and agent ops blocks, and full pages for AI platforms | v0.2 |
-| Templates | 18 finished screens: chat apps, agents, embedded assistants, threads and setup | Yes |
+| Templates | 26 finished screens: chat apps, agents, embedded assistants, threads and setup; v0.2 adds account and workspace screens and builders | Yes |
+| Sections | 12 marketing sections for the site around an AI product: hero, features, pricing, social proof, FAQ, CTA and footer, changelog | v0.2 |
 
 Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a Figma kit, voice capture.
 

@@ -2412,6 +2412,77 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "changelog-section",
+    "title": "Changelog Section",
+    "description": "Dated releases with version badges and tagged change lists",
+    "lead": "Each release gets a fixed date, a version badge, a short summary and its changes tagged New, Improved or Fixed, with an optional media slab. Read it as a timeline with a pinned date rail or as a compact list.",
+    "tier": "section",
+    "category": "Changelog",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/changelog-section.tsx",
+      "src/components/sections/changelog-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "Linear changelog",
+      "Vercel changelog",
+      "Raycast release notes"
+    ],
+    "demos": [
+      {
+        "id": "changelog-section-1",
+        "title": "Timeline with media",
+        "description": "Four releases on a dated rail, three with a live product slab such as the voice orb"
+      },
+      {
+        "id": "changelog-section-2",
+        "title": "Compact list",
+        "description": "One row per release in a white slab on the stage: version, date, title and changes"
+      },
+      {
+        "id": "changelog-section-3",
+        "title": "Timeline on the stage",
+        "description": "Three releases without media and a subscribe link, set on the stage"
+      }
+    ],
+    "props": [
+      {
+        "name": "releases",
+        "type": "Release[]",
+        "default": "RELEASES",
+        "description": "Version, ISO date, title, optional summary, changes tagged new, improved or fixed, and optional media."
+      },
+      {
+        "name": "layout",
+        "type": "\"timeline\" | \"compact\"",
+        "default": "\"timeline\"",
+        "description": "Timeline pins the date beside each entry from a wide container. Compact drops summaries and media into tight rows."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "The tone the section sits on. Media slabs and the compact list retone to stay visible."
+      },
+      {
+        "name": "more",
+        "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "description": "A chevron link under the releases. Pass null to hide it."
+      },
+      {
+        "name": "eyebrow, title, description",
+        "type": "ReactNode",
+        "description": "The section intro."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button"
+    ]
+  },
+  {
     "name": "chart",
     "title": "Chart",
     "description": "Recharts in the Poteto palette, with mono ink and hover focus",
@@ -2517,6 +2588,82 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "chart-answer",
+    "title": "Chart Answer",
+    "description": "An answer drawn as a line, bar or donut chart with a table toggle",
+    "lead": "A one line insight sits over a chart in the data palette, and hovering a series or legend chip dims the rest. The toggle in the header swaps the chart for a table of the same rows.",
+    "tier": "generative",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/chart-answer.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "inspiration": [
+      "bencho:budget-donut",
+      "bencho:stacked-bars"
+    ],
+    "demos": [
+      {
+        "id": "chart-answer-1",
+        "title": "Line trend",
+        "description": "Two series over six months with a headline figure and its change"
+      },
+      {
+        "id": "chart-answer-2",
+        "title": "Bar comparison",
+        "description": "Grouped bars for two quarters across four regions, formatted as currency"
+      },
+      {
+        "id": "chart-answer-3",
+        "title": "Donut share",
+        "description": "Five slices beside a list of values and shares, with the total in the middle"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "ChartAnswerData",
+        "description": "The tool output: kind, title, insight, source, categoryKey, categoryLabel, series, rows, format, summary and figure."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"chart\" | \"table\"",
+        "default": "\"chart\"",
+        "description": "Which view shows first. The header toggle switches between them."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Swaps the palette hues for ink strengths, strongest first."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Footer pills, up to four AnswerCardAction elements."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/chart",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ]
   },
   {
     "name": "chat-settings",
@@ -3882,6 +4029,81 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "conversations-explorer",
+    "title": "Conversations Explorer",
+    "description": "Read, rate and tag real conversations to see where answers go wrong",
+    "lead": "Every conversation in a filterable table with model, user, turns, rating, tags and cost. Open one to read the transcript with its reasoning, tool calls and cards, then rate, tag, note and mark it reviewed, moving on with J and K.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/conversations-explorer.tsx",
+      "src/components/dashboard/conversations-explorer-transcript.tsx",
+      "src/components/dashboard/conversations-explorer-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Poteto (concept): LLM observability and feedback review tools"
+    ],
+    "demos": [
+      {
+        "id": "conversations-explorer-1",
+        "title": "All conversations",
+        "description": "Filter by model, rating or tag, select rows to tag or export, or open one to review it"
+      },
+      {
+        "id": "conversations-explorer-2",
+        "title": "Review queue",
+        "description": "Only conversations that still need review, on the inset shell, ready to work through with J and K"
+      }
+    ],
+    "props": [
+      {
+        "name": "conversations",
+        "type": "Conversation[]",
+        "default": "CONVERSATIONS",
+        "description": "Conversations with their transcript, rating, tags, cost, time, review state and note."
+      },
+      {
+        "name": "defaultFilter",
+        "type": "FilterValue",
+        "default": "EMPTY_FILTER",
+        "description": "Search and facet filters on first render. Facets are model, rating, tag and status."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">",
+        "description": "Spread onto the shell, so variant picks the flat or inset layout. The root fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/data-table",
+      "@poteto/dropdown-menu",
+      "@poteto/filter-bar",
+      "@poteto/generative-chat",
+      "@poteto/kbd",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/order-status",
+      "@poteto/reasoning",
+      "@poteto/sheet",
+      "@poteto/stat-card",
+      "@poteto/table-answer",
+      "@poteto/textarea",
+      "@poteto/toast",
+      "@poteto/toggle-group",
+      "@poteto/tool-call",
+      "@poteto/weather-card"
+    ]
+  },
+  {
     "name": "copilot-sidebar",
     "title": "Copilot Sidebar",
     "description": "An assistant docked beside a document that edits it in place",
@@ -4019,6 +4241,92 @@ export const catalog: CatalogMeta[] = [
       "@poteto/dashboard-panel",
       "@poteto/number-ticker",
       "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "cta-section",
+    "title": "CTA Section",
+    "description": "A large closing headline with one primary and one quiet action",
+    "lead": "The section a page ends on: a display headline, one sentence and a pair of actions, with an optional install command you can copy. Set it on the page, on a white slab on the stage or on an ink slab.",
+    "tier": "section",
+    "category": "CTA and footer",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/cta-section.tsx",
+      "src/components/sections/cta-section-command.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "shadcn blocks CTA",
+      "Vercel closing sections"
+    ],
+    "demos": [
+      {
+        "id": "cta-section-1",
+        "title": "Closing headline",
+        "description": "A large centred headline with a pill and a chevron link on the page"
+      },
+      {
+        "id": "cta-section-2",
+        "title": "Stage slab",
+        "description": "The same copy on a white slab with a faint dot field, set on the stage"
+      },
+      {
+        "id": "cta-section-3",
+        "title": "Install command",
+        "description": "A developer close with a copyable install line under the actions"
+      },
+      {
+        "id": "cta-section-4",
+        "title": "Ink slab",
+        "description": "An inverted slab that keeps its contrast in light and dark mode"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The closing headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One muted sentence under the headline."
+      },
+      {
+        "name": "primaryAction",
+        "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "description": "The ink pill. Pass null to hide it."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "description": "The chevron link. Pass null to hide it."
+      },
+      {
+        "name": "install",
+        "type": "string | null",
+        "default": "null",
+        "description": "A command shown in a pill with a copy button."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "A small line at the bottom, such as trial terms."
+      },
+      {
+        "name": "variant",
+        "type": "\"plain\" | \"slab\" | \"ink\"",
+        "default": "\"plain\"",
+        "description": "Plain sits on the background, slab puts a white card on the stage, ink inverts that card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
     ]
   },
   {
@@ -5204,6 +5512,322 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "faq-section",
+    "title": "FAQ Section",
+    "description": "Frequently asked questions in an accordion, with optional search",
+    "lead": "Questions open in place on the Poteto accordion, stacked under a centred intro or beside a pinned heading. Turn on search to filter questions and answers as you type, with matches marked and an empty state.",
+    "tier": "section",
+    "category": "FAQ",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/faq-section.tsx",
+      "src/components/sections/faq-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "shadcn blocks FAQ",
+      "Apple support pages",
+      "Linear and Vercel pricing FAQs"
+    ],
+    "demos": [
+      {
+        "id": "faq-section-1",
+        "title": "Single column",
+        "description": "Six questions under a centred intro, the first open, with a contact link below"
+      },
+      {
+        "id": "faq-section-2",
+        "title": "Heading on the left",
+        "description": "Heading and contact pinned on the left of a white slab of questions on the stage"
+      },
+      {
+        "id": "faq-section-3",
+        "title": "Searchable",
+        "description": "Type to narrow the questions with matches marked; clear an empty result in one press"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "FaqItem[]",
+        "default": "FAQS",
+        "description": "Question and plain text answer. A blank line in the answer starts a new paragraph."
+      },
+      {
+        "name": "layout",
+        "type": "\"stacked\" | \"split\"",
+        "default": "\"stacked\"",
+        "description": "Stacked centres the intro over the list. Split pins the intro to the left from a wide container."
+      },
+      {
+        "name": "searchable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds a filter field that matches questions and answers, marks matches and shows an empty state."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "On the stage the questions sit in a white slab so the open fill stays visible."
+      },
+      {
+        "name": "contact",
+        "type": "{ text?: string; label: string; href?: string; onClick?: () => void } | null",
+        "description": "The line under the list for anything the questions miss. Pass null to hide it."
+      },
+      {
+        "name": "eyebrow, title, description",
+        "type": "ReactNode",
+        "description": "The section intro."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/input-group"
+    ]
+  },
+  {
+    "name": "feature-grid",
+    "title": "Feature Grid",
+    "description": "Icon, title and one line per feature, in a grid that reflows",
+    "lead": "Features in three or four columns that step down to two and then one as the container narrows. Show them plain on the page, as white cards on the stage, or around one large tile holding a live component.",
+    "tier": "section",
+    "category": "Features",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/feature-grid.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "shadcn blocks features",
+      "Linear feature grids"
+    ],
+    "demos": [
+      {
+        "id": "feature-grid-1",
+        "title": "Plain grid",
+        "description": "Six features in three columns straight on the page"
+      },
+      {
+        "id": "feature-grid-2",
+        "title": "Cards on stage",
+        "description": "Eight white cards on the stage in up to four columns"
+      },
+      {
+        "id": "feature-grid-3",
+        "title": "Spotlight tile",
+        "description": "A large tile with live memory chips beside five smaller cards"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "{ icon: ReactNode; title: string; description: string }[]",
+        "description": "The features, in reading order. Defaults to the first six of FEATURES."
+      },
+      {
+        "name": "variant",
+        "type": "\"plain\" | \"cards\" | \"spotlight\"",
+        "default": "\"plain\"",
+        "description": "Plain sits on the background, cards and spotlight put white slabs on the stage."
+      },
+      {
+        "name": "columns",
+        "type": "3 | 4",
+        "default": "3",
+        "description": "Columns at full width. Spotlight always uses three."
+      },
+      {
+        "name": "featured",
+        "type": "{ icon: ReactNode; title: string; description: string; media: ReactNode }",
+        "description": "The large tile in the spotlight variant, spanning two columns and two rows."
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
+        "description": "The quiet line above the headline."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
+  },
+  {
+    "name": "feature-showcase",
+    "title": "Feature Showcase",
+    "description": "Alternating rows of copy beside a live product vignette",
+    "lead": "Each row pairs a headline, a sentence and checked points with a working vignette: a reasoning block, a tool approval or a stock card. The tabs variant puts the same rows behind one segmented switch.",
+    "tier": "section",
+    "category": "Features",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/feature-showcase.tsx",
+      "src/components/sections/feature-showcase-vignettes.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Apple product pages",
+      "Linear feature rows"
+    ],
+    "demos": [
+      {
+        "id": "feature-showcase-1",
+        "title": "Alternating rows",
+        "description": "Reasoning, approval and stock card rows, swapping sides as you read down"
+      },
+      {
+        "id": "feature-showcase-2",
+        "title": "Tabbed vignettes",
+        "description": "A segmented switch that swaps the copy and the live vignette together"
+      },
+      {
+        "id": "feature-showcase-3",
+        "title": "Single row",
+        "description": "One feature with its tool approval, for a focused page section"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ShowcaseItem[]",
+        "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab. Defaults to SHOWCASE_ITEMS."
+      },
+      {
+        "name": "variant",
+        "type": "\"rows\" | \"tabs\"",
+        "default": "\"rows\"",
+        "description": "Rows stack every item and alternate sides; tabs show one at a time."
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
+        "description": "The quiet line above the section headline. Pass null to hide it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/message",
+      "@poteto/reasoning",
+      "@poteto/stock-card",
+      "@poteto/streaming-text",
+      "@poteto/tabs",
+      "@poteto/tool-approval",
+      "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "feedback-analytics",
+    "title": "Feedback Analytics",
+    "description": "Read what users think of the answers and where quality slips",
+    "lead": "CSAT, thumbs up, reports and time to resolve on top, then low ratings over time, ratings by surface, complaint themes ranked with real quotes and a feed that jumps into each rated conversation.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/feedback-analytics.tsx",
+      "src/components/dashboard/feedback-analytics-themes.tsx",
+      "src/components/dashboard/feedback-analytics-feed.tsx",
+      "src/components/dashboard/feedback-analytics-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Intercom (concept): CSAT reports",
+      "Linear (concept): customer requests"
+    ],
+    "demos": [
+      {
+        "id": "feedback-analytics-1",
+        "title": "Steady month",
+        "description": "Open a complaint theme for quotes, or jump from the feed into a rated conversation"
+      },
+      {
+        "id": "feedback-analytics-2",
+        "title": "Launch week",
+        "description": "A rough model release: low ratings spike and Too slow tops the complaints"
+      },
+      {
+        "id": "feedback-analytics-3",
+        "title": "Rated conversation",
+        "description": "A one star answer open beside the page, with the comment under the rated turn"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "FeedbackAnalyticsData",
+        "default": "FEEDBACK_ANALYTICS",
+        "description": "Stats, low ratings trend, ratings by surface, complaint themes and the feed."
+      },
+      {
+        "name": "defaultTheme",
+        "type": "string",
+        "description": "Complaint theme expanded on first render."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Feedback whose conversation is open on first render."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardShellProps, \"sidebar\" | \"variant\" | \"children\">",
+        "description": "Spread onto the shell root, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/message",
+      "@poteto/rating-distribution",
+      "@poteto/sheet",
+      "@poteto/stat-card",
+      "@poteto/toggle-group",
+      "@poteto/trend-chart"
+    ]
+  },
+  {
     "name": "field",
     "title": "Field",
     "description": "Keeps a label, control, hint and error together as one unit",
@@ -5342,6 +5966,92 @@ export const catalog: CatalogMeta[] = [
       "@poteto/checkbox",
       "@poteto/input-group",
       "@poteto/popover"
+    ]
+  },
+  {
+    "name": "flight-card",
+    "title": "Flight Card",
+    "description": "A flight with times, stops and fares, ready to hold or book",
+    "lead": "Each leg reads as departure, a duration line with its stops, then arrival. Fare classes switch the price in place, and Book asks for a confirm before it commits.",
+    "tier": "generative",
+    "category": "Travel",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/flight-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Google Flights result rows",
+      "assistant-ui generative UI examples"
+    ],
+    "demos": [
+      {
+        "id": "flight-card-1",
+        "title": "One way",
+        "description": "A nonstop morning flight with three fare classes and the price rolling between them"
+      },
+      {
+        "id": "flight-card-2",
+        "title": "Round trip",
+        "description": "An overnight outbound and a one stop return under one round trip fare"
+      },
+      {
+        "id": "flight-card-3",
+        "title": "Three options",
+        "description": "FlightOptionsCard lists three itineraries as a radio group with the best one tagged"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "FlightOption",
+        "description": "The tool output: id, airline, airlineCode, legs, fares, currency and tag. FlightOptionsCard takes a FlightOption array."
+      },
+      {
+        "name": "defaultFare",
+        "type": "string",
+        "description": "On FlightCard: the fare id selected at first. Defaults to the first fare."
+      },
+      {
+        "name": "onFareChange",
+        "type": "(fareId: string) => void",
+        "description": "On FlightCard: called when the reader picks another fare class."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "On FlightOptionsCard: the option id selected at first. Defaults to the tagged option."
+      },
+      {
+        "name": "onHold",
+        "type": "(option: FlightOption, fare: FlightFare) => void",
+        "description": "Called when Hold is pressed. The pill toggles to a held state either way."
+      },
+      {
+        "name": "onBook",
+        "type": "(option: FlightOption, fare: FlightFare) => void",
+        "description": "Called after the reader confirms. Book first swaps the footer for Confirm and Cancel."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Overrides the source line, which defaults to the airline and trip type."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/badge",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -5511,6 +6221,202 @@ export const catalog: CatalogMeta[] = [
       "@poteto/thread",
       "@poteto/tool-call",
       "@poteto/weather-card"
+    ]
+  },
+  {
+    "name": "guardrails",
+    "title": "Guardrails",
+    "description": "Set safety policies, test prompts against them and review hits",
+    "lead": "Policy cards for PII, jailbreaks, topics and tool limits, an incidents table that opens the transcript at the match, a test console that highlights what fires and an audit log. Saving shows every change first.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/guardrails.tsx",
+      "src/components/dashboard/guardrails-console.tsx",
+      "src/components/dashboard/guardrails-incidents.tsx",
+      "src/components/dashboard/guardrails-save.tsx",
+      "src/components/dashboard/guardrails-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Cloudflare (concept): WAF rules and events",
+      "Vercel (concept): firewall"
+    ],
+    "demos": [
+      {
+        "id": "guardrails-1",
+        "title": "Policies",
+        "description": "Change a sensitivity or a topic, then Save changes to review the diff before it applies"
+      },
+      {
+        "id": "guardrails-2",
+        "title": "Test console",
+        "description": "Run the prefilled prompt to watch each rule resolve and the matched spans light up"
+      },
+      {
+        "id": "guardrails-3",
+        "title": "Incidents",
+        "description": "Recent hits by severity; View in transcript opens the conversation at the match"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "GuardrailsData",
+        "default": "GUARDRAILS",
+        "description": "Saved policy settings, incidents, the audit log and requests a day for the estimates."
+      },
+      {
+        "name": "defaultTab",
+        "type": "\"policies\" | \"incidents\" | \"console\" | \"audit\"",
+        "default": "\"policies\"",
+        "description": "Tab shown on first render."
+      },
+      {
+        "name": "defaultPrompt",
+        "type": "string",
+        "description": "Prompt already typed into the test console."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">",
+        "description": "Spread onto the shell root, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/activity-feed",
+      "@poteto/alert-dialog",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/data-table",
+      "@poteto/kbd",
+      "@poteto/message",
+      "@poteto/policy-toggle-card",
+      "@poteto/sheet",
+      "@poteto/spinner",
+      "@poteto/tabs",
+      "@poteto/textarea"
+    ]
+  },
+  {
+    "name": "hero-section",
+    "title": "Hero Section",
+    "description": "The opening of an AI product site, with a live chat slab",
+    "lead": "A display headline, one sentence and a pair of actions, above a working Poteto chat built from the AI elements. Switch to a split layout, a waitlist capture or type alone.",
+    "tier": "section",
+    "category": "Hero",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/hero-section.tsx",
+      "src/components/sections/hero-section-chat.tsx",
+      "src/components/sections/hero-section-waitlist.tsx",
+      "src/components/sections/marketing-copy.tsx",
+      "src/components/templates/stream-words.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "shadcn blocks hero",
+      "Linear and Vercel launch pages"
+    ],
+    "demos": [
+      {
+        "id": "hero-section-1",
+        "title": "Centred with product",
+        "description": "Announcement pill, headline and actions above a chat you can type into"
+      },
+      {
+        "id": "hero-section-2",
+        "title": "Split layout",
+        "description": "Copy on the left and the live chat on the right, stacking when narrow"
+      },
+      {
+        "id": "hero-section-3",
+        "title": "Waitlist capture",
+        "description": "A validated email field that swaps to a success state once you join"
+      },
+      {
+        "id": "hero-section-4",
+        "title": "Type only",
+        "description": "One very large headline, a hairline, then the lead and actions in a row"
+      }
+    ],
+    "props": [
+      {
+        "name": "layout",
+        "type": "\"centered\" | \"split\" | \"minimal\"",
+        "default": "\"centered\"",
+        "description": "Centred stacks copy over the product, split puts them side by side from a wide container, minimal drops the product and sets the headline larger."
+      },
+      {
+        "name": "announcement",
+        "type": "{ label: string; href?: string; badge?: string } | null",
+        "description": "The pill above the headline. Pass null to hide it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The display headline, rendered as the page h1."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One muted sentence under the headline."
+      },
+      {
+        "name": "primaryAction",
+        "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "description": "The ink pill. Pass null to hide it."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "description": "The chevron link beside the pill. Pass null to hide it."
+      },
+      {
+        "name": "waitlist",
+        "type": "boolean | WaitlistFormProps",
+        "default": "false",
+        "description": "Replaces the actions with an email capture. Pass onJoin to receive the address; a rejected promise shows its message as the error."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "A small line under the actions, such as trial terms."
+      },
+      {
+        "name": "media",
+        "type": "ReactNode",
+        "description": "The product below or beside the copy. Defaults to HeroChat; pass null for none."
+      },
+      {
+        "name": "dots",
+        "type": "boolean",
+        "default": "true",
+        "description": "The faint dot field behind the headline. Off by default in the minimal layout."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/markdown-text",
+      "@poteto/message",
+      "@poteto/message-actions",
+      "@poteto/reasoning",
+      "@poteto/stopped-run",
+      "@poteto/suggestions",
+      "@poteto/thread",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -6386,6 +7292,275 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "log-stream",
+    "title": "Log Stream",
+    "description": "Tail API requests live and hold the list still while you read",
+    "lead": "A live list of requests with time, status, model, route, latency, tokens and cost. Rows slide in at the top, the list holds still under the pointer and counts what arrived, and Pause stops the flow.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/log-stream.tsx",
+      "src/components/dashboard/log-stream-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Vercel (concept): runtime logs",
+      "Datadog (concept): live tail"
+    ],
+    "demos": [
+      {
+        "id": "log-stream-1",
+        "title": "Live tail",
+        "description": "New requests slide in every second or so; hover the list to hold it and see the count of new rows"
+      },
+      {
+        "id": "log-stream-2",
+        "title": "Chat column width",
+        "description": "Paused at a narrow width, where each request folds onto two lines"
+      },
+      {
+        "id": "log-stream-3",
+        "title": "Errors only",
+        "description": "Select a failed request to read its message beside the list"
+      }
+    ],
+    "props": [
+      {
+        "name": "entries",
+        "type": "LogEntry[]",
+        "description": "Requests newest first, each with time, bucket, status, level, method, route, model, latency, tokens and cost."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Live tail\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "live",
+        "type": "boolean",
+        "description": "Whether rows are flowing. Leave it out and the stream keeps its own state."
+      },
+      {
+        "name": "defaultLive",
+        "type": "boolean",
+        "default": "true",
+        "description": "Starting state when live is left out."
+      },
+      {
+        "name": "onLiveChange",
+        "type": "(live: boolean) => void",
+        "description": "Called by the Pause and Resume button."
+      },
+      {
+        "name": "onSelect",
+        "type": "(entry: LogEntry) => void",
+        "description": "Makes every row a button. Arrow keys, Home and End move between rows."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Row drawn as selected."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "100",
+        "description": "Most rows drawn at once; older ones stay in entries."
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "default": "420",
+        "description": "Height of the scrolling list."
+      },
+      {
+        "name": "empty",
+        "type": "React.ReactNode",
+        "description": "Shown when entries is empty."
+      },
+      {
+        "name": "useLiveTail",
+        "type": "(initial, next, { live, interval, max }) => T[]",
+        "description": "Hook that prepends next(n) on an interval while live, carrying on a seeded sequence."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel"
+    ]
+  },
+  {
+    "name": "logo-cloud",
+    "title": "Logo Cloud",
+    "description": "Customer wordmarks set in type, in a row, a grid or a carousel",
+    "lead": "Customer names drawn as typographic wordmarks in a muted ink, so the page never ships a third party logo file. The carousel swaps four slots a beat apart, pauses on hover and starts paused for reduced motion.",
+    "tier": "section",
+    "category": "Social proof",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/logo-cloud.tsx",
+      "src/components/sections/logo-cloud-carousel.tsx",
+      "src/components/sections/logo-cloud-wordmark.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "shadcn blocks logos",
+      "Vercel customer strip"
+    ],
+    "demos": [
+      {
+        "id": "logo-cloud-1",
+        "title": "Static row",
+        "description": "Eight wordmarks wrapping in a centred row under one quiet line"
+      },
+      {
+        "id": "logo-cloud-2",
+        "title": "Tile grid",
+        "description": "Each wordmark on its own white tile on the stage"
+      },
+      {
+        "id": "logo-cloud-3",
+        "title": "Rotating slots",
+        "description": "Twelve marks cycling through four slots, with pause and set controls"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "{ name: string; style?: WordmarkStyle; glyph?: WordmarkGlyph }[]",
+        "description": "The customers. Style picks the type treatment (display, mono, serif, caps or rounded) and glyph adds a small mark. Defaults to twelve fictional WORDMARKS."
+      },
+      {
+        "name": "variant",
+        "type": "\"row\" | \"grid\" | \"carousel\"",
+        "default": "\"row\"",
+        "description": "Row wraps on the background, grid puts tiles on the stage, carousel rotates four slots."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The quiet line above the marks, rendered as an h2."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "default": "3200",
+        "description": "Milliseconds between sets in the carousel."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
+  },
+  {
+    "name": "logs-explorer",
+    "title": "Logs Explorer",
+    "description": "Search, slice and inspect every request to your LLM API",
+    "lead": "A live tail of API requests under a histogram you can drag to zoom, with level and status filters and a query field that turns model:large into a chip. Open a row for its request and response JSON, headers and timing.",
+    "tier": "dashboard",
+    "category": "Pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/logs-explorer.tsx",
+      "src/components/dashboard/logs-explorer-histogram.tsx",
+      "src/components/dashboard/logs-explorer-query.tsx",
+      "src/components/dashboard/logs-explorer-sheet.tsx",
+      "src/components/dashboard/logs-explorer-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "inspiration": [
+      "Vercel (concept): runtime logs",
+      "Datadog (concept): log explorer"
+    ],
+    "demos": [
+      {
+        "id": "logs-explorer-1",
+        "title": "Live requests",
+        "description": "Requests stream in; drag across the chart to zoom or open a row for its JSON and timing"
+      },
+      {
+        "id": "logs-explorer-2",
+        "title": "Rate limit burst",
+        "description": "Paused on the 429 burst around 14:47 with a status chip already in the query"
+      },
+      {
+        "id": "logs-explorer-3",
+        "title": "Request detail",
+        "description": "A failed request open in the sheet with its error response"
+      }
+    ],
+    "props": [
+      {
+        "name": "entries",
+        "type": "SampleLogEntry[]",
+        "default": "LOG_SEED",
+        "description": "Seeded requests newest first. The live tail carries on from makeLogEntry(entries.length)."
+      },
+      {
+        "name": "defaultLive",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether new requests flow in on first render."
+      },
+      {
+        "name": "defaultQuery",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Filter chips on first render, written as text such as \"model:large status:429\"."
+      },
+      {
+        "name": "defaultLevel",
+        "type": "\"all\" | \"info\" | \"warn\" | \"error\"",
+        "default": "\"all\"",
+        "description": "Level filter on first render."
+      },
+      {
+        "name": "defaultRange",
+        "type": "[number, number] | null",
+        "default": "null",
+        "description": "Minute buckets from 14:00 UTC selected on the chart at first."
+      },
+      {
+        "name": "defaultSelectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Request whose detail sheet is open on first render."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardShellProps, \"sidebar\" | \"children\">",
+        "description": "Spread onto the shell root, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/code-block",
+      "@poteto/dashboard-panel",
+      "@poteto/dashboard-shell",
+      "@poteto/dashboard-sidebar",
+      "@poteto/filter-bar",
+      "@poteto/log-stream",
+      "@poteto/sheet",
+      "@poteto/tabs",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "markdown-text",
     "title": "Markdown Text",
     "description": "Renders assistant markdown cleanly, even halfway through a stream",
@@ -7083,6 +8258,94 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "model-playground",
+    "title": "Model Playground",
+    "description": "Tune a prompt and its parameters, then compare models side by side",
+    "lead": "A system prompt, an editable conversation and sliders for temperature, top P and max tokens, with stop sequences and presets. Run streams a reply with its tokens, latency and cost; Compare runs it on up to three models at once.",
+    "tier": "template",
+    "category": "Builders",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/model-playground.tsx",
+      "src/components/templates/model-playground-data.ts",
+      "src/components/templates/model-playground-messages.tsx",
+      "src/components/templates/model-playground-params.tsx",
+      "src/components/templates/model-playground-output.tsx",
+      "src/components/templates/model-playground-code.tsx",
+      "src/components/templates/stream-words.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Poteto (concept): LLM provider playgrounds"
+    ],
+    "demos": [
+      {
+        "id": "model-playground-1",
+        "title": "Chat playground",
+        "description": "Press Run or Command Enter to stream a reply, then read its tokens, latency and cost"
+      },
+      {
+        "id": "model-playground-2",
+        "title": "Compare three models",
+        "description": "One prompt on three models at once, with the fastest and cheapest column marked"
+      },
+      {
+        "id": "model-playground-3",
+        "title": "Phone width",
+        "description": "The parameters move into a sheet behind the sliders button in a phone column"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultPresetId",
+        "type": "string",
+        "default": "\"support\"",
+        "description": "The preset the system prompt, model and parameters start from."
+      },
+      {
+        "name": "defaultMessages",
+        "type": "PlaygroundMessage[]",
+        "default": "DEFAULT_MESSAGES",
+        "description": "The conversation the run sends after the system prompt."
+      },
+      {
+        "name": "presets",
+        "type": "PlaygroundPreset[]",
+        "default": "PRESETS",
+        "description": "Saved prompt and parameter sets in the preset menu. New presets are added in local state."
+      },
+      {
+        "name": "defaultCompare",
+        "type": "string[]",
+        "description": "Model ids to start in compare mode with, two or three. Leave it out to start in chat mode."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/input",
+      "@poteto/kbd",
+      "@poteto/markdown-text",
+      "@poteto/model-picker",
+      "@poteto/popover",
+      "@poteto/select",
+      "@poteto/sheet",
+      "@poteto/slider",
+      "@poteto/tabs",
+      "@poteto/toast",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "model-router",
     "title": "Model Router",
     "description": "Split traffic across models and see the price and quality it buys",
@@ -7483,6 +8746,152 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "news-brief",
+    "title": "News Brief",
+    "description": "A news summary with sourced headlines, a daily diff and follow ups",
+    "lead": "Each headline carries its outlet, a time and numbered citations that open the source on hover. A block lists what changed since yesterday, and follow up chips continue the thread.",
+    "tier": "generative",
+    "category": "News",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/news-brief.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Perplexity Discover",
+      "Apple News Today"
+    ],
+    "demos": [
+      {
+        "id": "news-brief-1",
+        "title": "Topic brief",
+        "description": "Four policy headlines with citations, three changes since yesterday and follow ups"
+      },
+      {
+        "id": "news-brief-2",
+        "title": "Story deep dive",
+        "description": "One story with a lede paragraph and how three outlets are covering it"
+      },
+      {
+        "id": "news-brief-3",
+        "title": "Market brief",
+        "description": "Index tiles with rolling figures above the day's market headlines"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "NewsBriefData",
+        "description": "The tool output: title, source, lede, figures, headlines, changes and followUps. Each headline has outlet, time, title, summary, sources and tag."
+      },
+      {
+        "name": "listLabel",
+        "type": "string",
+        "description": "A heading over the headline list, such as \"Coverage\" on a deep dive."
+      },
+      {
+        "name": "onFollowUp",
+        "type": "(value: string) => void",
+        "description": "Called with the follow up the reader picks."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Footer pills, up to four AnswerCardAction elements."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/badge",
+      "@poteto/inline-citation",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/sources",
+      "@poteto/suggestions"
+    ]
+  },
+  {
+    "name": "notifications-center",
+    "title": "Notifications Center",
+    "description": "Agent runs, approvals, mentions and billing alerts in one inbox",
+    "lead": "Notifications grouped into Today and Earlier with unread dots, filters by type, mark all read and inline approve or decline. A settings tab sets in-app, email and push for each type, with a pause switch.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/notifications-center.tsx",
+      "src/components/templates/notifications-center-data.ts",
+      "src/components/templates/notifications-center-parts.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Linear and GitHub (concept): Inbox"
+    ],
+    "demos": [
+      {
+        "id": "notifications-center-1",
+        "title": "Inbox",
+        "description": "Filter by type, approve the waiting migration, then mark everything read"
+      },
+      {
+        "id": "notifications-center-2",
+        "title": "Settings at phone width",
+        "description": "Per-type switches for in app, email and push, stacked in a phone column"
+      },
+      {
+        "id": "notifications-center-3",
+        "title": "Empty inbox",
+        "description": "What a new workspace sees before anything has happened"
+      }
+    ],
+    "props": [
+      {
+        "name": "notifications",
+        "type": "AppNotification[]",
+        "default": "NOTIFICATIONS",
+        "description": "Items with type, title, body, time and group. Runs carry an outcome and approvals can be pending."
+      },
+      {
+        "name": "defaultSettings",
+        "type": "NotificationSettings",
+        "default": "SETTINGS",
+        "description": "The pause switch and the in app, email and push choice for each type."
+      },
+      {
+        "name": "defaultTab",
+        "type": "\"inbox\" | \"settings\"",
+        "default": "\"inbox\"",
+        "description": "Tab open on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chat-settings",
+      "@poteto/empty",
+      "@poteto/label",
+      "@poteto/switch",
+      "@poteto/tabs",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "number-ticker",
     "title": "Number Ticker",
     "description": "Counts that roll into place like an odometer, digit by digit",
@@ -7839,7 +9248,8 @@ export const catalog: CatalogMeta[] = [
     "category": "Places",
     "release": "v0.1",
     "files": [
-      "src/components/generative/place-card.tsx"
+      "src/components/generative/place-card.tsx",
+      "src/components/generative/stars.tsx"
     ],
     "dependencies": [
       "lucide-react"
@@ -7901,6 +9311,238 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/answer-card",
       "@poteto/skeleton"
+    ]
+  },
+  {
+    "name": "plans-billing",
+    "title": "Plans and Billing",
+    "description": "Plan, usage, upgrades, card and invoices on one billing page",
+    "lead": "The current plan beside this cycle's usage, a plan grid with monthly and yearly prices, and a confirm that spells out what changes and when. Below sit the card, the billing email and a searchable invoice table with downloads.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/plans-billing.tsx",
+      "src/components/templates/plans-billing-data.ts",
+      "src/components/templates/plans-billing-plans.tsx",
+      "src/components/templates/plans-billing-account.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Claude and ChatGPT (concept): Billing settings",
+      "Vercel (concept): Usage and plans"
+    ],
+    "demos": [
+      {
+        "id": "plans-billing-1",
+        "title": "Billing page",
+        "description": "Upgrade to Max to see the prorated confirm, or update the card and download an invoice"
+      },
+      {
+        "id": "plans-billing-2",
+        "title": "Phone width",
+        "description": "Every panel stacks into one column and the invoice table scrolls sideways"
+      },
+      {
+        "id": "plans-billing-3",
+        "title": "Free plan",
+        "description": "A free workspace near its limit, with upgrade buttons and no invoices yet"
+      }
+    ],
+    "props": [
+      {
+        "name": "plans",
+        "type": "Plan[]",
+        "default": "PLANS",
+        "description": "Plans in order from cheapest, each with monthly and yearly prices, credits and features."
+      },
+      {
+        "name": "defaultSubscription",
+        "type": "{ plan: string; interval: \"monthly\" | \"yearly\" }",
+        "default": "{ plan: \"pro\", interval: \"monthly\" }",
+        "description": "Plan and billing interval the page starts on."
+      },
+      {
+        "name": "cycle",
+        "type": "{ renewsOn: string; days: number; daysLeft: number }",
+        "default": "CYCLE",
+        "description": "The billing cycle, used for renewal copy and the prorated upgrade charge."
+      },
+      {
+        "name": "usage",
+        "type": "UsageCategory[]",
+        "default": "USAGE",
+        "description": "Credits used this cycle by category. The limit comes from the current plan."
+      },
+      {
+        "name": "daily",
+        "type": "number[]",
+        "default": "DAILY",
+        "description": "Daily credit totals for the cycle, oldest first, drawn as a sparkline."
+      },
+      {
+        "name": "invoices",
+        "type": "Invoice[]",
+        "default": "INVOICES",
+        "description": "Rows of the invoice table: id, ISO date, label, description, amount and status."
+      },
+      {
+        "name": "defaultPaymentMethod",
+        "type": "PaymentMethod",
+        "default": "PAYMENT_METHOD",
+        "description": "Card on file: brand, last four digits, expiry and name."
+      },
+      {
+        "name": "defaultBillingEmail",
+        "type": "string",
+        "default": "\"billing@northwind.dev\"",
+        "description": "Where invoices are sent. Editable on the page."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/alert-dialog",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/data-table",
+      "@poteto/dialog",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/toast",
+      "@poteto/toggle-group",
+      "@poteto/usage-meter"
+    ]
+  },
+  {
+    "name": "policy-toggle-card",
+    "title": "Policy Toggle Card",
+    "description": "Turn a safety policy on, pick its sensitivity and see the impact",
+    "lead": "A card for one guardrail: a switch, a sensitivity menu with what each level catches, and a live estimate of how much traffic it acts on. Extra settings slot in below while the policy is on.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/policy-toggle-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Cloudflare (concept): WAF managed rules",
+      "Vercel (concept): firewall settings"
+    ],
+    "demos": [
+      {
+        "id": "policy-toggle-card-1",
+        "title": "PII redaction",
+        "description": "Change the sensitivity and watch the share of traffic and requests a day move"
+      },
+      {
+        "id": "policy-toggle-card-2",
+        "title": "With extra settings",
+        "description": "Topic blocks with topic chips that show only while the policy is on"
+      },
+      {
+        "id": "policy-toggle-card-3",
+        "title": "Off and unsaved",
+        "description": "A switched off policy marked as changed, at chat column width"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Policy name; also labels the switch."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "One line on what the policy does."
+      },
+      {
+        "name": "icon",
+        "type": "LucideIcon",
+        "default": "ShieldIcon",
+        "description": "Icon in the tile, drawn solid while the policy is on."
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "description": "Controls the switch. Leave it out and the card keeps its own state."
+      },
+      {
+        "name": "defaultEnabled",
+        "type": "boolean",
+        "default": "true",
+        "description": "Starting switch state when enabled is left out."
+      },
+      {
+        "name": "onEnabledChange",
+        "type": "(enabled: boolean) => void",
+        "description": "Called when the switch flips."
+      },
+      {
+        "name": "levels",
+        "type": "PolicyLevel[]",
+        "description": "Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on."
+      },
+      {
+        "name": "sensitivity",
+        "type": "string",
+        "description": "Selected level value. Leave it out and the card keeps its own state."
+      },
+      {
+        "name": "defaultSensitivity",
+        "type": "string",
+        "default": "the middle level",
+        "description": "Starting level when sensitivity is left out."
+      },
+      {
+        "name": "onSensitivityChange",
+        "type": "(value: string) => void",
+        "description": "Called when a level is picked."
+      },
+      {
+        "name": "requestsPerDay",
+        "type": "number",
+        "description": "Daily requests the share applies to, for an estimate in requests."
+      },
+      {
+        "name": "verb",
+        "type": "string",
+        "default": "\"Flags\"",
+        "description": "What the policy does to traffic it catches, such as Redacts or Blocks."
+      },
+      {
+        "name": "changed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows an Unsaved badge beside the title."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "false",
+        "description": "A hairline ring, for a card on a same-tone background."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Extra settings shown under the controls while the policy is on."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/number-ticker",
+      "@poteto/select",
+      "@poteto/switch"
     ]
   },
   {
@@ -7967,6 +9609,276 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "pricing-section",
+    "title": "Pricing Section",
+    "description": "Plan cards with a yearly toggle that shows what you save",
+    "lead": "Plan cards with included and excluded features, a monthly or yearly switch whose prices roll in place, and one recommended plan set apart by tone. A usage variant turns tokens a month into a live estimate.",
+    "tier": "section",
+    "category": "Pricing",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/pricing-section.tsx",
+      "src/components/sections/pricing-section-card.tsx",
+      "src/components/sections/pricing-section-usage.tsx",
+      "src/components/sections/pricing-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "shadcn blocks pricing",
+      "Linear and Vercel pricing pages",
+      "OpenAI and Anthropic API pricing"
+    ],
+    "demos": [
+      {
+        "id": "pricing-section-1",
+        "title": "Three plans",
+        "description": "Free, Plus and Team with the yearly toggle on and Plus filled as the recommended plan"
+      },
+      {
+        "id": "pricing-section-2",
+        "title": "Plans and enterprise",
+        "description": "Two plans on the stage above a full width enterprise row, starting on monthly"
+      },
+      {
+        "id": "pricing-section-3",
+        "title": "Usage estimator",
+        "description": "Pick a model and drag tokens a month to roll the estimated bill"
+      }
+    ],
+    "props": [
+      {
+        "name": "plans",
+        "type": "PricingPlan[]",
+        "default": "PLANS",
+        "description": "Name, description, monthly and yearly price per month, CTA, features with an included flag, and recommended. A null price reads Custom."
+      },
+      {
+        "name": "enterprise",
+        "type": "EnterpriseOffer | null",
+        "default": "null",
+        "description": "A full width row under the plans with a feature list and a sales CTA."
+      },
+      {
+        "name": "defaultBilling",
+        "type": "\"monthly\" | \"yearly\"",
+        "default": "\"yearly\"",
+        "description": "Billing period selected on first render. The toggle hides when no plan is cheaper yearly."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"USD\"",
+        "description": "ISO currency code used to format every price."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "The tone the section sits on. Cards retone so the recommended plan stays the one filled slab."
+      },
+      {
+        "name": "eyebrow, title, description",
+        "type": "ReactNode",
+        "description": "The section intro above the toggle."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "A small line under the cards. Pass null to hide it."
+      },
+      {
+        "name": "onSelectPlan",
+        "type": "(plan: PricingPlan, billing: Billing) => void",
+        "description": "Called when a plan CTA without an href is pressed."
+      },
+      {
+        "name": "UsagePricing models",
+        "type": "ApiModel[]",
+        "default": "API_MODELS",
+        "description": "Rates per million input and output tokens for the usage variant."
+      },
+      {
+        "name": "UsagePricing defaultTokens",
+        "type": "number",
+        "default": "120000000",
+        "description": "Starting tokens a month on the log slider, from one million to ten billion."
+      },
+      {
+        "name": "UsagePricing inputShare",
+        "type": "number",
+        "default": "0.75",
+        "description": "Share of tokens billed at the input rate in the estimate."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/number-ticker",
+      "@poteto/radio-group",
+      "@poteto/slider",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "pricing-table",
+    "title": "Pricing Table",
+    "description": "A full plan comparison with a header that never scrolls away",
+    "lead": "Every feature by plan in grouped rows, with checks, dashes and plain values. The plan header sticks to the top and the feature column to the left, so a narrow screen scrolls sideways without losing either.",
+    "tier": "section",
+    "category": "Pricing",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/pricing-table.tsx",
+      "src/components/sections/pricing-table-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "shadcn blocks pricing comparison",
+      "Linear and Notion plan comparison tables"
+    ],
+    "demos": [
+      {
+        "id": "pricing-table-1",
+        "title": "Four plans",
+        "description": "Five groups of features with tooltips on names and Plus carried as a toned column"
+      },
+      {
+        "id": "pricing-table-2",
+        "title": "API tiers",
+        "description": "Rate limits and platform features for three API tiers, on the stage"
+      },
+      {
+        "id": "pricing-table-3",
+        "title": "Narrow container",
+        "description": "Scroll sideways through plans while the feature column and plan header stay pinned"
+      }
+    ],
+    "props": [
+      {
+        "name": "plans",
+        "type": "ComparePlan[]",
+        "default": "COMPARE_PLANS",
+        "description": "Columns: name, price text, unit, CTA label, optional href and recommended."
+      },
+      {
+        "name": "groups",
+        "type": "CompareGroup[]",
+        "default": "COMPARE_GROUPS",
+        "description": "Titled groups of rows. Each row has a feature, an optional hint shown as a tooltip, and a value per plan id."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "On the stage the table is a white slab; on the background it is edged by a hairline."
+      },
+      {
+        "name": "eyebrow, title, description",
+        "type": "ReactNode",
+        "description": "The section intro above the table."
+      },
+      {
+        "name": "onSelectPlan",
+        "type": "(plan: ComparePlan) => void",
+        "description": "Called when a header CTA without an href is pressed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/tooltip"
+    ]
+  },
+  {
+    "name": "product-card",
+    "title": "Product Card",
+    "description": "A product with price, rating, options and add to cart in one card",
+    "lead": "Colour chips tint the drawn product and size chips can change the price, which rolls to the new figure. A quantity stepper sits beside Add to cart, and ProductCompareCard sets three picks side by side.",
+    "tier": "generative",
+    "category": "Commerce",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/product-card.tsx",
+      "src/components/generative/stars.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Shopping answers in ChatGPT and Perplexity",
+      "boardui (concept): Product"
+    ],
+    "demos": [
+      {
+        "id": "product-card-1",
+        "title": "Single product",
+        "description": "A bottle on sale with colour and size chips, a stepper and Add to cart"
+      },
+      {
+        "id": "product-card-2",
+        "title": "Compare three",
+        "description": "ProductCompareCard sets three speakers side by side with their specs and a tag"
+      },
+      {
+        "id": "product-card-3",
+        "title": "Out of stock",
+        "description": "The cart pill becomes Notify me and the restock date sits under the options"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "ProductData",
+        "description": "The tool output: id, name, brand, price, originalPrice, rating, reviewCount, stock, stockCount, delivery, variants, art, tone, specs and tag. ProductCompareCard takes up to three."
+      },
+      {
+        "name": "defaultSelection",
+        "type": "Record<string, string>",
+        "description": "On ProductCard: the option id picked at first for each variant group, keyed by group name."
+      },
+      {
+        "name": "onAddToCart",
+        "type": "(product, quantity, selection) => void",
+        "description": "Called when Add to cart is pressed. ProductCompareCard passes only the product."
+      },
+      {
+        "name": "onNotify",
+        "type": "(product: ProductData) => void",
+        "description": "On ProductCard: called when Notify me is turned on for an out of stock product."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after the cart controls."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Overrides the source line, which defaults to the brand."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/badge",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "progress",
     "title": "Progress",
     "description": "Shows how far a known task has come, or that it is still working",
@@ -8026,6 +9938,264 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "projects",
+    "title": "Projects",
+    "description": "Group chats, files and instructions into project workspaces",
+    "lead": "A searchable project list with grid and list layouts that opens into a project: instructions with a save state, knowledge files that upload with progress, the project's chats, and a composer that starts a new one.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/projects.tsx",
+      "src/components/templates/projects-data.ts",
+      "src/components/templates/projects-list.tsx",
+      "src/components/templates/projects-detail.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Claude (concept): Projects"
+    ],
+    "demos": [
+      {
+        "id": "projects-1",
+        "title": "Project list",
+        "description": "Search, star or switch to the list layout, then open a project or create one"
+      },
+      {
+        "id": "projects-2",
+        "title": "Project detail",
+        "description": "Edit instructions, add knowledge files, and start a chat that joins the list"
+      },
+      {
+        "id": "projects-3",
+        "title": "Phone width",
+        "description": "The list layout in a phone column; a project stacks its panels under the chats"
+      }
+    ],
+    "props": [
+      {
+        "name": "projects",
+        "type": "Project[]",
+        "default": "PROJECTS",
+        "description": "Projects with name, description, instructions, knowledge files and chats."
+      },
+      {
+        "name": "defaultProjectId",
+        "type": "string",
+        "description": "Opens this project on first render instead of the list."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"grid\" | \"list\"",
+        "default": "\"grid\"",
+        "description": "Layout of the project list on first render."
+      },
+      {
+        "name": "onOpenChat",
+        "type": "(project: Project, chat: ProjectChat) => void",
+        "description": "Called when a chat row is opened, so a host can route to the conversation."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/attachments",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
+      "@poteto/dialog",
+      "@poteto/empty",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/kbd",
+      "@poteto/model-picker",
+      "@poteto/textarea",
+      "@poteto/toast",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "prompt-library",
+    "title": "Prompt Library",
+    "description": "Saved prompts with fill-in fields, a live preview and one-click use",
+    "lead": "Search and filter saved prompts by category. Any word in double braces becomes a field, the preview fills as you type, and Copy or Use in chat sends the result. Create and edit prompts in a sheet.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/prompt-library.tsx",
+      "src/components/templates/prompt-library-data.ts",
+      "src/components/templates/prompt-library-detail.tsx",
+      "src/components/templates/prompt-library-editor.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "ChatGPT and Claude (concept): Saved prompts"
+    ],
+    "demos": [
+      {
+        "id": "prompt-library-1",
+        "title": "Library",
+        "description": "Filter by category, fill in a prompt's fields, then copy it or create a new one"
+      },
+      {
+        "id": "prompt-library-2",
+        "title": "Filled prompt",
+        "description": "Every field filled, so the preview reads as the final message and Use in chat sends it"
+      },
+      {
+        "id": "prompt-library-3",
+        "title": "Phone width",
+        "description": "The list fills the column and each prompt opens with a back button"
+      }
+    ],
+    "props": [
+      {
+        "name": "prompts",
+        "type": "SavedPrompt[]",
+        "default": "PROMPTS",
+        "description": "Saved prompts with title, category, description and body. Words in double braces become fields."
+      },
+      {
+        "name": "categories",
+        "type": "string[]",
+        "default": "CATEGORIES",
+        "description": "Filter chips over the list and the choices in the editor."
+      },
+      {
+        "name": "defaultPromptId",
+        "type": "string",
+        "description": "Prompt open on first render. At phone width it opens straight into the detail."
+      },
+      {
+        "name": "defaultValues",
+        "type": "Record<string, Record<string, string>>",
+        "default": "{}",
+        "description": "Field values to start with, keyed by prompt id and then field name."
+      },
+      {
+        "name": "onUse",
+        "type": "(text: string, prompt: SavedPrompt) => void",
+        "description": "Called with the filled prompt when someone picks Use in chat."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/select",
+      "@poteto/sheet",
+      "@poteto/textarea",
+      "@poteto/toast"
+    ]
+  },
+  {
+    "name": "prompt-versions",
+    "title": "Prompt Versions",
+    "description": "Track every prompt change, catch regressions and promote safely",
+    "lead": "A prompt list, a version history with authors and messages, a diff between any two versions and eval scores that flag a regression. Test a version on a sample, then promote it to production after a confirm.",
+    "tier": "template",
+    "category": "Builders",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/prompt-versions.tsx",
+      "src/components/templates/prompt-versions-data.ts",
+      "src/components/templates/prompt-versions-history.tsx",
+      "src/components/templates/prompt-versions-diff.tsx",
+      "src/components/templates/prompt-versions-evals.tsx",
+      "src/components/templates/prompt-versions-test.tsx",
+      "src/components/templates/use-narrow.ts",
+      "src/components/templates/stream-words.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Poteto (concept): prompt management and eval tools"
+    ],
+    "demos": [
+      {
+        "id": "prompt-versions-1",
+        "title": "Version history",
+        "description": "Pick a version in the history to see what changed, then promote it to production"
+      },
+      {
+        "id": "prompt-versions-2",
+        "title": "Flagged regression",
+        "description": "v6 scores below v5, so its evals open on a warning and its score drop shows in red"
+      },
+      {
+        "id": "prompt-versions-3",
+        "title": "Phone width",
+        "description": "The history moves into a tab and the prompt list into a menu, here on the test panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "prompts",
+        "type": "ManagedPrompt[]",
+        "default": "PROMPTS",
+        "description": "Prompts with their versions, eval scores, production version, sample input and scripted test replies."
+      },
+      {
+        "name": "defaultPromptId",
+        "type": "string",
+        "description": "The prompt open on first render. Defaults to the first."
+      },
+      {
+        "name": "defaultVersionId",
+        "type": "string",
+        "description": "The version selected on first render. Defaults to the newest."
+      },
+      {
+        "name": "defaultTab",
+        "type": "\"changes\" | \"evals\" | \"test\"",
+        "default": "\"changes\"",
+        "description": "The panel open on first render."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-thinking",
+      "@poteto/alert",
+      "@poteto/alert-dialog",
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/code-diff",
+      "@poteto/markdown-text",
+      "@poteto/select",
+      "@poteto/stat-card",
+      "@poteto/tabs",
+      "@poteto/textarea",
+      "@poteto/toast",
+      "@poteto/toggle-group",
+      "@poteto/trend-chart"
+    ]
   },
   {
     "name": "question-flow",
@@ -8149,6 +10319,85 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "rating-distribution",
+    "title": "Rating Distribution",
+    "description": "See how answers are rated, from one star to five or thumbs",
+    "lead": "Full-width stacked bars that split each group's ratings from lowest to highest, with the average on top and a legend of shares. Hover a segment or a legend chip to dim the rest; screen readers get a summary and a table.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/rating-distribution.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "inspiration": [
+      "App Store (concept): ratings and reviews",
+      "Intercom (concept): CSAT reports"
+    ],
+    "demos": [
+      {
+        "id": "rating-distribution-1",
+        "title": "Stars by surface",
+        "description": "Five star ratings split by product surface, with an All bar on top"
+      },
+      {
+        "id": "rating-distribution-2",
+        "title": "Thumbs",
+        "description": "A single thumbs up and down bar at chat column width"
+      },
+      {
+        "id": "rating-distribution-3",
+        "title": "Mono by model",
+        "description": "Ink strengths instead of the red to green ramp, one bar per model"
+      }
+    ],
+    "props": [
+      {
+        "name": "rows",
+        "type": "RatingRow[]",
+        "description": "One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs."
+      },
+      {
+        "name": "scale",
+        "type": "\"stars\" | \"thumbs\"",
+        "default": "\"stars\"",
+        "description": "Rating scale; sets the levels, colors and the headline figure."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Ratings\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "showTotal",
+        "type": "boolean",
+        "default": "true",
+        "description": "Adds an All bar on top when there is more than one row."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Ink strengths instead of hues."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Spread onto the panel."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/number-ticker"
+    ]
+  },
+  {
     "name": "reasoning",
     "title": "Reasoning",
     "description": "The model's thinking, folded away until you want to read it",
@@ -8202,6 +10451,76 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/agent-thinking",
       "@poteto/collapsible"
+    ]
+  },
+  {
+    "name": "recipe-card",
+    "title": "Recipe Card",
+    "description": "A recipe with scaling servings, a checklist and a cook mode",
+    "lead": "The servings stepper rescales every amount and snaps it to kitchen fractions. Ingredients tick off as you gather them, and cook mode walks the steps one at a time.",
+    "tier": "generative",
+    "category": "Food",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/recipe-card.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "NYT Cooking cook mode",
+      "Paprika recipe manager"
+    ],
+    "demos": [
+      {
+        "id": "recipe-card-1",
+        "title": "Full recipe",
+        "description": "Times, an ingredient checklist beside numbered steps and a servings stepper"
+      },
+      {
+        "id": "recipe-card-2",
+        "title": "Compact",
+        "description": "Ingredients fold into two quiet columns and the steps wait inside cook mode"
+      },
+      {
+        "id": "recipe-card-3",
+        "title": "Dietary badges",
+        "description": "Vegan and gluten free badges with an allergen warning beside them"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "RecipeData",
+        "description": "The tool output: title, source, totalTime, prepTime, cookTime, servings, calories, diets, allergens, ingredients and steps."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows ingredients as plain columns and hides the step list. Cook mode still walks every step."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Cook mode."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/number-ticker",
+      "@poteto/progress",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -8460,6 +10779,94 @@ export const catalog: CatalogMeta[] = [
       "@poteto/dashboard-panel",
       "@poteto/kbd",
       "@poteto/textarea"
+    ]
+  },
+  {
+    "name": "route-card",
+    "title": "Route Card",
+    "description": "Directions with a drawn route, mode tabs and steps you can expand",
+    "lead": "The route draws itself over a stylised street map. Mode tabs swap the path, the ETA rolls to the new time, and Start marks the first step as now.",
+    "tier": "generative",
+    "category": "Places",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/route-card.tsx",
+      "src/components/generative/route-card-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Apple Maps directions card",
+      "boardui (concept): Places Map"
+    ],
+    "demos": [
+      {
+        "id": "route-card-1",
+        "title": "Driving",
+        "description": "A 14 minute drive with traffic status, three steps shown and the rest folded"
+      },
+      {
+        "id": "route-card-2",
+        "title": "Transit with transfer",
+        "description": "Walk, two coloured lines and a transfer, each line drawn in its own hue"
+      },
+      {
+        "id": "route-card-3",
+        "title": "Walking",
+        "description": "A dotted walking path with the transit tab disabled because no plan came back"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "RouteData",
+        "description": "The tool output: from, to and a plan per mode with minutes, distance, arrive, via, note, segments and steps."
+      },
+      {
+        "name": "defaultMode",
+        "type": "\"drive\" | \"transit\" | \"walk\" | \"bike\"",
+        "description": "The tab selected at first. Defaults to the first mode with a plan."
+      },
+      {
+        "name": "onModeChange",
+        "type": "(mode: RouteMode) => void",
+        "description": "Called when the reader picks another mode."
+      },
+      {
+        "name": "onStart",
+        "type": "(mode: RouteMode) => void",
+        "description": "Called when Start is pressed. The pill toggles to End route either way."
+      },
+      {
+        "name": "collapsedSteps",
+        "type": "number",
+        "default": "3",
+        "description": "Steps shown before the list is expanded."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Start."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Overrides the source line, which defaults to the starting point."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/tabs"
     ]
   },
   {
@@ -9122,6 +11529,194 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "sign-in",
+    "title": "Sign In",
+    "description": "Sign in and sign up with SSO, magic links and a code check",
+    "lead": "Email and password with a show toggle, three SSO buttons, a sign-in link and a 6 digit code step, beside a product vignette that folds away in narrow frames. Every field validates, and each action shows its loading and error state.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/sign-in.tsx",
+      "src/components/templates/sign-in-data.ts",
+      "src/components/templates/sign-in-form.tsx",
+      "src/components/templates/sign-in-steps.tsx",
+      "src/components/templates/sign-in-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "input-otp"
+    ],
+    "inspiration": [
+      "shadcn blocks (concept): Login",
+      "Claude and ChatGPT (concept): Sign in"
+    ],
+    "demos": [
+      {
+        "id": "sign-in-1",
+        "title": "Sign in",
+        "description": "Sign in to reach the code step; a password that starts with wrong shows the error"
+      },
+      {
+        "id": "sign-in-2",
+        "title": "Sign up at phone width",
+        "description": "Name, email and a password strength meter in a phone column without the side panel"
+      },
+      {
+        "id": "sign-in-3",
+        "title": "Code verification",
+        "description": "Type any 6 digits to finish; 000000 plays the wrong code path"
+      }
+    ],
+    "props": [
+      {
+        "name": "defaultMode",
+        "type": "\"sign-in\" | \"sign-up\"",
+        "default": "\"sign-in\"",
+        "description": "Which form shows first. A link under the form switches between them."
+      },
+      {
+        "name": "defaultStep",
+        "type": "\"form\" | \"verify\" | \"magic\" | \"done\"",
+        "default": "\"form\"",
+        "description": "Step open on first render: the form, the code check, the sign-in link sent, or signed in."
+      },
+      {
+        "name": "defaultEmail",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Email the form starts with and the code step names."
+      },
+      {
+        "name": "productName",
+        "type": "string",
+        "default": "\"Poteto\"",
+        "description": "Product name in the header, headings and buttons."
+      },
+      {
+        "name": "providers",
+        "type": "SsoProvider[]",
+        "default": "SSO_PROVIDERS",
+        "description": "SSO buttons, each with an id, a label and a lucide icon."
+      },
+      {
+        "name": "quote",
+        "type": "SignInQuote | null",
+        "default": "QUOTE",
+        "description": "Quote under the product vignette in the side panel. Null drops the panel."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/alert",
+      "@poteto/button",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/input-otp"
+    ]
+  },
+  {
+    "name": "site-footer",
+    "title": "Site Footer",
+    "description": "Link columns, a newsletter field and a theme switch for the page end",
+    "lead": "Your mark and a line about the product, a validated newsletter field and up to four link columns that fold into disclosures in a narrow container. The bottom bar holds the legal line, a status link and a system, light and dark switch.",
+    "tier": "section",
+    "category": "CTA and footer",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/site-footer.tsx",
+      "src/components/sections/site-footer-controls.tsx",
+      "src/components/docs/logo.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "next-themes"
+    ],
+    "inspiration": [
+      "shadcn blocks footer",
+      "Linear and Vercel site footers"
+    ],
+    "demos": [
+      {
+        "id": "site-footer-1",
+        "title": "Full footer",
+        "description": "Brand, newsletter, four link columns, a status link and the theme switch"
+      },
+      {
+        "id": "site-footer-2",
+        "title": "Links only",
+        "description": "Three columns and the legal bar, with no newsletter or status"
+      },
+      {
+        "id": "site-footer-3",
+        "title": "Large wordmark",
+        "description": "The brand name set huge under the footer and faded into the page"
+      }
+    ],
+    "props": [
+      {
+        "name": "brand",
+        "type": "{ name: string; mark?: ReactNode; href?: string }",
+        "description": "Your name and mark. Defaults to the Poteto mark as a placeholder."
+      },
+      {
+        "name": "tagline",
+        "type": "ReactNode",
+        "description": "One line under the brand."
+      },
+      {
+        "name": "columns",
+        "type": "{ title: string; links: { label: string; href: string; badge?: string }[] }[]",
+        "description": "Up to four link columns. They fold into an accordion when the container is narrow."
+      },
+      {
+        "name": "newsletter",
+        "type": "boolean | NewsletterProps",
+        "default": "true",
+        "description": "The email field. Pass onSubscribe to receive the address; a rejected promise shows its message as the error."
+      },
+      {
+        "name": "themeToggle",
+        "type": "boolean",
+        "default": "true",
+        "description": "The system, light and dark switch. It reads and sets the theme through next-themes."
+      },
+      {
+        "name": "status",
+        "type": "{ label: string; href?: string; tone?: \"ok\" | \"warn\" | \"down\" } | null",
+        "description": "A status link with a coloured dot. Pass null to hide it."
+      },
+      {
+        "name": "legal",
+        "type": "ReactNode",
+        "description": "The copyright line. Write the year as a fixed string."
+      },
+      {
+        "name": "legalLinks",
+        "type": "{ label: string; href: string }[]",
+        "description": "Small links beside the legal line."
+      },
+      {
+        "name": "wordmark",
+        "type": "boolean",
+        "default": "false",
+        "description": "Sets the brand name across the full width below the footer, fading out at the bottom."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/button",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "skeleton",
     "title": "Skeleton",
     "description": "Placeholder shapes that hold the layout while content loads",
@@ -9445,6 +12040,77 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/number-ticker",
       "@poteto/skeleton"
+    ]
+  },
+  {
+    "name": "stats-section",
+    "title": "Stats Section",
+    "description": "Big numbers that are true on first paint and roll when they change",
+    "lead": "Three or four large figures with labels, rendered at their real value on the server so nothing counts up from zero. Set them bare on the background or in a divided slab under a short headline.",
+    "tier": "section",
+    "category": "Social proof",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/stats-section.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "inspiration": [
+      "Poteto landing numbers",
+      "Vercel and Stripe stat bands"
+    ],
+    "demos": [
+      {
+        "id": "stats-section-1",
+        "title": "On the background",
+        "description": "Four bare figures under a quiet label, two by two when narrow"
+      },
+      {
+        "id": "stats-section-2",
+        "title": "Panel on the stage",
+        "description": "A short headline over a divided white slab with a detail line per figure"
+      },
+      {
+        "id": "stats-section-3",
+        "title": "Live counter",
+        "description": "Questions answered roll forward digit by digit every couple of seconds"
+      }
+    ],
+    "props": [
+      {
+        "name": "stats",
+        "type": "Stat[]",
+        "default": "STATS",
+        "description": "Value, label and optional Intl format, prefix, suffix and detail line. Up to four per row."
+      },
+      {
+        "name": "layout",
+        "type": "\"inline\" | \"panel\"",
+        "default": "\"inline\"",
+        "description": "Inline sets bare figures under a small label. Panel adds the section headline and puts figures in a divided slab."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "The tone the section sits on."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The small label in inline layout, the headline in panel layout."
+      },
+      {
+        "name": "eyebrow, description",
+        "type": "ReactNode",
+        "description": "Eyebrow shows in panel layout; description is a muted line under the title."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/number-ticker"
     ]
   },
   {
@@ -10112,6 +12778,86 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "team-members",
+    "title": "Team Members",
+    "description": "Invite people, set roles and manage seats for a workspace",
+    "lead": "Invite by email with a role, resend or revoke pending invites, and change roles or remove people from a searchable table. A seats meter counts members and invites, and every removal asks first, then offers undo.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/team-members.tsx",
+      "src/components/templates/team-members-data.ts",
+      "src/components/templates/team-members-invite.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Linear and Vercel (concept): Members settings"
+    ],
+    "demos": [
+      {
+        "id": "team-members-1",
+        "title": "Members page",
+        "description": "Invite a teammate, change a role, or remove someone and undo it from the toast"
+      },
+      {
+        "id": "team-members-2",
+        "title": "Phone width",
+        "description": "Panels stack and the members table scrolls sideways in a phone column"
+      },
+      {
+        "id": "team-members-3",
+        "title": "Seats full",
+        "description": "Every seat is taken, so new invites ask you to add seats first"
+      }
+    ],
+    "props": [
+      {
+        "name": "members",
+        "type": "TeamMember[]",
+        "default": "MEMBERS",
+        "description": "People in the workspace with name, email, role and last active. Mark the signed-in person with you."
+      },
+      {
+        "name": "invites",
+        "type": "PendingInvite[]",
+        "default": "INVITES",
+        "description": "Invites not accepted yet, each with an email, a role and when it was sent."
+      },
+      {
+        "name": "seats",
+        "type": "number",
+        "default": "10",
+        "description": "Seats on the plan. Members and pending invites both use one."
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Northwind\"",
+        "description": "Workspace name used in the header and confirm copy."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/alert-dialog",
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/data-table",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/select",
+      "@poteto/toast"
+    ]
+  },
+  {
     "name": "terminal-block",
     "title": "Terminal Block",
     "description": "Watch a command run live and see exactly how it ended",
@@ -10181,6 +12927,74 @@ export const catalog: CatalogMeta[] = [
       "@poteto/code-block",
       "@poteto/spinner",
       "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "testimonials",
+    "title": "Testimonials",
+    "description": "Customer quotes as a grid, one featured quote or flowing columns",
+    "lead": "Quote cards with initials avatars, a name and role, and an optional phrase set in full ink. Lay them out as an even grid, as one large quote with a picker, or as columns that rebalance with the container.",
+    "tier": "section",
+    "category": "Social proof",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/testimonials.tsx",
+      "src/components/sections/testimonials-quote.tsx",
+      "src/components/sections/testimonials-featured.tsx",
+      "src/components/sections/testimonials-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "shadcn blocks testimonials",
+      "Linear customer stories",
+      "Vercel customer quotes"
+    ],
+    "demos": [
+      {
+        "id": "testimonials-1",
+        "title": "Quote grid",
+        "description": "Six quotes in an even grid of three, two or one by container width"
+      },
+      {
+        "id": "testimonials-2",
+        "title": "Featured quote",
+        "description": "One large quote on the stage; pick another avatar to cross fade without a height jump"
+      },
+      {
+        "id": "testimonials-3",
+        "title": "Flowing columns",
+        "description": "Nine quotes of mixed length flowing into balanced columns on the stage"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "Testimonial[]",
+        "default": "TESTIMONIALS",
+        "description": "Quote, name, role, optional company and an optional highlight phrase found inside the quote."
+      },
+      {
+        "name": "layout",
+        "type": "\"grid\" | \"featured\" | \"columns\"",
+        "default": "\"grid\"",
+        "description": "Grid aligns cards in rows. Featured shows one large quote with a picker for up to five. Columns flows cards of any height."
+      },
+      {
+        "name": "surface",
+        "type": "\"background\" | \"stage\"",
+        "default": "\"background\"",
+        "description": "On the stage cards are white slabs; on the background they step down to the stage tone."
+      },
+      {
+        "name": "eyebrow, title, description",
+        "type": "ReactNode",
+        "description": "The section intro. Pass null to drop a line."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button"
     ]
   },
   {
@@ -12072,12 +14886,18 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "carousel/carousel-4": () => import("./carousel/demos/carousel-4"),
   "change-summary/change-summary-1": () => import("./change-summary/demos/change-summary-1"),
   "change-summary/change-summary-2": () => import("./change-summary/demos/change-summary-2"),
+  "changelog-section/changelog-section-1": () => import("./changelog-section/demos/changelog-section-1"),
+  "changelog-section/changelog-section-2": () => import("./changelog-section/demos/changelog-section-2"),
+  "changelog-section/changelog-section-3": () => import("./changelog-section/demos/changelog-section-3"),
   "chart/chart-1": () => import("./chart/demos/chart-1"),
   "chart/chart-2": () => import("./chart/demos/chart-2"),
   "chart/chart-3": () => import("./chart/demos/chart-3"),
   "chart/chart-4": () => import("./chart/demos/chart-4"),
   "chart/chart-5": () => import("./chart/demos/chart-5"),
   "chart/chart-6": () => import("./chart/demos/chart-6"),
+  "chart-answer/chart-answer-1": () => import("./chart-answer/demos/chart-answer-1"),
+  "chart-answer/chart-answer-2": () => import("./chart-answer/demos/chart-answer-2"),
+  "chart-answer/chart-answer-3": () => import("./chart-answer/demos/chart-answer-3"),
   "chat-settings/chat-settings-1": () => import("./chat-settings/demos/chat-settings-1"),
   "chat-settings/chat-settings-2": () => import("./chat-settings/demos/chat-settings-2"),
   "chat-starter/chat-starter-1": () => import("./chat-starter/demos/chat-starter-1"),
@@ -12131,11 +14951,17 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "context-meter/context-meter-2": () => import("./context-meter/demos/context-meter-2"),
   "context-meter/context-meter-3": () => import("./context-meter/demos/context-meter-3"),
   "context-meter/context-meter-4": () => import("./context-meter/demos/context-meter-4"),
+  "conversations-explorer/conversations-explorer-1": () => import("./conversations-explorer/demos/conversations-explorer-1"),
+  "conversations-explorer/conversations-explorer-2": () => import("./conversations-explorer/demos/conversations-explorer-2"),
   "copilot-sidebar/copilot-sidebar-1": () => import("./copilot-sidebar/demos/copilot-sidebar-1"),
   "copilot-sidebar/copilot-sidebar-2": () => import("./copilot-sidebar/demos/copilot-sidebar-2"),
   "cost-waterfall/cost-waterfall-1": () => import("./cost-waterfall/demos/cost-waterfall-1"),
   "cost-waterfall/cost-waterfall-2": () => import("./cost-waterfall/demos/cost-waterfall-2"),
   "cost-waterfall/cost-waterfall-3": () => import("./cost-waterfall/demos/cost-waterfall-3"),
+  "cta-section/cta-section-1": () => import("./cta-section/demos/cta-section-1"),
+  "cta-section/cta-section-2": () => import("./cta-section/demos/cta-section-2"),
+  "cta-section/cta-section-3": () => import("./cta-section/demos/cta-section-3"),
+  "cta-section/cta-section-4": () => import("./cta-section/demos/cta-section-4"),
   "dashboard-panel/dashboard-panel-1": () => import("./dashboard-panel/demos/dashboard-panel-1"),
   "dashboard-panel/dashboard-panel-2": () => import("./dashboard-panel/demos/dashboard-panel-2"),
   "dashboard-shell/dashboard-shell-1": () => import("./dashboard-shell/demos/dashboard-shell-1"),
@@ -12182,6 +15008,18 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "evals-dashboard/evals-dashboard-2": () => import("./evals-dashboard/demos/evals-dashboard-2"),
   "event-card/event-card-1": () => import("./event-card/demos/event-card-1"),
   "event-card/event-card-2": () => import("./event-card/demos/event-card-2"),
+  "faq-section/faq-section-1": () => import("./faq-section/demos/faq-section-1"),
+  "faq-section/faq-section-2": () => import("./faq-section/demos/faq-section-2"),
+  "faq-section/faq-section-3": () => import("./faq-section/demos/faq-section-3"),
+  "feature-grid/feature-grid-1": () => import("./feature-grid/demos/feature-grid-1"),
+  "feature-grid/feature-grid-2": () => import("./feature-grid/demos/feature-grid-2"),
+  "feature-grid/feature-grid-3": () => import("./feature-grid/demos/feature-grid-3"),
+  "feature-showcase/feature-showcase-1": () => import("./feature-showcase/demos/feature-showcase-1"),
+  "feature-showcase/feature-showcase-2": () => import("./feature-showcase/demos/feature-showcase-2"),
+  "feature-showcase/feature-showcase-3": () => import("./feature-showcase/demos/feature-showcase-3"),
+  "feedback-analytics/feedback-analytics-1": () => import("./feedback-analytics/demos/feedback-analytics-1"),
+  "feedback-analytics/feedback-analytics-2": () => import("./feedback-analytics/demos/feedback-analytics-2"),
+  "feedback-analytics/feedback-analytics-3": () => import("./feedback-analytics/demos/feedback-analytics-3"),
   "field/field-1": () => import("./field/demos/field-1"),
   "field/field-2": () => import("./field/demos/field-2"),
   "field/field-3": () => import("./field/demos/field-3"),
@@ -12189,11 +15027,21 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "filter-bar/filter-bar-1": () => import("./filter-bar/demos/filter-bar-1"),
   "filter-bar/filter-bar-2": () => import("./filter-bar/demos/filter-bar-2"),
   "filter-bar/filter-bar-3": () => import("./filter-bar/demos/filter-bar-3"),
+  "flight-card/flight-card-1": () => import("./flight-card/demos/flight-card-1"),
+  "flight-card/flight-card-2": () => import("./flight-card/demos/flight-card-2"),
+  "flight-card/flight-card-3": () => import("./flight-card/demos/flight-card-3"),
   "generation-card/generation-card-1": () => import("./generation-card/demos/generation-card-1"),
   "generation-card/generation-card-2": () => import("./generation-card/demos/generation-card-2"),
   "generation-card/generation-card-3": () => import("./generation-card/demos/generation-card-3"),
   "generative-chat/generative-chat-1": () => import("./generative-chat/demos/generative-chat-1"),
   "generative-chat/generative-chat-2": () => import("./generative-chat/demos/generative-chat-2"),
+  "guardrails/guardrails-1": () => import("./guardrails/demos/guardrails-1"),
+  "guardrails/guardrails-2": () => import("./guardrails/demos/guardrails-2"),
+  "guardrails/guardrails-3": () => import("./guardrails/demos/guardrails-3"),
+  "hero-section/hero-section-1": () => import("./hero-section/demos/hero-section-1"),
+  "hero-section/hero-section-2": () => import("./hero-section/demos/hero-section-2"),
+  "hero-section/hero-section-3": () => import("./hero-section/demos/hero-section-3"),
+  "hero-section/hero-section-4": () => import("./hero-section/demos/hero-section-4"),
   "hover-card/hover-card-1": () => import("./hover-card/demos/hover-card-1"),
   "hover-card/hover-card-2": () => import("./hover-card/demos/hover-card-2"),
   "hover-card/hover-card-3": () => import("./hover-card/demos/hover-card-3"),
@@ -12240,6 +15088,15 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "latency-range/latency-range-3": () => import("./latency-range/demos/latency-range-3"),
   "link-preview/link-preview-1": () => import("./link-preview/demos/link-preview-1"),
   "link-preview/link-preview-2": () => import("./link-preview/demos/link-preview-2"),
+  "log-stream/log-stream-1": () => import("./log-stream/demos/log-stream-1"),
+  "log-stream/log-stream-2": () => import("./log-stream/demos/log-stream-2"),
+  "log-stream/log-stream-3": () => import("./log-stream/demos/log-stream-3"),
+  "logo-cloud/logo-cloud-1": () => import("./logo-cloud/demos/logo-cloud-1"),
+  "logo-cloud/logo-cloud-2": () => import("./logo-cloud/demos/logo-cloud-2"),
+  "logo-cloud/logo-cloud-3": () => import("./logo-cloud/demos/logo-cloud-3"),
+  "logs-explorer/logs-explorer-1": () => import("./logs-explorer/demos/logs-explorer-1"),
+  "logs-explorer/logs-explorer-2": () => import("./logs-explorer/demos/logs-explorer-2"),
+  "logs-explorer/logs-explorer-3": () => import("./logs-explorer/demos/logs-explorer-3"),
   "markdown-text/markdown-text-1": () => import("./markdown-text/demos/markdown-text-1"),
   "markdown-text/markdown-text-2": () => import("./markdown-text/demos/markdown-text-2"),
   "memory-chips/memory-chips-1": () => import("./memory-chips/demos/memory-chips-1"),
@@ -12264,6 +15121,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "model-analytics/model-analytics-2": () => import("./model-analytics/demos/model-analytics-2"),
   "model-picker/model-picker-1": () => import("./model-picker/demos/model-picker-1"),
   "model-picker/model-picker-2": () => import("./model-picker/demos/model-picker-2"),
+  "model-playground/model-playground-1": () => import("./model-playground/demos/model-playground-1"),
+  "model-playground/model-playground-2": () => import("./model-playground/demos/model-playground-2"),
+  "model-playground/model-playground-3": () => import("./model-playground/demos/model-playground-3"),
   "model-router/model-router-1": () => import("./model-router/demos/model-router-1"),
   "model-router/model-router-2": () => import("./model-router/demos/model-router-2"),
   "model-router/model-router-3": () => import("./model-router/demos/model-router-3"),
@@ -12284,6 +15144,12 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "navigation-menu/navigation-menu-2": () => import("./navigation-menu/demos/navigation-menu-2"),
   "navigation-menu/navigation-menu-3": () => import("./navigation-menu/demos/navigation-menu-3"),
   "navigation-menu/navigation-menu-4": () => import("./navigation-menu/demos/navigation-menu-4"),
+  "news-brief/news-brief-1": () => import("./news-brief/demos/news-brief-1"),
+  "news-brief/news-brief-2": () => import("./news-brief/demos/news-brief-2"),
+  "news-brief/news-brief-3": () => import("./news-brief/demos/news-brief-3"),
+  "notifications-center/notifications-center-1": () => import("./notifications-center/demos/notifications-center-1"),
+  "notifications-center/notifications-center-2": () => import("./notifications-center/demos/notifications-center-2"),
+  "notifications-center/notifications-center-3": () => import("./notifications-center/demos/notifications-center-3"),
   "number-ticker/number-ticker-1": () => import("./number-ticker/demos/number-ticker-1"),
   "number-ticker/number-ticker-2": () => import("./number-ticker/demos/number-ticker-2"),
   "onboarding/onboarding-1": () => import("./onboarding/demos/onboarding-1"),
@@ -12299,22 +15165,52 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "permission-request/permission-request-3": () => import("./permission-request/demos/permission-request-3"),
   "place-card/place-card-1": () => import("./place-card/demos/place-card-1"),
   "place-card/place-card-2": () => import("./place-card/demos/place-card-2"),
+  "plans-billing/plans-billing-1": () => import("./plans-billing/demos/plans-billing-1"),
+  "plans-billing/plans-billing-2": () => import("./plans-billing/demos/plans-billing-2"),
+  "plans-billing/plans-billing-3": () => import("./plans-billing/demos/plans-billing-3"),
+  "policy-toggle-card/policy-toggle-card-1": () => import("./policy-toggle-card/demos/policy-toggle-card-1"),
+  "policy-toggle-card/policy-toggle-card-2": () => import("./policy-toggle-card/demos/policy-toggle-card-2"),
+  "policy-toggle-card/policy-toggle-card-3": () => import("./policy-toggle-card/demos/policy-toggle-card-3"),
   "popover/popover-1": () => import("./popover/demos/popover-1"),
   "popover/popover-2": () => import("./popover/demos/popover-2"),
   "popover/popover-3": () => import("./popover/demos/popover-3"),
   "popover/popover-4": () => import("./popover/demos/popover-4"),
+  "pricing-section/pricing-section-1": () => import("./pricing-section/demos/pricing-section-1"),
+  "pricing-section/pricing-section-2": () => import("./pricing-section/demos/pricing-section-2"),
+  "pricing-section/pricing-section-3": () => import("./pricing-section/demos/pricing-section-3"),
+  "pricing-table/pricing-table-1": () => import("./pricing-table/demos/pricing-table-1"),
+  "pricing-table/pricing-table-2": () => import("./pricing-table/demos/pricing-table-2"),
+  "pricing-table/pricing-table-3": () => import("./pricing-table/demos/pricing-table-3"),
+  "product-card/product-card-1": () => import("./product-card/demos/product-card-1"),
+  "product-card/product-card-2": () => import("./product-card/demos/product-card-2"),
+  "product-card/product-card-3": () => import("./product-card/demos/product-card-3"),
   "progress/progress-1": () => import("./progress/demos/progress-1"),
   "progress/progress-2": () => import("./progress/demos/progress-2"),
   "progress/progress-3": () => import("./progress/demos/progress-3"),
   "progress/progress-4": () => import("./progress/demos/progress-4"),
+  "projects/projects-1": () => import("./projects/demos/projects-1"),
+  "projects/projects-2": () => import("./projects/demos/projects-2"),
+  "projects/projects-3": () => import("./projects/demos/projects-3"),
+  "prompt-library/prompt-library-1": () => import("./prompt-library/demos/prompt-library-1"),
+  "prompt-library/prompt-library-2": () => import("./prompt-library/demos/prompt-library-2"),
+  "prompt-library/prompt-library-3": () => import("./prompt-library/demos/prompt-library-3"),
+  "prompt-versions/prompt-versions-1": () => import("./prompt-versions/demos/prompt-versions-1"),
+  "prompt-versions/prompt-versions-2": () => import("./prompt-versions/demos/prompt-versions-2"),
+  "prompt-versions/prompt-versions-3": () => import("./prompt-versions/demos/prompt-versions-3"),
   "question-flow/question-flow-1": () => import("./question-flow/demos/question-flow-1"),
   "question-flow/question-flow-2": () => import("./question-flow/demos/question-flow-2"),
   "radio-group/radio-group-1": () => import("./radio-group/demos/radio-group-1"),
   "radio-group/radio-group-2": () => import("./radio-group/demos/radio-group-2"),
   "radio-group/radio-group-3": () => import("./radio-group/demos/radio-group-3"),
   "radio-group/radio-group-4": () => import("./radio-group/demos/radio-group-4"),
+  "rating-distribution/rating-distribution-1": () => import("./rating-distribution/demos/rating-distribution-1"),
+  "rating-distribution/rating-distribution-2": () => import("./rating-distribution/demos/rating-distribution-2"),
+  "rating-distribution/rating-distribution-3": () => import("./rating-distribution/demos/rating-distribution-3"),
   "reasoning/reasoning-1": () => import("./reasoning/demos/reasoning-1"),
   "reasoning/reasoning-2": () => import("./reasoning/demos/reasoning-2"),
+  "recipe-card/recipe-card-1": () => import("./recipe-card/demos/recipe-card-1"),
+  "recipe-card/recipe-card-2": () => import("./recipe-card/demos/recipe-card-2"),
+  "recipe-card/recipe-card-3": () => import("./recipe-card/demos/recipe-card-3"),
   "research-chat/research-chat-1": () => import("./research-chat/demos/research-chat-1"),
   "research-chat/research-chat-2": () => import("./research-chat/demos/research-chat-2"),
   "resizable/resizable-1": () => import("./resizable/demos/resizable-1"),
@@ -12325,6 +15221,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "retrieval-chunks/retrieval-chunks-2": () => import("./retrieval-chunks/demos/retrieval-chunks-2"),
   "review-queue/review-queue-1": () => import("./review-queue/demos/review-queue-1"),
   "review-queue/review-queue-2": () => import("./review-queue/demos/review-queue-2"),
+  "route-card/route-card-1": () => import("./route-card/demos/route-card-1"),
+  "route-card/route-card-2": () => import("./route-card/demos/route-card-2"),
+  "route-card/route-card-3": () => import("./route-card/demos/route-card-3"),
   "run-activity/run-activity-1": () => import("./run-activity/demos/run-activity-1"),
   "run-activity/run-activity-2": () => import("./run-activity/demos/run-activity-2"),
   "running-now/running-now-1": () => import("./running-now/demos/running-now-1"),
@@ -12356,6 +15255,12 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "sidebar/sidebar-4": () => import("./sidebar/demos/sidebar-4"),
   "sidebar-chat/sidebar-chat-1": () => import("./sidebar-chat/demos/sidebar-chat-1"),
   "sidebar-chat/sidebar-chat-2": () => import("./sidebar-chat/demos/sidebar-chat-2"),
+  "sign-in/sign-in-1": () => import("./sign-in/demos/sign-in-1"),
+  "sign-in/sign-in-2": () => import("./sign-in/demos/sign-in-2"),
+  "sign-in/sign-in-3": () => import("./sign-in/demos/sign-in-3"),
+  "site-footer/site-footer-1": () => import("./site-footer/demos/site-footer-1"),
+  "site-footer/site-footer-2": () => import("./site-footer/demos/site-footer-2"),
+  "site-footer/site-footer-3": () => import("./site-footer/demos/site-footer-3"),
   "skeleton/skeleton-1": () => import("./skeleton/demos/skeleton-1"),
   "skeleton/skeleton-2": () => import("./skeleton/demos/skeleton-2"),
   "skeleton/skeleton-3": () => import("./skeleton/demos/skeleton-3"),
@@ -12375,6 +15280,9 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "stat-card/stat-card-2": () => import("./stat-card/demos/stat-card-2"),
   "stat-card/stat-card-3": () => import("./stat-card/demos/stat-card-3"),
   "stat-card/stat-card-4": () => import("./stat-card/demos/stat-card-4"),
+  "stats-section/stats-section-1": () => import("./stats-section/demos/stats-section-1"),
+  "stats-section/stats-section-2": () => import("./stats-section/demos/stats-section-2"),
+  "stats-section/stats-section-3": () => import("./stats-section/demos/stats-section-3"),
   "stock-card/stock-card-1": () => import("./stock-card/demos/stock-card-1"),
   "stock-card/stock-card-2": () => import("./stock-card/demos/stock-card-2"),
   "stock-card/stock-card-3": () => import("./stock-card/demos/stock-card-3"),
@@ -12405,8 +15313,14 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "task-list/task-list-1": () => import("./task-list/demos/task-list-1"),
   "task-list/task-list-2": () => import("./task-list/demos/task-list-2"),
   "task-list/task-list-3": () => import("./task-list/demos/task-list-3"),
+  "team-members/team-members-1": () => import("./team-members/demos/team-members-1"),
+  "team-members/team-members-2": () => import("./team-members/demos/team-members-2"),
+  "team-members/team-members-3": () => import("./team-members/demos/team-members-3"),
   "terminal-block/terminal-block-1": () => import("./terminal-block/demos/terminal-block-1"),
   "terminal-block/terminal-block-2": () => import("./terminal-block/demos/terminal-block-2"),
+  "testimonials/testimonials-1": () => import("./testimonials/demos/testimonials-1"),
+  "testimonials/testimonials-2": () => import("./testimonials/demos/testimonials-2"),
+  "testimonials/testimonials-3": () => import("./testimonials/demos/testimonials-3"),
   "textarea/textarea-1": () => import("./textarea/demos/textarea-1"),
   "textarea/textarea-2": () => import("./textarea/demos/textarea-2"),
   "textarea/textarea-3": () => import("./textarea/demos/textarea-3"),

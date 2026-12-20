@@ -53,7 +53,7 @@ export default function IntroductionPage() {
           {tiers.map((group) => (
             <Link
               key={group.tier}
-              href={`/components#${group.tier}`}
+              href={group.href}
               className="focus-ring group flex flex-col gap-1 rounded-lg bg-stage p-5 transition-colors duration-[160ms] hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--pt-stage))]"
             >
               <span className="flex items-baseline justify-between gap-3">

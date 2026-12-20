@@ -1238,6 +1238,32 @@
       ]
     },
     {
+      "name": "changelog-section",
+      "type": "registry:block",
+      "title": "Changelog Section",
+      "description": "Dated releases with version badges and tagged change lists",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/changelog-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/changelog-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -1253,6 +1279,32 @@
         {
           "path": "src/components/ui/chart.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-answer",
+      "type": "registry:component",
+      "title": "Chart Answer",
+      "description": "An answer drawn as a line, bar or donut chart with a table toggle",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/chart",
+        "@poteto/number-ticker",
+        "@poteto/skeleton",
+        "@poteto/table",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/chart-answer.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1666,6 +1718,54 @@
       ]
     },
     {
+      "name": "conversations-explorer",
+      "type": "registry:block",
+      "title": "Conversations Explorer",
+      "description": "Read, rate and tag real conversations to see where answers go wrong",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/data-table",
+        "@poteto/dropdown-menu",
+        "@poteto/filter-bar",
+        "@poteto/generative-chat",
+        "@poteto/kbd",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/order-status",
+        "@poteto/reasoning",
+        "@poteto/sheet",
+        "@poteto/stat-card",
+        "@poteto/table-answer",
+        "@poteto/textarea",
+        "@poteto/toast",
+        "@poteto/toggle-group",
+        "@poteto/tool-call",
+        "@poteto/weather-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/conversations-explorer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/conversations-explorer-transcript.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/conversations-explorer-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "copilot-sidebar",
       "type": "registry:block",
       "title": "Copilot Sidebar",
@@ -1741,6 +1841,34 @@
         {
           "path": "src/components/dashboard/cost-waterfall-data.ts",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-section",
+      "type": "registry:block",
+      "title": "CTA Section",
+      "description": "A large closing headline with one primary and one quiet action",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/cta-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/cta-section-command.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -2088,6 +2216,138 @@
       ]
     },
     {
+      "name": "faq-section",
+      "type": "registry:block",
+      "title": "FAQ Section",
+      "description": "Frequently asked questions in an accordion, with optional search",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/accordion",
+        "@poteto/button",
+        "@poteto/empty",
+        "@poteto/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/faq-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/faq-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature Grid",
+      "description": "Icon, title and one line per feature, in a grid that reflows",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/feature-grid.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "feature-showcase",
+      "type": "registry:block",
+      "title": "Feature Showcase",
+      "description": "Alternating rows of copy beside a live product vignette",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/button",
+        "@poteto/message",
+        "@poteto/reasoning",
+        "@poteto/stock-card",
+        "@poteto/streaming-text",
+        "@poteto/tabs",
+        "@poteto/tool-approval",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/feature-showcase.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/feature-showcase-vignettes.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "feedback-analytics",
+      "type": "registry:block",
+      "title": "Feedback Analytics",
+      "description": "Read what users think of the answers and where quality slips",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/accordion",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/message",
+        "@poteto/rating-distribution",
+        "@poteto/sheet",
+        "@poteto/stat-card",
+        "@poteto/toggle-group",
+        "@poteto/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/feedback-analytics.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/feedback-analytics-themes.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/feedback-analytics-feed.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/feedback-analytics-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -2130,6 +2390,29 @@
         },
         {
           "path": "src/components/dashboard/filter-bar-facet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flight-card",
+      "type": "registry:component",
+      "title": "Flight Card",
+      "description": "A flight with times, stops and fares, ready to hold or book",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/badge",
+        "@poteto/number-ticker",
+        "@poteto/skeleton",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/flight-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -2201,6 +2484,102 @@
         },
         {
           "path": "src/components/templates/use-generative-chat.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "guardrails",
+      "type": "registry:block",
+      "title": "Guardrails",
+      "description": "Set safety policies, test prompts against them and review hits",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/activity-feed",
+        "@poteto/alert-dialog",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/data-table",
+        "@poteto/kbd",
+        "@poteto/message",
+        "@poteto/policy-toggle-card",
+        "@poteto/sheet",
+        "@poteto/spinner",
+        "@poteto/tabs",
+        "@poteto/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/guardrails.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/guardrails-console.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/guardrails-incidents.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/guardrails-save.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/guardrails-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hero-section",
+      "type": "registry:block",
+      "title": "Hero Section",
+      "description": "The opening of an AI product site, with a live chat slab",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/button",
+        "@poteto/composer",
+        "@poteto/markdown-text",
+        "@poteto/message",
+        "@poteto/message-actions",
+        "@poteto/reasoning",
+        "@poteto/stopped-run",
+        "@poteto/suggestions",
+        "@poteto/thread",
+        "@poteto/tool-call"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/hero-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/hero-section-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/hero-section-waitlist.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
           "type": "registry:block"
         },
         {
@@ -2521,6 +2900,110 @@
       ]
     },
     {
+      "name": "log-stream",
+      "type": "registry:component",
+      "title": "Log Stream",
+      "description": "Tail API requests live and hold the list still while you read",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/log-stream.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/log-stream-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo Cloud",
+      "description": "Customer wordmarks set in type, in a row, a grid or a carousel",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/logo-cloud.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/logo-cloud-carousel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/logo-cloud-wordmark.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "logs-explorer",
+      "type": "registry:block",
+      "title": "Logs Explorer",
+      "description": "Search, slice and inspect every request to your LLM API",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/code-block",
+        "@poteto/dashboard-panel",
+        "@poteto/dashboard-shell",
+        "@poteto/dashboard-sidebar",
+        "@poteto/filter-bar",
+        "@poteto/log-stream",
+        "@poteto/sheet",
+        "@poteto/tabs",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/logs-explorer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/logs-explorer-histogram.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/logs-explorer-query.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/logs-explorer-sheet.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/dashboard/logs-explorer-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "markdown-text",
       "type": "registry:component",
       "title": "Markdown Text",
@@ -2788,6 +3271,63 @@
       ]
     },
     {
+      "name": "model-playground",
+      "type": "registry:block",
+      "title": "Model Playground",
+      "description": "Tune a prompt and its parameters, then compare models side by side",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/input",
+        "@poteto/kbd",
+        "@poteto/markdown-text",
+        "@poteto/model-picker",
+        "@poteto/popover",
+        "@poteto/select",
+        "@poteto/sheet",
+        "@poteto/slider",
+        "@poteto/tabs",
+        "@poteto/toast",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/model-playground.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/model-playground-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/model-playground-messages.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/model-playground-params.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/model-playground-output.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/model-playground-code.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "model-router",
       "type": "registry:component",
       "title": "Model Router",
@@ -2922,6 +3462,66 @@
         {
           "path": "src/components/ui/navigation-menu.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "news-brief",
+      "type": "registry:component",
+      "title": "News Brief",
+      "description": "A news summary with sourced headlines, a daily diff and follow ups",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/badge",
+        "@poteto/inline-citation",
+        "@poteto/number-ticker",
+        "@poteto/skeleton",
+        "@poteto/sources",
+        "@poteto/suggestions"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/news-brief.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notifications-center",
+      "type": "registry:block",
+      "title": "Notifications Center",
+      "description": "Agent runs, approvals, mentions and billing alerts in one inbox",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/chat-settings",
+        "@poteto/empty",
+        "@poteto/label",
+        "@poteto/switch",
+        "@poteto/tabs",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/notifications-center.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/notifications-center-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/notifications-center-parts.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -3064,6 +3664,73 @@
         {
           "path": "src/components/generative/place-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/stars.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plans-billing",
+      "type": "registry:block",
+      "title": "Plans and Billing",
+      "description": "Plan, usage, upgrades, card and invoices on one billing page",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/alert-dialog",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/data-table",
+        "@poteto/dialog",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/toast",
+        "@poteto/toggle-group",
+        "@poteto/usage-meter"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/plans-billing.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/plans-billing-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/plans-billing-plans.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/plans-billing-account.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "policy-toggle-card",
+      "type": "registry:component",
+      "title": "Policy Toggle Card",
+      "description": "Turn a safety policy on, pick its sensitivity and see the impact",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/number-ticker",
+        "@poteto/select",
+        "@poteto/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/policy-toggle-card.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3087,6 +3754,103 @@
       ]
     },
     {
+      "name": "pricing-section",
+      "type": "registry:block",
+      "title": "Pricing Section",
+      "description": "Plan cards with a yearly toggle that shows what you save",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/number-ticker",
+        "@poteto/radio-group",
+        "@poteto/slider",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/pricing-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/pricing-section-card.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/pricing-section-usage.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/pricing-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "A full plan comparison with a header that never scrolls away",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/pricing-table.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/pricing-table-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:component",
+      "title": "Product Card",
+      "description": "A product with price, rating, options and add to cart in one card",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/badge",
+        "@poteto/number-ticker",
+        "@poteto/skeleton",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/product-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/stars.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -3102,6 +3866,153 @@
         {
           "path": "src/components/ui/progress.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "type": "registry:block",
+      "title": "Projects",
+      "description": "Group chats, files and instructions into project workspaces",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/attachments",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
+        "@poteto/dialog",
+        "@poteto/empty",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/input-group",
+        "@poteto/kbd",
+        "@poteto/model-picker",
+        "@poteto/textarea",
+        "@poteto/toast",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/projects.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/projects-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/projects-list.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/projects-detail.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "Prompt Library",
+      "description": "Saved prompts with fill-in fields, a live preview and one-click use",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/empty",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/input-group",
+        "@poteto/select",
+        "@poteto/sheet",
+        "@poteto/textarea",
+        "@poteto/toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/prompt-library.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-library-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-library-detail.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-library-editor.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-versions",
+      "type": "registry:block",
+      "title": "Prompt Versions",
+      "description": "Track every prompt change, catch regressions and promote safely",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/agent-thinking",
+        "@poteto/alert",
+        "@poteto/alert-dialog",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/code-block",
+        "@poteto/code-diff",
+        "@poteto/markdown-text",
+        "@poteto/select",
+        "@poteto/stat-card",
+        "@poteto/tabs",
+        "@poteto/textarea",
+        "@poteto/toast",
+        "@poteto/toggle-group",
+        "@poteto/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/prompt-versions.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-versions-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-versions-history.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-versions-diff.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-versions-evals.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/prompt-versions-test.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/stream-words.ts",
+          "type": "registry:block"
         }
       ]
     },
@@ -3146,6 +4057,29 @@
       ]
     },
     {
+      "name": "rating-distribution",
+      "type": "registry:component",
+      "title": "Rating Distribution",
+      "description": "See how answers are rated, from one star to five or thumbs",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/chart",
+        "@poteto/dashboard-panel",
+        "@poteto/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/rating-distribution.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "reasoning",
       "type": "registry:component",
       "title": "Reasoning",
@@ -3163,6 +4097,32 @@
       "files": [
         {
           "path": "src/components/ai/reasoning.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "recipe-card",
+      "type": "registry:component",
+      "title": "Recipe Card",
+      "description": "A recipe with scaling servings, a checklist and a cook mode",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/checkbox",
+        "@poteto/number-ticker",
+        "@poteto/progress",
+        "@poteto/skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/recipe-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -3283,6 +4243,33 @@
         },
         {
           "path": "src/components/dashboard/review-queue-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "route-card",
+      "type": "registry:component",
+      "title": "Route Card",
+      "description": "Directions with a drawn route, mode tabs and steps you can expand",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/answer-card",
+        "@poteto/number-ticker",
+        "@poteto/skeleton",
+        "@poteto/tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/route-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/route-card-data.ts",
           "type": "registry:component"
         }
       ]
@@ -3577,6 +4564,82 @@
       ]
     },
     {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign In",
+      "description": "Sign in and sign up with SSO, magic links and a code check",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/alert",
+        "@poteto/button",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/input-group",
+        "@poteto/input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/sign-in.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/sign-in-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/sign-in-form.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/sign-in-steps.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/sign-in-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site Footer",
+      "description": "Link columns, a newsletter field and a theme switch for the page end",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/accordion",
+        "@poteto/button",
+        "@poteto/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/site-footer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/site-footer-controls.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/docs/logo.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -3676,6 +4739,30 @@
         {
           "path": "src/components/dashboard/stat-card-data.ts",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-section",
+      "type": "registry:block",
+      "title": "Stats Section",
+      "description": "Big numbers that are true on first paint and roll when they change",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/button",
+        "@poteto/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/stats-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -3897,6 +4984,42 @@
       ]
     },
     {
+      "name": "team-members",
+      "type": "registry:block",
+      "title": "Team Members",
+      "description": "Invite people, set roles and manage seats for a workspace",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/alert-dialog",
+        "@poteto/avatar",
+        "@poteto/badge",
+        "@poteto/button",
+        "@poteto/dashboard-panel",
+        "@poteto/data-table",
+        "@poteto/field",
+        "@poteto/input",
+        "@poteto/select",
+        "@poteto/toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/team-members.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/team-members-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/team-members-invite.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "terminal-block",
       "type": "registry:component",
       "title": "Terminal Block",
@@ -3917,6 +5040,40 @@
         {
           "path": "src/components/ai/terminal-block.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Customer quotes as a grid, one featured quote or flowing columns",
+      "dependencies": [],
+      "registryDependencies": [
+        "@poteto/utils",
+        "@poteto/avatar",
+        "@poteto/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/testimonials.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/testimonials-quote.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/testimonials-featured.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/testimonials-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
