@@ -96,24 +96,54 @@ function fileType(meta: CatalogMeta, path: string) {
   return "registry:component"
 }
 
+const IMPORT = /from "@\/([^"]+)"/g
+
+function resolveImport(spec: string) {
+  for (const ext of [".tsx", ".ts"]) {
+    const path = `src/${spec}${ext}`
+    if (existsSync(join(ROOT, path))) return path
+  }
+  return null
+}
+
+function closure(meta: CatalogMeta, owner: Map<string, string>) {
+  const files = new Set(meta.files)
+  const deps = new Set(meta.registryDependencies ?? [])
+  const queue = [...meta.files]
+  while (queue.length) {
+    const file = queue.shift()!
+    for (const match of readFileSync(join(ROOT, file), "utf8").matchAll(IMPORT)) {
+      const path = resolveImport(match[1])
+      if (!path || path === "src/lib/utils.ts") continue
+      const item = owner.get(path)
+      if (item && item !== meta.name) deps.add(`@poteto/${item}`)
+      else if (!item && !files.has(path)) {
+        files.add(path)
+        queue.push(path)
+      }
+    }
+  }
+  return { files: [...files], registryDependencies: [...deps].sort() }
+}
+
 function writeRegistry(metas: CatalogMeta[]) {
-  const registry = {
-    $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "poteto",
-    homepage: "https://poteto-ui.dev",
-    items: metas
-      .filter((meta) => meta.tier !== "foundation")
-      .map((meta) => ({
+  const owner = new Map<string, string>()
+  for (const meta of metas) for (const file of meta.files) if (!owner.has(file)) owner.set(file, meta.name)
+  const items = metas
+    .filter((meta) => meta.tier !== "foundation")
+    .map((meta) => {
+      const { files, registryDependencies } = closure(meta, owner)
+      return {
         name: meta.name,
         type: meta.tier === "base" ? "registry:ui" : meta.tier === "template" ? "registry:block" : "registry:component",
         title: meta.title,
         description: meta.description,
         dependencies: meta.dependencies ?? [],
-        registryDependencies: meta.registryDependencies ?? [],
-        files: meta.files.map((path) => ({ path, type: fileType(meta, path) })),
-      })),
-  }
-  registry.items.unshift({
+        registryDependencies: ["@poteto/utils", ...registryDependencies],
+        files: files.map((path) => ({ path, type: fileType(meta, path) })),
+      }
+    })
+  const utils = {
     name: "utils",
     type: "registry:lib",
     title: "Utils",
@@ -121,8 +151,13 @@ function writeRegistry(metas: CatalogMeta[]) {
     dependencies: ["cn"],
     registryDependencies: [],
     files: [{ path: "src/lib/utils.ts", type: "registry:lib" }],
-  })
-  for (const item of registry.items.slice(1)) item.registryDependencies.unshift("@poteto/utils")
+  }
+  const registry = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "poteto",
+    homepage: "https://poteto-ui.dev",
+    items: [utils, ...items],
+  }
   writeFileSync(join(ROOT, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
 }
 
