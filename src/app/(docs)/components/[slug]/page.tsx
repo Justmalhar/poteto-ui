@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await props.params
   const item = findItem(slug)
-  return item ? { title: item.title, description: item.description } : {}
+  return item ? { title: item.title, description: item.description, alternates: { canonical: `/components/${item.name}` } } : {}
 }
 
 const MANAGERS = [

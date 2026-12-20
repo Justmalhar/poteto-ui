@@ -4,6 +4,7 @@ import { Code, DocsArticle, DocsHeader, DocsSection, InlineCode, P, PageNav, Tex
 export const metadata: Metadata = {
   title: "Installation",
   description: "Set up shadcn, add the registry and install your first component",
+  alternates: { canonical: "/docs/installation" },
 }
 
 const REGISTRY = `{

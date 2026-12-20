@@ -9,6 +9,9 @@ import { Badge } from "@/components/ui/badge"
 import { RELEASE_BADGE, TIER_CATEGORIES, type Release, type Tier } from "@/catalog/types"
 import { GUIDES } from "./guides"
 import { SearchButton } from "./search"
+import { Logo } from "./logo"
+
+export { Logo }
 
 export type SidebarGroup = {
   tier: string
@@ -78,15 +81,6 @@ export function SidebarNav({ groups, onNavigate }: { groups: SidebarGroup[]; onN
         )
       })}
     </nav>
-  )
-}
-
-export function Logo({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <Link href="/" onClick={onNavigate} className="focus-ring flex h-9 w-fit items-center gap-2 rounded-full px-2 font-display text-title font-semibold">
-      <span aria-hidden className="grid size-6 place-items-center rounded-full bg-primary text-meta text-primary-foreground">P</span>
-      Poteto UI
-    </Link>
   )
 }
 

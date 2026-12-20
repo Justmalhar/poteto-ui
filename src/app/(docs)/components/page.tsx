@@ -3,7 +3,11 @@ import { ShowcaseCard } from "@/components/docs/showcase-card"
 import { byCategory, navGroups } from "@/components/docs/nav"
 import { TIER_CATEGORIES } from "@/catalog/types"
 
-export const metadata: Metadata = { title: "Components" }
+export const metadata: Metadata = {
+  title: "Components",
+  description: "Everything an AI chat interface needs, drawn from one set of tokens so every piece fits the next.",
+  alternates: { canonical: "/components" },
+}
 
 export default function ComponentsIndex() {
   const groups = navGroups()
