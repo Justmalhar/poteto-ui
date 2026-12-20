@@ -125,7 +125,7 @@ function Composer({
       data-status={status}
       data-drag={dragging || undefined}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft",
+        "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft",
         stroke && "shadow-ring",
         "data-drag:bg-wash data-drag:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         disabled && "opacity-50 [&_button:disabled]:opacity-100",
@@ -139,7 +139,7 @@ function Composer({
       {...props}
     >
       {attachments}
-      <div className="flex items-end gap-2.5">
+      <div className="flex flex-wrap items-end gap-x-2.5 gap-y-1 @sm:flex-nowrap">
         {onFiles && (
           <>
             <Button
@@ -166,7 +166,7 @@ function Composer({
             />
           </>
         )}
-        <div className="relative min-w-0 flex-1">
+        <div className="relative order-first min-w-0 basis-full @sm:order-none @sm:basis-0 @sm:flex-1">
           <div
             ref={mirrorRef}
             aria-hidden
@@ -192,7 +192,7 @@ function Composer({
           />
         </div>
         {(model || tools || onMic) && (
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5 @sm:ms-0">
             {tools}
             {model}
             {onMic && (
@@ -213,6 +213,7 @@ function Composer({
         <ComposerAction
           state={streaming ? "stop" : canSend ? "send" : "empty"}
           onStop={onStop}
+          className={model || tools || onMic ? undefined : "ms-auto @sm:ms-0"}
         />
       </div>
     </form>
