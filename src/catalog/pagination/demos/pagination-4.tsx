@@ -33,10 +33,10 @@ export default function PaginationChatHistory() {
         ))}
       </ul>
       <div className="flex items-center justify-between gap-2 pl-2.5">
-        <span className="text-caption text-muted-foreground tabular-nums">
+        <span className="shrink-0 text-caption text-muted-foreground tabular-nums">
           {(page - 1) * perPage + 1} to {Math.min(page * perPage, chats.length)} of {chats.length}
         </span>
-        <Pagination className="mx-0 w-auto">
+        <Pagination className="mx-0 min-w-0 flex-1 justify-end">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
