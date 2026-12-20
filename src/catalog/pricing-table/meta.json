@@ -1,0 +1,27 @@
+{
+  "name": "pricing-table",
+  "title": "Pricing Table",
+  "description": "A full plan comparison with a header that never scrolls away",
+  "lead": "Every feature by plan in grouped rows, with checks, dashes and plain values. The plan header sticks to the top and the feature column to the left, so a narrow screen scrolls sideways without losing either.",
+  "tier": "section",
+  "category": "Pricing",
+  "release": "v0.2",
+  "files": [
+    "src/components/sections/pricing-table.tsx",
+    "src/components/sections/pricing-table-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["shadcn blocks pricing comparison", "Linear and Notion plan comparison tables"],
+  "demos": [
+    { "id": "pricing-table-1", "title": "Four plans", "description": "Five groups of features with tooltips on names and Plus carried as a toned column" },
+    { "id": "pricing-table-2", "title": "API tiers", "description": "Rate limits and platform features for three API tiers, on the stage" },
+    { "id": "pricing-table-3", "title": "Narrow container", "description": "Scroll sideways through plans while the feature column and plan header stay pinned" }
+  ],
+  "props": [
+    { "name": "plans", "type": "ComparePlan[]", "default": "COMPARE_PLANS", "description": "Columns: name, price text, unit, CTA label, optional href and recommended." },
+    { "name": "groups", "type": "CompareGroup[]", "default": "COMPARE_GROUPS", "description": "Titled groups of rows. Each row has a feature, an optional hint shown as a tooltip, and a value per plan id." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "On the stage the table is a white slab; on the background it is edged by a hairline." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro above the table." },
+    { "name": "onSelectPlan", "type": "(plan: ComparePlan) => void", "description": "Called when a header CTA without an href is pressed." }
+  ]
+}

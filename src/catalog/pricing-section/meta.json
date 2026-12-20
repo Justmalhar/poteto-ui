@@ -1,0 +1,35 @@
+{
+  "name": "pricing-section",
+  "title": "Pricing Section",
+  "description": "Plan cards with a yearly toggle that shows what you save",
+  "lead": "Plan cards with included and excluded features, a monthly or yearly switch whose prices roll in place, and one recommended plan set apart by tone. A usage variant turns tokens a month into a live estimate.",
+  "tier": "section",
+  "category": "Pricing",
+  "release": "v0.2",
+  "files": [
+    "src/components/sections/pricing-section.tsx",
+    "src/components/sections/pricing-section-card.tsx",
+    "src/components/sections/pricing-section-usage.tsx",
+    "src/components/sections/pricing-section-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["shadcn blocks pricing", "Linear and Vercel pricing pages", "OpenAI and Anthropic API pricing"],
+  "demos": [
+    { "id": "pricing-section-1", "title": "Three plans", "description": "Free, Plus and Team with the yearly toggle on and Plus filled as the recommended plan" },
+    { "id": "pricing-section-2", "title": "Plans and enterprise", "description": "Two plans on the stage above a full width enterprise row, starting on monthly" },
+    { "id": "pricing-section-3", "title": "Usage estimator", "description": "Pick a model and drag tokens a month to roll the estimated bill" }
+  ],
+  "props": [
+    { "name": "plans", "type": "PricingPlan[]", "default": "PLANS", "description": "Name, description, monthly and yearly price per month, CTA, features with an included flag, and recommended. A null price reads Custom." },
+    { "name": "enterprise", "type": "EnterpriseOffer | null", "default": "null", "description": "A full width row under the plans with a feature list and a sales CTA." },
+    { "name": "defaultBilling", "type": "\"monthly\" | \"yearly\"", "default": "\"yearly\"", "description": "Billing period selected on first render. The toggle hides when no plan is cheaper yearly." },
+    { "name": "currency", "type": "string", "default": "\"USD\"", "description": "ISO currency code used to format every price." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "The tone the section sits on. Cards retone so the recommended plan stays the one filled slab." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro above the toggle." },
+    { "name": "note", "type": "ReactNode", "description": "A small line under the cards. Pass null to hide it." },
+    { "name": "onSelectPlan", "type": "(plan: PricingPlan, billing: Billing) => void", "description": "Called when a plan CTA without an href is pressed." },
+    { "name": "UsagePricing models", "type": "ApiModel[]", "default": "API_MODELS", "description": "Rates per million input and output tokens for the usage variant." },
+    { "name": "UsagePricing defaultTokens", "type": "number", "default": "120000000", "description": "Starting tokens a month on the log slider, from one million to ten billion." },
+    { "name": "UsagePricing inputShare", "type": "number", "default": "0.75", "description": "Share of tokens billed at the input rate in the estimate." }
+  ]
+}

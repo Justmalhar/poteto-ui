@@ -1,0 +1,24 @@
+{
+  "name": "stats-section",
+  "title": "Stats Section",
+  "description": "Big numbers that are true on first paint and roll when they change",
+  "lead": "Three or four large figures with labels, rendered at their real value on the server so nothing counts up from zero. Set them bare on the background or in a divided slab under a short headline.",
+  "tier": "section",
+  "category": "Social proof",
+  "release": "v0.2",
+  "files": ["src/components/sections/stats-section.tsx"],
+  "dependencies": ["motion"],
+  "inspiration": ["Poteto landing numbers", "Vercel and Stripe stat bands"],
+  "demos": [
+    { "id": "stats-section-1", "title": "On the background", "description": "Four bare figures under a quiet label, two by two when narrow" },
+    { "id": "stats-section-2", "title": "Panel on the stage", "description": "A short headline over a divided white slab with a detail line per figure" },
+    { "id": "stats-section-3", "title": "Live counter", "description": "Questions answered roll forward digit by digit every couple of seconds" }
+  ],
+  "props": [
+    { "name": "stats", "type": "Stat[]", "default": "STATS", "description": "Value, label and optional Intl format, prefix, suffix and detail line. Up to four per row." },
+    { "name": "layout", "type": "\"inline\" | \"panel\"", "default": "\"inline\"", "description": "Inline sets bare figures under a small label. Panel adds the section headline and puts figures in a divided slab." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "The tone the section sits on." },
+    { "name": "title", "type": "ReactNode", "description": "The small label in inline layout, the headline in panel layout." },
+    { "name": "eyebrow, description", "type": "ReactNode", "description": "Eyebrow shows in panel layout; description is a muted line under the title." }
+  ]
+}

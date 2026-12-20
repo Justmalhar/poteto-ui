@@ -1,0 +1,28 @@
+{
+  "name": "faq-section",
+  "title": "FAQ Section",
+  "description": "Frequently asked questions in an accordion, with optional search",
+  "lead": "Questions open in place on the Poteto accordion, stacked under a centred intro or beside a pinned heading. Turn on search to filter questions and answers as you type, with matches marked and an empty state.",
+  "tier": "section",
+  "category": "FAQ",
+  "release": "v0.2",
+  "files": [
+    "src/components/sections/faq-section.tsx",
+    "src/components/sections/faq-section-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["shadcn blocks FAQ", "Apple support pages", "Linear and Vercel pricing FAQs"],
+  "demos": [
+    { "id": "faq-section-1", "title": "Single column", "description": "Six questions under a centred intro, the first open, with a contact link below" },
+    { "id": "faq-section-2", "title": "Heading on the left", "description": "Heading and contact pinned on the left of a white slab of questions on the stage" },
+    { "id": "faq-section-3", "title": "Searchable", "description": "Type to narrow the questions with matches marked; clear an empty result in one press" }
+  ],
+  "props": [
+    { "name": "items", "type": "FaqItem[]", "default": "FAQS", "description": "Question and plain text answer. A blank line in the answer starts a new paragraph." },
+    { "name": "layout", "type": "\"stacked\" | \"split\"", "default": "\"stacked\"", "description": "Stacked centres the intro over the list. Split pins the intro to the left from a wide container." },
+    { "name": "searchable", "type": "boolean", "default": "false", "description": "Adds a filter field that matches questions and answers, marks matches and shows an empty state." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "On the stage the questions sit in a white slab so the open fill stays visible." },
+    { "name": "contact", "type": "{ text?: string; label: string; href?: string; onClick?: () => void } | null", "description": "The line under the list for anything the questions miss. Pass null to hide it." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro." }
+  ]
+}

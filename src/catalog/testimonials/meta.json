@@ -1,0 +1,28 @@
+{
+  "name": "testimonials",
+  "title": "Testimonials",
+  "description": "Customer quotes as a grid, one featured quote or flowing columns",
+  "lead": "Quote cards with initials avatars, a name and role, and an optional phrase set in full ink. Lay them out as an even grid, as one large quote with a picker, or as columns that rebalance with the container.",
+  "tier": "section",
+  "category": "Social proof",
+  "release": "v0.2",
+  "files": [
+    "src/components/sections/testimonials.tsx",
+    "src/components/sections/testimonials-quote.tsx",
+    "src/components/sections/testimonials-featured.tsx",
+    "src/components/sections/testimonials-data.ts"
+  ],
+  "dependencies": [],
+  "inspiration": ["shadcn blocks testimonials", "Linear customer stories", "Vercel customer quotes"],
+  "demos": [
+    { "id": "testimonials-1", "title": "Quote grid", "description": "Six quotes in an even grid of three, two or one by container width" },
+    { "id": "testimonials-2", "title": "Featured quote", "description": "One large quote on the stage; pick another avatar to cross fade without a height jump" },
+    { "id": "testimonials-3", "title": "Flowing columns", "description": "Nine quotes of mixed length flowing into balanced columns on the stage" }
+  ],
+  "props": [
+    { "name": "items", "type": "Testimonial[]", "default": "TESTIMONIALS", "description": "Quote, name, role, optional company and an optional highlight phrase found inside the quote." },
+    { "name": "layout", "type": "\"grid\" | \"featured\" | \"columns\"", "default": "\"grid\"", "description": "Grid aligns cards in rows. Featured shows one large quote with a picker for up to five. Columns flows cards of any height." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "On the stage cards are white slabs; on the background they step down to the stage tone." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro. Pass null to drop a line." }
+  ]
+}

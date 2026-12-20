@@ -1,0 +1,27 @@
+{
+  "name": "changelog-section",
+  "title": "Changelog Section",
+  "description": "Dated releases with version badges and tagged change lists",
+  "lead": "Each release gets a fixed date, a version badge, a short summary and its changes tagged New, Improved or Fixed, with an optional media slab. Read it as a timeline with a pinned date rail or as a compact list.",
+  "tier": "section",
+  "category": "Changelog",
+  "release": "v0.2",
+  "files": [
+    "src/components/sections/changelog-section.tsx",
+    "src/components/sections/changelog-section-data.ts"
+  ],
+  "dependencies": [],
+  "inspiration": ["Linear changelog", "Vercel changelog", "Raycast release notes"],
+  "demos": [
+    { "id": "changelog-section-1", "title": "Timeline with media", "description": "Four releases on a dated rail, three with a live product slab such as the voice orb" },
+    { "id": "changelog-section-2", "title": "Compact list", "description": "One row per release in a white slab on the stage: version, date, title and changes" },
+    { "id": "changelog-section-3", "title": "Timeline on the stage", "description": "Three releases without media and a subscribe link, set on the stage" }
+  ],
+  "props": [
+    { "name": "releases", "type": "Release[]", "default": "RELEASES", "description": "Version, ISO date, title, optional summary, changes tagged new, improved or fixed, and optional media." },
+    { "name": "layout", "type": "\"timeline\" | \"compact\"", "default": "\"timeline\"", "description": "Timeline pins the date beside each entry from a wide container. Compact drops summaries and media into tight rows." },
+    { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "The tone the section sits on. Media slabs and the compact list retone to stay visible." },
+    { "name": "more", "type": "{ label: string; href?: string; onClick?: () => void } | null", "description": "A chevron link under the releases. Pass null to hide it." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro." }
+  ]
+}
