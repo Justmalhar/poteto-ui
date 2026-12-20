@@ -1,0 +1,68 @@
+{
+  "name": "chart-answer",
+  "title": "Chart Answer",
+  "description": "An answer drawn as a line, bar or donut chart with a table toggle",
+  "lead": "A one line insight sits over a chart in the data palette, and hovering a series or legend chip dims the rest. The toggle in the header swaps the chart for a table of the same rows.",
+  "tier": "generative",
+  "category": "Data",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/chart-answer.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "recharts"
+  ],
+  "inspiration": [
+    "bencho:budget-donut",
+    "bencho:stacked-bars"
+  ],
+  "demos": [
+    {
+      "id": "chart-answer-1",
+      "title": "Line trend",
+      "description": "Two series over six months with a headline figure and its change"
+    },
+    {
+      "id": "chart-answer-2",
+      "title": "Bar comparison",
+      "description": "Grouped bars for two quarters across four regions, formatted as currency"
+    },
+    {
+      "id": "chart-answer-3",
+      "title": "Donut share",
+      "description": "Five slices beside a list of values and shares, with the total in the middle"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "ChartAnswerData",
+      "description": "The tool output: kind, title, insight, source, categoryKey, categoryLabel, series, rows, format, summary and figure."
+    },
+    {
+      "name": "defaultView",
+      "type": "\"chart\" | \"table\"",
+      "default": "\"chart\"",
+      "description": "Which view shows first. The header toggle switches between them."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Swaps the palette hues for ink strengths, strongest first."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Footer pills, up to four AnswerCardAction elements."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+    }
+  ]
+}

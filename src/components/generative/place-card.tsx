@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDownIcon, GlobeIcon, MapPinIcon, NavigationIcon, PhoneIcon, Share2Icon, StarIcon } from "lucide-react"
+import { ChevronDownIcon, GlobeIcon, MapPinIcon, NavigationIcon, PhoneIcon, Share2Icon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Stars } from "@/components/generative/stars"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   AnswerCard,
@@ -39,22 +40,6 @@ type PlaceCardProps = Omit<React.ComponentProps<typeof AnswerCard>, "children"> 
     onAction?: (action: PlaceAction) => void
   }
 
-function Stars({ value, className }: { value: number; className?: string }) {
-  return (
-    <span aria-hidden className={cn("relative inline-flex", className)}>
-      <span className="flex text-rule">
-        {Array.from({ length: 5 }, (_, i) => (
-          <StarIcon key={i} className="size-3.5 fill-current" strokeWidth={0} />
-        ))}
-      </span>
-      <span className="absolute inset-0 flex overflow-hidden text-warn" style={{ width: `${(value / 5) * 100}%` }}>
-        {Array.from({ length: 5 }, (_, i) => (
-          <StarIcon key={i} className="size-3.5 shrink-0 fill-current" strokeWidth={0} />
-        ))}
-      </span>
-    </span>
-  )
-}
 
 // ponytail: a drawn street grid, not real tiles; pass a map element through children of your own card if you need one
 function MapPlaceholder({ label }: { label: string }) {

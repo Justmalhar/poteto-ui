@@ -1,0 +1,79 @@
+{
+  "name": "flight-card",
+  "title": "Flight Card",
+  "description": "A flight with times, stops and fares, ready to hold or book",
+  "lead": "Each leg reads as departure, a duration line with its stops, then arrival. Fare classes switch the price in place, and Book asks for a confirm before it commits.",
+  "tier": "generative",
+  "category": "Travel",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/flight-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "Google Flights result rows",
+    "assistant-ui generative UI examples"
+  ],
+  "demos": [
+    {
+      "id": "flight-card-1",
+      "title": "One way",
+      "description": "A nonstop morning flight with three fare classes and the price rolling between them"
+    },
+    {
+      "id": "flight-card-2",
+      "title": "Round trip",
+      "description": "An overnight outbound and a one stop return under one round trip fare"
+    },
+    {
+      "id": "flight-card-3",
+      "title": "Three options",
+      "description": "FlightOptionsCard lists three itineraries as a radio group with the best one tagged"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "FlightOption",
+      "description": "The tool output: id, airline, airlineCode, legs, fares, currency and tag. FlightOptionsCard takes a FlightOption array."
+    },
+    {
+      "name": "defaultFare",
+      "type": "string",
+      "description": "On FlightCard: the fare id selected at first. Defaults to the first fare."
+    },
+    {
+      "name": "onFareChange",
+      "type": "(fareId: string) => void",
+      "description": "On FlightCard: called when the reader picks another fare class."
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string",
+      "description": "On FlightOptionsCard: the option id selected at first. Defaults to the tagged option."
+    },
+    {
+      "name": "onHold",
+      "type": "(option: FlightOption, fare: FlightFare) => void",
+      "description": "Called when Hold is pressed. The pill toggles to a held state either way."
+    },
+    {
+      "name": "onBook",
+      "type": "(option: FlightOption, fare: FlightFare) => void",
+      "description": "Called after the reader confirms. Book first swaps the footer for Confirm and Cancel."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Overrides the source line, which defaults to the airline and trip type."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+    }
+  ]
+}

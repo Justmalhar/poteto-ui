@@ -1,0 +1,82 @@
+{
+  "name": "route-card",
+  "title": "Route Card",
+  "description": "Directions with a drawn route, mode tabs and steps you can expand",
+  "lead": "The route draws itself over a stylised street map. Mode tabs swap the path, the ETA rolls to the new time, and Start marks the first step as now.",
+  "tier": "generative",
+  "category": "Places",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/route-card.tsx",
+    "src/components/generative/route-card-data.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "inspiration": [
+    "Apple Maps directions card",
+    "boardui (concept): Places Map"
+  ],
+  "demos": [
+    {
+      "id": "route-card-1",
+      "title": "Driving",
+      "description": "A 14 minute drive with traffic status, three steps shown and the rest folded"
+    },
+    {
+      "id": "route-card-2",
+      "title": "Transit with transfer",
+      "description": "Walk, two coloured lines and a transfer, each line drawn in its own hue"
+    },
+    {
+      "id": "route-card-3",
+      "title": "Walking",
+      "description": "A dotted walking path with the transit tab disabled because no plan came back"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "RouteData",
+      "description": "The tool output: from, to and a plan per mode with minutes, distance, arrive, via, note, segments and steps."
+    },
+    {
+      "name": "defaultMode",
+      "type": "\"drive\" | \"transit\" | \"walk\" | \"bike\"",
+      "description": "The tab selected at first. Defaults to the first mode with a plan."
+    },
+    {
+      "name": "onModeChange",
+      "type": "(mode: RouteMode) => void",
+      "description": "Called when the reader picks another mode."
+    },
+    {
+      "name": "onStart",
+      "type": "(mode: RouteMode) => void",
+      "description": "Called when Start is pressed. The pill toggles to End route either way."
+    },
+    {
+      "name": "collapsedSteps",
+      "type": "number",
+      "default": "3",
+      "description": "Steps shown before the list is expanded."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Extra footer pills after Start."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Overrides the source line, which defaults to the starting point."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "news-brief",
+  "title": "News Brief",
+  "description": "A news summary with sourced headlines, a daily diff and follow ups",
+  "lead": "Each headline carries its outlet, a time and numbered citations that open the source on hover. A block lists what changed since yesterday, and follow up chips continue the thread.",
+  "tier": "generative",
+  "category": "News",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/news-brief.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "Perplexity Discover",
+    "Apple News Today"
+  ],
+  "demos": [
+    {
+      "id": "news-brief-1",
+      "title": "Topic brief",
+      "description": "Four policy headlines with citations, three changes since yesterday and follow ups"
+    },
+    {
+      "id": "news-brief-2",
+      "title": "Story deep dive",
+      "description": "One story with a lede paragraph and how three outlets are covering it"
+    },
+    {
+      "id": "news-brief-3",
+      "title": "Market brief",
+      "description": "Index tiles with rolling figures above the day's market headlines"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "NewsBriefData",
+      "description": "The tool output: title, source, lede, figures, headlines, changes and followUps. Each headline has outlet, time, title, summary, sources and tag."
+    },
+    {
+      "name": "listLabel",
+      "type": "string",
+      "description": "A heading over the headline list, such as \"Coverage\" on a deep dive."
+    },
+    {
+      "name": "onFollowUp",
+      "type": "(value: string) => void",
+      "description": "Called with the follow up the reader picks."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Footer pills, up to four AnswerCardAction elements."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    }
+  ]
+}

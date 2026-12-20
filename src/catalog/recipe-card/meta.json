@@ -1,0 +1,61 @@
+{
+  "name": "recipe-card",
+  "title": "Recipe Card",
+  "description": "A recipe with scaling servings, a checklist and a cook mode",
+  "lead": "The servings stepper rescales every amount and snaps it to kitchen fractions. Ingredients tick off as you gather them, and cook mode walks the steps one at a time.",
+  "tier": "generative",
+  "category": "Food",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/recipe-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "inspiration": [
+    "NYT Cooking cook mode",
+    "Paprika recipe manager"
+  ],
+  "demos": [
+    {
+      "id": "recipe-card-1",
+      "title": "Full recipe",
+      "description": "Times, an ingredient checklist beside numbered steps and a servings stepper"
+    },
+    {
+      "id": "recipe-card-2",
+      "title": "Compact",
+      "description": "Ingredients fold into two quiet columns and the steps wait inside cook mode"
+    },
+    {
+      "id": "recipe-card-3",
+      "title": "Dietary badges",
+      "description": "Vegan and gluten free badges with an allergen warning beside them"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "RecipeData",
+      "description": "The tool output: title, source, totalTime, prepTime, cookTime, servings, calories, diets, allergens, ingredients and steps."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows ingredients as plain columns and hides the step list. Cook mode still walks every step."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Extra footer pills after Cook mode."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "product-card",
+  "title": "Product Card",
+  "description": "A product with price, rating, options and add to cart in one card",
+  "lead": "Colour chips tint the drawn product and size chips can change the price, which rolls to the new figure. A quantity stepper sits beside Add to cart, and ProductCompareCard sets three picks side by side.",
+  "tier": "generative",
+  "category": "Commerce",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/product-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "Shopping answers in ChatGPT and Perplexity",
+    "boardui (concept): Product"
+  ],
+  "demos": [
+    {
+      "id": "product-card-1",
+      "title": "Single product",
+      "description": "A bottle on sale with colour and size chips, a stepper and Add to cart"
+    },
+    {
+      "id": "product-card-2",
+      "title": "Compare three",
+      "description": "ProductCompareCard sets three speakers side by side with their specs and a tag"
+    },
+    {
+      "id": "product-card-3",
+      "title": "Out of stock",
+      "description": "The cart pill becomes Notify me and the restock date sits under the options"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "ProductData",
+      "description": "The tool output: id, name, brand, price, originalPrice, rating, reviewCount, stock, stockCount, delivery, variants, art, tone, specs and tag. ProductCompareCard takes up to three."
+    },
+    {
+      "name": "defaultSelection",
+      "type": "Record<string, string>",
+      "description": "On ProductCard: the option id picked at first for each variant group, keyed by group name."
+    },
+    {
+      "name": "onAddToCart",
+      "type": "(product, quantity, selection) => void",
+      "description": "Called when Add to cart is pressed. ProductCompareCard passes only the product."
+    },
+    {
+      "name": "onNotify",
+      "type": "(product: ProductData) => void",
+      "description": "On ProductCard: called when Notify me is turned on for an out of stock product."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Extra footer pills after the cart controls."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Overrides the source line, which defaults to the brand."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+      "default": "\"ready\"",
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+    }
+  ]
+}

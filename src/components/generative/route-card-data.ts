@@ -1,0 +1,80 @@
+import type { RouteData } from "@/components/generative/route-card"
+
+/** Sample get_directions output shared by the route card demos. */
+export const officeToFerry: RouteData = {
+  from: "1455 Market St",
+  to: "Ferry Building",
+  plans: {
+    drive: {
+      minutes: 14,
+      distance: "2.1 mi",
+      arrive: "9:42 AM",
+      via: "Folsom St",
+      note: "Light traffic",
+      noteTone: "ok",
+      segments: [{ points: [[40, 123], [209, 119], [205, 54], [262, 52]] }],
+      steps: [
+        { kind: "depart", text: "Head east on Market St", distance: "0.2 mi" },
+        { kind: "right", text: "Turn right onto 10th St", distance: "0.3 mi" },
+        { kind: "left", text: "Turn left onto Folsom St", detail: "Stay in the left two lanes", distance: "1.1 mi" },
+        { kind: "left", text: "Turn left onto Embarcadero", distance: "0.4 mi" },
+        { kind: "straight", text: "Continue past Mission St", distance: "0.1 mi" },
+        { kind: "arrive", text: "Arrive at Ferry Building", detail: "Parking garage on the right" },
+      ],
+    },
+    transit: {
+      minutes: 22,
+      distance: "2.3 mi",
+      arrive: "9:50 AM",
+      via: "N Judah and F Market",
+      note: "1 transfer",
+      noteTone: "muted",
+      segments: [
+        { points: [[40, 123], [86, 122]], style: "dashed", color: "var(--color-ink-64)" },
+        { points: [[86, 122], [82, 86], [140, 83]], color: "var(--chart-4)" },
+        { points: [[140, 83], [206, 81], [204, 55]], color: "var(--chart-2)" },
+        { points: [[204, 55], [262, 52]], style: "dashed", color: "var(--color-ink-64)" },
+      ],
+      steps: [
+        { kind: "walk", text: "Walk to Van Ness Station", detail: "3 min", distance: "0.1 mi" },
+        { kind: "board", text: "Board toward Embarcadero", detail: "Every 6 min, 4 stops", line: { name: "N", color: "var(--chart-4)" } },
+        { kind: "transfer", text: "Transfer at Montgomery", detail: "Same platform, 2 min" },
+        { kind: "board", text: "Board toward Fisherman's Wharf", detail: "Every 8 min, 2 stops", line: { name: "F", color: "var(--chart-2)" } },
+        { kind: "walk", text: "Walk to Ferry Building", detail: "2 min", distance: "0.1 mi" },
+        { kind: "arrive", text: "Arrive at Ferry Building" },
+      ],
+    },
+    walk: {
+      minutes: 41,
+      distance: "1.9 mi",
+      arrive: "10:09 AM",
+      via: "Market St",
+      note: "Mostly flat",
+      noteTone: "muted",
+      segments: [{ points: [[40, 123], [86, 122], [83, 87], [140, 84], [138, 56], [262, 52]], style: "dashed" }],
+      steps: [
+        { kind: "depart", text: "Head east on Market St", distance: "0.4 mi" },
+        { kind: "left", text: "Turn left onto 7th St", distance: "0.2 mi" },
+        { kind: "right", text: "Turn right onto Mission St", detail: "Wide sidewalk on the north side", distance: "0.6 mi" },
+        { kind: "left", text: "Turn left onto 2nd St", distance: "0.2 mi" },
+        { kind: "right", text: "Turn right onto Market St", distance: "0.5 mi" },
+        { kind: "arrive", text: "Arrive at Ferry Building", detail: "Entrance faces the plaza" },
+      ],
+    },
+    bike: {
+      minutes: 13,
+      distance: "2.0 mi",
+      arrive: "9:41 AM",
+      via: "Market St bike lane",
+      note: "Protected lane most of the way",
+      noteTone: "ok",
+      segments: [{ points: [[40, 123], [86, 122], [81, 86], [206, 81], [205, 54], [262, 52]], color: "var(--chart-5)" }],
+      steps: [
+        { kind: "depart", text: "Head east on Market St", detail: "Protected bike lane", distance: "1.2 mi" },
+        { kind: "left", text: "Turn left onto Steuart St", distance: "0.3 mi" },
+        { kind: "right", text: "Turn right onto Embarcadero", distance: "0.4 mi" },
+        { kind: "arrive", text: "Arrive at Ferry Building", detail: "Racks by the north entrance" },
+      ],
+    },
+  },
+}
