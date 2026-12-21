@@ -33,7 +33,13 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+      if (event.defaultPrevented || event.isComposing) return
+      const target = event.target
+      if (event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select, [role=textbox], [role=dialog]"))) return
+        event.preventDefault()
+        setOpen(true)
+      } else if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
         setOpen((value) => !value)
       }
@@ -89,31 +95,13 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
   )
 }
 
-export const useOpenSearch = () => useContext(OpenSearch)
-
-// The compact search control for the sidebar header: an icon and its shortcut.
-export function SearchKbdButton() {
-  const open = useContext(OpenSearch)
-  return (
-    <button
-      type="button"
-      onClick={open}
-      aria-label="Search the docs"
-      aria-keyshortcuts="Meta+K"
-      className="press focus-ring flex h-8 items-center gap-1.5 rounded-full bg-card pr-1.5 pl-2.5 text-ink-3 shadow-ring transition-colors duration-[160ms] hover:text-foreground"
-    >
-      <SearchIcon className="size-4" />
-      <Kbd>⌘K</Kbd>
-    </button>
-  )
-}
-
 export function SearchButton({ className }: { className?: string }) {
   const open = useContext(OpenSearch)
   return (
     <button
       type="button"
       onClick={open}
+      aria-keyshortcuts="Meta+K Control+K /"
       className={cn(
         "press focus-ring flex h-9 items-center gap-2 rounded-full bg-card px-3 text-ui text-muted-foreground transition-colors duration-[160ms] hover:text-foreground",
         className

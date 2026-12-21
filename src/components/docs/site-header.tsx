@@ -19,12 +19,11 @@ export const GITHUB = "https://github.com/Justmalhar/poteto-ui"
 
 type SiteHeaderProps = {
   groups: SidebarGroup[]
-  // docs: sits beside the sidebar, so the logo and search live there from lg. landing: carries both itself.
   variant: "docs" | "landing"
 }
 
 // The one top bar of the site. From lg it shows the mega menu; below it, a menu button opens the
-// sidebar's tree in a sheet. Clear at rest, it takes the glass recipe and a hairline once content
+// sidebar in a sheet. Clear at rest, it takes the glass recipe and a hairline once content
 // scrolls under it (DESIGN.md 5.2).
 export function SiteHeader({ groups, variant }: SiteHeaderProps) {
   const pathname = usePathname()
@@ -79,8 +78,8 @@ export function SiteHeader({ groups, variant }: SiteHeaderProps) {
           >
             Icons
           </Link>
-          {!docs && <SearchButton className="site-search mr-2 hidden w-44 bg-wash-faint shadow-ring xl:flex" />}
-          <div className={cn(docs ? "lg:hidden" : "xl:hidden")}>
+          <SearchButton className="site-search mr-2 hidden w-44 bg-wash-faint shadow-ring xl:flex" />
+          <div className="xl:hidden">
             <SearchIconButton />
           </div>
           <Button variant="ghost" size="icon" aria-label="Toggle theme" onClick={(event) => flip(event)}>

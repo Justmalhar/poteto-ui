@@ -44,13 +44,19 @@ export function categoryOrder(tier: Tier, items: Pick<CatalogMeta, "category">[]
 // ponytail: 12 is a feel number, raise it if short tiers start sprouting one item subheads.
 const GROUP_AT = 12
 
+// Put the entry point to a workflow first, then its supporting parts.
+const firstInCategory = new Set(["composer", "message", "thread", "tool-call", "chat-starter", "agent-workspace"])
+
 export function navGroups(): NavGroup[] {
   return TIER_ORDER.map((tier) => {
     const items = catalog.filter((item) => item.tier === tier)
     const grouped = Boolean(TIER_CATEGORIES[tier]) || items.length > GROUP_AT
     if (grouped) {
       const order = categoryOrder(tier, items)
-      items.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
+      items.sort((a, b) =>
+        order.indexOf(a.category) - order.indexOf(b.category) ||
+        Number(firstInCategory.has(b.name)) - Number(firstInCategory.has(a.name))
+      )
     }
     return { tier, ...TIER_LABELS[tier], href: tierHref(tier), grouped, items }
   }).filter((group) => group.items.length > 0)

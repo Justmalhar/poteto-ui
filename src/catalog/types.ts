@@ -50,6 +50,7 @@ export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
 
 // Tiers listed here are grouped under these headings, in this order, in the sidebar and the index.
 export const TIER_CATEGORIES: Partial<Record<Tier, readonly string[]>> = {
+  ai: ["Composer", "Messages", "Thread", "Renderers", "Reasoning", "Tool use", "Agents", "Knowledge", "Voice", "Structured output", "Observability"],
   dashboard: ["Shells", "Metrics", "Charts", "Tables and lists", "Activity", "Agent ops", "Pages"],
   template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Account and workspace", "Builders"],
   section: ["Hero", "Features", "Pricing", "Social proof", "FAQ", "CTA and footer", "Changelog"],
@@ -60,7 +61,7 @@ export const isScreen = (item: Pick<CatalogMeta, "tier" | "category" | "screen">
   item.screen ??
   (item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells")))
 
-export const TIER_ORDER: Tier[] = ["ai", "generative", "template", "dashboard", "base", "section", "foundation"]
+export const TIER_ORDER: Tier[] = ["ai", "generative", "base", "template", "dashboard", "section", "foundation"]
 
 // Registry type per item: base primitives are ui, full screens and page sections are blocks.
 export const registryType = (item: Pick<CatalogMeta, "tier" | "category" | "screen">) =>
