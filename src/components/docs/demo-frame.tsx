@@ -1,11 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { CodeIcon, ExternalLinkIcon, EyeIcon, RotateCcwIcon, SmartphoneIcon } from "lucide-react"
+import { ArrowUpRightIcon, CheckIcon, CodeIcon, CopyIcon, EyeIcon, RotateCcwIcon, SmartphoneIcon, WrapTextIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
-import { DocsCodeBlock } from "./code-block"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { useCopy } from "@/components/ai/message-actions"
 import { Demo } from "./demo"
 
 export type DemoFrameProps = {
@@ -16,45 +17,71 @@ export type DemoFrameProps = {
   tall?: boolean
 }
 
+function FrameAction({ label, className, ...props }: React.ComponentProps<typeof Button> & { label: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={<Button variant="ghost" size="icon-sm" {...props} />}
+        aria-label={label}
+        className={cn(
+          "text-ink-64 hover:bg-card hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring",
+          className
+        )}
+      />
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrameProps) {
   const [narrow, setNarrow] = useState(false)
   const [run, setRun] = useState(0)
   const [tab, setTab] = useState("preview")
+  const [wrap, setWrap] = useState(true)
+  const { copy, copied, failed } = useCopy()
+  const feedback = copied ? "Copied" : failed ? "Copy failed" : ""
+
   return (
-    <Tabs value={tab} onValueChange={(value) => setTab(String(value))} className="@container/frame w-full gap-0 overflow-hidden rounded-lg bg-card shadow-ring">
-      <div className="flex h-14 items-center justify-between gap-1 px-2.5">
-        <TabsList aria-label="Example view" variant="line">
-          <TabsTrigger value="preview"><EyeIcon /> Preview</TabsTrigger>
-          <TabsTrigger value="code"><CodeIcon /> Code</TabsTrigger>
+    <Tabs value={tab} onValueChange={(value) => setTab(String(value))} className="@container/frame w-full gap-0 overflow-hidden rounded-xl bg-card shadow-ring">
+      <div className="flex h-14 items-center justify-between gap-2 px-2.5">
+        <TabsList aria-label="Example view" className="shrink-0">
+          <TabsTrigger value="preview"><EyeIcon className="hidden @sm/frame:block" /> Preview</TabsTrigger>
+          <TabsTrigger value="code"><CodeIcon className="hidden @sm/frame:block" /> Code</TabsTrigger>
         </TabsList>
-        <div className="flex items-center gap-1">
-          {tab === "preview" && (
+        {tab === "code" && (
+          <span className="hidden truncate font-mono text-caption text-muted-foreground @lg/frame:block">
+            {id.split("/")[1]}.tsx
+          </span>
+        )}
+        <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-wash p-1">
+          {tab === "preview" ? (
             <>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="hidden aria-pressed:bg-wash @lg/frame:inline-flex"
-                aria-label="Phone width"
-                aria-pressed={narrow}
-                title="Phone width"
-                onClick={() => setNarrow(!narrow)}
-              >
-                <SmartphoneIcon />
-              </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Restart example" title="Restart example" onClick={() => setRun(run + 1)}>
-                <RotateCcwIcon />
-              </Button>
+              <FrameAction label="Phone width" className="hidden @lg/frame:inline-flex" aria-pressed={narrow} onClick={() => setNarrow(!narrow)}>
+                <SmartphoneIcon className="size-4" />
+              </FrameAction>
+              <FrameAction label="Restart example" onClick={() => setRun(run + 1)}>
+                <RotateCcwIcon className="size-4" />
+              </FrameAction>
+            </>
+          ) : (
+            <>
+              <FrameAction label="Wrap lines" aria-pressed={wrap} onClick={() => setWrap(!wrap)}>
+                <WrapTextIcon className="size-4" />
+              </FrameAction>
+              <FrameAction label={feedback || "Copy code"} onClick={() => copy(code)}>
+                {copied ? <CheckIcon className="size-4" /> : failed ? <XIcon className="size-4" /> : <CopyIcon className="size-4" />}
+              </FrameAction>
+              <span className="sr-only" role="status">{feedback}</span>
             </>
           )}
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Open preview in a new tab"
+          <span aria-hidden className="mx-1 h-4 w-px bg-rule" />
+          <FrameAction
+            label="Open preview in a new tab"
             nativeButton={false}
             render={<a href={`/preview/${id}`} target="_blank" rel="noreferrer" />}
           >
-            <ExternalLinkIcon />
-          </Button>
+            <ArrowUpRightIcon className="size-4" />
+          </FrameAction>
         </div>
       </div>
       <TabsContent
@@ -70,8 +97,15 @@ export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrame
           <Demo id={id} />
         </div>
       </TabsContent>
-      <TabsContent value="code" className="m-2 mt-0">
-        <DocsCodeBlock html={html} code={code} label={`${id.split("/")[1]}.tsx`} />
+      <TabsContent value="code" className="m-2 mt-0 overflow-hidden rounded-lg bg-muted">
+        <div
+          className={cn(
+            "docs-code overflow-auto p-4 font-mono text-ui leading-5",
+            tall ? "h-[560px]" : "h-[340px]",
+            wrap && "[&_pre]:whitespace-pre-wrap [&_pre]:[overflow-wrap:anywhere]"
+          )}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
       </TabsContent>
     </Tabs>
   )
