@@ -5,9 +5,7 @@ import { useRouter } from "next/navigation"
 import { BookOpenIcon, SearchIcon, ShapesIcon } from "lucide-react"
 import { CommandDialog, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Kbd } from "@/components/ui/kbd"
-import { RELEASE_BADGE } from "@/catalog/types"
 import { cn } from "@/lib/utils"
 import { GUIDES } from "./guides"
 import type { Release } from "@/catalog/types"
@@ -79,7 +77,6 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
                     onSelect={() => go(`/components/${item.name}`)}
                   >
                     <span className="shrink-0">{item.title}</span>
-                    {RELEASE_BADGE[item.release] === "New" && <Badge variant="outline">New</Badge>}
                     <span className="hidden min-w-0 truncate font-normal text-muted-foreground sm:block">{item.description}</span>
                   </CommandItem>
                 ))}

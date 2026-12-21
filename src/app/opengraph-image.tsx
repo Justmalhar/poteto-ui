@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og"
 import type { CSSProperties } from "react"
-import { catalog } from "@/catalog/generated"
 import { C, OG_FONTS, OG_SIZE, OgWordmark } from "./_brand/og"
 
 export const alt = "Poteto UI: components for AI chat interfaces"
@@ -59,7 +58,6 @@ function Silhouettes() {
 }
 
 export default function Image() {
-  const demos = catalog.reduce((sum, item) => sum + item.demos.length, 0)
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "space-between", padding: "0 80px", background: C.stage, fontFamily: "Plus Jakarta Sans" }}>
@@ -67,10 +65,6 @@ export default function Image() {
           <OgWordmark size={60} />
           <div style={{ display: "flex", fontSize: 34, lineHeight: 1.3, fontWeight: 500, letterSpacing: "-0.01em", color: C.ink }}>
             Components for AI chat interfaces, installed as source with the shadcn CLI.
-          </div>
-          <div style={{ display: "flex", gap: 24, fontSize: 22, fontWeight: 500, color: C.muted }}>
-            <span>{catalog.length} components</span>
-            <span>{demos} live demos</span>
           </div>
         </div>
         <Silhouettes />

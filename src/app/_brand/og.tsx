@@ -31,7 +31,7 @@ export const OG_FONTS = [
   { name: "Plus Jakarta Sans", data: semibold, weight: 600 as const, style: "normal" as const },
 ]
 
-export function OgMark({ size, color = C.ink }: { size: number; color?: string }) {
+export function OgMark({ size, color = "#2231dd" }: { size: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill={color}>
       <path fillRule="evenodd" d={POTETO_MARK_PATH} />

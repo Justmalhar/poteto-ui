@@ -15,6 +15,15 @@ The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding age
 
 ## Install a component
 
+Initialize shadcn with the Base UI preset using one of these commands.
+
+```bash
+bunx --bun shadcn@latest init -b base -p nova
+pnpm dlx shadcn@latest init -b base -p nova
+npx shadcn@latest init -b base -p nova
+yarn dlx shadcn@latest init -b base -p nova
+```
+
 Add the registry to your `components.json`:
 
 ```json
@@ -25,13 +34,16 @@ Add the registry to your `components.json`:
 }
 ```
 
-Then:
+Then install an item with your package manager:
 
 ```bash
 bunx --bun shadcn@latest add @poteto/composer
+pnpm dlx shadcn@latest add @poteto/composer
+npx shadcn@latest add @poteto/composer
+yarn dlx shadcn@latest add @poteto/composer
 ```
 
-Every item depends on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. The CLI never overwrites theme keys your app already defines, so load the three faces yourself and expose them as these variables:
+Every item depends on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. If the CLI prompts to replace your existing helper, merge [the Poteto configuration](src/lib/utils.ts) into your helper file and keep other exports. Your existing theme values may take precedence. Load the fonts and expose their variables.
 
 ```tsx
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
@@ -41,7 +53,9 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], 
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 ```
 
-Then point `--font-sans` and `--font-mono` in your `@theme inline` block at `var(--font-inter)` and `var(--font-geist-mono)`.
+Then point `--font-sans`, `--font-display` and `--font-mono` in your `@theme inline` block at `var(--font-inter)`, `var(--font-jakarta)` and `var(--font-geist-mono)`.
+
+For a manual install, copy `src/lib/utils.ts` for the configured `cn` helper and merge the Poteto foundation item into `globals.css` before copying a component. The foundation supplies the wash ladder, type scale, radii and motion utilities that component source expects.
 
 ## Develop
 

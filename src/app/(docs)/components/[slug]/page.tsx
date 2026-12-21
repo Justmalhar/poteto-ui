@@ -11,6 +11,7 @@ import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
+import { getInstallCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
 import { DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode } from "@/components/docs/docs-page"
 import { catalogNeighbours, findItem, slimItem, slug as slugify, tierHref } from "@/components/docs/nav"
 import { ShowcaseCard } from "@/components/docs/showcase-card"
@@ -25,13 +26,6 @@ export async function generateMetadata(props: PageProps<"/components/[slug]">): 
   const item = findItem(slug)
   return item ? { title: item.title, description: item.description, alternates: { canonical: `/components/${item.name}` } } : {}
 }
-
-const MANAGERS = [
-  ["bun", "bunx --bun shadcn@latest add"],
-  ["pnpm", "pnpm dlx shadcn@latest add"],
-  ["npm", "npx shadcn@latest add"],
-  ["yarn", "yarn dlx shadcn@latest add"],
-] as const
 
 export default function ComponentPage(props: PageProps<"/components/[slug]">) {
   return (
@@ -53,8 +47,8 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
     })
   )
   const commands = await Promise.all(
-    MANAGERS.map(async ([manager, prefix]) => {
-      const code = `${prefix} @poteto/${item.name}`
+    INSTALL_MANAGERS.map(async ({ id: manager }) => {
+      const code = getInstallCommand(item.name, manager)
       return { manager, code, html: await highlight(code, "bash") }
     })
   )
@@ -119,6 +113,11 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
           <details className="group">
             <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
             <div className="mt-3 flex flex-col gap-3">
+              <p className="text-ui text-muted-foreground">
+                Manual installs need the Poteto foundation first: add <InlineCode>@poteto/poteto</InlineCode> for the tokens and{" "}
+                <InlineCode>@poteto/utils</InlineCode> for the configured <InlineCode>cn</InlineCode> helper, then merge their{" "}
+                <InlineCode>globals.css</InlineCode> changes before copying this item.
+              </p>
               {requires.length ? (
                 <p className="text-ui text-muted-foreground">
                   Add the Poteto items it builds on first:{" "}

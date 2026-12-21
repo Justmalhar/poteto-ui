@@ -9,6 +9,8 @@ const COLUMNS = [
     links: [
       { href: "/components", label: "All components" },
       { href: tierHref("ai"), label: "AI Elements" },
+      { href: tierHref("generative"), label: "Generative UI" },
+      { href: tierHref("base"), label: "Base" },
       { href: tierHref("dashboard"), label: "Dashboards" },
       { href: tierHref("template"), label: "Templates" },
       { href: tierHref("section"), label: "Sections" },
@@ -19,6 +21,7 @@ const COLUMNS = [
     links: [
       { href: "/docs/introduction", label: "Introduction" },
       { href: "/docs/installation", label: "Installation" },
+      { href: "/docs/streaming", label: "Streaming chat" },
       { href: "/docs/theming", label: "Theming" },
     ],
   },

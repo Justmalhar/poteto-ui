@@ -1,47 +1,37 @@
 import Link from "next/link"
-import { ChevronRightIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { COLUMN, ChevronLink } from "./chapter"
-import { HeroChat } from "./hero-chat"
-import { InstallCommand } from "./install-command"
+import { ArrowRightIcon } from "lucide-react"
+import { CopyCommand } from "@/components/sections/cta-section-command"
 
-export function Hero({ added }: { added: number }) {
+export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate">
-      {/* The faint dot field, only behind the headline; it fades out before the product. */}
-      <div aria-hidden className="landing-dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] md:h-[780px]" />
-      <div className={`${COLUMN} flex flex-col items-center pt-16 text-center md:pt-28`}>
-        <div className="landing-rise flex w-full flex-col items-center">
-          <Link
-            href="/components"
-            className="focus-ring press group flex h-8 items-center gap-1 rounded-full bg-card pr-2.5 pl-3.5 text-ui font-medium shadow-ring transition-colors duration-[160ms] hover:bg-wash"
-          >
-            <span className="text-ink-64 transition-colors duration-[160ms] group-hover:text-foreground">
-              v0.2 adds {added} <span className="hidden sm:inline">agent and dashboard </span>components
-            </span>
-            <ChevronRightIcon aria-hidden className="size-3.5 text-ink-3" />
-          </Link>
-          {/* The one place the page speaks at full volume: past text-display (52) to 88 on wide screens. */}
-          <h1
-            id="hero-title"
-            className="mt-8 max-w-4xl font-display text-[44px]/[48px] font-semibold tracking-[-0.035em] text-balance sm:text-[64px]/[66px] lg:text-[88px]/[88px]"
-          >
-            Every part of an AI chat app.
-          </h1>
-          <p className="mt-6 max-w-xl text-title font-normal text-pretty text-muted-foreground md:text-heading md:font-normal">
-            Threads, reasoning, tool calls, answer cards and dashboards, installed as source with the shadcn CLI.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
-            <Button size="lg" nativeButton={false} render={<Link href="/docs/installation" />}>
-              Get started
-            </Button>
-            <ChevronLink href="/components">Browse components</ChevronLink>
-          </div>
-          <InstallCommand className="mt-6" />
+    <section aria-labelledby="hero-title" className="coast relative isolate flex flex-col items-center overflow-clip px-5 text-center text-white">
+      <div aria-hidden className="coast-scene">
+        <div className="coast-gulls">
+          {[0, 1, 2].map((i) => (
+            <svg key={i} width="22" height="10" viewBox="0 0 22 10" fill="none">
+              <path d="M1 2h5v2h3v2h4V4h3V2h5" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          ))}
+        </div>
+        <div className="coast-sea">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 23) % 100}%`, animationDelay: `-${i * 0.43}s` }} />
+          ))}
         </div>
       </div>
-      <div className={`${COLUMN} mt-16 md:mt-20`}>
-        <HeroChat />
+      <div className="landing-rise flex w-full max-w-5xl flex-col items-center">
+        <h1 id="hero-title" className="font-display text-[clamp(2.1rem,6vw,5.75rem)]/[1.04] font-semibold tracking-[-0.048em]">
+          The building blocks<br />of AI chat.
+        </h1>
+        <p className="mt-5 max-w-[31rem] text-title font-normal text-balance sm:text-[18px]/7">
+          Open-source React components for chat, voice and agents. <Link href="/docs/installation" className="focus-ring rounded-xs underline decoration-white/50 underline-offset-4 hover:decoration-white">Install with shadcn</Link> and own the source.
+        </p>
+        <div className="mt-7 flex w-full flex-col items-center justify-center gap-3 lg:flex-row">
+          <Link href="/components" className="press focus-ring inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-white px-6 text-label font-medium text-black hover:bg-white/90">
+            Browse components <ArrowRightIcon className="size-4" />
+          </Link>
+          <CopyCommand command={{ slug: "chat-starter" }} className="coast-command" />
+        </div>
       </div>
     </section>
   )

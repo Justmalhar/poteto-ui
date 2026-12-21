@@ -1,44 +1,108 @@
-/* The theme switch grows the new theme as a circle (use-theme-flip.ts); the default cross-fade would fight it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* The faint dot field behind the hero: 1px dots in the rule tone of the wash ladder on a 22px pitch,
-   masked to an ellipse so it fades out at every edge. The rule mix is taken against the background,
-   since the field sits on the page and not on a card. */
-.landing-dots {
-  background-image: radial-gradient(
-    circle at center,
-    color-mix(in srgb, var(--foreground) 16%, var(--background)) 1px,
-    transparent 1.5px
-  );
-  background-size: 22px 22px;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 58% 62% at 50% 34%, black 20%, transparent 100%);
+[data-landing]:not([data-scrolled]) {
+  background: transparent;
+  color: white;
+  --foreground: white;
+  --pt-ink-3: rgb(255 255 255 / 80%);
+  --pt-signal: white;
+  --muted-foreground: white;
+  --wash: rgb(255 255 255 / 14%);
+  --wash-on: rgb(255 255 255 / 20%);
 }
-
-/* The hero copy rises in with CSS so it paints before hydration (no blank first frame). */
+[data-landing]:not([data-scrolled]) :is(a, button, button svg, kbd) {
+  color: white;
+}
+[data-landing]:not([data-scrolled]) :is(button:hover, button[data-popup-open], kbd, .site-search) {
+  background: rgb(255 255 255 / 14%);
+}
+.coast {
+  --sky: #005bdd;
+  --ring: white;
+  margin-top: -56px;
+  min-height: max(660px, 46vw);
+  padding-top: max(116px, 8.8vw);
+  padding-bottom: max(218px, 16vw);
+  background: var(--sky);
+}
+.coast-scene {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: max(510px, 41.66vw);
+  background: url(/brand/coast.webp) center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.coast-command {
+  background: rgb(0 26 100 / 48%);
+  color: white;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+  backdrop-filter: blur(8px);
+}
+.coast-command button, .coast-command button svg {
+  color: white;
+}
+.coast-command button:hover, .coast-command [data-slot="select-trigger"] {
+  background: rgb(255 255 255 / 14%);
+}
+.coast-gulls {
+  position: absolute;
+  top: 46%;
+  left: 17%;
+  filter: drop-shadow(0 1px 0 rgb(0 66 135 / 25%));
+}
+.coast-gulls svg:nth-child(2) { margin: 3px 0 0 40px; width: 16px; }
+.coast-gulls svg:last-child { margin: 6px 0 0 13px; width: 12px; }
+.coast-sea {
+  position: absolute;
+  inset: 81% 31% 13% 36%;
+}
+.coast-sea i {
+  position: absolute;
+  width: 9px;
+  height: 2px;
+  background: white;
+  opacity: 0;
+}
+@keyframes glint {
+  0%, 34%, 100% { opacity: 0; scale: 0.1 1; }
+  16% { opacity: 1; scale: 1.4 1; }
+}
+@keyframes glide {
+  from { translate: -3vw 8px; }
+  to { translate: 3vw -16px; }
+}
+@keyframes wings {
+  50% { scale: 1 -0.65; }
+}
 @keyframes landing-rise {
-  from {
-    opacity: 0;
-    translate: 0 16px;
-  }
+  from { opacity: 0; translate: 0 12px; }
 }
-
-.landing-rise {
-  animation: landing-rise 820ms var(--pt-ease-out) both;
+@media (prefers-reduced-motion: no-preference) {
+  .landing-rise { animation: landing-rise 420ms var(--pt-ease-out) both; }
+  .coast-gulls { animation: glide 14s ease-in-out infinite alternate; }
+  .coast-gulls svg { animation: wings 1.6s steps(4) infinite; }
+  .coast-gulls svg:nth-child(2) { animation-delay: -0.4s; }
+  .coast-gulls svg:last-child { animation-delay: -0.8s; }
+  .coast-sea i { animation: glint 3.4s steps(5) infinite; }
 }
-
-@keyframes landing-fade {
-  from {
-    opacity: 0;
-  }
+@media (width < 1024px) {
+  .coast { min-height: 650px; padding-top: 120px; padding-bottom: 210px; }
+  .coast-scene { height: 460px; background-position: 75% bottom; }
+  .coast-gulls { left: 8%; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-rise {
-    animation: landing-fade 160ms ease both;
-  }
+@media (width < 640px) {
+  .coast { min-height: 620px; padding-top: 110px; padding-bottom: 188px; }
+  .coast-scene { height: 355px; background-position: 84% bottom; }
+  .coast-gulls { top: 61%; left: 14%; }
+  .coast-sea { left: 0; right: 60%; }
 }
+.dark .coast { --sky: #01072d; }
+.dark .coast-scene { background-image: url(/brand/coast-night.webp); }
+.dark .coast-gulls { display: none; }
+.dark .coast-command { background: rgb(8 12 62 / 68%); }

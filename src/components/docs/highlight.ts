@@ -1,3 +1,5 @@
+import { getShadcnCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
+import type { InstallCommand } from "./install-tabs"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { codeToHtml } from "shiki"
@@ -31,4 +33,13 @@ export function usageSnippet(sources: { path: string; code: string }[]) {
     })
     .filter(Boolean)
     .join("\n")
+}
+
+export async function commandsFor(args: string): Promise<InstallCommand[]> {
+  return Promise.all(
+    INSTALL_MANAGERS.map(async ({ id }) => {
+      const code = getShadcnCommand(args, id)
+      return { manager: id, code, html: await highlight(code, "bash") }
+    })
+  )
 }

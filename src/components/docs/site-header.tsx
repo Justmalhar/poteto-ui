@@ -39,13 +39,14 @@ export function SiteHeader({ groups, variant }: SiteHeaderProps) {
 
   return (
     <header
+      data-landing={!docs || undefined}
       data-scrolled={scrolled || undefined}
       className={cn(
         "sticky top-0 z-40 transition-[background-color,box-shadow] duration-[220ms] ease-out-soft motion-reduce:transition-none",
         scrolled ? "glass shadow-[0_1px_0_var(--border)]" : "bg-background"
       )}
     >
-      <div className={cn("mx-auto flex h-14 w-full items-center gap-1 px-3", docs ? "md:px-6" : "max-w-[1264px] md:px-6")}>
+      <div className={cn("mx-auto flex h-14 w-full items-center gap-1 px-3", docs ? "md:px-6" : "max-w-[1392px] md:px-10")}>
         <Sheet open={menu} onOpenChange={setMenu}>
           <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" />}>
             <MenuIcon />
@@ -61,11 +62,11 @@ export function SiteHeader({ groups, variant }: SiteHeaderProps) {
         <div className={cn(docs && "lg:hidden")}>
           <Logo />
         </div>
-        <div className={cn("hidden lg:flex", !docs && "ml-3")}>
+        <div className={cn("hidden lg:flex", !docs && "ml-auto")}>
           <MegaMenu groups={groups} />
         </div>
         <div className="ml-auto flex items-center gap-1">
-          {!docs && <SearchButton className="hidden w-52 shadow-ring xl:flex" />}
+          {!docs && <SearchButton className="site-search mr-2 hidden w-44 bg-wash-faint shadow-ring xl:flex" />}
           <div className={cn(docs ? "lg:hidden" : "xl:hidden")}>
             <SearchIconButton />
           </div>
@@ -74,7 +75,7 @@ export function SiteHeader({ groups, variant }: SiteHeaderProps) {
             <MoonIcon className="dark:hidden" />
           </Button>
           <Button variant="ghost" size="icon" aria-label="Poteto UI on GitHub" nativeButton={false} render={<a href={GITHUB} />}>
-            <GitHubMark className="size-4" />
+            <GitHubMark className="size-[18px]" />
           </Button>
         </div>
       </div>

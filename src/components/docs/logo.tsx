@@ -1,10 +1,8 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
-// A lowercase p drawn as a potato-shaped chat bubble: the stem is the tail, the counter an eye.
-// Shared with the icon routes and the Open Graph images, so keep it a plain 32 unit path.
 export const POTETO_MARK_PATH =
-  "M17.6 3.1C24.8 2.6 29.8 7.3 29.3 13.7C28.9 19.6 24.3 23.4 18 23.4C15.8 23.4 13.9 22.9 12.4 22V27C12.4 28.5 11.2 29.6 9.7 29.6C8.2 29.6 7 28.5 7 27V14.3C7 8.3 11.2 3.6 17.6 3.1ZM15.1 13.4a3.5 3.6 -20 1 0 7 0a3.5 3.6 -20 1 0 -7 0Z"
+  "M3 17C2.6 10.8 9.4 3.2 18.1 2.1C25.3 1.2 30.6 5.8 30.7 13C30.9 21.3 24.6 27.1 15.9 27.1C14.4 27.1 13.1 26.9 11.9 26.6L5.1 30.1C3.7 30.8 2.5 29.9 2.9 28.4L4.5 22.4C3.6 20.7 3.1 19 3 17Z M10 15.9L11.4 11.3A2.05 2.05 0 0 1 15.4 12.4L14 17A2.05 2.05 0 0 1 10 15.9Z M18.5 14.3L19.9 9.7A2.05 2.05 0 0 1 23.9 10.8L22.5 15.4A2.05 2.05 0 0 1 18.5 14.3Z"
 
 export function PotetoMark({ className }: { className?: string }) {
   return (
@@ -16,8 +14,8 @@ export function PotetoMark({ className }: { className?: string }) {
 
 export function Logo({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link href="/" onClick={onNavigate} className="focus-ring flex h-9 w-fit items-center gap-1.5 rounded-full px-2 font-display text-title font-semibold">
-      <PotetoMark />
+    <Link href="/" onClick={onNavigate} className="focus-ring flex h-10 w-fit items-center gap-2 rounded-full px-2 font-display text-heading font-semibold tracking-[-0.045em]">
+      <PotetoMark className="size-8 text-signal" />
       Poteto UI
     </Link>
   )

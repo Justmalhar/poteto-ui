@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { Code, DocsArticle, DocsHeader, DocsSection, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
+import { InstallTabs } from "@/components/docs/install-tabs"
+import { commandsFor, readSource } from "@/components/docs/highlight"
 
 export const metadata: Metadata = {
   title: "Installation",
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 const THEME = `@theme inline {
   --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
 }`
 
@@ -42,7 +45,11 @@ export default function Page() {
   )
 }`
 
-export default function InstallationPage() {
+export default async function InstallationPage() {
+  const helper = await readSource("src/lib/utils.ts")
+  const initCommands = await commandsFor("init -b base -p nova")
+  const addCommands = await commandsFor("add @poteto/chat-starter")
+
   return (
     <DocsArticle
       toc={[
@@ -64,7 +71,7 @@ export default function InstallationPage() {
           Poteto builds on the Base UI version of shadcn. In a new or existing Next.js app, run init with the base preset. It writes{" "}
           <InlineCode>components.json</InlineCode> and the <InlineCode>cn</InlineCode> helper.
         </P>
-        <Code code="bunx --bun shadcn@latest init -b base -p nova" lang="bash" label="Terminal" />
+        <InstallTabs commands={initCommands} />
       </DocsSection>
 
       <DocsSection id="registry" title="Add the registry">
@@ -82,7 +89,7 @@ export default function InstallationPage() {
         </P>
         <Code code={FONTS} label="app/layout.tsx" />
         <P>
-          The CLI never overwrites theme keys your app already defines, so point <InlineCode>--font-sans</InlineCode> and{" "}
+          Your app may retain existing theme values. Point <InlineCode>--font-sans</InlineCode> and{" "}
           <InlineCode>--font-mono</InlineCode> at the new variables yourself. Display type picks up{" "}
           <InlineCode>--font-jakarta</InlineCode> on its own.
         </P>
@@ -94,7 +101,12 @@ export default function InstallationPage() {
           Install any item by name. The chat starter is a good first one: it brings the thread, composer, model picker and everything
           they depend on.
         </P>
-        <Code code="bunx --bun shadcn@latest add @poteto/chat-starter" lang="bash" label="Terminal" />
+        <InstallTabs commands={addCommands} />
+        <P>
+          If shadcn asks to replace <InlineCode>lib/utils.ts</InlineCode>, keep any helpers your app uses. Merge the
+          following <InlineCode>cn</InlineCode> configuration so text sizes and colors can coexist.
+        </P>
+        <Code code={helper} lang="ts" label="lib/utils.ts" />
         <P>
           Every item depends on <InlineCode>@poteto/utils</InlineCode>, which depends on <InlineCode>@poteto/poteto</InlineCode>, the
           theme. The first install merges the Poteto tokens, utilities and keyframes into your <InlineCode>globals.css</InlineCode>, so
@@ -108,7 +120,7 @@ export default function InstallationPage() {
         </P>
         <Code code={USAGE} label="app/page.tsx" />
         <P>
-          From here, browse <TextLink href="/components">all components</TextLink> or read <TextLink href="/docs/theming">Theming</TextLink>{" "}
+          Chat Starter uses local examples. Connect a thread to an HTTP endpoint in <TextLink href="/docs/streaming">Streaming chat</TextLink> or read <TextLink href="/docs/theming">Theming</TextLink>{" "}
           to tune the tokens.
         </P>
       </DocsSection>

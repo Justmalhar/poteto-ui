@@ -24,12 +24,7 @@ export function DemoThumbnail({ id }: { id: string }) {
     const element = well.current
     if (!element) return
     const observer = new IntersectionObserver(
-      ([record]) => {
-        if (record.isIntersecting) {
-          setMounted(true)
-          observer.disconnect()
-        }
-      },
+      ([record]) => setMounted(record.isIntersecting),
       { rootMargin: "200px 0px" }
     )
     observer.observe(element)

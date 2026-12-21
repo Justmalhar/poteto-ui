@@ -11,7 +11,7 @@ import { ScreenThumbnail } from "./screen-thumbnail"
 export function ShowcaseCard({ item, eyebrow }: { item: NavItem; eyebrow?: string }) {
   const badge = RELEASE_BADGE[item.release]
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl bg-card shadow-ring">
+    <article className="group relative flex flex-col overflow-hidden min-w-0 rounded-lg bg-card shadow-ring">
       <div
         className={cn(
           "transition-colors duration-[220ms] ease-out-soft motion-reduce:transition-none",
@@ -29,16 +29,16 @@ export function ShowcaseCard({ item, eyebrow }: { item: NavItem; eyebrow?: strin
             <DemoThumbnail id={item.demo} />
           ))}
       </div>
-      <div className={cn("flex flex-col gap-1 p-5", (item.tier === "base" || item.wide) && "shadow-[0_-1px_0_var(--border)]")}>
+      <div className={cn("flex flex-col gap-1 p-4", (item.tier === "base" || item.wide) && "shadow-[0_-1px_0_var(--border)]")}>
         {eyebrow && <p className="text-caption text-muted-foreground">{eyebrow}</p>}
         <h3 className="flex items-center gap-2 text-title font-medium">
           <Link
             href={`/components/${item.name}`}
-            className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:shadow-focus"
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:shadow-focus"
           >
             {item.title}
           </Link>
-          {badge && <Badge variant={badge === "New" ? "default" : "wash"}>{badge}</Badge>}
+          {badge === "Soon" && <Badge variant="wash">{badge}</Badge>}
         </h3>
         <p className="line-clamp-2 text-ui font-normal text-muted-foreground">{item.description}</p>
       </div>

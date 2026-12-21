@@ -44,14 +44,14 @@ const CLOSED_BY_DEFAULT = new Set(["new"])
 
 type Row = { href: string; title: string; release?: Release; icon?: ReactNode; hash?: boolean }
 type Block = { id: string; heading?: string; rows: Row[] }
-type Section = { id: string; title: string; count?: number; blocks: Block[] }
+type Section = { id: string; title: string; blocks: Block[] }
 
 const itemRow = (item: SidebarGroup["items"][number]): Row => ({ href: `/components/${item.name}`, title: item.title, release: item.release })
 
 function buildSections(groups: SidebarGroup[]): Section[] {
   const fresh = groups.flatMap((group) => group.items.filter((item) => item.release === "v0.2"))
   return [
-    ...(fresh.length ? [{ id: "new", title: "New in v0.2", count: fresh.length, blocks: [{ id: "new", rows: fresh.map(itemRow) }] }] : []),
+    ...(fresh.length ? [{ id: "new", title: "Recently added", blocks: [{ id: "new", rows: fresh.map(itemRow) }] }] : []),
     {
       id: "start",
       title: "Getting started",
@@ -60,7 +60,6 @@ function buildSections(groups: SidebarGroup[]): Section[] {
     ...groups.map((group) => ({
       id: group.tier,
       title: group.title,
-      count: group.items.length,
       blocks: [
         { id: `${group.tier}:overview`, rows: [{ href: group.href, title: "Overview", icon: <LayoutGridIcon />, hash: group.href.includes("#") }] },
         ...(group.grouped
@@ -106,7 +105,6 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
   const filterId = useId()
   const openSearch = useOpenSearch()
   const sections = useMemo(() => buildSections(groups), [groups])
-  const total = groups.reduce((sum, group) => sum + group.items.length, 0)
   const q = normalise(query)
   const isOpen = (id: string) => state[id] ?? !CLOSED_BY_DEFAULT.has(id)
 
@@ -190,7 +188,7 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onFilterKey}
-            placeholder={`Filter ${total} pages`}
+            placeholder="Filter pages"
             autoComplete="off"
             spellCheck={false}
             aria-controls={`${filterId}-list`}
@@ -230,7 +228,6 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
         <nav aria-label="Documentation" onKeyDown={walk} className="flex flex-col gap-3">
           {shown.map((section) => {
             const open = q ? true : isOpen(section.id)
-            const count = q ? section.blocks.reduce((sum, block) => sum + block.rows.length, 0) : section.count
             return (
               <div key={section.id} className="flex flex-col">
                 <button
@@ -246,7 +243,6 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
                     className={cn("size-3.5 shrink-0 text-ink-3 transition-transform duration-[220ms] ease-out-soft motion-reduce:transition-none", open && "rotate-90", q && "opacity-0")}
                   />
                   <span className="truncate">{section.title}</span>
-                  {count !== undefined && <span className="ml-auto text-caption text-muted-foreground tabular-nums">{count}</span>}
                 </button>
                 {open && (
                   <div className="ml-[15px] flex flex-col border-l border-rule pl-1.5">
@@ -274,7 +270,6 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
                               <span className="truncate">
                                 <Highlight text={block.heading} query={q} />
                               </span>
-                              <span className="ml-auto tabular-nums">{block.rows.length}</span>
                             </button>
                           )}
                           {blockOpen && (
@@ -294,14 +289,14 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
                                       aria-current={active ? "page" : undefined}
                                       className={cn(
                                         "focus-ring flex h-8 items-center gap-2 rounded-sm px-2.5 text-ui font-normal text-ink-64 transition-colors duration-[160ms] hover:bg-card/60 hover:text-foreground [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-ink-3",
-                                        active && "bg-card font-medium text-foreground hover:bg-card"
+                                        active && "bg-card font-medium text-signal shadow-ring hover:bg-card"
                                       )}
                                     >
                                       {row.icon}
                                       <span className="truncate">
                                         <Highlight text={row.title} query={q} />
                                       </span>
-                                      {badge && <span className="ml-auto shrink-0 text-meta text-muted-foreground">{badge}</span>}
+                                      {badge === "Soon" && <span className="ml-auto shrink-0 text-meta text-muted-foreground">{badge}</span>}
                                     </Link>
                                   </li>
                                 )
@@ -337,8 +332,8 @@ export function SidebarNav({ groups, onNavigate, className }: { groups: SidebarG
 
 export function DocsSidebar({ groups }: { groups: SidebarGroup[] }) {
   return (
-    <aside className="sticky top-0 hidden h-svh w-[288px] shrink-0 p-3 lg:block">
-      <div className="flex h-full flex-col overflow-hidden rounded-xl bg-stage">
+    <aside className="sticky top-0 hidden h-svh w-[272px] shrink-0 p-2 lg:block">
+      <div className="flex h-full flex-col overflow-hidden rounded-lg bg-wash-faint">
         <div className="flex items-center justify-between gap-2 p-3 pb-2">
           <Logo />
           <SearchKbdButton />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
-import { DocsArticle, DocsHeader, DocsSection, P, PageNav, TextLink } from "@/components/docs/docs-page"
+import { DocsArticle, DocsHeader, DocsSection, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
 import { navGroups } from "@/components/docs/nav"
 
 export const metadata: Metadata = {
@@ -45,6 +45,10 @@ export default function IntroductionPage() {
           Underneath sits an owned base layer equivalent to shadcn, built on Base UI and restyled to one design language. Everything
           above it, from a streaming reply to a full chat screen, is composed only from that base.
         </P>
+        <P>
+          Start with the Base UI preset, add the Poteto registry, then choose Bun, pnpm, npm or Yarn for each install. The command
+          copies source into your project, so the package manager is only part of the setup and never a runtime dependency.
+        </P>
       </DocsSection>
 
       <DocsSection id="tiers" title="The tiers">
@@ -58,7 +62,6 @@ export default function IntroductionPage() {
             >
               <span className="flex items-baseline justify-between gap-3">
                 <span className="text-title font-medium">{group.title}</span>
-                <span className="text-ui text-muted-foreground tabular-nums">{group.items.length}</span>
               </span>
               <span className="text-ui font-normal text-muted-foreground">{group.blurb}</span>
             </Link>
@@ -80,8 +83,8 @@ export default function IntroductionPage() {
 
       <DocsSection id="next" title="Next steps">
         <P>
-          Set up a project in <TextLink href="/docs/installation">Installation</TextLink>, learn the token model in{" "}
-          <TextLink href="/docs/theming">Theming</TextLink>, or go straight to the components.
+          Set up a project in <TextLink href="/docs/installation">Installation</TextLink>, make the token foundation and{" "}
+          <InlineCode>cn</InlineCode> helper yours in <TextLink href="/docs/theming">Theming</TextLink>, or go straight to the components.
         </P>
         <Link href="/components" className="focus-ring flex w-fit items-center gap-1.5 rounded-full text-ui font-medium text-foreground">
           Browse all components

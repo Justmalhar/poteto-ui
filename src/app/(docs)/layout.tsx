@@ -9,7 +9,7 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
   return (
     <SearchProvider groups={groups}>
       <div className="flex min-h-svh bg-background">
-        <Suspense fallback={<div className="hidden w-[288px] shrink-0 lg:block" />}>
+        <Suspense fallback={<div className="hidden w-[272px] shrink-0 lg:block" />}>
           <DocsSidebar groups={groups} />
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col">

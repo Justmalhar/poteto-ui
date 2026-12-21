@@ -85,8 +85,13 @@ export default function ThemingPage() {
         <P>
           Poteto uses the standard shadcn variable names, <InlineCode>--background</InlineCode>, <InlineCode>--card</InlineCode>,{" "}
           <InlineCode>--primary</InlineCode> and the rest, so it themes with your app. Its own additions carry a{" "}
-          <InlineCode>--pt-</InlineCode> prefix so they never collide, such as <InlineCode>--pt-stage</InlineCode>, the warm grey a white
+          <InlineCode>--pt-</InlineCode> prefix. One example is <InlineCode>--pt-stage</InlineCode>, the warm grey a white
           slab sits on. See <TextLink href="/components/color">Color</TextLink> for the full palette.
+        </P>
+        <P>
+          The <InlineCode>@poteto/poteto</InlineCode> foundation supplies these tokens and utilities. The companion{" "}
+          <InlineCode>@poteto/utils</InlineCode> item supplies the configured <InlineCode>cn</InlineCode> helper. The CLI adds both
+          through registry dependencies. For manual setup, merge the foundation CSS and helper before adding component files.
         </P>
       </DocsSection>
 

@@ -34,7 +34,7 @@ export function DocsHeader({ eyebrow, title, lead, actions }: { eyebrow: string 
         </nav>
       )}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.016em]">{title}</h1>
+        <h1 className="font-display text-[38px]/[44px] font-semibold tracking-[-0.04em]">{title}</h1>
         {actions && <div className="flex items-center gap-2">{actions}</div>}
       </div>
       <p className="max-w-2xl text-prose text-muted-foreground">{lead}</p>
