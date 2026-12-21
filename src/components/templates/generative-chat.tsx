@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SquarePenIcon } from "lucide-react"
+import { SquarePenIcon, PanelsTopLeftIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ai/composer"
@@ -56,17 +56,24 @@ function GenerativeChat({
   return (
     <div data-slot="generative-chat" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
       <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
-        <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>
+        <span className="truncate text-label font-medium text-foreground">Interactive answers</span>
         {!empty && (
-          <Button variant="ghost" size="sm" onClick={chat.reset} className="text-ink-64 hover:text-foreground">
+          <Button size="sm" onClick={chat.reset}>
             <SquarePenIcon aria-hidden data-icon="inline-start" />
             New chat
           </Button>
         )}
       </header>
       {empty ? (
-        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-          <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={send} composer={composer} />
+        <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
+          <EmptyState
+            artwork={<PanelsTopLeftIcon className="size-10 text-chart-4" strokeWidth={1.65} />}
+            greeting={greeting}
+            description={description}
+            suggestions={suggestions}
+            onSubmit={send}
+            composer={composer}
+          />
         </div>
       ) : (
         <Thread

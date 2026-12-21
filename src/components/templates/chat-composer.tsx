@@ -69,12 +69,18 @@ function useComposerFiles(onReject: (title: string, description: string) => void
     return sent
   }
 
-  return { items, add, remove, take }
+  const clear = () => {
+    for (const item of items) if (item.src) URL.revokeObjectURL(item.src)
+    setItems([])
+  }
+
+  return { items, add, remove, take, clear }
 }
 
 type ComposerFiles = ReturnType<typeof useComposerFiles>
 
 type ChatComposerProps = {
+  stacked?: boolean
   model: string
   onModelChange: (id: string) => void
   usedK: number
@@ -96,6 +102,7 @@ type ChatComposerProps = {
 }
 
 function ChatComposer({
+  stacked,
   model,
   onModelChange,
   usedK,
@@ -116,6 +123,7 @@ function ChatComposer({
     <div className="relative flex w-full flex-col gap-1.5">
       {toastSlot && <div ref={toastSlot} className="absolute inset-x-0 bottom-full" />}
       <Composer
+        stacked={stacked}
         status={busy ? "streaming" : "idle"}
         onSubmit={(value) => onSubmit(value, files.take())}
         onStop={onStop}

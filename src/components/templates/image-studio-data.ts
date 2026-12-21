@@ -62,7 +62,7 @@ const MOODS: [RegExp, number][] = [
 const hsl = (h: number, s: number, l: number) => `hsl(${Math.round(((h % 360) + 360) % 360)} ${s}% ${l}%)`
 
 function ridge(r: () => number, w: number, h: number, base: number, amp: number) {
-  const steps = 6
+  const steps = 3 + Math.floor(r() * 5)
   let d = `M0 ${h}L0 ${base}`
   for (let i = 1; i <= steps; i++) {
     const x = (w / steps) * i
@@ -82,12 +82,12 @@ function paint(prompt: string, seed: number, style: Style, aspect: Aspect) {
   const sunX = w * (0.2 + r() * 0.6)
   const sunY = h * (0.22 + r() * 0.2)
   const sunR = Math.min(w, h) * (0.08 + r() * 0.08)
-  const layers = [0.62, 0.74, 0.86].map((f, i) => ({ d: ridge(r, w, h, h * (f + r() * 0.05), h * (0.18 - i * 0.04)), i }))
+  const layers = [0.56, 0.68, 0.78, 0.9].map((f, i) => ({ d: ridge(r, w, h, h * (f + r() * 0.05), h * (0.18 - i * 0.04)), i }))
 
   const sky = night
     ? [hsl(hue + 20, 60, 8), hsl(hue, 55, 20), hsl(hue - 30, 70, 34)]
     : [hsl(hue + 30, 70, 82), hsl(hue, 65, 70), hsl(hue - 25, 80, 76)]
-  const land = (i: number) => (night ? hsl(hue + 10, 40, 14 - i * 3) : hsl(hue - 10 + i * 8, style === "flat" ? 45 : 35, 52 - i * 13))
+  const land = (i: number) => (night ? hsl(hue + 10, 40, 17 - i * 3) : hsl(hue - 10 + i * 8, style === "flat" ? 45 : 35, 61 - i * 12))
   const sun = night ? hsl(hue + 160, 90, 75) : hsl(hue + 40, 95, 94)
 
   let body = ""
@@ -118,6 +118,21 @@ function paint(prompt: string, seed: number, style: Style, aspect: Aspect) {
     body += `<circle cx="${sunX.toFixed(0)}" cy="${sunY.toFixed(0)}" r="${sunR.toFixed(0)}" fill="${sun}"/>`
     body += layers.map(({ d, i }) => `<path d="${d}" fill="${land(i)}"/>`).join("")
     if (style === "cinematic") body += `<rect width="${w}" height="${h}" fill="url(#v)"/>`
+  }
+
+  if (/coffee|espresso/i.test(prompt)) {
+    const x = w * (0.32 + r() * 0.36)
+    const y = h * (0.65 + r() * 0.15)
+    const scale = Math.min(w, h) / 440
+    const cup = hsl(hue + 28, 86, 94)
+    body += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(2)})">
+      <ellipse cy="39" rx="66" ry="7" fill="${land(3)}" opacity=".48"/>
+      <path d="M33 -18C76 -27 60 19 30 15" stroke="${cup}" stroke-width="8" fill="none"/>
+      <path d="M-42 -25H42Q41 27 18 34H-18Q-41 27 -42 -25" fill="${cup}"/>
+      <ellipse cy="-25" rx="42" ry="10" fill="${cup}"/>
+      <ellipse cy="-24" rx="36" ry="7" fill="${land(3)}"/>
+      <path d="M-13 -48q-11 -12 0 -24t0 -24M8 -48q-11 -12 0 -24t0 -24" stroke="${cup}" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none"/>
+    </g>`
   }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"><defs>${defs}</defs>${body}</svg>`

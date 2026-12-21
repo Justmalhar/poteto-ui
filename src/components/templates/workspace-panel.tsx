@@ -8,7 +8,12 @@ import { ToolCall } from "@/components/ai/tool-call"
 import { current, type AssistantTurn } from "@/components/templates/use-scripted-chat"
 
 function PanelEmpty({ children }: { children: React.ReactNode }) {
-  return <p className="px-1 py-6 text-center text-ui text-muted-foreground">{children}</p>
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-3 p-5 text-center">
+      <FileCodeIcon aria-hidden className="size-8 text-ink-3" strokeWidth={1.5} />
+      <p className="max-w-44 text-ui text-balance text-muted-foreground">{children}</p>
+    </div>
+  )
 }
 
 function WorkspacePanel({ turn }: { turn?: AssistantTurn }) {

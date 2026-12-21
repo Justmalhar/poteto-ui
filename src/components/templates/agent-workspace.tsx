@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { FolderIcon, GitBranchIcon, PanelLeftIcon, PanelRightIcon } from "lucide-react"
+import { FolderIcon, GitBranchIcon, PanelLeftIcon, PanelRightIcon, BlocksIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
@@ -71,6 +71,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
 
   const composer = (
     <ChatComposer
+      stacked={empty}
       model={model}
       onModelChange={setModel}
       usedK={chat.usedK}
@@ -131,7 +132,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
           </Button>
         )}
         <span className="min-w-0 flex-1 truncate px-2 text-label font-medium text-foreground">
-          {latest?.script.title ?? "New chat"}
+          {latest?.script.title ?? "Workspace"}
         </span>
         {compact && (
           <Button variant="ghost" size="icon" aria-label="Artifact and tool output" onClick={() => setPanelOpen(true)} className="text-ink-3 hover:text-foreground">
@@ -140,10 +141,11 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
         )}
       </header>
       {empty ? (
-        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
+        <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
           <EmptyState
-            greeting="Hand it a task."
-            description="Replies land in the thread. Files and tool output collect in the panel."
+            artwork={<BlocksIcon className="size-10 text-chart-1" strokeWidth={1.65} />}
+            greeting="What can I work on?"
+            description="Pick a project and branch to get started."
             suggestions={SUGGESTIONS.slice(0, 3)}
             onSubmit={send}
             composer={composer}

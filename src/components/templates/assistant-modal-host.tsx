@@ -5,8 +5,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
-const NAV = ["Overview", "Projects", "Usage", "Billing", "Settings"]
-
 const INVOICES = [
   { id: "INV-2048", date: "2 Dec 2026", amount: "$184.00", status: "Paid" },
   { id: "INV-1991", date: "2 Nov 2026", amount: "$184.00", status: "Paid" },
@@ -15,8 +13,14 @@ const INVOICES = [
   { id: "INV-1822", date: "2 Aug 2026", amount: "$158.00", status: "Paid" },
 ]
 
+function invoiceHref(invoice: (typeof INVOICES)[number]) {
+  const text = [`Northwind invoice ${invoice.id}`, invoice.date, invoice.amount, invoice.status].join("\n")
+  return `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`
+}
+
 /** A quiet billing page for the support widget to sit on. */
 function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">) {
+  const invoicesHeading = React.useId()
   return (
     <div className={cn("flex h-full min-h-0 w-full flex-col bg-stage", className)} {...props}>
       <header className="flex h-12 shrink-0 items-center gap-4 px-4">
@@ -24,24 +28,11 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
           <TriangleIcon aria-hidden className="size-4 fill-current" />
           Northwind
         </span>
-        <nav aria-label="Account" className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
-          {NAV.map((item) => (
-            <a
-              key={item}
-              href="#"
-              onClick={(event) => event.preventDefault()}
-              aria-current={item === "Billing" ? "page" : undefined}
-              className="focus-ring shrink-0 rounded-full px-2.5 py-1 text-ui font-medium text-ink-64 transition-colors duration-[160ms] hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground"
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 @md:px-8">
         <div className="mx-auto flex max-w-[880px] flex-col gap-4 pt-4 @md:pt-8">
           <div className="flex flex-col gap-1">
-            <h1 className="text-heading font-medium text-foreground">Billing</h1>
+            <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Billing</h1>
             <p className="text-ui text-muted-foreground">Plan, payment method and invoices for the Northwind workspace.</p>
           </div>
           <div className="grid gap-3 @2xl:grid-cols-3">
@@ -57,8 +48,8 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
               </div>
             ))}
           </div>
-          <section aria-labelledby="invoices-heading" className="rounded-lg bg-card p-2">
-            <h2 id="invoices-heading" className="px-2 pt-2 pb-1 text-label font-medium text-foreground">
+          <section aria-labelledby={invoicesHeading} className="rounded-lg bg-card p-2">
+            <h2 id={invoicesHeading} className="px-2 pt-2 pb-1 text-label font-medium text-foreground">
               Invoices
             </h2>
             <Table>
@@ -83,7 +74,14 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
                       <Badge variant={invoice.status === "Paid" ? "ok" : "wash"}>{invoice.status}</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="icon-sm" aria-label={`Download ${invoice.id}`} className="text-ink-3 hover:text-foreground">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        nativeButton={false}
+                        render={<a href={invoiceHref(invoice)} download={`${invoice.id}.txt`} />}
+                        aria-label={`Download ${invoice.id}`}
+                        className="text-ink-3 hover:text-foreground"
+                      >
                         <DownloadIcon aria-hidden />
                       </Button>
                     </TableCell>

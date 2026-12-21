@@ -1,8 +1,8 @@
 "use client"
 
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { SparklesIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { QUOTE, SSO_PROVIDERS, type SignInMode, type SignInQuote, type SignInStep, type SsoProvider } from "@/components/templates/sign-in-data"
 import { SignInForm } from "@/components/templates/sign-in-form"
@@ -78,9 +78,7 @@ function SignIn({
     <div data-slot="sign-in" className={cn("@container relative flex h-full min-h-0 w-full bg-background", className)} {...props}>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
         <header className="flex h-16 shrink-0 items-center gap-2.5 px-5 @md:px-8">
-          <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground">
-            <SparklesIcon aria-hidden className="size-4" />
-          </span>
+          <PotetoMark className="size-7 text-signal" />
           <span className="text-title font-medium text-foreground">{productName}</span>
         </header>
         <div className="flex flex-1 flex-col justify-center px-5 pt-4 pb-12 @md:px-8">

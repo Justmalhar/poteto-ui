@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PanelLeftIcon, SquarePenIcon } from "lucide-react"
+import { PanelLeftIcon, SquarePenIcon, MessagesSquareIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
@@ -108,6 +108,8 @@ function SidebarChat({
 
   const composer = (
     <Composer
+      stacked={empty}
+      model={empty ? <ModelPicker models={MODELS} value={model} onValueChange={setModel} align="end" /> : undefined}
       status={chat.busy ? "streaming" : "idle"}
       onSubmit={send}
       autoFocus={sent}
@@ -130,21 +132,26 @@ function SidebarChat({
           >
             <PanelLeftIcon aria-hidden />
           </Button>
-          <h1 className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">{active?.title ?? "New chat"}</h1>
-          <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" align="end" />
+          <h1 className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">{active?.title ?? "Chat"}</h1>
+          {!empty && <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" align="end" />}
           <Button
-            variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label="New chat"
             onClick={newChat}
-            className="text-ink-3 hover:text-foreground @min-[720px]:hidden"
+            className="@min-[720px]:hidden"
           >
             <SquarePenIcon aria-hidden />
           </Button>
         </header>
         {empty ? (
-          <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-            <EmptyState greeting={greeting} suggestions={suggestions.slice(0, 3)} onSubmit={send} composer={composer} />
+          <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
+            <EmptyState
+              artwork={<MessagesSquareIcon className="size-10 text-signal" strokeWidth={1.65} />}
+              greeting={greeting}
+              suggestions={suggestions.slice(0, 3)}
+              onSubmit={send}
+              composer={composer}
+            />
           </div>
         ) : (
           <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1">

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PanelRightOpenIcon, SquarePenIcon } from "lucide-react"
+import { PanelRightOpenIcon, SquarePenIcon, PanelsTopLeftIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
@@ -68,7 +68,7 @@ function CanvasChat({
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-background">
       <header className="flex h-12 shrink-0 items-center gap-1 px-3">
         <span className="min-w-0 flex-1 truncate text-label font-medium text-foreground">
-          {chat.artifacts[0]?.script.title ?? "New chat"}
+          {chat.artifacts[0]?.script.title ?? "Canvas"}
         </span>
         {artifact && !showCanvas && (
           <Button variant="ghost" size="sm" onClick={() => chat.show(artifact.id, chat.version)} className="text-ink-64 hover:text-foreground">
@@ -77,15 +77,22 @@ function CanvasChat({
           </Button>
         )}
         {!empty && (
-          <Button variant="ghost" size="sm" onClick={chat.reset} className="text-ink-64 hover:text-foreground">
+          <Button size="sm" onClick={chat.reset}>
             <SquarePenIcon aria-hidden data-icon="inline-start" />
             New chat
           </Button>
         )}
       </header>
       {empty ? (
-        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-          <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={send} composer={composer} />
+        <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
+          <EmptyState
+            artwork={<PanelsTopLeftIcon className="size-10 text-chart-2" strokeWidth={1.65} />}
+            greeting={greeting}
+            description={description}
+            suggestions={suggestions}
+            onSubmit={send}
+            composer={composer}
+          />
         </div>
       ) : (
         <Thread

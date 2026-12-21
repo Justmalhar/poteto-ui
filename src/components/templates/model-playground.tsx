@@ -166,7 +166,7 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
     >
       <Toaster toastManager={toasts} contained>
         <header className="flex h-14 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)] @md/playground:px-4">
-          <h1 className="hidden min-w-0 flex-1 truncate text-label font-medium text-foreground @sm/playground:block">Playground</h1>
+          <h1 className="hidden min-w-0 flex-1 truncate font-display text-title font-semibold tracking-tight text-foreground @sm/playground:block">Playground</h1>
           <ToggleGroup aria-label="Mode" value={[compare ? "compare" : "single"]} onValueChange={(v: string[]) => v[0] && setMode(v[0])} size="sm">
             <ToggleGroupItem value="single">Chat</ToggleGroupItem>
             <ToggleGroupItem value="compare">Compare</ToggleGroupItem>
@@ -202,7 +202,7 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
                 pending={
                   !compare &&
                   streams[SINGLE] && (
-                    <div className="flex flex-col gap-1.5 rounded-lg bg-wash-faint px-3 py-2.5">
+                    <div className="flex flex-col gap-1.5 rounded-md bg-wash-faint px-4 py-3 shadow-ring">
                       <span className="text-caption font-medium text-muted-foreground">Assistant</span>
                       <StreamedReply stream={streams[SINGLE]} model={params.model} />
                     </div>

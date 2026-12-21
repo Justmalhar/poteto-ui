@@ -46,6 +46,11 @@
   ],
   "props": [
     {
+      "name": "stacked",
+      "type": "boolean",
+      "description": "Keep the input above the action row, even for a short message."
+    },
+    {
       "name": "status",
       "type": "\"idle\" | \"streaming\"",
       "default": "\"idle\"",

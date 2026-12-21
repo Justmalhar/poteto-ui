@@ -1,5 +1,6 @@
 "use client"
 
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { CheckIcon } from "lucide-react"
@@ -22,6 +23,7 @@ function WelcomeStep() {
   const reduce = useReducedMotion()
   return (
     <div className="flex flex-col gap-8">
+      <PotetoMark className="mx-auto size-12 text-signal" />
       <StepHeading title="Meet Poteto" description="A quick tour of what it does, then a minute of setup. You can change everything later." />
       <ol className="grid gap-3 @2xl:grid-cols-3">
         {MOVES.map((move, i) => (

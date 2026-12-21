@@ -110,7 +110,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
         onKeyDown={onNavKey}
         className={cn("min-h-0 w-full shrink-0 flex-col gap-1 overflow-y-auto bg-stage p-3 @2xl/settings:flex @2xl/settings:w-60", drilled ? "hidden" : "flex")}
       >
-        <h1 className="px-2 pt-1 pb-3 text-heading font-medium text-foreground">Settings</h1>
+        <h1 className="px-2 pt-1 pb-3 font-display text-heading font-semibold tracking-tight text-foreground">Settings</h1>
         {SECTIONS.map((s) => {
           const active = s.id === section
           return (
@@ -121,7 +121,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
               aria-current={active ? "page" : undefined}
               onClick={() => open(s.id)}
               className={cn(
-                "press focus-ring group/nav flex min-h-11 items-center gap-3 rounded-sm px-2.5 text-left transition-colors duration-[160ms] hover:bg-wash-firm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-3",
+                "press focus-ring group/nav aria-[current=page]:[&_svg]:text-signal flex min-h-11 items-center gap-3 rounded-sm px-2.5 text-left transition-colors duration-[160ms] hover:bg-wash-firm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-3",
                 "@2xl/settings:min-h-9 @2xl/settings:aria-[current=page]:bg-card @2xl/settings:aria-[current=page]:shadow-ring"
               )}
             >

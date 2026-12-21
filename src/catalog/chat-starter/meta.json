@@ -40,13 +40,13 @@
     {
       "name": "description",
       "type": "ReactNode",
-      "default": "\"Ask about code, data or docs. Replies come from a local script, so nothing leaves the page.\"",
+      "default": "\"Ask a question, attach a file, or try a prompt below.\"",
       "description": "Muted line under the greeting."
     },
     {
       "name": "suggestions",
       "type": "Suggestion[]",
-      "default": "SUGGESTIONS",
+      "default": "STARTERS",
       "description": "Chips under the composer on the empty state. Picking one sends it."
     },
     {

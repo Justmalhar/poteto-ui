@@ -6,10 +6,15 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Toaster, createToastManager } from "@/components/ui/toast"
+import { Composer } from "@/components/ai/composer"
+import { Thread } from "@/components/ai/thread"
+import { ChatTurns } from "@/components/templates/chat-turns"
 import { CATEGORIES, PROMPTS, parseVariables, type SavedPrompt } from "@/components/templates/prompt-library-data"
 import { PromptDetail } from "@/components/templates/prompt-library-detail"
 import { PromptEditor, type PromptDraft } from "@/components/templates/prompt-library-editor"
+import { useScriptedChat } from "@/components/templates/use-scripted-chat"
 
 type PromptLibraryProps = React.ComponentProps<"div"> & {
   prompts?: SavedPrompt[]
@@ -23,6 +28,33 @@ type PromptLibraryProps = React.ComponentProps<"div"> & {
 
 let seq = 0
 
+function PromptConversation({ title, text, container, onClose }: {
+  title: string
+  text: string
+  container: React.RefObject<HTMLDivElement | null>
+  onClose: () => void
+}) {
+  const chat = useScriptedChat({ model: "Poteto Large" })
+  const [open, setOpen] = React.useState(true)
+  return (
+    <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={(open) => !open && onClose()}>
+      <SheetContent container={container} className="overflow-hidden data-[side=right]:max-w-lg!">
+        <SheetHeader>
+          <SheetTitle>New chat</SheetTitle>
+          <SheetDescription>Prompt from {title}</SheetDescription>
+        </SheetHeader>
+        <Thread
+          streaming={chat.busy}
+          className="min-h-0 flex-1"
+          footer={<Composer defaultValue={text} status={chat.busy ? "streaming" : "idle"} onSubmit={chat.send} onStop={chat.stop} />}
+        >
+          <ChatTurns turns={chat.turns} thinking={chat.thinking} onResume={chat.resume} onRegenerate={chat.regenerate} onSelectVersion={chat.selectVersion} />
+        </Thread>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
 function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, defaultPromptId, defaultValues = {}, onUse, className, ...props }: PromptLibraryProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const listRef = React.useRef<HTMLUListElement>(null)
@@ -34,6 +66,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
   const [query, setQuery] = React.useState("")
   const [values, setValues] = React.useState<Record<string, Record<string, string>>>(defaultValues)
   const [editor, setEditor] = React.useState<{ open: boolean; id: string | null; session: number }>({ open: false, id: null, session: 0 })
+  const [conversation, setConversation] = React.useState<{ title: string; text: string } | null>(null)
 
   const q = query.trim().toLowerCase()
   const shown = prompts.filter((p) => (!category || p.category === category) && (!q || `${p.title} ${p.description} ${p.body}`.toLowerCase().includes(q)))
@@ -76,7 +109,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
           className={cn("min-h-0 w-full shrink-0 flex-col gap-3 bg-stage p-3 @3xl/library:flex @3xl/library:w-80", drilled ? "hidden" : "flex")}
         >
           <div className="flex items-center justify-between gap-2 px-1 pt-1">
-            <h1 className="text-heading font-medium text-foreground">Prompts</h1>
+            <h1 className="font-display text-heading font-semibold tracking-tight text-foreground">Prompts</h1>
             <Button size="sm" onClick={() => openEditor(null)}>
               <PlusIcon aria-hidden data-icon="inline-start" />
               New
@@ -170,8 +203,8 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
                   onEdit={() => openEditor(selected.id)}
                   onUse={(text) => {
                     setPrompts((prev) => prev.map((p) => (p.id === selected.id ? { ...p, uses: p.uses + 1 } : p)))
-                    onUse?.(text, selected)
-                    toasts.add({ title: "Opened in a new chat", description: `${selected.title} is in the composer, ready to send.`, type: "success" })
+                    if (onUse) onUse(text, selected)
+                    else setConversation({ title: selected.title, text })
                   }}
                 />
               </div>
@@ -185,6 +218,8 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
             )}
           </div>
         </div>
+
+        {conversation && <PromptConversation {...conversation} container={rootRef} onClose={() => setConversation(null)} />}
 
         <PromptEditor
           open={editor.open}

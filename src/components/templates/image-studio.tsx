@@ -187,7 +187,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
         {history}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-12 shrink-0 items-center gap-1 px-2 @md/studio:px-3">
+        <header className="flex h-14 shrink-0 items-center gap-1 px-2 shadow-[inset_0_-1px_0_var(--border)] @md/studio:px-4">
           <Button
             variant="ghost"
             size="icon"
@@ -198,7 +198,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
             <GalleryVerticalEndIcon aria-hidden />
           </Button>
           <span className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">{session.title}</span>
-          <Button variant="ghost" size="sm" onClick={newSession} className="text-ink-64 hover:text-foreground @2xl/studio:hidden">
+          <Button size="sm" onClick={newSession} className="@2xl/studio:hidden">
             <SquarePenIcon aria-hidden data-icon="inline-start" />
             New
           </Button>

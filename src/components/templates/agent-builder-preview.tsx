@@ -62,7 +62,7 @@ function AgentBuilderPreview({ agent, className }: { agent: AgentDraft; classNam
   )
 
   return (
-    <section aria-label="Preview" className={cn("@container flex h-full min-h-0 flex-col rounded-xl bg-card", className)}>
+    <section aria-label="Preview" className={cn("@container flex h-full min-h-0 flex-col rounded-lg bg-card shadow-ring", className)}>
       <div className="flex h-12 shrink-0 items-center justify-between gap-2 ps-4 pe-2">
         <h2 className="text-label font-medium text-foreground">Preview</h2>
         {turns.length > 0 && (

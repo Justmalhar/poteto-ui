@@ -21,7 +21,7 @@ function AskAiPaletteHost({ current, onNavigate, onSearch, searchRef, shortcut, 
     <div className={cn("flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
       <header className="flex h-14 shrink-0 items-center gap-3 px-4 shadow-[inset_0_-1px_0_var(--border)]">
         <span className="flex shrink-0 items-center gap-2 text-label font-medium text-foreground">
-          <BookOpenIcon aria-hidden className="size-4 text-ink-3" />
+          <BookOpenIcon aria-hidden className="size-4 text-signal" />
           <span className="hidden @sm:inline">Northwind Docs</span>
         </span>
         <button
@@ -39,7 +39,7 @@ function AskAiPaletteHost({ current, onNavigate, onSearch, searchRef, shortcut, 
           type="button"
           onClick={() => onNavigate("chat")}
           aria-current={current === "chat" ? "page" : undefined}
-          className="focus-ring press hidden h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-ui font-medium text-ink-64 transition-[background-color,color,scale] duration-[160ms] hover:bg-wash hover:text-foreground aria-[current=page]:bg-wash aria-[current=page]:text-foreground @lg:flex"
+          className="focus-ring press hidden h-9 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-ui font-medium text-primary-foreground transition-colors duration-[160ms] hover:bg-ink-76 @lg:flex"
         >
           <SparklesIcon aria-hidden className="size-4" />
           Ask AI

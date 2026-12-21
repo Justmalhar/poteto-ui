@@ -6,11 +6,17 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import { Toaster, createToastManager } from "@/components/ui/toast"
+import { Composer } from "@/components/ai/composer"
+import { Thread } from "@/components/ai/thread"
+import { MODELS, modelName } from "@/components/templates/chat-composer"
+import { ChatTurns } from "@/components/templates/chat-turns"
 import { KNOWLEDGE_LIMIT, PROJECTS, type Project, type ProjectChat } from "@/components/templates/projects-data"
 import { ProjectDetail } from "@/components/templates/projects-detail"
 import { ProjectsList, type ProjectsView } from "@/components/templates/projects-list"
+import { useScriptedChat, type ChatTurn } from "@/components/templates/use-scripted-chat"
 
 const UPLOAD_TICK_MS = 90
 const MAX_MB = 20
@@ -32,7 +38,47 @@ function titleFrom(prompt: string) {
   return (words.length > 6 ? `${title}...` : title).replace(/^./, (c) => c.toUpperCase())
 }
 
+function ProjectConversation({ item, project, previous, container, onClose }: {
+  item: ProjectChat
+  project: Project
+  previous?: ChatTurn[]
+  container: React.RefObject<HTMLDivElement | null>
+  onClose: (turns: ChatTurn[]) => void
+}) {
+  const model = modelName(item.model ?? MODELS[0].id)
+  const chat = useScriptedChat({ model })
+  const [open, setOpen] = React.useState(true)
+  const load = React.useEffectEvent(() => {
+    if (previous) chat.restore(previous)
+    else chat.load(item.preview || item.title)
+  })
+  React.useEffect(() => {
+    load()
+  }, [])
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={(open) => !open && onClose(chat.reset())}>
+      <SheetContent container={container} className="overflow-hidden data-[side=right]:max-w-lg!">
+        <SheetHeader>
+          <SheetTitle>{item.title}</SheetTitle>
+          <SheetDescription>{project.name} with {model}</SheetDescription>
+        </SheetHeader>
+        <Thread
+          streaming={chat.busy}
+          className="min-h-0 flex-1"
+          footer={<Composer status={chat.busy ? "streaming" : "idle"} onSubmit={chat.send} onStop={chat.stop} placeholder="Ask a follow-up" />}
+        >
+          <ChatTurns turns={chat.turns} thinking={chat.thinking} onResume={chat.resume} onRegenerate={chat.regenerate} onSelectVersion={chat.selectVersion} />
+        </Thread>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
 function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView = "grid", onOpenChat, className, ...props }: ProjectsProps) {
+  const createFormId = React.useId()
+  const nameId = `${createFormId}-name`
+  const descriptionId = `${createFormId}-description`
   const rootRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const [toasts] = React.useState(createToastManager)
@@ -40,6 +86,8 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
   const [openId, setOpenId] = React.useState<string | null>(defaultProjectId ?? null)
   const [view, setView] = React.useState(defaultView)
   const [freshChat, setFreshChat] = React.useState<string | null>(null)
+  const [openChat, setOpenChat] = React.useState<ProjectChat | null>(null)
+  const [transcripts, setTranscripts] = React.useState(() => new Map<string, Map<string, ChatTurn[]>>())
   const [creating, setCreating] = React.useState(false)
   const [draft, setDraft] = React.useState({ name: "", description: "" })
   const [nameError, setNameError] = React.useState<string | null>(null)
@@ -69,6 +117,7 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
   const open = (id: string | null) => {
     setOpenId(id)
     setFreshChat(null)
+    setOpenChat(null)
     scrollRef.current?.scrollTo({ top: 0 })
   }
 
@@ -114,13 +163,18 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
                 }}
                 onAddFiles={(files) => addFiles(project, files)}
                 onRemoveFile={(fileId) => patch(project.id, (p) => ({ files: p.files.filter((f) => f.id !== fileId) }))}
-                onStartChat={(prompt) => {
+                onStartChat={(prompt, model) => {
                   const id = `c-new-${++seq}`
-                  patch(project.id, (p) => ({ chats: [{ id, title: titleFrom(prompt), preview: prompt, updated: "Just now" }, ...p.chats], updated: "Updated just now" }))
+                  const chat = { id, title: titleFrom(prompt), preview: prompt, updated: "Just now", model }
+                  patch(project.id, (p) => ({ chats: [chat, ...p.chats], updated: "Updated just now" }))
                   setFreshChat(id)
-                  toasts.add({ title: "Chat started", description: `It uses the instructions and ${project.files.length} files in ${project.name}.`, type: "success" })
+                  if (onOpenChat) toasts.add({ title: "Chat started", description: `Added to ${project.name}.`, type: "success" })
+                  else setOpenChat(chat)
                 }}
-                onOpenChat={(chat) => onOpenChat?.(project, chat)}
+                onOpenChat={(chat) => {
+                  if (onOpenChat) onOpenChat(project, chat)
+                  else setOpenChat(chat)
+                }}
               />
             </div>
           ) : (
@@ -141,17 +195,34 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
           )}
         </div>
 
+        {project && openChat && (
+          <ProjectConversation
+            key={openChat.id}
+            item={openChat}
+            project={project}
+            previous={transcripts.get(project.id)?.get(openChat.id)}
+            container={rootRef}
+            onClose={(turns) => {
+              setTranscripts((previous) => {
+                const chats = new Map(previous.get(project.id)).set(openChat.id, turns)
+                return new Map(previous).set(project.id, chats)
+              })
+              setOpenChat(null)
+            }}
+          />
+        )}
+
         <Dialog open={creating} onOpenChange={setCreating}>
           <DialogContent container={rootRef}>
             <DialogHeader>
               <DialogTitle>New project</DialogTitle>
               <DialogDescription>Keep related chats, files and instructions in one place.</DialogDescription>
             </DialogHeader>
-            <form id="new-project" noValidate onSubmit={create} className="flex flex-col gap-4">
+            <form id={createFormId} noValidate onSubmit={create} className="flex flex-col gap-4">
               <Field data-invalid={nameError ? true : undefined}>
-                <FieldLabel htmlFor="project-name">Name</FieldLabel>
+                <FieldLabel htmlFor={nameId}>Name</FieldLabel>
                 <Input
-                  id="project-name"
+                  id={nameId}
                   autoFocus
                   placeholder="Pricing page rewrite"
                   value={draft.name}
@@ -160,14 +231,14 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
                     setNameError(null)
                   }}
                   aria-invalid={nameError ? true : undefined}
-                  aria-describedby={nameError ? "project-name-error" : undefined}
+                  aria-describedby={nameError ? `${nameId}-error` : undefined}
                 />
-                <FieldError id="project-name-error">{nameError}</FieldError>
+                <FieldError id={`${nameId}-error`}>{nameError}</FieldError>
               </Field>
               <Field>
-                <FieldLabel htmlFor="project-description">What is it for?</FieldLabel>
+                <FieldLabel htmlFor={descriptionId}>What is it for?</FieldLabel>
                 <Textarea
-                  id="project-description"
+                  id={descriptionId}
                   placeholder="Optional. A line so teammates know what lives here."
                   value={draft.description}
                   onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
@@ -179,7 +250,7 @@ function Projects({ projects: initial = PROJECTS, defaultProjectId, defaultView 
               <Button variant="secondary" onClick={() => setCreating(false)}>
                 Cancel
               </Button>
-              <Button type="submit" form="new-project">
+              <Button type="submit" form={createFormId}>
                 Create project
               </Button>
             </DialogFooter>

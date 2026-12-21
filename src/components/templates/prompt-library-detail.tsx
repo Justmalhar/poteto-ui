@@ -38,6 +38,9 @@ function PromptPreview({ body, values }: { body: string; values: Record<string, 
 }
 
 function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptDetailProps) {
+  const id = React.useId()
+  const formId = `${id}-form`
+  const previewId = `${id}-preview`
   const formRef = React.useRef<HTMLFormElement>(null)
   const [copied, setCopied] = React.useState(false)
   const [missing, setMissing] = React.useState(false)
@@ -89,7 +92,7 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
         </p>
       </header>
 
-      <form ref={formRef} id="prompt-fill" noValidate onSubmit={use} className="flex flex-col gap-3">
+      <form ref={formRef} id={formId} noValidate onSubmit={use} className="flex flex-col gap-3">
         <h3 className="text-ui font-medium text-muted-foreground">{vars.length ? "Fill in" : "No fields in this prompt"}</h3>
         {vars.length > 0 && (
           <div className="grid grid-cols-1 gap-3 @xl/detail:grid-cols-2">
@@ -97,7 +100,7 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
               const long = isLong(name)
               const invalid = missing && !values[name]?.trim()
               const control = {
-                id: `field-${prompt.id}-${name}`,
+                id: `${id}-${name}`,
                 name,
                 value: values[name] ?? "",
                 placeholder: fieldLabel(name),
@@ -118,9 +121,9 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
         )}
       </form>
 
-      <section aria-labelledby="prompt-preview" className="flex flex-col gap-3">
+      <section aria-labelledby={previewId} className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 id="prompt-preview" className="text-ui font-medium text-muted-foreground">
+          <h3 id={previewId} className="text-ui font-medium text-muted-foreground">
             Preview
           </h3>
           <span className="text-caption text-muted-foreground" aria-live="polite">
@@ -142,7 +145,7 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
           {copied ? <CheckIcon aria-hidden data-icon="inline-start" className="text-ok" /> : <CopyIcon aria-hidden data-icon="inline-start" />}
           {copied ? "Copied" : "Copy"}
         </Button>
-        <Button type="submit" form="prompt-fill">
+        <Button type="submit" form={formId}>
           <MessageSquarePlusIcon aria-hidden data-icon="inline-start" />
           Use in chat
         </Button>

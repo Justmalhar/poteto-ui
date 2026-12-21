@@ -4,7 +4,6 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { BellOffIcon, CheckCheckIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Label } from "@/components/ui/label"
@@ -42,16 +41,16 @@ function NotificationsCenter({ notifications = NOTIFICATIONS, defaultSettings = 
         <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-3 pt-5 pb-10 @md:px-6 @md:pt-8">
           <header className="flex flex-wrap items-center justify-between gap-3 px-1">
             <div className="flex min-w-0 items-center gap-2">
-              <h1 className="text-heading font-medium text-foreground">Notifications</h1>
-              {unread > 0 && (
-                <Badge variant="secondary" aria-live="polite" className="tabular-nums">
-                  {unread} unread
-                </Badge>
-              )}
+              <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Notifications</h1>
             </div>
             <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
               <TabsList>
-                <TabsTrigger value="inbox">Inbox</TabsTrigger>
+                <TabsTrigger value="inbox">
+                  Inbox
+                  <span aria-live="polite" className="text-caption text-muted-foreground tabular-nums">
+                    {unread > 0 && <>{unread}<span className="sr-only"> unread</span></>}
+                  </span>
+                </TabsTrigger>
                 <TabsTrigger value="settings">Settings</TabsTrigger>
               </TabsList>
             </Tabs>

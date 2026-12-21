@@ -40,7 +40,7 @@ function CopilotSidebarDoc({ blocks, selectedId, changedId, onSelect, paneOpen, 
         </AvatarGroup>
         <Button
           ref={toggleRef}
-          variant={paneOpen ? "secondary" : "ghost"}
+          variant={paneOpen ? "secondary" : "default"}
           size="sm"
           aria-pressed={paneOpen}
           onClick={onTogglePane}

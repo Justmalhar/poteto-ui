@@ -19,7 +19,7 @@ function ImageStudioHistory({ sessions, activeId, onSelect, onNewSession, classN
     <nav aria-label="Image history" className={cn("flex h-full min-h-0 flex-col", className)}>
       <div className="flex items-center justify-between gap-2 p-3 pb-2">
         <span className="px-1 text-label font-medium text-foreground">History</span>
-        <Button variant="ghost" size="sm" onClick={onNewSession} className="text-ink-64 hover:text-foreground">
+        <Button size="sm" onClick={onNewSession}>
           <SquarePenIcon aria-hidden data-icon="inline-start" />
           New session
         </Button>

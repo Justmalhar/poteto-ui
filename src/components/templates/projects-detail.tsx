@@ -182,7 +182,7 @@ type ProjectDetailProps = {
   onSaveInstructions: (value: string) => void
   onAddFiles: (files: File[]) => void
   onRemoveFile: (id: string) => void
-  onStartChat: (prompt: string) => void
+  onStartChat: (prompt: string, model: string) => void
   onOpenChat: (chat: ProjectChat) => void
 }
 
@@ -206,7 +206,7 @@ function ProjectDetail({ project, freshChat, onBack, onStar, onSaveInstructions,
         <div className="flex min-w-0 flex-col gap-3">
           <Composer
             placeholder={`Start a chat in ${project.name}`}
-            onSubmit={(value) => value.trim() && onStartChat(value.trim())}
+            onSubmit={(value) => value.trim() && onStartChat(value.trim(), model)}
             model={<ModelPicker models={MODELS} value={model} onValueChange={setModel} align="end" />}
           />
           <section aria-labelledby="project-chats" className="flex min-w-0 flex-col overflow-hidden rounded-lg bg-card">

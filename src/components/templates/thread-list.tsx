@@ -1,7 +1,8 @@
 "use client"
 
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import * as React from "react"
-import { PanelLeftCloseIcon, PanelLeftOpenIcon, SearchIcon, SearchXIcon, SparkleIcon, SquarePenIcon } from "lucide-react"
+import { PanelLeftCloseIcon, PanelLeftOpenIcon, SearchIcon, SearchXIcon, SquarePenIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -176,9 +177,7 @@ function ThreadList({
             <nav aria-label="Chat history" className="flex h-full w-full min-w-(--sidebar-width) flex-col">
               <SidebarHeader className="gap-2 p-3">
                 <div className="flex h-8 items-center gap-2 ps-1">
-                  <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <SparkleIcon className="size-3.5" />
-                  </span>
+                  <PotetoMark className="size-7 text-signal" />
                   <span className="min-w-0 flex-1 truncate text-label font-medium text-foreground">{productName}</span>
                   {collapsible && (
                     <Button variant="ghost" size="icon-sm" aria-label="Collapse sidebar" onClick={() => setCollapsed(true)} className="text-ink-3 hover:text-foreground">
@@ -186,7 +185,7 @@ function ThreadList({
                     </Button>
                   )}
                 </div>
-                <Button variant="secondary" className="justify-start bg-card shadow-ring hover:bg-wash-faint" onClick={newChat}>
+                <Button className="w-full" onClick={newChat}>
                   <SquarePenIcon aria-hidden data-icon="inline-start" />
                   New chat
                 </Button>

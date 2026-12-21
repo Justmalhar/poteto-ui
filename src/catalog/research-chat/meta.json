@@ -37,7 +37,7 @@
     {
       "name": "description",
       "type": "ReactNode",
-      "default": "\"Answers come with the sources they were read from.\"",
+      "default": "\"Search the web, papers or code and follow the citations.\"",
       "description": "Muted line under the greeting."
     },
     {

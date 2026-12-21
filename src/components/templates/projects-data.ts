@@ -7,6 +7,7 @@ type ProjectChat = {
   preview: string
   /** Display text such as "2 hours ago". */
   updated: string
+  model?: string
 }
 
 type Project = {

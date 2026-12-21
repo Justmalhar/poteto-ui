@@ -139,7 +139,7 @@ function PlansBilling({
         <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3 px-3 pt-5 pb-10 @md:px-6 @md:pt-8">
             <header className="flex flex-col gap-1 px-1 pb-2">
-              <h1 className="text-heading font-medium text-foreground">Plans and billing</h1>
+              <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Plans and billing</h1>
               <p className="text-ui text-muted-foreground">Your plan, what you have used this cycle, and every invoice.</p>
             </header>
 

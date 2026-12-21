@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PotetoMark } from "@/components/docs/logo"
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import { cn } from "@/lib/utils"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { FooterNewsletter, ThemeToggle, type NewsletterProps } from "@/components/sections/site-footer-controls"

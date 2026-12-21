@@ -45,7 +45,7 @@ function WorkspaceHistory({ activeId, onSelect, onNewChat, className }: Workspac
   return (
     <Sidebar collapsible="none" className={cn("w-full bg-stage", className)}>
       <SidebarHeader className="gap-2 p-3">
-        <Button variant="secondary" className="justify-start bg-card shadow-ring hover:bg-wash-faint" onClick={onNewChat}>
+        <Button className="w-full" onClick={onNewChat}>
           <SquarePenIcon aria-hidden data-icon="inline-start" />
           New chat
         </Button>

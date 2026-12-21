@@ -1,7 +1,8 @@
 "use client"
 
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import * as React from "react"
-import { FolderIcon, SquarePenIcon } from "lucide-react"
+import { BracesIcon, DatabaseIcon, SheetIcon, RadioIcon, FolderIcon, SquarePenIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Toaster, createToastManager } from "@/components/ui/toast"
@@ -13,6 +14,13 @@ import type { Suggestion } from "@/components/ai/suggestions"
 import { ChatComposer, MODELS, modelName, useComposerFiles } from "@/components/templates/chat-composer"
 import { ChatTurns } from "@/components/templates/chat-turns"
 import { SUGGESTIONS, useScriptedChat } from "@/components/templates/use-scripted-chat"
+
+const STARTERS = [
+  { label: "React hook", icon: <BracesIcon />, value: SUGGESTIONS[0] },
+  { label: "Optimize SQL", icon: <DatabaseIcon />, value: SUGGESTIONS[1] },
+  { label: "Clean a CSV", icon: <SheetIcon />, value: SUGGESTIONS[2] },
+  { label: "Token streaming", icon: <RadioIcon />, value: SUGGESTIONS[3] },
+]
 
 const PROJECTS = [
   { value: "personal", label: "Personal" },
@@ -29,8 +37,8 @@ type ChatStarterProps = React.ComponentProps<"div"> & {
 
 function ChatStarter({
   greeting = "What are we building today?",
-  description = "Ask about code, data or docs. Replies come from a local script, so nothing leaves the page.",
-  suggestions = SUGGESTIONS,
+  description = "Ask a question, attach a file, or try a prompt below.",
+  suggestions = STARTERS,
   defaultModel = MODELS[0].id,
   className,
   ...props
@@ -57,7 +65,13 @@ function ChatStarter({
     setEditingId(undefined)
   }
 
-  const newChat = () => {
+  const newChat = (event: React.MouseEvent<HTMLButtonElement>) => {
+    files.clear()
+    if (empty) {
+      setDraft("")
+      event.currentTarget.closest('[data-slot="chat-starter"]')?.querySelector("textarea")?.focus()
+      return
+    }
     setDraft("")
     setEditingId(undefined)
     const previous = chat.reset()
@@ -76,6 +90,7 @@ function ChatStarter({
 
   const composer = (
     <ChatComposer
+      stacked={empty}
       model={model}
       onModelChange={setModel}
       usedK={chat.usedK}
@@ -105,18 +120,17 @@ function ChatStarter({
   return (
     <Toaster toastManager={toasts} contained container={toastSlot}>
       <div data-slot="chat-starter" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-        <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
-          <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>
-          {!empty && (
-            <Button variant="ghost" size="sm" onClick={newChat} className="text-ink-64 hover:text-foreground">
-              <SquarePenIcon aria-hidden data-icon="inline-start" />
-              New chat
-            </Button>
-          )}
+        <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-4 @md:px-6">
+          <Button size="sm" className="h-8" onClick={newChat}>
+            <SquarePenIcon aria-hidden data-icon="inline-start" />
+            New chat
+          </Button>
+          <span className="truncate text-caption text-muted-foreground">Local demo</span>
         </header>
         {empty ? (
           <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto py-4 @lg:pb-12">
             <EmptyState
+              artwork={<PotetoMark className="size-12 text-signal" />}
               greeting={greeting}
               description={description}
               suggestions={suggestions}

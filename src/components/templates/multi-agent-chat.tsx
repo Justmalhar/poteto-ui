@@ -58,7 +58,7 @@ function MultiAgentChat({
             <AgentStack run={run} />
           </span>
           <span className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">
-            {run.active?.script.title ?? "New run"}
+            {run.active?.script.title ?? "Agent team"}
           </span>
           {status === "running" && (
             <Button variant="ghost" size="sm" onClick={run.pause} className="text-ink-64 hover:text-foreground">
@@ -78,7 +78,7 @@ function MultiAgentChat({
             </Button>
           )}
           {!empty && !run.busy && (
-            <Button variant="ghost" size="sm" onClick={run.reset} className="text-ink-64 hover:text-foreground">
+            <Button size="sm" onClick={run.reset}>
               <SquarePenIcon aria-hidden data-icon="inline-start" />
               New run
             </Button>
@@ -86,8 +86,15 @@ function MultiAgentChat({
         </header>
         {!empty && <AgentProgressStrip run={run} />}
         {empty ? (
-          <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
-            <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={start} composer={composer} />
+          <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
+            <EmptyState
+              artwork={<AgentStack run={run} />}
+              greeting={greeting}
+              description={description}
+              suggestions={suggestions}
+              onSubmit={start}
+              composer={composer}
+            />
           </div>
         ) : (
           <Thread streaming={status === "running"} footer={composer} className="min-h-0 flex-1">

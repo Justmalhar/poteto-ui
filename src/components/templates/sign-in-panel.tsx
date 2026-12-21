@@ -1,4 +1,5 @@
-import { FileSpreadsheetIcon, FileTextIcon, SparklesIcon } from "lucide-react"
+import { PotetoMark } from "@/components/templates/poteto-mark"
+import { FileSpreadsheetIcon, FileTextIcon } from "lucide-react"
 import type { SignInQuote } from "@/components/templates/sign-in-data"
 
 const BARS = [62, 74, 58, 49, 41, 36]
@@ -14,9 +15,7 @@ function SignInPanel({ quote, productName }: { quote: SignInQuote; productName: 
         >
           <div className="ml-auto max-w-[80%] rounded-lg bg-wash px-3 py-2 text-ui text-foreground">How did churn move this quarter?</div>
           <div className="flex items-start gap-2.5">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-              <SparklesIcon className="size-3.5" />
-            </span>
+            <PotetoMark className="size-7 text-signal" />
             <div className="flex min-w-0 flex-1 flex-col gap-3">
               <p className="text-ui font-normal text-foreground">Churn fell from 4.1% to 3.2%. Most of the drop came from annual plans after the October price change.</p>
               <div className="flex h-20 items-end gap-1.5 rounded-sm bg-wash-faint p-2">

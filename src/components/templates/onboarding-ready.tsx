@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import { RotateCcwIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ai/empty-state"
@@ -18,6 +19,7 @@ function OnboardingReady({ suggestions, onRestart }: { suggestions: string[]; on
 
   const composer = (
     <ChatComposer
+      stacked={empty}
       model={model}
       onModelChange={setModel}
       usedK={chat.usedK}
@@ -33,15 +35,16 @@ function OnboardingReady({ suggestions, onRestart }: { suggestions: string[]; on
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3">
-        <span className="truncate text-label font-medium text-foreground">{empty ? "New chat" : "Chat"}</span>
+        <span className="truncate text-label font-medium text-foreground">Poteto</span>
         <Button variant="ghost" size="sm" onClick={onRestart} className="text-ink-64 hover:text-foreground">
           <RotateCcwIcon aria-hidden data-icon="inline-start" />
           Replay setup
         </Button>
       </header>
       {empty ? (
-        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
+        <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
           <EmptyState
+            artwork={<PotetoMark className="size-12 text-signal" />}
             greeting="You're all set."
             description="Ask anything to start. Your picks shape the suggestions below."
             suggestions={suggestions}

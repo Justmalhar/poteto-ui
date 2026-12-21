@@ -107,7 +107,7 @@ function VoiceAssistant({ defaultMode = "voice", defaultVoice = VOICES[0].id, de
       ) : (
         <div className="flex min-h-0 flex-1 flex-col items-center gap-4 pb-[max(env(safe-area-inset-bottom),16px)]">
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-4 pt-2">
-            <VoiceOrb state={phase} muted={muted} className="w-[min(44cqw,200px)] shrink-0" />
+            <VoiceOrb state={phase} muted={muted} className="w-[min(46cqw,220px)] max-h-[70%] shrink-0" />
             <p role="status" className={cn("h-5 text-label font-medium text-muted-foreground", phase === "thinking" && "text-shimmer")}>
               {status}
             </p>
@@ -133,7 +133,7 @@ function VoiceAssistant({ defaultMode = "voice", defaultVoice = VOICES[0].id, de
                 playback={false}
                 label={muted ? "Unmute to talk" : "Hold to talk"}
                 inert={muted}
-                className={cn("transition-opacity duration-[160ms]", muted && "opacity-50")}
+                className={cn("transition-opacity duration-[160ms] motion-reduce:transition-none", muted && "opacity-50")}
                 onPointerDown={(event) => onPill(event.target) && session.listen()}
                 onKeyDown={(event) => {
                   if ((event.key === " " || event.key === "Enter") && !event.repeat && onPill(event.target)) session.listen()

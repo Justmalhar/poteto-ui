@@ -47,7 +47,7 @@ const MODEL_ITEMS = MODELS.map((model) => ({ value: model.id, label: model.name 
 function AgentGlyph({ avatar, className }: { avatar: AvatarKey; className?: string }) {
   const Icon = AVATAR_ICONS[avatar]
   return (
-    <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full bg-wash text-foreground [&_svg]:size-5", className)}>
+    <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full bg-signal/10 text-signal [&_svg]:size-5", className)}>
       <Icon />
     </span>
   )

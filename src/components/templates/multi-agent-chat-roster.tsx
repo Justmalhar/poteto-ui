@@ -23,7 +23,8 @@ const ICONS: Record<AgentId, React.ComponentType<{ className?: string }>> = {
 
 const icon = (agent: Agent) => {
   const Icon = ICONS[agent.id]
-  return <Icon />
+  const color = { planner: "text-chart-1", researcher: "text-chart-2", coder: "text-chart-3", reviewer: "text-ok" }
+  return <Icon className={color[agent.id]} />
 }
 
 function presence(run: AgentRun, status: AgentStatus): AgentPresence {

@@ -2,7 +2,7 @@
   "name": "empty-state",
   "title": "Empty State",
   "description": "Greets people on a new chat and gets them typing",
-  "lead": "The first screen of a new chat, with a large greeting, one line of guidance, the composer and a few suggestions. No illustrations, so the composer is the thing to look at.",
+  "lead": "Start a conversation with a greeting, a composer and suggested prompts. Add a brand mark or show longer questions in a list.",
   "tier": "ai",
   "category": "Thread",
   "release": "v0.1",
@@ -27,6 +27,16 @@
   ],
   "props": [
     {
+      "name": "suggestionLayout",
+      "type": "\"chips\" | \"list\"",
+      "description": "Display examples as chips or a list of prompts."
+    },
+    {
+      "name": "artwork",
+      "type": "ReactNode",
+      "description": "Decorative mark above a compact greeting."
+    },
+    {
       "name": "greeting",
       "type": "ReactNode",
       "description": "The headline. Display size once there is room, smaller on narrow screens."
@@ -40,7 +50,7 @@
       "name": "suggestions",
       "type": "Suggestion[]",
       "default": "[]",
-      "description": "Chips under the composer."
+      "description": "Prompts under the composer."
     },
     {
       "name": "onSubmit",

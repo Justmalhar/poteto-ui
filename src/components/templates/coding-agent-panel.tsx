@@ -23,7 +23,7 @@ function TreeItem({ node, depth, changed }: { node: TreeNode; depth: number; cha
           className="flex h-7 w-full min-w-0 items-center gap-1.5 rounded-xs pe-2 text-left text-ui font-medium text-foreground outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus"
         >
           <ChevronRightIcon aria-hidden className={cn("size-3.5 shrink-0 text-ink-3 transition-transform duration-[160ms] motion-reduce:transition-none", open && "rotate-90")} />
-          {open ? <FolderOpenIcon aria-hidden className="size-4 shrink-0 text-ink-3" /> : <FolderIcon aria-hidden className="size-4 shrink-0 text-ink-3" />}
+          {open ? <FolderOpenIcon aria-hidden className="size-4 shrink-0 text-chart-1" /> : <FolderIcon aria-hidden className="size-4 shrink-0 text-ink-3" />}
           <span className="truncate">{node.name}</span>
         </button>
         {open && (
@@ -67,7 +67,7 @@ function CodingAgentPanel({ run, className }: { run: CodingSession; className?: 
   const testsLive = ranTests && session.index === terminalIndex && session.status === "running"
 
   return (
-    <Tabs defaultValue="diff" className={cn("flex h-full min-h-0 flex-col gap-3 p-3", className)}>
+    <Tabs defaultValue={session ? "diff" : "files"} className={cn("flex h-full min-h-0 flex-col gap-3 p-3", className)}>
       <TabsList className="w-full">
         <TabsTrigger value="diff">
           <GitCompareIcon aria-hidden />

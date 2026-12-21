@@ -1412,6 +1412,10 @@
           "type": "registry:block"
         },
         {
+          "path": "src/components/templates/poteto-mark.tsx",
+          "type": "registry:block"
+        },
+        {
           "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
         }
@@ -2132,6 +2136,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
+        "@poteto/button",
         "@poteto/composer",
         "@poteto/suggestions"
       ],
@@ -3517,7 +3522,6 @@
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/badge",
         "@poteto/button",
         "@poteto/chat-settings",
         "@poteto/empty",
@@ -3600,6 +3604,10 @@
         },
         {
           "path": "src/components/templates/onboarding-ready.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
           "type": "registry:block"
         }
       ]
@@ -3907,7 +3915,9 @@
         "@poteto/input-group",
         "@poteto/kbd",
         "@poteto/model-picker",
+        "@poteto/sheet",
         "@poteto/textarea",
+        "@poteto/thread",
         "@poteto/toast",
         "@poteto/toggle-group"
       ],
@@ -3942,6 +3952,8 @@
         "@poteto/utils",
         "@poteto/badge",
         "@poteto/button",
+        "@poteto/chat-starter",
+        "@poteto/composer",
         "@poteto/empty",
         "@poteto/field",
         "@poteto/input",
@@ -3949,6 +3961,7 @@
         "@poteto/select",
         "@poteto/sheet",
         "@poteto/textarea",
+        "@poteto/thread",
         "@poteto/toast"
       ],
       "files": [
@@ -4618,6 +4631,10 @@
         {
           "path": "src/components/templates/sign-in-panel.tsx",
           "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -4646,7 +4663,7 @@
           "type": "registry:block"
         },
         {
-          "path": "src/components/docs/logo.tsx",
+          "path": "src/components/templates/poteto-mark.tsx",
           "type": "registry:block"
         },
         {
@@ -5160,6 +5177,10 @@
         },
         {
           "path": "src/components/templates/thread-list-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
           "type": "registry:block"
         }
       ]

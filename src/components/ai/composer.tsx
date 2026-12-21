@@ -40,6 +40,7 @@ type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children">
   status?: ComposerStatus
   placeholder?: string
   disabled?: boolean
+  stacked?: boolean
   maxRows?: number
   accept?: string
   attachments?: React.ReactNode
@@ -61,6 +62,7 @@ function Composer({
   status = "idle",
   placeholder = "Ask anything",
   disabled = false,
+  stacked = false,
   maxRows = 8,
   accept,
   attachments,
@@ -157,6 +159,7 @@ function Composer({
       className={cn(
         "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-none",
         stroke && "shadow-ring",
+        stacked && "gap-3 rounded-lg p-3 focus-within:shadow-focus",
         "data-drag:bg-wash data-drag:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         disabled && "opacity-50 [&_button:disabled]:opacity-100",
         className
@@ -188,8 +191,8 @@ function Composer({
       {attachments}
       <div
         ref={rowRef}
-        data-multiline={multiline || undefined}
-        className="group/row flex items-end gap-x-2.5 gap-y-1 data-multiline:flex-wrap"
+        data-multiline={stacked || multiline || undefined}
+        className={cn("group/row flex items-end gap-x-2.5 data-multiline:flex-wrap", stacked ? "gap-y-4" : "gap-y-1")}
       >
         {onFiles && (
           <>
@@ -243,7 +246,8 @@ function Composer({
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              "block h-9 w-full resize-none rounded-sm bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-focus",
+              "block h-9 w-full resize-none rounded-sm bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground",
+              !stacked && "focus-visible:shadow-focus",
               "transition-[height] duration-[220ms] ease-fold motion-reduce:transition-none"
             )}
           />

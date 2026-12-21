@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { GitBranchIcon, GitPullRequestIcon, PanelRightIcon, SquarePenIcon } from "lucide-react"
+import { GitBranchIcon, GitPullRequestIcon, PanelRightIcon, SquarePenIcon, SquareTerminalIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
@@ -95,10 +95,12 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
         <div className="flex min-h-0 flex-1">
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             {empty ? (
-              <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
+              <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto pt-4 pb-12">
                 <EmptyState
+                  suggestionLayout="list"
+                  artwork={<SquareTerminalIcon className="size-11 rounded-sm bg-primary p-2 text-primary-foreground" strokeWidth={1.65} />}
                   greeting="What should we fix?"
-                  description="The agent reads your code, edits it and asks before it runs a command."
+                  description="Review edits and approve commands before they run."
                   suggestions={suggestions}
                   onSubmit={start}
                   composer={composer}

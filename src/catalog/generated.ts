@@ -2754,6 +2754,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/chat-composer.tsx",
       "src/components/templates/chat-turns.tsx",
       "src/components/templates/use-scripted-chat.tsx",
+      "src/components/templates/poteto-mark.tsx",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -2784,13 +2785,13 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "description",
         "type": "ReactNode",
-        "default": "\"Ask about code, data or docs. Replies come from a local script, so nothing leaves the page.\"",
+        "default": "\"Ask a question, attach a file, or try a prompt below.\"",
         "description": "Muted line under the greeting."
       },
       {
         "name": "suggestions",
         "type": "Suggestion[]",
-        "default": "SUGGESTIONS",
+        "default": "STARTERS",
         "description": "Chips under the composer on the empty state. Picking one sends it."
       },
       {
@@ -3544,6 +3545,11 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "props": [
+      {
+        "name": "stacked",
+        "type": "boolean",
+        "description": "Keep the input above the action row, even for a short message."
+      },
       {
         "name": "status",
         "type": "\"idle\" | \"streaming\"",
@@ -5221,7 +5227,7 @@ export const catalog: CatalogMeta[] = [
     "name": "empty-state",
     "title": "Empty State",
     "description": "Greets people on a new chat and gets them typing",
-    "lead": "The first screen of a new chat, with a large greeting, one line of guidance, the composer and a few suggestions. No illustrations, so the composer is the thing to look at.",
+    "lead": "Start a conversation with a greeting, a composer and suggested prompts. Add a brand mark or show longer questions in a list.",
     "tier": "ai",
     "category": "Thread",
     "release": "v0.1",
@@ -5246,6 +5252,16 @@ export const catalog: CatalogMeta[] = [
     ],
     "props": [
       {
+        "name": "suggestionLayout",
+        "type": "\"chips\" | \"list\"",
+        "description": "Display examples as chips or a list of prompts."
+      },
+      {
+        "name": "artwork",
+        "type": "ReactNode",
+        "description": "Decorative mark above a compact greeting."
+      },
+      {
         "name": "greeting",
         "type": "ReactNode",
         "description": "The headline. Display size once there is room, smaller on narrow screens."
@@ -5259,7 +5275,7 @@ export const catalog: CatalogMeta[] = [
         "name": "suggestions",
         "type": "Suggestion[]",
         "default": "[]",
-        "description": "Chips under the composer."
+        "description": "Prompts under the composer."
       },
       {
         "name": "onSubmit",
@@ -5273,6 +5289,7 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": [
+      "@poteto/button",
       "@poteto/composer",
       "@poteto/suggestions"
     ]
@@ -8881,7 +8898,6 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": [
-      "@poteto/badge",
       "@poteto/button",
       "@poteto/chat-settings",
       "@poteto/empty",
@@ -8960,7 +8976,8 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/onboarding-data.ts",
       "src/components/templates/onboarding-steps.tsx",
       "src/components/templates/onboarding-try.tsx",
-      "src/components/templates/onboarding-ready.tsx"
+      "src/components/templates/onboarding-ready.tsx",
+      "src/components/templates/poteto-mark.tsx"
     ],
     "dependencies": [
       "lucide-react",
@@ -10018,7 +10035,9 @@ export const catalog: CatalogMeta[] = [
       "@poteto/input-group",
       "@poteto/kbd",
       "@poteto/model-picker",
+      "@poteto/sheet",
       "@poteto/textarea",
+      "@poteto/thread",
       "@poteto/toast",
       "@poteto/toggle-group"
     ]
@@ -10098,6 +10117,8 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/badge",
       "@poteto/button",
+      "@poteto/chat-starter",
+      "@poteto/composer",
       "@poteto/empty",
       "@poteto/field",
       "@poteto/input",
@@ -10105,6 +10126,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/select",
       "@poteto/sheet",
       "@poteto/textarea",
+      "@poteto/thread",
       "@poteto/toast"
     ]
   },
@@ -10567,7 +10589,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "description",
         "type": "ReactNode",
-        "default": "\"Answers come with the sources they were read from.\"",
+        "default": "\"Search the web, papers or code and follow the citations.\"",
         "description": "Muted line under the greeting."
       },
       {
@@ -11541,7 +11563,8 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/sign-in-data.ts",
       "src/components/templates/sign-in-form.tsx",
       "src/components/templates/sign-in-steps.tsx",
-      "src/components/templates/sign-in-panel.tsx"
+      "src/components/templates/sign-in-panel.tsx",
+      "src/components/templates/poteto-mark.tsx"
     ],
     "dependencies": [
       "lucide-react",
@@ -11632,7 +11655,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/sections/site-footer.tsx",
       "src/components/sections/site-footer-controls.tsx",
-      "src/components/docs/logo.tsx",
+      "src/components/templates/poteto-mark.tsx",
       "src/components/sections/marketing-copy.tsx"
     ],
     "dependencies": [
@@ -13140,7 +13163,8 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/templates/thread-list.tsx",
       "src/components/templates/thread-list-row.tsx",
-      "src/components/templates/thread-list-data.ts"
+      "src/components/templates/thread-list-data.ts",
+      "src/components/templates/poteto-mark.tsx"
     ],
     "dependencies": [
       "lucide-react"
