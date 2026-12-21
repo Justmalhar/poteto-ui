@@ -100,31 +100,62 @@ export function DocsArticle({ toc, children }: { toc: TocEntry[]; children: Reac
   )
 }
 
-export function DocsTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+export function DocsTable({ head, rows, layout = "standard" }: {
+  head: string[]
+  rows: ReactNode[][]
+  layout?: "standard" | "props"
+}) {
+  const props = layout === "props"
+  const stack = props || head.length > 2
   return (
-    <div className="overflow-x-auto rounded-lg shadow-ring">
-      <table className="w-full min-w-[520px] text-left text-ui">
-        <thead className="bg-wash text-muted-foreground">
+    <div className="@container/table overflow-hidden rounded-lg bg-card text-ui text-ink-76 shadow-ring [overflow-wrap:anywhere]">
+      <table className={cn("w-full text-left", stack && "hidden @2xl/table:table", props && "table-fixed")}>
+        {props && (
+          <colgroup>
+            <col className="w-[22%]" />
+            <col className="w-[29%]" />
+            <col className="w-[14%]" />
+            <col />
+          </colgroup>
+        )}
+        <thead className="bg-wash-faint text-foreground">
           <tr>
             {head.map((cell) => (
-              <th key={cell} className="h-9 px-4 font-medium whitespace-nowrap">
+              <th scope="col" key={cell} className="h-9 px-3 font-medium @3xl/table:px-4">
                 {cell}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, index) => (
-            <tr key={index} className="border-t border-border align-top">
-              {row.map((cell, column) => (
-                <td key={column} className={cn("px-4 py-2.5", column ? "font-normal text-muted-foreground" : "font-mono text-caption whitespace-nowrap")}>
-                  {cell}
-                </td>
+          {rows.map(([label, ...cells], index) => (
+            <tr key={index} className="border-t border-border align-baseline hover:bg-wash-faint">
+              <th scope="row" className={cn("px-3 py-3 text-left font-medium text-foreground @3xl/table:px-4", !props && "w-1/3 @2xl/table:w-1/4")}>
+                {label}
+              </th>
+              {cells.map((cell, column) => (
+                <td key={column} className="px-3 py-3 @3xl/table:px-4">{cell}</td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
+      {stack && (
+        <dl className="divide-y divide-border @2xl/table:hidden">
+          {rows.map(([name, ...cells], index) => (
+            <div key={index} className="space-y-2 p-4">
+              <dt className="text-label text-foreground">{name}</dt>
+              {cells.slice(0, -1).map((cell, column) => (
+                <dd key={column} className="grid grid-cols-[4rem_1fr] gap-2">
+                  <span>{head[column + 1]}</span>
+                  <span>{cell}</span>
+                </dd>
+              ))}
+              <dd>{cells.at(-1)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   )
 }

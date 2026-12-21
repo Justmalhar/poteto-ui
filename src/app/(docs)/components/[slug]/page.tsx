@@ -172,46 +172,26 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
 
       {item.props?.length ? (
         <DocsSection id="props" title="API reference">
-          <div className="hidden overflow-hidden rounded-lg shadow-ring sm:block">
-            <table className="w-full text-left text-ui">
-              <thead className="bg-wash text-muted-foreground">
-                <tr>
-                  <th className="h-9 px-4 font-medium">Prop</th>
-                  <th className="h-9 px-4 font-medium">Type</th>
-                  <th className="h-9 px-4 font-medium">Default</th>
-                  <th className="h-9 px-4 font-medium">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                {item.props.map((prop) => (
-                  <tr key={prop.name} className="border-t border-border align-top">
-                    <td className="px-4 py-2.5 font-mono text-caption whitespace-nowrap">{prop.name}</td>
-                    <td className="px-4 py-2.5 font-mono text-caption break-words text-muted-foreground">{prop.type}</td>
-                    <td className="px-4 py-2.5 font-mono text-caption whitespace-nowrap">{prop.default ?? "none"}</td>
-                    <td className="min-w-[200px] px-4 py-2.5 font-normal text-muted-foreground">{prop.description}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <dl className="flex flex-col overflow-hidden rounded-lg shadow-ring sm:hidden">
-            {item.props.map((prop, index) => (
-              <div key={prop.name} className={index ? "flex flex-col gap-1.5 border-t border-border p-4" : "flex flex-col gap-1.5 p-4"}>
-                <dt className="flex items-baseline justify-between gap-3 font-mono text-caption">
-                  <span className="text-foreground">{prop.name}</span>
-                  <span className="text-muted-foreground">{prop.default ?? "none"}</span>
-                </dt>
-                <dd className="font-mono text-caption break-words text-muted-foreground">{prop.type}</dd>
-                <dd className="text-ui font-normal text-muted-foreground">{prop.description}</dd>
-              </div>
-            ))}
-          </dl>
+          <DocsTable
+            layout="props"
+            head={["Prop", "Type", "Default", "Description"]}
+            rows={item.props.map((prop) => [
+              <code key="name" className="font-mono font-medium">{prop.name}</code>,
+              <code key="type" className="font-mono text-signal dark:text-[color-mix(in_srgb,var(--pt-signal)_65%,white)]">{prop.type}</code>,
+              prop.default == null ? (
+                <span key="none" className="text-ink-64">None</span>
+              ) : (
+                <code key="default" className="box-decoration-clone rounded-xs bg-ember/8 px-1.5 py-0.5 font-mono text-ember">{prop.default}</code>
+              ),
+              prop.description,
+            ])}
+          />
         </DocsSection>
       ) : null}
 
       {a11y && (
         <DocsSection id="accessibility" title="Accessibility">
-          <p className="max-w-2xl text-prose text-muted-foreground">Read from the component source, so this lists what the code sets, not what it promises.</p>
+          <p className="max-w-2xl text-prose text-muted-foreground">Accessibility features found in the component source.</p>
           <DocsTable
             head={["Source", "What it uses"]}
             rows={[
@@ -267,7 +247,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
 function Chips({ values, code }: { values: string[]; code?: boolean }) {
   return (
     <span className="flex flex-wrap gap-1.5">
-      {values.map((value) => (code ? <InlineCode key={value}>{value}</InlineCode> : <span key={value} className="text-foreground">{value}</span>))}
+      {values.map((value) => (code ? <code key={value} className="rounded-xs bg-signal/6 px-1.5 py-0.5 font-mono text-signal dark:text-[color-mix(in_srgb,var(--pt-signal)_65%,white)]">{value}</code> : <span key={value} className="text-foreground">{value}</span>))}
     </span>
   )
 }
