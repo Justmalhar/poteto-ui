@@ -108,8 +108,8 @@ function SidebarChat({
 
   const composer = (
     <Composer
-      stacked={empty}
-      model={empty ? <ModelPicker models={MODELS} value={model} onValueChange={setModel} align="end" /> : undefined}
+      stacked
+      model={<ModelPicker models={MODELS} value={model} onValueChange={setModel} />}
       status={chat.busy ? "streaming" : "idle"}
       onSubmit={send}
       autoFocus={sent}
@@ -133,7 +133,6 @@ function SidebarChat({
             <PanelLeftIcon aria-hidden />
           </Button>
           <h1 className="min-w-0 flex-1 truncate px-1 text-label font-medium text-foreground">{active?.title ?? "Chat"}</h1>
-          {!empty && <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" align="end" />}
           <Button
             size="icon-sm"
             aria-label="New chat"

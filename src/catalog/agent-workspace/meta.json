@@ -30,7 +30,7 @@
     {
       "name": "defaultModel",
       "type": "string",
-      "default": "\"poteto-large\"",
+      "default": "\"claude-opus\"",
       "description": "Model selected in the composer on first render."
     },
     {

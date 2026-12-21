@@ -21,7 +21,7 @@
     {
       "id": "composer-1",
       "title": "Full toolbar",
-      "description": "Attach, model, dictation and a send button that wakes up once you type"
+      "description": "Attach files, switch models and send a local message"
     },
     {
       "id": "composer-2",
@@ -48,7 +48,7 @@
     {
       "name": "stacked",
       "type": "boolean",
-      "description": "Keep the input above the action row, even for a short message."
+      "description": "Keep the field above the toolbar. Defaults to true when a model picker is present."
     },
     {
       "name": "status",
@@ -64,7 +64,7 @@
     {
       "name": "onFiles",
       "type": "(files: File[]) => void",
-      "description": "Shows the plus button and enables dropping files onto the composer."
+      "description": "Shows the paperclip button and enables dropping files onto the composer."
     },
     {
       "name": "model",
@@ -139,7 +139,7 @@
     {
       "name": "accept",
       "type": "string",
-      "description": "File types the plus button offers, as in an input accept attribute."
+      "description": "File types the paperclip button offers, as in an input accept attribute."
     },
     {
       "name": "autoFocus",

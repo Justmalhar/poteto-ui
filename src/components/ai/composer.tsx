@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowUpIcon, MicIcon, PlusIcon } from "lucide-react"
+import { ArrowUpIcon, MicIcon, PaperclipIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ function Composer({
   status = "idle",
   placeholder = "Ask anything",
   disabled = false,
-  stacked = false,
+  stacked: stackedProp,
   maxRows = 8,
   accept,
   attachments,
@@ -76,6 +76,7 @@ function Composer({
   onDrop,
   ...props
 }: ComposerProps) {
+  const stacked = stackedProp ?? Boolean(model)
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const [dragging, setDragging] = React.useState(false)
@@ -159,7 +160,7 @@ function Composer({
       className={cn(
         "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-none",
         stroke && "shadow-ring",
-        stacked && "gap-3 rounded-lg p-3 focus-within:shadow-focus",
+        stacked && "rounded-lg p-2 focus-within:shadow-focus",
         "data-drag:bg-wash data-drag:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         disabled && "opacity-50 [&_button:disabled]:opacity-100",
         className
@@ -192,35 +193,8 @@ function Composer({
       <div
         ref={rowRef}
         data-multiline={stacked || multiline || undefined}
-        className={cn("group/row flex items-end gap-x-2.5 data-multiline:flex-wrap", stacked ? "gap-y-4" : "gap-y-1")}
+        className={cn("group/row flex items-end gap-x-2.5 data-multiline:flex-wrap", stacked ? "items-center gap-x-1 gap-y-4" : "gap-y-1")}
       >
-        {onFiles && (
-          <>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Add files"
-              disabled={disabled}
-              onClick={() => fileRef.current?.click()}
-              className="text-ink-3 hover:text-foreground [&_svg:not([class*='size-'])]:size-[18px]"
-            >
-              <PlusIcon aria-hidden />
-            </Button>
-            <input
-              ref={fileRef}
-              type="file"
-              multiple
-              accept={accept}
-              disabled={disabled}
-              hidden
-              onChange={(event) => {
-                if (event.target.files) addFiles(event.target.files)
-                event.target.value = ""
-              }}
-            />
-          </>
-        )}
         <div className="relative min-w-0 flex-1 group-data-multiline/row:order-first group-data-multiline/row:basis-full">
           <span aria-hidden className="pointer-events-none invisible absolute inset-0 overflow-clip">
             <span ref={probeRef} className="block w-max px-1.5 text-title whitespace-pre">
@@ -252,8 +226,35 @@ function Composer({
             )}
           />
         </div>
+        {onFiles && (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Add files"
+              disabled={disabled}
+              onClick={() => fileRef.current?.click()}
+              className={cn("text-ink-3 hover:text-foreground", stacked ? "size-8" : "order-first group-data-multiline/row:order-none")}
+            >
+              <PaperclipIcon aria-hidden className="size-4" />
+            </Button>
+            <input
+              ref={fileRef}
+              type="file"
+              multiple
+              accept={accept}
+              disabled={disabled}
+              hidden
+              onChange={(event) => {
+                if (event.target.files) addFiles(event.target.files)
+                event.target.value = ""
+              }}
+            />
+          </>
+        )}
         {(model || tools || onMic) && (
-          <div inert={disabled} className="flex shrink-0 items-center gap-1.5 group-data-multiline/row:ms-auto">
+          <div inert={disabled} className={cn("flex items-center gap-1.5", stacked ? "min-w-0 flex-1" : "shrink-0 group-data-multiline/row:ms-auto")}>
             {tools}
             {model}
             {onMic && (
@@ -278,7 +279,10 @@ function Composer({
             textareaRef.current?.focus()
             onStop?.()
           }}
-          className={model || tools || onMic ? undefined : "group-data-multiline/row:ms-auto"}
+          className={cn(
+            !model && !tools && !onMic && "group-data-multiline/row:ms-auto",
+            stacked && "size-8 data-[state=empty]:bg-primary data-[state=empty]:text-primary-foreground"
+          )}
         />
       </div>
     </form>

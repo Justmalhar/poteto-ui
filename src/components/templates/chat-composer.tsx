@@ -2,14 +2,19 @@
 
 import * as React from "react"
 import { Attachments, type ComposerAttachment } from "@/components/ai/attachments"
+import { ProviderIcon } from "@/components/ai/icons"
+import { PotetoMark } from "@/components/templates/poteto-mark"
 import { Composer } from "@/components/ai/composer"
 import { ComposerPanel, ComposerPanelContext, ComposerPanelGroup } from "@/components/ai/composer-panel"
 import { ModelPicker, type ModelOption } from "@/components/ai/model-picker"
 
 const MODELS: ModelOption[] = [
-  { id: "poteto-large", name: "Poteto Large", description: "Best for code and long answers" },
-  { id: "poteto-fast", name: "Poteto Fast", description: "Quick replies for everyday questions" },
-  { id: "poteto-mini", name: "Poteto Mini", description: "Lowest cost, short context" },
+  { id: "claude-opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" />, description: "Complex reasoning and code" },
+  { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" />, description: "Writing and analysis" },
+  { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" />, description: "Long documents and images" },
+  { id: "poteto-large", name: "Poteto Large", icon: <PotetoMark className="text-signal" />, description: "Best for code and long answers" },
+  { id: "poteto-fast", name: "Poteto Fast", icon: <PotetoMark className="text-signal" />, description: "Quick replies for everyday questions" },
+  { id: "poteto-mini", name: "Poteto Mini", icon: <PotetoMark className="text-signal" />, description: "Lowest cost, short context" },
 ]
 
 const modelName = (id: string) => MODELS.find((model) => model.id === id)?.name ?? MODELS[0].name
@@ -134,7 +139,7 @@ function ChatComposer({
         onValueChange={onValueChange}
         onEditLast={onEditLast}
         attachments={<Attachments items={files.items} onRemove={files.remove} className="px-1 pt-1" />}
-        model={<ModelPicker models={MODELS} value={model} onValueChange={onModelChange} align="end" />}
+        model={<ModelPicker models={MODELS} value={model} onValueChange={onModelChange} align="start" />}
       />
       <ComposerPanel className="px-2">
         <ComposerPanelGroup>{panel}</ComposerPanelGroup>

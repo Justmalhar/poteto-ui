@@ -90,7 +90,7 @@ function ChatStarter({
 
   const composer = (
     <ChatComposer
-      stacked={empty}
+      stacked
       model={model}
       onModelChange={setModel}
       usedK={chat.usedK}

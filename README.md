@@ -43,7 +43,7 @@ npx shadcn@latest add @poteto/composer
 yarn dlx shadcn@latest add @poteto/composer
 ```
 
-Every item depends on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. If the CLI prompts to replace your existing helper, merge [the Poteto configuration](src/lib/utils.ts) into your helper file and keep other exports. Your existing theme values may take precedence. Load the fonts and expose their variables.
+Provider icons work on their own. Other components depend on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. If the CLI prompts to replace your existing helper, merge [the Poteto configuration](src/lib/utils.ts) into your helper file and keep other exports. Your existing theme values may take precedence. Load the fonts and expose their variables.
 
 ```tsx
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
@@ -56,6 +56,27 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 Then point `--font-sans`, `--font-display` and `--font-mono` in your `@theme inline` block at `var(--font-inter)`, `var(--font-jakarta)` and `var(--font-geist-mono)`.
 
 For a manual install, copy `src/lib/utils.ts` for the configured `cn` helper and merge the Poteto foundation item into `globals.css` before copying a component. The foundation supplies the wash ladder, type scale, radii and motion utilities that component source expects.
+
+## Provider icons
+
+Use the install command above with `@poteto/icons`. The two files only need React.
+
+```tsx
+import { ProviderIcon } from "@/components/ai/icons"
+
+export function ModelLabel() {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <ProviderIcon provider="claude" size={16} />
+      Claude
+    </span>
+  )
+}
+```
+
+Pass `variant="mono"` to inherit the text color. Supply an `aria-label` when the icon stands alone. The module also exports `providers`, `providerNames` and the `Provider` type.
+
+The SVG artwork comes from [LobeHub Icons](https://github.com/lobehub/lobe-icons) under the MIT license. Run `bun scripts/provider-icons.ts` to regenerate the local SVG components from the pinned development dependency. The generated file includes the license.
 
 ## Develop
 

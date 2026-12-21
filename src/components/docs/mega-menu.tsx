@@ -199,6 +199,11 @@ function MultiTierPanel({ tiers }: { tiers: SidebarGroup[] }) {
                 </Tile>
               )}
               <TierHeading group={group} />
+              {group.tier === "ai" && (
+                <PanelLink href="/components/icons" className="h-8 justify-between text-ui">
+                  Provider icons <ArrowRightIcon aria-hidden className="size-3.5" />
+                </PanelLink>
+              )}
               <CategoryList group={group} />
               <BrowseAll group={group} />
             </div>

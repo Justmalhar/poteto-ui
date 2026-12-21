@@ -67,7 +67,7 @@ export function TierIndex({ tier }: { tier: Tier }) {
 }
 
 const highlights: Partial<Record<Tier, string[]>> = {
-  ai: ["voice-orb", "composer", "context-meter", "agent-plan", "code-diff", "tool-approval"],
+  ai: ["voice-orb", "composer", "icons", "agent-plan", "code-diff", "tool-approval"],
   generative: ["chart-answer", "weather-card", "stock-card", "place-card", "product-card", "flight-card"],
   template: ["chat-starter", "image-studio", "coding-agent", "research-chat"],
   dashboard: ["mission-control", "model-analytics", "usage-dashboard", "evals-dashboard"],

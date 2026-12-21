@@ -71,7 +71,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
 
   const composer = (
     <ChatComposer
-      stacked={empty}
+      stacked
       model={model}
       onModelChange={setModel}
       usedK={chat.usedK}

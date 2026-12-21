@@ -431,7 +431,7 @@ Approval for destructive tools: a slide-to-confirm track (bencho:slide-confirm) 
 
 #### 10.3.8 Composer (v0.1)
 
-`rounded-xl` (28px) slab, ring tier, padding 8. Textarea at `text-title` (16px, which also prevents iOS zoom), auto-grows from one line to 8 lines with `--pt-ease-fold`, placeholder in `--muted-foreground`. Single-line height 52px: 8px padding with 36px circles sitting flush inside it, 10px gap rhythm across the row (BoardUI's proportions, which match Poteto's control heights). Toolbar: attach (`+`, 36px ghost circle), model picker (wash chip), mic, then the action button.
+`rounded-xl` (28px) slab, ring tier, padding 8. Textarea at `text-title` (16px, which also prevents iOS zoom), auto-grows from one line to 8 lines with `--pt-ease-fold`, placeholder in `--muted-foreground`. Single-line height 52px: 8px padding with 36px circles sitting flush inside it, 10px gap rhythm across the row (BoardUI's proportions, which match Poteto's control heights). The compact toolbar uses a paperclip, optional tools and the action button. With a model picker the default is stacked, with a full-width input above a 32px paperclip and an icon-led model selector on the left. The solid 32px send circle stays on the right and remains disabled until there is text. The stacked card uses a 20px radius. Set `stacked={false}` for the compact layout.
 
 - **Action button:** 36px circle. Empty: `wash` with `arrow-up` at ink-52, disabled. With text: solid `--primary`. Generating: morphs in place to a stop square (12px, `rounded-dot`) in the same circle, spring `snappy`.
 - **Drag over:** the whole composer takes `wash` and the ring becomes a 1.5px inset ink ring at 28%.

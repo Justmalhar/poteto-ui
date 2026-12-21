@@ -42,7 +42,7 @@ export default function ComposerWithAttachments() {
   return (
     <div className="w-full max-w-[560px]">
       <Composer
-        placeholder="Drop files here or press plus"
+        placeholder="Drop files here or use the paperclip"
         onFiles={add}
         tools={<ContextRing used={124.6} />}
         attachments={<Attachments items={items} onRemove={(id) => setItems((prev) => prev.filter((item) => item.id !== id))} />}

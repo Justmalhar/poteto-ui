@@ -113,11 +113,15 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
           <details className="group">
             <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
             <div className="mt-3 flex flex-col gap-3">
-              <p className="text-ui text-muted-foreground">
-                Manual installs need the Poteto foundation first: add <InlineCode>@poteto/poteto</InlineCode> for the tokens and{" "}
-                <InlineCode>@poteto/utils</InlineCode> for the configured <InlineCode>cn</InlineCode> helper, then merge their{" "}
-                <InlineCode>globals.css</InlineCode> changes before copying this item.
-              </p>
+              {item.name === "icons" ? (
+                <p className="text-ui text-muted-foreground">Copy both files into your project. Icons only need React.</p>
+              ) : (
+                <p className="text-ui text-muted-foreground">
+                  Manual installs need the Poteto foundation first: add <InlineCode>@poteto/poteto</InlineCode> for the tokens and{" "}
+                  <InlineCode>@poteto/utils</InlineCode> for the configured <InlineCode>cn</InlineCode> helper, then merge their{" "}
+                  <InlineCode>globals.css</InlineCode> changes before copying this item.
+                </p>
+              )}
               {requires.length ? (
                 <p className="text-ui text-muted-foreground">
                   Add the Poteto items it builds on first:{" "}

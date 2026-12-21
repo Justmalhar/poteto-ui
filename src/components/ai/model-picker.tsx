@@ -13,6 +13,7 @@ type ModelOption = {
   id: string
   name: string
   description?: string
+  icon?: React.ReactNode
 }
 
 type ModelEffort = "low" | "medium" | "high"
@@ -91,12 +92,17 @@ function ModelPicker({
         render={
           <Button
             type="button"
-            variant="secondary"
+            variant={current?.icon ? "ghost" : "secondary"}
             size="sm"
-            className={cn("h-8 max-w-[14ch] gap-1 pr-2 pl-3 text-ui @sm:max-w-none", className)}
+            className={cn(
+              "h-8 min-w-0 max-w-[14ch] gap-1 pr-2 pl-3 text-ui @sm:max-w-none",
+              current?.icon && "max-w-[22ch] shrink gap-1.5 px-1.5",
+              className
+            )}
           />
         }
       >
+        {current?.icon && <span aria-hidden className="grid size-4 shrink-0 place-items-center [&_svg]:size-4!">{current.icon}</span>}
         <span className="truncate">{current?.name}</span>
         <ChevronsUpDownIcon aria-hidden className="size-3.5 text-ink-3" />
       </PopoverTrigger>
@@ -120,7 +126,7 @@ function ModelPicker({
               step(event.key === "Home" ? 0 : models.length - 1)
             }
           }}
-          className="flex flex-col gap-0.5"
+          className="flex max-h-[min(18rem,50svh)] flex-col gap-0.5 overflow-y-auto p-0.5"
         >
           {models.map((model, i) => {
             const selected = model.id === current?.id
@@ -145,6 +151,7 @@ function ModelPicker({
                     transition={reduce ? { duration: 0 } : SNAPPY}
                   />
                 )}
+                {model.icon && <span aria-hidden className="relative grid size-5 shrink-0 place-items-center [&_svg]:size-5">{model.icon}</span>}
                 <span className="relative flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-ui font-medium text-foreground">{model.name}</span>
                   {model.description && (

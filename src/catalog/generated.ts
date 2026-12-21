@@ -930,7 +930,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultModel",
         "type": "string",
-        "default": "\"poteto-large\"",
+        "default": "\"claude-opus\"",
         "description": "Model selected in the composer on first render."
       },
       {
@@ -2745,7 +2745,7 @@ export const catalog: CatalogMeta[] = [
     "name": "chat-starter",
     "title": "Chat Starter",
     "description": "A finished chat page with streaming, files, branches and undo",
-    "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the plus button, regenerate keeps every version, and it all runs from a local script with no API key.",
+    "lead": "A complete chat page built only from Poteto parts. Replies stream with code and a citation, files attach by drop or the paperclip button, regenerate keeps every version, and it all runs from a local script with no API key.",
     "tier": "template",
     "category": "Chat apps",
     "release": "v0.1",
@@ -2797,7 +2797,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultModel",
         "type": "string",
-        "default": "\"poteto-large\"",
+        "default": "\"claude-opus\"",
         "description": "Model selected in the composer on first render."
       },
       {
@@ -2814,6 +2814,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/composer",
       "@poteto/composer-panel",
       "@poteto/empty-state",
+      "@poteto/icons",
       "@poteto/inline-citation",
       "@poteto/markdown-text",
       "@poteto/message",
@@ -3521,7 +3522,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "composer-1",
         "title": "Full toolbar",
-        "description": "Attach, model, dictation and a send button that wakes up once you type"
+        "description": "Attach files, switch models and send a local message"
       },
       {
         "id": "composer-2",
@@ -3548,7 +3549,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "stacked",
         "type": "boolean",
-        "description": "Keep the input above the action row, even for a short message."
+        "description": "Keep the field above the toolbar. Defaults to true when a model picker is present."
       },
       {
         "name": "status",
@@ -3564,7 +3565,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "onFiles",
         "type": "(files: File[]) => void",
-        "description": "Shows the plus button and enables dropping files onto the composer."
+        "description": "Shows the paperclip button and enables dropping files onto the composer."
       },
       {
         "name": "model",
@@ -3639,7 +3640,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "accept",
         "type": "string",
-        "description": "File types the plus button offers, as in an input accept attribute."
+        "description": "File types the paperclip button offers, as in an input accept attribute."
       },
       {
         "name": "autoFocus",
@@ -6535,6 +6536,59 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "icons",
+    "title": "Icons",
+    "description": "AI provider logos for Claude, OpenAI, Gemini, DeepSeek and more",
+    "lead": "Render a provider mark next to a model name or use it on its own with an accessible label. The SVGs ship with your code. No remote images or runtime icon package required.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/icons.tsx",
+      "src/components/ai/provider-artwork.tsx"
+    ],
+    "inspiration": [
+      "LobeHub Icons (MIT)"
+    ],
+    "demos": [
+      {
+        "id": "icons-1",
+        "title": "Provider icons",
+        "description": "Search by name and select a logo to copy its JSX. Import ProviderIcon from @/components/ai/icons."
+      },
+      {
+        "id": "icons-2",
+        "title": "Model picker",
+        "description": "Pass a ProviderIcon to each model. The selected icon appears in the trigger."
+      }
+    ],
+    "props": [
+      {
+        "name": "provider",
+        "type": "Provider",
+        "description": "A key such as claude or openai. Import providers for the list of keys and providerNames for their display names."
+      },
+      {
+        "name": "variant",
+        "type": "\"color\" | \"mono\"",
+        "default": "\"color\"",
+        "description": "Use brand colors where available or inherit the text color."
+      },
+      {
+        "name": "size",
+        "type": "number | string",
+        "default": "20",
+        "description": "Width and height of the SVG."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Give a standalone icon a name. Icons beside a text label are decorative by default."
+      }
+    ],
+    "registryDependencies": []
+  },
+  {
     "name": "image-studio",
     "title": "Image Studio",
     "description": "A prompt to grid image studio with history, variations and upscale",
@@ -8211,8 +8265,8 @@ export const catalog: CatalogMeta[] = [
     "props": [
       {
         "name": "models",
-        "type": "{ id: string; name: string; description?: string }[]",
-        "description": "The options, in menu order."
+        "type": "{ id: string; name: string; description?: string; icon?: ReactNode }[]",
+        "description": "Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
       },
       {
         "name": "value",
@@ -11476,6 +11530,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/chat-composer.tsx",
       "src/components/templates/chat-turns.tsx",
       "src/components/templates/use-scripted-chat.tsx",
+      "src/components/templates/poteto-mark.tsx",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -11507,8 +11562,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultModel",
         "type": "string",
-        "default": "\"poteto-large\"",
-        "description": "Model selected in the header picker on first render."
+        "default": "\"claude-opus\"",
+        "description": "Model selected in the composer picker on first render."
       },
       {
         "name": "greeting",
@@ -11536,6 +11591,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/composer",
       "@poteto/composer-panel",
       "@poteto/empty-state",
+      "@poteto/icons",
       "@poteto/inline-citation",
       "@poteto/markdown-text",
       "@poteto/message",
@@ -15082,6 +15138,8 @@ export const demoLoaders: Record<string, () => Promise<{ default: ComponentType 
   "iconography/iconography-1": () => import("./iconography/demos/iconography-1"),
   "iconography/iconography-2": () => import("./iconography/demos/iconography-2"),
   "iconography/iconography-3": () => import("./iconography/demos/iconography-3"),
+  "icons/icons-1": () => import("./icons/demos/icons-1"),
+  "icons/icons-2": () => import("./icons/demos/icons-2"),
   "image-studio/image-studio-1": () => import("./image-studio/demos/image-studio-1"),
   "image-studio/image-studio-2": () => import("./image-studio/demos/image-studio-2"),
   "inline-citation/inline-citation-1": () => import("./inline-citation/demos/inline-citation-1"),

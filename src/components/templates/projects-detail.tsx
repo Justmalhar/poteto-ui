@@ -207,7 +207,7 @@ function ProjectDetail({ project, freshChat, onBack, onStar, onSaveInstructions,
           <Composer
             placeholder={`Start a chat in ${project.name}`}
             onSubmit={(value) => value.trim() && onStartChat(value.trim(), model)}
-            model={<ModelPicker models={MODELS} value={model} onValueChange={setModel} align="end" />}
+            model={<ModelPicker models={MODELS} value={model} onValueChange={setModel} align="start" />}
           />
           <section aria-labelledby="project-chats" className="flex min-w-0 flex-col overflow-hidden rounded-lg bg-card">
             <div className="flex items-center justify-between px-4 pt-4 pb-2">

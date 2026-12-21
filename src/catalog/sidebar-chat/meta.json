@@ -28,7 +28,7 @@
   ],
   "props": [
     { "name": "defaultThreads", "type": "ThreadSummary[]", "default": "THREADS", "description": "Chats in the sidebar on first render. Each prompt picks the scripted conversation it loads." },
-    { "name": "defaultModel", "type": "string", "default": "\"poteto-large\"", "description": "Model selected in the header picker on first render." },
+    { "name": "defaultModel", "type": "string", "default": "\"claude-opus\"", "description": "Model selected in the composer picker on first render." },
     { "name": "greeting", "type": "ReactNode", "default": "\"What's on your mind?\"", "description": "Large line on the new chat screen." },
     { "name": "suggestions", "type": "Suggestion[]", "default": "SUGGESTIONS", "description": "Chips on the new chat screen. Picking one sends it." },
     { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height." }

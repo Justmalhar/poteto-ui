@@ -34,6 +34,7 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
+    "@lobehub/icons-static-svg": "1.107.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

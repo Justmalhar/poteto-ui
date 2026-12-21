@@ -108,7 +108,7 @@ export default async function InstallationPage() {
         </P>
         <Code code={helper} lang="ts" label="lib/utils.ts" />
         <P>
-          Every item depends on <InlineCode>@poteto/utils</InlineCode>, which depends on <InlineCode>@poteto/poteto</InlineCode>, the
+          Provider icons work on their own. Other components depend on <InlineCode>@poteto/utils</InlineCode>, which depends on <InlineCode>@poteto/poteto</InlineCode>, the
           theme. The first install merges the Poteto tokens, utilities and keyframes into your <InlineCode>globals.css</InlineCode>, so
           later installs just add files.
         </P>

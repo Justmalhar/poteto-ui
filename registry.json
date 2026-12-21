@@ -1382,6 +1382,7 @@
         "@poteto/composer",
         "@poteto/composer-panel",
         "@poteto/empty-state",
+        "@poteto/icons",
         "@poteto/inline-citation",
         "@poteto/markdown-text",
         "@poteto/message",
@@ -2626,6 +2627,24 @@
         {
           "path": "src/components/ui/hover-card.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:component",
+      "title": "Icons",
+      "description": "AI provider logos for Claude, OpenAI, Gemini, DeepSeek and more",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ai/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/provider-artwork.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -4556,6 +4575,7 @@
         "@poteto/composer",
         "@poteto/composer-panel",
         "@poteto/empty-state",
+        "@poteto/icons",
         "@poteto/inline-citation",
         "@poteto/markdown-text",
         "@poteto/message",
@@ -4584,6 +4604,10 @@
         },
         {
           "path": "src/components/templates/use-scripted-chat.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
           "type": "registry:block"
         },
         {

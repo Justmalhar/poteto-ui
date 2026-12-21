@@ -191,7 +191,7 @@ function writeRegistry(metas: CatalogMeta[]) {
         title: meta.title,
         description: meta.description,
         dependencies: meta.dependencies ?? [],
-        registryDependencies: ["@poteto/utils", ...registryDependencies],
+        registryDependencies: meta.name === "icons" ? registryDependencies : ["@poteto/utils", ...registryDependencies],
         files: files.map((path) => ({ path, type: fileType(meta, path) })),
       }
     })
