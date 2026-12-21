@@ -53,6 +53,8 @@ bun run check          # validate the catalog, lint banned patterns, type check
 bun run registry:build # write public/r/*.json for the shadcn CLI
 ```
 
+Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production origin before deploying. It feeds `metadataBase`, the OG images, robots.txt and the sitemap. Unset, it falls back to `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, then localhost.
+
 ## Add a component
 
 1. Write the source in `src/components/ui/<name>.tsx` (Base) or `src/components/ai/<name>.tsx` (AI Elements).
