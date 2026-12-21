@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 import {
@@ -10,6 +11,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
+  useMessageScroller,
 } from "@/components/ui/message-scroller"
 
 type ThreadProps = React.ComponentProps<typeof MessageScroller> & {
@@ -37,8 +39,15 @@ function Thread({
   children,
   ...props
 }: ThreadProps) {
+  // Opened at the start, the thread follows only once a turn is added. Following from the first render
+  // pins it to the end whenever the seeded turns are still shorter than the threshold while they lay out.
+  const count = React.Children.count(children)
+  const [seeded] = React.useState(count)
+  const fromStart = defaultScrollPosition === "start"
+  const added = Math.max(0, count - seeded)
   return (
-    <MessageScrollerProvider autoScroll={autoScroll} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
+    <MessageScrollerProvider autoScroll={autoScroll && (!fromStart || added > 0)} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
+      {fromStart && autoScroll && <FollowAddedTurns added={added} />}
       <div data-slot="thread" className={cn("@container flex size-full min-h-0 flex-col", className)}>
         <MessageScroller className="flex-1" {...props}>
           <MessageScrollerViewport aria-label="Conversation">
@@ -55,6 +64,16 @@ function Thread({
       </div>
     </MessageScrollerProvider>
   )
+}
+
+/** Brings the end into view as each turn is added to a thread that opened at the start. */
+function FollowAddedTurns({ added }: { added: number }) {
+  const { scrollToEnd } = useMessageScroller()
+  const reduce = useReducedMotion()
+  React.useEffect(() => {
+    if (added > 0) scrollToEnd({ behavior: reduce ? "auto" : "smooth" })
+  }, [added, scrollToEnd, reduce])
+  return null
 }
 
 function ThreadItem({ className, ...props }: React.ComponentProps<typeof MessageScrollerItem>) {
