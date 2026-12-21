@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, XAxis, YAxis, type MouseHandlerDataParam } from "recharts"
+import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import type { LogEntry } from "@/components/dashboard/log-stream"
@@ -26,13 +26,12 @@ type LogsExplorerHistogramProps = {
   onRangeChange: (range: LogRange | null) => void
 }
 
-const indexOf = (s: MouseHandlerDataParam) => (s.activeTooltipIndex == null ? null : Number(s.activeTooltipIndex))
-
 /** Requests per minute, stacked by status. Drag across bars, or use Shift and the arrow keys, to pick a window. */
 function LogsExplorerHistogram({ entries, span, range, onRangeChange }: LogsExplorerHistogramProps) {
   const animate = !useReducedMotion()
   const hintId = React.useId()
   const [drag, setDrag] = React.useState<LogRange | null>(null)
+  const plotRef = React.useRef<HTMLDivElement>(null)
   const [first, last] = span
 
   const data = Array.from({ length: last - first + 1 }, (_, i) => ({ bucket: first + i, label: minuteLabel(first + i), ok: 0, limited: 0, failed: 0 }))
@@ -58,6 +57,26 @@ function LogsExplorerHistogram({ entries, span, range, onRangeChange }: LogsExpl
   const endDrag = () => {
     if (drag) commit(drag)
     setDrag(null)
+  }
+
+  // Pointer events, not the chart's mouse handlers, so a finger drags a window the same way a mouse does.
+  // The grid spans the plot, so its box maps a pointer x to a bucket.
+  const bucketAt = (e: React.PointerEvent, inside: boolean) => {
+    const plot = plotRef.current?.querySelector(".recharts-cartesian-grid")?.getBoundingClientRect()
+    if (!plot?.width) return null
+    if (inside && (e.clientY < plot.top || e.clientY > plot.bottom || e.clientX < plot.left || e.clientX > plot.right)) return null
+    return Math.min(data.length - 1, Math.max(0, Math.floor(((e.clientX - plot.left) / plot.width) * data.length)))
+  }
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    const i = bucketAt(e, true)
+    if (i === null) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    setDrag([i, i])
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const i = drag && bucketAt(e, false)
+    if (drag && i != null && i !== drag[1]) setDrag([drag[0], i])
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -86,24 +105,15 @@ function LogsExplorerHistogram({ entries, span, range, onRangeChange }: LogsExpl
       aria-describedby={hintId}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="-mx-1 cursor-crosshair rounded-sm px-1 outline-none select-none focus-visible:shadow-focus"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={() => setDrag(null)}
+      ref={plotRef}
+      className="-mx-1 cursor-crosshair touch-pan-y rounded-sm px-1 outline-none select-none focus-visible:shadow-focus"
     >
       <ChartContainer config={config} aria-label={summary} className="aspect-auto h-40 w-full" initialDimension={{ width: 640, height: 160 }}>
-        <BarChart
-          data={data}
-          margin={{ left: 0, right: 4, top: 6, bottom: 0 }}
-          barCategoryGap={1}
-          onMouseDown={(s) => {
-            const i = indexOf(s)
-            if (i !== null) setDrag([i, i])
-          }}
-          onMouseMove={(s) => {
-            const i = indexOf(s)
-            if (drag && i !== null && i !== drag[1]) setDrag([drag[0], i])
-          }}
-          onMouseUp={endDrag}
-          onMouseLeave={endDrag}
-        >
+        <BarChart data={data} margin={{ left: 0, right: 4, top: 6, bottom: 0 }} barCategoryGap={1}>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} minTickGap={28} />
           <YAxis tickLine={false} axisLine={false} width={28} allowDecimals={false} />
