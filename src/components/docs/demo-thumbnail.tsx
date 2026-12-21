@@ -18,8 +18,8 @@ export function DemoThumbnail({ id }: { id: string }) {
   const [mounted, setMounted] = useState(false)
   const [fit, setFit] = useState<Fit | null>(null)
 
-  // Mount only once the whole well is on screen: keeps the index light, and a demo that scrolls
-  // its own selection into view on mount (cmdk) has nothing to scroll.
+  // Mount as the well nears the screen to keep the index light. Demos must not scroll the page on
+  // mount: cmdk rows scroll only their list (ui/command confineScroll).
   useEffect(() => {
     const element = well.current
     if (!element) return
@@ -30,7 +30,7 @@ export function DemoThumbnail({ id }: { id: string }) {
           observer.disconnect()
         }
       },
-      { threshold: 0.99 }
+      { rootMargin: "200px 0px" }
     )
     observer.observe(element)
     return () => observer.disconnect()
