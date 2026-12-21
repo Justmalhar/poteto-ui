@@ -132,6 +132,7 @@ function ModelRouter({ models, presets = [], split: splitProp, defaultSplit, onS
               value={[split[m.id] ?? 0]}
               onValueChange={(v) => commit(rebalance(split, ids, m.id, Array.isArray(v) ? v[0] : v), "manual")}
               aria-label={`${m.name} share of traffic`}
+              getAriaValueText={(value) => `${value}%`}
               className="col-span-2 @md:col-span-1"
             />
           </li>

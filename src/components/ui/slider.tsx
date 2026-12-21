@@ -9,8 +9,10 @@ function Slider({
   max = 100,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  getAriaLabel,
+  getAriaValueText,
   ...props
-}: SliderPrimitive.Root.Props) {
+}: SliderPrimitive.Root.Props & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel" | "getAriaValueText">) {
   const current = value ?? defaultValue
   // A plain number is one thumb; only an empty value falls back to a two thumb range.
   const _values = Array.isArray(current) ? current : typeof current === "number" ? [current] : [min, max]
@@ -43,6 +45,9 @@ function Slider({
             // The name belongs on the thumb's input, where assistive tech focuses, not on the group.
             aria-label={ariaLabel && _values.length > 1 ? `${ariaLabel}, ${index === 0 ? "minimum" : "maximum"}` : ariaLabel}
             aria-labelledby={ariaLabelledBy}
+            // Per thumb props: what each thumb announces, such as "12M tokens" for a step on a log scale.
+            getAriaLabel={getAriaLabel}
+            getAriaValueText={getAriaValueText}
             className="relative block size-4 shrink-0 cursor-grab rounded-full bg-primary shadow-[0_0_0_2px_var(--card)] transition-[box-shadow,scale] duration-[160ms] ease-out-soft select-none after:absolute after:-inset-3 active:scale-[0.96] has-[:focus-visible]:shadow-focus data-dragging:cursor-grabbing data-disabled:pointer-events-none motion-reduce:transition-none"
           />
         ))}

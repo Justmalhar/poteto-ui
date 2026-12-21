@@ -15,6 +15,7 @@ export default function VoiceOrbLevel() {
           value={[Math.round(level * 100)]}
           onValueChange={(v) => setLevel((Array.isArray(v) ? v[0] : v) / 100)}
           aria-label="Output level"
+          getAriaValueText={(value) => `${value}%`}
           className="flex-1"
         />
         <span className="w-9 text-end font-mono text-caption text-foreground tabular-nums">{Math.round(level * 100)}%</span>

@@ -105,15 +105,15 @@ function UsagePricing({
                   Tokens a month
                 </span>
                 <NumberTicker
-                  id={`${tokensId}-value`}
                   value={tokens}
                   format={{ notation: "compact", maximumFractionDigits: 1 }}
                   className="text-title font-medium"
                 />
               </div>
               <Slider
-                // The thumb's value is a step on a log scale, so its name carries the token count it stands for.
-                aria-labelledby={`${tokensId} ${tokensId}-value`}
+                // The thumb's value is a step on a log scale, so it announces the token count it stands for.
+                aria-labelledby={tokensId}
+                getAriaValueText={() => `${compact.format(tokens)} tokens`}
                 value={step}
                 min={0}
                 max={100}

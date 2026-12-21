@@ -60,6 +60,11 @@
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"horizontal\"",
       "description": "Vertical sliders need a height from their parent."
+    },
+    {
+      "name": "getAriaValueText",
+      "type": "(formattedValue: string, value: number, index: number) => string",
+      "description": "What each thumb announces in place of the bare number, such as \"40%\" or \"12M tokens\"."
     }
   ]
 }
