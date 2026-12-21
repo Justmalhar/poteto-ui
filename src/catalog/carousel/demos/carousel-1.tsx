@@ -11,7 +11,7 @@ export default function CarouselDefault() {
   // The arrows sit outside the carousel, so the padding keeps them in bounds.
   return (
     <div className="w-full max-w-sm px-12">
-      <Carousel>
+      <Carousel aria-label="Conversation starters">
         <CarouselContent>
           {starters.map((s) => (
             <CarouselItem key={s.title}>

@@ -14,7 +14,7 @@ type Block =
   | { type: "table"; head: string[]; rows: string[][]; align: ("left" | "center" | "right" | undefined)[] }
   | { type: "rule" }
 
-const FENCE = /^\s{0,3}(`{3,}|~{3,})\s*([\w+#.-]*)/
+const FENCE = /^( {0,3})(`{3,}(?!`)|~{3,}(?!~))[ \t]*(.*)$/
 const HEADING = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/
 const RULE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/
 const LIST_ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/
@@ -24,9 +24,15 @@ const indentOf = (line: string) => line.match(/^\s*/)![0].length
 const splitRow = (line: string) =>
   line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim())
 
+function matchFence(line: string) {
+  const fence = line.match(FENCE)
+  if (fence?.[2][0] === "`" && fence[3].includes("`")) return null
+  return fence
+}
+
 function startsBlock(line: string, next?: string) {
   return (
-    FENCE.test(line) ||
+    !!matchFence(line) ||
     HEADING.test(line) ||
     RULE.test(line) ||
     LIST_ITEM.test(line) ||
@@ -48,16 +54,20 @@ function parseBlocks(source: string): Block[] {
       continue
     }
 
-    const fence = line.match(FENCE)
+    const fence = matchFence(line)
     if (fence) {
-      const marker = fence[1]
+      const [, indent, marker, info] = fence
+      const closer = new RegExp("^ {0,3}" + marker[0] + "{" + marker.length + ",}[ \\t]*$")
       const body: string[] = []
       i++
-      while (i < lines.length && !lines[i].trim().startsWith(marker)) body.push(lines[i++])
-      // A fence still being written mid-stream has no closing line yet.
+      while (i < lines.length && !closer.test(lines[i])) {
+        const line = lines[i++]
+        const spaces = line.match(/^ */)![0].length
+        body.push(line.slice(Math.min(indent.length, spaces)))
+      }
       const open = i >= lines.length
-      i++
-      blocks.push({ type: "code", language: fence[2] || "text", code: body.join("\n"), open })
+      if (!open) i++
+      blocks.push({ type: "code", language: info.trim().split(/\s+/, 1)[0] || "text", code: body.join("\n"), open })
       continue
     }
 
@@ -124,18 +134,66 @@ function parseBlocks(source: string): Block[] {
 }
 
 const INLINE =
-  /(`+)([^`]+?)\1|\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|\*(?!\s)(.+?)\*|(?<![\w])_(?!\s)(.+?)_(?![\w])|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<]+[^\s<.,:;"')\]])/g
+  /(`+)([^`]+?)\1|\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|\*(?!\s)(.+?)\*|(?<![\w])_(?!\s)(.+?)_(?![\w])|\[([^\]\n]+)\]\(|(https?:\/\/[^\s<>]+)/gi
 
 const safeHref = (href: string) => (/^(https?:|mailto:|\/|#)/i.test(href) ? href : undefined)
 
-function renderInline(text: string, key = "i"): React.ReactNode[] {
+function linkEnd(text: string, start: number) {
+  let depth = 0
+  for (let i = start; i < text.length; i++) {
+    const char = text[i]
+    if (/\s/.test(char)) break
+    if (char === "(") depth++
+    if (char === ")") {
+      if (depth === 0) return i
+      depth--
+    }
+  }
+  return -1
+}
+
+function trimBareUrl(url: string) {
+  const hostStart = url.indexOf("://") + 3
+  let depth = 0
+  let end = url.length
+  for (let i = hostStart; i < url.length; i++) {
+    if (url[i] === "(") depth++
+    if (url[i] === ")") {
+      if (depth === 0) {
+        end = i
+        break
+      }
+      depth--
+    }
+  }
+  const trimmed = url.slice(0, end).replace(/[.,:;'"!?\]]+$/, "")
+  return trimmed.length > hostStart ? trimmed : undefined
+}
+
+function renderInline(text: string, key = "i", links = true): React.ReactNode[] {
   const nodes: React.ReactNode[] = []
+  const tokens = new RegExp(INLINE)
   let last = 0
-  for (const match of text.matchAll(INLINE)) {
-    const index = match.index ?? 0
+  let match
+  while ((match = tokens.exec(text))) {
+    const index = match.index
+    const k = key + "-" + index
+    const [, , code, strong, strongAlt, del, em, emAlt, label, bare] = match
+    let end = tokens.lastIndex
+    let href = bare ? trimBareUrl(bare) : undefined
+    if (label !== undefined) {
+      const close = linkEnd(text, end)
+      if (close < 0) {
+        tokens.lastIndex = index + 1
+        continue
+      }
+      href = text.slice(end, close)
+      end = close + 1
+    } else if (bare && href) {
+      end = index + href.length
+    }
+
     if (index > last) nodes.push(text.slice(last, index))
-    const k = `${key}-${index}`
-    const [, , code, strong, strongAlt, del, em, emAlt, label, href, bare] = match
     if (code !== undefined) {
       nodes.push(
         <code key={k} className="rounded-xs bg-muted px-1.5 py-0.5 font-mono text-[0.867em]">
@@ -143,22 +201,22 @@ function renderInline(text: string, key = "i"): React.ReactNode[] {
         </code>
       )
     } else if (strong ?? strongAlt) {
-      nodes.push(<strong key={k} className="font-semibold">{renderInline(strong ?? strongAlt, k)}</strong>)
+      nodes.push(<strong key={k} className="font-semibold">{renderInline(strong ?? strongAlt, k, links)}</strong>)
     } else if (del) {
-      nodes.push(<del key={k} className="text-muted-foreground">{renderInline(del, k)}</del>)
+      nodes.push(<del key={k} className="text-muted-foreground">{renderInline(del, k, links)}</del>)
     } else if (em ?? emAlt) {
-      nodes.push(<em key={k}>{renderInline(em ?? emAlt, k)}</em>)
+      nodes.push(<em key={k}>{renderInline(em ?? emAlt, k, links)}</em>)
     } else {
-      const url = safeHref(href ?? bare)
-      const children = label ? renderInline(label, k) : bare
+      const url = links && href ? safeHref(href) : undefined
+      const children = label !== undefined ? renderInline(label, k, false) : href ?? bare
       nodes.push(
         url ? (
           <a
             key={k}
             href={url}
-            target={url.startsWith("http") ? "_blank" : undefined}
+            target={/^https?:/i.test(url) ? "_blank" : undefined}
             rel="noreferrer"
-            className="rounded-dot text-signal underline decoration-[color-mix(in_srgb,var(--pt-signal)_40%,transparent)] underline-offset-3 outline-none transition-colors duration-[160ms] hover:decoration-current focus-visible:shadow-focus"
+            className="rounded-dot text-signal underline decoration-[color-mix(in_srgb,var(--pt-signal)_40%,transparent)] underline-offset-3 outline-none transition-colors duration-[160ms] hover:decoration-current focus-visible:shadow-focus motion-reduce:transition-none"
           >
             {children}
           </a>
@@ -167,7 +225,8 @@ function renderInline(text: string, key = "i"): React.ReactNode[] {
         )
       )
     }
-    last = index + match[0].length
+    last = end
+    tokens.lastIndex = end
   }
   if (last < text.length) nodes.push(text.slice(last))
   return nodes

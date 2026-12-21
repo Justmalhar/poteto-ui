@@ -5,10 +5,10 @@ export default function CtaSectionInk() {
     <CtaSection
       variant="ink"
       title="Ship the assistant your users keep asking for."
-      description="Start on the free tier and scale to millions of messages without changing a line."
-      primaryAction={{ label: "Start building", href: "#" }}
-      secondaryAction={{ label: "See pricing", href: "#" }}
-      install="npx poteto init"
+      description="Add a composer with keyboard shortcuts, file attachments and a stop button."
+      primaryAction={{ label: "Start building", href: "/docs/installation" }}
+      secondaryAction={{ label: "View composer", href: "/components/composer" }}
+      install={{ slug: "composer" }}
     />
   )
 }

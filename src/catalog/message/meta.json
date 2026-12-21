@@ -12,7 +12,6 @@
     "src/components/ui/bubble.tsx"
   ],
   "dependencies": [
-    "motion",
     "@base-ui/react",
     "class-variance-authority"
   ],

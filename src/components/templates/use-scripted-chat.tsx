@@ -288,13 +288,19 @@ function useScriptedChat({ model }: { model: string }) {
 
   React.useEffect(() => () => clearTimeout(pending.current), [])
 
-  const lastUser = () => [...turns].reverse().find((turn): turn is UserTurn => turn.role === "user")
+  const lastUser = turns.findLast((turn): turn is UserTurn => turn.role === "user")
 
-  const send = (text: string, files: ComposerAttachment[] = []) => {
+  const send = (text: string, files: ComposerAttachment[] = [], editId?: string) => {
     const prompt = text.trim()
     if (!prompt || busy) return
-    const user: UserTurn = { id: nextId("u"), role: "user", text: prompt, files }
-    setTurns((prev) => [...prev, user])
+    const edited = lastUser?.id === editId ? lastUser : undefined
+    const user: UserTurn = edited
+      ? { ...edited, text: prompt, files: [...edited.files, ...files] }
+      : { id: nextId("u"), role: "user", text: prompt, files }
+    setTurns((prev) => {
+      const index = edited ? prev.findIndex((turn) => turn.id === edited.id) : -1
+      return [...(index < 0 ? prev : prev.slice(0, index)), user]
+    })
     setThinking(true)
     clearTimeout(pending.current)
     pending.current = setTimeout(() => {
@@ -307,7 +313,7 @@ function useScriptedChat({ model }: { model: string }) {
     if (thinking) {
       clearTimeout(pending.current)
       setThinking(false)
-      setTurns((prev) => [...prev, assistantTurn(scriptFor(lastUser()), model, "stopped")])
+      setTurns((prev) => [...prev, assistantTurn(scriptFor(lastUser), model, "stopped")])
       return
     }
     setTurns((prev) => mapAssistant(prev, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v))))
@@ -347,7 +353,7 @@ function useScriptedChat({ model }: { model: string }) {
     setThinking(false)
     const stopped = mapAssistant(turns, (turn) => mapVersions(turn, (v) => (v.status === "streaming" ? { ...v, status: "stopped" } : v)))
     // Mid think delay the last user turn has no reply yet; give it a stopped one, as stop() does, so Undo restores a resumable thread.
-    const previous = thinking ? [...stopped, assistantTurn(scriptFor(lastUser()), model, "stopped")] : stopped
+    const previous = thinking ? [...stopped, assistantTurn(scriptFor(lastUser), model, "stopped")] : stopped
     setTurns([])
     return previous
   }
@@ -362,6 +368,7 @@ function useScriptedChat({ model }: { model: string }) {
 
   return {
     turns,
+    lastUser,
     thinking,
     busy,
     // ponytail: rough token estimate scaled so the ring visibly moves in a short demo; use the API's usage field in a real app

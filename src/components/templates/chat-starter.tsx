@@ -44,12 +44,22 @@ function ChatStarter({
   const empty = chat.turns.length === 0 && !chat.thinking
   // The composer remounts when the empty state gives way to the thread; refocus it only once the user has sent, never on load.
   const [sent, setSent] = React.useState(false)
+  const [draft, setDraft] = React.useState("")
+  const [editingId, setEditingId] = React.useState<string>()
+  const lastUser = chat.lastUser
+  const editLast = !chat.busy && lastUser ? () => {
+    setDraft(lastUser.text)
+    setEditingId(lastUser.id)
+  } : undefined
   const send = (text: string, attached: ComposerAttachment[]) => {
     setSent(true)
-    chat.send(text, attached)
+    chat.send(text, attached, editingId)
+    setEditingId(undefined)
   }
 
   const newChat = () => {
+    setDraft("")
+    setEditingId(undefined)
     const previous = chat.reset()
     const id = toasts.add({
       title: "Chat cleared",
@@ -73,6 +83,9 @@ function ChatStarter({
       files={files}
       onSubmit={send}
       autoFocus={sent}
+      value={draft}
+      onValueChange={setDraft}
+      onEditLast={editLast}
       onStop={chat.stop}
       toastSlot={setToastSlot}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
@@ -102,7 +115,7 @@ function ChatStarter({
           )}
         </header>
         {empty ? (
-          <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
+          <div className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto py-4 @lg:pb-12">
             <EmptyState
               greeting={greeting}
               description={description}

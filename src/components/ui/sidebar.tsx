@@ -424,7 +424,7 @@ function SidebarGroupAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-full p-0 text-ink-3 outline-hidden transition-[background-color,color,scale] duration-[160ms] ease-out-soft active:scale-[0.96] group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-full p-0 text-ink-3 outline-hidden transition-[background-color,color,scale] duration-[160ms] ease-out-soft motion-safe:active:scale-[0.96] group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           className
         ),
       },

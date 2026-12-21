@@ -234,8 +234,10 @@
 
 @utility press {
   transition: scale var(--pt-dur-instant) var(--pt-ease-out);
-  &:active:not(:disabled):not([aria-disabled="true"]) {
-    scale: 0.96;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      scale: 0.96;
+    }
   }
 }
 

@@ -4,13 +4,16 @@ import * as React from "react"
 import { Composer } from "@/components/ai/composer"
 import { Thread, ThreadItem } from "@/components/ai/thread"
 
-type Turn = { id: string; role: "user" | "assistant"; text: string }
+type Turn =
+  | { id: string; role: "user"; text: string }
+  | { id: string; role: "assistant"; text: string; status: "streaming" | "complete" | "stopped" }
 
 const HISTORY: Turn[] = [
   { id: "u1", role: "user", text: "Why does my React list re-render every row when only one item changes?" },
   {
     id: "a1",
     role: "assistant",
+    status: "complete",
     text: "Usually because each row receives a new prop on every render, most often an inline callback or an object literal. React compares props by reference, so a fresh function looks like a change even when it does the same thing.",
   },
   { id: "u2", role: "user", text: "How do I fix it without wrapping everything in useCallback?" },
@@ -23,35 +26,43 @@ function Bubble({ turn }: { turn: Turn }) {
   if (turn.role === "user") {
     return <div className="ml-auto max-w-[80%] rounded-lg bg-wash px-4 py-2.5 text-prose">{turn.text}</div>
   }
-  return <p className="text-prose text-foreground">{turn.text}</p>
+  return (
+    <>
+      {turn.text && <p className="text-prose text-foreground">{turn.text}</p>}
+      {turn.status === "stopped" && <p className="text-caption text-muted-foreground">Reply stopped</p>}
+    </>
+  )
 }
 
 export default function ThreadStreaming() {
   const [turns, setTurns] = React.useState<Turn[]>(HISTORY)
-  const [streaming, setStreaming] = React.useState(false)
+  const nextId = React.useRef(0)
+  const initialReply = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const timer = React.useRef<ReturnType<typeof setInterval>>(undefined)
+  const streaming = turns.some((turn) => turn.role === "assistant" && turn.status === "streaming")
 
-  const stream = React.useCallback((reply: string) => {
-    const id = `a${Date.now()}`
-    const words = reply.split(" ")
+  const stream = React.useCallback(() => {
+    const id = `reply-${nextId.current++}`
+    const words = REPLY.split(" ")
     let index = 0
-    setStreaming(true)
-    setTurns((prev) => [...prev, { id, role: "assistant", text: "" }])
+    clearTimeout(initialReply.current)
     clearInterval(timer.current)
+    setTurns((prev) => [...prev, { id, role: "assistant", text: "", status: "streaming" }])
     timer.current = setInterval(() => {
       index += 1
-      setTurns((prev) => prev.map((turn) => (turn.id === id ? { ...turn, text: words.slice(0, index).join(" ") } : turn)))
-      if (index >= words.length) {
-        clearInterval(timer.current)
-        setStreaming(false)
-      }
+      const complete = index >= words.length
+      const text = words.slice(0, index).join(" ")
+      setTurns((prev) => prev.map((turn) => turn.role === "assistant" && turn.id === id && turn.status === "streaming"
+        ? { ...turn, text, status: complete ? "complete" : "streaming" }
+        : turn))
+      if (complete) clearInterval(timer.current)
     }, 70)
   }, [])
 
   React.useEffect(() => {
-    const start = setTimeout(() => stream(REPLY), 600)
+    initialReply.current = setTimeout(stream, 600)
     return () => {
-      clearTimeout(start)
+      clearTimeout(initialReply.current)
       clearInterval(timer.current)
     }
   }, [stream])
@@ -65,11 +76,14 @@ export default function ThreadStreaming() {
             status={streaming ? "streaming" : "idle"}
             onStop={() => {
               clearInterval(timer.current)
-              setStreaming(false)
+              setTurns((prev) => prev.map((turn) => turn.role === "assistant" && turn.status === "streaming"
+                ? { ...turn, status: "stopped" }
+                : turn))
             }}
             onSubmit={(text) => {
-              setTurns((prev) => [...prev, { id: `u${Date.now()}`, role: "user", text }])
-              stream(REPLY)
+              const id = `prompt-${nextId.current++}`
+              setTurns((prev) => [...prev, { id, role: "user", text }])
+              stream()
             }}
             placeholder="Ask a follow-up"
           />

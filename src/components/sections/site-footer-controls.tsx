@@ -50,7 +50,7 @@ function FooterNewsletter({
   const [email, setEmail] = React.useState("")
   const [error, setError] = React.useState<string | null>(null)
   const [pending, setPending] = React.useState(false)
-  const [done, setDone] = React.useState(false)
+  const [subscribedEmail, setSubscribedEmail] = React.useState<string | null>(null)
 
   function fail(message: string) {
     setError(message)
@@ -59,6 +59,7 @@ function FooterNewsletter({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (pending) return
     const value = email.trim()
     if (!value) return fail("Enter your email address.")
     if (!EMAIL.test(value)) return fail("Check the address for a missing @ or domain.")
@@ -66,7 +67,7 @@ function FooterNewsletter({
     setPending(true)
     try {
       await onSubscribe?.(value)
-      setDone(true)
+      setSubscribedEmail(value)
     } catch (reason) {
       fail(reason instanceof Error ? reason.message : "Something went wrong. Try again.")
     } finally {
@@ -80,10 +81,10 @@ function FooterNewsletter({
         {title}
       </h3>
       {description && <p className="text-ui font-normal text-muted-foreground">{description}</p>}
-      {done ? (
+      {subscribedEmail ? (
         <p role="status" className="mt-1 flex h-9 items-center gap-2 text-ui font-medium text-foreground">
           <CheckIcon aria-hidden className="size-4 text-ok" strokeWidth={2.5} />
-          Subscribed. The next letter goes to {email.trim()}.
+          Subscribed. The next letter goes to {subscribedEmail}.
         </p>
       ) : (
         <div className="mt-1 flex gap-1.5">
@@ -99,6 +100,7 @@ function FooterNewsletter({
             spellCheck={false}
             placeholder="you@company.com"
             value={email}
+            readOnly={pending}
             onChange={(event) => {
               setEmail(event.target.value)
               if (error) setError(null)

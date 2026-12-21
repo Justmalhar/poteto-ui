@@ -35,20 +35,19 @@ export default function DrawerModelPicker() {
             <DrawerTitle>Choose a model</DrawerTitle>
             <DrawerDescription>Applies to your next message.</DrawerDescription>
           </DrawerHeader>
-          <div role="listbox" aria-label="Models" className="flex flex-col gap-1 p-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div role="group" aria-label="Models" className="flex flex-col gap-1 p-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             {models.map((item) => {
               const selected = item.id === model.id
               return (
                 <button
                   key={item.id}
                   type="button"
-                  role="option"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   onClick={() => {
                     setModel(item)
                     setOpen(false)
                   }}
-                  className="press flex min-h-14 items-center gap-3 rounded-md px-3 text-left outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus aria-selected:bg-wash"
+                  className="press flex min-h-14 items-center gap-3 rounded-md px-3 text-left outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus aria-pressed:bg-wash"
                 >
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-label font-medium">{item.name}</span>

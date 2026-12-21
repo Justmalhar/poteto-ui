@@ -8,7 +8,7 @@ type CtaSectionProps = Omit<React.ComponentProps<"section">, "title"> & {
   description?: React.ReactNode
   primaryAction?: SectionAction | null
   secondaryAction?: SectionAction | null
-  install?: string | null
+  install?: string | { slug: string } | null
   note?: React.ReactNode
   variant?: "plain" | "slab" | "ink"
 }

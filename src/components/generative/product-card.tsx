@@ -173,7 +173,7 @@ function VariantPicker({
   onChange,
 }: {
   group: ProductVariantGroup
-  value: string
+  value?: string
   onChange: (id: string) => void
 }) {
   const id = React.useId()
@@ -189,7 +189,7 @@ function VariantPicker({
         size="sm"
         spacing={1.5}
         aria-labelledby={id}
-        value={[value]}
+        value={value ? [value] : []}
         onValueChange={(v: string[]) => v[0] && onChange(v[0])}
         className="flex-wrap"
       >
@@ -225,25 +225,31 @@ function ProductSkeleton() {
   )
 }
 
-function ProductCard({ data, defaultSelection, onAddToCart, onNotify, actions, source, state = "ready", ...props }: ProductCardProps) {
-  const [selection, setSelection] = React.useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      (data?.variants ?? []).map((g) => [
-        g.name,
-        defaultSelection?.[g.name] ?? (g.options.find((o) => o.available !== false) ?? g.options[0]).id,
-      ])
-    )
-  )
-  const [quantity, setQuantity] = React.useState(1)
+function ProductCard(props: ProductCardProps) {
+  return <ProductCardContent key={props.data?.id} {...props} />
+}
+
+function ProductCardContent({ data, defaultSelection, onAddToCart, onNotify, actions, source, state = "ready", ...props }: ProductCardProps) {
+  const [choices, setChoices] = React.useState<Record<string, string>>(() => defaultSelection ?? {})
+  const [wantedQuantity, setQuantity] = React.useState(1)
   const [added, setAdded] = React.useState(false)
   const [notify, setNotify] = React.useState(false)
 
-  const picked = (data?.variants ?? []).map((g) => g.options.find((o) => o.id === selection[g.name])).filter(Boolean) as ProductVariantOption[]
-  const price = [...picked].reverse().find((o) => o.price !== undefined)?.price ?? data?.price ?? 0
-  const tone = picked.find((o) => o.swatch)?.swatch ?? data?.tone
+  const groups = (data?.variants ?? []).filter((group) => group.options.length)
+  const picked = groups.flatMap((group) => {
+    const available = group.options.filter((option) => option.available !== false)
+    const choice = choices[group.name]
+    const option = available.find((option) => option.id === choice) ?? available[0]
+    return option ? [{ group: group.name, option }] : []
+  })
+  const selection = Object.fromEntries(picked.map(({ group, option }) => [group, option.id]))
+  const price = picked.findLast(({ option }) => option.price !== undefined)?.option.price ?? data?.price ?? 0
+  const tone = picked.find(({ option }) => option.swatch)?.option.swatch ?? data?.tone
   const currency = data?.currency ?? "USD"
   const off = data?.originalPrice && data.originalPrice > price ? Math.round((1 - price / data.originalPrice) * 100) : 0
-  const out = data?.stock === "out"
+  const maxQuantity = Math.min(data?.stockCount ?? 10, 10)
+  const quantity = Math.min(wantedQuantity, maxQuantity)
+  const out = data?.stock === "out" || data?.stockCount === 0 || picked.length < groups.length
 
   return (
     <AnswerCard state={data || state === "error" ? state : "loading"} {...props}>
@@ -277,18 +283,18 @@ function ProductCard({ data, defaultSelection, onAddToCart, onNotify, actions, s
                   </>
                 )}
               </div>
-              {data.variants?.map((g) => (
+              {groups.map((g) => (
                 <VariantPicker
                   key={g.name}
                   group={g}
                   value={selection[g.name]}
                   onChange={(id) => {
-                    setSelection((s) => ({ ...s, [g.name]: id }))
+                    setChoices((s) => ({ ...s, [g.name]: id }))
                     setAdded(false)
                   }}
                 />
               ))}
-              <StockLine stock={data.stock} stockCount={data.stockCount} delivery={data.delivery} />
+              <StockLine stock={out ? "out" : data.stock} stockCount={data.stockCount} delivery={data.delivery} />
             </div>
           </div>
         )}
@@ -310,7 +316,7 @@ function ProductCard({ data, defaultSelection, onAddToCart, onNotify, actions, s
           <>
             <QuantityStepper
               value={quantity}
-              max={Math.min(data?.stockCount ?? 10, 10)}
+              max={maxQuantity}
               onChange={(n) => {
                 setQuantity(n)
                 setAdded(false)

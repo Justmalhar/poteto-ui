@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
+import { preProcessFile } from "typescript"
 import { RELEASES, TIER_CATEGORIES, TIERS, registryType, type CatalogMeta } from "../src/catalog/types"
 import { themeItem } from "./theme"
 
@@ -152,6 +153,33 @@ function resolveAll(metas: CatalogMeta[]): CatalogMeta[] {
   return metas.map((meta) => (meta.tier === "foundation" ? { ...meta, registryDependencies: [] } : { ...meta, ...closure(meta, owner) }))
 }
 
+function validatePackages(metas: CatalogMeta[], problems: Problem[]) {
+  const byName = new Map(metas.map((meta) => [meta.name, meta]))
+  for (const meta of metas) {
+    if (meta.tier === "foundation") continue
+    const packages = new Set(["react", "react-dom", "next"])
+    const graph = new Set([meta])
+    for (const item of graph) {
+      for (const dep of item.dependencies ?? []) packages.add(dep)
+      for (const ref of item.registryDependencies ?? []) {
+        const dependency = byName.get(ref.replace(/^@poteto\//, ""))
+        if (dependency) graph.add(dependency)
+      }
+    }
+
+    for (const file of meta.files) {
+      const source = readFileSync(join(ROOT, file), "utf8")
+      for (const { fileName } of preProcessFile(source, true, true).importedFiles) {
+        if (fileName.startsWith(".") || fileName.startsWith("@/")) continue
+        const name = fileName.split("/").slice(0, fileName.startsWith("@") ? 2 : 1).join("/")
+        if (!packages.has(name)) {
+          problems.push({ where: `src/catalog/${meta.name}/meta.json`, message: `${file} imports ${name} but the registry does not install it` })
+        }
+      }
+    }
+  }
+}
+
 function writeRegistry(metas: CatalogMeta[]) {
   const items = metas
     .filter((meta) => meta.tier !== "foundation")
@@ -205,6 +233,7 @@ ${loaders}
 const problems: Problem[] = []
 const metas = readMetas(problems)
 validate(metas, problems)
+if (!problems.length) validatePackages(resolveAll(metas), problems)
 
 const partial = process.argv.includes("--partial")
 const owns = (meta: CatalogMeta, where: string) =>

@@ -88,14 +88,17 @@ function DataTable<T>({
 }: DataTableProps<T>) {
   const [query, setQuery] = React.useState("")
   const [sort, setSort] = React.useState<DataTableSort>(defaultSort)
-  const [hidden, setHidden] = React.useState(() => new Set(columns.filter((c) => c.defaultHidden).map((c) => c.id)))
+  const [hidden, setHidden] = React.useState(() => new Set(columns.filter((c) => c.hideable !== false && c.defaultHidden).map((c) => c.id)))
   const [selected, setSelected] = React.useState<Set<string>>(() => new Set())
   const [page, setPage] = React.useState(0)
   const [pageSize, setPageSize] = React.useState(defaultPageSize)
   const [densityState, setDensityState] = React.useState(defaultDensity)
   const density = densityProp ?? densityState
 
-  const visible = columns.filter((c) => !hidden.has(c.id))
+  const shownColumns = columns.filter((c) => c.hideable === false || !hidden.has(c.id))
+  const visible = shownColumns.length ? shownColumns : columns.slice(0, 1)
+  const hiddenColumns = new Set(hidden)
+  for (const column of visible) hiddenColumns.delete(column.id)
   const q = query.trim().toLowerCase()
   const filtered = q
     ? data.filter((row) => columns.some((c) => c.value && String(c.value(row)).toLowerCase().includes(q)))
@@ -139,7 +142,7 @@ function DataTable<T>({
       return next
     })
   const clear = () => setSelected(new Set())
-  const colSpan = visible.length + (selectable ? 1 : 0)
+  const colSpan = Math.max(1, visible.length + (selectable ? 1 : 0))
   const cellPad = density === "compact" ? "h-8 py-1" : "h-11 py-2"
 
   return (
@@ -167,7 +170,8 @@ function DataTable<T>({
         <div className="ml-auto flex items-center gap-1.5">
           <DataTableColumnMenu
             columns={columns.filter((c) => c.hideable !== false)}
-            hidden={hidden}
+            hidden={hiddenColumns}
+            lockedColumn={visible.length === 1 ? visible[0].id : undefined}
             onToggle={(id, show) =>
               setHidden((h) => {
                 const next = new Set(h)

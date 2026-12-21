@@ -12,7 +12,7 @@ const chips = [
 export default function CarouselMultiple() {
   return (
     <div className="w-full max-w-md px-12">
-      <Carousel opts={{ align: "start", dragFree: true }}>
+      <Carousel aria-label="Follow-up prompts" opts={{ align: "start", dragFree: true }}>
         <CarouselContent className="-ml-1.5">
           {chips.map((chip) => (
             <CarouselItem key={chip} className="basis-auto pl-1.5">

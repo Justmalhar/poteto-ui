@@ -12,7 +12,8 @@
   ],
   "dependencies": [
     "@shadcn/react",
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "inspiration": [
     "shadcn message-scroller",

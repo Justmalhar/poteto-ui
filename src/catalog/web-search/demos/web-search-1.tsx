@@ -36,11 +36,11 @@ const STEPS = PLAN.flatMap((q, qi) => [{ qi, ri: 0 }, ...q.results.map((_, ri) =
 
 export default function WebSearchLive() {
   const [step, setStep] = React.useState(0)
-  const [run, setRun] = React.useState(0)
   React.useEffect(() => {
-    const timer = window.setInterval(() => setStep((s) => (s >= STEPS.length ? s : s + 1)), 520)
-    return () => window.clearInterval(timer)
-  }, [run])
+    if (step >= STEPS.length) return
+    const timer = window.setTimeout(() => setStep(step + 1), 520)
+    return () => window.clearTimeout(timer)
+  }, [step])
 
   const shown = STEPS.slice(0, step)
   const queries = PLAN.slice(0, (shown.at(-1)?.qi ?? -1) + 1).map((q, qi) => ({
@@ -59,7 +59,6 @@ export default function WebSearchLive() {
       )}
       <Button variant="secondary" size="sm" className="mt-2 self-start" onClick={() => {
           setStep(0)
-          setRun((r) => r + 1)
         }}>
         <RotateCcwIcon data-icon="inline-start" aria-hidden />
         Replay

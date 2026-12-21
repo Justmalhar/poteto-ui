@@ -46,7 +46,7 @@ const COPY_LABEL: Record<CopyState, string> = { idle: "Copy CSV", copied: "Copie
 function toCsv(columns: TableAnswerColumn[], rows: Record<string, TableAnswerCell>[]) {
   const escape = (v: TableAnswerCell) => {
     const s = v === null ? "" : String(v)
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
   return [columns.map((c) => escape(c.label)), ...rows.map((r) => columns.map((c) => escape(r[c.key] ?? null)))]
     .map((line) => line.join(","))
@@ -54,7 +54,7 @@ function toCsv(columns: TableAnswerColumn[], rows: Record<string, TableAnswerCel
 }
 
 function compare(a: NonNullable<TableAnswerCell>, b: NonNullable<TableAnswerCell>) {
-  return typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b))
+  return typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), "en-US")
 }
 
 function TableSkeleton() {
@@ -118,7 +118,7 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
       <AnswerCardBody skeleton={<TableSkeleton />}>
         {data && (
           <div className="-mx-4 max-h-80 overflow-auto [&_[data-slot=table-container]]:overflow-visible">
-            <Table>
+            <Table aria-label={data.title}>
               <TableHeader className="sticky top-0 z-10 bg-card">
                 <TableRow>
                   {data.columns.map((col) => {
@@ -129,7 +129,7 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
                       <TableHead
                         key={col.key}
                         numeric={numeric}
-                        aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
+                        aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
                         className="first:pl-4 last:pr-4"
                       >
                         <button

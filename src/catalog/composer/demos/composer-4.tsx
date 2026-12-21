@@ -12,26 +12,31 @@ const START: ComposerAttachment[] = [
 
 export default function ComposerWithAttachments() {
   const [items, setItems] = React.useState(START)
-  const timers = React.useRef<ReturnType<typeof setInterval>[]>([])
+  const nextId = React.useRef(0)
+  const uploading = items.some((item) => item.progress !== undefined)
 
-  React.useEffect(() => () => timers.current.forEach(clearInterval), [])
+  React.useEffect(() => {
+    if (!uploading) return
+    const timer = setInterval(() => {
+      setItems((prev) =>
+        prev.map((item) => {
+          if (item.progress === undefined) return item
+          const next = item.progress + 0.2
+          return { ...item, progress: next >= 1 ? undefined : next }
+        })
+      )
+    }, 300)
+    return () => clearInterval(timer)
+  }, [uploading])
 
   const add = (files: File[]) => {
-    for (const file of files) {
-      const id = `${file.name}-${Date.now()}`
-      setItems((prev) => [...prev, { id, name: file.name, size: file.size, progress: 0 }])
-      const timer = setInterval(() => {
-        setItems((prev) =>
-          prev.map((item) => {
-            if (item.id !== id || item.progress === undefined) return item
-            const next = item.progress + 0.2
-            if (next >= 1) clearInterval(timer)
-            return { ...item, progress: next >= 1 ? undefined : next }
-          })
-        )
-      }, 300)
-      timers.current.push(timer)
-    }
+    const queued = files.map((file) => ({
+      id: String(nextId.current++),
+      name: file.name,
+      size: file.size,
+      progress: 0,
+    }))
+    setItems((prev) => [...prev, ...queued])
   }
 
   return (

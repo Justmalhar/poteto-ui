@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function SkeletonCard() {
   return (
-    <Card size="sm" className="w-60" aria-busy="true" aria-label="Loading source">
+    <Card size="sm" className="w-60" role="group" aria-busy="true" aria-label="Loading source">
       <CardContent className="flex flex-col gap-3">
         <Skeleton className="aspect-video w-full rounded-sm" />
         <Skeleton className="h-3.5 w-4/5 rounded-full" />

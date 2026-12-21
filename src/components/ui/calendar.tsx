@@ -134,7 +134,7 @@ function Calendar({
         range_middle: cn("bg-wash first:rounded-l-full last:rounded-r-full", defaultClassNames.range_middle),
         range_end: cn("rounded-r-full bg-wash first:rounded-l-full", defaultClassNames.range_end),
         today: cn(defaultClassNames.today),
-        outside: cn("text-ink-52", defaultClassNames.outside),
+        outside: cn("text-ink-64", defaultClassNames.outside),
         disabled: cn("opacity-40", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,

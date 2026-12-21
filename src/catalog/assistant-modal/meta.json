@@ -8,12 +8,14 @@
   "release": "v0.2",
   "files": [
     "src/components/templates/assistant-modal.tsx",
+    "src/components/templates/template-dialog-popup.tsx",
     "src/components/templates/assistant-modal-window.tsx",
     "src/components/templates/assistant-modal-host.tsx",
     "src/components/templates/assistant-modal-chat.ts",
     "src/components/templates/assistant-modal-data.ts"
   ],
   "dependencies": [
+    "@base-ui/react",
     "lucide-react",
     "motion"
   ],

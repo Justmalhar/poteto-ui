@@ -43,6 +43,7 @@ function WaitlistForm({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (pending) return
     const value = email.trim()
     if (!value) return fail("Enter your email address.")
     if (!EMAIL.test(value)) return fail("That address looks incomplete. Check for a missing @ or domain.")
@@ -113,6 +114,7 @@ function WaitlistForm({
                 spellCheck={false}
                 placeholder={placeholder}
                 value={email}
+                readOnly={pending}
                 onChange={(event) => {
                   setEmail(event.target.value)
                   if (error) setError(null)

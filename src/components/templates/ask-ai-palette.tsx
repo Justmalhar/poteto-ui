@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Dialog } from "@base-ui/react/dialog"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
@@ -9,6 +10,7 @@ import { useStreamedChat } from "@/components/templates/assistant-modal-chat"
 import { AskAiPaletteChat } from "@/components/templates/ask-ai-palette-chat"
 import { PAGES, RECENT_QUESTIONS, docsAnswer } from "@/components/templates/ask-ai-palette-data"
 import { AskAiPaletteHost, DocArticle } from "@/components/templates/ask-ai-palette-host"
+import { TemplateDialogPopup } from "@/components/templates/template-dialog-popup"
 import { AnswerView, SearchView } from "@/components/templates/ask-ai-palette-panel"
 
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
@@ -28,7 +30,7 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
   const rootRef = React.useRef<HTMLDivElement>(null)
   const searchRef = React.useRef<HTMLButtonElement>(null)
   const hovered = React.useRef(false)
-  const refocus = React.useRef(false)
+  const openerRef = React.useRef<HTMLElement>(null)
   const [open, setOpen] = React.useState(false)
   const [mode, setMode] = React.useState<"search" | "answer">("search")
   const [query, setQuery] = React.useState("")
@@ -41,15 +43,14 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
   const question = chat.turns[lastUser]?.text ?? ""
   const answer = chat.turns[lastUser + 1]
 
-  const show = () => {
+  const show = React.useCallback(() => {
+    const active = document.activeElement
+    openerRef.current = active instanceof HTMLElement && active !== document.body ? active : searchRef.current
     setMode("search")
     setQuery("")
     setOpen(true)
-  }
-  const close = () => {
-    refocus.current = true
-    setOpen(false)
-  }
+  }, [])
+  const close = () => setOpen(false)
 
   // Cmd+K belongs to this template only while the pointer or focus is inside it, so the host page keeps its own palette.
   // The capture listener runs before any window listener and stops it.
@@ -64,13 +65,7 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
     }
     window.addEventListener("keydown", onKey, true)
     return () => window.removeEventListener("keydown", onKey, true)
-  }, [open])
-
-  React.useEffect(() => {
-    if (open || !refocus.current) return
-    refocus.current = false
-    searchRef.current?.focus()
-  }, [open])
+  }, [open, show])
 
   const ask = (text: string) => {
     chat.send(text, undefined, true)
@@ -110,66 +105,71 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
         )}
       </AskAiPaletteHost>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="palette"
-            className="absolute inset-0 z-20 flex items-start justify-center p-3 @md:pt-[9%]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.16 } }}
-            transition={{ duration: 0.16 }}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape" || event.defaultPrevented) return
-              event.preventDefault()
-              close()
-            }}
-          >
-            <button type="button" aria-label="Close search" tabIndex={-1} onClick={close} className="absolute inset-0 bg-black/32" />
-            <motion.div
-              role="dialog"
-              aria-modal
-              aria-label={mode === "search" ? "Search docs or ask AI" : "AI answer"}
-              initial={reduce ? false : { opacity: 0, scale: 0.97, y: -8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, scale: 0.98, transition: { duration: 0.16 } }}
-              transition={SNAPPY}
-              className="relative flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-xl bg-popover [--card:var(--popover)] text-popover-foreground shadow-float"
-            >
-              {mode === "search" ? (
-                <>
-                  <SearchView query={query} onQueryChange={setQuery} recents={recents} onAsk={ask} onNavigate={navigate} onAction={action} />
-                  <div className="hidden shrink-0 items-center gap-3 px-4 py-2 text-caption text-muted-foreground shadow-[inset_0_1px_0_var(--border)] @md:flex">
-                    <span className="flex items-center gap-1">
-                      <Kbd>↑</Kbd>
-                      <Kbd>↓</Kbd> to move
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Kbd>↵</Kbd> to choose
-                    </span>
-                    <span className="ml-auto flex items-center gap-1">
-                      <Kbd>esc</Kbd> to close
-                    </span>
-                  </div>
-                </>
-              ) : (
-                <AnswerView
-                  key={question}
-                  question={question}
-                  answer={answer?.role === "assistant" ? answer : undefined}
-                  thinking={chat.thinking}
-                  onBack={() => {
-                    setQuery(question)
-                    setMode("search")
-                  }}
-                  onAsk={ask}
-                  onContinue={() => navigate("chat")}
-                />
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Dialog.Root open={open} onOpenChange={setOpen} modal="trap-focus" disablePointerDismissal>
+        <Dialog.Portal keepMounted container={rootRef}>
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                key="palette"
+                className="absolute inset-0 z-20 flex items-start justify-center p-3 @md:pt-[9%]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.16 } }}
+                transition={{ duration: 0.16 }}
+              >
+                <div aria-hidden onClick={close} className="absolute inset-0 bg-black/32" />
+                <TemplateDialogPopup
+                  render={
+                    <motion.div
+                      initial={reduce ? false : { opacity: 0, scale: 0.97, y: -8 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={reduce ? undefined : { opacity: 0, scale: 0.98, transition: { duration: 0.16 } }}
+                      transition={SNAPPY}
+                    />
+                  }
+                  initialFocus={false}
+                  finalFocus={() => openerRef.current?.isConnected ? openerRef.current : searchRef.current}
+                  aria-modal
+                  aria-label={mode === "search" ? "Search docs or ask AI" : "AI answer"}
+                  className="relative flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-xl bg-popover [--card:var(--popover)] text-popover-foreground shadow-float"
+                >
+                  <Dialog.Close className="sr-only" tabIndex={-1}>Close search</Dialog.Close>
+                  {mode === "search" ? (
+                    <>
+                      <SearchView query={query} onQueryChange={setQuery} recents={recents} onAsk={ask} onNavigate={navigate} onAction={action} />
+                      <div className="hidden shrink-0 items-center gap-3 px-4 py-2 text-caption text-muted-foreground shadow-[inset_0_1px_0_var(--border)] @md:flex">
+                        <span className="flex items-center gap-1">
+                          <Kbd>↑</Kbd>
+                          <Kbd>↓</Kbd> to move
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Kbd>↵</Kbd> to choose
+                        </span>
+                        <span className="ml-auto flex items-center gap-1">
+                          <Kbd>esc</Kbd> to close
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <AnswerView
+                      key={question}
+                      question={question}
+                      answer={answer?.role === "assistant" ? answer : undefined}
+                      thinking={chat.thinking}
+                      onBack={() => {
+                        setQuery(question)
+                        setMode("search")
+                      }}
+                      onAsk={ask}
+                      onContinue={() => navigate("chat")}
+                    />
+                  )}
+                </TemplateDialogPopup>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   )
 }

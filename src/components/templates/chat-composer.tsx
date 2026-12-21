@@ -84,6 +84,9 @@ type ChatComposerProps = {
   onStop: () => void
   placeholder?: string
   autoFocus?: boolean
+  value?: string
+  onValueChange?: (value: string) => void
+  onEditLast?: () => void
   /** Chips on the left of the status row under the composer. */
   panel?: React.ReactNode
   /** Chips on the right of the status row, before the context ring. */
@@ -102,6 +105,9 @@ function ChatComposer({
   onStop,
   placeholder,
   autoFocus,
+  value,
+  onValueChange,
+  onEditLast,
   panel,
   panelEnd,
   toastSlot,
@@ -116,6 +122,9 @@ function ChatComposer({
         onFiles={files.add}
         placeholder={placeholder}
         autoFocus={autoFocus}
+        value={value}
+        onValueChange={onValueChange}
+        onEditLast={onEditLast}
         attachments={<Attachments items={files.items} onRemove={files.remove} className="px-1 pt-1" />}
         model={<ModelPicker models={MODELS} value={model} onValueChange={onModelChange} align="end" />}
       />

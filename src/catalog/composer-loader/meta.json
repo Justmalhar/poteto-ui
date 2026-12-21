@@ -7,7 +7,6 @@
   "category": "Composer",
   "release": "v0.2",
   "files": ["src/components/ai/composer-loader.tsx"],
-  "dependencies": ["motion"],
   "inspiration": ["boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"],
   "demos": [
     { "id": "composer-loader-1", "title": "While it works", "description": "The light runs while Poteto replies. Stop it, then send a message to start another run" },

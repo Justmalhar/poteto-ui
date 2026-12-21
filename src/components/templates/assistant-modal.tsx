@@ -1,10 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { Dialog } from "@base-ui/react/dialog"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { ChevronDownIcon, MessageCircleIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useStreamedChat } from "@/components/templates/assistant-modal-chat"
+import { TemplateDialogPopup } from "@/components/templates/template-dialog-popup"
 import { useNarrow } from "@/components/templates/use-narrow"
 import { AGENT, QUICK_REPLIES, greetingTurns, supportReply } from "@/components/templates/assistant-modal-data"
 import { AssistantModalHost } from "@/components/templates/assistant-modal-host"
@@ -22,6 +24,7 @@ function AssistantModal({ defaultOpen = false, quickReplies = QUICK_REPLIES, cla
   const reduce = useReducedMotion()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const launcherRef = React.useRef<HTMLButtonElement>(null)
+  const popupRef = React.useRef<HTMLDivElement>(null)
   const narrow = useNarrow(rootRef, 448)
   const [open, setOpen] = React.useState(defaultOpen)
   const [seen, setSeen] = React.useState(defaultOpen)
@@ -45,10 +48,10 @@ function AssistantModal({ defaultOpen = false, quickReplies = QUICK_REPLIES, cla
 
   const close = () => setOpen(false)
 
-  // Runs after the launcher is visible again, which it is not while the window is full-bleed.
-  React.useEffect(() => {
-    if (!open && seen) launcherRef.current?.focus()
-  }, [open, seen])
+  React.useLayoutEffect(() => {
+    const popup = popupRef.current
+    if (open && narrow && popup && !popup.contains(document.activeElement)) popup.focus()
+  }, [open, narrow])
 
   return (
     <div
@@ -60,7 +63,7 @@ function AssistantModal({ defaultOpen = false, quickReplies = QUICK_REPLIES, cla
     >
       <AssistantModalHost inert={open && narrow} />
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {teaser && !open && (
           <motion.div
             key="teaser"
@@ -87,43 +90,60 @@ function AssistantModal({ defaultOpen = false, quickReplies = QUICK_REPLIES, cla
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {open && (
-          <motion.section
-            key="window"
-            role="dialog"
-            aria-label={`Chat with ${AGENT.name}`}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0.16 } } : { opacity: 0, y: 10, scale: 0.97, transition: { duration: 0.16 } }}
-            transition={reduce ? { duration: 0.16 } : SNAPPY}
-            style={{ transformOrigin: "bottom right" }}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape" || event.defaultPrevented) return
-              event.preventDefault()
-              close()
-            }}
-            className="absolute inset-0 z-20 flex flex-col overflow-hidden bg-popover [--card:var(--popover)] @md:inset-auto @md:right-4 @md:bottom-22 @md:h-[min(600px,calc(100%-7rem))] @md:w-[380px] @md:rounded-xl @md:shadow-float"
-          >
-            <AssistantModalWindow
-              chat={chat}
-              autoFocus={focusComposer}
-              quickReplies={quickReplies}
-              view={view}
-              onViewChange={setView}
-              onMinimize={close}
-              onNewChat={() => {
-                chat.load(greetingTurns())
-                setView("chat")
-              }}
-              onOpenPast={(conversation) => {
-                chat.load(conversation.turns)
-                setView("chat")
-              }}
-            />
-          </motion.section>
-        )}
-      </AnimatePresence>
+      <Dialog.Root
+        open={open}
+        onOpenChange={(next, details) => {
+          const outsideEscape = !narrow && details.reason === "escape-key" &&
+            details.event.target instanceof Node && !popupRef.current?.contains(details.event.target)
+          if (outsideEscape) details.allowPropagation()
+          if (outsideEscape || details.event.defaultPrevented) details.cancel()
+          else setOpen(next)
+        }}
+        modal={narrow ? "trap-focus" : false}
+        disablePointerDismissal
+      >
+        <Dialog.Portal keepMounted container={rootRef}>
+          <AnimatePresence initial={false}>
+            {open && (
+              <TemplateDialogPopup
+                key="window"
+                ref={popupRef}
+                render={
+                  <motion.section
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduce ? { opacity: 0, transition: { duration: 0.16 } } : { opacity: 0, y: 10, scale: 0.97, transition: { duration: 0.16 } }}
+                    transition={reduce ? { duration: 0.16 } : SNAPPY}
+                    style={{ transformOrigin: "bottom right" }}
+                  />
+                }
+                initialFocus={narrow && !focusComposer ? popupRef : false}
+                finalFocus={launcherRef}
+                aria-modal={narrow || undefined}
+                aria-label={`Chat with ${AGENT.name}`}
+                className="absolute inset-0 z-20 flex flex-col overflow-hidden bg-popover [--card:var(--popover)] @md:inset-auto @md:right-4 @md:bottom-22 @md:h-[min(600px,calc(100%-7rem))] @md:w-[380px] @md:rounded-xl @md:shadow-float"
+              >
+                <AssistantModalWindow
+                  chat={chat}
+                  autoFocus={focusComposer}
+                  quickReplies={quickReplies}
+                  view={view}
+                  onViewChange={setView}
+                  onMinimize={close}
+                  onNewChat={() => {
+                    chat.load(greetingTurns())
+                    setView("chat")
+                  }}
+                  onOpenPast={(conversation) => {
+                    chat.load(conversation.turns)
+                    setView("chat")
+                  }}
+                />
+              </TemplateDialogPopup>
+            )}
+          </AnimatePresence>
+        </Dialog.Portal>
+      </Dialog.Root>
 
       <button
         ref={launcherRef}

@@ -21,7 +21,7 @@ export default function IconographyRestHover() {
                 key={label}
                 type="button"
                 aria-label={label}
-                className="focus-ring inline-flex size-7 items-center justify-center rounded-full text-ink-3 outline-none transition-[scale,color,background-color] duration-[160ms] ease-out-soft hover:bg-wash hover:text-foreground active:scale-[0.96] motion-reduce:transition-none"
+                className="focus-ring inline-flex size-7 items-center justify-center rounded-full text-ink-3 outline-none transition-[scale,color,background-color] duration-[160ms] ease-out-soft hover:bg-wash hover:text-foreground motion-safe:active:scale-[0.96] motion-reduce:transition-none"
               >
                 <Icon size={14} strokeWidth={2} />
               </button>

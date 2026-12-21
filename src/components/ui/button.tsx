@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Loader2Icon } from "lucide-react"
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,box-shadow,scale] duration-[160ms] ease-out-soft active:not-aria-[haspopup]:not-disabled:scale-[0.96] focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 data-loading:disabled:opacity-100 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,box-shadow,scale] duration-[160ms] ease-out-soft motion-safe:active:not-aria-[haspopup]:not-disabled:not-aria-disabled:scale-[0.96] motion-reduce:transition-colors focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 data-loading:disabled:opacity-100 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:h-[max(100%,2.75rem)] pointer-coarse:after:w-full pointer-coarse:only:after:min-w-11 pointer-coarse:after:-translate-1/2",
   {
     variants: {
       variant: {
@@ -14,7 +14,7 @@ const buttonVariants = cva(
         ghost: "text-foreground hover:bg-wash aria-expanded:bg-wash",
         destructive:
           "bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] text-destructive hover:bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))]",
-        link: "rounded-sm text-foreground underline-offset-4 hover:underline active:scale-100",
+        link: "rounded-sm text-foreground underline-offset-4 hover:underline motion-safe:active:scale-100",
       },
       size: {
         default: "h-9 gap-1.5 px-4 text-label has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
@@ -51,8 +51,8 @@ function Button({ className, variant = "default", size = "default", loading = fa
     >
       {loading ? (
         <>
-          <span className="invisible contents">{children}</span>
-          <Loader2Icon aria-hidden className="absolute animate-spin" />
+          <span className="contents text-transparent forced-color-adjust-none [&_*]:opacity-0">{children}</span>
+          <Loader2Icon aria-hidden className="absolute motion-safe:animate-spin" />
         </>
       ) : (
         children

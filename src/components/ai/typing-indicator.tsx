@@ -28,9 +28,9 @@ function TypingIndicator({ bubble = true, label = "Assistant is typing", classNa
           key={i}
           aria-hidden
           className="size-1.5 rounded-full bg-current"
-          initial={{ opacity: reduce ? 0.64 : 0.3, y: 0 }}
-          animate={reduce ? undefined : { opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
-          transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity, delay: i * 0.2 }}
+          initial={{ opacity: 0.3, y: 0 }}
+          animate={reduce ? { opacity: 0.64, y: 0 } : { opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+          transition={reduce ? { duration: 0 } : { duration: 1.2, ease: "easeInOut", repeat: Infinity, delay: i * 0.2 }}
         />
       ))}
     </div>

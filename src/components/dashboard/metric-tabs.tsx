@@ -132,7 +132,7 @@ function MetricTabs({
   ...props
 }: MetricTabsProps) {
   const [ownActive, setOwnActive] = React.useState(defaultValue ?? metrics[0]?.id)
-  const active = value ?? ownActive
+  const active = value ?? (metrics.some((metric) => metric.id === ownActive) ? ownActive : metrics[0]?.id)
   const [chart, setChart] = React.useState<MetricChart>(defaultChart)
   const [compare, setCompare] = React.useState(defaultCompare)
   const canCompare = metrics.some((m) => m.points.some((p) => p.previous !== undefined))
@@ -161,7 +161,7 @@ function MetricTabs({
       {...props}
     >
       <Tabs
-        value={active}
+        value={active ?? null}
         onValueChange={(next) => {
           setOwnActive(next as string)
           onValueChange?.(next as string)

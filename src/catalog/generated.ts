@@ -1184,6 +1184,7 @@ export const catalog: CatalogMeta[] = [
     "release": "v0.2",
     "files": [
       "src/components/templates/ask-ai-palette.tsx",
+      "src/components/templates/template-dialog-popup.tsx",
       "src/components/templates/ask-ai-palette-panel.tsx",
       "src/components/templates/ask-ai-palette-host.tsx",
       "src/components/templates/ask-ai-palette-chat.tsx",
@@ -1192,6 +1193,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
+      "@base-ui/react",
       "lucide-react",
       "motion"
     ],
@@ -1300,6 +1302,7 @@ export const catalog: CatalogMeta[] = [
     "release": "v0.2",
     "files": [
       "src/components/templates/assistant-modal.tsx",
+      "src/components/templates/template-dialog-popup.tsx",
       "src/components/templates/assistant-modal-window.tsx",
       "src/components/templates/assistant-modal-host.tsx",
       "src/components/templates/assistant-modal-chat.ts",
@@ -1308,6 +1311,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
+      "@base-ui/react",
       "lucide-react",
       "motion"
     ],
@@ -3652,9 +3656,6 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/composer-loader.tsx"
     ],
-    "dependencies": [
-      "motion"
-    ],
     "inspiration": [
       "boardui:application/composer-loader (MIT, Mertcan Dundar Esmergul)"
     ],
@@ -4113,6 +4114,7 @@ export const catalog: CatalogMeta[] = [
     "release": "v0.2",
     "files": [
       "src/components/templates/copilot-sidebar.tsx",
+      "src/components/templates/template-dialog-popup.tsx",
       "src/components/templates/copilot-sidebar-pane.tsx",
       "src/components/templates/copilot-sidebar-doc.tsx",
       "src/components/templates/copilot-sidebar-data.ts",
@@ -4121,6 +4123,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
+      "@base-ui/react",
       "lucide-react",
       "motion"
     ],
@@ -4254,11 +4257,11 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/sections/cta-section.tsx",
       "src/components/sections/cta-section-command.tsx",
+      "src/components/sections/install-command-data.ts",
       "src/components/sections/marketing-copy.tsx"
     ],
     "dependencies": [
-      "lucide-react",
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "shadcn blocks CTA",
@@ -4309,9 +4312,9 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "install",
-        "type": "string | null",
+        "type": "string | { slug: string } | null",
         "default": "null",
-        "description": "A command shown in a pill with a copy button."
+        "description": "A literal command or a Poteto component slug with a package manager selector."
       },
       {
         "name": "note",
@@ -4326,7 +4329,8 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": [
-      "@poteto/button"
+      "@poteto/button",
+      "@poteto/select"
     ]
   },
   {
@@ -5223,9 +5227,6 @@ export const catalog: CatalogMeta[] = [
     "release": "v0.1",
     "files": [
       "src/components/ai/empty-state.tsx"
-    ],
-    "dependencies": [
-      "motion"
     ],
     "inspiration": [
       "boardui (concept): Empty state",
@@ -7736,7 +7737,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/bubble.tsx"
     ],
     "dependencies": [
-      "motion",
       "@base-ui/react",
       "class-variance-authority"
     ],
@@ -12325,9 +12325,6 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/suggestions.tsx"
     ],
-    "dependencies": [
-      "motion"
-    ],
     "inspiration": [
       "boardui (concept): Suggestions",
       "assistant-ui (concept): Suggestions"
@@ -13073,7 +13070,8 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@shadcn/react",
-      "lucide-react"
+      "lucide-react",
+      "motion"
     ],
     "inspiration": [
       "shadcn message-scroller",

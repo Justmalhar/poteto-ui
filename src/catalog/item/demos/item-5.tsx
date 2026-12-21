@@ -11,7 +11,7 @@ export default function ItemAttachments() {
   return (
     <ItemGroup className="w-full max-w-sm gap-0 rounded-lg bg-card p-1 shadow-ring">
       {files.map((file, index) => (
-        <div key={file.name}>
+        <div key={file.name} role="listitem">
           {index > 0 && <ItemSeparator className="my-0" />}
           <Item size="sm">
             <ItemMedia variant="icon"><file.icon /></ItemMedia>

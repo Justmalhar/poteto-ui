@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import {
@@ -19,23 +18,22 @@ type MessageProps = Omit<React.ComponentProps<typeof MessageRoot>, "align"> & {
 }
 
 function Message({ role, avatar, footer, animate = true, className, children, ...props }: MessageProps) {
-  const reduce = useReducedMotion()
   const user = role === "user"
   return (
     <MessageRoot data-role={role} align={user ? "end" : "start"} className={cn("@container", className)} {...props}>
       {!user && avatar && <MessageAvatar className="mt-0.5 hidden @lg:flex">{avatar}</MessageAvatar>}
       <MessageContent>
         {user ? (
-          <motion.div
-            className="flex w-full justify-end"
-            initial={animate && !reduce ? { opacity: 0, y: 8 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.26, ease: [0.24, 1.34, 0.38, 1] }}
+          <div
+            className={cn(
+              "flex w-full justify-end",
+              animate && "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[260ms] motion-safe:ease-pop"
+            )}
           >
             <Bubble variant="muted" align="end">
               <BubbleContent className="whitespace-pre-wrap">{children}</BubbleContent>
             </Bubble>
-          </motion.div>
+          </div>
         ) : (
           <div data-slot="message-prose" className="min-w-0 text-prose font-normal text-foreground">
             {children}

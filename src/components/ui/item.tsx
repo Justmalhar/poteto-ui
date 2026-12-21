@@ -36,7 +36,7 @@ function ItemSeparator({
 
 // Wide rows read 0.96 as a jump, so interactive items press to 0.98.
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-lg text-ui outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft focus-visible:shadow-focus [a]:hover:bg-wash [a]:active:scale-[0.98] [button]:hover:bg-wash [button]:active:scale-[0.98] motion-reduce:transition-colors",
+  "group/item flex w-full flex-wrap items-center rounded-lg text-ui outline-none transition-[background-color,box-shadow,scale] duration-[160ms] ease-out-soft focus-visible:shadow-focus [a]:hover:bg-wash motion-safe:[a]:active:scale-[0.98] [button]:hover:bg-wash motion-safe:[button]:active:scale-[0.98] motion-reduce:transition-colors",
   {
     variants: {
       variant: {

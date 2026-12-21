@@ -114,6 +114,7 @@ function CommandGroup({ className, ref, ...props }: React.ComponentProps<typeof 
 function CommandSeparator({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
   return (
     <CommandPrimitive.Separator
+      aria-hidden
       data-slot="command-separator"
       className={cn("-mx-1.5 my-1.5 h-px bg-border", className)}
       {...props}

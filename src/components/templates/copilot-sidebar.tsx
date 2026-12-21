@@ -1,10 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { Dialog } from "@base-ui/react/dialog"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { useStreamedChat } from "@/components/templates/assistant-modal-chat"
+import { TemplateDialogPopup } from "@/components/templates/template-dialog-popup"
 import { useNarrow } from "@/components/templates/use-narrow"
 import { DOC, copilotReply, type Block, type Change } from "@/components/templates/copilot-sidebar-data"
 import { CopilotSidebarDoc } from "@/components/templates/copilot-sidebar-doc"
@@ -41,7 +43,7 @@ function CopilotSidebar({ defaultOpen = true, defaultSelectedId, className, ...p
   const refocus = React.useRef(false)
   const [focusComposer, setFocusComposer] = React.useState(false)
   const close = () => {
-    refocus.current = true
+    refocus.current = !narrow
     setOpen(false)
   }
   const show = () => {
@@ -150,37 +152,49 @@ function CopilotSidebar({ defaultOpen = true, defaultSelectedId, className, ...p
         doc
       )}
 
-      <AnimatePresence>
-        {open && narrow && (
-          <motion.div
-            key="sheet"
-            className="absolute inset-0 z-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.16 } }}
-            transition={{ duration: 0.22 }}
-          >
-            <button type="button" aria-label="Close copilot" tabIndex={-1} onClick={close} className="absolute inset-0 bg-black/32" />
-            <motion.aside
-              role="dialog"
-              aria-modal
-              aria-label="Copilot"
-              initial={reduce ? false : { x: "105%" }}
-              animate={{ x: 0 }}
-              exit={reduce ? undefined : { x: "105%", transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
-              transition={SNAPPY}
-              onKeyDown={(event) => {
-                if (event.key !== "Escape" || event.defaultPrevented) return
-                event.preventDefault()
-                close()
-              }}
-              className="absolute inset-y-2 right-2 flex w-[min(400px,calc(100%-1rem))] flex-col overflow-hidden rounded-xl bg-popover [--card:var(--popover)] shadow-float"
-            >
-              {pane}
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Dialog.Root
+        open={open && narrow}
+        onOpenChange={(next, details) => {
+          if (details.event.defaultPrevented) details.cancel()
+          else setSheet(next)
+        }}
+        modal="trap-focus"
+        disablePointerDismissal
+      >
+        <Dialog.Portal keepMounted container={rootRef}>
+          <AnimatePresence>
+            {open && narrow && (
+              <motion.div
+                key="sheet"
+                className="absolute inset-0 z-20"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.16 } }}
+                transition={{ duration: 0.22 }}
+              >
+                <div aria-hidden onClick={close} className="absolute inset-0 bg-black/32" />
+                <TemplateDialogPopup
+                  render={
+                    <motion.aside
+                      initial={reduce ? false : { x: "105%" }}
+                      animate={{ x: 0 }}
+                      exit={reduce ? undefined : { x: "105%", transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+                      transition={SNAPPY}
+                    />
+                  }
+                  initialFocus={false}
+                  finalFocus={toggleRef}
+                  aria-modal
+                  aria-label="Copilot"
+                  className="absolute inset-y-2 right-2 flex w-[min(400px,calc(100%-1rem))] flex-col overflow-hidden rounded-xl bg-popover [--card:var(--popover)] shadow-float"
+                >
+                  {pane}
+                </TemplateDialogPopup>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   )
 }

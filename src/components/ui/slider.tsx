@@ -48,7 +48,7 @@ function Slider({
             // Per thumb props: what each thumb announces, such as "12M tokens" for a step on a log scale.
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className="relative block size-4 shrink-0 cursor-grab rounded-full bg-primary shadow-[0_0_0_2px_var(--card)] transition-[box-shadow,scale] duration-[160ms] ease-out-soft select-none after:absolute after:-inset-3 active:scale-[0.96] has-[:focus-visible]:shadow-focus data-dragging:cursor-grabbing data-disabled:pointer-events-none motion-reduce:transition-none"
+            className="relative block size-4 shrink-0 cursor-grab rounded-full bg-primary shadow-[0_0_0_2px_var(--card)] transition-[box-shadow,scale] duration-[160ms] ease-out-soft select-none after:absolute after:-inset-3 pointer-coarse:after:-inset-3.5 motion-safe:active:scale-[0.96] has-[:focus-visible]:shadow-focus data-dragging:cursor-grabbing data-disabled:pointer-events-none motion-reduce:transition-none"
           />
         ))}
       </SliderPrimitive.Control>

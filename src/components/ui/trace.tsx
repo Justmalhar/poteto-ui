@@ -112,7 +112,7 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-collapsible-trigger -mx-2 flex h-8 w-fit max-w-[calc(100%+1rem)] min-w-0 cursor-pointer items-center gap-1 rounded-full px-2 text-left text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus active:scale-[0.96] has-[[data-status=error]]:text-destructive motion-reduce:transition-none",
+        "group/trace-collapsible-trigger -mx-2 flex h-8 w-fit max-w-[calc(100%+1rem)] min-w-0 cursor-pointer items-center gap-1 rounded-full px-2 text-left text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus motion-safe:active:scale-[0.96] has-[[data-status=error]]:text-destructive motion-reduce:transition-none",
         className
       )}
       {...props}

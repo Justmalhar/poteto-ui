@@ -154,7 +154,7 @@ function AnswerView({ question, answer, thinking, onBack, onAsk, onContinue }: A
           <Kbd>⌫</Kbd> to go back
         </span>
       </div>
-      <div className="max-h-[380px] min-h-0 shrink overflow-y-auto px-2.5 pt-2 pb-3" aria-live="polite">
+      <div className="max-h-[380px] min-h-0 shrink overflow-y-auto px-2.5 pt-2 pb-3" aria-live="polite" aria-busy={thinking || answer?.status === "streaming"}>
         <div className="mb-3 flex items-start gap-2">
           <SparklesIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-3" />
           <h2 className="text-title font-medium text-foreground">{question}</h2>

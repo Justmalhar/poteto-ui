@@ -60,7 +60,7 @@ export const isScreen = (item: Pick<CatalogMeta, "tier" | "category" | "screen">
   item.screen ??
   (item.tier === "template" || (item.tier === "dashboard" && (item.category === "Pages" || item.category === "Shells")))
 
-export const TIER_ORDER: Tier[] = ["foundation", "ai", "generative", "dashboard", "base", "template", "section"]
+export const TIER_ORDER: Tier[] = ["ai", "generative", "template", "dashboard", "base", "section", "foundation"]
 
 // Registry type per item: base primitives are ui, full screens and page sections are blocks.
 export const registryType = (item: Pick<CatalogMeta, "tier" | "category" | "screen">) =>

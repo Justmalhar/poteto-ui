@@ -212,8 +212,10 @@
       "css": {
         "@utility press": {
           "transition": "scale var(--pt-dur-instant) var(--pt-ease-out)",
-          "&:active:not(:disabled):not([aria-disabled=\"true\"])": {
-            "scale": "0.96"
+          "@media (prefers-reduced-motion: no-preference)": {
+            "&:active:not(:disabled):not([aria-disabled=\"true\"])": {
+              "scale": "0.96"
+            }
           }
         },
         "@utility focus-ring": {
@@ -754,6 +756,7 @@
       "title": "Ask AI Palette",
       "description": "A command palette that searches the docs or answers with AI",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react",
         "motion"
       ],
@@ -772,6 +775,10 @@
       "files": [
         {
           "path": "src/components/templates/ask-ai-palette.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/template-dialog-popup.tsx",
           "type": "registry:block"
         },
         {
@@ -824,6 +831,7 @@
       "title": "Assistant Modal",
       "description": "A support chat that opens from a corner launcher over any page",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react",
         "motion"
       ],
@@ -844,6 +852,10 @@
       "files": [
         {
           "path": "src/components/templates/assistant-modal.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/template-dialog-popup.tsx",
           "type": "registry:block"
         },
         {
@@ -1643,9 +1655,7 @@
       "type": "registry:component",
       "title": "Composer Loader",
       "description": "A light that circles the composer's rim while the agent works",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -1771,6 +1781,7 @@
       "title": "Copilot Sidebar",
       "description": "An assistant docked beside a document that edits it in place",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react",
         "motion"
       ],
@@ -1789,6 +1800,10 @@
       "files": [
         {
           "path": "src/components/templates/copilot-sidebar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/template-dialog-popup.tsx",
           "type": "registry:block"
         },
         {
@@ -1850,12 +1865,12 @@
       "title": "CTA Section",
       "description": "A large closing headline with one primary and one quiet action",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
-        "@poteto/button"
+        "@poteto/button",
+        "@poteto/select"
       ],
       "files": [
         {
@@ -1864,6 +1879,10 @@
         },
         {
           "path": "src/components/sections/cta-section-command.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/install-command-data.ts",
           "type": "registry:block"
         },
         {
@@ -2110,9 +2129,7 @@
       "type": "registry:component",
       "title": "Empty State",
       "description": "Greets people on a new chat and gets them typing",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/composer",
@@ -3066,7 +3083,6 @@
       "title": "Message",
       "description": "One turn of the conversation, from the user or the assistant",
       "dependencies": [
-        "motion",
         "@base-ui/react",
         "class-variance-authority"
       ],
@@ -4836,9 +4852,7 @@
       "type": "registry:component",
       "title": "Suggestions",
       "description": "Starting points people can send with a single tap",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/button"
@@ -5100,7 +5114,8 @@
       "description": "A conversation that follows new replies and lets you read back",
       "dependencies": [
         "@shadcn/react",
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [
         "@poteto/utils",

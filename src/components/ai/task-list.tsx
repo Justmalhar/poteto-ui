@@ -52,11 +52,11 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
     }
   }, [editing])
 
-  const finish = (save: boolean) => {
+  const finish = (save: boolean, restoreFocus = true) => {
     const next = draft.trim()
     if (save && next && next !== item.label) onChange({ label: next })
     else setDraft(item.label)
-    refocus.current = true
+    refocus.current = restoreFocus
     onEdit(false)
   }
 
@@ -108,8 +108,9 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
           aria-label="Step name"
           onChange={(event) => setDraft(event.target.value)}
           onFocus={(event) => event.currentTarget.select()}
-          onBlur={() => finish(true)}
+          onBlur={() => finish(true, false)}
           onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return
             if (event.key === "Enter") {
               event.preventDefault()
               finish(true)

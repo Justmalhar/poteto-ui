@@ -14,11 +14,11 @@ const TURN: Memory[] = [
 export default function MemoryChipsDuringTurn() {
   const [count, setCount] = React.useState(0)
   const [forgotten, setForgotten] = React.useState<string[]>([])
-  const [run, setRun] = React.useState(0)
   React.useEffect(() => {
-    const timer = window.setInterval(() => setCount((c) => Math.min(TURN.length, c + 1)), 900)
-    return () => window.clearInterval(timer)
-  }, [run])
+    if (count >= TURN.length) return
+    const timer = window.setTimeout(() => setCount(count + 1), 900)
+    return () => window.clearTimeout(timer)
+  }, [count])
 
   const memories = TURN.slice(0, count).filter((m) => !forgotten.includes(m.id))
   return (
@@ -35,7 +35,6 @@ export default function MemoryChipsDuringTurn() {
       <Button variant="secondary" size="sm" className="self-start" onClick={() => {
           setCount(0)
           setForgotten([])
-          setRun((r) => r + 1)
         }}>
         <RotateCcwIcon data-icon="inline-start" aria-hidden />
         Replay

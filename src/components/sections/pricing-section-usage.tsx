@@ -27,7 +27,7 @@ type UsagePricingProps = Omit<React.ComponentProps<"section">, "title"> & {
 const MIN_EXP = 6
 const DECADES = 4
 const toTokens = (step: number) => Number((10 ** (MIN_EXP + (step / 100) * DECADES)).toPrecision(2))
-const toStep = (tokens: number) => Math.round(((Math.log10(Math.max(tokens, 10 ** MIN_EXP)) - MIN_EXP) / DECADES) * 100)
+const toStep = (tokens: number) => Math.min(100, Math.round(((Math.log10(Math.max(tokens, 10 ** MIN_EXP)) - MIN_EXP) / DECADES) * 100))
 
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 })
 const rate = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 })
@@ -58,8 +58,8 @@ function UsagePricing({
   const tokens = toTokens(step)
   const inputTokens = tokens * inputShare
   const outputTokens = tokens - inputTokens
-  const inputCost = (inputTokens / 1e6) * model.input
-  const outputCost = (outputTokens / 1e6) * model.output
+  const inputCost = (inputTokens / 1e6) * (model?.input ?? 0)
+  const outputCost = (outputTokens / 1e6) * (model?.output ?? 0)
   const total = inputCost + outputCost
   const money = (value: number) => new Intl.NumberFormat("en-US", cents(value)).format(value)
 
@@ -73,10 +73,10 @@ function UsagePricing({
       <div className={cn(SECTION_COLUMN, SECTION_PAD, "flex flex-col items-center")}>
         <SectionIntro id={id} eyebrow={eyebrow} title={title} description={description} />
 
-        <div className="mt-12 grid w-full max-w-[520px] gap-3 @2xl:max-w-none @2xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        {model ? <div className="mt-12 grid w-full max-w-[520px] gap-3 @2xl:max-w-none @2xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className={cn("flex flex-col rounded-lg bg-card p-2", TONE[surface].plain)}>
             <p className="px-4 pt-4 pb-2 text-caption text-muted-foreground">Rates per million tokens</p>
-            <RadioGroup aria-label="Model" value={modelId} onValueChange={(value) => setModelId(value as string)} className="gap-1">
+            <RadioGroup aria-label="Model" value={model.id} onValueChange={(value) => setModelId(value as string)} className="gap-1">
               {models.map((entry) => (
                 <label
                   key={entry.id}
@@ -162,7 +162,7 @@ function UsagePricing({
               </p>
             </div>
           </div>
-        </div>
+        </div> : <p className="mt-12 text-ui text-muted-foreground">No models available.</p>}
 
         {note && <p className="mt-8 text-center text-caption text-muted-foreground">{note}</p>}
       </div>

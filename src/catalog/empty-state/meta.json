@@ -9,9 +9,6 @@
   "files": [
     "src/components/ai/empty-state.tsx"
   ],
-  "dependencies": [
-    "motion"
-  ],
   "inspiration": [
     "boardui (concept): Empty state",
     "assistant-ui (concept): Welcome"

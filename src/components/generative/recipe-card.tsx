@@ -124,11 +124,12 @@ function IngredientText({ item, scale }: { item: RecipeIngredient; scale: number
 
 function CookMode({ steps, onExit }: { steps: RecipeStep[]; onExit: () => void }) {
   const reduce = useReducedMotion()
-  const [index, setIndex] = React.useState(0)
+  const [stepIndex, setStepIndex] = React.useState(0)
+  const index = Math.min(stepIndex, steps.length - 1)
   const [dir, setDir] = React.useState(1)
   const go = (next: number) => {
     setDir(next > index ? 1 : -1)
-    setIndex(Math.max(0, Math.min(steps.length - 1, next)))
+    setStepIndex(Math.max(0, Math.min(steps.length - 1, next)))
   }
   const step = steps[index]
   const last = index === steps.length - 1
@@ -207,10 +208,13 @@ function RecipeSkeleton() {
 }
 
 function RecipeCard({ data, compact = false, actions, state = "ready", ...props }: RecipeCardProps) {
-  const [servings, setServings] = React.useState(data?.servings ?? 2)
+  const [editedServings, setServings] = React.useState<number>()
+  const servings = editedServings ?? data?.servings ?? 2
   const [checked, setChecked] = React.useState<Set<number>>(() => new Set())
   const [cooking, setCooking] = React.useState(false)
-  const scale = data ? servings / data.servings : 1
+  const scale = data?.servings ? servings / data.servings : 1
+  const canCook = !!data?.steps.length
+  const inCookMode = cooking && canCook
   const listId = React.useId()
 
   const toggle = (i: number, on: boolean) =>
@@ -226,7 +230,7 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
       <AnswerCardHeader icon={<ChefHatIcon />} title={data?.title ?? "Recipe"} source={data?.source ?? "Recipes"} />
       <AnswerCardBody skeleton={<RecipeSkeleton />}>
         {data &&
-          (cooking ? (
+          (inCookMode ? (
             <CookMode steps={data.steps} onExit={() => setCooking(false)} />
           ) : (
             <>
@@ -321,9 +325,9 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
             </>
           ))}
       </AnswerCardBody>
-      {!cooking && (
+      {!inCookMode && (
         <AnswerCardFooter>
-          <AnswerCardAction variant="default" disabled={!data} onClick={() => setCooking(true)}>
+          <AnswerCardAction variant="default" disabled={!canCook} onClick={() => setCooking(true)}>
             <PlayIcon data-icon="inline-start" aria-hidden />
             Cook mode
           </AnswerCardAction>

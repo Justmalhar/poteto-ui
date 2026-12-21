@@ -151,7 +151,7 @@ function GenerationCard({
       )}
       {...props}
     >
-      {busy && !reduce && (
+      {busy && (
         <>
           <svg aria-hidden className="absolute size-0">
             <filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
@@ -172,7 +172,7 @@ function GenerationCard({
             src={src}
             alt=""
             draggable={false}
-            className="pointer-events-none absolute inset-0 size-full object-cover select-none"
+            className="pointer-events-none absolute inset-0 size-full object-cover select-none motion-reduce:hidden"
             style={{ filter: `url(#${id})`, opacity: haze * mix(0.7, 1, form), scale: `${mix(1.04, 1, smooth(0, 0.9, t))}` }}
           />
         </>
@@ -183,8 +183,15 @@ function GenerationCard({
           src={src}
           alt={alt}
           draggable={false}
-          className="pointer-events-none absolute inset-0 size-full object-cover select-none"
-          style={busy ? { opacity: reduce ? t : grain, filter: reduce ? undefined : `blur(${mix(1.6, 0, grain).toFixed(2)}px)` } : undefined}
+          className={cn(
+            "pointer-events-none absolute inset-0 size-full object-cover select-none",
+            busy && "opacity-(--image-grain) blur-(--image-blur) motion-reduce:opacity-(--image-progress) motion-reduce:blur-none"
+          )}
+          style={busy ? {
+            "--image-grain": grain,
+            "--image-blur": `${mix(1.6, 0, grain).toFixed(2)}px`,
+            "--image-progress": t,
+          } as React.CSSProperties : undefined}
         />
       )}
 

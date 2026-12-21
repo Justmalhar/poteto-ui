@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 import { Composer } from "@/components/ai/composer"
@@ -26,24 +25,18 @@ function EmptyState({
   className,
   ...props
 }: EmptyStateProps) {
-  const reduce = useReducedMotion()
   return (
     <div
       data-slot="empty-state"
-      className={cn("@container mx-auto flex w-full max-w-[720px] flex-col items-center gap-6 px-4 text-center", className)}
+      className={cn("@container mx-auto flex w-full shrink-0 max-w-[720px] flex-col items-center gap-6 px-4 text-center", className)}
       {...props}
     >
-      <motion.div
-        className="flex flex-col items-center gap-2"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduce ? 0.16 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <h2 className="font-display text-[32px]/9 font-semibold tracking-[-0.012em] text-balance text-foreground @lg:text-display">
+      <div className="flex flex-col items-center gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[420ms] motion-safe:ease-out-soft">
+        <h2 className="font-display text-[28px]/8 font-semibold tracking-[-0.035em] text-balance text-foreground @lg:text-display">
           {greeting}
         </h2>
         {description && <p className="text-prose text-balance text-muted-foreground">{description}</p>}
-      </motion.div>
+      </div>
       <div className="w-full text-left">{composer ?? <Composer onSubmit={onSubmit} />}</div>
       {suggestions.length > 0 && (
         <Suggestions items={suggestions} onSelect={onSubmit} className="justify-center" />

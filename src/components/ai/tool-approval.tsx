@@ -86,13 +86,9 @@ function SlideToConfirm({
         dragConstraints={{ left: 0, right: max }}
         dragElastic={0}
         dragMomentum={false}
-        onDragEnd={() => (x.get() >= max * 0.9 ? confirm() : settle(0))}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            event.stopPropagation()
-            confirm()
-          }
+        onDragEnd={() => (max > 0 && x.get() >= max * 0.9 ? confirm() : settle(0))}
+        onClick={(event) => {
+          if (event.detail === 0) confirm()
         }}
         style={{ x }}
         className="relative grid size-8 cursor-grab touch-none place-items-center rounded-full bg-primary text-primary-foreground outline-none focus-visible:shadow-focus active:cursor-grabbing disabled:cursor-default"
@@ -169,8 +165,7 @@ function ToolApproval({
       onKeyDown={(event) => {
         onKeyDown?.(event)
         if (event.defaultPrevented || decision) return
-        // A focused button handles its own Enter, so Enter on Deny never approves.
-        if (event.key === "Enter" && !(event.target instanceof HTMLButtonElement)) {
+        if (event.key === "Enter" && event.target === event.currentTarget) {
           event.preventDefault()
           approve()
         }

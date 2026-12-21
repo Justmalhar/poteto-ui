@@ -21,35 +21,39 @@ function LogoCarousel({ items, interval = 3200, className }: LogoCarouselProps) 
   const reduce = useReducedMotion()
   const [page, setPage] = React.useState(0)
   const [chosen, setChosen] = React.useState<boolean | null>(null)
-  const [held, setHeld] = React.useState(false)
+  const [hovered, setHovered] = React.useState(false)
+  const [focused, setFocused] = React.useState(false)
   const wanted = chosen ?? !reduce
-  const playing = wanted && !held
+  const playing = wanted && !hovered && !focused
   const pages = Math.max(1, Math.ceil(items.length / SLOTS))
 
   React.useEffect(() => {
     if (!playing || pages < 2) return
-    const timer = setInterval(() => setPage((p) => (p + 1) % pages), interval)
+    const timer = setInterval(() => setPage((p) => (Math.min(p, pages - 1) + 1) % pages), interval)
     return () => clearInterval(timer)
   }, [playing, pages, interval])
 
-  const shown = Array.from({ length: SLOTS }, (_, slot) => items[(page * SLOTS + slot) % items.length])
+  const current = Math.min(page, pages - 1)
+  const shown = Array.from({ length: Math.min(SLOTS, items.length) }, (_, slot) =>
+    items[(current * SLOTS + slot) % items.length]
+  )
 
   return (
     <div
       className={cn("flex flex-col items-center gap-5", className)}
-      onPointerEnter={() => setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false)
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
       }}
     >
-      <ul aria-label={`Customers, set ${page + 1} of ${pages}`} className="grid w-full grid-cols-2 gap-y-8 @2xl:grid-cols-4">
+      <ul aria-label={`Customers, set ${current + 1} of ${pages}`} className="grid w-full grid-cols-2 gap-y-8 @2xl:grid-cols-4">
         {shown.map((item, slot) => (
           <li key={slot} className="grid h-12 place-items-center overflow-hidden text-ink-64">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
-                key={`${item.name}-${page}`}
+                key={`${item.name}-${current}`}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -18, filter: "blur(4px)" }}
@@ -70,11 +74,11 @@ function LogoCarousel({ items, interval = 3200, className }: LogoCarouselProps) 
                 key={i}
                 type="button"
                 aria-label={`Show set ${i + 1}`}
-                aria-current={i === page || undefined}
+                aria-current={i === current || undefined}
                 onClick={() => setPage(i)}
                 className="focus-ring hit-area grid h-4 place-items-center rounded-full px-0.5"
               >
-                <span className={cn("block h-1.5 rounded-full transition-[width,background-color] duration-[260ms] ease-out-soft motion-reduce:transition-none", i === page ? "w-4 bg-ink-64" : "w-1.5 bg-rule")} />
+                <span className={cn("block h-1.5 rounded-full transition-[width,background-color] duration-[260ms] ease-out-soft motion-reduce:transition-none", i === current ? "w-4 bg-ink-64" : "w-1.5 bg-rule")} />
               </button>
             ))}
           </div>

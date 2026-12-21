@@ -8,12 +8,14 @@
   "release": "v0.2",
   "files": [
     "src/components/templates/copilot-sidebar.tsx",
+    "src/components/templates/template-dialog-popup.tsx",
     "src/components/templates/copilot-sidebar-pane.tsx",
     "src/components/templates/copilot-sidebar-doc.tsx",
     "src/components/templates/copilot-sidebar-data.ts",
     "src/components/templates/assistant-modal-chat.ts"
   ],
   "dependencies": [
+    "@base-ui/react",
     "lucide-react",
     "motion"
   ],

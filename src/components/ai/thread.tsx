@@ -39,26 +39,69 @@ function Thread({
   children,
   ...props
 }: ThreadProps) {
-  // Opened at the start, the thread follows only once a turn is added. Following from the first render
-  // pins it to the end whenever the seeded turns are still shorter than the threshold while they lay out.
-  const count = React.Children.count(children)
-  const [seeded] = React.useState(count)
-  const fromStart = defaultScrollPosition === "start"
-  const added = Math.max(0, count - seeded)
+  const viewportRef = React.useRef<HTMLDivElement>(null)
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const readingHistory = React.useRef(false)
+  const [firstAppend, setFirstAppend] = React.useState<"waiting" | "follow" | "stay">("waiting")
+  const waitingForAppend = defaultScrollPosition === "start" && firstAppend === "waiting"
+
+  React.useLayoutEffect(() => {
+    const content = contentRef.current
+    if (!autoScroll || !waitingForAppend || !content) return
+
+    const turns = () => {
+      const items = Array.from(content.querySelectorAll<HTMLElement>("[data-slot='thread-item'], [data-message-id]"))
+      return (items.length ? items : Array.from(content.children).filter((item) => !item.hasAttribute("data-message-scroller-spacer")))
+        .map((item) => item.getAttribute("data-message-id") ?? item)
+    }
+
+    let previous = turns()
+    const observer = new MutationObserver(() => {
+      const next = turns()
+      const existing = new Set(previous)
+      const last = next.findLastIndex((item) => existing.has(item))
+      const appended = last < next.length - 1 && (previous.length === 0 || last >= 0)
+      previous = next
+      if (appended) {
+        observer.disconnect()
+        setFirstAppend(readingHistory.current ? "stay" : "follow")
+      }
+    })
+    observer.observe(content, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [autoScroll, waitingForAppend])
+
+  const updateReaderPosition = () => {
+    const viewport = viewportRef.current
+    if (waitingForAppend && viewport) {
+      readingHistory.current = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight > threshold
+    }
+  }
+
+  const reduce = useReducedMotion()
+
   return (
-    <MessageScrollerProvider autoScroll={autoScroll && (!fromStart || added > 0)} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
-      {fromStart && autoScroll && <FollowAddedTurns added={added} />}
+    <MessageScrollerProvider autoScroll={autoScroll && !waitingForAppend} defaultScrollPosition={defaultScrollPosition} scrollEdgeThreshold={threshold}>
+      {autoScroll && defaultScrollPosition === "start" && firstAppend === "follow" && <FollowFirstTurn />}
       <div data-slot="thread" className={cn("@container flex size-full min-h-0 flex-col", className)}>
         <MessageScroller className="flex-1" {...props}>
-          <MessageScrollerViewport aria-label="Conversation">
+          <MessageScrollerViewport
+            ref={viewportRef}
+            aria-label="Conversation"
+            onScroll={updateReaderPosition}
+            onWheel={(event) => {
+              if (event.deltaY < 0) updateReaderPosition()
+            }}
+          >
             <MessageScrollerContent
+              ref={contentRef}
               aria-busy={streaming || undefined}
               className={cn("mx-auto w-full max-w-[720px] px-4 py-6 @3xl:px-6", contentClassName)}
             >
               {children}
             </MessageScrollerContent>
           </MessageScrollerViewport>
-          <MessageScrollerButton />
+          <MessageScrollerButton behavior={reduce ? "auto" : "smooth"} />
         </MessageScroller>
         {footer && <div className="mx-auto w-full max-w-[720px] px-4 pb-[max(env(safe-area-inset-bottom),12px)] @3xl:px-6">{footer}</div>}
       </div>
@@ -66,13 +109,11 @@ function Thread({
   )
 }
 
-/** Brings the end into view as each turn is added to a thread that opened at the start. */
-function FollowAddedTurns({ added }: { added: number }) {
+function FollowFirstTurn() {
   const { scrollToEnd } = useMessageScroller()
-  const reduce = useReducedMotion()
-  React.useEffect(() => {
-    if (added > 0) scrollToEnd({ behavior: reduce ? "auto" : "smooth" })
-  }, [added, scrollToEnd, reduce])
+  React.useLayoutEffect(() => {
+    scrollToEnd()
+  }, [scrollToEnd])
   return null
 }
 

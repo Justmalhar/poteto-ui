@@ -13,7 +13,7 @@ const buttonGroupVariants = cva(
         horizontal:
           "*:data-slot:rounded-r-none [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-full! [&>[data-slot]~[data-slot]]:rounded-l-none",
         vertical:
-          "flex-col *:data-slot:rounded-lg *:data-slot:rounded-b-none [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg! [&>[data-slot]~[data-slot]]:rounded-t-none",
+          "flex-col pointer-coarse:*:after:h-full *:data-slot:rounded-lg *:data-slot:rounded-b-none [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg! [&>[data-slot]~[data-slot]]:rounded-t-none",
       },
     },
     defaultVariants: {

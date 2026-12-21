@@ -9,7 +9,7 @@ const steps = [
 
 export default function CarouselVertical() {
   return (
-    <Carousel orientation="vertical" opts={{ align: "start" }} className="my-12 w-full max-w-xs">
+    <Carousel aria-label="Research steps" orientation="vertical" opts={{ align: "start" }} className="my-12 w-full max-w-xs">
       <CarouselContent className="h-40">
         {steps.map((step, i) => (
           <CarouselItem key={step} className="basis-1/2">

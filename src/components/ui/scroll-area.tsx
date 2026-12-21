@@ -26,14 +26,14 @@ function ScrollArea({
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
-      className={cn("relative", className)}
+      className={cn("relative has-[>[data-slot=scroll-area-viewport]:focus-visible]:shadow-focus", className)}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         data-fade={fade || undefined}
         style={fade ? fadeMask : undefined}
-        className="size-full rounded-[inherit] outline-none transition-shadow duration-[160ms] focus-visible:shadow-focus"
+        className="size-full rounded-[inherit] outline-none"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

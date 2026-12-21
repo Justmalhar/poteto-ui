@@ -44,18 +44,21 @@ function useCarousel() {
 }
 
 function Carousel({
-  orientation = "horizontal",
+  orientation,
   opts,
   setApi,
   plugins,
   className,
   children,
+  onKeyDown,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  const axis = orientation ?? (opts?.axis === "y" ? "vertical" : "horizontal")
+  const direction = opts?.direction ?? "ltr"
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
+      axis: axis === "horizontal" ? "x" : "y",
     },
     plugins
   )
@@ -84,12 +87,18 @@ function Carousel({
     api?.scrollNext(reduce)
   }, [api, reduce])
 
-  const axis = orientation || (opts?.axis === "y" ? "vertical" : "horizontal")
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      // Arrows inside a text field move the caret, not the slides.
-      if ((event.target as HTMLElement).closest("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return
-      const [prev, next] = axis === "vertical" ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"]
+      onKeyDown?.(event)
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+
+      const target = event.target as HTMLElement
+      if (target.closest("[data-slot=carousel]") !== event.currentTarget) return
+      if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return
+
+      const [prev, next] = axis === "vertical"
+        ? ["ArrowUp", "ArrowDown"]
+        : direction === "rtl" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"]
       if (event.key === prev) {
         event.preventDefault()
         scrollPrev()
@@ -98,7 +107,7 @@ function Carousel({
         scrollNext()
       }
     },
-    [axis, scrollPrev, scrollNext]
+    [axis, direction, onKeyDown, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -120,7 +129,7 @@ function Carousel({
       }}
     >
       <div
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         className={cn("relative rounded-lg outline-none focus-visible:shadow-focus", className)}
         role="region"
         tabIndex={0}

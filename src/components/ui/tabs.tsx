@@ -70,8 +70,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-ui font-medium whitespace-nowrap outline-none select-none transition-[color,box-shadow,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus active:not-disabled:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:text-foreground has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 data-vertical:h-8 data-vertical:flex-none data-vertical:w-full data-vertical:justify-start data-vertical:rounded-md [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "group-data-[variant=line]/tabs-list:rounded-sm group-data-[variant=line]/tabs-list:px-0.5 group-data-[variant=line]/tabs-list:active:scale-100",
+        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-ui font-medium whitespace-nowrap outline-none select-none transition-[color,box-shadow,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus motion-safe:active:not-disabled:not-aria-disabled:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:text-foreground has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 data-vertical:h-8 data-vertical:flex-none data-vertical:w-full data-vertical:justify-start data-vertical:rounded-md [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group-data-[variant=line]/tabs-list:rounded-sm group-data-[variant=line]/tabs-list:px-0.5 motion-safe:group-data-[variant=line]/tabs-list:active:scale-100",
         className
       )}
       {...props}

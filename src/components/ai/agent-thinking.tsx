@@ -47,7 +47,7 @@ function DotGrid({ variant }: { variant: "wave" | "orbit" }) {
       {opacities.map((opacity, i) => (
         <span
           key={i}
-          className="size-[3px] rounded-[1px] bg-current transition-opacity duration-[160ms] ease-[ease]"
+          className="size-[3px] rounded-[1px] bg-current transition-opacity duration-[160ms] ease-[ease] motion-reduce:transition-none"
           style={{ opacity }}
         />
       ))}
@@ -63,9 +63,9 @@ function Indicator({ variant }: { variant: AgentThinkingVariant }) {
       <motion.span
         aria-hidden
         className="size-2 rounded-full bg-current"
-        initial={{ opacity: reduce ? REST : 0.4 }}
-        animate={reduce ? undefined : { opacity: [0.4, 1, 0.4], scale: [0.9, 1, 0.9] }}
-        transition={{ duration: 1.4, ease: "easeInOut", repeat: Infinity }}
+        initial={{ opacity: 0.4 }}
+        animate={reduce ? { opacity: REST, scale: 1 } : { opacity: [0.4, 1, 0.4], scale: [0.9, 1, 0.9] }}
+        transition={reduce ? { duration: 0 } : { duration: 1.4, ease: "easeInOut", repeat: Infinity }}
       />
     )
   }
@@ -75,9 +75,9 @@ function Indicator({ variant }: { variant: AgentThinkingVariant }) {
         <motion.span
           key={i}
           className="h-full w-0.5 origin-center rounded-dot bg-current"
-          initial={{ scaleY: reduce ? 0.6 : 0.35, opacity: reduce ? REST : 1 }}
-          animate={reduce ? undefined : { scaleY: [0.35, 1, 0.35] }}
-          transition={{ duration: 0.9, ease: "easeInOut", repeat: Infinity, delay: i * 0.15 }}
+          initial={{ scaleY: 0.35, opacity: 1 }}
+          animate={reduce ? { scaleY: 0.6, opacity: REST } : { scaleY: [0.35, 1, 0.35] }}
+          transition={reduce ? { duration: 0 } : { duration: 0.9, ease: "easeInOut", repeat: Infinity, delay: i * 0.15 }}
         />
       ))}
     </span>

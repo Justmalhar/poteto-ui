@@ -23,12 +23,15 @@ const num = new Intl.NumberFormat("en-US")
 function DataTableColumnMenu({
   columns,
   hidden,
+  lockedColumn,
   onToggle,
 }: {
   columns: { id: string; header: string }[]
   hidden: Set<string>
+  lockedColumn?: string
   onToggle: (id: string, visible: boolean) => void
 }) {
+  if (columns.length === 0) return null
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="secondary" size="sm" aria-label="Choose columns" />}>
@@ -39,7 +42,13 @@ function DataTableColumnMenu({
         <DropdownMenuGroup>
           <DropdownMenuLabel>Visible columns</DropdownMenuLabel>
           {columns.map((c) => (
-            <DropdownMenuCheckboxItem key={c.id} checked={!hidden.has(c.id)} onCheckedChange={(v) => onToggle(c.id, v)} closeOnClick={false}>
+            <DropdownMenuCheckboxItem
+              key={c.id}
+              checked={!hidden.has(c.id)}
+              disabled={c.id === lockedColumn}
+              onCheckedChange={(v) => onToggle(c.id, v)}
+              closeOnClick={false}
+            >
               {c.header}
             </DropdownMenuCheckboxItem>
           ))}

@@ -52,10 +52,11 @@ function EditMessage({
         aria-describedby={noteId}
         onChange={(event) => setValue(event.target.value)}
         onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing || event.keyCode === 229) return
           if (event.key === "Escape") {
             event.preventDefault()
             onCancel()
-          } else if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+          } else if (event.key === "Enter" && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
             event.preventDefault()
             event.currentTarget.form?.requestSubmit()
           }

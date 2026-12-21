@@ -71,7 +71,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 overflow-hidden rounded-lg px-4 py-2.5 text-prose font-normal wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-[background-color,box-shadow,scale] [button,a]:duration-[160ms] [button,a]:ease-out-soft [button,a]:outline-none [button,a]:active:scale-[0.96] [button,a]:focus-visible:shadow-focus",
+          "w-fit max-w-full min-w-0 overflow-hidden rounded-lg px-4 py-2.5 text-prose font-normal wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-[background-color,box-shadow,scale] [button,a]:duration-[160ms] [button,a]:ease-out-soft [button,a]:outline-none motion-safe:[button,a]:active:scale-[0.96] [button,a]:focus-visible:shadow-focus",
           className
         ),
       },

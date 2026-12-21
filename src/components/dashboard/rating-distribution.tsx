@@ -168,31 +168,33 @@ function RatingDistribution({ rows, scale = "stars", title = "Ratings", showTota
           ))}
         </BarChart>
       </ChartContainer>
-      <table className="sr-only">
-        <caption>Ratings by {bars.length > 1 ? "group" : "level"}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Group</th>
-            {levels.map((l) => (
-              <th key={l.key} scope="col">
-                {l.label}
-              </th>
-            ))}
-            <th scope="col">Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {bars.map((r) => (
-            <tr key={r.label}>
-              <th scope="row">{r.label}</th>
-              {levels.map((l, i) => (
-                <td key={l.key}>{num.format(r.counts[i] ?? 0)}</td>
+      <div className="sr-only">
+        <table>
+          <caption>Ratings by {bars.length > 1 ? "group" : "level"}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Group</th>
+              {levels.map((l) => (
+                <th key={l.key} scope="col">
+                  {l.label}
+                </th>
               ))}
-              <td>{formatScore(score(r.counts, scale), scale)}</td>
+              <th scope="col">Score</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {bars.map((r) => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                {levels.map((l, i) => (
+                  <td key={l.key}>{num.format(r.counts[i] ?? 0)}</td>
+                ))}
+                <td>{formatScore(score(r.counts, scale), scale)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </DashboardPanel>
   )
 }

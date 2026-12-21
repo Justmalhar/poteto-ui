@@ -57,6 +57,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
   const reduce = useReducedMotion()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const rowRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+  const advancedQuestion = React.useRef<string | null>(null)
   const [index, setIndex] = React.useState(0)
   const [answers, setAnswers] = React.useState<QuestionFlowAnswers>({})
   const [selected, setSelected] = React.useState<number | null>(null)
@@ -65,9 +66,11 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
   const question = questions[index]
   const finished = index >= questions.length
   const choiceCount = question ? question.options.length + (question.allowOther ? 1 : 0) : 0
-  const canContinue = selected !== null && (selected !== OTHER || otherText.trim().length > 0)
+  const canContinue = selected === OTHER ? otherText.trim().length > 0 : selected !== null && selected < (question?.options.length ?? 0)
 
   const advance = (value: string | null) => {
+    if (advancedQuestion.current === question.id) return
+    advancedQuestion.current = question.id
     const next = { ...answers, [question.id]: value }
     setAnswers(next)
     setSelected(null)
@@ -83,6 +86,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
   }
 
   const select = (choice: number, focus = false) => {
+    if (advancedQuestion.current === question.id) return
     const value = choice >= question.options.length ? OTHER : choice
     setSelected(value)
     if (focus && value !== OTHER) rowRefs.current[choice]?.focus()
@@ -95,7 +99,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
         tabIndex={-1}
         data-slot="question-flow"
         data-state="done"
-        className={cn("flex w-full min-w-0 flex-col gap-3 rounded-lg bg-card p-5 outline-none", stroke && "shadow-ring", className)}
+        className={cn("flex w-full min-w-0 flex-col gap-3 rounded-lg bg-card p-5 outline-none focus-visible:shadow-focus", stroke && "shadow-ring", className)}
         {...props}
       >
         <span className="flex items-center gap-2 text-label font-medium text-foreground">
@@ -125,7 +129,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
       data-slot="question-flow"
       data-state="asking"
       onKeyDown={(event) => {
-        if (event.defaultPrevented || event.target instanceof HTMLInputElement) return
+        if (event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229 || event.target instanceof HTMLInputElement) return
         const digit = Number(event.key)
         if (Number.isInteger(digit) && digit >= 1 && digit <= Math.min(9, choiceCount)) {
           event.preventDefault()
@@ -140,7 +144,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
         event.preventDefault()
         submit()
       }}
-      className={cn("flex w-full min-w-0 flex-col gap-4 rounded-lg bg-card p-5 outline-none", stroke && "shadow-ring", className)}
+      className={cn("flex w-full min-w-0 flex-col gap-4 rounded-lg bg-card p-5 outline-none focus-visible:shadow-focus", stroke && "shadow-ring", className)}
       {...props}
     >
       {questions.length > 1 && (
@@ -169,12 +173,12 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
             aria-label={question.title}
             className="flex flex-col gap-1"
             onKeyDown={(event) => {
-              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
-              const rows = rowRefs.current.filter(Boolean)
-              const at = rows.indexOf(event.target as HTMLButtonElement)
+              const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key]
+              if (!direction || event.defaultPrevented) return
+              const at = rowRefs.current.indexOf(event.target as HTMLButtonElement)
               if (at < 0) return
               event.preventDefault()
-              rows[(at + (event.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length]?.focus()
+              select((at + direction + choiceCount) % choiceCount, true)
             }}
           >
             {question.options.map((option, i) => {
@@ -223,6 +227,7 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
                     value={otherText}
                     onChange={(event) => setOtherText(event.target.value)}
                     onKeyDown={(event) => {
+                      if (event.nativeEvent.isComposing || event.keyCode === 229) return
                       if (event.key === "Enter") {
                         event.preventDefault()
                         submit()
@@ -245,8 +250,8 @@ function QuestionFlow({ questions, onComplete, stroke = true, className, ...prop
                   role="radio"
                   aria-checked={false}
                   aria-keyshortcuts={choiceCount <= 9 ? String(choiceCount) : undefined}
-                  tabIndex={-1}
-                  onClick={() => setSelected(OTHER)}
+                  tabIndex={question.options.length === 0 ? 0 : -1}
+                  onClick={() => select(question.options.length)}
                   className={rowClass}
                 >
                   {choiceCount <= 9 && <Kbd>{choiceCount}</Kbd>}

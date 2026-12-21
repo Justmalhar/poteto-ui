@@ -1,51 +1,105 @@
 "use client"
 
-import * as React from "react"
-import { AnimatePresence, motion } from "motion/react"
-import { CheckIcon, CopyIcon } from "lucide-react"
+import { useEffect, useState, useSyncExternalStore } from "react"
+import { CheckIcon, CopyIcon, CircleAlertIcon } from "lucide-react"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { cn } from "@/lib/utils"
+import {
+  getInstallCommand,
+  INSTALL_MANAGER_KEY,
+  INSTALL_MANAGERS,
+  isPackageManager,
+  type PackageManager,
+} from "@/components/sections/install-command-data"
 
-// A one-line command in a pill with a copy button; the icon flips to a check for a moment once copied.
-function CopyCommand({ command, className }: { command: string; className?: string }) {
-  const [copied, setCopied] = React.useState(false)
+const managerListeners = new Set<() => void>()
 
-  React.useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1600)
+function subscribeToManager(listener: () => void) {
+  managerListeners.add(listener)
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === INSTALL_MANAGER_KEY || event.key === null) listener()
+  }
+  window.addEventListener("storage", onStorage)
+  return () => {
+    managerListeners.delete(listener)
+    window.removeEventListener("storage", onStorage)
+  }
+}
+
+let temporary: PackageManager | undefined
+
+function readManager(): PackageManager {
+  if (temporary) return temporary
+  try {
+    const value = window.localStorage.getItem(INSTALL_MANAGER_KEY)
+    return isPackageManager(value) ? value : "bun"
+  } catch {
+    return "bun" as const
+  }
+}
+
+function saveManager(manager: PackageManager) {
+  try {
+    temporary = undefined
+    window.localStorage.setItem(INSTALL_MANAGER_KEY, manager)
+  } catch {
+    temporary = manager
+  }
+  managerListeners.forEach((listener) => listener())
+}
+
+export function useInstallManager() {
+  const manager = useSyncExternalStore(subscribeToManager, readManager, () => "bun" as const)
+  return { manager, setManager: saveManager }
+}
+
+export function CopyCommand({ className, command: source }: { className?: string; command: string | { slug: string } }) {
+  const { manager, setManager } = useInstallManager()
+  const command = typeof source === "string" ? source : getInstallCommand(source.slug, manager)
+  const [result, setResult] = useState<{ command: string; ok: boolean }>()
+  const status = result?.command === command ? result : undefined
+
+  useEffect(() => {
+    if (!result) return
+    const timer = setTimeout(() => setResult(undefined), 2000)
     return () => clearTimeout(timer)
-  }, [copied])
+  }, [result])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(command)
+      setResult({ command, ok: true })
+    } catch {
+      setResult({ command, ok: false })
+    }
+  }
 
   return (
-    <div className={cn("flex h-11 w-full max-w-md min-w-0 items-center gap-2 rounded-full bg-card pr-1.5 pl-4 shadow-ring", className)}>
-      <span aria-hidden className="font-mono text-caption text-ink-52 select-none">
-        $
-      </span>
-      <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto text-left font-mono text-caption whitespace-nowrap text-foreground">{command}</code>
-      <button
-        type="button"
-        aria-label={copied ? "Copied" : "Copy command"}
-        // Rejects when clipboard permission is denied; the icon simply stays as Copy.
-        onClick={() => navigator.clipboard.writeText(command).then(() => setCopied(true), () => {})}
-        className="press focus-ring hit-area grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors duration-[160ms] hover:bg-wash hover:text-foreground"
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={copied ? "check" : "copy"}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.16 }}
-            className="grid place-items-center"
-          >
-            {copied ? <CheckIcon className="size-4 text-ok" /> : <CopyIcon className="size-4" />}
-          </motion.span>
-        </AnimatePresence>
+    <div className={cn("relative flex min-h-12 w-full max-w-[510px] min-w-0 items-center gap-3 rounded-full bg-card px-2 py-1.5 text-left shadow-ring", className)}>
+      {typeof source !== "string" && <Select value={manager} onValueChange={(value) => {
+        if (isPackageManager(value)) setManager(value)
+      }}>
+        <SelectTrigger size="sm" aria-label="Package manager" className="h-8 shrink-0 gap-1 rounded-full bg-wash px-2.5 text-caption shadow-none hover:bg-wash-firm">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {INSTALL_MANAGERS.map(({ id, label }) => <SelectItem key={id} value={id}>{label}</SelectItem>)}
+        </SelectContent>
+      </Select>}
+      <code className="min-w-0 flex-1 font-mono text-caption leading-5 break-words select-all">{command}</code>
+      <button type="button" aria-label="Copy install command" onClick={copy}
+        className="press focus-ring hit-area grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-[160ms] hover:bg-wash">
+        {status ? status.ok ? <CheckIcon className="size-4" /> : <CircleAlertIcon className="size-4" /> : <CopyIcon className="size-4" />}
       </button>
-      <span className="sr-only" aria-live="polite">
-        {copied ? "Command copied" : ""}
+      <span role="status" className={status && !status.ok ? "absolute inset-x-0 top-full mt-1 text-center text-caption" : "sr-only"}>
+        {status && (status.ok ? "Install command copied" : "Copy failed. Select the command to copy it manually.")}
       </span>
     </div>
   )
 }
-
-export { CopyCommand }

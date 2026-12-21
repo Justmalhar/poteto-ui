@@ -12,6 +12,20 @@ export const snappy = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 }
 const LINE = 20
 const PAD_Y = 16
 
+function acceptedFiles(files: FileList, accept?: string) {
+  const types = accept?.toLowerCase().split(",").map((type) => type.trim()).filter(Boolean)
+  return Array.from(files).filter((file) => {
+    if (!types?.length) return true
+    const name = file.name.toLowerCase()
+    const mime = file.type.toLowerCase()
+    return types.some((type) => {
+      if (type.startsWith(".")) return name.endsWith(type)
+      if (type.endsWith("/*")) return mime.startsWith(type.slice(0, -1))
+      return mime === type
+    })
+  })
+}
+
 type ComposerStatus = "idle" | "streaming"
 
 type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children"> & {
@@ -55,6 +69,9 @@ function Composer({
   stroke = true,
   autoFocus,
   className,
+  onDragOver,
+  onDragLeave,
+  onDrop,
   ...props
 }: ComposerProps) {
   const [inner, setInner] = React.useState(defaultValue)
@@ -83,7 +100,6 @@ function Composer({
     const mirror = mirrorRef.current
     const probe = probeRef.current
     if (!row || !textarea || !mirror || !probe) return
-    let width = -1
     const fit = () => {
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0
       const controls = Array.from(row.children).filter(
@@ -97,14 +113,14 @@ function Composer({
       textarea.style.overflowY = mirror.scrollHeight > max ? "auto" : "hidden"
     }
     fit()
-    const observer = new ResizeObserver(() => {
-      if (row.clientWidth === width) return
-      width = row.clientWidth
-      fit()
-    })
+    const observer = new ResizeObserver(fit)
     observer.observe(row)
+    observer.observe(probe)
+    for (const child of Array.from(row.children)) {
+      if (child !== textarea.parentElement) observer.observe(child)
+    }
     return () => observer.disconnect()
-  }, [value, placeholder, maxRows, multiline])
+  }, [value, placeholder, maxRows, multiline, onFiles, onMic, model, tools])
 
   const send = () => {
     if (streaming || !canSend) return
@@ -113,43 +129,33 @@ function Composer({
   }
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.nativeEvent.isComposing) return
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (disabled || event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229) return
+    const modified = event.shiftKey || event.altKey || event.ctrlKey || event.metaKey
+    if (event.key === "Enter" && !modified) {
       event.preventDefault()
       send()
     } else if (event.key === "Escape" && streaming) {
       event.preventDefault()
       onStop?.()
-    } else if (event.key === "ArrowUp" && value === "" && onEditLast) {
+    } else if (event.key === "ArrowUp" && !streaming && value === "" && onEditLast && !modified) {
       event.preventDefault()
       onEditLast()
     }
   }
 
-  const dropProps = onFiles
-    ? {
-        onDragOver: (event: React.DragEvent) => {
-          event.preventDefault()
-          setDragging(true)
-        },
-        onDragLeave: (event: React.DragEvent) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false)
-        },
-        onDrop: (event: React.DragEvent) => {
-          event.preventDefault()
-          setDragging(false)
-          if (event.dataTransfer.files.length) onFiles(Array.from(event.dataTransfer.files))
-        },
-      }
-    : {}
+  const addFiles = (files: FileList) => {
+    if (disabled || !onFiles) return
+    const accepted = acceptedFiles(files, accept)
+    if (accepted.length) onFiles(accepted)
+  }
 
   return (
     <form
       data-slot="composer"
       data-status={status}
-      data-drag={dragging || undefined}
+      data-drag={(!disabled && dragging) || undefined}
       className={cn(
-        "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft",
+        "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-none",
         stroke && "shadow-ring",
         "data-drag:bg-wash data-drag:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         disabled && "opacity-50 [&_button:disabled]:opacity-100",
@@ -159,7 +165,24 @@ function Composer({
         event.preventDefault()
         send()
       }}
-      {...dropProps}
+      onDragOver={(event) => {
+        onDragOver?.(event)
+        if (!onFiles || event.defaultPrevented || !event.dataTransfer.types.includes("Files")) return
+        event.preventDefault()
+        event.dataTransfer.dropEffect = disabled ? "none" : "copy"
+        setDragging(!disabled)
+      }}
+      onDragLeave={(event) => {
+        onDragLeave?.(event)
+        if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false)
+      }}
+      onDrop={(event) => {
+        onDrop?.(event)
+        setDragging(false)
+        if (!onFiles || event.defaultPrevented || !event.dataTransfer.files.length) return
+        event.preventDefault()
+        addFiles(event.dataTransfer.files)
+      }}
       {...props}
     >
       {attachments}
@@ -186,21 +209,20 @@ function Composer({
               type="file"
               multiple
               accept={accept}
+              disabled={disabled}
               hidden
               onChange={(event) => {
-                if (event.target.files?.length) onFiles(Array.from(event.target.files))
+                if (event.target.files) addFiles(event.target.files)
                 event.target.value = ""
               }}
             />
           </>
         )}
         <div className="relative min-w-0 flex-1 group-data-multiline/row:order-first group-data-multiline/row:basis-full">
-          <span
-            ref={probeRef}
-            aria-hidden
-            className="pointer-events-none invisible absolute top-0 left-0 w-max px-1.5 text-title whitespace-pre"
-          >
-            {value || placeholder}
+          <span aria-hidden className="pointer-events-none invisible absolute inset-0 overflow-clip">
+            <span ref={probeRef} className="block w-max px-1.5 text-title whitespace-pre">
+              {value || placeholder}
+            </span>
           </span>
           <div
             ref={mirrorRef}
@@ -221,13 +243,13 @@ function Composer({
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              "block h-9 w-full resize-none bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground",
+              "block h-9 w-full resize-none rounded-sm bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-focus",
               "transition-[height] duration-[220ms] ease-fold motion-reduce:transition-none"
             )}
           />
         </div>
         {(model || tools || onMic) && (
-          <div className="flex shrink-0 items-center gap-1.5 group-data-multiline/row:ms-auto">
+          <div inert={disabled} className="flex shrink-0 items-center gap-1.5 group-data-multiline/row:ms-auto">
             {tools}
             {model}
             {onMic && (
@@ -247,7 +269,11 @@ function Composer({
         )}
         <ComposerAction
           state={streaming ? "stop" : canSend ? "send" : "empty"}
-          onStop={onStop}
+          disabled={disabled}
+          onStop={() => {
+            textareaRef.current?.focus()
+            onStop?.()
+          }}
           className={model || tools || onMic ? undefined : "group-data-multiline/row:ms-auto"}
         />
       </div>
@@ -261,10 +287,12 @@ function ComposerAction({
   state,
   onStop,
   className,
+  disabled,
 }: {
   state: ComposerActionState
   onStop?: () => void
   className?: string
+  disabled?: boolean
 }) {
   const reduce = useReducedMotion()
   const stop = state === "stop"
@@ -275,7 +303,7 @@ function ComposerAction({
       data-slot="composer-action"
       data-state={state}
       aria-label={stop ? "Stop generating" : "Send message"}
-      disabled={state === "empty"}
+      disabled={disabled || state === "empty"}
       onClick={stop ? onStop : undefined}
       className={cn(
         "relative shrink-0 overflow-hidden disabled:opacity-100",

@@ -110,7 +110,7 @@ function AttachmentTile({
   const uploading = item.progress !== undefined
   const state = item.error ? "error" : uploading ? "uploading" : "done"
   const ring = (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {uploading && (
         <motion.span
           key="ring"
@@ -175,7 +175,7 @@ function Attachments({
       className={cn("flex flex-wrap items-end gap-2 empty:hidden", className)}
       {...props}
     >
-      <AnimatePresence initial={true}>
+      <AnimatePresence initial={false}>
         {items.map((item, index) => (
           <motion.li
             key={item.id}

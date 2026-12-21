@@ -3,7 +3,6 @@
 // Ported from BoardUI components/application/composer-loader (MIT, Mertcan Dundar Esmergul) into Poteto tokens.
 
 import * as React from "react"
-import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 type ComposerLoaderTone = "ink" | "spectrum"
@@ -38,7 +37,6 @@ function ComposerLoader({
   children,
   ...props
 }: ComposerLoaderProps) {
-  const reduce = useReducedMotion()
   const id = `pt-cl-${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const clipRef = React.useRef<HTMLSpanElement>(null)
   const [box, setBox] = React.useState({ w: 560, h: 52 })
@@ -93,36 +91,33 @@ function ComposerLoader({
         style={{ borderRadius: radius }}
       >
         <svg width="100%" height="100%" viewBox={`0 0 ${box.w} ${box.h}`} preserveAspectRatio="none" className="block">
-          {reduce ? (
-            <rect
-              x={0.75}
-              y={0.75}
-              width={box.w - 1.5}
-              height={box.h - 1.5}
-              rx={Math.max(corner - 0.75, 0)}
-              fill="none"
-              strokeWidth={1.5}
-              className="stroke-rule"
-            />
-          ) : (
-            <g opacity={spectrum ? 0.75 : 0.36}>
-              <defs>
-                <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="0">
-                  {SPECTRUM.map((token, index) => (
-                    <stop key={token} offset={`${(index / (SPECTRUM.length - 1)) * 100}%`} style={{ stopColor: `var(${token})` }} />
-                  ))}
-                </linearGradient>
-                {[14, 6, 1].map((blur) => (
-                  <filter key={blur} id={`${id}-b${blur}`} x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation={blur === 1 ? 0.5 : blur} />
-                  </filter>
+          <rect
+            x={0.75}
+            y={0.75}
+            width={box.w - 1.5}
+            height={box.h - 1.5}
+            rx={Math.max(corner - 0.75, 0)}
+            fill="none"
+            strokeWidth={1.5}
+            className="hidden stroke-rule motion-reduce:block"
+          />
+          <g opacity={spectrum ? 0.75 : 0.36} className="motion-reduce:hidden">
+            <defs>
+              <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="0">
+                {SPECTRUM.map((token, index) => (
+                  <stop key={token} offset={`${(index / (SPECTRUM.length - 1)) * 100}%`} style={{ stopColor: `var(${token})` }} />
                 ))}
-              </defs>
-              {bloom > 0 && layer(bloom * 2, 14, spectrum ? 0.4 : 0.14, band * 0.9, bloom + 16)}
-              {layer(line * 3.2, 6, spectrum ? 0.8 : 0.5, band * 0.95, 10)}
-              {layer(line, 1, 1, band, 0)}
-            </g>
-          )}
+              </linearGradient>
+              {[14, 6, 1].map((blur) => (
+                <filter key={blur} id={`${id}-b${blur}`} x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation={blur === 1 ? 0.5 : blur} />
+                </filter>
+              ))}
+            </defs>
+            {bloom > 0 && layer(bloom * 2, 14, spectrum ? 0.4 : 0.14, band * 0.9, bloom + 16)}
+            {layer(line * 3.2, 6, spectrum ? 0.8 : 0.5, band * 0.95, 10)}
+            {layer(line, 1, 1, band, 0)}
+          </g>
         </svg>
       </span>
     </div>

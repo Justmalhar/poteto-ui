@@ -8,6 +8,7 @@
   "release": "v0.2",
   "files": [
     "src/components/templates/ask-ai-palette.tsx",
+    "src/components/templates/template-dialog-popup.tsx",
     "src/components/templates/ask-ai-palette-panel.tsx",
     "src/components/templates/ask-ai-palette-host.tsx",
     "src/components/templates/ask-ai-palette-chat.tsx",
@@ -15,6 +16,7 @@
     "src/components/templates/assistant-modal-chat.ts"
   ],
   "dependencies": [
+    "@base-ui/react",
     "lucide-react",
     "motion"
   ],

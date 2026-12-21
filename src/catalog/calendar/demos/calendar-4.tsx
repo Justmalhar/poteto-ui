@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
+const today = new Date(2026, 5, 17)
+
 export default function CalendarScheduleTask() {
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = React.useState<Date>()
@@ -28,12 +30,13 @@ export default function CalendarScheduleTask() {
         <PopoverContent align="start" className="w-auto p-0">
           <Calendar
             mode="single"
+            today={today}
             selected={date}
             onSelect={(d) => {
               setDate(d)
               setOpen(false)
             }}
-            disabled={{ before: new Date() }}
+            disabled={{ before: today }}
           />
         </PopoverContent>
       </Popover>

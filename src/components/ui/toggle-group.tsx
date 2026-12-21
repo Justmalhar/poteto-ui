@@ -14,14 +14,12 @@ const snappy = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as con
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
-    orientation?: "horizontal" | "vertical"
     thumbId?: string
   }
 >({
   size: "default",
   variant: "default",
   spacing: 0,
-  orientation: "horizontal",
 })
 
 function ToggleGroup({
@@ -36,7 +34,6 @@ function ToggleGroup({
 }: ToggleGroupPrimitive.Props &
   VariantProps<typeof toggleVariants> & {
     spacing?: number
-    orientation?: "horizontal" | "vertical"
   }) {
   const id = React.useId()
   const spacing = spacingProp ?? (variant === "outline" ? 2 : 0)
@@ -47,7 +44,7 @@ function ToggleGroup({
       data-variant={variant ?? "default"}
       data-size={size}
       data-spacing={spacing}
-      data-orientation={orientation}
+      orientation={orientation}
       multiple={multiple}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
@@ -58,7 +55,7 @@ function ToggleGroup({
       {...props}
     >
       {/* The sliding thumb only makes sense when one item is pressed at a time; multi-select items fade their own. */}
-      <ToggleGroupContext.Provider value={{ variant, size, spacing, orientation, thumbId: multiple ? undefined : id }}>
+      <ToggleGroupContext.Provider value={{ variant, size, spacing, thumbId: multiple ? undefined : id }}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
@@ -94,8 +91,8 @@ function ToggleGroupItem({
           {segmented && state.pressed && (
             <motion.span
               aria-hidden
-              layoutId={context.thumbId}
-              initial={context.thumbId ? false : { opacity: 0 }}
+              layoutId={reduce ? undefined : context.thumbId}
+              initial={reduce || context.thumbId ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={reduce ? { duration: 0 } : snappy}
               className="absolute inset-0 rounded-full bg-card shadow-ring"

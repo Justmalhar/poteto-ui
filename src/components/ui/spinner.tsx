@@ -10,7 +10,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       fill="none"
       strokeWidth={2.5}
       strokeLinecap="round"
-      className={cn("size-4 shrink-0 animate-spin text-foreground motion-reduce:animate-[spin_1.6s_linear_infinite]", className)}
+      className={cn("size-4 shrink-0 animate-spin text-foreground motion-reduce:animate-none", className)}
       {...props}
     >
       {/* The track is the arc color at low opacity, so it reads on a card, a wash or an ink pill alike. */}
