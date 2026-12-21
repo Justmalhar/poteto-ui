@@ -1,12 +1,14 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { MenuIcon, MoonIcon, SunIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { GitHubMark } from "@/components/landing/github-mark"
 import { cn } from "@/lib/utils"
-import { Logo } from "./logo"
+import { Logo, PotetoMark } from "./logo"
 import { MegaMenu } from "./mega-menu"
 import type { SidebarGroup } from "./nav"
 import { SearchButton, SearchIconButton } from "./search"
@@ -25,6 +27,7 @@ type SiteHeaderProps = {
 // sidebar's tree in a sheet. Clear at rest, it takes the glass recipe and a hairline once content
 // scrolls under it (DESIGN.md 5.2).
 export function SiteHeader({ groups, variant }: SiteHeaderProps) {
+  const pathname = usePathname()
   const flip = useThemeFlip()
   const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -59,13 +62,23 @@ export function SiteHeader({ groups, variant }: SiteHeaderProps) {
             <SidebarNav groups={groups} onNavigate={() => setMenu(false)} />
           </SheetContent>
         </Sheet>
-        <div className={cn(docs && "lg:hidden")}>
+        <Link href="/" aria-label="Poteto UI" className="focus-ring grid size-9 place-items-center rounded-full min-[380px]:hidden">
+          <PotetoMark className="size-8 text-signal" />
+        </Link>
+        <div className={cn("hidden min-[380px]:block", docs && "lg:hidden")}>
           <Logo />
         </div>
         <div className={cn("hidden lg:flex", !docs && "ml-auto")}>
           <MegaMenu groups={groups} />
         </div>
         <div className="ml-auto flex items-center gap-1">
+          <Link
+            href="/components/icons"
+            aria-current={pathname === "/components/icons" ? "page" : undefined}
+            className="press focus-ring flex h-9 items-center rounded-full px-2 text-label font-medium hover:bg-wash aria-[current=page]:bg-wash lg:hidden"
+          >
+            Icons
+          </Link>
           {!docs && <SearchButton className="site-search mr-2 hidden w-44 bg-wash-faint shadow-ring xl:flex" />}
           <div className={cn(docs ? "lg:hidden" : "xl:hidden")}>
             <SearchIconButton />

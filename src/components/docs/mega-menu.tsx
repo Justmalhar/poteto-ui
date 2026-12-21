@@ -10,6 +10,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import type { Tier } from "@/catalog/types"
 import { cn } from "@/lib/utils"
@@ -19,8 +20,7 @@ import { GUIDES } from "./guides"
 import { byCategory, featured, slug, type NavItem, type SidebarGroup } from "./nav"
 import { ScreenThumbnail } from "./screen-thumbnail"
 
-// The top level of the site. Each entry opens a panel of its tiers: categories,
-// a few featured items with a live thumbnail, and a way to the tier's index.
+// Tier menus share the top bar with a direct link to the icon gallery.
 export const NAV_ENTRIES: { label: string; tiers: Tier[] }[] = [
   { label: "Components", tiers: ["ai", "generative", "base"] },
   { label: "Templates", tiers: ["template"] },
@@ -33,9 +33,10 @@ const entryHrefs = (groups: SidebarGroup[]) => groups.filter((group) => !group.h
 
 export function MegaMenu({ groups }: { groups: SidebarGroup[] }) {
   const pathname = usePathname()
+  const icons = pathname === "/components/icons"
   const current = (tiers: SidebarGroup[]) =>
     entryHrefs(tiers).includes(pathname) ||
-    tiers.some((group) => group.items.some((item) => pathname === `/components/${item.name}`))
+    (!icons && tiers.some((group) => group.items.some((item) => pathname === `/components/${item.name}`)))
   const foundations = groups.find((group) => group.tier === "foundation")
 
   return (
@@ -46,17 +47,26 @@ export function MegaMenu({ groups }: { groups: SidebarGroup[] }) {
           if (!tiers.length) return null
           return (
             <NavigationMenuItem key={entry.label} value={entry.label}>
-              <NavigationMenuTrigger data-current={current(tiers) || (entry.label === "Components" && pathname === "/components") || undefined} className="rounded-full px-3 text-label data-current:bg-wash data-current:text-foreground">
+              <NavigationMenuTrigger data-current={current(tiers) || (entry.label === "Components" && pathname === "/components") || undefined} className="px-2 text-label data-current:bg-wash data-current:text-foreground xl:px-3">
                 {entry.label}
               </NavigationMenuTrigger>
               <NavigationMenuContent>{tiers.length > 1 ? <MultiTierPanel tiers={tiers} /> : <TierPanel group={tiers[0]} />}</NavigationMenuContent>
             </NavigationMenuItem>
           )
         })}
+        <NavigationMenuItem value="Icons">
+          <NavigationMenuLink
+            active={icons}
+            render={<Link href="/components/icons" />}
+            className={cn(navigationMenuTriggerStyle(), "px-2 py-0 text-label data-active:bg-wash data-active:text-foreground xl:px-3")}
+          >
+            Icons
+          </NavigationMenuLink>
+        </NavigationMenuItem>
         <NavigationMenuItem value="Docs">
           <NavigationMenuTrigger
             data-current={pathname.startsWith("/docs") || (foundations && current([foundations])) || undefined}
-            className="rounded-full px-3 text-label data-current:bg-wash data-current:text-foreground"
+            className="px-2 text-label data-current:bg-wash data-current:text-foreground xl:px-3"
           >
             Docs
           </NavigationMenuTrigger>
@@ -199,11 +209,6 @@ function MultiTierPanel({ tiers }: { tiers: SidebarGroup[] }) {
                 </Tile>
               )}
               <TierHeading group={group} />
-              {group.tier === "ai" && (
-                <PanelLink href="/components/icons" className="h-8 justify-between text-ui">
-                  Provider icons <ArrowRightIcon aria-hidden className="size-3.5" />
-                </PanelLink>
-              )}
               <CategoryList group={group} />
               <BrowseAll group={group} />
             </div>
