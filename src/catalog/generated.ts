@@ -14594,7 +14594,7 @@ export const catalog: CatalogMeta[] = [
     "name": "voice-orb",
     "title": "Voice Orb",
     "description": "A living orb that shows whether the assistant listens, thinks or speaks",
-    "lead": "A gradient orb that breathes with the voice level while listening or speaking, swirls while thinking, and greys out when muted or ended. Pass a real level from your mic or player, or let it follow a speech rhythm.",
+    "lead": "A WebGL sky in a sphere: white at the top, your colour at the bottom, with soft clouds drifting between them. The clouds flow faster and churn harder with the voice level while listening or speaking, rush while thinking, and stop when the call ends. Small sizes and browsers without WebGL get the same sky as a CSS gradient.",
     "tier": "ai",
     "category": "Voice",
     "release": "v0.2",
@@ -14645,6 +14645,12 @@ export const catalog: CatalogMeta[] = [
         "name": "label",
         "type": "string",
         "description": "Accessible name. Without it the orb is hidden from assistive tech, so pair it with visible status text."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "\"#1a73f2\"",
+        "description": "Colour of the lower sky and the clouds. Any CSS colour, including var(--chart-2)."
       },
       {
         "name": "className",
