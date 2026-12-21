@@ -51,7 +51,7 @@ function PromptVersionsEvals({ prompt, version }: { prompt: ManagedPrompt; versi
       <TrendChart
         title="Eval score by version"
         description="Points out of 100 on the checkout-qa suite, 240 graded cases"
-        data={prompt.versions.map((v) => ({ label: `v${v.n}`, value: Math.round(v.eval.score * 1000) / 10 }))}
+        data={prompt.versions.map((v) => ({ label: `v${v.n}`, value: Math.round(v.eval.score * 1000) / 10, color: isRegression(prompt, v) ? "var(--destructive)" : undefined }))}
         seriesLabel="Eval score"
         aggregate="last"
         defaultType="bar"

@@ -14124,8 +14124,8 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "data",
-        "type": "{ label: string; value: number; previous?: number }[]",
-        "description": "One point per period. Give previous on any point to enable the comparison."
+        "type": "{ label: string; value: number; previous?: number; color?: string }[]",
+        "description": "One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area."
       },
       {
         "name": "defaultType",

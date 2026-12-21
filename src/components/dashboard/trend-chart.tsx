@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, XAxis, YAxis } from "recharts"
 import { ArrowDownRightIcon, ArrowUpRightIcon, ChartAreaIcon, ChartColumnIcon, ChartLineIcon, ChartSplineIcon } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
@@ -11,7 +11,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { NumberTicker } from "@/components/ai/number-ticker"
 import { DashboardPanel, type DashboardPanelProps } from "@/components/dashboard/dashboard-panel"
 
-type TrendPoint = { label: string; value: number; previous?: number }
+/** `color` paints one point apart from the series: its bar, or a dot on the line and area. */
+type TrendPoint = { label: string; value: number; previous?: number; color?: string }
 type TrendChartType = "line" | "area" | "bar" | "sparkline"
 
 type TrendChartProps = Omit<DashboardPanelProps, "title" | "children"> & {
@@ -121,7 +122,7 @@ function TrendChart({
         return (
           <div className="grid min-w-40 gap-1.5 rounded-sm bg-popover px-2.5 py-2 text-caption text-popover-foreground shadow-float">
             <div className="font-medium">{point.label}</div>
-            <Row color="var(--color-value)" label={seriesLabel} value={full.format(point.value)} />
+            <Row color={point.color ?? "var(--color-value)"} label={seriesLabel} value={full.format(point.value)} />
             {compare && point.previous != null && (
               <>
                 <Row color="var(--color-previous)" label={previousLabel} value={full.format(point.previous)} />
@@ -140,6 +141,12 @@ function TrendChart({
   )
   const legend = compare ? <ChartLegend content={<ChartLegendContent />} /> : null
   const margin = { left: 0, right: 8, top: 8, bottom: 0 }
+  const dot = data.some((d) => d.color)
+    ? ({ cx, cy, index }: { cx?: number; cy?: number; index?: number }) => {
+        const color = index == null ? undefined : data[index]?.color
+        return color ? <circle key={index} cx={cx} cy={cy} r={4} fill={color} stroke="var(--card)" strokeWidth={2} /> : <g key={index} />
+      }
+    : false
 
   let chart: React.ReactElement
   if (type === "bar") {
@@ -149,7 +156,11 @@ function TrendChart({
         {tooltip}
         {legend}
         {compare && <Bar dataKey="previous" fill="var(--color-previous)" radius={[3, 3, 0, 0]} isAnimationActive={animate} />}
-        <Bar dataKey="value" fill="var(--color-value)" radius={[3, 3, 0, 0]} isAnimationActive={animate} />
+        <Bar dataKey="value" fill="var(--color-value)" radius={[3, 3, 0, 0]} isAnimationActive={animate}>
+          {data.map((d, i) => (
+            <Cell key={i} fill={d.color ?? "var(--color-value)"} />
+          ))}
+        </Bar>
       </BarChart>
     )
   } else if (type === "area") {
@@ -167,7 +178,7 @@ function TrendChart({
         {compare && (
           <Area dataKey="previous" type="monotone" fill="none" stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} />
         )}
-        <Area dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} isAnimationActive={animate} />
+        <Area dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} dot={dot} isAnimationActive={animate} />
       </AreaChart>
     )
   } else {
@@ -180,7 +191,7 @@ function TrendChart({
         {compare && (
           <Line dataKey="previous" type="monotone" dot={false} stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} />
         )}
-        <Line dataKey="value" type="monotone" dot={false} stroke="var(--color-value)" strokeWidth={2} isAnimationActive={animate} />
+        <Line dataKey="value" type="monotone" dot={dot} stroke="var(--color-value)" strokeWidth={2} isAnimationActive={animate} />
       </LineChart>
     )
   }
