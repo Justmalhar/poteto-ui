@@ -32,22 +32,26 @@ function WheelCell({ digit, position }: { digit: number; position: MotionValue<n
   )
 }
 
-function Wheel({ prefix, delay }: { prefix: number; delay: number }) {
+function Wheel({ prefix, delay, fresh }: { prefix: number; delay: number; fresh: boolean }) {
   const reduce = useReducedMotion()
-  const position = useMotionValue(prefix % 10)
-  const last = React.useRef(prefix)
+  // A wheel added by a carry (999 to 1,000) starts at 0 and rolls in with the others, so the new
+  // leading digit never shows ahead of the wheels still rolling below it.
+  const start = fresh ? 0 : prefix
+  const position = useMotionValue(start % 10)
+  const last = React.useRef(start)
   // Where the wheel is headed, not where it is: a change arriving mid-roll must add to the old target.
-  const goal = React.useRef(prefix % 10)
+  const goal = React.useRef(start % 10)
   // Stagger only from rest. Once a roll is scheduled, later changes start at once, or a stream of
   // changes faster than the delay (a slider drag) keeps rescheduling the wheel and it never moves.
   const moving = React.useRef(false)
 
   React.useEffect(() => {
-    const steps = wheelSteps(prefix - last.current)
+    // Record the change once, then always head for the goal: Strict Mode reruns a mount effect
+    // after stopping its roll, and a wheel that rolls in on mount must finish anyway.
+    goal.current += wheelSteps(prefix - last.current)
     last.current = prefix
-    if (steps === 0) return
-    goal.current += steps
     const target = goal.current
+    if (position.get() === target) return
     if (reduce) {
       position.set(target)
       return
@@ -80,6 +84,11 @@ function NumberTicker({ value, locale = "en-US", format, stagger = 40, className
   const chars = Array.from(text)
   const digits = chars.filter((c) => c >= "0" && c <= "9").join("")
   let seen = 0
+  // Places at and above freshFrom were added after the first render, so they roll in from 0.
+  const [shape, setShape] = React.useState({ length: digits.length, freshFrom: Infinity })
+  if (shape.length !== digits.length) {
+    setShape({ length: digits.length, freshFrom: digits.length > shape.length ? shape.length : shape.freshFrom })
+  }
   return (
     <span
       data-slot="number-ticker"
@@ -100,7 +109,7 @@ function NumberTicker({ value, locale = "en-US", format, stagger = 40, className
           }
           // ponytail: last 15 digits of the prefix, past that a float loses the ones; only the change matters
           const prefix = Number(digits.slice(Math.max(0, seen - 15), seen))
-          return <Wheel key={`d${place}`} prefix={prefix} delay={place * stagger} />
+          return <Wheel key={`d${place}`} prefix={prefix} delay={place * stagger} fresh={place >= shape.freshFrom} />
         })}
       </span>
       <span className="sr-only">{text}</span>
