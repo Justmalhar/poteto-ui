@@ -29,6 +29,12 @@
   padding-bottom: max(218px, 16vw);
   background: var(--sky);
 }
+@media (width >= 1024px) and (aspect-ratio >= 4/3) {
+  .coast {
+    min-height: max(660px, 46vw, 100dvh);
+    justify-content: center;
+  }
+}
 .coast-scene {
   position: absolute;
   z-index: -1;
