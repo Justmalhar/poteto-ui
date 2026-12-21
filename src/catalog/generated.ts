@@ -11831,6 +11831,11 @@ export const catalog: CatalogMeta[] = [
         "type": "\"horizontal\" | \"vertical\"",
         "default": "\"horizontal\"",
         "description": "Vertical sliders need a height from their parent."
+      },
+      {
+        "name": "getAriaValueText",
+        "type": "(formattedValue: string, value: number, index: number) => string",
+        "description": "What each thumb announces in place of the bare number, such as \"40%\" or \"12M tokens\"."
       }
     ],
     "registryDependencies": []
@@ -11994,9 +11999,9 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "format",
-        "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"score\"",
+        "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"minutes\" | \"hours\" | \"score\"",
         "default": "\"number\"",
-        "description": "How the figure is written. Duration switches from ms to seconds at one second."
+        "description": "How the figure is written. Duration takes milliseconds and steps up through seconds, minutes and hours as the figure grows; minutes and hours take the figure in that unit."
       },
       {
         "name": "delta",

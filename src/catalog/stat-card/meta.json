@@ -22,7 +22,7 @@
   "props": [
     { "name": "label", "type": "string", "description": "What the figure measures." },
     { "name": "value", "type": "number", "description": "The figure. Fractions for percent, milliseconds for duration." },
-    { "name": "format", "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"score\"", "default": "\"number\"", "description": "How the figure is written. Duration switches from ms to seconds at one second." },
+    { "name": "format", "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"minutes\" | \"hours\" | \"score\"", "default": "\"number\"", "description": "How the figure is written. Duration takes milliseconds and steps up through seconds, minutes and hours as the figure grows; minutes and hours take the figure in that unit." },
     { "name": "delta", "type": "number", "description": "Change against the previous period as a fraction. Omit to hide the row." },
     { "name": "lowerIsBetter", "type": "boolean", "default": "false", "description": "Colour a drop green and a rise red, for spend, latency and errors." },
     { "name": "deltaLabel", "type": "string", "default": "\"vs previous\"", "description": "Words after the change, hidden when the card is narrow." },

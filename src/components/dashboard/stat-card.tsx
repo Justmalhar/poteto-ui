@@ -8,7 +8,7 @@ import { NumberTicker } from "@/components/ai/number-ticker"
 import { Sparkline } from "@/components/dashboard/stat-card-sparkline"
 
 /** `duration` takes milliseconds and switches to seconds at one second. `ms` and `seconds` pin the unit. */
-type MetricFormat = "number" | "compact" | "currency" | "percent" | "duration" | "ms" | "seconds" | "score"
+type MetricFormat = "number" | "compact" | "currency" | "percent" | "duration" | "ms" | "seconds" | "minutes" | "hours" | "score"
 
 const FORMATS: Record<Exclude<MetricFormat, "duration">, { format: Intl.NumberFormatOptions; suffix?: string }> = {
   number: { format: { maximumFractionDigits: 0 } },
@@ -17,12 +17,21 @@ const FORMATS: Record<Exclude<MetricFormat, "duration">, { format: Intl.NumberFo
   percent: { format: { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 } },
   ms: { format: { maximumFractionDigits: 0 }, suffix: "ms" },
   seconds: { format: { minimumFractionDigits: 1, maximumFractionDigits: 1 }, suffix: "s" },
+  minutes: { format: { minimumFractionDigits: 1, maximumFractionDigits: 1 }, suffix: " min" },
+  hours: { format: { maximumFractionDigits: 1 }, suffix: "h" },
   score: { format: { minimumFractionDigits: 2, maximumFractionDigits: 2 } },
 }
 
 /** The number to roll, its Intl options and a unit suffix drawn smaller beside it. */
 function metricSpec(value: number, format: MetricFormat) {
-  if (format === "duration") return value < 1000 ? { value, ...FORMATS.ms } : { value: value / 1000, ...FORMATS.seconds }
+  // Duration is milliseconds. Each step hands over where the smaller unit would round up to the next
+  // (999.5ms reads "1,000ms", 59.95s reads "60.0s"), so it never prints a full unit of the smaller one.
+  if (format === "duration") {
+    if (value < 999.5) return { value, ...FORMATS.ms }
+    if (value < 59_950) return { value: value / 1000, ...FORMATS.seconds }
+    if (value < 3_597_000) return { value: value / 60_000, ...FORMATS.minutes }
+    return { value: value / 3_600_000, ...FORMATS.hours }
+  }
   return { value, ...FORMATS[format] }
 }
 
