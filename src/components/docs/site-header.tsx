@@ -13,7 +13,7 @@ import { SearchButton, SearchIconButton } from "./search"
 import { SidebarNav } from "./sidebar"
 import { useThemeFlip } from "./use-theme-flip"
 
-export const GITHUB = "https://github.com/justmalhar"
+export const GITHUB = "https://github.com/Justmalhar/poteto-ui"
 
 type SiteHeaderProps = {
   groups: SidebarGroup[]
