@@ -93,6 +93,7 @@ function PlansBilling({
 }: PlansBillingProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const plansRef = React.useRef<HTMLElement>(null)
+  const scrollRef = React.useRef<HTMLDivElement>(null)
   const [toasts] = React.useState(createToastManager)
   const [sub, setSub] = React.useState(defaultSubscription)
   const [scheduled, setScheduled] = React.useState<Subscription | null>(null)
@@ -135,7 +136,7 @@ function PlansBilling({
   return (
     <div ref={rootRef} data-slot="plans-billing" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-stage", className)} {...props}>
       <Toaster toastManager={toasts} contained>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3 px-3 pt-5 pb-10 @md:px-6 @md:pt-8">
             <header className="flex flex-col gap-1 px-1 pb-2">
               <h1 className="text-heading font-medium text-foreground">Plans and billing</h1>
@@ -195,7 +196,14 @@ function PlansBilling({
                   <Button
                     size="sm"
                     onClick={() => {
-                      plansRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                      const sc = scrollRef.current
+                      const plans = plansRef.current
+                      // Scroll only the template: scrollIntoView would also scroll the page around it.
+                      if (sc && plans)
+                        sc.scrollTo({
+                          top: sc.scrollTop + plans.getBoundingClientRect().top - sc.getBoundingClientRect().top - 16,
+                          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        })
                       plansRef.current?.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus({ preventScroll: true })
                     }}
                   >
@@ -220,7 +228,7 @@ function PlansBilling({
               />
             </div>
 
-            <PlanGrid ref={plansRef} plans={plans} current={sub} scheduled={scheduled} onChoose={choose} className="scroll-mt-4" />
+            <PlanGrid ref={plansRef} plans={plans} current={sub} scheduled={scheduled} onChoose={choose} />
 
             <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2">
               <PaymentMethodPanel

@@ -120,7 +120,10 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
   // Scrolls to a run once the render that adds or reveals it has committed.
   React.useEffect(() => {
     if (!focusRun.current) return
-    scroller.current?.querySelector(`[data-run="${CSS.escape(focusRun.current)}"]`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+    const sc = scroller.current
+    const run = sc?.querySelector<HTMLElement>(`[data-run="${CSS.escape(focusRun.current)}"]`)
+    // Scroll only the run list: scrollIntoView would also scroll the page around the template.
+    if (sc && run) sc.scrollTo({ top: sc.scrollTop + run.getBoundingClientRect().top - sc.getBoundingClientRect().top, behavior: reduce ? "auto" : "smooth" })
     focusRun.current = undefined
   })
 
@@ -183,7 +186,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
       <aside aria-label="History" className="hidden w-64 shrink-0 bg-stage @2xl/studio:flex @2xl/studio:flex-col">
         {history}
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-12 shrink-0 items-center gap-1 px-2 @md/studio:px-3">
           <Button
             variant="ghost"
@@ -261,7 +264,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
             </ComposerPanelGroup>
           </ComposerPanel>
         </div>
-      </main>
+      </div>
 
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent container={rootRef} side="left" showCloseButton={false} className="gap-0 overflow-hidden bg-stage p-0 data-[side=left]:w-72 data-[side=left]:max-w-[calc(100%-1rem)]">
