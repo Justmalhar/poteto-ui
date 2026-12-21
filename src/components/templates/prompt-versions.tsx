@@ -134,7 +134,7 @@ function PromptVersions({ prompts = PROMPTS, defaultPromptId, defaultVersionId, 
 
           <div className="flex min-h-0 flex-1">
             {!narrow && <div className="min-h-0 w-72 shrink-0 overflow-y-auto p-3 shadow-[inset_-1px_0_0_var(--border)]">{history}</div>}
-            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
               <div className="mx-auto flex w-full max-w-[760px] flex-col gap-4 px-4 py-4 @md/main:px-6 @md/main:py-5">
                 <div className="flex flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -175,7 +175,7 @@ function PromptVersions({ prompts = PROMPTS, defaultPromptId, defaultVersionId, 
                   </TabsContent>
                 </Tabs>
               </div>
-            </main>
+            </div>
           </div>
         </div>
 

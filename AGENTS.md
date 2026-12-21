@@ -53,6 +53,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Floating panels (menus, popovers, dialogs, drawers, sheets, toasts) sit on `--popover`, but the wash ladder mixes against `--card`. Every floating panel sets `[--card:var(--popover)]`, or the shared `floatMotion` from `dropdown-menu.tsx`, so wash fills stay visible in dark mode.
 - Never pair a fixed `leading-*` with a responsive text size: `leading-*` pins the line height across breakpoints and large wrapped type overlaps. Use the `text-size/leading` shorthand or the scale utility's own line height.
 - Lay components out by their own width with container queries (`@container`, `@md:`), not viewport breakpoints. They render inside chat columns, side panels and the docs frame.
+- Components and demos never render `<main>`: the host page owns that landmark, and the docs already wrap every demo in one. `SidebarInset` is the one exception, as in stock shadcn. The catalog check enforces it.
 - An `@container` element cannot size to its content: `w-auto` or a shrink-to-fit flex item collapses to zero and its children spill out. Give a container root a width (`w-full`, `flex-1 min-w-0`) when you restyle it.
 - Nothing that renders on the server may read the clock, `Math.random`, the locale or `window` during render. The docs are prerendered and must hydrate identically on any later day and in any locale.
 

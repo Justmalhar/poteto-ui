@@ -93,7 +93,7 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
           </Button>
         </header>
         <div className="flex min-h-0 flex-1">
-          <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             {empty ? (
               <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
                 <EmptyState
@@ -109,7 +109,7 @@ function CodingAgent({ branch = "fix/invoice-timezone", baseBranch = "main", sug
                 <SessionTurns run={run} />
               </Thread>
             )}
-          </main>
+          </div>
           <aside aria-label="Changes" className="hidden w-[44%] shrink-0 bg-surface shadow-[inset_1px_0_0_var(--border)] @2xl:block">
             <CodingAgentPanel run={run} />
           </aside>

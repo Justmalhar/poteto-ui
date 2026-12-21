@@ -56,6 +56,8 @@ function scanFile(path: string, problems: Problem[], code: boolean) {
   const lines = source.split("\n")
   const rules = code ? [...BANNED_TEXT, ...BANNED_CODE] : BANNED_TEXT
   if (code && CONTAINED.test(path)) rules.push([VIEWPORT, "viewport breakpoint, use a container query"])
+  // The host page owns <main>; SidebarInset keeps it to match stock shadcn.
+  if (code && path !== "src/components/ui/sidebar.tsx") rules.push([/<main\b/, "<main> landmark, the host page owns it; use a div"])
   lines.forEach((line, index) => {
     for (const [pattern, label] of rules) {
       if (pattern.test(line)) problems.push({ where: `${path}:${index + 1}`, message: label })

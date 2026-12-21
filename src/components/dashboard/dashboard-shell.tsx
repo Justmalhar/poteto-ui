@@ -172,10 +172,10 @@ function DashboardShellHeader({ crumbs = [], actions, className, children, ...pr
   )
 }
 
-function DashboardShellContent({ className, children, ...props }: React.ComponentProps<"main">) {
+function DashboardShellContent({ className, children, ...props }: React.ComponentProps<"div">) {
   const inset = useDashboardShell()?.variant === "inset"
   return (
-    <main
+    <div
       data-slot="dashboard-shell-content"
       className={cn(
         "min-h-0 flex-1 overflow-y-auto",
@@ -186,7 +186,7 @@ function DashboardShellContent({ className, children, ...props }: React.Componen
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 p-3 @md/shell:p-5">{children}</div>
-    </main>
+    </div>
   )
 }
 

@@ -38,7 +38,7 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
           ))}
         </nav>
       </header>
-      <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 @md:px-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 @md:px-8">
         <div className="mx-auto flex max-w-[880px] flex-col gap-4 pt-4 @md:pt-8">
           <div className="flex flex-col gap-1">
             <h1 className="text-heading font-medium text-foreground">Billing</h1>
@@ -93,7 +93,7 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
             </Table>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

@@ -65,9 +65,9 @@ function GenerativeChat({
         )}
       </header>
       {empty ? (
-        <main className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
+        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-12">
           <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={send} composer={composer} />
-        </main>
+        </div>
       ) : (
         <Thread
           streaming={chat.busy}

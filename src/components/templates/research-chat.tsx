@@ -62,9 +62,9 @@ function ResearchChat({
         )}
       </header>
       {empty ? (
-        <main className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-16">
+        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto pb-16">
           <EmptyState greeting={greeting} description={description} suggestions={suggestions} onSubmit={ask} composer={composer} />
-        </main>
+        </div>
       ) : (
         <Thread streaming={research.running} footer={composer} className="min-h-0 flex-1" contentClassName="@container flex flex-col gap-10 pb-10">
           {research.sections.map((section, index) => (

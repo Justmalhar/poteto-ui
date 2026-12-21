@@ -50,7 +50,7 @@ function CopilotSidebarDoc({ blocks, selectedId, changedId, onSelect, paneOpen, 
           Copilot
         </Button>
       </header>
-      <main
+      <div
         className="min-h-0 flex-1 overflow-y-auto"
         onClick={(event) => {
           if (event.target === event.currentTarget) onSelect(undefined)
@@ -94,7 +94,7 @@ function CopilotSidebarDoc({ blocks, selectedId, changedId, onSelect, paneOpen, 
             )
           })}
         </article>
-      </main>
+      </div>
     </div>
   )
 }

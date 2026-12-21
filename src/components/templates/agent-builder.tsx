@@ -85,7 +85,7 @@ function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: Age
           </TabsList>
         </Tabs>
         <div className="flex min-h-0 flex-1">
-          <main className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto @2xl:block", tab !== "form" && "hidden")}>
+          <div className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto @2xl:block", tab !== "form" && "hidden")}>
             <AgentBuilderForm
               draft={draft}
               onChange={patch}
@@ -102,7 +102,7 @@ function AgentBuilder({ defaultDraft = DEFAULT_DRAFT, className, ...props }: Age
                 }
               }}
             />
-          </main>
+          </div>
           <aside
             aria-label="Live preview"
             className={cn("min-h-0 min-w-0 flex-1 bg-stage p-3 @2xl:flex @2xl:max-w-[46%]", tab === "preview" ? "flex" : "hidden")}

@@ -136,7 +136,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
         })}
       </nav>
 
-      <main className={cn("relative min-h-0 min-w-0 flex-1 flex-col @2xl/settings:flex", drilled ? "flex" : "hidden")}>
+      <div className={cn("relative min-h-0 min-w-0 flex-1 flex-col @2xl/settings:flex", drilled ? "flex" : "hidden")}>
         <header className="flex h-12 shrink-0 items-center gap-1 px-2 @2xl/settings:hidden">
           <Button variant="ghost" size="sm" onClick={() => setDrilled(false)} className="text-ink-64 hover:text-foreground">
             <ChevronLeftIcon aria-hidden data-icon="inline-start" />
@@ -172,7 +172,7 @@ function ChatSettings({ defaultSection = "general", defaultSettings = DEFAULTS, 
             </motion.div>
           )}
         </AnimatePresence>
-      </main>
+      </div>
     </div>
   )
 }

@@ -52,7 +52,7 @@ function MultiAgentChat({
   return (
     <div data-slot="multi-agent-chat" className={cn("@container flex h-full min-h-0 w-full bg-background", className)} {...props}>
       <AgentRoster run={run} className="hidden @2xl:flex" />
-      <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex h-12 shrink-0 items-center gap-2 px-3 @md:px-4">
           <span className="@2xl:hidden">
             <AgentStack run={run} />
@@ -96,7 +96,7 @@ function MultiAgentChat({
             ))}
           </Thread>
         )}
-      </main>
+      </div>
     </div>
   )
 }

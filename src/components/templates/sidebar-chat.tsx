@@ -119,7 +119,7 @@ function SidebarChat({
   return (
     <div ref={rootRef} data-slot="sidebar-chat" className={cn("@container relative flex h-full min-h-0 w-full overflow-hidden bg-background", className)} {...props}>
       <div className="hidden h-full @min-[720px]:flex">{list(true)}</div>
-      <main className="relative flex min-w-0 flex-1 flex-col">
+      <div className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex h-12 shrink-0 items-center gap-1 px-2 @min-[720px]:px-3">
           <Button
             variant="ghost"
@@ -158,7 +158,7 @@ function SidebarChat({
           </Thread>
         )}
         <div ref={setToastSlot} className="pointer-events-none absolute inset-x-0 top-0 bottom-24" />
-      </main>
+      </div>
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent
           container={rootRef}

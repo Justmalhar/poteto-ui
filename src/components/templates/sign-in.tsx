@@ -83,7 +83,7 @@ function SignIn({
           </span>
           <span className="text-title font-medium text-foreground">{productName}</span>
         </header>
-        <main className="flex flex-1 flex-col justify-center px-5 pt-4 pb-12 @md:px-8">
+        <div className="flex flex-1 flex-col justify-center px-5 pt-4 pb-12 @md:px-8">
           <div className="mx-auto w-full max-w-[360px]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -97,7 +97,7 @@ function SignIn({
               </motion.div>
             </AnimatePresence>
           </div>
-        </main>
+        </div>
       </div>
       {quote && (
         <div className="hidden w-[44%] max-w-[640px] shrink-0 @2xl:flex [&>aside]:flex-1">

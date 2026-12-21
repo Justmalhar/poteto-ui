@@ -189,7 +189,7 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
           </div>
         </header>
         <div className="flex min-h-0 flex-1">
-          <main className="@container/main min-h-0 min-w-0 flex-1 overflow-y-auto">
+          <div className="@container/main min-h-0 min-w-0 flex-1 overflow-y-auto">
             <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-5 @md/main:px-6">
               <ModelPlaygroundMessages
                 system={system}
@@ -227,7 +227,7 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
                 />
               )}
             </div>
-          </main>
+          </div>
           <aside aria-label="Parameters" className="hidden min-h-0 w-64 shrink-0 overflow-y-auto p-4 shadow-[inset_1px_0_0_var(--border)] @2xl/playground:block">
             {paramsPanel}
           </aside>

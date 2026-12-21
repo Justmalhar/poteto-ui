@@ -105,7 +105,7 @@ function VoiceAssistant({ defaultMode = "voice", defaultVoice = VOICES[0].id, de
       {mode === "text" ? (
         <VoiceThread lines={session.lines} phase={phase} onSend={session.send} onStop={session.stop} onVoice={() => setMode("voice")} />
       ) : (
-        <main className="flex min-h-0 flex-1 flex-col items-center gap-4 pb-[max(env(safe-area-inset-bottom),16px)]">
+        <div className="flex min-h-0 flex-1 flex-col items-center gap-4 pb-[max(env(safe-area-inset-bottom),16px)]">
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-4 pt-2">
             <VoiceOrb state={phase} muted={muted} className="w-[min(44cqw,200px)] shrink-0" />
             <p role="status" className={cn("h-5 text-label font-medium text-muted-foreground", phase === "thinking" && "text-shimmer")}>
@@ -170,7 +170,7 @@ function VoiceAssistant({ defaultMode = "voice", defaultVoice = VOICES[0].id, de
               </div>
             </div>
           )}
-        </main>
+        </div>
       )}
     </div>
   )

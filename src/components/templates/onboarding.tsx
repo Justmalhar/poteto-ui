@@ -103,7 +103,7 @@ function Onboarding({ defaultInterests = [], className, ...props }: OnboardingPr
         </Button>
       </header>
 
-      <main ref={scroller} className="@container min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <div ref={scroller} className="@container min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-[880px] flex-col justify-center px-4 py-6 @2xl/onb:px-8">
           <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.section
@@ -124,7 +124,7 @@ function Onboarding({ defaultInterests = [], className, ...props }: OnboardingPr
             </motion.section>
           </AnimatePresence>
         </div>
-      </main>
+      </div>
 
       <footer className="mx-auto flex w-full max-w-[880px] shrink-0 items-center gap-2 px-4 pt-2 pb-[max(env(safe-area-inset-bottom),16px)] @2xl/onb:px-8">
         <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0} className={cn(step === 0 && "invisible")}>

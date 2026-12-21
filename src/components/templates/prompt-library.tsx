@@ -153,7 +153,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
           )}
         </aside>
 
-        <main className={cn("@container/detail relative min-h-0 min-w-0 flex-1 flex-col @3xl/library:flex", drilled ? "flex" : "hidden")}>
+        <div className={cn("@container/detail relative min-h-0 min-w-0 flex-1 flex-col @3xl/library:flex", drilled ? "flex" : "hidden")}>
           <header className="flex h-12 shrink-0 items-center px-2 @3xl/library:hidden">
             <Button variant="ghost" size="sm" onClick={() => setDrilled(false)} className="text-ink-64 hover:text-foreground">
               <ChevronLeftIcon aria-hidden data-icon="inline-start" />
@@ -184,7 +184,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
               </Empty>
             )}
           </div>
-        </main>
+        </div>
 
         <PromptEditor
           open={editor.open}
