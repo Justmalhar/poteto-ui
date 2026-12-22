@@ -137,7 +137,7 @@ function ReviewQueue({ items, title = "Review queue", onDecision, onUndo, classN
   return (
     <DashboardPanel
       title={title}
-      description="Riskiest first. Focus the queue and press a key to decide"
+      description="Riskiest first"
       action={
         <span className="text-caption text-muted-foreground tabular-nums">
           {Math.min(records.length + 1, queue.length)} of {queue.length}
@@ -188,24 +188,24 @@ function ReviewQueue({ items, title = "Review queue", onDecision, onUndo, classN
                 />
               )}
               {draft === null ? (
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1 @max-sm/panel:*:px-2 @sm/panel:gap-1.5">
                   <Button size="sm" onClick={() => decide("approved")}>
-                    <CheckIcon data-icon="inline-start" />
+                    <CheckIcon data-icon="inline-start" className="hidden @sm/panel:block" />
                     Approve
                     <Kbd className="-mr-1 bg-primary-foreground/15 text-primary-foreground">A</Kbd>
                   </Button>
                   <Button size="sm" variant="secondary" onClick={() => setDraft(textOf(current.preview))}>
-                    <PencilIcon data-icon="inline-start" />
+                    <PencilIcon data-icon="inline-start" className="hidden @sm/panel:block" />
                     Edit
                     <Kbd className="-mr-1 bg-card">E</Kbd>
                   </Button>
                   <Button size="sm" variant="secondary" onClick={() => decide("rejected")}>
-                    <XIcon data-icon="inline-start" />
+                    <XIcon data-icon="inline-start" className="hidden @sm/panel:block" />
                     Reject
                     <Kbd className="-mr-1 bg-card">R</Kbd>
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => decide("skipped")}>
-                    <SkipForwardIcon data-icon="inline-start" />
+                    <SkipForwardIcon data-icon="inline-start" className="hidden @sm/panel:block" />
                     Skip
                     <Kbd className="-mr-1">S</Kbd>
                   </Button>
@@ -249,7 +249,7 @@ function ReviewQueue({ items, title = "Review queue", onDecision, onUndo, classN
 
       <div className="flex min-h-7 items-center justify-between gap-2 text-caption text-muted-foreground">
         <p aria-live="polite" className="min-w-0 truncate">
-          {said}
+          {said || (current && "Focus the queue and press a key to decide")}
         </p>
         {last && (
           <Button size="xs" variant="ghost" onClick={undo} className="shrink-0">

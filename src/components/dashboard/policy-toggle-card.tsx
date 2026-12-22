@@ -104,7 +104,7 @@ function PolicyToggleCard({
             <h3 id={titleId} className="truncate text-label font-medium">
               {title}
             </h3>
-            {changed && <Badge variant="warn">Unsaved</Badge>}
+            {changed && <Badge variant="warn" className="-my-0.5">Unsaved</Badge>}
           </div>
           {description && <p className="mt-0.5 text-caption text-muted-foreground text-pretty">{description}</p>}
         </div>
@@ -117,12 +117,12 @@ function PolicyToggleCard({
             Sensitivity
           </label>
           <Select items={levels} value={sensitivity} onValueChange={(v) => v && setSensitivity(v as string)} disabled={!enabled}>
-            <SelectTrigger id={selectId} size="sm" className="w-full">
+            <SelectTrigger id={selectId} size="sm" className="w-full disabled:opacity-100">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="min-w-64 data-[side=none]:min-w-64">
               {levels.map((l) => (
-                <SelectItem key={l.value} value={l.value} className="items-start py-2">
+                <SelectItem key={l.value} value={l.value} className="h-auto py-2">
                   <span className="flex flex-col">
                     <span>{l.label}</span>
                     {l.description && <span className="text-caption font-normal text-muted-foreground">{l.description}</span>}
@@ -139,7 +139,7 @@ function PolicyToggleCard({
               {enabled && requestsPerDay !== undefined ? `${num.format(Math.round(share * requestsPerDay))} requests a day` : enabled ? "of traffic" : "Nothing is checked"}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 @sm/policy:h-8">
             <NumberTicker value={share} format={PCT} className="w-14 shrink-0 text-label font-medium" />
             <div aria-hidden className="relative h-1.5 flex-1 rounded-full bg-track">
               <div

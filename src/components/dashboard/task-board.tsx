@@ -216,7 +216,7 @@ function TaskBoard({
   return (
     <div ref={rootRef} data-slot="task-board" className={cn("@container/board flex min-w-0 flex-col gap-3", className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <div role="group" aria-label="Filter by label" className="no-scrollbar -m-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto p-1 @2xl/board:flex-wrap">
+        <div role="group" aria-label="Filter by label" className="no-scrollbar -m-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto p-1 pr-5 [mask-image:linear-gradient(to_left,transparent,black_20px)] @2xl/board:flex-wrap @2xl/board:[mask-image:none]">
           {allLabels.map((l) => (
             <Toggle
               key={l}
@@ -236,7 +236,7 @@ function TaskBoard({
         </label>
       </div>
 
-      <div ref={scrollRef} className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1">
+      <div ref={scrollRef} className="-mx-1 flex snap-x scroll-px-1 gap-2 overflow-x-auto px-1 pb-1">
         {columns.map((column) => {
           const col = visibleIn(column.id)
           const over = drag?.active && drag.over?.column === column.id ? drag.over : null

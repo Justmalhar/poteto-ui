@@ -71,8 +71,8 @@ function Attachment({ attachment }: { attachment: ActivityAttachment }) {
 function EventRow({ event, last }: { event: ActivityEvent; last: boolean }) {
   const { actor, object } = event
   return (
-    <div className="relative flex gap-3 pb-4">
-      {!last && <span aria-hidden className="absolute top-10 bottom-1 left-4 w-px -translate-x-1/2 bg-rule" />}
+    <div className={cn("relative flex gap-3", !last && "pb-4")}>
+      {!last && <span aria-hidden className="absolute top-9 bottom-1 left-4 w-px -translate-x-1/2 bg-rule" />}
       <ActorAvatar actor={actor} />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-1.5">
         <div className="flex flex-col gap-0.5 @md:flex-row @md:items-baseline @md:justify-between @md:gap-3">
@@ -147,7 +147,7 @@ function ActivityFeed({ events, title = "Activity", pageSize = 6, defaultFilter 
         {...props}
       >
         {FILTERS.map((f) => (
-          <TabsContent key={f.value} value={f.value} className="flex flex-col gap-1">
+          <TabsContent key={f.value} value={f.value} className="flex flex-col gap-4">
             {groups.length === 0 && <p className="py-6 text-center text-ui text-muted-foreground">Nothing here yet</p>}
             {groups.map((group) => (
               <section key={group.day} aria-label={group.day} className="flex flex-col gap-2">
@@ -158,10 +158,11 @@ function ActivityFeed({ events, title = "Activity", pageSize = 6, defaultFilter 
                       <motion.li
                         key={e.id}
                         layout={reduce ? false : "position"}
-                        initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: "auto" }}
-                        exit={{ opacity: 0, transition: { duration: 0.16 } }}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: reduce ? "auto" : 0, transition: { duration: 0.16 } }}
                         transition={reduce ? { duration: 0.16 } : SNAPPY}
+                        className="overflow-clip [overflow-clip-margin:4px]"
                       >
                         <EventRow event={e} last={i === group.items.length - 1} />
                       </motion.li>

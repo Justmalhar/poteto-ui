@@ -25,7 +25,7 @@ export default function ActivityFeedLive() {
     <div className="w-full max-w-[560px]">
       <ActivityFeed
         events={events}
-        title="Live activity"
+        title="Activity"
         pageSize={5}
         action={
           <Label className="mr-1 gap-2 text-caption text-muted-foreground">

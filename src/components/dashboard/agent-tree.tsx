@@ -99,7 +99,7 @@ function AgentTree({ root, title = "Agent tree", defaultCollapsed = [], onApprov
       description={`${count} agents, ${usd.format(rollup(root))} so far${waiting ? `, ${waiting} waiting on you` : ""}`}
       {...props}
     >
-      <div className="hidden overflow-x-auto pb-1 @3xl/panel:block">
+      <div className="-m-1 hidden overflow-x-auto p-1 @3xl/panel:block">
         <div className="mx-auto w-max min-w-full">
           <Branch node={root} fold={fold} fan cardClassName="w-64" />
         </div>

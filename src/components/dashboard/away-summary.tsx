@@ -71,9 +71,9 @@ function AwaySummary({ items, away, since, limit = 2, stroke = false, onAction, 
                 return (
                   <section key={group.id} aria-label={`${group.label}, ${all.length}`} className="flex min-w-0 flex-col gap-2">
                     <h3 className="flex items-center gap-1.5 text-ui font-medium">
-                      <Icon className={cn("size-4", group.tone)} />
+                      <Icon className={cn("size-4", all.length ? group.tone : "text-ink-3")} />
                       {group.label}
-                      <span className="ml-auto rounded-full bg-wash px-1.5 text-meta text-muted-foreground tabular-nums">{all.length}</span>
+                      <span className="ml-auto rounded-full bg-wash px-1.5 text-meta text-ink-3 tabular-nums">{all.length}</span>
                     </h3>
                     {top.length === 0 ? (
                       <p className="rounded-sm bg-wash-faint px-3 py-2.5 text-caption text-muted-foreground">Nothing here</p>
@@ -88,6 +88,7 @@ function AwaySummary({ items, away, since, limit = 2, stroke = false, onAction, 
                             <Button
                               variant={group.id === "needs" ? "default" : "secondary"}
                               size="xs"
+                              className={cn(group.id !== "needs" && "bg-wash-firm hover:bg-wash-on")}
                               aria-label={`${group.action} ${item.title}`}
                               onClick={() => onAction?.(item)}
                             >

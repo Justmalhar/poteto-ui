@@ -65,6 +65,7 @@ function AgentLanes({
   tick = 15,
   title = "Agent lanes",
   onBlockSelect,
+  className,
   ...props
 }: AgentLanesProps) {
   const total = Math.max(span, Math.ceil((now + 5) / tick) * tick)
@@ -76,12 +77,14 @@ function AgentLanes({
     <DashboardPanel
       title={title}
       description={`${lanes.length} agents, ${waiting} waiting on you, now ${clock(axisStart + now)}`}
+      // The timeline bleeds to the panel edge, so the panel draws its focus ring.
+      className={cn("has-[>[role=region]:focus-visible]:shadow-focus", className)}
       {...props}
     >
-      <div className="-mx-4 overflow-x-auto @md:-mx-5" role="region" aria-label="Agent timeline" tabIndex={0}>
-        <div className="relative min-w-[640px] pr-4 @md:pr-5">
+      <div className="-mx-4 overflow-x-auto outline-none" role="region" aria-label="Agent timeline" tabIndex={0}>
+        <div className="relative min-w-[640px] pr-4">
           <div className="flex h-6 items-end">
-            <div className="sticky left-0 z-20 w-32 shrink-0 self-stretch bg-card pl-4 @md:w-36 @md:pl-5" />
+            <div className="sticky left-0 z-20 w-32 shrink-0 self-stretch bg-card pl-4 @md:w-36" />
             <div className="relative h-full flex-1" aria-hidden>
               {ticks.map((t) => (
                 <span
@@ -98,11 +101,11 @@ function AgentLanes({
           <ul className="flex flex-col">
             {lanes.map((lane) => (
               <li key={lane.id} className="flex h-11 items-center">
-                <div className="sticky left-0 z-20 flex h-full w-32 shrink-0 flex-col justify-center bg-card pr-3 pl-4 @md:w-36 @md:pl-5">
+                <div className="sticky left-0 z-20 flex h-full w-32 shrink-0 flex-col justify-center bg-card pr-3 pl-4 @md:w-36">
                   <span className="truncate text-ui font-medium">{lane.agent}</span>
                   {lane.model && <span className="truncate text-meta text-muted-foreground">{lane.model}</span>}
                 </div>
-                <div className="relative h-8 flex-1 rounded-xs bg-wash-faint">
+                <div className="relative h-8 flex-1 rounded-sm bg-wash-faint">
                   {ticks.slice(1, -1).map((t) => (
                     <span key={t} aria-hidden className="absolute inset-y-0 w-px bg-wash" style={{ left: pct(t) }} />
                   ))}
@@ -119,7 +122,7 @@ function AgentLanes({
                               data-status={block.status}
                               onClick={() => onBlockSelect?.(block, lane)}
                               className={cn(
-                                "absolute inset-y-1 flex min-w-1.5 items-center overflow-hidden rounded-xs px-1.5 text-left text-caption outline-none transition-[width,scale] duration-[420ms] ease-out-soft focus-visible:z-10 focus-visible:shadow-focus active:scale-[0.96] motion-reduce:transition-none",
+                                "@container/block absolute inset-y-1 flex min-w-1.5 items-center overflow-hidden rounded-xs px-1.5 text-left text-caption outline-none transition-[width,scale] duration-[420ms] ease-out-soft focus-visible:z-10 focus-visible:shadow-focus active:scale-[0.96] motion-reduce:transition-none",
                                 BLOCK_CLASS[block.status],
                                 !onBlockSelect && "cursor-default active:scale-100"
                               )}
@@ -131,7 +134,7 @@ function AgentLanes({
                             />
                           }
                         >
-                          <span className="truncate">{block.label}</span>
+                          <span className="hidden truncate @min-[2.25rem]/block:block">{block.label}</span>
                         </TooltipTrigger>
                         <TooltipContent className="flex-col items-start gap-0.5 py-2">
                           <span>{block.label}</span>
@@ -153,7 +156,7 @@ function AgentLanes({
           </ul>
           <div className="h-6" />
 
-          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-4 left-32 z-10 @md:right-5 @md:left-36">
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-4 left-32 z-10 @md:left-36">
             <div className="absolute top-5 bottom-0 w-px bg-destructive transition-[left] duration-[420ms] ease-out-soft motion-reduce:transition-none" style={{ left: pct(now) }}>
               <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 rounded-full bg-destructive px-1.5 text-meta text-white">Now</span>
             </div>

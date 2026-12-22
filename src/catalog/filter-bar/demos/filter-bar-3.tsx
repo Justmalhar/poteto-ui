@@ -36,7 +36,7 @@ export default function FilterBarSaved() {
   return (
     <DashboardPanel title="Saved view" description="Chips show what is applied and remove it in one press" className="w-full max-w-[720px]">
       <FilterBar facets={FACETS} value={value} onValueChange={setValue} searchPlaceholder="Search errors">
-        <Button variant="ghost" size="sm">
+        <Button variant="ghost" size="sm" className="h-8">
           <BookmarkIcon data-icon="inline-start" />
           Save view
         </Button>

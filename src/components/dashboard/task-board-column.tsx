@@ -40,7 +40,7 @@ function TaskBoardColumn({ column, count, over, onAdd, children }: TaskBoardColu
         </h3>
         <span className="text-caption text-muted-foreground tabular-nums">{count}</span>
       </header>
-      <ul className="flex min-h-12 flex-col gap-2">{children}</ul>
+      <ul className="flex flex-col gap-2">{children}</ul>
       {adding ? (
         <form
           onSubmit={(e) => {

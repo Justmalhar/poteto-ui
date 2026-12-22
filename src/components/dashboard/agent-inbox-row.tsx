@@ -115,14 +115,14 @@ function ActionButton({ action, status, onClick }: { action: InboxAction; status
       )
     case "reject":
       return (
-        <Button size="sm" variant="secondary" onClick={onClick}>
+        <Button size="sm" variant="secondary" className="bg-wash-firm hover:bg-wash-on" onClick={onClick}>
           <XIcon data-icon="inline-start" />
           {status === "failed" ? "Dismiss" : "Reject"}
         </Button>
       )
     case "retry":
       return (
-        <Button size="sm" variant={status === "failed" ? "default" : "secondary"} onClick={onClick}>
+        <Button size="sm" variant={status === "failed" ? "default" : "secondary"} className={cn(status !== "failed" && "bg-wash-firm hover:bg-wash-on")} onClick={onClick}>
           <RotateCcwIcon data-icon="inline-start" />
           {status === "done" ? "Run again" : "Retry"}
         </Button>

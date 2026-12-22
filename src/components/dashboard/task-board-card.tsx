@@ -47,7 +47,7 @@ function TaskBoardCard({ task, compact, lifted, ghost, overlay, className, ...pr
         <span
           data-drag-handle
           aria-hidden
-          className="-mt-0.5 -mr-1.5 grid size-5 shrink-0 touch-none place-items-center rounded-xs text-ink-52 transition-colors group-hover/card:text-ink-3"
+          className="relative -mt-0.5 -mr-1.5 grid size-5 shrink-0 touch-none place-items-center rounded-xs text-ink-52 transition-colors after:absolute after:-inset-3 group-hover/card:text-ink-3"
         >
           <GripVerticalIcon className="size-3.5" />
         </span>

@@ -91,6 +91,7 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
     if (refocus.current === null) return
     const rows = liveRows()
     if (rows.length) rows[Math.min(refocus.current, rows.length - 1)].focus()
+    else listRef.current?.focus()
     refocus.current = null
   })
 
@@ -145,7 +146,7 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
           <span className="ml-0.5">to move</span>
         </p>
       </div>
-      <ul ref={listRef} aria-label="Agent tasks" className="relative flex flex-col gap-0.5">
+      <ul ref={listRef} tabIndex={-1} aria-label="Agent tasks" className="relative outline-none flex flex-col gap-0.5">
         <AnimatePresence initial={false} mode="popLayout">
           {visible.map((item) => (
             <motion.li

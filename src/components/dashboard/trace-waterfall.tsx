@@ -57,7 +57,7 @@ type TraceWaterfallProps = Omit<DashboardPanelProps, "title"> & {
 function TraceWaterfall({ root, title = "Trace", defaultSelected, defaultCollapsed = [], onSelect, ...props }: TraceWaterfallProps) {
   const all: TraceSpan[] = []
   walk(root, (s) => all.push(s))
-  const total = Math.max(...all.map((s) => s.start + s.duration))
+  const total = Math.max(...all.map((s) => s.start + s.duration)) || 1
   const slowest = all.filter((s) => !s.children?.length).reduce((a, b) => (b.duration > a.duration ? b : a))
 
   const [collapsed, setCollapsed] = React.useState(() => new Set(defaultCollapsed))
@@ -67,6 +67,7 @@ function TraceWaterfall({ root, title = "Trace", defaultSelected, defaultCollaps
 
   const rows = flatten(root, collapsed)
   const current = all.find((s) => s.id === selected) ?? root
+  const tabStop = rows.some((r) => r.span.id === focused) ? focused : root.id
   const ticks = [0, 0.25, 0.5, 0.75, 1]
 
   const toggle = (id: string, open?: boolean) =>
@@ -146,11 +147,11 @@ function TraceWaterfall({ root, title = "Trace", defaultSelected, defaultCollaps
                   aria-posinset={pos}
                   aria-expanded={hasChildren ? open : undefined}
                   aria-selected={span.id === selected}
-                  tabIndex={span.id === focused ? 0 : -1}
+                  tabIndex={span.id === tabStop ? 0 : -1}
                   onFocus={() => setFocused(span.id)}
                   onClick={() => select(span)}
                   className={cn(
-                    "grid cursor-pointer items-center gap-x-3 gap-y-1 rounded-xs px-2 py-1.5 outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus aria-selected:bg-wash-on",
+                    "grid cursor-pointer items-center gap-x-3 gap-y-1 rounded-xs px-2 py-1.5 outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus aria-selected:bg-wash-on aria-selected:[--muted-foreground:var(--pt-ink-3)]",
                     AREAS
                   )}
                 >
@@ -182,13 +183,13 @@ function TraceWaterfall({ root, title = "Trace", defaultSelected, defaultCollaps
                       </span>
                     )}
                   </div>
-                  <div aria-hidden className="relative h-2 rounded-full bg-track [grid-area:bar]">
+                  <div aria-hidden className="relative h-2 rounded-full bg-track [grid-area:bar] in-aria-selected:bg-card">
                     <div
                       className={cn("absolute inset-y-0 rounded-full", span.error ? "bg-destructive" : KIND_BAR[span.kind], isSlowest && "shadow-[0_0_0_2px_var(--card),0_0_0_3px_var(--pt-ember)]")}
                       style={{ left: `${(span.start / total) * 100}%`, width: `max(4px, ${(span.duration / total) * 100}%)` }}
                     />
                   </div>
-                  <div className="flex flex-col items-end text-right [grid-area:meta]">
+                  <div className="flex min-h-7.5 flex-col items-end justify-center text-right [grid-area:meta]">
                     <span className="text-caption tabular-nums">{formatDuration(span.duration)}</span>
                     {span.cost !== undefined && <span className="text-meta text-muted-foreground tabular-nums">{usd.format(span.cost)}</span>}
                   </div>

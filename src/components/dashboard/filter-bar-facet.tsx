@@ -43,10 +43,10 @@ function FilterBarFacet({
     <Popover onOpenChange={(open) => !open && setQuery("")}>
       <PopoverTrigger
         render={
-          <Button variant={selected.length ? "secondary" : "outline"} size="sm" className={cn(selected.length && "bg-wash-on")} />
+          <Button variant={selected.length ? "secondary" : "outline"} size="sm" className={cn("h-8", selected.length && "bg-wash-on")} />
         }
       >
-        {Icon && <Icon data-icon="inline-start" />}
+        {Icon && <Icon data-icon="inline-start" className="hidden @md/filters:block" />}
         {facet.label}
         {selected.length > 0 && (
           <span className="grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-meta text-primary-foreground tabular-nums">

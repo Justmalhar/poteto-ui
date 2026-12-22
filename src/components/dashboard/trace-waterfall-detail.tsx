@@ -29,9 +29,9 @@ function TraceSpanDetail({ span }: { span: TraceSpan }) {
         <h3 className="min-w-0 truncate text-label font-medium">{span.name}</h3>
         <Badge variant={span.error ? "destructive" : "secondary"}>{span.error ? "Error" : KIND_LABEL[span.kind]}</Badge>
       </div>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md bg-wash text-caption">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-caption">
         {facts.map(([k, v]) => (
-          <div key={k} className="flex flex-col gap-0.5 bg-card px-3 py-2 last:odd:col-span-2">
+          <div key={k} className="flex flex-col gap-0.5">
             <dt className="text-muted-foreground">{k}</dt>
             <dd className="font-medium tabular-nums">{v}</dd>
           </div>

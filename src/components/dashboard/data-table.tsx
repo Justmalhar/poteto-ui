@@ -167,7 +167,7 @@ function DataTable<T>({
           </InputGroup>
         )}
         {toolbar}
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1.5 self-start">
           <DataTableColumnMenu
             columns={columns.filter((c) => c.hideable !== false)}
             hidden={hiddenColumns}
@@ -191,7 +191,7 @@ function DataTable<T>({
         </DataTableSelectionBar>
       )}
 
-      <div className="min-w-0 rounded-sm shadow-ring">
+      <div className="min-w-0 overflow-hidden rounded-sm shadow-ring">
         <Table aria-label={label} aria-busy={loading || undefined} style={{ minWidth }} className={cn(density === "compact" && "text-caption")}>
           <TableHeader>
             <TableRow>
@@ -242,7 +242,7 @@ function DataTable<T>({
               Array.from({ length: Math.min(pageSize, 6) }, (_, i) => (
                 <TableRow key={i} className="hover:bg-transparent">
                   {selectable && (
-                    <TableCell className={cn(cellPad, "pl-3")}>
+                    <TableCell className={cn(cellPad, "pr-0 pl-3")}>
                       <Skeleton className="size-[18px] rounded-xs" />
                     </TableCell>
                   )}

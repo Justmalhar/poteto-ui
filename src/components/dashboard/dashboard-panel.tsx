@@ -18,12 +18,12 @@ function DashboardPanel({ title, description, action, className, children, ...pr
       className={cn("@container/panel flex min-w-0 flex-col gap-3 rounded-lg bg-card p-4 @md:p-5", className)}
       {...props}
     >
-      <div className="flex min-h-7 items-start justify-between gap-3">
+      <div className={cn("flex min-h-7 justify-between gap-3", description ? "items-start" : "items-center")}>
         <div className="min-w-0">
           <h2 id={id} className="truncate text-label font-medium">
             {title}
           </h2>
-          {description && <p className="mt-0.5 text-caption text-muted-foreground">{description}</p>}
+          {description && <p className="mt-0.5 text-caption text-pretty text-muted-foreground">{description}</p>}
         </div>
         {action && <div className="flex shrink-0 items-center gap-1.5">{action}</div>}
       </div>

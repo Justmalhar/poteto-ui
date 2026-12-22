@@ -60,15 +60,15 @@ function TaskRow({
         {active ? (
           <div className="flex shrink-0 gap-1">
             {task.status === "running" ? (
-              <Button variant="secondary" size="icon-xs" aria-label={`Pause ${task.title}`} onClick={() => onPause?.(task.id)}>
+              <Button variant="secondary" size="icon-xs" className="bg-wash-firm hover:bg-wash-on" aria-label={`Pause ${task.title}`} onClick={() => onPause?.(task.id)}>
                 <PauseIcon />
               </Button>
             ) : (
-              <Button variant="secondary" size="icon-xs" aria-label={`Resume ${task.title}`} onClick={() => onResume?.(task.id)}>
+              <Button variant="secondary" size="icon-xs" className="bg-wash-firm hover:bg-wash-on" aria-label={`Resume ${task.title}`} onClick={() => onResume?.(task.id)}>
                 <PlayIcon />
               </Button>
             )}
-            <Button variant="secondary" size="icon-xs" aria-label={`Cancel ${task.title}`} onClick={() => onCancel?.(task.id)}>
+            <Button variant="secondary" size="icon-xs" className="bg-wash-firm hover:bg-wash-on" aria-label={`Cancel ${task.title}`} onClick={() => onCancel?.(task.id)}>
               <XIcon />
             </Button>
           </div>

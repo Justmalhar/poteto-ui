@@ -54,7 +54,7 @@ function LogRow<T extends LogEntry>({ entry, selected, onSelect }: { entry: T; s
   const cells = (
     <>
       <span className="font-mono text-caption text-muted-foreground tabular-nums [grid-area:time]">{entry.time}</span>
-      <span className="[grid-area:status]">
+      <span className="flex [grid-area:status]">
         <LogStatusBadge status={entry.status} />
       </span>
       <span className="flex min-w-0 items-baseline gap-1.5 font-mono text-caption [grid-area:route]">
@@ -77,7 +77,7 @@ function LogRow<T extends LogEntry>({ entry, selected, onSelect }: { entry: T; s
   const tone = cn(
     "rounded-xs outline-none transition-colors duration-[160ms] motion-reduce:transition-none",
     entry.level === "error" && "bg-[color-mix(in_srgb,var(--destructive)_7%,var(--card))]",
-    selected && "bg-wash-on",
+    selected && "bg-wash-on [--muted-foreground:var(--pt-ink-3)]",
   )
   if (!onSelect) return <div className={cn(ROW, tone)}>{cells}</div>
   return (
@@ -87,7 +87,7 @@ function LogRow<T extends LogEntry>({ entry, selected, onSelect }: { entry: T; s
       aria-current={selected || undefined}
       aria-label={`${entry.method} ${entry.route}, status ${entry.status}, ${entry.model}, ${formatLatency(entry.latency)}, at ${entry.time}`}
       onClick={() => onSelect(entry)}
-      className={cn(ROW, tone, "cursor-pointer hover:bg-wash focus-visible:shadow-focus")}
+      className={cn(ROW, tone, "cursor-pointer focus-visible:shadow-[inset_0_0_0_2px_var(--ring)]", !selected && "hover:bg-wash")}
     >
       {cells}
     </button>
@@ -180,7 +180,7 @@ function LogStream<T extends LogEntry>({
       {...props}
     >
       <div
-        className="@container/log relative -mx-2 min-h-0 overflow-y-auto overscroll-contain rounded-sm @md/panel:-mx-3"
+        className="@container/log relative -mx-3 min-h-0 overflow-y-auto overscroll-contain rounded-sm"
         style={{ height }}
         onPointerEnter={hold}
         onPointerLeave={release}
@@ -222,7 +222,7 @@ function LogStream<T extends LogEntry>({
             )}
           </div>
         ) : (
-          <ol aria-label="Requests, newest first" onKeyDown={onKeyDown} className="flex flex-col gap-px p-1">
+          <ol aria-label="Requests, newest first" onKeyDown={onKeyDown} className="flex flex-col gap-px py-1">
             <AnimatePresence initial={false}>
               {shown.map((entry) => (
                 <motion.li

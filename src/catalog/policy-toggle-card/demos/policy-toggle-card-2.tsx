@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BanIcon, CheckIcon } from "lucide-react"
+import { BanIcon, CheckIcon, PlusIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PolicyToggleCard } from "@/components/dashboard/policy-toggle-card"
 
@@ -28,10 +28,10 @@ export default function PolicyToggleCardTopics() {
                 onClick={() => setTopics((cur) => (on ? cur.filter((x) => x !== t) : [...cur, t]))}
                 className={cn(
                   "focus-ring inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-caption font-medium outline-none transition-[background-color,color,scale] duration-[160ms] active:scale-[0.96]",
-                  on ? "bg-primary text-primary-foreground" : "bg-wash text-muted-foreground hover:bg-wash-firm hover:text-foreground",
+                  on ? "bg-primary text-primary-foreground" : "bg-wash text-ink-3 hover:bg-wash-firm hover:text-foreground",
                 )}
               >
-                {on && <CheckIcon aria-hidden className="size-3" />}
+                {on ? <CheckIcon aria-hidden className="size-3" /> : <PlusIcon aria-hidden className="size-3" />}
                 {t}
               </button>
             )

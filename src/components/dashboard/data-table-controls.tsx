@@ -34,7 +34,7 @@ function DataTableColumnMenu({
   if (columns.length === 0) return null
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="secondary" size="sm" aria-label="Choose columns" />}>
+      <DropdownMenuTrigger render={<Button variant="secondary" size="sm" className="h-8" aria-label="Choose columns" />}>
         <Columns3Icon data-icon="inline-start" />
         <span className="hidden @lg/table:inline">Columns</span>
       </DropdownMenuTrigger>
@@ -130,21 +130,24 @@ function DataTableSelectionBar({ count, onClear, children }: { count: number; on
     <AnimatePresence initial={false}>
       {count > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: reduce ? 0 : 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: reduce ? 0 : 6, transition: { duration: reduce ? 0 : 0.16 } }}
+          // The negative margin cancels the parent gap, so a folded bar takes no height at all.
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0, transition: { duration: reduce ? 0 : 0.16 } }}
           transition={reduce ? { duration: 0 } : SNAPPY}
           role="region"
           aria-label="Selection actions"
-          className="flex min-h-10 flex-wrap items-center gap-2 rounded-sm bg-wash px-2 py-1.5"
+          className="-my-1.5 shrink-0 overflow-hidden"
         >
-          <Button variant="ghost" size="icon-sm" aria-label="Clear selection" onClick={onClear}>
-            <XIcon />
-          </Button>
-          <span className="mr-auto text-ui font-medium tabular-nums" aria-live="polite">
-            {num.format(count)} selected
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">{children}</div>
+          <div className="my-1.5 flex min-h-10 flex-wrap items-center gap-2 rounded-sm bg-wash px-2 py-1.5">
+            <Button variant="ghost" size="icon-sm" aria-label="Clear selection" onClick={onClear}>
+              <XIcon />
+            </Button>
+            <span className="mr-auto text-ui font-medium tabular-nums" aria-live="polite">
+              {num.format(count)} selected
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">{children}</div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

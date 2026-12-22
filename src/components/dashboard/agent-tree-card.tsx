@@ -41,7 +41,7 @@ function AgentTreeCard({ node, open, onToggle, onApprove, className }: AgentTree
       data-status={node.status}
       className={cn(
         "flex min-w-0 flex-col gap-2 rounded-md bg-card p-3 shadow-ring",
-        waiting && "bg-[color-mix(in_srgb,var(--pt-warn)_10%,var(--card))] shadow-[0_0_0_1.5px_var(--pt-warn)]",
+        waiting && "[--muted-foreground:var(--pt-ink-3)] bg-[color-mix(in_srgb,var(--pt-warn)_10%,var(--card))] shadow-[0_0_0_1.5px_var(--pt-warn)]",
         className
       )}
     >
@@ -75,7 +75,7 @@ function AgentTreeCard({ node, open, onToggle, onApprove, className }: AgentTree
           type="button"
           aria-expanded={open}
           onClick={onToggle}
-          className="-mx-1 -mb-1 flex h-6 items-center gap-1 self-start rounded-full px-1.5 text-caption text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash hover:text-foreground focus-visible:shadow-focus active:scale-[0.96]"
+          className="hit-area -mx-1 -mb-1 flex h-6 items-center gap-1 self-start rounded-full px-1.5 text-caption text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash hover:text-foreground focus-visible:shadow-focus active:scale-[0.96]"
         >
           <ChevronRightIcon aria-hidden className={cn("size-3.5 transition-transform duration-[260ms] ease-out-soft motion-reduce:transition-none", open && "rotate-90")} />
           {kids} sub-agent{kids > 1 ? "s" : ""}

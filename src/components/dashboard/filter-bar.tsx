@@ -23,6 +23,8 @@ type FilterBarProps = Omit<React.ComponentProps<"div">, "onChange"> & {
 
 const POP = { type: "spring", stiffness: 500, damping: 34, mass: 0.6 } as const
 
+const FOLD = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
+
 const EMPTY_FILTER: FilterValue = { query: "", facets: {} }
 
 function FilterBar({ facets, value, onValueChange, searchPlaceholder = "Search", className, children, ...props }: FilterBarProps) {
@@ -52,40 +54,52 @@ function FilterBar({ facets, value, onValueChange, searchPlaceholder = "Search",
         ))}
         {children && <div className="ml-auto flex items-center gap-1.5">{children}</div>}
       </div>
-      {anything && (
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Active filters" role="group">
-          <AnimatePresence initial={false} mode="popLayout">
-            {value.query.trim() && (
-              <FilterChip key="__query" label="Search" text={`"${value.query.trim()}"`} onRemove={() => onValueChange({ ...value, query: "" })} reduce={reduce} />
-            )}
-            {active.map((f) => {
-              const picked = value.facets[f.id]
-              const labels = f.options.filter((o) => picked.includes(o.value)).map((o) => o.label)
-              return (
-                <FilterChip
-                  key={f.id}
-                  label={f.label}
-                  text={labels.length > 2 ? `${labels[0]} and ${labels.length - 1} more` : labels.join(", ")}
-                  onRemove={() => setFacet(f.id, [])}
-                  reduce={reduce}
-                />
-              )
-            })}
-            <motion.div key="__clear" layout={!reduce} transition={reduce ? { duration: 0 } : POP}>
-              <Button variant="ghost" size="xs" onClick={() => onValueChange(EMPTY_FILTER)}>
-                Clear all
-              </Button>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {anything && (
+          // The negative margin cancels the parent gap, so a folded row takes no height at all.
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0, transition: { duration: reduce ? 0 : 0.16 } }}
+            transition={reduce ? { duration: 0 } : FOLD}
+            className="-m-1 overflow-hidden px-1"
+          >
+            <div className="relative flex flex-wrap items-center gap-1.5 py-1" aria-label="Active filters" role="group">
+              <AnimatePresence initial={false} mode="popLayout">
+                {value.query.trim() && (
+                  <FilterChip key="__query" label="Search" text={`"${value.query.trim()}"`} onRemove={() => onValueChange({ ...value, query: "" })} reduce={reduce} />
+                )}
+                {active.map((f) => {
+                  const picked = value.facets[f.id]
+                  const labels = f.options.filter((o) => picked.includes(o.value)).map((o) => o.label)
+                  return (
+                    <FilterChip
+                      key={f.id}
+                      label={f.label}
+                      text={labels.length > 2 ? `${labels[0]} and ${labels.length - 1} more` : labels.join(", ")}
+                      onRemove={() => setFacet(f.id, [])}
+                      reduce={reduce}
+                    />
+                  )
+                })}
+                <motion.div key="__clear" layout={!reduce} transition={reduce ? { duration: 0 } : POP}>
+                  <Button variant="ghost" size="xs" onClick={() => onValueChange(EMPTY_FILTER)}>
+                    Clear all
+                  </Button>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
 
-function FilterChip({ label, text, onRemove, reduce }: { label: string; text: string; onRemove: () => void; reduce: boolean | null }) {
+function FilterChip({ ref, label, text, onRemove, reduce }: { ref?: React.Ref<HTMLSpanElement>; label: string; text: string; onRemove: () => void; reduce: boolean | null }) {
   return (
     <motion.span
+      ref={ref}
       layout={!reduce}
       initial={{ opacity: 0, scale: reduce ? 1 : 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -93,7 +107,7 @@ function FilterChip({ label, text, onRemove, reduce }: { label: string; text: st
       transition={reduce ? { duration: 0 } : POP}
       className="inline-flex h-6 max-w-full min-w-0 items-center gap-1 rounded-full bg-wash pr-0.5 pl-2.5 text-caption"
     >
-      <span className="shrink-0 text-muted-foreground">{label}</span>
+      <span className="shrink-0 text-ink-3">{label}</span>
       <span className="min-w-0 truncate font-medium">{text}</span>
       <button
         type="button"

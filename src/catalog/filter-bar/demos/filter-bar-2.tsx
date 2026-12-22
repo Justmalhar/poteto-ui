@@ -37,6 +37,7 @@ export default function FilterBarWithTable() {
         getRowId={(r) => r.id}
         searchable={false}
         minWidth={720}
+        empty={{ title: "No matching runs", description: "Loosen a filter to see more." }}
         toolbar={<FilterBar facets={facetsFor(AGENT_RUNS)} value={value} onValueChange={setValue} searchPlaceholder="Search runs" className="flex-1 basis-80" />}
       />
     </DashboardPanel>
