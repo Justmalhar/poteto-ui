@@ -58,3 +58,6 @@ ts	phase	decision	why	evidence	result
 2026-12-22T22:14:52Z	nav	Draw menu panels from still pictures, not live demos	Opening a panel mounted several components at once	Longest task on opening 62 to 90 ms at 4x slowdown on the dev server; an earlier production build took 732 ms for Components, so the exact gain is unknown	kept
 2026-12-22T22:14:53Z	nav	Keep Icons on the mobile bar and move GitHub into the sheet below 430px	The owner added Icons there on purpose in b7bf623	No overlap or overflow at 320, 359, 360, 390 and 430 with 44px targets	kept
 2026-12-22T22:14:53Z	ai	Add queueing to Composer	A message queue is useless if the composer refuses to send during a run	Six browser steps pass	kept
+2026-12-22T22:31:04Z	docs	Show shared sample files once under Examples	Seven new items keep fixtures in a helper file, so a copied demo would not have run	Page, Markdown and catalog check cover computer-use; relative import in all demos	kept
+2026-12-22T22:31:04Z	dev	Turn on full Turbopack eviction	The dev server passed 7 GB every 90 seconds and restarted under the builders	3.1 to 5.5 GB over the next minutes, 71 to 74 percent of memory free, no recycle	kept
+2026-12-22T22:31:05Z	landing	Open the control section with Computer Use	It is the strongest live demo and shows a person taking over	Fits at 1440, 1280, 768 and 390 with 11px or more under the link	kept

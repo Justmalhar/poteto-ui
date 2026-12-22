@@ -31,6 +31,8 @@ export type CatalogMeta = {
   files: string[]
   dependencies?: string[]
   registryDependencies?: string[]
+  // Added by the generator, like registryDependencies: files in the item's own catalog folder that its demos import.
+  shared?: string[]
   inspiration?: string[]
   demos: DemoMeta[]
   props?: PropMeta[]
@@ -52,8 +54,8 @@ export const TIER_LABELS: Record<Tier, { title: string; blurb: string }> = {
 export const TIER_CATEGORIES: Partial<Record<Tier, readonly string[]>> = {
   ai: ["Composer", "Messages", "Thread", "Renderers", "Reasoning", "Tool use", "Agents", "Knowledge", "Voice", "Structured output", "Observability"],
   dashboard: ["Shells", "Metrics", "Charts", "Tables and lists", "Activity", "Agent ops", "Pages"],
-  template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Account and workspace", "Builders"],
-  section: ["Hero", "Features", "Pricing", "Social proof", "FAQ", "CTA and footer", "Changelog"],
+  template: ["Chat apps", "Agents", "Embedded assistants", "Threads and setup", "Account and workspace", "Builders", "Site pages"],
+  section: ["Header", "Hero", "Features", "Developers", "Proof", "Pricing", "Social proof", "FAQ", "CTA and footer", "Content", "Changelog"],
 }
 
 // Full screens: the docs give them the tall frame and the preview route stretches them to the viewport.
