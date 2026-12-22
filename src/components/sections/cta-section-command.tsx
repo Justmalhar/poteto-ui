@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils"
 import {
   getInstallCommand,
+  getShadcnCommand,
   INSTALL_MANAGER_KEY,
   INSTALL_MANAGERS,
   isPackageManager,
@@ -59,9 +60,13 @@ export function useInstallManager() {
   return { manager, setManager: saveManager }
 }
 
-export function CopyCommand({ className, command: source }: { className?: string; command: string | { slug: string } }) {
+// A string is shown as it is. A component slug or arguments for the shadcn CLI get the package manager select.
+export type InstallSource = string | { slug: string } | { args: string }
+
+export function CopyCommand({ className, command: source }: { className?: string; command: InstallSource }) {
   const { manager, setManager } = useInstallManager()
-  const command = typeof source === "string" ? source : getInstallCommand(source.slug, manager)
+  const command =
+    typeof source === "string" ? source : "slug" in source ? getInstallCommand(source.slug, manager) : getShadcnCommand(source.args, manager)
   const [result, setResult] = useState<{ command: string; ok: boolean }>()
   const status = result?.command === command ? result : undefined
 

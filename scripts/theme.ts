@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+import { isDeepStrictEqual } from "node:util"
+import { transformCss } from "@shadcn/registry/internal/updaters/update-css"
 
-type Rules = { [key: string]: string | Rules }
+export type Rules = { [key: string]: string | Rules }
 
 const SKIP = [/^@import/, /^@custom-variant/, /^@layer base/, /\.docs-code/]
 
@@ -57,6 +59,14 @@ function vars(body: string) {
   return out
 }
 
+// Runs the CSS writer of the shadcn CLI and reads the result back. It can garble a rule, such as one nested two deep
+// in a utility, and the app that installs it stops compiling.
+export async function garbledRules(css: Rules) {
+  const { "@theme inline": theme, ...written } = rules(await transformCss('@import "tailwindcss";', css))
+  const landed: Rules = { ...(theme as Rules | undefined), ...written }
+  return Object.keys(css).filter((head) => !isDeepStrictEqual(landed[head], css[head]))
+}
+
 const readGlobals = (root: string) => readFileSync(join(root, "src/app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
 
 export function fontItems() {
@@ -105,13 +115,7 @@ export function themeItem(root: string) {
     if (block.head === "@theme inline") cssVars.theme = vars(block.body)
     else if (block.head === ":root") cssVars.light = vars(block.body)
     else if (block.head === ".dark") cssVars.dark = vars(block.body)
-    else {
-      const parsed = rules(block.body)
-      // The shadcn CLI garbles a rule nested two deep in a utility, and the app that installs it stops compiling.
-      const deep = Object.values(parsed).some((rule) => typeof rule !== "string" && Object.values(rule).some((inner) => typeof inner !== "string"))
-      if (block.head.startsWith("@utility") && deep) throw new Error(`${block.head}: nest one level at most, or the shadcn CLI writes invalid CSS`)
-      css[block.head] = parsed
-    }
+    else css[block.head] = rules(block.body)
   }
   return {
     name: "poteto",

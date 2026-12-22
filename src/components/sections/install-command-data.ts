@@ -22,4 +22,7 @@ export function getShadcnCommand(args: string, manager: PackageManager = "bun") 
   return `${entry.runner} shadcn@latest ${args}`
 }
 
+// Sets up a project and adds a chat screen, from an empty folder or an existing Next.js app.
+export const startArgs = (site: string) => `init ${site}/r/start.json`
+
 export const INSTALL_MANAGER_KEY = "poteto-install-manager"

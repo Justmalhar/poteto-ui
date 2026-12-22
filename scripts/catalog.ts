@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { preProcessFile } from "typescript"
 import { RELEASES, TIER_CATEGORIES, TIERS, registryType, type CatalogMeta } from "../src/catalog/types"
-import { fontItems, startItem, themeItem } from "./theme"
+import { fontItems, garbledRules, startItem, themeItem, type Rules } from "./theme"
 
 const ROOT = process.cwd()
 // Not SITE_URL: registry.json is committed, so a local run has to write the public address too.
@@ -183,7 +183,15 @@ function validatePackages(metas: CatalogMeta[], problems: Problem[]) {
   }
 }
 
-function writeRegistry(metas: CatalogMeta[]) {
+type RegistryItem = {
+  name: string
+  registryDependencies?: string[]
+  files?: { path: string; type: string; target?: string }[]
+  css?: Rules
+  font?: { variable: string }
+}
+
+function registryItems(metas: CatalogMeta[]): RegistryItem[] {
   const items = metas
     .filter((meta) => meta.tier !== "foundation")
     .map((meta) => {
@@ -207,17 +215,32 @@ function writeRegistry(metas: CatalogMeta[]) {
     registryDependencies: ["@poteto/poteto"],
     files: [{ path: "src/lib/utils.ts", type: "registry:lib" }],
   }
-  const registry = {
-    $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "poteto",
-    homepage: SITE,
-    // The CLI can follow a URL in any app. It stops at an @poteto name until the app has the registry entry.
-    items: [startItem(ROOT, SITE), themeItem(ROOT), ...fontItems(), utils, ...items].map((item) =>
-      "registryDependencies" in item
-        ? { ...item, registryDependencies: item.registryDependencies.map((name) => name.replace(/^@poteto\/(.+)$/, `${SITE}/r/$1.json`)) }
-        : item
-    ),
+  // The CLI can follow a URL in any app. It stops at an @poteto name until the app has the registry entry.
+  const all: RegistryItem[] = [startItem(ROOT, SITE), themeItem(ROOT), ...fontItems(), utils, ...items]
+  return all.map((item) => ({
+    ...item,
+    registryDependencies: item.registryDependencies?.map((name) => name.replace(/^@poteto\/(.+)$/, `${SITE}/r/$1.json`)),
+  }))
+}
+
+// What stops an install or damages the app it runs in, and what no type or schema catches.
+async function validateInstall(items: RegistryItem[], problems: Problem[]) {
+  const urls = new Set(items.map((item) => `${SITE}/r/${item.name}.json`))
+  const theme = JSON.stringify(items.find((item) => item.name === "poteto"))
+  const read = new Set([...theme.matchAll(/var\((--font-[\w-]+),/g)].map((match) => match[1]))
+  for (const item of items) {
+    const fail = (message: string) => problems.push({ where: `registry item ${item.name}`, message })
+    for (const url of item.registryDependencies ?? []) if (!urls.has(url)) fail(`depends on ${url}, which is not in the registry`)
+    for (const head of await garbledRules(item.css ?? {})) fail(`the shadcn CLI writes "${head}" as different CSS, nest one level at most`)
+    if (item.font && !read.delete(item.font.variable)) fail(`sets ${item.font.variable}, which the theme does not read`)
+    // init overwrites without asking, so a page may only take a route that an app does not have yet.
+    for (const { target } of item.files ?? []) if (target && !target.startsWith("app/poteto/")) fail(`writes ${target}, which can replace a file of the app`)
   }
+  for (const variable of read) problems.push({ where: "scripts/theme.ts", message: `the theme reads ${variable}, but no font item sets it` })
+}
+
+function writeRegistry(items: RegistryItem[]) {
+  const registry = { $schema: "https://ui.shadcn.com/schema/registry.json", name: "poteto", homepage: SITE, items }
   writeFileSync(join(ROOT, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
 }
 
@@ -246,7 +269,10 @@ ${loaders}
 const problems: Problem[] = []
 const metas = readMetas(problems)
 validate(metas, problems)
-if (!problems.length) validatePackages(resolveAll(metas), problems)
+if (!problems.length) {
+  validatePackages(resolveAll(metas), problems)
+  await validateInstall(registryItems(resolveAll(metas)), problems)
+}
 
 const partial = process.argv.includes("--partial")
 const owns = (meta: CatalogMeta, where: string) =>
@@ -263,7 +289,7 @@ if (problems.length) {
 
 if (!process.argv.includes("--check")) {
   const resolved = resolveAll(valid)
-  writeRegistry(resolved)
+  writeRegistry(registryItems(resolved))
   writeGenerated(resolved)
 }
 console.log(`catalog ok: ${valid.length} items, ${valid.reduce((sum, meta) => sum + meta.demos.length, 0)} demos`)

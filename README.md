@@ -11,54 +11,31 @@ shadcn components for AI chat interfaces. Browse them at [poteto-ui.vercel.app](
 
 A seventh group, Foundations, documents the tokens they share. The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
 
-## Install a component
+## Install
 
-Run these in the root of a Next.js app with Tailwind CSS 4. The [installation guide](https://poteto-ui.vercel.app/docs/installation) has the same commands for pnpm, npm and yarn, and shows how to keep a theme you already have.
+Run this in the root of a Next.js app with Tailwind CSS 4, or in an empty folder.
 
 ```bash
-bunx --bun shadcn@latest init -b base -p nova
-bunx --bun shadcn@latest registry add "@poteto=https://poteto-ui.vercel.app/r/{name}.json"
-bunx --bun shadcn@latest add @poteto/poteto @poteto/chat-starter
+bunx --bun shadcn@latest init https://poteto-ui.vercel.app/r/start.json
 ```
 
-`@poteto/poteto` is the theme. Name it in the first install, because the CLI replaces the colors, radii and fonts from init only when you ask for the theme by name. The CLI asks before it replaces the theme and `lib/utils.ts`. In a new app, answer `y` both times.
+Then start your dev server and open `/poteto` to see a working chat screen. The command writes the theme, the three fonts, the `cn` helper and the `@poteto` registry entry, so later installs need only a name.
 
-Load the three fonts in `app/layout.tsx`. The theme reads them from these variables.
-
-```tsx
-import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
-import "./globals.css"
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jakarta" })
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable} antialiased`}>
-      <body>{children}</body>
-    </html>
-  )
-}
+```bash
+bunx --bun shadcn@latest add @poteto/usage-dashboard
 ```
 
-Then render the component.
+The setup command replaces the colors in your global stylesheet and any file that shares a name with one of its own, such as `lib/utils.ts`. Commit your changes before you run it. If your app already uses shadcn and you want to keep its theme, add components by address instead.
 
-```tsx
-import { ChatStarter } from "@/components/templates/chat-starter"
-
-export default function Page() {
-  return (
-    <div className="h-svh">
-      <ChatStarter />
-    </div>
-  )
-}
+```bash
+bunx --bun shadcn@latest add https://poteto-ui.vercel.app/r/chat-starter.json
 ```
+
+The [installation guide](https://poteto-ui.vercel.app/docs/installation) has the same commands for pnpm, npm and yarn, the manual steps and the setup for coding agents.
 
 ## Provider icons
 
-Provider icons need only React, not the theme. Once the registry is set up, install them with `add @poteto/icons`.
+Provider icons need only React, not the theme. In any shadcn project, install them on their own with `add https://poteto-ui.vercel.app/r/icons.json`.
 
 ```tsx
 import { ProviderIcon } from "@/components/ai/icons"
@@ -87,7 +64,7 @@ bun run check          # validate the catalog, lint banned patterns, type check
 bun run registry:build # write public/r/*.json for the shadcn CLI
 ```
 
-The site needs its own address for `metadataBase`, the OG images, robots.txt, the sitemap and the registry command in the installation guide. On Vercel it reads `VERCEL_PROJECT_PRODUCTION_URL`. On another host, set `NEXT_PUBLIC_SITE_URL` before you build (see `.env.example`).
+The site needs its own address for `metadataBase`, the OG images, robots.txt, the sitemap, the registry and the commands in the installation guide. On Vercel it reads `VERCEL_PROJECT_PRODUCTION_URL`. On another host, set `NEXT_PUBLIC_SITE_URL` before you build (see `.env.example`).
 
 ## Add a component
 
