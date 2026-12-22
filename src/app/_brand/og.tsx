@@ -12,12 +12,6 @@ export const C = {
   stage: "#f1f1f0",
   card: "#ffffff",
   wash: "#f1f1f1", // ink 6% into white
-  track: "#ececec", // ink 8%
-  rule: "#dadada", // ink 16%
-  ink36: "#a2a2a3",
-  ink76: "#4c4d4e",
-  ring: "0 0 0 1px rgba(23, 24, 26, 0.08)",
-  ok: "#1f9d55",
 }
 
 const dir = join(process.cwd(), "src/app/_brand")
