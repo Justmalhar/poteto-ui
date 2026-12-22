@@ -105,6 +105,11 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
       if (!demo.title?.trim() || !demo.description?.trim()) fail(`demo ${demo.id} needs title and description`)
       for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${demo.title} ${demo.description}`)) fail(`demo ${demo.id} title or description contains ${label}`)
     }
+    for (const file of sharedByDemos(meta)) {
+      if (!file.startsWith(`src/catalog/${meta.name}/`)) fail(`a demo imports ${file}, but demos may share files only from their own folder`)
+      else scanFile(file, problems, true)
+      if (/"@\/catalog\//.test(readFileSync(join(ROOT, file), "utf8"))) fail(`${file} imports from the catalog, so the docs cannot show it whole`)
+    }
     const source = (meta.files ?? []).filter((file) => existsSync(join(ROOT, file))).map((file) => readFileSync(join(ROOT, file), "utf8")).join("\n")
     for (const prop of meta.props ?? []) {
       for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${prop.description} ${prop.type}`)) fail(`prop ${prop.name} contains ${label}`)
@@ -134,6 +139,13 @@ function resolveImport(spec: string) {
   return null
 }
 
+// Sample data and scenes that several demos import from the item's own folder. The docs show them once, next to the demos.
+function sharedByDemos(meta: CatalogMeta) {
+  const demos = (meta.demos ?? []).map((demo) => join(ROOT, `src/catalog/${meta.name}/demos/${demo.id}.tsx`)).filter(existsSync)
+  const specs = demos.flatMap((path) => [...readFileSync(path, "utf8").matchAll(IMPORT)].map((match) => match[1]))
+  return [...new Set(specs)].filter((spec) => spec.startsWith("catalog/")).flatMap((spec) => resolveImport(spec) ?? [])
+}
+
 // Files and Poteto items an item needs, from its imports. Authoritative over meta.registryDependencies.
 // A file the item lists itself stays its own even when another item lists it too.
 function closure(meta: CatalogMeta, owner: Map<string, string>) {
@@ -159,7 +171,10 @@ function closure(meta: CatalogMeta, owner: Map<string, string>) {
 function resolveAll(metas: CatalogMeta[]): CatalogMeta[] {
   const owner = new Map<string, string>()
   for (const meta of metas) for (const file of meta.files) if (!owner.has(file)) owner.set(file, meta.name)
-  return metas.map((meta) => (meta.tier === "foundation" ? { ...meta, registryDependencies: [] } : { ...meta, ...closure(meta, owner) }))
+  return metas.map((meta) => {
+    const shared = sharedByDemos(meta)
+    return { ...meta, ...(meta.tier === "foundation" ? { registryDependencies: [] } : closure(meta, owner)), ...(shared.length && { shared }) }
+  })
 }
 
 // An item lists exactly the packages its own files import. Manual installs run that list as is.

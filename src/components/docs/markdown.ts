@@ -18,7 +18,7 @@ const itemLinks = (items: CatalogMeta[]) => items.map((item) => markdownLink(ite
 
 // A page on its own says how to run the command and where to go next. In a file of many pages that would only repeat.
 async function itemMarkdown(item: CatalogMeta, { alone, examples }: { alone: boolean; examples: boolean }) {
-  const { demos, sources, installable, imports, requires } = await loadItem(item)
+  const { demos, sources, shared, installable, imports, requires } = await loadItem(item)
   const { previous, next } = catalogNeighbours(item.name)
   const dependencies = item.dependencies ?? []
   return join([
@@ -47,7 +47,8 @@ async function itemMarkdown(item: CatalogMeta, { alone, examples }: { alone: boo
           item.props.map((prop) => [inlineCode(prop.name), inlineCode(prop.type), prop.default == null ? "None" : inlineCode(prop.default), plain(prop.description)])
         ),
       ]),
-    examples && demos.length > 0 && join(["## Examples", ...demos.map((demo) => join([`### ${demo.title}`, `${demo.description}.`, fence(demo.code, "tsx")]))]),
+    examples && demos.length > 0 && join(["## Examples", ...demos.map((demo) => join([`### ${demo.title}`, `${demo.description}.`, fence(demo.code, "tsx")])),
+        ...shared.map(({ path, code }) => join([`### ${path}`, "The examples import this file. Save it beside them.", fence(code, "tsx")]))]),
     alone && (previous || next) && join(["## Related", [previous, next].flatMap((other) => (other ? [itemLine(other)] : [])).join("\n")]),
   ])
 }

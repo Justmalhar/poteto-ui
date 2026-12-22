@@ -537,6 +537,27 @@ The parts that keep a person in charge while an agent works: Message Queue, Conn
 
 With a Message Queue above it, the Composer takes `queueing`: text sends while a reply streams, and the circle stops the run only when the field is empty.
 
+#### 10.3.28 Trust (v0.2)
+
+The parts that let a person check an agent before they believe it: Action Preview, Untrusted Content, Claim Check, Refusal Notice, Human Handoff and Memory Manager. They share Run Card with the run control family.
+
+- **An approval covers what is on screen.** Any edit, or a target that changed, voids the preview and asks for a new one. The approval carries the id of the preview, so a server can refuse an old one.
+- **Name the source.** Show who sent the words, who set the limit or which page a claim came from. An address wraps and never truncates, because its end is what tells a real sender from a fake one.
+- **Quote, then explain.** Show the exact text first and one plain sentence about it second.
+- **Verdicts differ by shape.** Each has its own icon and its own underline, so none depends on color.
+- **A refusal offers a way on:** what works instead, and a way to object that is answered on the same card.
+
+#### 10.3.29 Tools and their windows (v0.2)
+
+Computer Use, MCP Servers, Elicitation Form, Web Preview and Code Runner, with App Frame in Generative UI.
+
+- **The person can always step in.** Take over, Stop and Reload stay in the same place in every state.
+- **Private steps are never drawn.** While a person types a password, the frames show that something is hidden and the agent receives nothing.
+- **Content that an agent or a server wrote runs in a sandbox** without our origin. A right the frame needs is asked for by name, and what the policy blocked is listed.
+- **A server that asks for a secret is refused.** Links show their full host and open only over https.
+- **Old output says so.** When the code or the build has changed since, the last result stays, dimmed and labelled.
+- **A tool that changed after it was approved is paused** until someone looks at it again. The interface shows the rule; the server has to enforce it.
+
 ### 10.4 Generative UI
 
 Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.
@@ -598,13 +619,42 @@ Dashboards are for watching agents, models and spend. Shells and Pages are full 
 |---|---|
 | Shells | Dashboard Shell (flat, inset, icon rail), Dashboard Sidebar, Dashboard Panel |
 | Metrics | Stat Card, Metric Tabs, Usage Meter, Compact Breakdown, Change Summary, Metering Chart |
-| Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall |
+| Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall, Uptime Tracker, Token Flow, Quality Cost Map, Agent Funnel, Cohort Retention, Volume Rate Chart |
 | Tables and lists | Data Table, Filter Bar, Task Board |
 | Activity | Activity Feed, Agent Lanes, Away Summary, Running Now |
 | Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue |
 | Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics |
 
+- **States:** every block passes `state` to `DashboardPanel`: loading, empty or failed. The panel keeps the height its content takes, says what happened, and Retry keeps the focus.
+- **Unfinished periods** are hatched and stay out of every comparison and average.
+- **Small samples** are marked, and never win a comparison.
+- **One value axis per plot.** Two measures get two plots with a shared time axis.
+- **Every chart has a table** or an equal list, reachable from the panel's title row.
+
 Base additions for dashboards: Date Range Picker, Tree View. AI additions: Inline Diff, Permission Request, Autonomy Dial, Model Router, Agent Roster, Code Diff, Voice Orb.
+
+### 10.7 Sections
+
+Marketing sections for the site around an AI product. Full width, natural height, laid out by their own width, with content through props and working defaults.
+
+| Category | Items |
+|---|---|
+| Header | Site Header |
+| Hero | Hero Section |
+| Features | Feature Showcase, Feature Grid, Bento Section, How It Works, Integration Diagram |
+| Developers | Quickstart |
+| Proof | Benchmark |
+| Pricing | Pricing Section, Pricing Table |
+| Social proof | Logo Cloud, Stats, Testimonials |
+| FAQ | FAQ Section |
+| CTA and footer | CTA Section, Contact, Site Footer |
+| Content | Blog |
+| Changelog | Changelog |
+
+- **Show the product, not a picture of it.** Tiles and scenes run real Poteto components.
+- **A scene plays once in view,** has a pause button when it lasts longer than 5 seconds, and rests on its finished frame. With reduced motion it starts there.
+- **Autoplay stops at an approval.** The reader presses it, as they would in the product.
+- **A figure has a source,** a date and its settings. A missing result is shown as missing.
 
 ---
 

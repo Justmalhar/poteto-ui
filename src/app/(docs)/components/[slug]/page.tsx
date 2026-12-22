@@ -50,6 +50,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
   const { installable, imports, requires, ...plain } = await loadItem(item)
   const demos = await Promise.all(plain.demos.map(async (demo) => ({ ...demo, id: `${item.name}/${demo.id}`, html: await highlight(demo.code) })))
   const sources = await Promise.all(plain.sources.map(async (source) => ({ ...source, html: await highlight(source.code) })))
+  const shared = await Promise.all(plain.shared.map(async (file) => ({ ...file, html: await highlight(file.code) })))
   const commands = await Promise.all(
     INSTALL_MANAGERS.map(async ({ id: manager }) => {
       const code = getInstallCommand(item.name, manager)
@@ -168,6 +169,18 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
             </section>
           ))}
         </section>
+      )}
+
+      {shared.length > 0 && (
+        <details className="group">
+          <summary className="focus-ring w-fit cursor-pointer rounded-xs text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Files the examples share</summary>
+          <div className="mt-3 flex flex-col gap-3">
+            <p className="text-ui text-muted-foreground">The examples on this page import sample content from here. Save it beside the example you copy.</p>
+            {shared.map((file) => (
+              <DocsCodeBlock key={file.path} html={file.html} code={file.code} label={file.path} />
+            ))}
+          </div>
+        </details>
       )}
 
       {item.props?.length ? (
