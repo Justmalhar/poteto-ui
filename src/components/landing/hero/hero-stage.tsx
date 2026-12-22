@@ -26,7 +26,7 @@ export function HeroStage({ children, aside }: HeroStageProps) {
   const front = useRef<HTMLCanvasElement>(null)
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] })
   const progress = useTransform(scrollYProgress, (value) => (value > 0 && still() ? 0 : value))
-  useCoast({ root: stage, back, front }, useCallback(() => progress.get(), [progress]))
+  useCoast({ root: stage, back, front }, { scroll: useCallback(() => progress.get(), [progress]) })
 
   const [playing, setPlaying] = useState(false)
   const { step, finish } = useScript(SCRIPT, playing)

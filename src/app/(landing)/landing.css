@@ -295,6 +295,18 @@
   .coast-gulls { top: 61%; left: 14%; }
 }
 .dark .coast { --sky: #01072d; }
-.dark .coast-art { background-image: url(./coast-night.webp), url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASogAA4APu1iqU2ppaOiMAgBMB2JaACw7CHHiTZ89+29bwYkYAD+8VApdBVwlKg8r0tNVB5WL6stPyWDEbJbfBcMxlxEUm52cGKo9cbwvK/BldtVIhtzTzLTW7o+XyUpb2EDRqre1gpOCl09CA8XIce5I3jvgQAA); }
+.dark .coast-art, .coast-flip .coast-art { background-image: url(./coast-night.webp), url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASogAA4APu1iqU2ppaOiMAgBMB2JaACw7CHHiTZ89+29bwYkYAD+8VApdBVwlKg8r0tNVB5WL6stPyWDEbJbfBcMxlxEUm52cGKo9cbwvK/BldtVIhtzTzLTW7o+XyUpb2EDRqre1gpOCl09CA8XIce5I3jvgQAA); }
 .dark .coast-gulls { display: none; }
 .dark .coast-command { background: rgb(8 12 62 / 68%); }
+/* The closing scene shows the other time of day. Its artwork waits until the reader is near. */
+.coast-flip { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; display: flex; flex-direction: column; align-items: center; height: auto; min-height: max(100svh, 860px); --sky: #01072d; }
+.dark .coast-flip { --sky: #005bdd; }
+.coast-flip .coast-scene { translate: none; }
+.dark .coast-flip .coast-art { background-image: url(./coast.webp), url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASogAA4APu1mq04ppaQiMAgBMB2JbACdAGt/8YgiGFyAB8AA/t4TWgO010rDoELuHm0nx7+WzqzRdWbek/3oM3+1w/LJ+45/TRE4mzkg5F/9LCc7nggi3//sELtwzVIsbZ/NkM0s/8qzqmFgLD/vR++QCVfGL4DMGQfDndS6JzGO4edfTSPU9LqPkym6xmMpfjoHsAAA); }
+.coast-flip:not([data-near]) .coast-art { background-image: none; }
+.coast-flip .coast-blink { fill: url(#screen-light); }
+.dark .coast-flip .coast-blink { fill: #244abc; }
+@media (prefers-reduced-motion: no-preference) {
+  .coast-flip .coast-firefly { animation: firefly 6s ease-in-out infinite; }
+  .dark .coast-flip .coast-firefly { animation: none; }
+}

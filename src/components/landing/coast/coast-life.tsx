@@ -29,16 +29,18 @@ export function SeaLife() {
 
 const FIREFLIES = [[60, 344], [182, 371], [374, 381], [492, 362], [559, 377], [626, 345], [705, 384], [805, 334], [846, 362], [912, 340]]
 
-export function MeadowLife() {
+export function MeadowLife({ defs = true }: { defs?: boolean }) {
   return (
     <svg viewBox="0 0 960 400" className="coast-near size-full">
-      <defs>
-        <radialGradient id="screen-light" cx="0%" cy="100%" r="95%">
-          <stop stopColor="#ce8778" />
-          <stop offset="0.55" stopColor="#655491" />
-          <stop offset="1" stopColor="#233e99" />
-        </radialGradient>
-      </defs>
+      {defs && (
+        <defs>
+          <radialGradient id="screen-light" cx="0%" cy="100%" r="95%">
+            <stop stopColor="#ce8778" />
+            <stop offset="0.55" stopColor="#655491" />
+            <stop offset="1" stopColor="#233e99" />
+          </radialGradient>
+        </defs>
+      )}
       <g className="coast-blink">
         <rect x="724" y="318" width="20" height="17" rx="4" />
         <path d="M726 327h4m8 0h4" stroke="white" strokeWidth="2" strokeLinecap="round" />

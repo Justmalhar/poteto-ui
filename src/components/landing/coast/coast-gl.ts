@@ -60,10 +60,10 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 }
 
 // Returns null when WebGL is missing or slow, and the CSS artwork underneath stays as it is.
-export async function createCoast(back: HTMLCanvasElement, front: HTMLCanvasElement, mapUrl: string): Promise<Coast | null> {
+export async function createCoast(back: HTMLCanvasElement, front: HTMLCanvasElement | null, mapUrl: string): Promise<Coast | null> {
   const gl = back.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true })
-  const overlay = front.getContext("2d")
-  if (!gl || !overlay || gl.isContextLost()) return null
+  if (!gl || gl.isContextLost()) return null
+  const overlay = front?.getContext("2d")
 
   const program = gl.createProgram()!
   gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX))
@@ -103,15 +103,17 @@ export async function createCoast(back: HTMLCanvasElement, front: HTMLCanvasElem
     },
     draw(x, y, seconds) {
       const { width, height } = back
-      if (front.width !== width || front.height !== height) Object.assign(front, { width, height })
       gl.viewport(0, 0, width, height)
       gl.uniform2f(uniforms.shift, x, y)
       gl.uniform1f(uniforms.time, seconds)
-      gl.uniform1f(uniforms.front, 1)
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-      overlay.clearRect(0, 0, width, height)
-      overlay.drawImage(back, 0, 0)
+      if (front && overlay) {
+        if (front.width !== width || front.height !== height) Object.assign(front, { width, height })
+        gl.uniform1f(uniforms.front, 1)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+        overlay.clearRect(0, 0, width, height)
+        overlay.drawImage(back, 0, 0)
+      }
       gl.uniform1f(uniforms.front, 0)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     },

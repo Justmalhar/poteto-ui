@@ -23,6 +23,7 @@ const COLUMNS = [
       { href: "/docs/installation", label: "Installation" },
       { href: "/docs/streaming", label: "Streaming chat" },
       { href: "/docs/theming", label: "Theming" },
+      { href: "/docs/mcp", label: "MCP server" },
     ],
   },
   {
@@ -33,8 +34,8 @@ const COLUMNS = [
 
 export function LandingFooter() {
   return (
-    <footer className="mx-auto mt-24 w-full max-w-[1264px] px-5 pb-12 md:mt-40 md:px-8">
-      <div className="flex flex-col gap-10 pt-10 shadow-[0_-1px_0_var(--border)] md:flex-row md:justify-between">
+    <footer className="mx-auto w-full max-w-[1264px] px-5 pt-6 pb-12 md:px-8">
+      <div className="flex flex-col gap-10 pt-10 md:flex-row md:justify-between">
         <div className="flex max-w-xs flex-col gap-3">
           <Logo />
           <p className="px-2 text-ui font-normal text-muted-foreground">

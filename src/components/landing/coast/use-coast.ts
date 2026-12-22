@@ -10,16 +10,22 @@ import { createCoast, type Coast } from "./coast-gl"
 const REACH = { x: 0.016, y: 0.02 }
 const MAX_PIXELS = 1942
 
-type Refs = { root: RefObject<HTMLElement | null>; back: RefObject<HTMLCanvasElement | null>; front: RefObject<HTMLCanvasElement | null> }
+type Refs = { root: RefObject<HTMLElement | null>; back: RefObject<HTMLCanvasElement | null>; front?: RefObject<HTMLCanvasElement | null> }
 
-// Draws the coast while it is on screen. `scene` pins day or night, otherwise it follows the theme.
-// `scroll` returns how far the reader has moved through the section, from 0 to 1.
-export function useCoast({ root, back, front }: Refs, scroll: () => number, scene?: "day" | "night") {
+type Options = {
+  // How far the reader has moved through the section, from 0 to 1.
+  scroll?: () => number
+  // Shows night in the light theme and day in the dark one. The artwork loads once the scene is near.
+  flip?: boolean
+}
+
+// Draws the coast while it is on screen.
+export function useCoast({ root, back, front }: Refs, { scroll, flip = false }: Options = {}) {
   useEffect(() => {
     const host = root.current
     const canvas = back.current
-    const overlay = front.current
-    if (!host || !canvas || !overlay || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const overlay = front?.current ?? null
+    if (!host || !canvas) return
 
     // The overlays ride at the depth of the things they are drawn on.
     const riders = [[".coast-far", 0.24], [".coast-near", 0.76]] as const
@@ -31,7 +37,7 @@ export function useCoast({ root, back, front }: Refs, scroll: () => number, scen
     let gone = false
     const target = { x: 0, y: 0 }
     const eased = { x: 0, y: 0 }
-    const isNight = () => (scene ? scene === "night" : document.documentElement.classList.contains("dark"))
+    const isNight = () => document.documentElement.classList.contains("dark") !== flip
 
     const size = () => {
       const { width, height } = canvas.getBoundingClientRect()
@@ -44,7 +50,7 @@ export function useCoast({ root, back, front }: Refs, scroll: () => number, scen
       const seconds = now / 1000
       // A slow sway keeps the depth readable on touch screens, where there is no pointer to follow.
       eased.x += (target.x + Math.sin(seconds * 0.35) * 0.22 - eased.x) * 0.05
-      eased.y += (target.y + scroll() * 1.6 - eased.y) * 0.08
+      eased.y += (target.y + (scroll?.() ?? 0) * 1.6 - eased.y) * 0.08
       const x = eased.x * REACH.x
       const y = eased.y * REACH.y
       coast!.draw(x, y, seconds)
@@ -80,10 +86,9 @@ export function useCoast({ root, back, front }: Refs, scroll: () => number, scen
       run()
     })
     const resized = new ResizeObserver(size)
-    const themed = new MutationObserver(() => coast && !scene && void paint())
+    const themed = new MutationObserver(() => coast && void paint())
 
-    canvas.addEventListener("webglcontextlost", lost)
-    void createCoast(canvas, overlay, depthMap.src).then(async (made) => {
+    const start = () => createCoast(canvas, overlay, depthMap.src).then(async (made) => {
       if (!made || gone) return made?.dispose()
       coast = made
       size()
@@ -95,11 +100,21 @@ export function useCoast({ root, back, front }: Refs, scroll: () => number, scen
       document.addEventListener("visibilitychange", run)
     }, () => undefined)
 
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      host.setAttribute("data-near", "")
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) void start()
+    }, { rootMargin: "900px 0px" })
+    canvas.addEventListener("webglcontextlost", lost)
+    near.observe(host)
+
     return () => {
       gone = true
       cancelAnimationFrame(frame)
       host.removeAttribute("data-live")
       canvas.removeEventListener("webglcontextlost", lost)
+      near.disconnect()
       seen.disconnect()
       resized.disconnect()
       themed.disconnect()
@@ -107,5 +122,5 @@ export function useCoast({ root, back, front }: Refs, scroll: () => number, scen
       document.removeEventListener("visibilitychange", run)
       coast?.dispose()
     }
-  }, [root, back, front, scroll, scene])
+  }, [root, back, front, scroll, flip])
 }

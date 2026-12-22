@@ -1,8 +1,10 @@
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
+import { SITE_URL } from "@/app/_brand/site"
 import coast from "@/app/(landing)/coast.webp"
 import coastNight from "@/app/(landing)/coast-night.webp"
 import { CopyCommand } from "@/components/sections/cta-section-command"
+import { startArgs } from "@/components/sections/install-command-data"
 import { HeroStage } from "./hero/hero-stage"
 
 export function Hero({ total }: { total: number }) {
@@ -25,13 +27,13 @@ export function Hero({ total }: { total: number }) {
           The building blocks<br />of AI interfaces.
         </h1>
         <p className="mt-5 max-w-[33rem] text-title font-normal text-balance sm:text-[18px]/7">
-          {total} open-source React components for chat, agents and dashboards. Install with shadcn and own every line.
+          {total} open-source React components for chat, agents and dashboards. One command puts a chat screen in your app.
         </p>
         <div className="mt-7 flex w-full flex-col items-center justify-center gap-3 lg:flex-row">
           <Link href="/docs/installation" className="press focus-ring inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-white px-6 text-label font-medium text-black hover:bg-white/90">
             Get started <ArrowRightIcon className="size-4" />
           </Link>
-          <CopyCommand command={{ slug: "chat-starter" }} className="coast-command" />
+          <CopyCommand command={{ args: startArgs(SITE_URL) }} className="coast-command lg:max-w-[668px]" />
         </div>
       </HeroStage>
     </section>
