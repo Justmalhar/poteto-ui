@@ -183,7 +183,7 @@
           "secondary": "color-mix(in srgb, var(--foreground) 8%, var(--card))",
           "secondary-foreground": "#ffffff",
           "muted": "color-mix(in srgb, var(--foreground) 8%, var(--card))",
-          "muted-foreground": "#828282",
+          "muted-foreground": "#8c8c8c",
           "accent": "color-mix(in srgb, var(--foreground) 12%, var(--card))",
           "accent-foreground": "#ffffff",
           "border": "rgba(255, 255, 255, 0.08)",

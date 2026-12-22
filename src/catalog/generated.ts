@@ -2120,8 +2120,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "showOutsideDays",
         "type": "boolean",
-        "default": "true",
-        "description": "Shows the trailing days of neighbouring months in a quiet ink."
+        "default": "true for one month",
+        "description": "Shows the trailing days of neighbouring months in a quiet ink. Off by default when several months sit side by side, so no date appears twice."
       },
       {
         "name": "fixedWeeks",
@@ -9191,7 +9191,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "pagination-3",
         "title": "First page",
-        "description": "On page 1 Previous is faded and unclickable, and Next reads Older"
+        "description": "On page 1 Newer is faded and unclickable, and Older leads to page 2"
       },
       {
         "id": "pagination-4",
