@@ -136,10 +136,17 @@ function SeatsPanel({ members, pending, seats, onAddSeats }: { members: number; 
         aria-valuemax={seats}
         aria-valuenow={Math.min(used, seats)}
         aria-valuetext={`${used} of ${seats} seats used, ${pending} pending`}
-        className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-track"
+        className="h-2 w-full rounded-full bg-track"
       >
-        <span className="h-full rounded-xs bg-foreground transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none" style={{ width: `${(members / seats) * 100}%` }} />
-        <span className="h-full rounded-xs bg-ink-36 transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none" style={{ width: `${(pending / seats) * 100}%` }} />
+        <div
+          className="flex h-full gap-0.5 overflow-hidden rounded-full transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none"
+          style={{ width: `${Math.min(used / seats, 1) * 100}%` }}
+        >
+          <span className="h-full basis-0 bg-foreground transition-[flex-grow] duration-[420ms] ease-out-soft motion-reduce:transition-none" style={{ flexGrow: members }} />
+          {pending > 0 && (
+            <span className="h-full basis-0 bg-ink-36 transition-[flex-grow] duration-[420ms] ease-out-soft motion-reduce:transition-none" style={{ flexGrow: pending }} />
+          )}
+        </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-4 text-caption text-muted-foreground">

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChevronRightIcon } from "lucide-react"
 import {
   ChartContainer,
@@ -151,9 +151,11 @@ function AgentRunsDashboard({ defaultRange = "24h", defaultStatus = "all", ...pr
               <YAxis tickLine={false} axisLine={false} width={36} />
               <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
               <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="succeeded" stackId="s" fill="var(--color-succeeded)" radius={[0, 0, 3, 3]} />
-              <Bar dataKey="failed" stackId="s" fill="var(--color-failed)" />
-              <Bar dataKey="running" stackId="s" fill="var(--color-running)" radius={[3, 3, 0, 0]} />
+              <BarStack radius={3}>
+                <Bar dataKey="succeeded" fill="var(--color-succeeded)" />
+                <Bar dataKey="failed" fill="var(--color-failed)" />
+                <Bar dataKey="running" fill="var(--color-running)" />
+              </BarStack>
             </BarChart>
           </ChartContainer>
         </DashboardPanel>

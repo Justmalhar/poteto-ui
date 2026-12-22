@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -151,19 +151,19 @@ function BreakdownChart({
             }
           />
           <ChartLegend content={<ChartLegendContent />} />
-          {segments.map((s, i) => (
-            <Bar
-              key={s.key}
-              dataKey={s.key}
-              stackId="breakdown"
-              fill={`var(--color-${s.key})`}
-              fillOpacity={active?.from === "table" && active.key !== s.key ? 0.22 : 1}
-              radius={i === segments.length - 1 ? [4, 4, 0, 0] : 0}
-              isAnimationActive={animate}
-              onMouseEnter={() => setActive({ key: s.key, from: "chart" })}
-              className="transition-[fill-opacity] duration-[160ms]"
-            />
-          ))}
+          <BarStack radius={[4, 4, 0, 0]}>
+            {segments.map((s) => (
+              <Bar
+                key={s.key}
+                dataKey={s.key}
+                fill={`var(--color-${s.key})`}
+                fillOpacity={active?.from === "table" && active.key !== s.key ? 0.22 : 1}
+                isAnimationActive={animate}
+                onMouseEnter={() => setActive({ key: s.key, from: "chart" })}
+                className="transition-[fill-opacity] duration-[160ms]"
+              />
+            ))}
+          </BarStack>
         </BarChart>
       </ChartContainer>
       <BreakdownTable

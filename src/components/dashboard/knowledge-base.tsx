@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, XAxis } from "recharts"
 import {
   ChartContainer,
   ChartLegend,
@@ -148,8 +148,10 @@ function KnowledgeBase({ defaultRange = "7d", defaultQuery, ...props }: Knowledg
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
-                <Bar dataKey="answered" stackId="q" fill="var(--color-answered)" radius={[0, 0, 3, 3]} />
-                <Bar dataKey="unanswered" stackId="q" fill="var(--color-unanswered)" radius={[3, 3, 0, 0]} />
+                <BarStack radius={3}>
+                  <Bar dataKey="answered" fill="var(--color-answered)" />
+                  <Bar dataKey="unanswered" fill="var(--color-unanswered)" />
+                </BarStack>
               </BarChart>
             </ChartContainer>
           </DashboardPanel>

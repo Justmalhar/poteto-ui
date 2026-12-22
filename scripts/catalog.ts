@@ -22,6 +22,7 @@ const BANNED_CODE: [RegExp, string][] = [
   [/\bfont-bold\b/, "weight 700, use font-medium or font-semibold"],
   [/from "cn"/, "import cn from @/lib/utils so the Poteto type scale merges correctly"],
   [/\bleading-(?!none\b)[\w[\].-]+\b[^"]*\b(?:sm|md|lg|xl|@\w+):text-|\b(?:sm|md|lg|xl|@\w+):text-(?:display|figure|heading|title|\[)[^"]*\bleading-(?!none\b)/, "fixed leading with a responsive text size, use text-size/leading"],
+  [/^(?!.*\babsolute\b).*\brounded-(?:xs|dot|\[2px\])\b[^"]*\btransition-\[(?:width|flex-grow)\b/, "radius on one part of a stacked bar, round the fill that holds the parts (DESIGN.md 4.3)"],
   [/\bMath\.random\(\)[^;]*(?:className|width|style)/, "Math.random during render, it breaks hydration"],
 ]
 

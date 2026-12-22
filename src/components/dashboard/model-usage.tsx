@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, Cell, Rectangle, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -161,7 +161,21 @@ function ModelUsage({
             }}
           />
           {Array.from({ length: slots }, (_, i) => (
-            <Bar key={i} dataKey={`p${i}`} stackId="usage" minPointSize={i === 0 ? 4 : 0} radius={6} stroke="var(--card)" strokeWidth={2} isAnimationActive={animate}>
+            <Bar
+              key={i}
+              dataKey={`p${i}`}
+              stackId="usage"
+              minPointSize={i === 0 ? 4 : 0}
+              stroke="var(--card)"
+              strokeWidth={2}
+              // Parts run biggest first, so the bar ends at the last part before an empty one.
+              shape={(p: React.ComponentProps<typeof Rectangle> & { payload?: Record<string, number> }) => {
+                const start = i === 0 ? 6 : 0
+                const end = p.payload?.[`p${i + 1}`] ? 0 : 6
+                return <Rectangle {...p} radius={[start, end, end, start]} />
+              }}
+              isAnimationActive={animate}
+            >
               {rows.map((r) => (
                 <Cell key={r.key} fill={`var(--color-${r.key})`} fillOpacity={STRENGTH[i]} />
               ))}

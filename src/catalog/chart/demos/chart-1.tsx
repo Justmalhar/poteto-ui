@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, XAxis } from "recharts"
 import {
   ChartContainer,
   ChartLegend,
@@ -34,9 +34,11 @@ export default function ChartStackedBars() {
         <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="chat" stackId="a" fill="var(--color-chat)" radius={[0, 0, 4, 4]} />
-        <Bar dataKey="files" stackId="a" fill="var(--color-files)" />
-        <Bar dataKey="tools" stackId="a" fill="var(--color-tools)" radius={[4, 4, 0, 0]} />
+        <BarStack radius={4}>
+          <Bar dataKey="chat" fill="var(--color-chat)" />
+          <Bar dataKey="files" fill="var(--color-files)" />
+          <Bar dataKey="tools" fill="var(--color-tools)" />
+        </BarStack>
       </BarChart>
     </ChartContainer>
   )

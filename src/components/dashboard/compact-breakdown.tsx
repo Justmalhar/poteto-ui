@@ -39,14 +39,14 @@ function CompactBreakdown({ items, title = "Breakdown", description, action, for
   return (
     <DashboardPanel title={title} description={description} action={action} {...props}>
       <MetricValue value={sum} format={format} className="text-heading font-medium @md/panel:text-figure" />
-      <div role="img" aria-label={`Share of total: ${summary}`} className="flex h-2.5 w-full gap-0.5">
+      <div role="img" aria-label={`Share of total: ${summary}`} className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full">
         {ranked.map((item) => (
           <motion.span
             key={item.id}
             layout
             transition={transition}
             className="h-full min-w-0.5"
-            style={{ width: `${sum ? (item.value / sum) * 100 : 0}%`, background: color(item.id), borderRadius: 6 }}
+            style={{ width: `${sum ? (item.value / sum) * 100 : 0}%`, background: color(item.id) }}
           />
         ))}
       </div>

@@ -21,7 +21,7 @@ const WASH = [
 
 const RADII = [
   ["rounded-dot", "2px", "Dots, waveform bars, swatches"],
-  ["rounded-xs", "6px", "Inline code, segments in a stacked bar"],
+  ["rounded-xs", "6px", "Inline code, ends of a tall stacked bar"],
   ["rounded-sm", "10px", "Inner tiles, thumbnails, menu rows"],
   ["rounded-md", "14px", "Code blocks, attachment previews"],
   ["rounded-lg", "20px", "Cards, bubbles, toasts. The house radius."],

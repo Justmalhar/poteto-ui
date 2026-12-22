@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, Rectangle, ReferenceLine, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, ReferenceLine, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
@@ -106,16 +106,10 @@ function TokenBudget({
               )
             }}
           />
-          <Bar
-            dataKey="within"
-            stackId="budget"
-            fill="var(--color-within)"
-            isAnimationActive={animate}
-            shape={(p: React.ComponentProps<typeof Rectangle> & { payload?: { over: number } }) => (
-              <Rectangle {...p} radius={p.payload?.over ? 0 : [4, 4, 0, 0]} />
-            )}
-          />
-          <Bar dataKey="over" stackId="budget" fill={`url(#${id}-hatch)`} radius={[4, 4, 0, 0]} isAnimationActive={animate} />
+          <BarStack radius={[4, 4, 0, 0]}>
+            <Bar dataKey="within" fill="var(--color-within)" isAnimationActive={animate} />
+            <Bar dataKey="over" fill={`url(#${id}-hatch)`} isAnimationActive={animate} />
+          </BarStack>
           <ReferenceLine
             y={limit}
             stroke="var(--foreground)"

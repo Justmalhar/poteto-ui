@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, Rectangle, XAxis, YAxis } from "recharts"
 import { StarIcon, ThumbsUpIcon } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
@@ -162,7 +162,13 @@ function RatingDistribution({ rows, scale = "stars", title = "Ratings", showTota
               fill={`var(--color-${l.key})`}
               stroke="var(--card)"
               strokeWidth={2}
-              radius={i === 0 ? [4, 0, 0, 4] : i === levels.length - 1 ? [0, 4, 4, 0] : 0}
+              // The card stroke that cuts the gaps would hide a BarStack clip, so the outermost level with ratings rounds itself.
+              shape={(p: React.ComponentProps<typeof Rectangle> & { payload?: Record<string, number> }) => {
+                const empty = (rest: typeof levels) => rest.every((x) => !p.payload?.[x.key])
+                const start = empty(levels.slice(0, i)) ? 4 : 0
+                const end = empty(levels.slice(i + 1)) ? 4 : 0
+                return <Rectangle {...p} radius={[start, end, end, start]} />
+              }}
               isAnimationActive={animate}
             />
           ))}

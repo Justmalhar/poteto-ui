@@ -33,10 +33,12 @@ export default function PopoverContextUsage() {
               {used.toLocaleString("en-US")} of {WINDOW.toLocaleString("en-US")} tokens
             </PopoverDescription>
           </PopoverHeader>
-          <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-track">
-            {kinds.map((k) => (
-              <span key={k.label} className="rounded-dot" style={{ width: `${(k.tokens / WINDOW) * 100}%`, background: k.color }} />
-            ))}
+          <div className="h-2 rounded-full bg-track">
+            <div className="flex h-full gap-0.5 overflow-hidden rounded-full" style={{ width: `${(used / WINDOW) * 100}%` }}>
+              {kinds.map((k) => (
+                <span key={k.label} className="basis-0" style={{ flexGrow: k.tokens, background: k.color }} />
+              ))}
+            </div>
           </div>
           <ul className="flex flex-col gap-1.5">
             {kinds.map((k) => (

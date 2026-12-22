@@ -96,18 +96,26 @@ function UsageMeter({
         aria-valuenow={Math.min(used, limit)}
         aria-valuetext={valueText}
         className={cn(
-          "relative flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full bg-track",
+          "relative h-2.5 w-full rounded-full bg-track",
           status === "over" && "shadow-[0_0_0_1.5px_var(--destructive)]",
         )}
       >
-        {categories.map((c, i) => (
-          <span
-            key={c.id}
-            className="h-full shrink-0 rounded-xs transition-[width] duration-[820ms] ease-fold motion-reduce:transition-none"
-            style={{ width: `${(c.value / scale) * 100}%`, background: color(i) }}
-          />
-        ))}
-        {status !== "over" && (
+        <div
+          className="flex h-full gap-0.5 overflow-hidden rounded-full transition-[width] duration-[820ms] ease-fold motion-reduce:transition-none"
+          style={{ width: `${(used / scale) * 100}%` }}
+        >
+          {categories.map(
+            (c, i) =>
+              c.value > 0 && (
+                <span
+                  key={c.id}
+                  className="h-full basis-0 transition-[flex-grow] duration-[820ms] ease-fold motion-reduce:transition-none"
+                  style={{ flexGrow: c.value, background: color(i) }}
+                />
+              ),
+          )}
+        </div>
+        {status === "ok" && (
           <span aria-hidden className="absolute inset-y-0 w-0.5 bg-card" style={{ left: `${warnAt * 100}%` }} />
         )}
       </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, BarStack, CartesianGrid, Cell, ReferenceArea, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import type { LogEntry } from "@/components/dashboard/log-stream"
@@ -119,13 +119,15 @@ function LogsExplorerHistogram({ entries, span, range, onRangeChange }: LogsExpl
           <YAxis tickLine={false} axisLine={false} width={28} allowDecimals={false} />
           {!drag && <ChartTooltip content={<ChartTooltipContent labelFormatter={(l) => `${l} UTC`} />} />}
           <ChartLegend content={<ChartLegendContent />} />
-          {KEYS.map((key, k) => (
-            <Bar key={key} dataKey={key} stackId="s" fill={`var(--color-${key})`} radius={k === KEYS.length - 1 ? [2, 2, 0, 0] : 0} isAnimationActive={animate && !drag}>
-              {data.map((d) => (
-                <Cell key={d.bucket} fillOpacity={!sel || (d.bucket >= sel[0] && d.bucket <= sel[1]) ? 1 : 0.28} />
-              ))}
-            </Bar>
-          ))}
+          <BarStack radius={[2, 2, 0, 0]}>
+            {KEYS.map((key) => (
+              <Bar key={key} dataKey={key} fill={`var(--color-${key})`} isAnimationActive={animate && !drag}>
+                {data.map((d) => (
+                  <Cell key={d.bucket} fillOpacity={!sel || (d.bucket >= sel[0] && d.bucket <= sel[1]) ? 1 : 0.28} />
+                ))}
+              </Bar>
+            ))}
+          </BarStack>
           {sel && (
             <ReferenceArea
               x1={minuteLabel(sel[0])}

@@ -22,11 +22,10 @@ function Palette({ title, mono }: { title: string; mono?: boolean }) {
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <div className="flex h-3 gap-0.5">
+        <div className="flex h-3 gap-0.5 overflow-hidden rounded-full">
           {series.map((item) => (
             <div
               key={item.kind}
-              className="rounded-xs first:rounded-l-full last:rounded-r-full"
               style={{
                 width: `${item.share}%`,
                 background: mono ? `color-mix(in srgb, var(--foreground) ${item.ink}%, var(--card))` : item.hue,

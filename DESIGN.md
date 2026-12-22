@@ -179,7 +179,7 @@ Rules:
 | Token | Value | Use |
 |---|---|---|
 | `rounded-dot` | 2px | Dots in a field, waveform bars, swatches |
-| `rounded-xs` | 6px | Segments in a stacked bar, inline code |
+| `rounded-xs` | 6px | Inline code, outer ends of a tall stacked bar |
 | `rounded-sm` | 10px | Inner tiles, thumbnails, code block header buttons |
 | `rounded-md` | 14px | Code blocks, attachment previews |
 | `rounded-lg` | 20px | Cards, message bubbles, toasts, tool cards. The house radius. |
@@ -187,6 +187,8 @@ Rules:
 | `rounded-full` | 999px | Every pill, chip, button and avatar. The most used radius in bencho (39 times). |
 
 Nested radius rule: inner radius = outer radius minus the padding between them. A 28px composer with 8px padding holds 20px-radius children or pills. Use `border-radius: inherit` for layers that must trace their parent.
+
+Stacked bar rule: a stacked bar is one shape cut into parts. Round its two outer ends and keep every inner edge square, with a 2px gap between parts (3px on the 40px context bar). Round the fill (`flex gap-0.5 overflow-hidden rounded-full`) and size the parts with `flex-grow`; never put a radius on a part. On a meter the fill sits inside the track, so the last part rounds where the fill ends. The same holds for stacked chart columns: only the outermost segment that has a value is rounded.
 
 ### 4.4 Iconography
 
@@ -477,7 +479,7 @@ Inline citation: an 18px meta pill with the index, `wash`, tabular numerals; hov
 
 #### 10.3.16 Context meter (v0.2)
 
-Port of bencho:context-meter. A 20px card: title, rolling figure (`text-figure`, "175.6K" with "of 200K" in `text-ui` muted), one stacked bar (40px, 3px gaps, `rounded-xs` segments, room left in `track`) or a dot field (11px dots, 3px gaps), kind chips with 8px swatches, Compact action pill. Hover a kind: it holds, the rest go to `opacity: 0.22`. Compact squeezes with `--pt-ease-squeeze` over 760ms while widths fold with `--pt-ease-fold` over 820ms. A compact variant is the 16px ring used in the Composer Panel.
+Port of bencho:context-meter. A 20px card: title, rolling figure (`text-figure`, "175.6K" with "of 200K" in `text-ui` muted), one stacked bar (40px, 3px gaps, `rounded-xs` outer ends and square inner edges, room left in `track`) or a dot field (11px dots, 3px gaps), kind chips with 8px swatches, Compact action pill. Hover a kind: it holds, the rest go to `opacity: 0.22`. Compact squeezes with `--pt-ease-squeeze` over 760ms while widths fold with `--pt-ease-fold` over 820ms. A compact variant is the 16px ring used in the Composer Panel.
 
 #### 10.3.17 Agent Progress and Task List (v0.2)
 

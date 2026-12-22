@@ -141,15 +141,20 @@ function StoragePanel({ extraGb }: { extraGb: number }) {
         aria-valuemax={STORAGE.limitGb}
         aria-valuenow={Number(used.toFixed(2))}
         aria-valuetext={`${used.toFixed(2)} GB of ${STORAGE.limitGb} GB`}
-        className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-track"
+        className="h-2 rounded-full bg-track"
       >
-        {segments.map((s, i) => (
-          <span
-            key={s.label}
-            className="h-full transition-[width] duration-[420ms] ease-out-soft first:rounded-l-full motion-reduce:transition-none"
-            style={{ width: `${(s.gb / STORAGE.limitGb) * 100}%`, background: `var(--chart-${i + 1})` }}
-          />
-        ))}
+        <div
+          className="flex h-full gap-0.5 overflow-hidden rounded-full transition-[width] duration-[420ms] ease-out-soft motion-reduce:transition-none"
+          style={{ width: `${(used / STORAGE.limitGb) * 100}%` }}
+        >
+          {segments.map((s, i) => (
+            <span
+              key={s.label}
+              className="h-full basis-0 transition-[flex-grow] duration-[420ms] ease-out-soft motion-reduce:transition-none"
+              style={{ flexGrow: s.gb, background: `var(--chart-${i + 1})` }}
+            />
+          ))}
+        </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-caption">
         {segments.map((s, i) => (
