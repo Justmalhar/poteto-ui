@@ -2,33 +2,10 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { CircleAlertIcon, CircleCheckIcon, CircleDashedIcon, CirclePauseIcon, CircleStopIcon, CircleXIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Spinner } from "@/components/ui/spinner"
 
 const SNAPPY = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
-
-type RunStatus = "queued" | "running" | "paused" | "needs-you" | "done" | "failed" | "stopped"
-
-function RunStatusIcon({ status }: { status: RunStatus }) {
-  switch (status) {
-    case "running":
-      return <Spinner aria-hidden role="presentation" className="size-4" />
-    case "queued":
-      return <CircleDashedIcon aria-hidden className="size-4 text-ink-3" />
-    case "paused":
-      return <CirclePauseIcon aria-hidden className="size-4 text-warn" />
-    case "needs-you":
-      return <CircleAlertIcon aria-hidden className="size-4 text-warn" />
-    case "done":
-      return <CircleCheckIcon aria-hidden className="size-4 text-ok" />
-    case "failed":
-      return <CircleXIcon aria-hidden className="size-4 text-destructive" />
-    case "stopped":
-      return <CircleStopIcon aria-hidden className="size-4 text-ink-3" />
-  }
-}
 
 type RunCardProps = Omit<React.ComponentProps<typeof motion.div>, "children"> & {
   stroke?: boolean
@@ -57,8 +34,9 @@ function RunCard({ stroke = true, morph = false, announce = "", className, child
   // An action often removes or disables the button that was pressed. Focus stays on the card instead of falling to the body.
   React.useEffect(() => {
     const last = focused.current
-    if (!last || document.activeElement !== document.body) return
-    if (last.isConnected && !last.matches(":disabled")) return
+    if (!last || (last.isConnected && !last.matches(":disabled"))) return
+    // A button that was just disabled can still be the active element here. The browser drops it a moment later.
+    if (document.activeElement !== document.body && document.activeElement !== last) return
     focused.current = null
     rootRef.current?.focus({ preventScroll: true })
   })
@@ -102,18 +80,24 @@ type RunLineProps = {
   className?: string
 }
 
-function RunCardHead({ icon, title, detail, meta, actions, className }: RunLineProps) {
+type RunCardHeadProps = RunLineProps & {
+  /** An icon button that stays beside the title when the actions move below it. */
+  close?: React.ReactNode
+}
+
+function RunCardHead({ icon, title, detail, meta, actions, close, className }: RunCardHeadProps) {
   return (
-    <div data-slot="run-card-head" className={cn("flex min-h-11 min-w-0 items-center gap-3 px-2 py-1.5", className)}>
+    <div data-slot="run-card-head" className={cn("flex min-h-11 min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-2 py-1.5", className)}>
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <span className="flex h-[18px] w-4 shrink-0 items-center justify-center">{icon}</span>
         <div className="min-w-0 flex-1">
           <p className="text-label font-medium wrap-break-word text-foreground">{title}</p>
           {detail && <div className="mt-0.5 text-ui font-normal text-pretty wrap-break-word text-muted-foreground">{detail}</div>}
         </div>
+        {meta && <span className="shrink-0 text-caption/[18px] text-muted-foreground tabular-nums">{meta}</span>}
       </div>
-      {meta && <span className="shrink-0 text-caption text-muted-foreground tabular-nums">{meta}</span>}
-      {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+      {close && <div className="shrink-0 @sm:order-1">{close}</div>}
+      {actions && <div className="flex basis-full items-center gap-1 pl-6.5 empty:hidden @sm:shrink-0 @sm:basis-auto @sm:pl-0">{actions}</div>}
     </div>
   )
 }
@@ -124,12 +108,12 @@ function RunRow({ icon, title, detail, meta, actions, className }: RunLineProps)
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <span className="flex h-[17px] w-4 shrink-0 items-center justify-center">{icon}</span>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-ui font-medium text-foreground">{title}</div>
+          <div className="line-clamp-2 text-ui font-medium wrap-break-word text-foreground">{title}</div>
           {detail && <div className="mt-0.5 text-caption font-normal text-pretty wrap-break-word text-muted-foreground">{detail}</div>}
         </div>
+        {meta && <span className="shrink-0 text-caption/[17px] text-muted-foreground tabular-nums">{meta}</span>}
       </div>
-      {meta && <span className="shrink-0 text-caption text-muted-foreground tabular-nums">{meta}</span>}
-      {actions && <div className="-mr-0.5 flex shrink-0 items-center gap-1">{actions}</div>}
+      {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
     </div>
   )
 }
@@ -137,7 +121,7 @@ function RunRow({ icon, title, detail, meta, actions, className }: RunLineProps)
 function RunCardFooter({ note, className, children }: { note?: React.ReactNode; className?: string; children?: React.ReactNode }) {
   return (
     <div data-slot="run-card-footer" className={cn("flex min-w-0 flex-wrap items-center justify-end gap-2 px-2 pt-2 pb-2", className)}>
-      {note && <p className="min-w-0 basis-full text-caption font-normal text-pretty text-muted-foreground @md:flex-1 @md:basis-0">{note}</p>}
+      {note && <p className="min-w-0 basis-full pl-6.5 text-caption font-normal text-pretty text-muted-foreground @md:flex-1 @md:basis-0">{note}</p>}
       {children}
     </div>
   )
@@ -216,5 +200,5 @@ function RunConfirm({ label, question, confirmLabel, keepLabel, onConfirm, note,
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-export { RunCard, RunCardHead, RunCardFooter, RunConfirm, RunRow, RunStatusIcon, count, SNAPPY }
-export type { RunCardProps, RunStatus }
+export { RunCard, RunCardHead, RunCardFooter, RunConfirm, RunRow, count, SNAPPY }
+export type { RunCardProps }

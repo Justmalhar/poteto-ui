@@ -38,6 +38,8 @@ type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children">
   onFiles?: (files: File[]) => void
   onMic?: () => void
   status?: ComposerStatus
+  /** Lets people send while a reply streams, for a message queue. The circle then stops only when the field is empty. */
+  queueing?: boolean
   placeholder?: string
   disabled?: boolean
   stacked?: boolean
@@ -60,6 +62,7 @@ function Composer({
   onFiles,
   onMic,
   status = "idle",
+  queueing = false,
   placeholder = "Ask anything",
   disabled = false,
   stacked: stackedProp,
@@ -87,7 +90,7 @@ function Composer({
   const probeRef = React.useRef<HTMLSpanElement>(null)
   const fileRef = React.useRef<HTMLInputElement>(null)
   const streaming = status === "streaming"
-  const canSend = value.trim().length > 0 && !disabled
+  const canSend = value.trim().length > 0 && !disabled && (!streaming || queueing)
 
   const setValue = (next: string) => {
     if (valueProp === undefined) setInner(next)
@@ -126,7 +129,7 @@ function Composer({
   }, [value, placeholder, maxRows, multiline, onFiles, onMic, model, tools])
 
   const send = () => {
-    if (streaming || !canSend) return
+    if (!canSend) return
     onSubmit?.(value)
     setValue("")
   }
@@ -274,7 +277,7 @@ function Composer({
           </div>
         )}
         <ComposerAction
-          state={streaming ? "stop" : canSend ? "send" : "empty"}
+          state={canSend ? "send" : streaming ? "stop" : "empty"}
           disabled={disabled}
           onStop={() => {
             textareaRef.current?.focus()

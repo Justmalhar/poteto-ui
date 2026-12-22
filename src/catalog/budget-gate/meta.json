@@ -1,0 +1,31 @@
+{
+  "name": "budget-gate",
+  "title": "Budget Gate",
+  "description": "Stop a run at its spending limit, then choose how it goes on",
+  "lead": "The bar shows what is spent, what finishing should cost as a range, and where the limit falls. At the limit the run pauses and puts real choices side by side: raise it, finish with a cheaper model, or stop and keep what is done. The button always names what it will do.",
+  "tier": "ai",
+  "category": "Observability",
+  "release": "v0.2",
+  "files": ["src/components/ai/budget-gate.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "budget-gate-1", "title": "Paused at the limit", "description": "Pick a way forward and see the run go on or stop"},
+    {"id": "budget-gate-2", "title": "Before and after the gate", "description": "On budget, close to the limit, finished under it, and stopped"},
+    {"id": "budget-gate-3", "title": "A run that hits its limit", "description": "Spending climbs file by file until the gate closes"}
+  ],
+  "props": [
+    {"name": "state", "type": "BudgetState", "description": "Required. A type of running, paused, stopped or finished."},
+    {"name": "spent", "type": "number", "description": "Required. Cost so far."},
+    {"name": "limit", "type": "number", "description": "Required. Where the run pauses itself."},
+    {"name": "toFinish", "type": "[low: number, high: number]", "description": "What finishing should cost on top of spent."},
+    {"name": "progress", "type": "string", "description": "How far the work is, such as 6 of 9 reports written."},
+    {"name": "raiseTo", "type": "number[]", "description": "New limits to offer. Each says whether it covers the estimate."},
+    {"name": "cheaper", "type": "{ model: string; toFinish: [number, number]; tradeoff?: string }", "description": "Offers to finish with a cheaper model, and says what that costs in quality."},
+    {"name": "keeps", "type": "string", "description": "What the person keeps after stopping."},
+    {"name": "onDecide", "type": "(decision: BudgetDecision) => void", "description": "A type of raise with the new limit, switch or stop."},
+    {"name": "note", "type": "string", "description": "The last decision, shown while the run goes on."},
+    {"name": "warnAt", "type": "number", "default": "0.8", "description": "Share of the limit where the card starts to warn."},
+    {"name": "currency", "type": "string", "default": "\"USD\"", "description": "Currency code for every amount."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

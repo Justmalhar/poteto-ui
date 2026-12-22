@@ -1,0 +1,25 @@
+{
+  "name": "run-receipt",
+  "title": "Run Receipt",
+  "description": "See everything a finished run changed outside the chat, and undo it",
+  "lead": "Changes are grouped by app and kept apart from things the run only read. Each says until when it can be undone, or why it cannot. A failed undo states what is still in place, and work that never happened is listed too.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/run-receipt.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "run-receipt-1", "title": "Four changes in three apps", "description": "Undo one, or all that can be undone, and see what stays"},
+    {"id": "run-receipt-2", "title": "Partly done", "description": "An undo that failed, one that ended, and a step that never happened"},
+    {"id": "run-receipt-3", "title": "Nothing changed", "description": "A run that only read, and one with a single change, in a 300px panel"}
+  ],
+  "props": [
+    {"name": "effects", "type": "RunEffect[]", "description": "Required. Each change with its app, label and state: undoable, undoing, undone, undo-failed, expired, permanent or not-done."},
+    {"name": "onUndo", "type": "(id: string) => void", "description": "Required. Undo one change."},
+    {"name": "onUndoAll", "type": "(ids: string[]) => void", "description": "Undo everything that still can be. Without it, onUndo runs once for each."},
+    {"name": "onRetry", "type": "(id: string) => void", "description": "Shows Retry on work that was not done."},
+    {"name": "reads", "type": "RunRead[]", "description": "What the run only looked at. Folded by default."},
+    {"name": "icons", "type": "Record<string, ReactNode>", "description": "Icons by app name."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

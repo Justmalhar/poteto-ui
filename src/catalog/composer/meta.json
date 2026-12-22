@@ -58,6 +58,12 @@
       "description": "Streaming turns the action circle into a stop square and makes Escape call onStop."
     },
     {
+      "name": "queueing",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets people send while a reply streams, for MessageQueue. The circle then stops only when the field is empty."
+    },
+    {
       "name": "onSubmit",
       "type": "(value: string) => void",
       "description": "Called on Enter or the send circle with the current text. The composer clears itself afterwards."

@@ -1,0 +1,30 @@
+{
+  "name": "background-run",
+  "title": "Background Run",
+  "description": "Leave a long job running, then find its result waiting in the same place",
+  "lead": "One card carries a job from the queue to its result. It counts finished steps and gives a time range instead of a made up percentage, asks when it needs you, and says so when it finished while you were away.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/background-run.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "demos": [
+    {"id": "background-run-1", "title": "Two jobs in a thread", "description": "One finished while you were away with its files ready, one still working"},
+    {"id": "background-run-2", "title": "Waiting, failed and queued", "description": "Answer a question, retry from the step that failed, or cancel before it starts"},
+    {"id": "background-run-3", "title": "From queue to result", "description": "The card moves through a whole job and stops to ask you something"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. What the job is."},
+    {"name": "state", "type": "BackgroundRunState", "description": "Required. A type of queued, running, needs-you, finished, failed or cancelled, with the values that state needs, such as step, done and total."},
+    {"name": "children", "type": "ReactNode", "description": "The result, shown once finished. RunRow lines up with the head."},
+    {"name": "onAnswer", "type": "() => void", "description": "Shows Answer when the job needs a person."},
+    {"name": "onCollect", "type": "() => void", "description": "Shows the button that brings the result into the chat."},
+    {"name": "collectLabel", "type": "string", "default": "\"Add to chat\"", "description": "Text of that button."},
+    {"name": "onRetry", "type": "() => void", "description": "Retries the failed step, or starts a cancelled job again."},
+    {"name": "onCancel", "type": "() => void", "description": "Shows Cancel, which asks once more first."},
+    {"name": "onOpen", "type": "() => void", "description": "Shows Open run."},
+    {"name": "notify", "type": "boolean", "default": "false", "description": "Whether the person gets told when it is done."},
+    {"name": "onNotifyChange", "type": "(notify: boolean) => void", "description": "Shows the Notify me toggle."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

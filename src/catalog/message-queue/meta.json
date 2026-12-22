@@ -1,0 +1,27 @@
+{
+  "name": "message-queue",
+  "title": "Message Queue",
+  "description": "Keep typing while the agent works, and choose when it hears each message",
+  "lead": "Follow-ups wait in order until the run ends. Any of them can go in at the next step, or interrupt the current one, and each shows the step where the agent read it. If a run fails with messages left, the queue holds and asks, so nothing is sent or lost silently.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/message-queue.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "demos": [
+    {"id": "message-queue-1", "title": "Queue above the composer", "description": "One note read at step 3, one going in next, three waiting for the run to end"},
+    {"id": "message-queue-2", "title": "Run failed with messages left", "description": "The queue holds until you send all of it or discard it"},
+    {"id": "message-queue-3", "title": "Notes reaching a live run", "description": "Send a note at the next step and see where the agent read it"},
+    {"id": "message-queue-4", "title": "Offline, folded and not delivered", "description": "A long queue in a 300px panel, and a note that arrived too late"}
+  ],
+  "props": [
+    {"name": "items", "type": "QueuedMessage[]", "description": "Required. Messages with an id, text and status: queued, steering, interrupting, delivered or failed. step says where it was read, error says why it was not."},
+    {"name": "run", "type": "\"running\" | \"stopped\" | \"failed\" | \"offline\"", "default": "\"running\"", "description": "Stopped and failed hold the queue and ask what to do with it. Offline holds it until the connection is back."},
+    {"name": "onItemsChange", "type": "(items: QueuedMessage[]) => void", "description": "Required. The next list after a reorder, an edit or a removal."},
+    {"name": "onDeliver", "type": "(id: string, delivery: \"queue\" | \"steer\" | \"interrupt\") => void", "description": "Required. When the agent should read a message: after the run, at the next step, or now."},
+    {"name": "onSendAll", "type": "() => void", "description": "Sends everything left after the run ended."},
+    {"name": "onDiscardAll", "type": "() => void", "description": "Drops everything left. The card asks once more first."},
+    {"name": "maxVisible", "type": "number", "default": "5", "description": "Waiting messages shown before the rest fold."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

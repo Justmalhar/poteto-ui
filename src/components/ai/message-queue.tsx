@@ -3,11 +3,11 @@
 import * as React from "react"
 import { motion, MotionConfig, Reorder, useDragControls } from "motion/react"
 import { CornerDownRightIcon, EllipsisIcon, GripVerticalIcon, PencilIcon, RotateCcwIcon, Trash2Icon, WifiOffIcon, ZapIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { StatusIcon } from "@/components/ui/status-icon"
 import { Textarea } from "@/components/ui/textarea"
-import { RunCard, RunCardHead, RunConfirm, RunRow, RunStatusIcon, SNAPPY, count, type RunCardProps } from "@/components/ai/run-card"
+import { RunCard, RunCardHead, RunConfirm, RunRow, SNAPPY, count, type RunCardProps } from "@/components/ai/run-card"
 
 type QueuedMessageStatus = "queued" | "steering" | "interrupting" | "delivered" | "failed"
 
@@ -146,12 +146,11 @@ function QueuedRow({ item, index, total, live, editing, onEdit, onChange, onMove
               type="button"
               aria-label={`Edit "${item.text}"`}
               onClick={edit}
-              className="-mx-1.5 -my-1 block w-[calc(100%+0.75rem)] truncate rounded-xs px-1.5 py-1 text-left outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus"
+              className="-mx-1.5 block w-[calc(100%+0.75rem)] rounded-xs px-1.5 text-left outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus"
             >
-              {item.text}
+              <span className="line-clamp-2">{item.text}</span>
             </button>
           }
-          meta={index === 0 && live ? "Next" : undefined}
           actions={
             <>
               {live && (
@@ -198,7 +197,7 @@ function SentRow({ item, onDeliver, onRemove }: { item: QueuedMessage; onDeliver
     case "delivered":
       return (
         <RunRow
-          icon={<RunStatusIcon status="done" />}
+          icon={<StatusIcon aria-hidden status="done" />}
           title={<span className="text-muted-foreground">{item.text}</span>}
           detail={item.step ? `Read at ${item.step}` : "Read by the agent"}
         />
@@ -211,17 +210,17 @@ function SentRow({ item, onDeliver, onRemove }: { item: QueuedMessage; onDeliver
           detail="The agent reads this when the current step ends"
           actions={
             <Button variant="ghost" size="sm" aria-label={`Back to the queue: "${item.text}"`} onClick={() => onDeliver("queue")}>
-              Hold
+              Send later
             </Button>
           }
         />
       )
     case "interrupting":
-      return <RunRow icon={<RunStatusIcon status="running" />} title={item.text} detail="Stopping the current step to read this" />
+      return <RunRow icon={<StatusIcon aria-hidden status="running" />} title={item.text} detail="Stopping the current step to read this" />
     case "failed":
       return (
         <RunRow
-          icon={<RunStatusIcon status="failed" />}
+          icon={<StatusIcon aria-hidden status="failed" />}
           title={item.text}
           detail={`Not delivered. ${item.error ?? "The agent never received it."}`}
           actions={
@@ -247,15 +246,15 @@ function headOf(run: QueueRun, waiting: number, moving: number, failed: number) 
   }
   if (run !== "running" && waiting > 0) {
     return {
-      icon: <RunStatusIcon status={run === "failed" ? "failed" : "paused"} />,
+      icon: <StatusIcon aria-hidden status={run === "failed" ? "failed" : "waiting"} />,
       title: `The run ${run === "failed" ? "failed" : "stopped"} with ${left} waiting`,
       detail: "None of them were sent. Choose what happens to them.",
     }
   }
-  if (waiting > 0) return { icon: <RunStatusIcon status="queued" />, title: `${left} queued`, detail: "They send in order when this run ends." }
-  if (moving > 0) return { icon: <RunStatusIcon status="running" />, title: `${count(moving, "message")} on the way`, detail: undefined }
-  if (failed > 0) return { icon: <RunStatusIcon status="failed" />, title: `${count(failed, "message")} not delivered`, detail: undefined }
-  return { icon: <RunStatusIcon status="done" />, title: "Every message was read", detail: undefined }
+  if (waiting > 0) return { icon: <StatusIcon aria-hidden status="queued" />, title: `${left} queued`, detail: "They send in order when this run ends." }
+  if (moving > 0) return { icon: <StatusIcon aria-hidden status="running" />, title: `${count(moving, "message")} on the way`, detail: undefined }
+  if (failed > 0) return { icon: <StatusIcon aria-hidden status="failed" />, title: `${count(failed, "message")} not delivered`, detail: undefined }
+  return { icon: <StatusIcon aria-hidden status="done" />, title: "Every message was read", detail: undefined }
 }
 
 function MessageQueue({ items, run = "running", onItemsChange, onDeliver, onSendAll, onDiscardAll, maxVisible = 5, className, ...props }: MessageQueueProps) {
@@ -327,7 +326,7 @@ function MessageQueue({ items, run = "running", onItemsChange, onDeliver, onSend
           </Reorder.Group>
         )}
         {waiting.length > maxVisible && (
-          <Button variant="ghost" size="sm" aria-expanded={unfolded} onClick={() => setUnfolded(!unfolded)} className={cn("ml-6 self-start text-muted-foreground aria-expanded:bg-transparent aria-expanded:hover:bg-wash")}>
+          <Button variant="ghost" size="sm" aria-expanded={unfolded} onClick={() => setUnfolded(!unfolded)} className="ml-6 self-start text-muted-foreground aria-expanded:bg-transparent aria-expanded:hover:bg-wash">
             {unfolded ? "Show fewer" : `Show ${folded} more`}
           </Button>
         )}

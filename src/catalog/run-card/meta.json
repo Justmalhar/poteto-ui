@@ -1,0 +1,23 @@
+{
+  "name": "run-card",
+  "title": "Run Card",
+  "description": "Build your own run controls with the head, rows and footer the others share",
+  "lead": "The parts behind Message Queue, Budget Gate, Background Run, Run Receipt and the rest of the run controls. Status sits on the left, the action on the right, and a risky action asks once more in the place where it was pressed. Focus stays on the card when an action removes its own button.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/run-card.tsx"],
+  "dependencies": ["motion"],
+  "demos": [
+    {"id": "run-card-1", "title": "Every part together", "description": "A head, three rows and a footer that asks before it stops the run"}
+  ],
+  "props": [
+    {"name": "morph", "type": "boolean", "default": "false", "description": "On RunCard. Springs the height when the content changes state."},
+    {"name": "announce", "type": "string", "description": "On RunCard. Read out each time it changes, so leave out anything that ticks."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "On RunCard. Hairline ring around the card."},
+    {"name": "icon, title, detail, meta, actions", "type": "ReactNode", "description": "On RunCardHead and RunRow: the status, the name, a second line, a short value and the buttons."},
+    {"name": "note", "type": "ReactNode", "description": "On RunCardFooter and RunConfirm. A line beside the buttons, or above them when narrow."},
+    {"name": "label, question, confirmLabel, keepLabel", "type": "string", "description": "On RunConfirm. The first button, what it asks, and the two answers."},
+    {"name": "onConfirm", "type": "() => void", "description": "On RunConfirm. Runs after the second press."}
+  ]
+}

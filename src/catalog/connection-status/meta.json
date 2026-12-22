@@ -1,0 +1,29 @@
+{
+  "name": "connection-status",
+  "title": "Connection Status",
+  "description": "Know the run survived when your connection did not, and what you missed",
+  "lead": "Says what is safe while the chat is offline: the run on the server, the draft in the composer, the messages waiting to send. When the connection returns it counts the missed updates in, then gets out of the way. Each state is read out once, never once per retry.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.2",
+  "files": ["src/components/ai/connection-status.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "demos": [
+    {"id": "connection-status-1", "title": "An answer cut off mid stream", "description": "Press Retry now to catch up and see the answer continue where it stopped"},
+    {"id": "connection-status-2", "title": "Every state", "description": "Offline, reconnecting, catching up, back, slow provider and a run that is lost"},
+    {"id": "connection-status-3", "title": "A whole outage", "description": "Drop the connection and follow it back, with a retry countdown"},
+    {"id": "connection-status-4", "title": "Pill for a chat header", "description": "One line for places with no room for the card"}
+  ],
+  "props": [
+    {"name": "state", "type": "ConnectionState", "description": "Required. A type of online, offline, reconnecting, catching-up, resumed, degraded or lost, with the values that state needs, such as attempt and retryIn. Online shows nothing."},
+    {"name": "runContinues", "type": "boolean", "description": "Tells people the run is still going on the server."},
+    {"name": "draftSaved", "type": "boolean", "description": "Tells people the text in the composer is safe."},
+    {"name": "queued", "type": "number", "description": "Messages that send once the connection is back."},
+    {"name": "onRetry", "type": "() => void", "description": "Shows Retry while offline or reconnecting."},
+    {"name": "onSwitch", "type": "() => void", "description": "Shows Switch model when a provider is slow."},
+    {"name": "onRestart", "type": "() => void", "description": "Shows the way forward when a run is lost."},
+    {"name": "onDismiss", "type": "() => void", "description": "Shows a close button on the back online and slow states."},
+    {"name": "variant", "type": "\"card\" | \"pill\"", "default": "\"card\"", "description": "The pill keeps to one line."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

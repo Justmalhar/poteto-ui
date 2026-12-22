@@ -6,8 +6,9 @@ import { TriangleAlertIcon, WifiOffIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { StatusIcon } from "@/components/ui/status-icon"
 import { useCountdown } from "@/components/ai/agent-limits"
-import { RunCard, RunCardHead, RunStatusIcon, SNAPPY, count, type RunCardProps } from "@/components/ai/run-card"
+import { RunCard, RunCardHead, SNAPPY, count, type RunCardProps } from "@/components/ai/run-card"
 
 type ConnectionState =
   | { type: "online" }
@@ -57,13 +58,13 @@ function ConnectionIcon({ type }: { type: ConnectionType }) {
       return <WifiOffIcon aria-hidden className="size-4 text-ink-3" />
     case "reconnecting":
     case "catching-up":
-      return <RunStatusIcon status="running" />
+      return <StatusIcon aria-hidden status="running" />
     case "degraded":
       return <TriangleAlertIcon aria-hidden className="size-4 text-warn" />
     case "lost":
-      return <RunStatusIcon status="failed" />
+      return <StatusIcon aria-hidden status="failed" />
     default:
-      return <RunStatusIcon status="done" />
+      return <StatusIcon aria-hidden status="done" />
   }
 }
 
@@ -116,6 +117,7 @@ function ConnectionStatus({
   ...props
 }: ConnectionStatusProps) {
   const reduce = useReducedMotion()
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const { type } = state
   const detail = detailOf(state, { runContinues, draftSaved, queued })
   const title = type === "degraded" ? `${state.provider} is slow` : TITLE[type]
@@ -149,13 +151,22 @@ function ConnectionStatus({
   }
 
   const dismiss = (type === "resumed" || type === "degraded") && onDismiss && (
-    <Button variant="ghost" size="icon-sm" aria-label="Dismiss" onClick={onDismiss}>
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label="Dismiss"
+      onClick={() => {
+        // The card leaves with its button, so the empty wrapper keeps the place in the tab order.
+        rootRef.current?.focus({ preventScroll: true })
+        onDismiss()
+      }}
+    >
       <XIcon />
     </Button>
   )
 
   return (
-    <div className="w-full min-w-0">
+    <div ref={rootRef} tabIndex={-1} className="w-full min-w-0 outline-none">
       <p aria-live="polite" className="sr-only">
         {announce}
       </p>
@@ -165,10 +176,10 @@ function ConnectionStatus({
             key="status"
             // The clip leaves 4px for the ring and the focus ring of the card inside.
             className="-m-1 overflow-clip p-1"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={reduce ? { duration: 0.16 } : SNAPPY}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={reduce ? { opacity: { duration: 0.16 }, height: { duration: 0 } } : SNAPPY}
           >
             <RunCard data-slot="connection-status" data-state={type} aria-label="Connection" morph className={className} {...props}>
               <motion.div key={type} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}>
@@ -187,6 +198,7 @@ function ConnectionStatus({
                     </>
                   }
                   meta={type === "catching-up" ? `${state.received} of ${state.missed}` : undefined}
+                  close={dismiss}
                   actions={
                     <>
                       {(type === "offline" || type === "reconnecting") && onRetry && (
@@ -204,12 +216,11 @@ function ConnectionStatus({
                           {state.savedUpTo ? "Continue from there" : "Start again"}
                         </Button>
                       )}
-                      {dismiss}
                     </>
                   }
                 />
                 {type === "catching-up" && (
-                  <Progress value={(state.received / Math.max(1, state.missed)) * 100} aria-label="Updates received" className="px-2 pt-1 pb-2" />
+                  <Progress value={(state.received / Math.max(1, state.missed)) * 100} aria-label="Updates received" className="pt-1 pr-2 pb-2 pl-8.5" />
                 )}
               </motion.div>
             </RunCard>

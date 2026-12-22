@@ -1,0 +1,27 @@
+{
+  "name": "checkpoint-timeline",
+  "title": "Checkpoint Timeline",
+  "description": "Go back to a good point in a run without losing the work since",
+  "lead": "Before anything moves, each checkpoint lists what goes back and what no restore can take back, such as a sent email. Restore the files, the chat or both. The attempt you left is folded away, not deleted, and the restore itself can be undone.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/checkpoint-timeline.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "checkpoint-timeline-1", "title": "Preview, restore, undo", "description": "See what goes back and what stays, restore it, then change your mind"},
+    {"id": "checkpoint-timeline-2", "title": "Two attempts", "description": "The attempt left behind by a restore stays in the list, one press away"},
+    {"id": "checkpoint-timeline-3", "title": "Restoring in a narrow panel", "description": "One restore in progress, the rest locked until it ends"}
+  ],
+  "props": [
+    {"name": "checkpoints", "type": "Checkpoint[]", "description": "Required. Newest first, each with an id, label and formatted time. returns lists what a restore brings back, stays lists what it cannot."},
+    {"name": "currentId", "type": "string", "description": "Required. The checkpoint the work is at now."},
+    {"name": "onRestore", "type": "(id: string, scope: \"both\" | \"files\" | \"chat\") => void", "description": "Required. Runs when the person confirms from the preview."},
+    {"name": "restoringId", "type": "string", "description": "The checkpoint being restored. The others lock until it clears."},
+    {"name": "restored", "type": "{ label: string; scope: RestoreScope }", "description": "Shows where the work is after a restore."},
+    {"name": "onUndoRestore", "type": "() => void", "description": "Shows Undo after a restore."},
+    {"name": "defaultOpenId", "type": "string", "description": "The checkpoint whose preview starts open."},
+    {"name": "title", "type": "string", "default": "\"Checkpoints\"", "description": "Heading of the card."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

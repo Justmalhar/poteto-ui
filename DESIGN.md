@@ -523,6 +523,20 @@ Inline under the failed turn: a 20px card with `circle-x` 16 in `--destructive`,
 
 A form for defining an agent: name, avatar, instructions (Textarea), model picker, tools as toggle chips, knowledge as attachment tiles. Live preview of the agent's empty state on the right from `lg`. Inspiration: boardui (concept): Agent Creator.
 
+#### 10.3.27 Run control (v0.2)
+
+The parts that keep a person in charge while an agent works: Message Queue, Connection Status, Checkpoint Timeline, Background Run, Budget Gate and Run Receipt. All of them are built from Run Card, so they read as one family.
+
+- **Card:** 20px radius, ring tier, 8px padding. The head holds a 16px status icon, a `text-label` title and one `text-ui` line of detail.
+- **Rows:** 44px minimum. Status sits on the left, the action on the right. At narrow widths the actions of the head move below its text.
+- **Status:** always a Status Icon, so every state has its own shape and color is never the only sign.
+- **Permanent effects:** say what cannot be undone before the action, with a `lock` icon. Name the effect on the button, as in "Raise to $8.00" and "Undo all 3".
+- **Asking twice:** an action that loses work asks in the footer, in the place where it was pressed. Focus moves to the safe answer, and Escape goes back.
+- **Progress:** count steps and give a range for time. Never show a percentage that nobody measured.
+- **Live regions:** announce a change of state once. Never announce a countdown.
+
+With a Message Queue above it, the Composer takes `queueing`: text sends while a reply streams, and the circle stops the run only when the field is empty.
+
 ### 10.4 Generative UI
 
 Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.
