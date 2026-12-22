@@ -5,9 +5,9 @@ shadcn components for AI chat interfaces. Browse them at [poteto-ui.vercel.app](
 1. **Base** has the same exports as shadcn, from buttons to charts. It is built on Base UI and restyled to one design language.
 2. **AI Elements** cover the conversation: threads, composers, streaming text, reasoning, tool calls, approvals, citations and voice input. They are composed only from Base.
 3. **Generative UI** holds the cards an assistant draws in the chat, such as weather, stocks, orders and routes. Every card shares one frame.
-4. **Dashboards** hold shells, metric cards, charts, tables, activity and agent ops blocks, and ten full pages for watching agents, models and spend.
-5. **Templates** are 26 finished screens, from a chat starter to a coding agent, sign in and billing. Each one runs from a local script with no API key.
-6. **Sections** are marketing sections for the site around an AI product: hero, features, pricing, testimonials, FAQ and footer.
+4. **Dashboards** hold shells, metric cards, charts, tables, activity and agent ops blocks, and full pages for watching agents, models and spend.
+5. **Templates** are finished screens, from a chat starter to a coding agent, sign in and billing. Each one runs from a local script with no API key.
+6. **Sections** are marketing sections for the site around an AI product: header, hero, features, quickstart, benchmarks, pricing, testimonials, FAQ, blog and footer.
 
 A seventh group, Foundations, documents the tokens they share. The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
 
@@ -32,6 +32,17 @@ bunx --bun shadcn@latest add https://poteto-ui.vercel.app/r/chat-starter.json
 ```
 
 The [installation guide](https://poteto-ui.vercel.app/docs/installation) has the same commands for pnpm, npm and yarn, the manual steps and the setup for coding agents.
+
+## Use it with a coding agent
+
+The site runs an MCP server at `https://poteto-ui.vercel.app/mcp`. An agent connected to it can search the library, read a component in full and get its install command.
+
+```bash
+claude mcp add --transport http --scope user poteto-ui https://poteto-ui.vercel.app/mcp
+codex mcp add poteto-ui --url https://poteto-ui.vercel.app/mcp
+```
+
+Every page also has a plain Markdown version: add `.md` to its address. [llms.txt](https://poteto-ui.vercel.app/llms.txt) lists them all and [llms-full.txt](https://poteto-ui.vercel.app/llms-full.txt) holds the whole library in one file.
 
 ## Provider icons
 
@@ -64,13 +75,16 @@ bun run check          # validate the catalog, lint banned patterns, type check
 bun run registry:build # write public/r/*.json for the shadcn CLI
 ```
 
+Two checks run against a site you have started. `node src/lib/mcp/check.mjs <address>` calls every tool of the MCP server. `node scripts/nav-check.mjs <address>` drives the top bar by mouse, keyboard and touch; it needs `playwright-core` and a browser, and its first lines say how to point at them.
+
 The site needs its own address for `metadataBase`, the OG images, robots.txt, the sitemap, the registry and the commands in the installation guide. On Vercel it reads `VERCEL_PROJECT_PRODUCTION_URL`. On another host, set `NEXT_PUBLIC_SITE_URL` before you build (see `.env.example`).
 
 ## Add a component
 
 1. Write the source in the folder of its tier. [AGENTS.md](AGENTS.md) lists the folders and the rules for each.
 2. Add `src/catalog/<name>/meta.json` and demos in `src/catalog/<name>/demos/<name>-<n>.tsx`. Copy `src/catalog/button` as the template.
-3. Run `bun run catalog`. The docs index, the detail page and the registry entry appear without any other change.
+3. Sample data that several demos share goes in the same catalog folder, imported as `@/catalog/<name>/<file>`. The docs show it below the examples.
+4. Run `bun run catalog`. The docs index, the detail page and the registry entry appear without any other change.
 
 ## Credits
 

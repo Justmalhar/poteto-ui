@@ -14,7 +14,7 @@ One owned, open component library in which the AI elements are built only from t
 |---|---|
 | Product engineer shipping an AI chat feature | Copy-in components that look finished, with streaming, keyboard and mobile behaviour already handled. |
 | Design engineer | A token system (ink, wash ladder, radii, motion) that themes everything at once, light and dark. |
-| Coding agent working in a consumer repo | Predictable file layout, typed props and one install command per component. |
+| Coding agent working in a consumer repo | Predictable file layout, typed props and one install command per component. An MCP server and Markdown pages to find and read them. |
 
 ## Scope
 
@@ -25,8 +25,8 @@ One owned, open component library in which the AI elements are built only from t
 | AI Elements | Message, streaming, reasoning, composer, thread, attachments, model picker, suggestions, tool calls, agent plan, sources and citations, context meter and more | Yes |
 | Generative UI | Cards drawn from tool output: weather, stock, place, table, event, order. v0.2 adds flight, product, chart answer, route, recipe and news brief | Yes |
 | Dashboards | Shells, metric cards, charts, tables and lists, activity and agent ops blocks, and full pages for AI platforms | v0.2 |
-| Templates | 26 finished screens: chat apps, agents, embedded assistants, threads and setup; v0.2 adds account and workspace screens and builders | Yes |
-| Sections | 12 marketing sections for the site around an AI product: hero, features, pricing, social proof, FAQ, CTA and footer, changelog | v0.2 |
+| Templates | Finished screens: chat apps, agents, embedded assistants, threads and setup; v0.2 adds account and workspace screens, builders and the pages of a product site | Yes |
+| Sections | Marketing sections for the site around an AI product: header, hero, features, developers, proof, pricing, social proof, FAQ, CTA and footer, content, changelog | v0.2 |
 
 Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a Figma kit, real voice capture (the voice components are interface only).
 
@@ -35,8 +35,11 @@ Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a
 1. Every component installs with `shadcn add @poteto/<name>` and pulls its own registry dependencies.
 2. Base components keep the exported API of stock shadcn base-nova, so existing shadcn code compiles against them.
 3. AI elements import only from `@/components/ui/*`, never from a primitive library directly.
-4. Each component has a docs page with live preview, source, install commands for bun, pnpm, npm and yarn, props and demos.
+4. Each component has a docs page with live preview, source, install commands for bun, pnpm, npm and yarn, props and demos. The same page is available as Markdown at its address plus `.md`.
 5. All demos run without network access or API keys. The streaming guide calls one route on the docs site itself.
+6. One command sets up a new or existing Next.js app and leaves a working chat screen at `/poteto`.
+7. A coding agent can search the library, read an item in full and get its install command through a public MCP server that needs no account and stores nothing.
+8. `/llms.txt`, `/llms-full.txt`, the sitemap and structured data describe every page to search engines and agents.
 
 ## Non-functional requirements
 
@@ -46,10 +49,11 @@ Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a
 | Responsiveness | Every component and template works at 375px. |
 | Theming | Light and dark from the same tokens; no raw hex or Tailwind grey scales in component classes. |
 | Copy | No em-dashes, en-dashes, middle-dot separators or colored left-border accents, enforced by `bun run catalog --check`. |
-| Performance | Docs pages prerender statically; demos load lazily per page. |
+| Performance | Docs pages prerender statically; demos load lazily per page. The landing hero runs at 60 frames a second on a laptop. |
 
 ## Success measures
 
 - `bun run check` and `next build` pass with zero errors.
 - Every catalog item renders on its docs page with zero console errors.
 - A fresh Next.js app that follows the installation guide installs `@poteto/chat-starter` and `@poteto/usage-dashboard`, passes `next build` and matches the docs preview in light and dark.
+- An agent that has only the MCP server builds a chat screen with an approval step that compiles.
