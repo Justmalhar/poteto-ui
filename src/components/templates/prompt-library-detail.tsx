@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CopyIcon, MessageSquarePlusIcon, PencilIcon } from "lucide-react"
+import { MessageSquarePlusIcon, PencilIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/ui/copy-button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -42,26 +43,10 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
   const formId = `${id}-form`
   const previewId = `${id}-preview`
   const formRef = React.useRef<HTMLFormElement>(null)
-  const [copied, setCopied] = React.useState(false)
   const [missing, setMissing] = React.useState(false)
   const vars = parseVariables(prompt.body)
   const empty = vars.filter((v) => !values[v]?.trim())
   const filled = fillPrompt(prompt.body, values)
-
-  React.useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1600)
-    return () => clearTimeout(timer)
-  }, [copied])
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(filled)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
 
   const use = (event: React.FormEvent) => {
     event.preventDefault()
@@ -141,10 +126,7 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
             Fill in {empty.length === 1 ? "1 more field" : `${empty.length} more fields`} first.
           </p>
         )}
-        <Button variant="secondary" onClick={copy} className="min-w-24">
-          {copied ? <CheckIcon aria-hidden data-icon="inline-start" className="text-ok" /> : <CopyIcon aria-hidden data-icon="inline-start" />}
-          {copied ? "Copied" : "Copy"}
-        </Button>
+        <CopyButton value={filled} variant="secondary" size="default">Copy</CopyButton>
         <Button type="submit" form={formId}>
           <MessageSquarePlusIcon aria-hidden data-icon="inline-start" />
           Use in chat

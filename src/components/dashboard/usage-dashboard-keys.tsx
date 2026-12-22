@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CopyIcon, KeyRoundIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
+import { KeyRoundIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/ui/copy-button"
 import {
   Dialog,
   DialogClose,
@@ -28,13 +29,6 @@ function CreateKeyDialog({ open, onOpenChange, onCreate }: { open: boolean; onOp
   const root = useDashboardRoot()
   const [name, setName] = React.useState("")
   const [secret, setSecret] = React.useState<string | null>(null)
-  const [copied, setCopied] = React.useState(false)
-
-  React.useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1600)
-    return () => clearTimeout(timer)
-  }, [copied])
 
   const create = (e: React.FormEvent) => {
     e.preventDefault()
@@ -58,7 +52,6 @@ function CreateKeyDialog({ open, onOpenChange, onCreate }: { open: boolean; onOp
         if (!next) {
           setName("")
           setSecret(null)
-          setCopied(false)
         }
       }}
     >
@@ -71,19 +64,7 @@ function CreateKeyDialog({ open, onOpenChange, onCreate }: { open: boolean; onOp
             </DialogHeader>
             <div className="flex min-w-0 items-center gap-2 rounded-sm bg-wash p-1 pl-3">
               <code className="min-w-0 flex-1 truncate font-mono text-caption">{secret}</code>
-              <Button
-                size="sm"
-                variant={copied ? "secondary" : "default"}
-                onClick={() =>
-                  navigator.clipboard
-                    .writeText(secret)
-                    .then(() => setCopied(true))
-                    .catch(() => {})
-                }
-              >
-                {copied ? <CheckIcon data-icon="inline-start" aria-hidden /> : <CopyIcon data-icon="inline-start" aria-hidden />}
-                {copied ? "Copied" : "Copy"}
-              </Button>
+              <CopyButton value={secret} variant="secondary">Copy</CopyButton>
             </div>
             <p className="flex items-start gap-2 text-caption text-muted-foreground">
               <TriangleAlertIcon aria-hidden className="mt-px size-3.5 shrink-0 text-warn" />

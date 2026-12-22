@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowUpIcon, CheckIcon, ChevronsUpDownIcon, CopyIcon, TableIcon, XIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon, TableIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { CopyButton } from "@/components/ui/copy-button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import {
   AnswerCard,
-  AnswerCardAction,
   AnswerCardBody,
   AnswerCardFooter,
   AnswerCardHeader,
@@ -39,9 +39,6 @@ type TableAnswerProps = Omit<React.ComponentProps<typeof AnswerCard>, "children"
   }
 
 type Sort = { key: string; dir: "asc" | "desc" } | null
-type CopyState = "idle" | "copied" | "failed"
-
-const COPY_LABEL: Record<CopyState, string> = { idle: "Copy CSV", copied: "Copied", failed: "Copy failed" }
 
 function toCsv(columns: TableAnswerColumn[], rows: Record<string, TableAnswerCell>[]) {
   const escape = (v: TableAnswerCell) => {
@@ -70,13 +67,6 @@ function TableSkeleton() {
 
 function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerProps) {
   const [sort, setSort] = React.useState<Sort>(null)
-  const [copy, setCopy] = React.useState<CopyState>("idle")
-
-  React.useEffect(() => {
-    if (copy === "idle") return
-    const timer = window.setTimeout(() => setCopy("idle"), 1600)
-    return () => window.clearTimeout(timer)
-  }, [copy])
 
   const rows = React.useMemo(() => {
     if (!data || !sort) return data?.rows ?? []
@@ -92,18 +82,6 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
 
   const toggle = (key: string) =>
     setSort((s) => (s?.key !== key ? { key, dir: "asc" } : s.dir === "asc" ? { key, dir: "desc" } : null))
-
-  // The clipboard rejects when permission is denied or the page is not focused; show it on the pill instead of throwing.
-  const copyCsv = async () => {
-    if (!data) return
-    try {
-      await navigator.clipboard.writeText(toCsv(data.columns, rows))
-      setCopy("copied")
-    } catch {
-      setCopy("failed")
-    }
-  }
-  const CopyStateIcon = copy === "copied" ? CheckIcon : copy === "failed" ? XIcon : CopyIcon
 
   const display = (col: TableAnswerColumn, value: TableAnswerCell) =>
     value === null ? "" : typeof value === "number" ? new Intl.NumberFormat("en-US", col.format).format(value) : value
@@ -169,10 +147,7 @@ function TableAnswer({ data, actions, state = "ready", ...props }: TableAnswerPr
         )}
       </AnswerCardBody>
       <AnswerCardFooter>
-        <AnswerCardAction onClick={copyCsv} aria-live="polite" data-copy={copy}>
-          <CopyStateIcon data-icon="inline-start" aria-hidden />
-          {COPY_LABEL[copy]}
-        </AnswerCardAction>
+        <CopyButton variant="secondary" value={() => (data ? toCsv(data.columns, rows) : "")}>Copy CSV</CopyButton>
         {actions}
       </AnswerCardFooter>
     </AnswerCard>
