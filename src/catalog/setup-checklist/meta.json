@@ -1,0 +1,31 @@
+{
+  "name": "setup-checklist",
+  "title": "Setup Checklist",
+  "description": "Take a new workspace to its first working agent, with steps that check themselves",
+  "lead": "Each step is done when your own check passes, never because someone pressed it, and says what the check found. The next thing to do opens by itself, one at a time. Steps can wait for a colleague, fail with a reason or be optional. The list folds down to a pill and leaves once the agent works.",
+  "tier": "dashboard",
+  "category": "Activity",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/setup-checklist.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "demos": [
+    { "id": "setup-checklist-1", "title": "Two steps in", "description": "The next step is open, one waits for an admin and one is optional. Run a check to move on" },
+    { "id": "setup-checklist-2", "title": "A check failed", "description": "The reason, the fix and a retry, in the step where it happened" },
+    { "id": "setup-checklist-3", "title": "The last step", "description": "Pass the last check, skip the optional step and close the list for good" },
+    { "id": "setup-checklist-4", "title": "Folded and narrow", "description": "Two pills, one that needs a look, and the open list in 340px" }
+  ],
+  "props": [
+    { "name": "steps", "type": "SetupStep[]", "description": "Required. Title, status from your own check, detail, button label, proof, reason, who it waits for, minutes and optional." },
+    { "name": "title", "type": "string", "default": "\"Set up your first agent\"", "description": "Card title." },
+    { "name": "onAction", "type": "(id: string) => void", "description": "Starts a step or its check. The status only moves when you change it." },
+    { "name": "onRemind", "type": "(id: string) => void", "description": "Adds Send a reminder to steps that wait for someone." },
+    { "name": "onSkip", "type": "(id: string) => void", "description": "Adds Skip to optional steps." },
+    { "name": "collapsed", "type": "boolean", "description": "Folds the list down to a pill, controlled." },
+    { "name": "defaultCollapsed", "type": "boolean", "default": "false", "description": "Starts as a pill." },
+    { "name": "onCollapsedChange", "type": "(collapsed: boolean) => void", "description": "Called when the list folds or opens. Remember it for the next visit." },
+    { "name": "finishedTitle", "type": "string", "default": "\"Your agent is ready\"", "description": "Said once every required step is done." },
+    { "name": "finishedDetail", "type": "ReactNode", "default": "\"Every check passed.\"", "description": "What proves it, such as the first real answer." },
+    { "name": "onLeave", "type": "() => void", "description": "Adds the button that closes a finished list. Called after it has left; stop rendering it then." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\" | \"action\">", "description": "State and section attributes for the card." }
+  ]
+}

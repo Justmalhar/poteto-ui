@@ -667,9 +667,9 @@ Dashboards are for watching agents, models and spend. Shells and Pages are full 
 | Shells | Dashboard Shell (flat, inset, icon rail), Dashboard Sidebar, Dashboard Panel |
 | Metrics | Stat Card, Metric Tabs, Usage Meter, Compact Breakdown, Change Summary, Metering Chart |
 | Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall, Uptime Tracker, Token Flow, Quality Cost Map, Agent Funnel, Cohort Retention, Volume Rate Chart |
-| Tables and lists | Data Table, Filter Bar, Task Board |
-| Activity | Activity Feed, Agent Lanes, Away Summary, Running Now |
-| Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue, Session Replay, Run Compare, Session Wall |
+| Tables and lists | Data Table, Data Grid, Filter Bar, Task Board |
+| Activity | Activity Feed, Agent Lanes, Away Summary, Running Now, Setup Checklist |
+| Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue, Session Replay, Run Compare, Session Wall, Schedules, Alert Rules, Experiment Results, Annotation Queue |
 | Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics |
 
 - **States:** every block passes `state` to `DashboardPanel`: loading, empty or failed. The panel keeps the height its content takes, says what happened, and Retry keeps the focus.

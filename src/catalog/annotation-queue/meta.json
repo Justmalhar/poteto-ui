@@ -1,0 +1,32 @@
+{
+  "name": "annotation-queue",
+  "title": "Annotation Queue",
+  "description": "Grade agent answers one at a time with the number keys, and settle disagreements on the spot",
+  "lead": "One answer beside your rubric. Press a number to score a line and move to the next, Enter to save. Notes, skip, flag and undo each have a key and a button, and no key fires while you type. When another grader already scored the answer, theirs stays hidden until you save. If the two are far apart, you decide which one counts.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/annotation-queue.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "demos": [
+    { "id": "annotation-queue-1", "title": "Grade with the keyboard", "description": "Four answers left of 40, three scores each. The last score is open: focus the card and press a number" },
+    { "id": "annotation-queue-2", "title": "Two graders disagree", "description": "Both scores side by side with the other grader's note. Keep yours, take theirs or ask a third" },
+    { "id": "annotation-queue-3", "title": "Narrow, with a short rubric", "description": "Two and three point scales in 360px" },
+    { "id": "annotation-queue-4", "title": "The queue is done", "description": "What you graded, how often you agreed and where the set goes next. Undo still works" }
+  ],
+  "props": [
+    { "name": "items", "type": "AnnotationItem[]", "description": "Required. Question, answer, where it came from, and the grade another person gave, if any." },
+    { "name": "criteria", "type": "AnnotationCriterion[]", "description": "Required. The rubric. Each line has two to nine levels, worst first, one per number key." },
+    { "name": "title", "type": "ReactNode", "default": "\"Grade answers\"", "description": "Card title." },
+    { "name": "gradedBefore", "type": "number", "default": "0", "description": "Answers of this set graded before this visit. Counts toward the progress." },
+    { "name": "defaultGrades", "type": "(AnnotationGrade & { id: string })[]", "default": "[]", "description": "Grades already given to these items, in order, so a reload picks up where it stopped." },
+    { "name": "defaultDraft", "type": "AnnotationGrade", "description": "A grade in progress for the first open answer." },
+    { "name": "disagreeAt", "type": "number", "default": "2", "description": "Two scores this far apart count as a disagreement." },
+    { "name": "onGrade", "type": "(item: AnnotationItem, grade: AnnotationGrade) => void", "description": "Called when a grade is saved, with scores, note and flag." },
+    { "name": "onSkip", "type": "(item: AnnotationItem) => void", "description": "Called when an answer is skipped. Skipped answers come back at the end." },
+    { "name": "onUndo", "type": "(item: AnnotationItem) => void", "description": "Called when the last grade or skip is taken back." },
+    { "name": "onResolve", "type": "(item: AnnotationItem, choice: AnnotationChoice) => void", "description": "Stops at a disagreement and asks whose grade counts. Leave it out to grade on." },
+    { "name": "doneAction", "type": "ReactNode", "description": "Shown when the queue is done." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\" | \"onKeyDown\">", "description": "State and section attributes for the card." }
+  ]
+}

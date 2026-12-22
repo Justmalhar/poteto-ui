@@ -1,0 +1,31 @@
+{
+  "name": "schedules",
+  "title": "Schedules",
+  "description": "Every job your agents run on a clock, when it runs next and what went wrong last time",
+  "lead": "Jobs that need a look come first, then the rest by what runs next, in the reader's own time zone. One line shows the next 24 hours and where runs pile up. Open a job to change its schedule in plain choices, read its history, catch up on missed runs or pause it.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/schedules.tsx", "src/components/dashboard/schedules-model.ts"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "schedules-1", "title": "A workspace of jobs", "description": "Nine jobs. One missed two runs, one paused itself. Catch up, edit or run any of them now" },
+    { "id": "schedules-2", "title": "Another time zone and a clock change", "description": "A job on New York time read in Lisbon, across the weeks when clocks change, and a job for the 31st" },
+    { "id": "schedules-3", "title": "Narrow", "description": "In 360px a job opens in place of the list, with times written as 4:15 pm" },
+    { "id": "schedules-4", "title": "Two hundred jobs", "description": "Search appears, and the list stays smooth" }
+  ],
+  "props": [
+    { "name": "jobs", "type": "ScheduleJob[]", "description": "Required. One entry per job: title, agent, schedule, IANA time zone, overlap rule, status, past runs, missed times and cost per run." },
+    { "name": "now", "type": "number", "description": "Required. Epoch milliseconds. Pass the time of the request, then move it every minute." },
+    { "name": "timeZone", "type": "string", "description": "Required. IANA name of the reader's time zone, such as Europe/Lisbon. Every time on the panel uses it." },
+    { "name": "title", "type": "ReactNode", "default": "\"Schedules\"", "description": "Card title." },
+    { "name": "onSave", "type": "(id: string, schedule: Schedule, overlap: ScheduleOverlap) => void", "description": "Adds Edit. The next five runs follow every change before it is saved." },
+    { "name": "onActiveChange", "type": "(id: string, active: boolean) => void", "description": "Adds the switch that pauses a job." },
+    { "name": "onRunNow", "type": "(id: string) => void", "description": "Adds a button that runs the job once." },
+    { "name": "onMissed", "type": "(id: string, choice: \"run\" | \"leave\") => void", "description": "Adds the two answers to missed runs: catch up with one run, or leave them." },
+    { "name": "onOpenRun", "type": "(id: string, run: JobRun) => void", "description": "Makes each run in the history a button." },
+    { "name": "defaultOpen", "type": "string", "description": "The job shown at the start. In a narrow panel it takes the place of the list." },
+    { "name": "formatTime", "type": "(time: string) => string", "description": "Writes 24 hour text your way, such as 4:15 pm." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Action, state and section attributes for the card." }
+  ]
+}

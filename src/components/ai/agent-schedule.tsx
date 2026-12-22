@@ -382,6 +382,12 @@ function AgentSchedule({
                 )}
               </div>
             </div>
+            {plan.note && (
+              <p className="mx-2 mt-2 flex items-start gap-2 rounded-xs bg-wash-faint px-2.5 py-2 text-caption text-pretty @sm:ml-8.5">
+                <GlobeIcon aria-hidden className="mt-px size-3.5 shrink-0 text-ink-3" />
+                {plan.note}
+              </p>
+            )}
             <RunCardFooter className="pt-2 @sm:pl-8.5">
               {plan.cost && <p className="mr-auto text-ui font-normal text-muted-foreground tabular-nums @max-sm:basis-full">{off ? "No cost while it is off" : plan.cost}</p>}
               {onSave && (

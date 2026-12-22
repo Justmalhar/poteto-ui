@@ -1,0 +1,37 @@
+{
+  "name": "alert-rules",
+  "title": "Alert Rules",
+  "description": "Decide when to wake someone, and see how often a rule would have fired before you save it",
+  "lead": "Each rule reads as a sentence. Open one and drag its threshold on the last 30 days of real values: the count and the marks follow, so a bad rule shows itself before it wakes anyone. Rules that fire now come first, noisy ones are pointed out with a calmer threshold, and quiet hours and snoozes are said in words.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/alert-rules.tsx",
+    "src/components/dashboard/alert-rules-editor.tsx",
+    "src/components/dashboard/alert-rules-preview.tsx",
+    "src/components/dashboard/alert-rules-model.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "alert-rules-1", "title": "Six rules, one firing", "description": "Spend is over its limit now. Drag the line, change the wait or snooze it" },
+    { "id": "alert-rules-2", "title": "A noisy rule", "description": "It fired so often that people stop reading it. One press takes the calmer threshold" },
+    { "id": "alert-rules-3", "title": "Narrow", "description": "The same rules in 360px, with a rule that lost its data" },
+    { "id": "alert-rules-4", "title": "The first rule", "description": "Nothing is set up yet. Add a rule and tune it against past values" }
+  ],
+  "props": [
+    { "name": "rules", "type": "AlertRule[]", "description": "Required. Metric, direction, threshold, wait in minutes, who hears about it, quiet hours, enabled and snoozedUntil." },
+    { "name": "metrics", "type": "AlertMetric[]", "description": "Required. The real values at an even step, with null where nothing was measured. Firing, no data and noisy are read from them." },
+    { "name": "people", "type": "AlertPerson[]", "description": "Required. People and channels a rule can tell." },
+    { "name": "timeZone", "type": "string", "description": "Required. IANA time zone for the dates, start times and quiet hours." },
+    { "name": "title", "type": "ReactNode", "default": "\"Alert rules\"", "description": "Card title." },
+    { "name": "noisyAt", "type": "number", "default": "10", "description": "How often a rule may go off in the series before it counts as noisy." },
+    { "name": "onSave", "type": "(rule: AlertRule) => void", "description": "Makes rules editable. Called for a changed rule and for a new one." },
+    { "name": "createRule", "type": "() => AlertRule", "description": "Adds New rule. Returns the rule the editor starts from, with a fresh id." },
+    { "name": "onDelete", "type": "(id: string) => void", "description": "Adds Delete, which asks once more." },
+    { "name": "onEnabledChange", "type": "(id: string, enabled: boolean) => void", "description": "Adds a switch to every rule." },
+    { "name": "onSnooze", "type": "(id: string, length: AlertSnooze | null) => void", "description": "Adds Snooze to rules that are firing. Null ends the snooze." },
+    { "name": "defaultOpen", "type": "string", "description": "Id of the rule that is open at the start." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Action, state and section attributes for the card. An action replaces New rule." }
+  ]
+}

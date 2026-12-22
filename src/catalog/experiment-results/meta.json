@@ -1,0 +1,35 @@
+{
+  "name": "experiment-results",
+  "title": "Experiment Results",
+  "description": "Did the new prompt or model win? One plain answer, and how sure it is",
+  "lead": "The verdict comes first and says no more than the numbers do. It withholds a winner until enough answers are in, calls a tie a tie, and holds back a win that breaks a cost or speed limit or that made one group worse. Under it, every variant is drawn against the control with its range, better always to the right.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/experiment-results.tsx", "src/components/dashboard/experiment-results-model.ts"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "experiment-results-1", "title": "A clear win", "description": "Two prompts against the one in use, with guardrails and four groups. One group is too small to judge" },
+    { "id": "experiment-results-2", "title": "Too early, then a result", "description": "Play the test and watch the range narrow. The verdict waits until 2,000 answers per variant" },
+    { "id": "experiment-results-3", "title": "A win that costs too much", "description": "Better answers, but 70% more per chat, past the limit set before the test" },
+    { "id": "experiment-results-4", "title": "One group got worse", "description": "Better overall and worse in German, so the verdict says both" },
+    { "id": "experiment-results-5", "title": "A tie, in a narrow panel", "description": "Enough answers and still no difference, in 360px" }
+  ],
+  "props": [
+    { "name": "title", "type": "ReactNode", "description": "Required. The question the test answers." },
+    { "name": "metric", "type": "string", "description": "Required. What is measured, such as Chats solved without a person." },
+    { "name": "control", "type": "ExperimentArm", "description": "Required. The version in use: id, name, answers and rate." },
+    { "name": "variants", "type": "ExperimentVariant[]", "description": "Required. The same, plus range: the difference from the control with its low and high end, from your statistics job." },
+    { "name": "needed", "type": "number", "description": "Required. Answers each arm needs before a verdict. Decide it before the test starts." },
+    { "name": "guardrails", "type": "ExperimentGuardrail[]", "default": "[]", "description": "Measures that may not get worse by more than their limit, such as cost and speed. A broken one holds back a win." },
+    { "name": "groups", "type": "ExperimentGroup[]", "default": "[]", "description": "The same comparison inside parts of the traffic." },
+    { "name": "groupNeeded", "type": "number", "default": "200", "description": "A smaller group is shown as too early and never counts as worse." },
+    { "name": "better", "type": "\"higher\" | \"lower\"", "default": "\"higher\"", "description": "Which way is good. Better is drawn to the right either way." },
+    { "name": "format", "type": "Intl.NumberFormatOptions", "default": "{ style: \"percent\", maximumFractionDigits: 1 }", "description": "How a rate is written. Percentages compare in points." },
+    { "name": "confidence", "type": "number", "default": "0.95", "description": "How sure the ranges are. Say what your statistics job used." },
+    { "name": "decision", "type": "string", "description": "What was decided. Replaces the buttons." },
+    { "name": "onShip", "type": "(id: string) => void", "description": "Adds Ship, offered only for a variant that won." },
+    { "name": "onKeep", "type": "() => void", "description": "Adds the button that ends the test and keeps the control." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Description, action, state and section attributes for the card." }
+  ]
+}
