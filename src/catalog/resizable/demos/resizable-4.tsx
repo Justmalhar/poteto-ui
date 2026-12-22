@@ -10,8 +10,8 @@ export default function ResizableWorkspace() {
       <ResizablePanel defaultSize="24%" minSize="16%" collapsible collapsedSize="0%">
         <div className="flex h-full flex-col gap-px p-2">
           {history.map((chat, i) => (
-            <div key={chat} data-active={i === 0 || undefined} className="flex h-8 items-center truncate rounded-sm px-2.5 text-ui text-ink-64 data-active:bg-card data-active:text-foreground data-active:shadow-ring">
-              {chat}
+            <div key={chat} data-active={i === 0 || undefined} className="flex h-8 items-center rounded-sm px-2.5 text-ui text-ink-64 data-active:bg-card data-active:text-foreground data-active:shadow-ring">
+              <span className="truncate">{chat}</span>
             </div>
           ))}
         </div>

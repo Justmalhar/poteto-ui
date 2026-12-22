@@ -46,7 +46,7 @@ export default function CarouselImageVariations() {
         </CarouselContent>
       </Carousel>
       <div className="flex flex-wrap items-center justify-between gap-y-2">
-        <div className="flex items-center" role="group" aria-label="Choose a variation">
+        <div className="-ms-1 flex items-center pointer-coarse:-ms-3.5" role="group" aria-label="Choose a variation">
           {variations.map((v, i) => (
             <button
               key={v.label}
@@ -58,7 +58,7 @@ export default function CarouselImageVariations() {
             />
           ))}
         </div>
-        <Button variant="ghost" size="sm">
+        <Button variant="ghost" size="sm" className="-me-3">
           <DownloadIcon />
           Save {index + 1} of {variations.length}
         </Button>

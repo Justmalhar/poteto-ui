@@ -16,7 +16,7 @@ export default function CardSharedAnswer() {
         </p>
       </CardContent>
       <CardFooter>
-        <Button variant="ghost" size="xs" className="-ml-2">
+        <Button variant="ghost" size="xs" className="-ml-2.5">
           Open chat
           <ArrowUpRightIcon data-icon="inline-end" />
         </Button>

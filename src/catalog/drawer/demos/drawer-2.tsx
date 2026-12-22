@@ -32,7 +32,7 @@ export default function DrawerDirections() {
               <DrawerTitle>Project files</DrawerTitle>
               <DrawerDescription>Swipe right to close.</DrawerDescription>
             </DrawerHeader>
-            <ul className="flex flex-col gap-1 p-3">
+            <ul className="flex flex-col gap-1 px-2 py-3">
               {files.map((file) => (
                 <li key={file} className="flex h-9 items-center rounded-sm px-3 font-mono text-caption hover:bg-wash">
                   {file}

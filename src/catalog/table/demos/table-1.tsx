@@ -20,7 +20,7 @@ export default function TableDefault() {
         <TableBody>
           {chats.map((chat) => (
             <TableRow key={chat.title}>
-              <TableCell className="w-full max-w-0 truncate font-medium">{chat.title}</TableCell>
+              <TableCell className="w-full max-w-0 font-medium"><div className="truncate">{chat.title}</div></TableCell>
               <TableCell className="text-muted-foreground">{chat.project}</TableCell>
               <TableCell className="text-muted-foreground">{chat.updated}</TableCell>
             </TableRow>

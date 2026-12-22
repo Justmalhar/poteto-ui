@@ -42,7 +42,7 @@ export default function DrawerFeedback() {
             <DrawerTitle>What went wrong?</DrawerTitle>
             <DrawerDescription>Your feedback trains future replies.</DrawerDescription>
           </DrawerHeader>
-          <div className="flex flex-col gap-3 p-5">
+          <div className="flex flex-col gap-3 p-5 pb-0">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Reason">
               {reasons.map((item) => (
                 <Button

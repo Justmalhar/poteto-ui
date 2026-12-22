@@ -19,7 +19,7 @@ export default function PopoverDefault() {
           <PopoverTitle>Share a read-only link</PopoverTitle>
           <PopoverDescription>Anyone with the link sees the chat up to this message. Later messages stay private.</PopoverDescription>
         </PopoverHeader>
-        <div className="flex items-center gap-2 rounded-sm bg-wash py-1 pr-1 pl-3">
+        <div className="flex items-center gap-2 rounded-full bg-wash py-1 pr-1 pl-3">
           <span className="min-w-0 flex-1 truncate text-ui text-muted-foreground">poteto.chat/s/8f2k1x</span>
           <Button size="sm" onClick={() => setCopied(true)}>
             {copied ? <CheckIcon /> : <CopyIcon />}

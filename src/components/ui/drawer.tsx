@@ -170,7 +170,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex shrink-0 flex-col gap-1 px-5 pt-3 pb-0 group-data-[swipe-axis=y]/drawer-popup:text-center",
+        "flex shrink-0 flex-col gap-1 px-5 pt-5 pb-0 group-data-[swipe-axis=y]/drawer-popup:text-center group-data-[swipe-direction=down]/drawer-popup:group-has-data-[slot=drawer-swipe-handle]/drawer-popup:pt-3",
         className
       )}
       {...props}

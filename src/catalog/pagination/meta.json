@@ -30,7 +30,7 @@
     {
       "id": "pagination-3",
       "title": "First page",
-      "description": "On page 1 Previous is faded and unclickable, and Next reads Older"
+      "description": "On page 1 Newer is faded and unclickable, and Older leads to page 2"
     },
     {
       "id": "pagination-4",

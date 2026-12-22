@@ -35,11 +35,11 @@ export default function ChartContextDonut() {
       <ChartContainer config={config} className="aspect-square w-full">
         <PieChart>
           <ChartTooltip content={<ChartTooltipContent nameKey="kind" hideLabel />} />
-          <Pie data={data} dataKey="tokens" nameKey="kind" innerRadius="58%" outerRadius="80%" paddingAngle={2} cornerRadius={4} strokeWidth={0} />
+          <Pie data={data} dataKey="tokens" nameKey="kind" innerRadius="58%" outerRadius="80%" paddingAngle={2} strokeWidth={0} />
           <ChartLegend content={<ChartLegendContent nameKey="kind" />} />
         </PieChart>
       </ChartContainer>
-      <div className="pointer-events-none absolute inset-x-0 top-[42%] flex -translate-y-1/2 flex-col items-center">
+      <div className="pointer-events-none absolute inset-x-0 top-[calc(50%-14px)] flex -translate-y-1/2 flex-col items-center">
         <span className="text-heading font-medium tabular-nums">{Math.round(total / 1000)}k</span>
         <span className="text-caption text-muted-foreground">tokens in context</span>
       </div>

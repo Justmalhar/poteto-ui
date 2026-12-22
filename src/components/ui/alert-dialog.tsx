@@ -51,7 +51,7 @@ function AlertDialogContent({
   const contained = container !== undefined
   return (
     <AlertDialogPortal container={container}>
-      <AlertDialogOverlay className={cn(contained && "absolute max-h-[calc(100%-2rem)]")} />
+      <AlertDialogOverlay className={cn(contained && "absolute")} />
       <AlertDialogPrimitive.Popup
         data-slot="alert-dialog-content"
         data-size={size}

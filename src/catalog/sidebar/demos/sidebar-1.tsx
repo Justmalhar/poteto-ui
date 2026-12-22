@@ -28,7 +28,7 @@ export default function SidebarChatHistory() {
   return (
     <SidebarProvider className="h-[440px] min-h-0 w-auto overflow-hidden rounded-xl">
       <Sidebar collapsible="none" className="h-full">
-        <SidebarHeader className="flex-row items-center justify-between px-3 pt-3">
+        <SidebarHeader className="flex-row items-center justify-between ps-4 pe-3 pt-3">
           <span className="text-label font-medium">Poteto</span>
           <Button variant="ghost" size="icon-sm" aria-label="New chat" className="text-ink-3 hover:text-foreground">
             <SquarePenIcon />

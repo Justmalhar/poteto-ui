@@ -7,10 +7,10 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-card shadow-ring",
-        destructive: "bg-[color-mix(in_srgb,var(--destructive)_8%,var(--card))] *:[svg]:text-destructive",
-        warn: "bg-[color-mix(in_srgb,var(--pt-warn)_12%,var(--card))] *:[svg]:text-warn",
-        ok: "bg-[color-mix(in_srgb,var(--pt-ok)_8%,var(--card))] *:[svg]:text-ok",
+        default: "bg-card shadow-ring [--alert-slab:var(--card)]",
+        destructive: "bg-(--alert-slab) [--alert-slab:color-mix(in_srgb,var(--destructive)_8%,var(--card))] *:[svg]:text-destructive",
+        warn: "bg-(--alert-slab) [--alert-slab:color-mix(in_srgb,var(--pt-warn)_12%,var(--card))] *:[svg]:text-warn",
+        ok: "bg-(--alert-slab) [--alert-slab:color-mix(in_srgb,var(--pt-ok)_8%,var(--card))] *:[svg]:text-ok",
       },
     },
     defaultVariants: {
@@ -67,7 +67,8 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("col-start-2 row-span-2 row-start-1 ms-2 flex items-center gap-1.5 self-center justify-self-end group-has-[>svg]/alert:col-start-3", className)}
+      // Buttons in here mix their wash into the tinted alert, not into the page card.
+      className={cn("[--card:var(--alert-slab)] col-start-2 row-span-2 row-start-1 ms-2 flex items-center gap-1.5 self-center justify-self-end group-has-[>svg]/alert:col-start-3", className)}
       {...props}
     />
   )

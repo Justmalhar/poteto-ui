@@ -138,6 +138,8 @@ function SidebarProvider({
           {
             "--sidebar-width": SIDEBAR_WIDTH,
             "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+            // The rail remaps --card to its own surface; selected rows still need the slab colour.
+            "--sidebar-slab": "var(--card)",
             ...style,
           } as React.CSSProperties
         }
@@ -194,7 +196,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="gap-0 bg-sidebar p-0 text-sidebar-foreground [--card:var(--sidebar)] data-[side=left]:max-w-[calc(100%-1rem)] data-[side=left]:w-(--sidebar-width) data-[side=right]:max-w-[calc(100%-1rem)] data-[side=right]:w-(--sidebar-width)"
+          className="gap-0 bg-sidebar p-0 text-sidebar-foreground [--sidebar-slab:var(--card)] data-[side=left]:max-w-[calc(100%-1rem)] data-[side=left]:w-(--sidebar-width) data-[side=right]:max-w-[calc(100%-1rem)] data-[side=right]:w-(--sidebar-width)"
           style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE, ...props.style } as React.CSSProperties}
           side={side}
         >
@@ -202,7 +204,7 @@ function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          <div className="flex h-full w-full flex-col [--card:var(--sidebar)]">{children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -481,7 +483,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-sm p-2 text-start text-ui font-medium text-ink-64 outline-hidden transition-[width,height,padding,background-color,color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-colors group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-card data-active:text-foreground data-active:shadow-ring data-active:hover:bg-card [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-sm p-2 text-start text-ui font-medium text-ink-64 outline-hidden transition-[width,height,padding,background-color,color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-colors group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-has-data-[sidebar=menu-badge]/menu-item:pe-10 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-(--sidebar-slab,var(--card)) data-active:text-foreground data-active:shadow-ring data-active:hover:bg-(--sidebar-slab,var(--card)) [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
@@ -570,7 +572,7 @@ function SidebarMenuAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-1.5 end-1 flex aspect-square w-5 items-center justify-center rounded-full p-0 text-ink-3 outline-hidden transition-[background-color,color,opacity] duration-[160ms] group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-wash-firm hover:text-foreground focus-visible:shadow-focus md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-1.5 end-1 flex aspect-square w-5 items-center justify-center rounded-full p-0 text-ink-3 outline-hidden transition-[background-color,color,opacity] duration-[160ms] group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-wash-firm hover:text-foreground focus-visible:shadow-focus md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           showOnHover &&
             "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 pointer-fine:opacity-0",
           className
@@ -595,7 +597,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute end-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-meta font-medium text-muted-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "pointer-events-none absolute end-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-meta font-medium text-muted-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
         className
       )}
       {...props}
@@ -612,13 +614,13 @@ function SidebarMenuSkeleton({
 }) {
   // A width between 50 and 90%, derived from the id so server and client render the same value.
   const id = React.useId()
-  const width = `${50 + ([...id].reduce((hash, char) => hash * 31 + char.charCodeAt(0), 7) >>> 0) % 41}%`
+  const width = `${50 + [...id].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7) % 41}%`
 
   return (
     <div
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("flex h-8 items-center gap-2 rounded-sm px-2", className)}
+      className={cn("flex h-8 items-center gap-2 rounded-sm px-2 [--card:var(--sidebar)]", className)}
       {...props}
     >
       {showIcon && (
@@ -684,7 +686,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-sm px-2 text-ink-64 outline-hidden transition-[background-color,color,box-shadow] duration-[160ms] group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-ui data-[size=sm]:text-caption data-active:bg-card data-active:text-foreground data-active:shadow-ring [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-ink-3",
+          "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-sm px-2 text-ink-64 outline-hidden transition-[background-color,color,box-shadow] duration-[160ms] group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:shadow-focus active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-ui data-[size=sm]:text-caption data-active:bg-(--sidebar-slab,var(--card)) data-active:text-foreground data-active:shadow-ring [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-ink-3",
           className
         ),
       },

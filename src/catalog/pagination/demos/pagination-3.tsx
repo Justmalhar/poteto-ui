@@ -14,7 +14,7 @@ export default function PaginationFirstPage() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious aria-disabled="true" tabIndex={-1} />
+          <PaginationPrevious text="Newer" aria-disabled="true" tabIndex={-1} />
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#" isActive>1</PaginationLink>

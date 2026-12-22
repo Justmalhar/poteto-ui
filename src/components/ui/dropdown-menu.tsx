@@ -19,7 +19,7 @@ const menuPopupClassName = cn(
 
 // Inset leaves room for a 16px icon plus the 8px gap inside 10px padding.
 const menuItemClassName =
-  "relative flex h-9 w-full cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-[34px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-highlighted:[&_svg:not([class*='text-'])]:text-foreground [&_svg]:transition-colors [&_svg]:duration-[160ms] data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:[&_svg]:text-destructive"
+  "relative flex h-9 w-full cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-[34px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-highlighted:[&_svg:not([class*='text-'])]:text-foreground [&_svg]:transition-colors [&_svg]:duration-[160ms] data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:[&_svg]:text-destructive!"
 
 /**
  * The wash that slides between items. Mount it as the last child of a
@@ -235,7 +235,8 @@ function DropdownMenuSubContent({
   align = "start",
   alignOffset = -6,
   side = "inline-end",
-  sideOffset = 4,
+  // The trigger row sits 6px inside the parent menu, so 10 leaves a 4px gap between the two panels.
+  sideOffset = 10,
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuContent>) {

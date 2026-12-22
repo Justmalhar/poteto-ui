@@ -49,6 +49,8 @@ function PaginationLink({
   const disabled = ariaDisabled === true || ariaDisabled === "true"
   const variant = isActive ? "secondary" : "ghost"
   const linkClass = cn(
+    size === "icon" && "text-label",
+    size === "icon-sm" && "text-ui",
     isActive ? "bg-wash-on shadow-ring hover:bg-wash-on" : "text-ink-64 hover:text-foreground",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
     className
