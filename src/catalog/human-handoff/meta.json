@@ -1,0 +1,31 @@
+{
+  "name": "human-handoff",
+  "title": "Human Handoff",
+  "description": "Passes a chat from the agent to a person and back, for both sides",
+  "lead": "One state drives two cards. The customer sees their place in line and can correct the summary before anybody reads it. The team sees who waits, why, and what was already tried, then takes over and hands back with a note.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/human-handoff.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "human-handoff-1", "title": "Both sides", "description": "Correct the summary on one side and see it on the other, then take over"},
+    {"id": "human-handoff-2", "title": "The customer's way", "description": "From the offer, up the line, to a person and back to the assistant"},
+    {"id": "human-handoff-3", "title": "Nobody is here", "description": "An email address in place of a line, in a 300px panel"}
+  ],
+  "props": [
+    {"name": "state", "type": "HandoffState", "description": "Required. One of offered, waiting, closed, email, joining, active or returned, each with its own data. Give both sides the same one."},
+    {"name": "customer", "type": "HandoffPerson", "description": "Required. Name, with an optional role and avatar."},
+    {"name": "reason", "type": "string", "description": "Required. Why the agent hands over."},
+    {"name": "summary", "type": "HandoffSummary", "description": "Required. What the person reads first, and whether the customer corrected it."},
+    {"name": "side", "type": "\"customer\" | \"staff\"", "default": "\"customer\"", "description": "Which end of the chat the card is for."},
+    {"name": "onSummaryChange", "type": "(text: string) => void", "description": "Lets the customer correct the summary until somebody joins."},
+    {"name": "onRequest", "type": "() => void", "description": "Get in line for a person."},
+    {"name": "onCancel", "type": "() => void", "description": "Stay with the assistant, or leave the line."},
+    {"name": "onEmail", "type": "(address: string) => void", "description": "Offers a reply by email while waiting and when nobody is there."},
+    {"name": "email", "type": "string", "description": "Prefills the email field."},
+    {"name": "tried", "type": "string[]", "description": "What the agent already tried. Staff only."},
+    {"name": "onTake", "type": "() => void", "description": "Staff join the chat."},
+    {"name": "onReturn", "type": "(note: string) => void", "description": "Staff give the chat back to the agent, with a note."}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "memory-manager",
+  "title": "Memory Manager",
+  "description": "Read, fix and forget what the assistant believes about you",
+  "lead": "Each memory shows where it came from and which answers it changed. New ones wait for a yes, two that disagree are settled side by side, and forgetting can be undone. Try one question with and without memory to see what it does.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.2",
+  "files": ["src/components/ai/memory-manager.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "memory-manager-1", "title": "A conflict and a proposal", "description": "Settle two seats, say yes to a move, and see where an allergy was used"},
+    {"id": "memory-manager-2", "title": "A longer list", "description": "Search and filter by where a memory is used. One is paused and one has ended"},
+    {"id": "memory-manager-3", "title": "Memory off", "description": "The list stays readable and nothing is used, in a 300px panel"}
+  ],
+  "props": [
+    {"name": "memories", "type": "ManagedMemory[]", "description": "Required. Text, scope and state, with optional origin, uses, end date and the id of a memory it conflicts with."},
+    {"name": "enabled", "type": "boolean", "description": "Required. The master switch."},
+    {"name": "onEnabledChange", "type": "(enabled: boolean) => void", "description": "Required. The person turned memory on or off."},
+    {"name": "onChange", "type": "(id: string, change: Partial<ManagedMemory>) => void", "description": "Required. New text, scope or state. A forgotten memory offers Undo until you drop it from the list."},
+    {"name": "onResolve", "type": "(keep: string[], drop: string[]) => void", "description": "Shows conflicts side by side and ends them."},
+    {"name": "onCompare", "type": "() => void", "description": "Runs one question with and without memory. Put the result in comparison."},
+    {"name": "comparison", "type": "MemoryComparison", "description": "The question and both answers. Without answers it shows as loading."},
+    {"name": "onOpenUse", "type": "(memoryId: string, useId: string) => void", "description": "Makes each answer a memory was used in open."},
+    {"name": "project", "type": "string", "default": "\"This project\"", "description": "Names the project in the scope menu."},
+    {"name": "defaultOpenId", "type": "string", "description": "The memory that starts open."}
+  ]
+}

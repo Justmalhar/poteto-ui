@@ -1,0 +1,27 @@
+{
+  "name": "refusal-notice",
+  "title": "Refusal Notice",
+  "description": "Says no clearly, names who set the limit and offers what works instead",
+  "lead": "A refusal is not an error, so there is no retry. The notice says whether the assistant, the workspace or the law drew the line, quotes the rule, and offers the closest things that work. People can object, and the answer comes back to the same card.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.2",
+  "files": ["src/components/ai/refusal-notice.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "refusal-notice-1", "title": "A workspace rule", "description": "Pick something that works, or ask for access and see the answer arrive"},
+    {"id": "refusal-notice-2", "title": "Partly answered", "description": "What was answered and what was left out, with a way to report a mistake"},
+    {"id": "refusal-notice-3", "title": "Set by law", "description": "An age check that opens the way, and a plain no, in a 300px panel"}
+  ],
+  "props": [
+    {"name": "state", "type": "RefusalState", "description": "Required. One of refused, partial, verify, appealed, allowed or declined, each with its own data."},
+    {"name": "limit", "type": "RefusalLimit", "description": "Required. Who set the limit, which is assistant, workspace or law, with an optional name and rule."},
+    {"name": "reason", "type": "string", "description": "Required. Why, in one or two plain sentences."},
+    {"name": "alternatives", "type": "RefusalAlternative[]", "description": "The closest things that work, each with a label and an optional detail."},
+    {"name": "onChoose", "type": "(id: string) => void", "description": "The person picked an alternative. Needed to show them."},
+    {"name": "onAppeal", "type": "(note: string) => void", "description": "Shows a way to object, with room for a note."},
+    {"name": "onVerify", "type": "() => void", "description": "Starts the check of the verify state."},
+    {"name": "onRetry", "type": "() => void", "description": "Ask the first question again, once it is allowed."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

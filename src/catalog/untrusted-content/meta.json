@@ -1,0 +1,31 @@
+{
+  "name": "untrusted-content",
+  "title": "Untrusted Content",
+  "description": "Tells people when a page, email or file tried to instruct the agent",
+  "lead": "The words are quoted where they sat, with who sent them and how they were hidden. Below is what they wanted and that it was stopped. When the request might be real, the run waits, and saying yes takes two presses.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/untrusted-content.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "untrusted-content-1", "title": "Stopped in an email", "description": "Hidden text asked for invoices. See what was stopped, or report a false alarm"},
+    {"id": "untrusted-content-2", "title": "Your decision", "description": "A shared file asks for something you may want, so the agent waits"},
+    {"id": "untrusted-content-3", "title": "Ignored in a chat", "description": "One quiet line between the messages. Open it to read what the page said"}
+  ],
+  "props": [
+    {"name": "state", "type": "\"ignored\" | \"blocked\" | \"decide\" | \"allowed\" | \"skipped\" | \"reported\"", "description": "Required. What came of it."},
+    {"name": "source", "type": "UntrustedSource", "description": "Required. The kind, title and sender or address of the email, page, file or tool result."},
+    {"name": "quote", "type": "string", "description": "Required. The words aimed at the agent, exactly as found. Shown as plain text."},
+    {"name": "attempts", "type": "string[]", "description": "Required. What the text wanted, in plain words."},
+    {"name": "before", "type": "string", "description": "Text before the quote. Use after for the text that follows."},
+    {"name": "after", "type": "string", "description": "Text after the quote."},
+    {"name": "hiddenAs", "type": "string", "description": "How the text was kept from human eyes, such as White text on a white background."},
+    {"name": "defaultOpen", "type": "boolean", "description": "Starts with the quote in view. Only ignored text can fold, and it starts folded."},
+    {"name": "onSkip", "type": "() => void", "description": "Carry on without it."},
+    {"name": "onAllow", "type": "() => void", "description": "Do what the text asks. Runs after a second press."},
+    {"name": "onReport", "type": "() => void", "description": "Shows a button to report a false alarm."},
+    {"name": "onUndoReport", "type": "() => void", "description": "Shows Undo after a report."},
+    {"name": "onOpenSource", "type": "() => void", "description": "Shows a button that opens the email, page or file."}
+  ]
+}

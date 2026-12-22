@@ -1,0 +1,28 @@
+{
+  "name": "action-preview",
+  "title": "Action Preview",
+  "description": "See what an approval will really do before you give it",
+  "lead": "The records, people and money an action would touch, with a sample before and after. Edit the details and the old preview stops counting until you make a new one. The same happens when the target changes, so an approval is always for what is on screen.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/action-preview.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "action-preview-1", "title": "A refund that cannot be undone", "description": "Change the largest refund to see the numbers follow, then approve in two presses"},
+    {"id": "action-preview-2", "title": "The target changed", "description": "Two guests joined after the preview, so it has to be made again"},
+    {"id": "action-preview-3", "title": "No preview possible", "description": "The tool has no test mode. The first try fails and says what was changed"},
+    {"id": "action-preview-4", "title": "From loading to done", "description": "A sample of 1,284 records in a 300px panel"}
+  ],
+  "props": [
+    {"name": "state", "type": "ActionPreviewState", "description": "Required. One of loading, ready, stale, unavailable, running, done, failed or denied, each with its own data."},
+    {"name": "title", "type": "string", "description": "Required. What the agent wants to do."},
+    {"name": "onPreview", "type": "(values: ActionValues) => void", "description": "Required. Make a preview with these values. Set them on arguments and set the state to loading."},
+    {"name": "onApprove", "type": "(values: ActionValues, previewId?: string) => void", "description": "Required. Gets the id of the preview on screen, so your server can refuse an older one."},
+    {"name": "onDeny", "type": "() => void", "description": "Required. The person said no."},
+    {"name": "arguments", "type": "ActionArgument[]", "description": "The values the action runs with, as text, a fixed set of options, or read only."},
+    {"name": "target", "type": "string", "description": "Where it would happen, such as Stripe, live account."},
+    {"name": "approveLabel", "type": "string", "default": "\"Approve\"", "description": "Names the outcome, such as Refund 12 orders."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

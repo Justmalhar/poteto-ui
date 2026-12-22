@@ -1,0 +1,24 @@
+{
+  "name": "claim-check",
+  "title": "Claim Check",
+  "description": "Shows which sentences of an answer have a source, and which do not",
+  "lead": "Every claim carries its own icon and line, so nothing depends on color. Open one to read the answer beside the passage it came from, step through the doubtful ones, and put the corrected sentence in place.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.2",
+  "files": ["src/components/ai/claim-check.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "claim-check-1", "title": "Three claims to look at", "description": "A date the source contradicts, a half truth and a claim nobody made"},
+    {"id": "claim-check-2", "title": "Checking live", "description": "Claims settle one by one until each has a source"},
+    {"id": "claim-check-3", "title": "Doubtful only", "description": "Supported text steps back in a 300px panel"}
+  ],
+  "props": [
+    {"name": "answer", "type": "(string | Claim)[]", "description": "Required. The answer in order: plain strings, and claims with a verdict of checking, supported, partly, contradicted or unsupported. A \"\\n\\n\" string starts a paragraph."},
+    {"name": "defaultClaimId", "type": "string", "description": "The claim whose evidence starts open."},
+    {"name": "defaultDoubtful", "type": "boolean", "default": "false", "description": "Starts with supported text stepped back."},
+    {"name": "onCorrect", "type": "(claim: Claim) => void", "description": "Put the correction in place of the claim. Shows the button on claims that have one."},
+    {"name": "onRemove", "type": "(claim: Claim) => void", "description": "Take the sentence out of the answer."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}
