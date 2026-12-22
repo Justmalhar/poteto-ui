@@ -40,6 +40,8 @@ type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children">
   status?: ComposerStatus
   /** Lets people send while a reply streams, for a message queue. The circle then stops only when the field is empty. */
   queueing?: boolean
+  /** Whether there is something to send. By default the text decides. Pass true while attachments or quotes can go alone. */
+  canSubmit?: boolean
   placeholder?: string
   disabled?: boolean
   stacked?: boolean
@@ -63,6 +65,7 @@ function Composer({
   onMic,
   status = "idle",
   queueing = false,
+  canSubmit,
   placeholder = "Ask anything",
   disabled = false,
   stacked: stackedProp,
@@ -90,7 +93,7 @@ function Composer({
   const probeRef = React.useRef<HTMLSpanElement>(null)
   const fileRef = React.useRef<HTMLInputElement>(null)
   const streaming = status === "streaming"
-  const canSend = value.trim().length > 0 && !disabled && (!streaming || queueing)
+  const canSend = (canSubmit ?? value.trim().length > 0) && !disabled && (!streaming || queueing)
 
   const setValue = (next: string) => {
     if (valueProp === undefined) setInner(next)

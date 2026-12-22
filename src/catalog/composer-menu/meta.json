@@ -1,0 +1,26 @@
+{
+  "name": "composer-menu",
+  "title": "Composer Menu",
+  "description": "Reach commands, files, people and agents by typing / or @ in the composer",
+  "lead": "One menu serves both keys and opens where you type. The draft stays a real text field, so undo, spelling and input methods keep working, while each reference behaves as one unit that the caret steps over and one press deletes. A reference whose file is gone is flagged before you send.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/composer-menu.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["assistant-ui (concept): Composer mentions and slash commands"],
+  "demos": [
+    {"id": "composer-menu-1", "title": "Commands and mentions in a chat", "description": "Three references in one draft. Type @ or clear the field and type / to open the menu"},
+    {"id": "composer-menu-2", "title": "A reference that is gone", "description": "A restored draft names a deleted file. Remove it or pick another in its place"},
+    {"id": "composer-menu-3", "title": "Remote search in two levels", "description": "Pick a source, then search inside it. Slack fails the first time and offers a retry"},
+    {"id": "composer-menu-4", "title": "Side panel", "description": "The same menu at 300px, with long references that wrap"}
+  ],
+  "props": [
+    {"name": "value", "type": "string", "description": "Required. The draft. Pass the same value to the Composer inside."},
+    {"name": "triggers", "type": "ComposerMenuTrigger[]", "description": "Required. Each has a char, a label and items. start limits it to the start of the draft. onSearch, loading and error drive remote results, which you filter."},
+    {"name": "references", "type": "Record<string, ComposerMenuItem[]>", "description": "Items a restored draft may hold that the menu does not list, by trigger. Set missing on an item to flag it."},
+    {"name": "onSelect", "type": "(item: ComposerMenuItem, trigger: string) => void", "description": "Called when an item is picked. An item with run leaves no text, so act on it here."},
+    {"name": "findTokens", "type": "(text: string, known: Record<string, ComposerMenuItem[]>) => ComposerToken[]", "description": "Finds the references in a draft. Call it on submit to turn text into ids."},
+    {"name": "ComposerMenuButton", "type": "{ trigger: \"/\" | \"@\"; \"aria-label\": string }", "description": "A toolbar button for the Composer tools slot that opens the menu, for touch."}
+  ]
+}

@@ -558,6 +558,17 @@ Computer Use, MCP Servers, Elicitation Form, Web Preview and Code Runner, with A
 - **Old output says so.** When the code or the build has changed since, the last result stays, dimmed and labelled.
 - **A tool that changed after it was approved is paused** until someone looks at it again. The interface shows the rule; the server has to enforce it.
 
+#### 10.3.30 Around the composer (v0.2)
+
+Composer Menu, Paste Chip, Selection Toolbar, Ghost Text, Parameter Panel and Redaction Review. Each wraps the Composer or sits in one of its slots.
+
+- **The field stays a real textarea.** Marks and ghost text are drawn on a hidden copy laid exactly over it, so spelling, undo and input methods keep working. Every change goes through the browser's own undo history.
+- **A reference acts as one character:** the caret steps over it and one Backspace removes it.
+- **A menu never covers the draft.** It lines up with the trigger and sits above the whole field.
+- **Nothing is taken away in silence.** A long paste becomes a chip and undo puts the text back. A paste over the limit holds the send and says by how much.
+- **Private details are checked in the browser before sending.** The list shows enough to recognize each one and never enough to use it. A policy block can only be replaced.
+- **A control that is off says why,** in its own row.
+
 ### 10.4 Generative UI
 
 Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.

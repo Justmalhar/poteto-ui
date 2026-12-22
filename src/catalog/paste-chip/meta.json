@@ -1,0 +1,28 @@
+{
+  "name": "paste-chip",
+  "title": "Paste Chip",
+  "description": "Turn a long paste, a link or a screenshot into a tidy chip above the draft",
+  "lead": "A long paste folds into a chip that says what it is and how many lines it has. Open it to read, edit or move it into the draft. Links fetch their title, images go to your attachments, and undo right after a paste brings the raw text back.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/paste-chip.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "inspiration": ["uiarc (concept): Link unfurl"],
+  "demos": [
+    {"id": "paste-chip-1", "title": "A log and a link", "description": "148 lines and a page above one short question. Open the log to edit it"},
+    {"id": "paste-chip-2", "title": "Too long, loading and failed", "description": "Sending waits until the long paste is cut. The link without a preview still goes along"},
+    {"id": "paste-chip-3", "title": "Try your own paste", "description": "Copy a sample or a screenshot and paste it. Short text stays in the draft"},
+    {"id": "paste-chip-4", "title": "Side panel", "description": "Full width chips in a 300px composer"}
+  ],
+  "props": [
+    {"name": "usePasteChips", "type": "(options: PasteOptions) => handlers", "description": "Returns the handlers to spread on the Composer. Takes the options below."},
+    {"name": "items", "type": "PastedItem[]", "description": "Required. Pasted text and links. A link has a status: loading, ready or failed."},
+    {"name": "onItemsChange", "type": "(items: PastedItem[]) => void", "description": "Required. Paste, edit, move and remove all arrive here as the next list."},
+    {"name": "onLink", "type": "(link: PastedLink) => void", "description": "Fetch the title and update the item. Also called by Try again. Without it links stay text."},
+    {"name": "onFiles", "type": "(files: File[]) => void", "description": "Pasted images and files, for Attachments."},
+    {"name": "minLength", "type": "number", "default": "800", "description": "Characters from which a paste becomes a chip."},
+    {"name": "minLines", "type": "number", "default": "12", "description": "Lines from which a paste becomes a chip."},
+    {"name": "maxLength", "type": "number", "default": "Infinity", "description": "Characters allowed in one paste. A longer one is flagged and holds back sending."}
+  ]
+}

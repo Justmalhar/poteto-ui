@@ -1,0 +1,29 @@
+{
+  "name": "redaction-review",
+  "title": "Redaction Review",
+  "description": "Catch keys and personal details in a prompt before it leaves the browser",
+  "lead": "Private details are marked in the draft as people type. Each can be replaced with a label, marked as not sensitive, or sent with a reason, unless a workspace policy blocks it. Enter waits until every one is settled, and the originals stay in the browser so you can put them back into the reply.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/redaction-review.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc (concept): PII redaction"],
+  "demos": [
+    {"id": "redaction-review-1", "title": "Three details in one draft", "description": "An email, a key and a card. Replace them all, or press Enter to see the send held back"},
+    {"id": "redaction-review-2", "title": "Blocked by a policy", "description": "The card can only be replaced. The email can still be marked as not sensitive"},
+    {"id": "redaction-review-3", "title": "Checked on a server", "description": "The check failed and can run again. Press Enter while it runs and the message waits for it"},
+    {"id": "redaction-review-4", "title": "Side panel", "description": "One phone number in a 300px panel"}
+  ],
+  "props": [
+    {"name": "value", "type": "string", "description": "Required. The draft. Pass the same value to the Composer inside."},
+    {"name": "findings", "type": "RedactionFinding[]", "description": "Required. Each has a kind and the exact text. blockedBy names the policy that forbids it."},
+    {"name": "status", "type": "\"idle\" | \"scanning\" | \"failed\"", "default": "\"idle\"", "description": "Sending waits while it is scanning and stops when it failed."},
+    {"name": "onRetry", "type": "() => void", "description": "Adds Check again after a failure."},
+    {"name": "onReplace", "type": "(replacements: RedactionReplacement[]) => void", "description": "Every label given so far and what it stands for. Keep them in the browser."},
+    {"name": "onDismiss", "type": "(finding: RedactionFinding) => void", "description": "Called when a finding is marked as not sensitive."},
+    {"name": "onOverride", "type": "(reason: string, findings: RedactionFinding[]) => void", "description": "Adds Send anyway, which asks for a reason. Never offered while a policy blocks something."},
+    {"name": "overrideNote", "type": "string", "description": "Says who reads the reason."},
+    {"name": "findSensitive", "type": "(text: string) => RedactionFinding[]", "description": "Finds keys, card numbers, emails and phone numbers in the browser. Card numbers have to pass their check digit."}
+  ]
+}

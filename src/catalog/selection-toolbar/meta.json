@@ -1,0 +1,27 @@
+{
+  "name": "selection-toolbar",
+  "title": "Selection Toolbar",
+  "description": "Select part of an answer, then ask about it, quote it or have it explained",
+  "lead": "Select words in any message and a small bar offers Ask, Explain, Quote and Copy. Questions are answered next to the words, without adding a turn to the chat. A quote carries a link back to the exact words, and works from the keyboard and while a reply is still arriving.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.2",
+  "files": ["src/components/ai/selection-toolbar.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["bencho (concept): Selection actions", "assistant-ui (concept): Quote"],
+  "demos": [
+    {"id": "selection-toolbar-1", "title": "Ask, explain and quote", "description": "Select any words in the reply. Press the quote in the composer to go back to them"},
+    {"id": "selection-toolbar-2", "title": "Two messages and a failed answer", "description": "One selection across two replies. The first question fails and can be tried again"},
+    {"id": "selection-toolbar-3", "title": "Quotes in sent messages", "description": "One links back to a list item. The other outlived its source and says so"},
+    {"id": "selection-toolbar-4", "title": "Quote a reply that is still arriving", "description": "The selection holds while more text streams in, at 300px"}
+  ],
+  "props": [
+    {"name": "onQuote", "type": "(quotes: Quote[]) => void", "description": "Adds Quote. Receives one quote per message the selection touches."},
+    {"name": "onAsk", "type": "(quotes: Quote[], question: string) => void", "description": "Adds Ask and Explain. Reply through answer."},
+    {"name": "answer", "type": "SelectionAnswer", "description": "A status of thinking, done or failed, with text. Text that streams in shows as it arrives."},
+    {"name": "onClose", "type": "() => void", "description": "The answer closed. Stop a question that is still running."},
+    {"name": "explainPrompt", "type": "string", "default": "\"Explain this\"", "description": "The question Explain sends."},
+    {"name": "SelectionSource", "type": "{ source: string }", "description": "Wrap each message in one. source is the message id, unique on the page."},
+    {"name": "QuoteChip", "type": "{ quote: Quote; onRemove?: () => void; onReveal?: (quote: Quote) => boolean }", "description": "A quote for the composer or a sent message. A press scrolls to the words. Set missing on the quote when its message was deleted."}
+  ]
+}

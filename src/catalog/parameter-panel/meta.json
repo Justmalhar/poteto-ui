@@ -1,0 +1,29 @@
+{
+  "name": "parameter-panel",
+  "title": "Parameter Panel",
+  "description": "Tune temperature, effort and limits in dense rows that are their own sliders",
+  "lead": "Drag anywhere on a row, use the arrow keys or type the exact number. A tick marks the default and one press goes back to it. When a model does not support a setting, or an admin fixed it, the row stays and says why. Two sets can be held against each other row by row.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/parameter-panel.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["bencho (concept): Path panel", "DialKit (concept)"],
+  "demos": [
+    {"id": "parameter-panel-1", "title": "Presets and resets", "description": "Three settings differ from the default. Drag a row, type a number or pick a preset"},
+    {"id": "parameter-panel-2", "title": "What the model allows", "description": "One setting is not supported, one is locked, and two conflict with a fix ready. Switch the model to see them change"},
+    {"id": "parameter-panel-3", "title": "Two versions side by side", "description": "A small arrow and a second number show where the other version stands"},
+    {"id": "parameter-panel-4", "title": "Side panel", "description": "The same rows at 300px"}
+  ],
+  "props": [
+    {"name": "parameters", "type": "Parameter[]", "description": "Required. A range, a choice or a switch, each with a label and a default. unavailable and locked take the reason in words."},
+    {"name": "values", "type": "Record<string, number | string | boolean>", "description": "Required. The current values by id. Leave out what is at its default."},
+    {"name": "onValuesChange", "type": "(values: ParameterValues) => void", "description": "Required. Called with the full next set on every change."},
+    {"name": "presets", "type": "ParameterPreset[]", "description": "Named sets. Each lists only what it changes. Default is always the first."},
+    {"name": "conflicts", "type": "ParameterConflict[]", "description": "Settings that do not work together, with a message and a fix that changes them."},
+    {"name": "compare", "type": "{ label: string; values: ParameterValues }", "description": "A second set to show on every row that differs."},
+    {"name": "action", "type": "ReactNode", "description": "Replaces the presets beside the title, for example with a ModelPicker."},
+    {"name": "title", "type": "ReactNode", "default": "\"Parameters\"", "description": "The heading."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring."}
+  ]
+}

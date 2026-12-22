@@ -1,0 +1,25 @@
+{
+  "name": "ghost-text",
+  "title": "Ghost Text",
+  "description": "Suggest the rest of a prompt in grey, and take it with one press of Tab",
+  "lead": "The suggestion sits in the draft, right after the caret, and the composer makes room when it wraps. Tab takes all of it, Option or Control with the right arrow takes one word, and Escape sends it away. Tab only does this while a suggestion shows, so nobody gets stuck in the field.",
+  "tier": "ai",
+  "category": "Composer",
+  "release": "v0.2",
+  "files": ["src/components/ai/ghost-text.tsx"],
+  "dependencies": [],
+  "inspiration": ["bencho (concept): AI autocomplete", "React Bits (concept): Ghost complete"],
+  "demos": [
+    {"id": "ghost-text-1", "title": "Finish the sentence", "description": "Click into the draft and press Tab. Undo takes it back"},
+    {"id": "ghost-text-2", "title": "Suggestions as you type", "description": "A reply that arrives after more typing is kept if it still fits, and dropped if not"},
+    {"id": "ghost-text-3", "title": "The next prompt", "description": "An empty composer offers a follow-up to the last answer"},
+    {"id": "ghost-text-4", "title": "Side panel", "description": "A long suggestion wraps and the field grows to fit it"}
+  ],
+  "props": [
+    {"name": "value", "type": "string", "description": "Required. The draft. Pass the same value to the Composer inside."},
+    {"name": "suggestion", "type": "GhostSuggestion | null", "description": "text is what follows the draft, for is the draft you asked about. Typing the same words shortens it, anything else drops it."},
+    {"name": "loading", "type": "boolean", "default": "false", "description": "Shows a small placeholder after the draft."},
+    {"name": "onAccept", "type": "(text: string, part: \"all\" | \"word\") => void", "description": "Called with the words that were taken. They are already in the draft."},
+    {"name": "onDismiss", "type": "() => void", "description": "Called on Escape. The same suggestion will not show again."}
+  ]
+}

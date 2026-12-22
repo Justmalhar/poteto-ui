@@ -64,6 +64,11 @@
       "description": "Lets people send while a reply streams, for MessageQueue. The circle then stops only when the field is empty."
     },
     {
+      "name": "canSubmit",
+      "type": "boolean",
+      "description": "Whether there is something to send. By default the text decides. Pass true while attachments or quotes can go alone."
+    },
+    {
       "name": "onSubmit",
       "type": "(value: string) => void",
       "description": "Called on Enter or the send circle with the current text. The composer clears itself afterwards."
