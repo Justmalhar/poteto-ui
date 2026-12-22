@@ -56,7 +56,7 @@ function RetrievalTestPanel({ defaultQuery = EXAMPLES[0] }: { defaultQuery?: str
             key={q}
             type="button"
             onClick={() => ask(q)}
-            className="press h-7 rounded-full bg-wash px-3 text-caption font-medium text-muted-foreground outline-none transition-colors duration-[160ms] hover:bg-wash-firm hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none"
+            className="press h-7 rounded-full bg-wash px-3 text-caption font-medium text-ink-3 outline-none transition-colors duration-[160ms] hover:bg-wash-firm hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none"
           >
             {q}
           </button>

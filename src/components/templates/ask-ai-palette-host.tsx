@@ -29,7 +29,7 @@ function AskAiPaletteHost({ current, onNavigate, onSearch, searchRef, shortcut, 
           type="button"
           onClick={onSearch}
           aria-keyshortcuts="Meta+K Control+K"
-          className="focus-ring press ml-auto flex h-9 w-full max-w-[320px] min-w-0 items-center gap-2 rounded-full bg-wash pr-1.5 pl-3 text-ui font-medium text-muted-foreground transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash-firm @2xl:mx-auto"
+          className="focus-ring press ml-auto flex h-9 w-full max-w-[320px] min-w-0 items-center gap-2 rounded-full bg-wash pr-1.5 pl-3 text-ui font-medium text-ink-3 transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash-firm @2xl:mx-auto"
         >
           <SearchIcon aria-hidden className="size-4 shrink-0 text-ink-3" />
           <span className="min-w-0 flex-1 truncate text-left">Search or ask AI</span>
