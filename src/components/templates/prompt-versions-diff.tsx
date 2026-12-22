@@ -51,9 +51,11 @@ function PromptVersionsDiff({ prompt, fromId, toId, onFromChange, onToChange }: 
           <ToggleGroupItem value="split">Split</ToggleGroupItem>
         </ToggleGroup>
       </div>
-      <p className="text-caption text-muted-foreground">
-        {same ? `v${from.n} and v${to.n} are the same.` : `v${to.n}: ${to.message}. ${to.author.name}, ${to.date}.`}
-      </p>
+      {same && (
+        <p className="text-caption text-muted-foreground">
+          v{from.n} and v{to.n} are the same.
+        </p>
+      )}
       <FileDiffView key={`${from.id}-${to.id}`} diff={{ path: prompt.file, lines }} split={view === "split"}
         collapsible={false}
         // Prompts are prose, so long lines wrap instead of scrolling sideways.

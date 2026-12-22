@@ -62,15 +62,15 @@ function PasswordStrength({ value }: { value: string }) {
   const level = value.length < MIN_PASSWORD ? 0 : score
   return (
     <div className="flex items-center gap-2" aria-live="polite">
-      <div aria-hidden className="flex flex-1 gap-1">
+      <div aria-hidden className="flex flex-1 gap-0.5 overflow-hidden rounded-full">
         {[1, 2, 3].map((n) => (
           <span
             key={n}
-            className={cn("h-1 flex-1 rounded-full bg-track transition-colors duration-[260ms] motion-reduce:transition-none", level >= n && STRENGTH[level].tone)}
+            className={cn("h-1 flex-1 bg-track transition-colors duration-[260ms] motion-reduce:transition-none", level >= n && STRENGTH[level].tone)}
           />
         ))}
       </div>
-      <span className="w-16 text-right text-caption text-muted-foreground">{value ? STRENGTH[level].label : ""}</span>
+      <span className="w-16 text-right text-caption text-muted-foreground">{value ? STRENGTH[level].label : "Strength"}</span>
     </div>
   )
 }

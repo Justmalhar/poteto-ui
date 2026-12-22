@@ -30,8 +30,9 @@ function useResend() {
 function ResendRow({ label, noun }: { label: string; noun: string }) {
   const { left, sent, resend } = useResend()
   return (
-    <p className="text-ui text-muted-foreground" aria-live="polite">
-      {sent > 0 && left > 0 ? `A new ${noun} is on its way. ` : `${label} `}
+    <p className="text-ui text-muted-foreground">
+      {/* Only the message is live, or the countdown would be read out every second. */}
+      <span aria-live="polite">{sent > 0 && left > 0 ? `A new ${noun} is on its way.` : label}</span>{" "}
       {left > 0 ? (
         <span className="tabular-nums">Resend in 0:{String(left).padStart(2, "0")}</span>
       ) : (
@@ -159,7 +160,7 @@ function DoneStep({ title, detail, productName, onRestart }: { title: string; de
       </span>
       <div className="flex flex-col gap-1.5">
         <h1 className="text-heading font-medium text-foreground">{title}</h1>
-        <p className="text-label font-normal text-muted-foreground">{detail}</p>
+        <p className="text-label font-normal text-pretty text-muted-foreground">{detail}</p>
       </div>
       <div className="flex flex-col gap-2">
         <Button size="lg" className="w-full">

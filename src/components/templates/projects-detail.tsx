@@ -191,15 +191,15 @@ function ProjectDetail({ project, freshChat, onBack, onStar, onSaveInstructions,
   return (
     <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-5 px-3 pt-3 pb-10 @md:px-6 @md:pt-5">
       <div className="flex items-center justify-between gap-2">
-        <Button variant="ghost" size="sm" onClick={onBack} className="-ml-1 text-ink-64 hover:text-foreground">
+        <Button variant="ghost" size="sm" onClick={onBack} className="-ml-2 text-ink-64 hover:text-foreground">
           <ArrowLeftIcon aria-hidden data-icon="inline-start" />
           All projects
         </Button>
-        <StarButton project={project} onToggle={onStar} />
+        <StarButton project={project} onToggle={onStar} className="-mr-1" />
       </div>
       <header className="flex flex-col gap-1 px-1">
         <h1 className="text-heading font-medium text-foreground">{project.name}</h1>
-        <p className="max-w-[60ch] text-ui text-muted-foreground">{project.description}</p>
+        <p className="max-w-[60ch] text-ui text-pretty text-muted-foreground">{project.description}</p>
       </header>
 
       <div className="grid grid-cols-1 items-start gap-3 @3xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -217,7 +217,7 @@ function ProjectDetail({ project, freshChat, onBack, onStar, onSaveInstructions,
               <span className="text-caption text-muted-foreground">{project.chats.length}</span>
             </div>
             {project.chats.length ? (
-              <ul aria-live="polite" className="flex flex-col divide-y divide-border pb-1">
+              <ul aria-live="polite" className="flex flex-col divide-y divide-border">
                 {project.chats.map((chat) => (
                   <ChatRow key={chat.id} chat={chat} fresh={chat.id === freshChat} onOpen={() => onOpenChat(chat)} />
                 ))}

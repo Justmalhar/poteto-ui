@@ -192,7 +192,7 @@ function BillingEmailPanel({ email, onChange }: { email: string; onChange: (next
           </Button>
         </div>
         <FieldError id="billing-email-error">{error}</FieldError>
-        <p aria-live="polite" className="flex min-h-4 items-center gap-1.5 text-caption text-muted-foreground">
+        <p aria-live="polite" className="flex items-center empty:sr-only gap-1.5 text-caption text-muted-foreground">
           {state === "saved" && !dirty && (
             <>
               <CheckIcon aria-hidden className="size-3.5 text-ok" />

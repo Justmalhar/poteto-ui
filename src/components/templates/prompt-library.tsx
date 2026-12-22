@@ -128,7 +128,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
                 type="button"
                 aria-pressed={category === c}
                 onClick={() => setCategory(c)}
-                className="press focus-ring h-7 shrink-0 rounded-full px-3 text-ui font-medium text-ink-64 transition-colors duration-[160ms] hover:bg-wash-firm hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring"
+                className="press focus-ring h-7 shrink-0 rounded-full px-3 text-ui font-medium text-ink-64 transition-colors duration-[160ms] hover:bg-wash-firm hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring dark:aria-pressed:bg-rule"
               >
                 {c ?? "All"}
               </button>
@@ -193,7 +193,7 @@ function PromptLibrary({ prompts: initial = PROMPTS, categories = CATEGORIES, de
               Prompts
             </Button>
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 @3xl/library:px-8 @3xl/library:pt-8">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 @3xl/library:px-8 @3xl/library:pt-4">
             {selected ? (
               <div key={selected.id} className="animate-in fade-in-0 duration-[220ms] motion-reduce:animate-none">
                 <PromptDetail

@@ -29,7 +29,7 @@ function FieldLegend({
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
-        "mb-1.5 font-medium text-foreground data-[variant=label]:text-ui data-[variant=legend]:text-title",
+        "mb-1.5 font-medium text-foreground data-[variant=label]:text-ui data-[variant=legend]:text-title data-[variant=legend]:not-has-[+[data-slot=field-description]]:mb-3",
         className
       )}
       {...props}

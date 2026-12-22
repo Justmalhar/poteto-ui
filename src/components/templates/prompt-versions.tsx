@@ -80,7 +80,7 @@ function PromptVersions({ prompts = PROMPTS, defaultPromptId, defaultVersionId, 
     <div ref={rootRef} data-slot="prompt-versions" className={cn("@container/pv relative flex h-full min-h-0 w-full bg-background", className)} {...props}>
       <Toaster toastManager={toasts} contained>
         <aside aria-label="Prompts" className="hidden min-h-0 w-60 shrink-0 flex-col gap-3 bg-stage p-3 @4xl/pv:flex">
-          <h2 className="px-2 pt-1.5 font-display text-heading font-semibold tracking-tight text-foreground">Prompts</h2>
+          <h2 className="flex h-8 items-center px-2 font-display text-heading font-semibold tracking-tight text-foreground">Prompts</h2>
           <ul className="flex flex-col gap-0.5">
             {prompts.map((p) => {
               const prod = p.versions.find((v) => v.id === production[p.id])

@@ -28,7 +28,7 @@ function PromptPreview({ body, values }: { body: string; values: Record<string, 
             {value}
           </mark>
         ) : (
-          <span key={i} className="rounded-xs bg-track px-1 font-mono text-caption text-muted-foreground">
+          <span key={i} className="rounded-xs bg-track px-1 font-mono text-caption text-ink-3">
             {fieldLabel(part.name).toLowerCase()}
           </span>
         )
@@ -137,7 +137,7 @@ function PromptDetail({ prompt, values, onValuesChange, onEdit, onUse }: PromptD
 
       <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center justify-end gap-2 bg-background px-1 pt-2 pb-4">
         {missing && empty.length > 0 && (
-          <p role="alert" className="mr-auto text-ui text-destructive">
+          <p role="alert" className="w-full text-ui text-destructive-ink @xl/detail:mr-auto @xl/detail:w-auto">
             Fill in {empty.length === 1 ? "1 more field" : `${empty.length} more fields`} first.
           </p>
         )}

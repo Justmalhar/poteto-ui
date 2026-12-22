@@ -19,17 +19,19 @@ function RoleSelect({
   onChange,
   label,
   exclude = [],
+  size = "sm",
   className,
 }: {
   value: Role
   onChange: (role: Role) => void
   label: string
   exclude?: Role[]
+  size?: "sm" | "default"
   className?: string
 }) {
   return (
     <Select items={ROLE_ITEMS} value={value} onValueChange={(v) => v && onChange(v as Role)}>
-      <SelectTrigger size="sm" aria-label={label} className={cn("w-28", className)}>
+      <SelectTrigger size={size} aria-label={label} className={cn("w-28", className)}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="min-w-72" alignItemWithTrigger={false} align="start">
@@ -100,10 +102,10 @@ function InvitePanel({
             }}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "invite-error" : undefined}
-            className="min-w-0 flex-1"
+            className="min-w-0 @md/panel:flex-1"
           />
           <div className="flex gap-2">
-            <RoleSelect value={role} onChange={setRole} label="Role for new members" exclude={["owner"]} className="h-9 flex-1 @md/panel:flex-none" />
+            <RoleSelect value={role} onChange={setRole} label="Role for new members" exclude={["owner"]} size="default" className="flex-1 @md/panel:flex-none" />
             <Button type="submit" loading={sending !== null} className="min-w-24">
               <SendIcon aria-hidden data-icon="inline-start" />
               Invite
@@ -186,7 +188,7 @@ function InviteRow({ invite, onRevoke }: { invite: PendingInvite; onRevoke: () =
           {roleLabel(invite.role)}, {state === "sent" ? "sent again just now" : invite.sent.toLowerCase()}
         </span>
       </div>
-      <div className="ml-auto flex items-center gap-1">
+      <div className="-mr-3 ml-auto flex items-center gap-1">
         <Button variant="ghost" size="sm" loading={state === "sending"} disabled={state === "sent"} onClick={() => setState("sending")} className="min-w-20">
           {state === "sent" ? (
             <>
@@ -197,7 +199,7 @@ function InviteRow({ invite, onRevoke }: { invite: PendingInvite; onRevoke: () =
             "Resend"
           )}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onRevoke} className="text-destructive hover:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))]">
+        <Button variant="ghost" size="sm" onClick={onRevoke} className="text-destructive-ink hover:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))]">
           Revoke
         </Button>
       </div>

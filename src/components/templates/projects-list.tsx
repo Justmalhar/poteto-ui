@@ -107,8 +107,8 @@ function ProjectsList({ projects, view, onViewChange, onOpen, onStar, onCreate }
 
   return (
     <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-5 px-3 pt-5 pb-10 @md:px-6 @md:pt-8">
-      <header className="flex flex-wrap items-end justify-between gap-3 px-1">
-        <div className="flex min-w-0 flex-col gap-1">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-col gap-1 px-1">
           <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Projects</h1>
           <p className="text-ui text-muted-foreground">Chats, files and instructions that belong together.</p>
         </div>
@@ -128,7 +128,7 @@ function ProjectsList({ projects, view, onViewChange, onOpen, onStar, onCreate }
         <span className="ml-auto hidden text-caption text-muted-foreground @md:block" aria-live="polite">
           {shown.length} {shown.length === 1 ? "project" : "projects"}
         </span>
-        <ToggleGroup value={[view]} onValueChange={(v: string[]) => v[0] && onViewChange(v[0] as ProjectsView)} aria-label="Layout" className="bg-card">
+        <ToggleGroup value={[view]} onValueChange={(v: string[]) => v[0] && onViewChange(v[0] as ProjectsView)} aria-label="Layout" className="data-[variant=default]:bg-wash-on">
           <ToggleGroupItem value="grid" aria-label="Grid">
             <LayoutGridIcon aria-hidden />
           </ToggleGroupItem>

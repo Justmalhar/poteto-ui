@@ -39,7 +39,7 @@ function WelcomeStep() {
             </span>
             <span className="flex flex-col gap-1">
               <span className="text-title font-medium text-foreground">{move.title}</span>
-              <span className="text-ui text-muted-foreground">{move.description}</span>
+              <span className="text-ui text-pretty text-muted-foreground">{move.description}</span>
             </span>
           </motion.li>
         ))}
@@ -84,7 +84,7 @@ function ConnectStep({ connected, onConnect }: { connected: Record<string, "busy
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-label font-medium text-foreground">{tool.label}</span>
-                <span className="truncate text-ui text-muted-foreground">{state === "on" ? "Connected" : tool.description}</span>
+                <span className="truncate text-ui text-muted-foreground">{tool.description}</span>
               </span>
               {state === "on" ? (
                 <span className="flex h-7 items-center gap-1 px-2 text-ui text-foreground">

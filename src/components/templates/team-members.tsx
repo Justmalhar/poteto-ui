@@ -160,7 +160,7 @@ function TeamMembers({ members: initialMembers = MEMBERS, invites: initialInvite
           <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3 px-3 pt-5 pb-10 @md:px-6 @md:pt-8">
             <header className="flex flex-col gap-1 px-1 pb-2">
               <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Members</h1>
-              <p className="text-ui text-muted-foreground">Invite people to {workspace} and choose what each of them can do.</p>
+              <p className="text-ui text-pretty text-muted-foreground">Invite people to {workspace} and choose what each of them can do.</p>
             </header>
 
             <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-[1.6fr_1fr]">

@@ -43,7 +43,7 @@ function SignIn({
 
   const done =
     mode === "sign-up"
-      ? { title: "Your account is ready", detail: `${email} is verified. Your first chat is one click away.` }
+      ? { title: "Your account is ready", detail: `${via ? `Signed up with ${via}` : `${email} is verified`}. Your first chat is one click away.` }
       : { title: "You are signed in", detail: via ? `Signed in with ${via}.` : `Signed in as ${email}.` }
 
   const body = {

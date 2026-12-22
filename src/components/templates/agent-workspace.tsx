@@ -125,7 +125,7 @@ function AgentWorkspace({ defaultModel = MODELS[0].id, className, ...props }: Ag
 
   const main = (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col bg-background">
-      <header className="flex h-12 shrink-0 items-center gap-1 px-2">
+      <header className={cn("flex shrink-0 items-center gap-1 px-2", compact ? "h-12" : "h-15")}>
         {layout !== "full" && (
           <Button variant="ghost" size="icon" aria-label="Chat history" onClick={() => setHistoryOpen(true)} className="text-ink-3 hover:text-foreground">
             <PanelLeftIcon aria-hidden />

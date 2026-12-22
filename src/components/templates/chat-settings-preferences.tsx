@@ -78,7 +78,7 @@ function CountedTextarea({ id, value, onChange, placeholder }: { id: string; val
         aria-describedby={`${id}-count`}
         className="min-h-28"
       />
-      <span id={`${id}-count`} className={over ? "self-end text-caption text-destructive tabular-nums" : "self-end text-caption text-muted-foreground tabular-nums"}>
+      <span id={`${id}-count`} className={over ? "self-end text-caption text-destructive-ink tabular-nums" : "self-end text-caption text-muted-foreground tabular-nums"}>
         {value.length} / {INSTRUCTION_LIMIT}
       </span>
     </div>

@@ -76,7 +76,7 @@ function MemorySection({ draft, patch, container, memories, onForget, onClear }:
           {memories.length > 0 && <MemoryChips memories={memories} onForget={onForget} label="Saved to memory" />}
           {memories.length > 0 && (
             <Confirm
-            container={container}
+              container={container}
               trigger={
                 <Button variant="secondary" size="sm" className="self-start">
                   <Trash2Icon aria-hidden data-icon="inline-start" />

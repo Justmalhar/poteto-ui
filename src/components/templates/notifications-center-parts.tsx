@@ -34,7 +34,7 @@ function NotificationRow({ item, onOpen, onToggleRead, onDismiss, onApprove }: R
     >
       <span className="relative mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-wash">
         <Icon aria-hidden className={cn("size-4", tone)} />
-        {unread && <span aria-hidden className="absolute -top-0.5 -left-0.5 size-2.5 rounded-full bg-signal shadow-[0_0_0_2px_var(--background)]" />}
+        {unread && <span aria-hidden className="absolute top-0 left-0 size-2.5 rounded-full bg-signal shadow-[0_0_0_2px_var(--background)]" />}
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-start gap-2">
@@ -50,7 +50,7 @@ function NotificationRow({ item, onOpen, onToggleRead, onDismiss, onApprove }: R
             {unread && <span className="sr-only">Unread: </span>}
             {item.title}
           </button>
-          <span className="shrink-0 pt-px text-caption text-muted-foreground group-hover/row:invisible group-focus-within/row:invisible pointer-coarse:invisible">
+          <span className="shrink-0 pt-px text-caption text-muted-foreground pointer-fine:group-hover/row:invisible pointer-fine:group-focus-within/row:invisible">
             {item.time}
           </span>
         </div>
@@ -72,7 +72,7 @@ function NotificationRow({ item, onOpen, onToggleRead, onDismiss, onApprove }: R
           </span>
         )}
       </div>
-      <div className="absolute top-2 right-2 z-10 flex gap-0.5 opacity-0 transition-opacity duration-[160ms] group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:static pointer-coarse:opacity-100">
+      <div className="absolute top-2 right-2 z-10 flex gap-0.5 opacity-0 transition-opacity duration-[160ms] group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:static pointer-coarse:-mt-1 pointer-coarse:opacity-100">
         <Button variant="ghost" size="icon-sm" aria-label={unread ? `Mark ${item.title} as read` : `Mark ${item.title} as unread`} onClick={onToggleRead} className="bg-background text-ink-3 hover:text-foreground">
           {unread ? <MailOpenIcon aria-hidden /> : <MailIcon aria-hidden />}
         </Button>

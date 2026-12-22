@@ -59,7 +59,7 @@ function PlanGrid({ plans, current, scheduled, onChoose, ...props }: PlanGridPro
               <div className="flex flex-col gap-1">
                 <div className="flex min-h-[22px] items-center justify-between gap-2">
                   <h3 className="text-title font-medium text-foreground">{plan.name}</h3>
-                  {isCurrent && <Badge variant="secondary">Current</Badge>}
+                  {isCurrent && <Badge variant="secondary" className="bg-wash-on">Current</Badge>}
                   {isScheduled && <Badge variant="warn">Starts at renewal</Badge>}
                 </div>
                 <p className="text-ui text-muted-foreground">{plan.tagline}</p>

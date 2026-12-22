@@ -47,7 +47,7 @@ function NotificationsCenter({ notifications = NOTIFICATIONS, defaultSettings = 
               <TabsList>
                 <TabsTrigger value="inbox">
                   Inbox
-                  <span aria-live="polite" className="text-caption text-muted-foreground tabular-nums">
+                  <span aria-live="polite" className="text-caption empty:sr-only text-muted-foreground tabular-nums">
                     {unread > 0 && <>{unread}<span className="sr-only"> unread</span></>}
                   </span>
                 </TabsTrigger>

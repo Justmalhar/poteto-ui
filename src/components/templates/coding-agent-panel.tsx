@@ -67,7 +67,7 @@ function CodingAgentPanel({ run, className }: { run: CodingSession; className?: 
   const testsLive = ranTests && session.index === terminalIndex && session.status === "running"
 
   return (
-    <Tabs defaultValue={session ? "diff" : "files"} className={cn("flex h-full min-h-0 flex-col gap-3 p-3", className)}>
+    <Tabs key={session ? "run" : "idle"} defaultValue={session ? "diff" : "files"} className={cn("flex h-full min-h-0 flex-col gap-3 p-3", className)}>
       <TabsList className="w-full">
         <TabsTrigger value="diff">
           <GitCompareIcon aria-hidden />
@@ -82,7 +82,7 @@ function CodingAgentPanel({ run, className }: { run: CodingSession; className?: 
           Files
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="diff" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+      <TabsContent value="diff" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto *:shrink-0">
         {diffs.length ? diffs.map((diff) => <FileDiffView key={diff.path} diff={diff} lineNumbers={false} collapsible={false} />) : <PanelEmpty>Edits the agent makes show up here as a diff.</PanelEmpty>}
       </TabsContent>
       <TabsContent value="terminal" className="min-h-0 flex-1 overflow-y-auto">

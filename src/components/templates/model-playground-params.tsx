@@ -37,7 +37,7 @@ function ParamSlider({ label, hint, value, limits, onChange }: { label: string; 
             const next = e.target.valueAsNumber
             if (!Number.isNaN(next)) onChange(clamp(next, limits))
           }}
-          className="h-7 w-[72px] px-2 text-right text-ui tabular-nums md:text-ui"
+          className="h-7 w-[72px] px-2 [appearance:textfield] text-right text-ui tabular-nums md:text-ui [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
       <Slider
@@ -191,7 +191,7 @@ function ModelPlaygroundParams({ params, onChange, presets, presetId, onPresetCh
         {compare ? (
           <p className="text-caption text-muted-foreground">Each column picks its own model while you compare.</p>
         ) : (
-          <ModelPicker models={PLAYGROUND_MODELS} value={params.model} onValueChange={(model) => onChange({ model })} side="bottom" className="w-full max-w-none justify-between" />
+          <ModelPicker models={PLAYGROUND_MODELS} value={params.model} onValueChange={(model) => onChange({ model })} side="bottom" className="h-9 w-full max-w-none justify-between rounded-sm bg-transparent pr-2.5 shadow-ring hover:bg-wash-faint" />
         )}
       </div>
       <ParamSlider

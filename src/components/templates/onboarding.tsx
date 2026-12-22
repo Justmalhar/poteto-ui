@@ -83,12 +83,12 @@ function Onboarding({ defaultInterests = [], className, ...props }: OnboardingPr
           aria-valuemax={STEPS.length}
           aria-valuenow={step + 1}
           aria-valuetext={`Step ${step + 1} of ${STEPS.length}, ${STEPS[step]}`}
-          className="flex min-w-0 flex-1 items-center gap-1.5 @2xl/onb:max-w-[320px]"
+          className="flex min-w-0 flex-1 gap-0.5 overflow-hidden rounded-full @2xl/onb:max-w-[320px]"
         >
           {STEPS.map((label, i) => (
-            <span key={label} className="relative h-1 flex-1 overflow-hidden rounded-full bg-track">
+            <span key={label} className="relative h-1 flex-1 bg-track">
               <span
-                className="absolute inset-0 origin-left rounded-full bg-primary transition-[scale] duration-[420ms] ease-fold motion-reduce:duration-[1ms]"
+                className="absolute inset-0 origin-left bg-primary transition-[scale] duration-[420ms] ease-fold motion-reduce:duration-[1ms]"
                 style={{ scale: i <= step ? "1 1" : "0 1" }}
               />
             </span>
@@ -98,7 +98,7 @@ function Onboarding({ defaultInterests = [], className, ...props }: OnboardingPr
           {step + 1} of {STEPS.length}
         </span>
         <span className="hidden flex-1 @2xl/onb:block" />
-        <Button variant="ghost" size="sm" onClick={() => go(step + 1)} className="shrink-0 text-ink-64 hover:text-foreground">
+        <Button variant="ghost" size="sm" onClick={() => go(step + 1)} className="-mr-3 shrink-0 text-ink-64 hover:text-foreground">
           Skip
         </Button>
       </header>
@@ -127,7 +127,7 @@ function Onboarding({ defaultInterests = [], className, ...props }: OnboardingPr
       </div>
 
       <footer className="mx-auto flex w-full max-w-[880px] shrink-0 items-center gap-2 px-4 pt-2 pb-[max(env(safe-area-inset-bottom),16px)] @2xl/onb:px-8">
-        <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0} className={cn(step === 0 && "invisible")}>
+        <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0} className={cn("-ml-3", step === 0 && "invisible")}>
           <ArrowLeftIcon aria-hidden data-icon="inline-start" />
           Back
         </Button>

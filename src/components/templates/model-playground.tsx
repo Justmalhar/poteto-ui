@@ -166,12 +166,12 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
     >
       <Toaster toastManager={toasts} contained>
         <header className="flex h-14 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)] @md/playground:px-4">
-          <h1 className="hidden min-w-0 flex-1 truncate font-display text-title font-semibold tracking-tight text-foreground @sm/playground:block">Playground</h1>
+          <h1 className="hidden min-w-0 flex-1 truncate font-display text-title font-semibold tracking-tight text-foreground @md/playground:block">Playground</h1>
           <ToggleGroup aria-label="Mode" value={[compare ? "compare" : "single"]} onValueChange={(v: string[]) => v[0] && setMode(v[0])} size="sm">
             <ToggleGroupItem value="single">Chat</ToggleGroupItem>
             <ToggleGroupItem value="compare">Compare</ToggleGroupItem>
           </ToggleGroup>
-          <div className="ms-auto flex items-center gap-1.5 @sm/playground:ms-0">
+          <div className="ms-auto flex items-center gap-1.5 @md/playground:ms-0">
             <Button variant="ghost" size="sm" onClick={() => setCodeOpen(true)} aria-label="View code" className="text-ink-64 hover:text-foreground">
               <CodeXmlIcon aria-hidden data-icon="inline-start" />
               <span className="hidden @xl/playground:inline">View code</span>
@@ -202,8 +202,8 @@ function ModelPlayground({ defaultPresetId = "support", defaultMessages = DEFAUL
                 pending={
                   !compare &&
                   streams[SINGLE] && (
-                    <div className="flex flex-col gap-1.5 rounded-md bg-wash-faint px-4 py-3 shadow-ring">
-                      <span className="text-caption font-medium text-muted-foreground">Assistant</span>
+                    <div className="-mx-3 flex flex-col gap-1.5 rounded-lg bg-wash-faint px-3 py-2.5">
+                      <span className="flex h-6 items-center text-caption font-medium text-muted-foreground">Assistant</span>
                       <StreamedReply stream={streams[SINGLE]} model={params.model} />
                     </div>
                   )

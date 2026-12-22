@@ -59,7 +59,7 @@ function PromptVersionsHistory({ prompt, productionId, selectedId, onSelect, cla
                     <span className="text-ui font-medium text-foreground tabular-nums">v{v.n}</span>
                     {v.id === productionId && <Badge variant="ok">Production</Badge>}
                     {v.id === latestId && v.id !== productionId && <Badge variant="wash">Latest</Badge>}
-                    <span className={cn("ms-auto flex items-center gap-1 text-caption tabular-nums", regression ? "text-destructive" : "text-muted-foreground")}>
+                    <span className={cn("ms-auto flex items-center gap-1 text-caption tabular-nums", regression ? "text-destructive-ink" : "text-muted-foreground")}>
                       {regression && <TriangleAlertIcon aria-hidden className="size-3.5" />}
                       {pct.format(v.eval.score)}
                       {regression && <span className="sr-only">, a regression</span>}
