@@ -32,9 +32,9 @@ export default function ChartMono() {
         <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="opus" fill="var(--color-opus)" radius={4} />
-        <Bar dataKey="sonnet" fill="var(--color-sonnet)" radius={4} />
-        <Bar dataKey="haiku" fill="var(--color-haiku)" radius={4} />
+        <Bar dataKey="opus" fill="var(--color-opus)" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="sonnet" fill="var(--color-sonnet)" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="haiku" fill="var(--color-haiku)" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ChartContainer>
   )

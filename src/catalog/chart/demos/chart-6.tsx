@@ -41,8 +41,8 @@ export default function ChartGradientArea() {
         <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} interval="preserveStartEnd" />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Area dataKey="input" type="monotone" fill="url(#fill-input)" stroke="var(--color-input)" strokeWidth={2} />
-        <Area dataKey="output" type="monotone" fill="url(#fill-output)" stroke="var(--color-output)" strokeWidth={2} />
+        <Area dataKey="input" type="monotone" fill="url(#fill-input)" stroke="var(--color-input)" strokeWidth={2} animationDuration={820} />
+        <Area dataKey="output" type="monotone" fill="url(#fill-output)" stroke="var(--color-output)" strokeWidth={2} animationDuration={820} />
       </AreaChart>
     </ChartContainer>
   )

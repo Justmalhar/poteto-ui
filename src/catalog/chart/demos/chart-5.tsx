@@ -25,7 +25,7 @@ export default function ChartAnswerCard() {
           <BarChart data={data} margin={{ top: 4, left: 0, right: 0 }}>
             <XAxis dataKey="week" tickLine={false} axisLine={false} tickMargin={6} />
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator />} />
-            <Bar dataKey="spend" fill="var(--color-spend)" radius={6} />
+            <Bar dataKey="spend" fill="var(--color-spend)" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ChartContainer>
       </div>

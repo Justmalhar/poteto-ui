@@ -69,7 +69,7 @@ function Wheel({ prefix, delay, fresh }: { prefix: number; delay: number; fresh:
   }, [prefix, delay, reduce, position])
 
   return (
-    <span className="relative inline-block h-[1lh] w-[1ch] [clip-path:inset(0)]">
+    <span className="relative inline-block h-[1lh] w-[1ch] [clip-path:inset(0)] [mask-image:linear-gradient(transparent,black_12%,black_88%,transparent)]">
       {/* In-flow digit keeps the wheel on the text baseline; the cells ride over it. */}
       <span className="invisible">0</span>
       {DIGITS.map((d) => (
@@ -95,7 +95,7 @@ function NumberTicker({ value, locale = "en-US", format, stagger = 40, className
       className={cn("relative inline-flex items-baseline tabular-nums", className)}
       {...props}
     >
-      <span aria-hidden className="inline-flex [mask-image:linear-gradient(transparent,black_12%,black_88%,transparent)]">
+      <span aria-hidden className="inline-flex">
         {chars.map((char, i) => {
           const isDigit = char >= "0" && char <= "9"
           if (isDigit) seen += 1

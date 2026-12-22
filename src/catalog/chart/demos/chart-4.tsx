@@ -35,7 +35,7 @@ export default function ChartContextDonut() {
       <ChartContainer config={config} className="aspect-square w-full">
         <PieChart>
           <ChartTooltip content={<ChartTooltipContent nameKey="kind" hideLabel />} />
-          <Pie data={data} dataKey="tokens" nameKey="kind" innerRadius="58%" outerRadius="80%" paddingAngle={2} strokeWidth={0} />
+          <Pie data={data} dataKey="tokens" nameKey="kind" innerRadius="58%" outerRadius="80%" paddingAngle={2} strokeWidth={0} animationDuration={820} />
           <ChartLegend content={<ChartLegendContent nameKey="kind" />} />
         </PieChart>
       </ChartContainer>

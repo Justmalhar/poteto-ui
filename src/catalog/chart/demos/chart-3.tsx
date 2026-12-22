@@ -34,8 +34,8 @@ export default function ChartLatency() {
         <YAxis yAxisId="full" hide orientation="right" />
         <ChartTooltip content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Line yAxisId="first" dataKey="firstToken" stroke="var(--color-firstToken)" strokeWidth={2} dot={false} type="monotone" />
-        <Line yAxisId="full" dataKey="full" stroke="var(--color-full)" strokeWidth={2} dot={false} type="monotone" />
+        <Line yAxisId="first" dataKey="firstToken" stroke="var(--color-firstToken)" strokeWidth={2} dot={false} type="monotone" animationDuration={820} />
+        <Line yAxisId="full" dataKey="full" stroke="var(--color-full)" strokeWidth={2} dot={false} type="monotone" animationDuration={820} />
       </LineChart>
     </ChartContainer>
   )
