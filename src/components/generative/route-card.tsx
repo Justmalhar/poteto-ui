@@ -137,9 +137,9 @@ function RouteMap({ plan, mode, label }: { plan: RoutePlan; mode: RouteMode; lab
                 d={toPath(seg.points)}
                 stroke={seg.color ?? "var(--chart-1)"}
                 strokeWidth={4.5}
-                initial={reduce ? false : { pathLength: 0 }}
+                initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 0.82, ease: [0.65, 0, 0.2, 1], delay: i * 0.12 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.82, ease: [0.65, 0, 0.2, 1], delay: i * 0.12 }}
               />
             )
           )}

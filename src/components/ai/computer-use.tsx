@@ -46,9 +46,11 @@ const STATUS: Record<ComputerUseStatus, { label: string; icon: Status | "you" }>
   done: { label: "Done", icon: "done" },
 }
 
+// The browser's own parser, so "https://bank.example@evil.example" shows the host it really goes to.
 function splitUrl(url: string) {
-  const [, scheme = "", host = url, rest = ""] = /^(?:([a-z]+):\/\/)?([^/?#]*)(.*)$/i.exec(url) ?? []
-  return { secure: scheme.toLowerCase() === "https", host, rest: rest === "/" ? "" : rest }
+  const { protocol, host, pathname, search, hash } = URL.canParse(url) ? new URL(url) : { protocol: "", host: "", pathname: "", search: "", hash: "" }
+  const rest = pathname + search + hash
+  return { secure: protocol === "https:", host: host || url, rest: !host || rest === "/" ? "" : rest }
 }
 
 function AddressBar({ url }: { url?: string }) {
@@ -59,9 +61,11 @@ function AddressBar({ url }: { url?: string }) {
         <>
           {secure ? <LockIcon aria-hidden className="size-3 shrink-0 text-ink-3" /> : <TriangleAlertIcon aria-hidden className="size-3 shrink-0 text-warn" />}
           {!secure && <span className="shrink-0 text-ink-3">Not secure</span>}
-          {/* The host never truncates before the path does. */}
+          {/* The path gives way first. A host that is still too long loses its start, because its end says who owns the site. */}
           <span dir="ltr" className="flex min-w-0">
-            <span className="max-w-full shrink-0 truncate text-foreground">{host}</span>
+            <span dir="rtl" className="max-w-full shrink-0 truncate text-foreground">
+              <bdi dir="ltr">{host}</bdi>
+            </span>
             <span className="min-w-0 truncate text-ink-3">{rest}</span>
           </span>
         </>
@@ -99,9 +103,9 @@ function AgentPointer({ agent, at, target, click, screen, away, resting, frameId
       {target && !away && (
         <motion.span
           key={`target-${frameId}`}
-          initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+          initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.22, delay: reduce ? 0 : 0.3 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.22, delay: 0.3 }}
           className="absolute rounded-xs shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--foreground)]"
           style={{ left: pct(target.x, screen.width), top: pct(target.y, screen.height), width: pct(target.width, screen.width), height: pct(target.height, screen.height) }}
         />
@@ -113,13 +117,13 @@ function AgentPointer({ agent, at, target, click, screen, away, resting, frameId
         transition={reduce ? { duration: 0 } : { ...TRAVEL, opacity: { duration: 0.22, delay: away ? 0.16 : 0 } }}
         className="absolute size-0"
       >
-        {click && !away && !reduce && (
+        {click && !away && (
           <motion.span
             key={`click-${frameId}`}
             initial={{ scale: 0.2, opacity: 0 }}
             animate={{ scale: 1, opacity: [0, 0.4, 0] }}
             transition={{ duration: 0.42, delay: 0.7, ease: "easeOut" }}
-            className="absolute -top-5 -left-5 size-10 rounded-full bg-foreground"
+            className="absolute -top-5 -left-5 size-10 rounded-full bg-foreground motion-reduce:hidden"
           />
         )}
         <MousePointer2Icon className="absolute -top-0.5 -left-0.5 size-5 fill-foreground text-card [filter:drop-shadow(0_1px_2px_rgba(var(--pt-shadow-rgb),0.3))]" strokeWidth={1.5} />
@@ -319,7 +323,7 @@ function ComputerUse({
         <motion.span
           aria-hidden
           initial={false}
-          animate={{ opacity: you ? 1 : 0, scale: you || reduce ? 1 : 1.02 }}
+          animate={{ opacity: you ? 1 : 0, scale: you ? 1 : 1.02 }}
           transition={reduce ? { duration: 0 } : SNAPPY}
           className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_2.5px_var(--pt-pick)]"
         />

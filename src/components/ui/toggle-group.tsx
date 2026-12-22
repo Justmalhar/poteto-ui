@@ -97,7 +97,7 @@ function ToggleGroupItem({
             <motion.span
               aria-hidden
               layoutId={reduce ? undefined : context.thumbId}
-              initial={reduce || context.thumbId ? false : { opacity: 0 }}
+              initial={context.thumbId ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={reduce ? { duration: 0 } : snappy}
               className="absolute inset-0 rounded-[inherit] bg-card shadow-ring dark:bg-rule"

@@ -64,7 +64,12 @@ function WaitlistForm({
     inputRef.current?.focus()
   }
 
-  const fade = reduce ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } } : { initial: { opacity: 0, y: 8, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: -8, scale: 0.98 } }
+  const fade = {
+    initial: { opacity: 0, y: 8, scale: 0.98 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 },
+    transition: reduce ? { duration: 0.16, y: { duration: 0 }, scale: { duration: 0 } } : snappy,
+  }
 
   return (
     <div className={cn("flex w-full max-w-md flex-col items-center", className)}>
@@ -73,7 +78,6 @@ function WaitlistForm({
           <motion.div
             key="done"
             {...fade}
-            transition={reduce ? { duration: 0.16 } : snappy}
             role="status"
             className="flex w-full flex-col items-center gap-2 text-center"
           >
@@ -95,7 +99,7 @@ function WaitlistForm({
             </Button>
           </motion.div>
         ) : (
-          <motion.form key="form" {...fade} transition={reduce ? { duration: 0.16 } : snappy} noValidate onSubmit={submit} className="flex w-full flex-col items-center gap-2">
+          <motion.form key="form" {...fade} noValidate onSubmit={submit} className="flex w-full flex-col items-center gap-2">
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>

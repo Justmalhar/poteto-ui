@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button"
 
 const POP = [0.24, 1.34, 0.38, 1] as const
 const DRAIN = [0.55, 0, 0.75, 0.4] as const
+// With reduced motion only the fade is left: position and size jump.
+const FADE = { duration: 0.16, y: { duration: 0 }, scale: { duration: 0 } } as const
 
 type ScrollAnchorProps = Omit<React.ComponentProps<typeof Button>, "children"> & {
   visible?: boolean
@@ -24,8 +26,8 @@ function ScrollAnchor({ visible = true, count = 0, className, ...props }: Scroll
       {visible && (
         <motion.div
           className="relative inline-flex"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1, transition: reduce ? { duration: 0.16 } : { duration: 0.26, ease: POP } }}
+          initial={{ opacity: 0, y: 8, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1, transition: reduce ? FADE : { duration: 0.26, ease: POP } }}
           exit={reduce ? { opacity: 0, transition: { duration: 0.16 } } : { opacity: 0, y: 8, scale: 0.9, transition: { duration: 0.22, ease: DRAIN } }}
         >
           <Button
@@ -48,10 +50,10 @@ function ScrollAnchor({ visible = true, count = 0, className, ...props }: Scroll
                 key="badge"
                 aria-hidden
                 className="pointer-events-none absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-meta font-medium text-primary-foreground tabular-nums shadow-[0_0_0_2px_var(--card)]"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: reduce ? 1 : 0.5 }}
-                transition={reduce ? { duration: 0.16 } : { duration: 0.26, ease: POP }}
+                transition={reduce ? FADE : { duration: 0.26, ease: POP }}
               >
                 {count > 99 ? "99+" : count}
               </motion.span>

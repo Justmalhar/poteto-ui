@@ -201,7 +201,7 @@ type McpServersProps = Omit<React.ComponentProps<"section">, "title"> & {
   /** Sign in, sign in again or retry, by the status of the server. */
   onConnect?: (serverId: string) => void
   onRemove?: (serverId: string) => void
-  /** Adds the form. The address has been checked and is a full URL. */
+  /** Adds the form. The address has been checked and is a full URL. Start the new tools at "ask", as the form promises. */
   onAdd?: (server: { name: string; url: string }) => void
   stroke?: boolean
 }
@@ -267,7 +267,10 @@ function McpServers({ servers, title = "Tool servers", defaultOpen = [], onPermi
                   <span className="truncate">{server.name}</span>
                   {expandable && <ChevronRightIcon aria-hidden className="size-3.5 shrink-0 text-ink-3 transition-[rotate] duration-[260ms] ease-out-soft group-data-[panel-open]/server:rotate-90 motion-reduce:transition-none" />}
                 </span>
-                <span className="block truncate text-caption font-medium text-muted-foreground">{hostOf(server.url)}</span>
+                {/* A long host loses its start, because its end says who owns it. */}
+                <span dir="rtl" className="block w-fit max-w-full truncate text-caption font-medium text-muted-foreground">
+                  <bdi dir="ltr">{hostOf(server.url)}</bdi>
+                </span>
               </span>
             </>
           )

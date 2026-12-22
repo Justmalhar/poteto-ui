@@ -122,14 +122,12 @@ function ReviewQueue({ items, title = "Review queue", onDecision, onUndo, classN
     action()
   }
 
-  const motionProps = reduce
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.16 } }
-    : {
-        initial: { opacity: 0, y: 10 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, x: -24, transition: { duration: 0.16, ease: [0.55, 0, 0.75, 0.4] as const } },
-        transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] as const },
-      }
+  const motionProps = {
+    initial: { opacity: 0, y: 10 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, x: reduce ? 0 : -24, transition: { duration: 0.16, ease: [0.55, 0, 0.75, 0.4] as const } },
+    transition: reduce ? { duration: 0.16, y: { duration: 0 } } : { duration: 0.26, ease: [0.22, 1, 0.36, 1] as const },
+  }
 
   const count = (d: ReviewDecision) => records.filter((r) => r.decision === d).length
   const risk = current && riskLevel(current.risk)

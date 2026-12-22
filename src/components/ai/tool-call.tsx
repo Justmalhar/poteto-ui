@@ -223,12 +223,8 @@ function ToolCallActions({ actions, open }: { actions: ToolCallAction[]; open: b
             className={cn("absolute", !open && "pointer-events-none")}
             style={{ left: point.x - 14, top: point.y - 14 }}
             initial={false}
-            animate={
-              reduce
-                ? { opacity: open ? 1 : 0 }
-                : { x: open ? 0 : HIDE.x - point.x, y: open ? 0 : HIDE.y - point.y, scale: open ? 1 : 0.4 }
-            }
-            transition={reduce ? { duration: 0.16 } : { ...SNAPPY, delay }}
+            animate={{ x: open ? 0 : HIDE.x - point.x, y: open ? 0 : HIDE.y - point.y, scale: open ? 1 : 0.4 }}
+            transition={reduce ? { duration: 0 } : { ...SNAPPY, delay }}
           >
             <Button
               variant="outline"

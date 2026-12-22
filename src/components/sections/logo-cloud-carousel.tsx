@@ -10,6 +10,8 @@ import { WordmarkLogo, type Wordmark } from "@/components/sections/logo-cloud-wo
 const SLOTS = 4
 const snappy = { type: "spring", stiffness: 380, damping: 34, mass: 0.7 } as const
 
+const subscribeNever = () => () => {}
+
 type LogoCarouselProps = {
   items: Wordmark[]
   interval?: number
@@ -23,7 +25,9 @@ function LogoCarousel({ items, interval = 3200, className }: LogoCarouselProps) 
   const [chosen, setChosen] = React.useState<boolean | null>(null)
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
-  const wanted = chosen ?? !reduce
+  // The server cannot know the setting, so the first render matches it and the button changes right after.
+  const hydrated = React.useSyncExternalStore(subscribeNever, () => true, () => false)
+  const wanted = chosen ?? !(hydrated && reduce)
   const playing = wanted && !hovered && !focused
   const pages = Math.max(1, Math.ceil(items.length / SLOTS))
 

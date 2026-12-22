@@ -116,9 +116,12 @@ function RunningNow({ tasks, onPause, onResume, onCancel, align = "end", classNa
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const fade = reduce
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.16 } }
-    : { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6 }, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const } }
+  const fade = {
+    initial: { opacity: 0, y: 6 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: reduce ? 0 : -6 },
+    transition: reduce ? { duration: 0.16, y: { duration: 0 } } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
+  }
 
   return (
     <Popover>
