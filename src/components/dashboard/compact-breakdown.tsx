@@ -39,8 +39,8 @@ function CompactBreakdown({ items, title = "Breakdown", description, action, for
   return (
     <DashboardPanel title={title} description={description} action={action} {...props}>
       <MetricValue value={sum} format={format} className="text-heading font-medium @md/panel:text-figure" />
-      <div role="img" aria-label={`Share of total: ${summary}`} className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full">
-        {ranked.map((item) => (
+      <div role="img" aria-label={`Share of total: ${summary}`} className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full empty:bg-track">
+        {ranked.filter((item) => item.value > 0).map((item) => (
           <motion.span
             key={item.id}
             layout

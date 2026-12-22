@@ -42,9 +42,9 @@ type MetricTabsProps = Omit<React.ComponentProps<"section">, "title" | "onChange
 const PREVIOUS = "color-mix(in srgb, var(--foreground) 36%, var(--card))"
 
 function axisFormat(value: number, format: MetricFormat) {
-  if (format === "currency") return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value)
+  if (format === "currency") return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 }).format(value)
   if (format === "percent") return new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 }).format(value)
-  if (format === "number" || format === "compact" || format === "score") return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)
+  if (format === "number" || format === "compact" || format === "score") return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(value)
   return formatMetric(value, format)
 }
 
@@ -52,13 +52,15 @@ function MetricTabChart({ metric, chart, compare }: { metric: MetricTab; chart: 
   const reduce = useReducedMotion()
   const id = React.useId().replace(/:/g, "")
   const format = metric.format ?? "number"
+  // Ink 36% drowns on a filled bar, so the dashed line takes full ink there.
+  const previous = chart === "bar" ? "var(--foreground)" : PREVIOUS
   const config = {
     value: { label: metric.label, color: "var(--chart-1)" },
-    previous: { label: "Previous period", color: PREVIOUS },
+    previous: { label: "Previous period", color: previous },
   } satisfies ChartConfig
   const first = metric.points[0]?.label
   const last = metric.points.at(-1)?.label
-  const peak = Math.max(...metric.points.map((p) => p.value))
+  const peak = Math.max(0, ...metric.points.map((p) => p.value))
   const summary = `${metric.label} by day from ${first} to ${last}, peaking at ${formatMetric(peak, format)}${compare ? ", with the previous period dashed" : ""}`
 
   return (
@@ -71,7 +73,7 @@ function MetricTabChart({ metric, chart, compare }: { metric: MetricTab; chart: 
           </linearGradient>
         </defs>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={24} />
+        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={24} />
         <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => axisFormat(v, format)} />
         <ChartTooltip
           cursor={chart === "area"}
@@ -82,7 +84,7 @@ function MetricTabChart({ metric, chart, compare }: { metric: MetricTab; chart: 
                   <span
                     aria-hidden
                     className="size-2 shrink-0 self-center rounded-dot"
-                    style={{ background: name === "previous" ? PREVIOUS : "var(--chart-1)" }}
+                    style={{ background: name === "previous" ? previous : "var(--chart-1)" }}
                   />
                   <span className="text-muted-foreground">{name === "previous" ? "Previous period" : metric.label}</span>
                   <span className="ml-auto pl-3 font-medium text-foreground tabular-nums">{formatMetric(Number(v), format)}</span>
@@ -99,6 +101,7 @@ function MetricTabChart({ metric, chart, compare }: { metric: MetricTab; chart: 
             strokeWidth={1.5}
             fill={`url(#${id}-fill)`}
             isAnimationActive={!reduce}
+            animationDuration={820}
           />
         ) : (
           <Bar dataKey="value" fill="var(--color-value)" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={!reduce} />
@@ -113,6 +116,7 @@ function MetricTabChart({ metric, chart, compare }: { metric: MetricTab; chart: 
             dot={false}
             activeDot={false}
             isAnimationActive={!reduce}
+            animationDuration={820}
           />
         )}
       </ComposedChart>
@@ -172,13 +176,13 @@ function MetricTabs({
           variant="line"
           activateOnFocus
           aria-label="Metric"
-          className="no-scrollbar w-full justify-start gap-0 overflow-x-auto shadow-[inset_0_-1px_0_var(--border)] data-horizontal:h-auto"
+          className="no-scrollbar w-full justify-start gap-0 overflow-x-auto shadow-[inset_0_-1px_0_var(--border)] data-[orientation=horizontal]:h-auto data-[orientation=horizontal]:px-0"
         >
           {metrics.map((m) => (
             <TabsTrigger
               key={m.id}
               value={m.id}
-              className="min-w-32 flex-1 flex-col items-start justify-start gap-1 py-2.5 text-left group-data-[variant=line]/tabs-list:px-3"
+              className="min-w-32 flex-1 flex-col items-start justify-start gap-1 py-2.5 text-left focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] group-data-[variant=line]/tabs-list:px-3 group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:h-auto"
             >
               <span className="text-caption text-muted-foreground">{m.label}</span>
               <MetricValue value={m.value} format={m.format} className="text-title font-medium" />

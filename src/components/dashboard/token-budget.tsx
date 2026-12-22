@@ -34,7 +34,7 @@ function TokenBudget({
   const animate = !useReducedMotion()
   const id = React.useId().replace(/:/g, "")
   const fmt = new Intl.NumberFormat("en-US", format)
-  const axis = new Intl.NumberFormat("en-US", { ...format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 })
+  const axis = new Intl.NumberFormat("en-US", { ...format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 2 })
   const rows = data.map((d) => ({ ...d, within: Math.min(d.value, limit), over: Math.max(0, d.value - limit) }))
   const overRows = rows.filter((r) => r.over > 0)
   const overTotal = overRows.reduce((s, r) => s + r.over, 0)
@@ -49,7 +49,7 @@ function TokenBudget({
 
   return (
     <DashboardPanel title={title} {...props}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-baseline-last justify-between gap-x-4 gap-y-2">
         <div>
           <p className="text-caption text-muted-foreground">Over budget</p>
           <p className="flex items-baseline gap-1.5">
@@ -78,8 +78,8 @@ function TokenBudget({
             </pattern>
           </defs>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={12} />
-          <YAxis tickLine={false} axisLine={false} width={40} tickFormatter={(v: number) => axis.format(v)} />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={12} />
+          <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => axis.format(v)} />
           <ChartTooltip
             cursor={false}
             content={({ active, payload }) => {
@@ -121,7 +121,7 @@ function TokenBudget({
       </ChartContainer>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-caption text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span aria-hidden className="size-2 rounded-dot bg-chart-1" />
+          <span aria-hidden className={cn("size-2 rounded-dot", mono ? "bg-foreground" : "bg-chart-1")} />
           Within budget
         </span>
         <span className="flex items-center gap-1.5">

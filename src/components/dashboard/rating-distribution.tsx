@@ -83,7 +83,7 @@ function RatingDistribution({ rows, scale = "stars", title = "Ratings", showTota
 
   return (
     <DashboardPanel title={title} description={description ?? `${num.format(total)} ratings`} {...props}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div className="flex items-baseline gap-2">
           <NumberTicker
             value={overall}
@@ -113,7 +113,11 @@ function RatingDistribution({ rows, scale = "stars", title = "Ratings", showTota
             axisLine={false}
             width={bars.length > 1 ? 72 : 0}
             hide={bars.length === 1}
-            tick={{ fontSize: 12 }}
+            tick={({ y, payload }) => (
+              <text x={0} y={y} dy={4} className="fill-muted-foreground text-caption">
+                {payload.value}
+              </text>
+            )}
           />
           <ChartTooltip
             cursor={false}

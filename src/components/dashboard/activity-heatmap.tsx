@@ -135,71 +135,73 @@ function ActivityHeatmap({ title = "Activity", noun = ["run", "runs"], hue = 1, 
         <span className="font-medium text-foreground tabular-nums">{number.format(total)}</span> {noun[1]}
         {busiest && busiest.count > 0 && <>, busiest {busiest.when}</>}
       </p>
-      <div className="relative" onMouseLeave={() => setTip(null)}>
-        <div role="grid" aria-label={summary} onKeyDown={onKeyDown} className="grid justify-start gap-[3px]" style={template}>
-          <span aria-hidden />
-          {cols.map((label, i) => (
-            <span key={i} aria-hidden className="pb-1 text-meta whitespace-nowrap text-muted-foreground">
-              {label}
-            </span>
-          ))}
-          {rows.map((rowLabel, r) => (
-            <div key={rowLabel} role="row" className="contents">
-              <span role="rowheader" className={cn("pr-2 text-meta/[1] text-muted-foreground", mode === "days" && r % 2 === 0 && "text-transparent")}>
-                {rowLabel}
+      <div className="flex w-fit max-w-full flex-col gap-3">
+        <div className="relative" onMouseLeave={() => setTip(null)}>
+          <div role="grid" aria-label={summary} onKeyDown={onKeyDown} className="grid justify-start gap-[3px]" style={template}>
+            <span aria-hidden />
+            {cols.map((label, i) => (
+              <span key={i} aria-hidden className="pb-1 text-meta whitespace-nowrap text-muted-foreground">
+                {label}
               </span>
-              {cols.map((_, c) => {
-                const cell = cells[r][c]
-                if (!cell) return <span key={c} role="gridcell" aria-hidden className="aspect-square" />
-                const active = current.r === r && current.c === c
-                return (
-                  <div
-                    key={c}
-                    ref={(el) => {
-                      if (el) refs.current.set(`${r}-${c}`, el)
-                      else refs.current.delete(`${r}-${c}`)
-                    }}
-                    role="gridcell"
-                    tabIndex={active ? 0 : -1}
-                    aria-label={cell.label}
-                    onMouseEnter={(e) => show(e.currentTarget, cell)}
-                    onFocus={(e) => {
-                      setFocus({ r, c })
-                      show(e.currentTarget, cell)
-                    }}
-                    onBlur={() => setTip(null)}
-                    className="aspect-square rounded-dot outline-none transition-shadow duration-[160ms] hover:shadow-[0_0_0_1.5px_var(--foreground)] focus-visible:shadow-focus motion-reduce:transition-none"
-                    style={{ background: fill(cell.count) }}
-                  />
-                )
-              })}
-            </div>
-          ))}
-        </div>
-        {tip && (
-          <div
-            role="presentation"
-            className={cn(
-              "pointer-events-none absolute z-10 -translate-y-full rounded-xs bg-popover px-2 py-1 text-caption whitespace-nowrap text-popover-foreground shadow-float",
-              tip.align === "center" && "-translate-x-1/2",
-              tip.align === "end" && "-translate-x-full"
-            )}
-            style={{ left: tip.x, top: tip.y - 6 }}
-          >
-            {tip.label}
+            ))}
+            {rows.map((rowLabel, r) => (
+              <div key={rowLabel} role="row" className="contents">
+                <span role="rowheader" className={cn("self-center pr-2 text-meta/[0] text-muted-foreground", mode === "days" && r % 2 === 0 && "text-transparent")}>
+                  {rowLabel}
+                </span>
+                {cols.map((_, c) => {
+                  const cell = cells[r][c]
+                  if (!cell) return <span key={c} role="gridcell" aria-hidden className="aspect-square" />
+                  const active = current.r === r && current.c === c
+                  return (
+                    <div
+                      key={c}
+                      ref={(el) => {
+                        if (el) refs.current.set(`${r}-${c}`, el)
+                        else refs.current.delete(`${r}-${c}`)
+                      }}
+                      role="gridcell"
+                      tabIndex={active ? 0 : -1}
+                      aria-label={cell.label}
+                      onMouseEnter={(e) => show(e.currentTarget, cell)}
+                      onFocus={(e) => {
+                        setFocus({ r, c })
+                        show(e.currentTarget, cell)
+                      }}
+                      onBlur={() => setTip(null)}
+                      className="aspect-square rounded-dot outline-none transition-shadow duration-[160ms] hover:shadow-[0_0_0_1.5px_var(--foreground)] focus-visible:shadow-focus motion-reduce:transition-none"
+                      style={{ background: fill(cell.count) }}
+                    />
+                  )
+                })}
+              </div>
+            ))}
           </div>
-        )}
-      </div>
-      <div aria-hidden className="flex items-center justify-end gap-1 text-meta text-muted-foreground">
-        <span className="mr-1">Less</span>
-        {STEPS.map((_, i) => (
-          <span
-            key={i}
-            className="size-2.5 rounded-dot"
-            style={{ background: i === 0 ? TRACK : `color-mix(in srgb, var(--chart-${hue}) ${STEPS[i]}%, var(--card))` }}
-          />
-        ))}
-        <span className="ml-1">More</span>
+          {tip && (
+            <div
+              role="presentation"
+              className={cn(
+                "pointer-events-none absolute z-10 -translate-y-full rounded-xs bg-popover px-2 py-1 text-caption whitespace-nowrap text-popover-foreground shadow-float",
+                tip.align === "center" && "-translate-x-1/2",
+                tip.align === "end" && "-translate-x-full"
+              )}
+              style={{ left: tip.x, top: tip.y - 6 }}
+            >
+              {tip.label}
+            </div>
+          )}
+        </div>
+        <div aria-hidden className="flex items-center justify-end gap-1 text-meta text-muted-foreground">
+          <span className="mr-1">Less</span>
+          {STEPS.map((_, i) => (
+            <span
+              key={i}
+              className="size-2.5 rounded-dot"
+              style={{ background: i === 0 ? TRACK : `color-mix(in srgb, var(--chart-${hue}) ${STEPS[i]}%, var(--card))` }}
+            />
+          ))}
+          <span className="ml-1">More</span>
+        </div>
       </div>
     </DashboardPanel>
   )

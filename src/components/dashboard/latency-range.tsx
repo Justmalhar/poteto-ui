@@ -19,15 +19,20 @@ type LatencyRangeProps = Omit<DashboardPanelProps, "title" | "children"> & {
   mono?: boolean
 }
 
-const msFormat = new Intl.NumberFormat("en-US", { style: "unit", unit: "millisecond", unitDisplay: "narrow", maximumFractionDigits: 0 })
-const sFormat = new Intl.NumberFormat("en-US", { style: "unit", unit: "second", unitDisplay: "narrow", maximumFractionDigits: 2 })
+const MS = { style: "unit", unit: "millisecond", unitDisplay: "narrow", maximumFractionDigits: 0 } as const
+const SECONDS = { style: "unit", unit: "second", unitDisplay: "narrow", maximumFractionDigits: 2 } as const
+const msFormat = new Intl.NumberFormat("en-US", MS)
+const sFormat = new Intl.NumberFormat("en-US", SECONDS)
 const ms = (v: number) => (v < 1000 ? msFormat.format(v) : sFormat.format(v / 1000))
-const axisFormat = (v: number) => (v < 1000 ? `${v}` : `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(v / 1000)}s`)
+// One unit per axis: a scale that reaches a second reads in seconds from the first tick.
+const axisFormat = (v: number, seconds: boolean) => (v === 0 ? "0" : seconds ? sFormat.format(v / 1000) : msFormat.format(v))
 
 function LatencyRange({ title = "Latency", data, target, mono, ...props }: LatencyRangeProps) {
   const animate = !useReducedMotion()
   const rows = data.map((d) => ({ ...d, range: [d.p50, d.p95] as [number, number], over: d.p95 > target }))
   const latest = rows[rows.length - 1]
+  const seconds = Math.max(target, ...rows.map((r) => r.p99 ?? r.p95)) >= 1000
+  const swatch = mono ? "bg-foreground" : "bg-chart-1"
   const overCount = rows.filter((r) => r.over).length
   const summary = `p50 to p95 latency for ${rows.length} hours against a ${ms(target)} p95 target. ${overCount} hours above target.${
     latest ? ` Latest hour ${latest.label}: p50 ${ms(latest.p50)}, p95 ${ms(latest.p95)}${latest.p99 ? `, p99 ${ms(latest.p99)}` : ""}.` : ""
@@ -40,13 +45,13 @@ function LatencyRange({ title = "Latency", data, target, mono, ...props }: Laten
 
   return (
     <DashboardPanel title={title} {...props}>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="flex flex-wrap items-baseline-last justify-between gap-x-6 gap-y-2">
         {latest && (
           <div>
             <p className="text-caption text-muted-foreground">p95 at {latest.label}</p>
             <NumberTicker
-              value={latest.p95}
-              format={{ style: "unit", unit: "millisecond", unitDisplay: "narrow", maximumFractionDigits: 0 }}
+              value={latest.p95 < 1000 ? latest.p95 : latest.p95 / 1000}
+              format={latest.p95 < 1000 ? MS : SECONDS}
               className={cn("text-figure font-medium", latest.over && "text-destructive")}
             />
           </div>
@@ -75,8 +80,8 @@ function LatencyRange({ title = "Latency", data, target, mono, ...props }: Laten
       <ChartContainer config={config} mono={mono} aria-label={summary} className="aspect-auto h-56 w-full">
         <ComposedChart data={rows} margin={{ left: 0, right: 8, top: 8, bottom: 0 }} barCategoryGap="22%">
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
-          <YAxis tickLine={false} axisLine={false} width={36} tickFormatter={axisFormat} />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={20} />
+          <YAxis tickLine={false} axisLine={false} width={44} tickFormatter={(v: number) => axisFormat(v, seconds)} />
           <ChartTooltip
             cursor={false}
             content={({ active, payload }) => {
@@ -132,7 +137,7 @@ function LatencyRange({ title = "Latency", data, target, mono, ...props }: Laten
       </ChartContainer>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-caption text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span aria-hidden className="h-3 w-1.5 rounded-dot bg-chart-1 opacity-50" />
+          <span aria-hidden className={cn("h-3 w-1.5 rounded-dot opacity-50", swatch)} />
           p50 to p95
         </span>
         <span className="flex items-center gap-1.5">
@@ -140,7 +145,7 @@ function LatencyRange({ title = "Latency", data, target, mono, ...props }: Laten
           Above target
         </span>
         <span className="flex items-center gap-1.5">
-          <span aria-hidden className="h-3 w-1.5 rounded-dot bg-chart-1 shadow-[0_0_0_1.5px_var(--foreground)]" />
+          <span aria-hidden className={cn("h-3 w-1.5 rounded-dot shadow-[0_0_0_1.5px_var(--foreground)]", latest?.over ? "bg-destructive" : swatch)} />
           Latest hour
         </span>
         <span className="flex items-center gap-1.5">

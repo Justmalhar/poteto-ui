@@ -33,13 +33,13 @@ const TONE_COLOR = {
 function ChangeSummary({ items, title = "What moved", description, action, ...props }: ChangeSummaryProps) {
   return (
     <DashboardPanel title={title} description={description} action={action} {...props}>
-      <ul className="flex flex-col">
+      <ul className="grid grid-cols-[minmax(0,1fr)_auto_minmax(4.5rem,auto)] gap-x-3 @sm/panel:grid-cols-[minmax(0,1fr)_4rem_auto_minmax(4.5rem,auto)]">
         {items.map((item) => {
           const tone = deltaTone(item.delta, item.lowerIsBetter)
           return (
             <li
               key={item.id}
-              className="grid h-11 grid-cols-[minmax(0,1fr)_auto_4.5rem] items-center gap-3 shadow-[inset_0_-1px_0_var(--border)] last:shadow-none @sm/panel:grid-cols-[minmax(0,1fr)_4rem_auto_4.5rem]"
+              className="col-span-full grid h-11 grid-cols-subgrid items-center shadow-[inset_0_-1px_0_var(--border)] last:shadow-none"
             >
               <span className="truncate text-ui text-muted-foreground">{item.label}</span>
               {item.series ? (

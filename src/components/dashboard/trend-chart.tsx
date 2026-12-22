@@ -35,7 +35,6 @@ const TYPES = [
   { value: "sparkline", label: "Sparkline", Icon: ChartSplineIcon },
 ] as const
 
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 })
 const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" })
 
 function reduce(values: number[], aggregate: TrendChartProps["aggregate"]) {
@@ -82,6 +81,7 @@ function TrendChart({
   const animate = !useReducedMotion()
   const id = React.useId().replace(/:/g, "")
   const full = new Intl.NumberFormat("en-US", format)
+  const axis = new Intl.NumberFormat("en-US", { ...format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 2 })
 
   const total = reduce(data.map((d) => d.value), aggregate)
   const prevTotal = reduce(data.map((d) => d.previous ?? 0), aggregate)
@@ -109,13 +109,13 @@ function TrendChart({
   const axes = !spark && (
     <>
       <CartesianGrid vertical={false} />
-      <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
-      <YAxis tickLine={false} axisLine={false} width={40} tickFormatter={(v: number) => compact.format(v)} />
+      <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={20} />
+      <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => axis.format(v)} />
     </>
   )
   const tooltip = (
     <ChartTooltip
-      cursor={type === "bar" ? undefined : false}
+      cursor={!spark}
       content={({ active, payload }) => {
         const point = payload?.[0]?.payload as TrendPoint | undefined
         if (!active || !point) return null
@@ -126,9 +126,9 @@ function TrendChart({
             {compare && point.previous != null && (
               <>
                 <Row color="var(--color-previous)" label={previousLabel} value={full.format(point.previous)} />
-                <div className="flex items-center justify-between gap-3 pt-0.5 shadow-[0_-1px_0_var(--border)]">
-                  <span className="pt-1 text-muted-foreground">Change</span>
-                  <span className="pt-1">
+                <div className="flex items-center justify-between gap-3 pt-1.5 shadow-[0_-1px_0_var(--border)]">
+                  <span className="text-muted-foreground">Change</span>
+                  <span className="flex">
                     <Change value={point.value} previous={point.previous} goodDirection={goodDirection} />
                   </span>
                 </div>
@@ -176,9 +176,9 @@ function TrendChart({
         {tooltip}
         {legend}
         {compare && (
-          <Area dataKey="previous" type="monotone" fill="none" stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} />
+          <Area dataKey="previous" type="monotone" fill="none" stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} animationDuration={820} />
         )}
-        <Area dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} dot={dot} isAnimationActive={animate} />
+        <Area dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} dot={dot} isAnimationActive={animate} animationDuration={820} />
       </AreaChart>
     )
   } else {
@@ -189,9 +189,9 @@ function TrendChart({
         {tooltip}
         {legend}
         {compare && (
-          <Line dataKey="previous" type="monotone" dot={false} stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} />
+          <Line dataKey="previous" type="monotone" dot={false} stroke="var(--color-previous)" strokeWidth={1.5} strokeDasharray="4 4" isAnimationActive={animate} animationDuration={820} />
         )}
-        <Line dataKey="value" type="monotone" dot={dot} stroke="var(--color-value)" strokeWidth={2} isAnimationActive={animate} />
+        <Line dataKey="value" type="monotone" dot={dot} stroke="var(--color-value)" strokeWidth={2} isAnimationActive={animate} animationDuration={820} />
       </LineChart>
     )
   }

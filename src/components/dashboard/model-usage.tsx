@@ -29,9 +29,10 @@ const MEASURES: Record<ModelUsageMeasure, { label: string; options: Intl.NumberF
 }
 // Models inside one provider share its hue and step down in strength, biggest first.
 const STRENGTH = [1, 0.62, 0.36, 0.2]
-const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 })
+const MONO = [100, 76, 54, 36, 22].map((n) => `color-mix(in srgb, var(--foreground) ${n}%, var(--card))`)
+const percent = new Intl.NumberFormat("en-US", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
-const colorOf = (g: Group, i: number) => (g.key === "other" ? "color-mix(in srgb, var(--foreground) 16%, var(--card))" : `var(--chart-${i + 1})`)
+const colorOf = (g: Group, i: number, mono = false) => (g.key === "other" ? "color-mix(in srgb, var(--foreground) 16%, var(--card))" : mono ? MONO[i % 5] : `var(--chart-${(i % 5) + 1})`)
 
 type Group = { key: string; name: string; total: number; parts: { name: string; value: number }[] }
 
@@ -90,8 +91,8 @@ function ModelUsage({
       ])
     ),
   }))
-  const config = Object.fromEntries(groups.map((g, i) => [g.key, { label: g.name, color: colorOf(g, i) }])) satisfies ChartConfig
-  const summary = `${m.label} by ${groupBy}, total ${fmt.format(grand)}. ${groups.map((g) => `${g.name} ${percent.format(g.total / grand)}`).join(", ")}.`
+  const config = Object.fromEntries(groups.map((g, i) => [g.key, { label: g.name, color: colorOf(g, i, mono) }])) satisfies ChartConfig
+  const summary = `${m.label} by ${groupBy}, total ${fmt.format(grand)}. ${groups.map((g) => `${g.name} ${percent.format(grand ? g.total / grand : 0)}`).join(", ")}.`
 
   return (
     <DashboardPanel title={title} {...props}>
@@ -123,13 +124,13 @@ function ModelUsage({
             dataKey="name"
             tickLine={false}
             axisLine={false}
-            width={104}
-            tick={({ x, y, payload }) => {
+            width={112}
+            tick={({ y, payload }) => {
               const name = String(payload.value)
               return (
-                <text x={x} y={y} dy={4} textAnchor="end" className="fill-muted-foreground text-caption">
+                <text x={0} y={y} dy={4} className="fill-muted-foreground text-caption">
                   <title>{name}</title>
-                  {name.length > 15 ? `${name.slice(0, 14).trimEnd()}\u2026` : name}
+                  {name.length > 17 ? `${name.slice(0, 16).trimEnd()}\u2026` : name}
                 </text>
               )
             }}
@@ -187,7 +188,7 @@ function ModelUsage({
         {groups.map((g, gi) => (
           <li key={g.key} className="min-w-0">
             <div className="flex items-center gap-2 text-ui">
-              <span aria-hidden className="size-2 shrink-0 rounded-dot" style={{ background: colorOf(g, gi) }} />
+              <span aria-hidden className="size-2 shrink-0 rounded-dot" style={{ background: colorOf(g, gi, mono) }} />
               <span className="min-w-0 flex-1 truncate font-medium">{g.name}</span>
               <span className="text-muted-foreground tabular-nums">{fmt.format(g.total)}</span>
               <span className="w-12 text-right font-medium tabular-nums">{percent.format(grand ? g.total / grand : 0)}</span>

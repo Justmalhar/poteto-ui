@@ -73,7 +73,7 @@ function StatDelta({ delta, lowerIsBetter = false, label, className, ...props }:
     <span data-slot="stat-delta" data-tone={tone} className={cn("flex min-w-0 items-center gap-1 text-caption text-muted-foreground", className)} {...props}>
       <Arrow
         aria-hidden
-        className={cn("size-3.5 shrink-0", tone === "good" && "text-ok", tone === "bad" && "text-destructive", tone === "flat" && "text-ink-3")}
+        className={cn("-ml-0.5 size-3.5 shrink-0", tone === "good" && "text-ok", tone === "bad" && "text-destructive", tone === "flat" && "text-ink-3")}
       />
       <span className="text-foreground tabular-nums">{deltaPct.format(Math.abs(delta))}</span>
       {label && <span data-slot="stat-delta-label" className="min-w-0 truncate">{label}</span>}
@@ -111,6 +111,8 @@ function StatCard({
   className,
   ...props
 }: StatCardProps) {
+  // Past about 12 characters the figure outgrows a quarter-width card, so it steps down a size.
+  const long = formatMetric(value, format).length > 12
   return (
     <div
       data-slot="stat-card"
@@ -118,7 +120,7 @@ function StatCard({
       className={cn("@container/stat flex min-w-0 flex-col gap-2 rounded-lg bg-card p-4 @max-[11rem]/stat:[&_[data-slot=stat-delta-label]]:hidden", className)}
       {...props}
     >
-      <div className="flex min-h-5 items-center justify-between gap-2">
+      <div className="flex min-h-5.5 items-center justify-between gap-2">
         <span className="truncate text-caption text-muted-foreground">{label}</span>
         {action}
       </div>
@@ -131,7 +133,7 @@ function StatCard({
         </>
       ) : (
         <>
-          <MetricValue value={value} format={format} className="text-[24px]/[28px] font-medium @[13rem]/stat:text-figure" />
+          <MetricValue value={value} format={format} className={cn("font-medium", long ? "text-heading @[18rem]/stat:text-figure" : "text-[24px]/[28px] @[13rem]/stat:text-figure")} />
           {delta !== undefined && <StatDelta delta={delta} lowerIsBetter={lowerIsBetter} label={deltaLabel} />}
           {series && <Sparkline series={series} className="mt-1" />}
         </>

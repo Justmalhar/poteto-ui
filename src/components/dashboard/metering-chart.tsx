@@ -25,8 +25,8 @@ type MeteringChartProps = Omit<React.ComponentProps<"section">, "title"> & {
 }
 
 function axisFormat(value: number, format: MetricFormat) {
-  if (format === "currency") return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value)
-  return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)
+  if (format === "currency") return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 }).format(value)
+  return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(value)
 }
 
 function MeteringChart({
@@ -52,6 +52,10 @@ function MeteringChart({
     live && bar.index === todayIndex ? (
       <Rectangle
         {...bar}
+        x={bar.x + 0.5}
+        y={bar.y + 0.5}
+        width={Math.max(0, bar.width - 1)}
+        height={Math.max(0, bar.height - 0.5)}
         fill={`url(#${id}-live)`}
         stroke="var(--color-value)"
         strokeWidth={1}
@@ -105,8 +109,8 @@ function MeteringChart({
             </pattern>
           </defs>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={16} />
-          <YAxis tickLine={false} axisLine={false} width={44} tickFormatter={(v: number) => axisFormat(v, format)} />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={16} />
+          <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => axisFormat(v, format)} />
           <ChartTooltip
             cursor={false}
             content={

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
+import { cn } from "@/lib/utils"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { NumberTicker } from "@/components/ai/number-ticker"
@@ -96,7 +97,7 @@ function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mon
         initialDimension={{ width: 320, height: height + 32 }}
       >
         <BarChart data={data} layout="vertical" margin={{ left: 0, right: 0, top: 0, bottom: 0 }} barCategoryGap={6}>
-          <XAxis type="number" hide domain={[0, total]} />
+          <XAxis type="number" hide domain={[0, total || 1]} />
           <YAxis
             yAxisId="label"
             type="category"
@@ -104,13 +105,13 @@ function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mon
             tickLine={false}
             axisLine={false}
             width={112}
-            tick={({ x, y, payload }) => {
+            tick={({ y, payload }) => {
               const row = data.find((d) => d.id === payload.value)
               const label = row?.label ?? ""
               return (
-                <text x={x} y={y} dy={4} textAnchor="end" className={row?.kind === "total" ? "fill-foreground text-caption font-medium" : "fill-muted-foreground text-caption"}>
+                <text x={0} y={y} dy={4} className={row?.kind === "total" ? "fill-foreground! text-caption font-medium" : "fill-muted-foreground text-caption"}>
                   <title>{label}</title>
-                  {label.length > 15 ? `${label.slice(0, 14).trimEnd()}\u2026` : label}
+                  {label.length > 17 ? `${label.slice(0, 16).trimEnd()}\u2026` : label}
                 </text>
               )
             }}
@@ -123,7 +124,11 @@ function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mon
             tickLine={false}
             axisLine={false}
             width={56}
-            tick={{ className: "tabular-nums" }}
+            tick={({ x, y, payload, index }) => (
+              <text x={Number(x) + 48} y={y} dy={4} textAnchor="end" className={cn("text-caption tabular-nums", index === rows.length ? "fill-foreground! font-medium" : "fill-muted-foreground")}>
+                {payload.value}
+              </text>
+            )}
           />
           <ChartTooltip
             cursor={false}
@@ -159,7 +164,7 @@ function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mon
               <ChartLegendContent payload={(["llm", "agent", "tool"] as const).filter((k) => steps.some((x) => x.kind === k)).map((k) => ({ value: k, dataKey: k, color: config[k].color, type: "square" }))} />
             )}
           />
-          <Bar yAxisId="label" dataKey="span" radius={4} minPointSize={2} isAnimationActive={animate}>
+          <Bar yAxisId="label" dataKey="span" radius={4} minPointSize={2} maxBarSize={20} isAnimationActive={animate}>
             {data.map((d) => (
               <Cell key={d.id} fill={`var(--color-${d.kind})`} />
             ))}
