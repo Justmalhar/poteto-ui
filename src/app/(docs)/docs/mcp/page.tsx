@@ -1,17 +1,12 @@
-import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { buttonVariants } from "@/components/ui/button"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { Code, DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
 import { highlight } from "@/components/docs/highlight"
+import { pageMetadata } from "@/components/docs/pages"
 import { MCP_NAME, MCP_URL, TOOL_SUMMARIES } from "@/lib/mcp/about"
 
-export const metadata: Metadata = {
-  title: "MCP server for coding agents",
-  description:
-    "Connect Claude Code, Cursor, VS Code, Codex or Claude to Poteto UI with one address. Your agent searches the components, reads their props and installs them.",
-  alternates: { canonical: "/docs/mcp" },
-}
+export const metadata = pageMetadata("/docs/mcp")
 
 const HTTP = { type: "http", url: MCP_URL }
 const json = (value: unknown) => JSON.stringify(value, null, 2)

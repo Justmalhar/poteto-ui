@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // Docs pages show component source, which they read from disk again when their cache expires.
   outputFileTracingIncludes: {
     "/{components,docs,md,llms-full,llms-full.txt,llms.txt,skill.md}/**": ["src/{components,catalog}/**/*.{ts,tsx}", "skills/**/*.md"],
-    "/mcp": ["src/{components,catalog}/**/*.{ts,tsx}"],
+    "/mcp": ["src/{components,catalog}/**/*.{ts,tsx}", "src/lib/utils.ts", "DESIGN.md"],
   },
   rewrites: async () => ({
     // An agent that asks a page for Markdown gets it at the same address, before the prerendered HTML is matched.

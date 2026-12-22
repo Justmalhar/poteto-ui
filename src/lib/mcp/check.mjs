@@ -61,8 +61,8 @@ const checks = {
     const names = [...textOf(await call("list_components")).matchAll(/^- ([a-z0-9-]+)/gm)].map((match) => match[1])
     assert.ok(names.length > 150)
     let longest = 0
-    for (let i = 0; i < names.length; i += 8) {
-      await Promise.all(names.slice(i, i + 8).map(async (name) => {
+    for (let i = 0; i < names.length; i += 4) {
+      await Promise.all(names.slice(i, i + 4).map(async (name) => {
         const reply = await call("get_component", { name })
         assert.ok(!reply.message.result.isError, name)
         longest = Math.max(longest, textOf(reply).length)
