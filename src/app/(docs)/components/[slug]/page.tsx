@@ -7,6 +7,7 @@ import { isScreen, TIER_LABELS } from "@/catalog/types"
 import { ExternalLinkIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
+import { ComponentFallback } from "@/components/docs/component-fallback"
 import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
@@ -29,7 +30,7 @@ export async function generateMetadata(props: PageProps<"/components/[slug]">): 
 
 export default function ComponentPage(props: PageProps<"/components/[slug]">) {
   return (
-    <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+    <Suspense fallback={<ComponentFallback />}>
       <ComponentDetail params={props.params} />
     </Suspense>
   )

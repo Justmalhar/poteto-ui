@@ -1,16 +1,20 @@
 import { getShadcnCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
 import type { InstallCommand } from "./install-tabs"
+import { cacheLife } from "next/cache"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { codeToHtml } from "shiki"
 
+// Source only changes with a deploy, so the default 15 minute lifetime would just make pages go stale.
 export async function readSource(path: string) {
   "use cache"
+  cacheLife("max")
   return readFile(join(/*turbopackIgnore: true*/ process.cwd(), path), "utf8")
 }
 
 export async function highlight(code: string, lang = "tsx") {
   "use cache"
+  cacheLife("max")
   return codeToHtml(code.trimEnd(), {
     lang,
     themes: { light: "github-light", dark: "github-dark-default" },

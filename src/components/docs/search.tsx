@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 import { BookOpenIcon, SearchIcon, ShapesIcon } from "lucide-react"
 import { CommandDialog, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
@@ -14,6 +14,14 @@ import type { Release } from "@/catalog/types"
 type SearchGroup = { tier: string; title: string; items: { name: string; title: string; description: string; release: Release; category: string }[] }
 
 const OpenSearch = createContext<() => void>(() => {})
+const Groups = createContext<SearchGroup[]>([])
+
+// What the nav already knows about a page, for the moment between a click and the page's own content.
+export function useNavEntry(name: string) {
+  const group = useContext(Groups).find((entry) => entry.items.some((item) => item.name === name))
+  const item = group?.items.find((entry) => entry.name === name)
+  return group && item && { section: group.title, title: item.title }
+}
 
 // Substring match on the title first, then on the other keywords, so "tool" finds Tool call, not Color.
 // Hyphens read as spaces, so "tool-call" also finds Tool call.
@@ -48,6 +56,13 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
+  // Load the highlighted result once typing pauses, so Enter paints at once.
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const warm = (value: string) => {
+    clearTimeout(settle.current)
+    if (value) settle.current = setTimeout(() => router.prefetch(value.startsWith("/") ? value : `/components/${value}`, { kind: "full" }), 150)
+  }
+
   const go = (href: string) => {
     setOpen(false)
     router.push(href)
@@ -55,9 +70,9 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
 
   return (
     <OpenSearch.Provider value={() => setOpen(true)}>
-      {children}
+      <Groups.Provider value={groups}>{children}</Groups.Provider>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search the docs" description="Find a page or a component" className="top-4 sm:top-1/4 sm:max-w-xl">
-        <Command loop filter={filter}>
+        <Command loop filter={filter} onValueChange={warm}>
           <CommandInput placeholder="Search components and guides" />
           <CommandList className="max-h-[min(420px,60dvh)]">
             <CommandEmpty>Nothing matches that search.</CommandEmpty>

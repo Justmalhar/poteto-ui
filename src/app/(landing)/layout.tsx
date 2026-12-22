@@ -1,5 +1,6 @@
 import { SearchProvider } from "@/components/docs/search"
 import { navGroups } from "@/components/docs/nav"
+import { PrefetchOnIntent } from "@/components/docs/prefetch-on-intent"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import { LandingNav } from "@/components/landing/landing-nav"
 import { LandingMotion } from "@/components/landing/motion"
@@ -13,6 +14,7 @@ export default function LandingLayout({ children }: LayoutProps<"/">) {
   }))
   return (
     <SearchProvider groups={groups}>
+      <PrefetchOnIntent />
       <LandingMotion>
         <div className="flex min-h-svh flex-col bg-background">
           <LandingNav />

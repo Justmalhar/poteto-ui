@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+import { PrefetchOnIntent } from "@/components/docs/prefetch-on-intent"
 import { DocsSidebar } from "@/components/docs/sidebar"
 import { SiteHeader } from "@/components/docs/site-header"
 import { SearchProvider } from "@/components/docs/search"
@@ -8,6 +9,7 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
   const groups = sidebarGroups()
   return (
     <SearchProvider groups={groups}>
+      <PrefetchOnIntent />
       <div className="flex min-h-svh bg-background">
         <Suspense fallback={<div className="hidden w-[272px] shrink-0 lg:block" />}>
           <DocsSidebar groups={groups} />
