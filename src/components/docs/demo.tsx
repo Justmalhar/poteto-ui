@@ -1,7 +1,7 @@
 "use client"
 
 import { lazy, Suspense } from "react"
-import { demoLoaders } from "@/catalog/generated"
+import { demoLoaders } from "@/catalog/demo-loaders"
 
 // lazy() defers the import until first render, so one entry per demo costs nothing up front.
 const demos = Object.fromEntries(Object.entries(demoLoaders).map(([id, loader]) => [id, lazy(loader)]))
