@@ -1,0 +1,39 @@
+{
+  "name": "artifact-panel",
+  "title": "Artifact Panel",
+  "description": "Keep a document or component beside the chat while the agent works on it",
+  "lead": "A panel for the thing you and an agent make together. Pick a part or select some text and say what should change. Every change is a version you can go back to. When you and the agent change the same part at once, you choose which text stays.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/artifact-panel.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "artifact-panel-1", "title": "A plan with four versions", "description": "Press Change on a part, or select some words, then ask. Step back through the versions to compare"},
+    {"id": "artifact-panel-2", "title": "Both changed the same part", "description": "The assistant finished while you were typing. Choose one text and keep both in the history"},
+    {"id": "artifact-panel-3", "title": "Preview failed", "description": "Read the code, ask for a fix, or open the last version that worked"},
+    {"id": "artifact-panel-4", "title": "Opened from a message", "description": "A card in the chat opens the panel in the same narrow column"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. Names the artifact."},
+    {"name": "state", "type": "ArtifactState", "description": "Required. One of writing, saved, edited, stopped, failed or conflict, each with its own data."},
+    {"name": "versions", "type": "ArtifactVersion[]", "description": "Required. Oldest first, each with who made it, a note and a time in words."},
+    {"name": "version", "type": "string", "description": "Required. The id of the version on screen."},
+    {"name": "onVersionChange", "type": "(id: string) => void", "description": "Required. Render that version as children."},
+    {"name": "children", "type": "ReactNode", "description": "The rendered artifact. The panel never turns agent text into markup, so put generated pages in a sandbox such as Web Preview."},
+    {"name": "kind", "type": "\"document\" | \"page\" | \"component\"", "default": "\"document\"", "description": "A document gets a reading column. The others fill the panel and can switch to code."},
+    {"name": "source", "type": "string", "description": "The text behind the artifact. Adds Copy, and the code view for pages and components."},
+    {"name": "onAsk", "type": "(request: string, target?: ArtifactTarget) => void", "description": "Adds the request field. The target holds the part and the selected text."},
+    {"name": "onStop", "type": "() => void", "description": "Turns the send button into a stop button while the agent writes."},
+    {"name": "onRestore", "type": "(id: string) => void", "description": "Adds Restore on older versions. Add a new version at the end, so nothing is lost."},
+    {"name": "onFix", "type": "(reason: string) => void", "description": "Adds Ask for a fix when the preview failed."},
+    {"name": "onResolve", "type": "(choices: Record<string, ArtifactChoice>) => void", "description": "Called with yours or agents for each clash."},
+    {"name": "onDownload", "type": "() => void", "description": "Adds a download button."},
+    {"name": "onClose", "type": "() => void", "description": "Adds a close button, and Escape while the request field is empty. Move the focus back to what opened the panel."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the panel."},
+    {"name": "ArtifactPart id", "type": "string", "description": "Required. Wrap a part of the artifact in it so people can ask about that part."},
+    {"name": "ArtifactPart label", "type": "string", "description": "Required. Names the part in the request."},
+    {"name": "ArtifactPart changed", "type": "boolean", "default": "false", "description": "Marks a part that is new or different in this version."},
+    {"name": "ArtifactCard open", "type": "boolean", "default": "false", "description": "Marks the card in the message whose artifact is in the panel."}
+  ]
+}

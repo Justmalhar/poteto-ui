@@ -1,0 +1,29 @@
+{
+  "name": "research-report",
+  "title": "Research Report",
+  "description": "Change the outline first, then read a long report while the agent still writes it",
+  "lead": "The outline comes first, with its time and price, so you can cut or add sections before the run costs anything. Then the report fills in place. The line you are reading stays still while text above it grows. Every section shows its sources, and says so when they are thin.",
+  "tier": "ai",
+  "category": "Knowledge",
+  "release": "v0.2",
+  "files": ["src/components/ai/research-report.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "research-report-1", "title": "A finished report", "description": "Five sections with numbered sources. One stands on thin evidence. Rewrite any section on its own"},
+    {"id": "research-report-2", "title": "From outline to report", "description": "Rename, move, remove or add a section and watch the price, then start the run"},
+    {"id": "research-report-3", "title": "A failed section, narrow", "description": "One source would not open. The rest is ready to read, and one section can try again"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. The question the report answers."},
+    {"name": "phase", "type": "\"outline\" | \"running\" | \"stopped\" | \"done\"", "description": "Required. Set running again while one section is rewritten."},
+    {"name": "sections", "type": "ReportSection[]", "description": "Required. Each is waiting, reading, writing, done or failed. Text is plain, with [2] to cite the second source."},
+    {"name": "sources", "type": "Source[]", "default": "[]", "description": "Every page the agent used. Add new ones at the end, so numbers never change."},
+    {"name": "estimate", "type": "string", "description": "Time and price of the outline as it stands."},
+    {"name": "onOutlineChange", "type": "(outline: ReportOutline) => void", "description": "Makes the outline editable before the run. Called on rename, move, remove and add."},
+    {"name": "onStart", "type": "() => void", "description": "Adds the button that starts the run."},
+    {"name": "onStop", "type": "() => void", "description": "Adds Stop while the report is written."},
+    {"name": "onRetry", "type": "(sectionId: string) => void", "description": "Adds a retry to a failed section."},
+    {"name": "onRewrite", "type": "(sectionId: string, request: string) => void", "description": "Adds Rewrite to each finished section."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the report."}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "test-results",
+  "title": "Test Results",
+  "description": "See which tests an agent's change broke, and which tests it changed to pass",
+  "lead": "A test run read the way a reviewer would. What this change broke comes first, apart from what failed before it. Tests the agent edited, turned off or removed get their own group with the lines it changed, because a green run can hide them.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/test-results.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Test reporters in continuous integration"],
+  "demos": [
+    {"id": "test-results-1", "title": "Two broken, two tampered with", "description": "Open a failure, see the assertion the agent made weaker, then ask for a fix"},
+    {"id": "test-results-2", "title": "A live run", "description": "Results land one by one. Stop it halfway to see what did not run"},
+    {"id": "test-results-3", "title": "Three kinds of green", "description": "Passing with changed tests, passing with an old failure, and all clear"},
+    {"id": "test-results-4", "title": "The run itself failed", "description": "A syntax error in 320px. Run it again to get results"}
+  ],
+  "props": [
+    {"name": "tests", "type": "TestResult[]", "description": "Required. Each has a status, and can say whether it passed before and what the agent did to it."},
+    {"name": "morePassed", "type": "number", "default": "0", "description": "Passed tests you leave out of the list, for a large suite."},
+    {"name": "status", "type": "\"running\" | \"done\" | \"stopped\"", "default": "\"done\"", "description": "Where the run stands."},
+    {"name": "error", "type": "string", "description": "Why the run itself broke. Replaces the results, because none can be trusted."},
+    {"name": "duration", "type": "string", "description": "Total time in words."},
+    {"name": "onRerun", "type": "(ids: string[]) => void", "description": "Adds a button that runs only the failed tests again."},
+    {"name": "onFix", "type": "(ids: string[]) => void", "description": "Adds Ask for a fix. Gets the tests that failed now and were not failing before."},
+    {"name": "onStop", "type": "() => void", "description": "Adds Stop while the tests run."},
+    {"name": "onOpenFile", "type": "(test: TestResult) => void", "description": "Adds Open the test to each row with details."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

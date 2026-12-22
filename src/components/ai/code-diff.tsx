@@ -54,6 +54,23 @@ function pairLines(lines: NumberedLine[]) {
 const variantOf = (type: DiffLine["type"]) => (type === "context" ? "default" : type)
 const MARK = { context: " ", added: "+", removed: "\u2212" }
 
+// Direction marks and zero width characters. They can make a line read one way and run another.
+const HIDDEN = /([\u061c\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff])/
+
+/** The text of one line, with characters nobody could see spelled out. */
+function DiffText({ text }: { text: string }) {
+  if (!HIDDEN.test(text)) return text
+  return text.split(HIDDEN).map((part, index) =>
+    index % 2 ? (
+      <mark key={index} title="Hidden character" className="mx-px rounded-dot bg-warn px-1 text-meta text-black select-none">
+        U+{part.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}
+      </mark>
+    ) : (
+      part
+    )
+  )
+}
+
 function Gutter({ value }: { value?: number }) {
   return <span className="inline-block w-[4ch] shrink-0 pe-[1ch] text-end text-ink-52 select-none">{value ?? ""}</span>
 }
@@ -72,7 +89,7 @@ function SplitSide({ rows, side, label }: { rows: ReturnType<typeof pairLines>; 
             >
               <Gutter value={line ? (side === 0 ? line.old : line.new) : undefined} />
               <span className={cn("w-[2ch] shrink-0 select-none", line?.type === "added" ? "text-ok" : "text-destructive")}>{line && line.type !== "context" ? MARK[line.type] : " "}</span>
-              <span>{line?.text || "\n"}</span>
+              <span>{line?.text ? <DiffText text={line.text} /> : "\n"}</span>
             </span>
           )
         })}
@@ -150,10 +167,10 @@ function FileDiffView({
                     <Gutter value={line.old} />
                     <Gutter value={line.new} />
                     <span className={cn("w-[2ch] shrink-0 select-none", line.type === "added" ? "text-ok" : "text-destructive")}>{MARK[line.type]}</span>
-                    <span>{line.text || "\n"}</span>
+                    <span>{line.text ? <DiffText text={line.text} /> : "\n"}</span>
                   </span>
                 ) : (
-                  line.text
+                  <DiffText text={line.text} />
                 )}
               </CodeBlockLine>
             ))}
@@ -170,5 +187,5 @@ function FileDiffView({
   )
 }
 
-export { FileDiffView, DiffStat, pairLines }
+export { FileDiffView, DiffStat, DiffText, pairLines }
 export type { FileDiffViewProps, FileDiff, DiffLine }

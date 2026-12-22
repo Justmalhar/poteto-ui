@@ -1,0 +1,30 @@
+{
+  "name": "diff-review",
+  "title": "Diff Review",
+  "description": "Keep or discard each change an agent made, across many files, from the keyboard",
+  "lead": "Every change in a set gets a yes or a no. Go through them with J and K, keep with Y, discard with N, and press C to tell the agent what to do instead. Conflicts wait for you even when you keep the rest. Choices and comments stay when a file is folded.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/diff-review.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Code review tools", "git add --patch"],
+  "demos": [
+    {"id": "diff-review-1", "title": "A payment fix in four files", "description": "One change is kept, and one is discarded with a reason. Press Next change, then use Y, N and C"},
+    {"id": "diff-review-2", "title": "Conflict and a failed apply", "description": "The agent changed a line you edited. Applying fails once and keeps every choice"},
+    {"id": "diff-review-3", "title": "One rename in 18 files", "description": "Hold Y to go through 36 changes, or keep a whole file at once"},
+    {"id": "diff-review-4", "title": "Narrow panel", "description": "The same review in 340px, with a comment on its way back to the agent"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. What the agent was asked to do."},
+    {"name": "files", "type": "ReviewFile[]", "description": "Required. Files with their hunks. A hunk can carry the agent's reason, and a conflict when the file changed underneath it."},
+    {"name": "onApply", "type": "(decisions: ReviewDecisions) => void", "description": "Required. Called once every change has a verdict. Comments are in the same object."},
+    {"name": "decisions", "type": "ReviewDecisions", "description": "Verdicts and comments by hunk id. Use defaultDecisions for uncontrolled."},
+    {"name": "defaultDecisions", "type": "ReviewDecisions", "default": "{}", "description": "Choices to start with, such as a saved review."},
+    {"name": "onDecisionsChange", "type": "(decisions: ReviewDecisions) => void", "description": "Called on every verdict and every letter of a comment."},
+    {"name": "status", "type": "\"reviewing\" | \"applying\" | \"applied\" | \"failed\"", "default": "\"reviewing\"", "description": "Set it from your request."},
+    {"name": "error", "type": "string", "description": "Why applying failed, and whether anything changed."},
+    {"name": "onUndo", "type": "() => void", "description": "Adds Undo after the changes were applied."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the review."}
+  ]
+}

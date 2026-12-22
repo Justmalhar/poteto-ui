@@ -1,0 +1,38 @@
+{
+  "name": "agent-schedule",
+  "title": "Agent Schedule",
+  "description": "Set when an agent repeats a task, in plain words, and see how each run went",
+  "lead": "A schedule you can read as a sentence. Change it and the next three runs and the monthly cost follow before you save. It says so when it paused itself after failures, when a run was skipped, and when you are in another time zone than the schedule.",
+  "tier": "ai",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": ["src/components/ai/agent-schedule.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    {"id": "agent-schedule-1", "title": "Every weekday morning", "description": "Edit the days or the time and read the next runs before you save. One run was skipped, and says why"},
+    {"id": "agent-schedule-2", "title": "A new schedule", "description": "The 31st of every month, explained for shorter months. Every hour is more than this plan allows"},
+    {"id": "agent-schedule-3", "title": "Paused itself, and a new time zone", "description": "Three failures turned one schedule off. The other asks which clock to follow"},
+    {"id": "agent-schedule-4", "title": "Narrow and paused", "description": "The same card in 320px, with times written as 4:00 pm"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. What the agent does each time."},
+    {"name": "schedule", "type": "Schedule", "description": "Required. Hourly, daily, weekly or monthly, with times as 24 hour text such as 09:00."},
+    {"name": "timeZone", "type": "string", "description": "Required. Named the way people say it, such as Lisbon time."},
+    {"name": "plan", "type": "SchedulePlan", "description": "Required. The next runs and the cost in words, from your server. The component never reads the clock."},
+    {"name": "draftPlan", "type": "SchedulePlan", "description": "The same for the schedule being edited. Leave it out while you work it out, and Save waits."},
+    {"name": "onDraftChange", "type": "(schedule: Schedule) => void", "description": "Called when editing starts and on every change."},
+    {"name": "onSave", "type": "(schedule: Schedule, overlap: ScheduleOverlap) => void", "description": "Adds Edit. Called with the new schedule."},
+    {"name": "overlap", "type": "\"skip\" | \"wait\"", "default": "\"skip\"", "description": "What happens when a run is due and the last one still goes."},
+    {"name": "status", "type": "\"active\" | \"paused\" | \"stopped\"", "default": "\"active\"", "description": "Stopped means it turned itself off. Say why with reason."},
+    {"name": "reason", "type": "string", "description": "Why it turned itself off, and what to do."},
+    {"name": "runs", "type": "ScheduleRun[]", "default": "[]", "description": "Past runs, newest first. The card shows three."},
+    {"name": "onActiveChange", "type": "(active: boolean) => void", "description": "Adds the switch."},
+    {"name": "onRunNow", "type": "() => void", "description": "Adds a button that runs the task once."},
+    {"name": "onOpenRun", "type": "(run: ScheduleRun) => void", "description": "Makes each past run a button."},
+    {"name": "zoneChange", "type": "{ to: string; detail: string }", "description": "Set it when the person is in another time zone than the schedule."},
+    {"name": "onZoneChange", "type": "(choice: \"keep\" | \"move\") => void", "description": "Adds the two answers to that."},
+    {"name": "isNew", "type": "boolean", "default": "false", "description": "Starts in the editor, for a schedule that does not exist yet. Pass draftPlan with it."},
+    {"name": "formatTime", "type": "(time: string) => string", "description": "Writes the time of the sentence your way, such as 4:00 pm."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Hairline ring around the card."}
+  ]
+}

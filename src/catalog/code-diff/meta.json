@@ -12,7 +12,8 @@
   "demos": [
     {"id": "code-diff-1", "title": "Unified diff", "description": "Old and new line numbers starting at line 12, with the file header to fold it away"},
     {"id": "code-diff-2", "title": "Split at width", "description": "Before and after side by side when the card is wide, unified when it is narrow"},
-    {"id": "code-diff-3", "title": "Changed files", "description": "Three files under a total count, with only the first one open"}
+    {"id": "code-diff-3", "title": "Changed files", "description": "Three files under a total count, with only the first one open"},
+    {"id": "code-diff-4", "title": "Hidden characters", "description": "Characters that can make code read one way and run another are spelled out"}
   ],
   "props": [
     {"name": "diff", "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }", "description": "Required. On FileDiffView. The file and its lines in order."},

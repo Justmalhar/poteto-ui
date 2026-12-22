@@ -579,6 +579,17 @@ Thread Map, Find in Thread, Response Compare, Live Transcript, Read Aloud and JS
 - **What was not said is shown as not said:** struck words were never heard, skipped code says it is not read aloud.
 - **A masked value is masked everywhere:** in rows, previews, search, copies and error excerpts.
 
+#### 10.3.32 What an agent hands back (v0.2)
+
+Artifact Panel, Diff Review, Research Report, Test Results and Agent Schedule.
+
+- **The verdict comes first,** in one sentence, and says what is new because of this change and what was already so.
+- **Nothing a person wrote is lost.** Comments survive folding, a failed apply keeps every choice, and both sides of a conflict stay in the history.
+- **A shortcut never settles a conflict.** "Keep the rest" stops at the ones that need a person.
+- **The line being read stays still** while text above it grows.
+- **Hidden characters are spelled out** in every diff, because they can make code read one way and run another.
+- **Schedules read as a sentence,** and show the next runs and the cost before they are saved.
+
 ### 10.4 Generative UI
 
 Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.
