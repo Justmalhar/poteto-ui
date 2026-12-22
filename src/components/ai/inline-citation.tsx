@@ -22,7 +22,7 @@ function InlineCitation({ index, source, className, delay = 200, ...props }: Inl
         delay={delay}
         aria-label={`Source ${index}: ${source.title}, ${domain}`}
         className={cn(
-          "hit-area mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-wash px-1 align-[2px] text-meta font-medium text-foreground tabular-nums no-underline outline-none transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash-firm active:scale-[0.96] focus-visible:shadow-focus data-[popup-open]:bg-wash-on",
+          "hit-area ms-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-wash px-1 align-[2px] text-meta font-medium text-foreground tabular-nums no-underline outline-none transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash-firm motion-safe:active:scale-[0.96] focus-visible:shadow-focus data-[popup-open]:bg-wash-on",
           className
         )}
         {...props}

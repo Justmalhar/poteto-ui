@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ai/empty-state"
 export default function EmptyStateDefault() {
   const [sent, setSent] = React.useState<string | null>(null)
   return (
-    <div className="flex w-full max-w-[640px] flex-col items-center gap-4 rounded-xl bg-background py-10">
+    <div className="flex w-full max-w-[640px] flex-col items-center gap-4 rounded-xl bg-background pt-10 pb-4">
       <EmptyState
         greeting="Good morning"
         description="What should we work on today?"

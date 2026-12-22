@@ -14,8 +14,8 @@ const countLines = (diff: FileDiff, type: DiffLine["type"]) => diff.lines.filter
 function DiffStat({ added, removed, className }: { added: number; removed: number; className?: string }) {
   return (
     <span className={cn("inline-flex shrink-0 gap-1.5 font-mono text-caption tabular-nums", className)}>
-      <span className="text-ok">+{added}</span>
-      <span className="text-destructive">-{removed}</span>
+      <span aria-hidden className={added ? "text-ok" : "text-muted-foreground"}>{MARK.added}{added}</span>
+      <span aria-hidden className={removed ? "text-destructive" : "text-muted-foreground"}>{MARK.removed}{removed}</span>
       <span className="sr-only">
         {added} lines added, {removed} removed
       </span>
@@ -60,7 +60,7 @@ function Gutter({ value }: { value?: number }) {
 
 function SplitSide({ rows, side, label }: { rows: ReturnType<typeof pairLines>; side: 0 | 1; label: string }) {
   return (
-    <pre aria-label={label} tabIndex={0} className="min-w-0 scrollbar-thin overflow-x-auto py-2 font-mono text-ui leading-5 outline-none focus-visible:shadow-focus">
+    <pre aria-label={label} tabIndex={0} className="min-w-0 scrollbar-thin overflow-x-auto py-2 font-mono text-ui leading-5 outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
       <code className="grid min-w-max">
         {rows.map((row, index) => {
           const line = row[side]
@@ -68,7 +68,7 @@ function SplitSide({ rows, side, label }: { rows: ReturnType<typeof pairLines>; 
             <span
               key={index}
               data-variant={line ? variantOf(line.type) : "empty"}
-              className="flex min-h-lh px-2 data-[variant=added]:bg-[color-mix(in_srgb,var(--pt-ok)_10%,transparent)] data-[variant=empty]:bg-wash-faint data-[variant=removed]:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
+              className="flex min-h-lh px-2 data-[variant=added]:bg-[color-mix(in_srgb,var(--pt-ok)_10%,transparent)] data-[variant=empty]:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] data-[variant=removed]:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
             >
               <Gutter value={line ? (side === 0 ? line.old : line.new) : undefined} />
               <span className={cn("w-[2ch] shrink-0 select-none", line?.type === "added" ? "text-ok" : "text-destructive")}>{line && line.type !== "context" ? MARK[line.type] : " "}</span>
@@ -141,7 +141,8 @@ function FileDiffView({
       </CodeBlockHeader>
       {open && (
         <>
-          <CodeBlockContent id={`${id}-body`} className={cn(split && "@2xl:hidden")}>
+          {/* No edge fade: it would cut the added and removed bands short of the block's edge. */}
+          <CodeBlockContent id={`${id}-body`} style={{ maskImage: "none" }} className={cn(split && "@2xl:hidden")}>
             {lines.map((line, index) => (
               <CodeBlockLine key={index} variant={variantOf(line.type)} className={cn(lineNumbers && "after:content-none")}>
                 {lineNumbers ? (

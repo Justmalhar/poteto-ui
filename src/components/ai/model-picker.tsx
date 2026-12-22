@@ -110,7 +110,7 @@ function ModelPicker({
         side={side}
         align={align}
         sideOffset={8}
-        className="w-72 max-w-[calc(100vw-2rem)] gap-0 rounded-lg bg-popover p-1.5 shadow-float ring-0 [--card:var(--popover)]"
+        className="w-72 max-w-[calc(100vw-2rem)] gap-0 rounded-lg bg-popover p-1 shadow-float ring-0 [--card:var(--popover)]"
       >
         <div
           role="radiogroup"
@@ -126,7 +126,7 @@ function ModelPicker({
               step(event.key === "Home" ? 0 : models.length - 1)
             }
           }}
-          className="flex max-h-[min(18rem,50svh)] flex-col gap-0.5 overflow-y-auto p-0.5"
+          className="flex max-h-[min(18rem,50svh)] scroll-p-1 flex-col gap-0.5 overflow-y-auto p-1"
         >
           {models.map((model, i) => {
             const selected = model.id === current?.id
@@ -141,7 +141,7 @@ function ModelPicker({
                 aria-checked={selected}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => pick(model.id)}
-                className="press relative flex min-h-9 w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-left outline-none transition-colors duration-[160ms] hover:bg-wash-faint focus-visible:shadow-focus"
+                className="press relative flex min-h-9 w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-left outline-none transition-[background-color,scale] duration-[160ms] hover:bg-wash-faint focus-visible:shadow-focus"
               >
                 {selected && (
                   <motion.span
@@ -167,7 +167,7 @@ function ModelPicker({
           })}
         </div>
         {effort && (
-          <div className="mt-1.5 flex items-center justify-between gap-3 px-2.5 pt-2 pb-1 shadow-[0_-1px_0_var(--border)]">
+          <div className="mx-1 mt-1 flex items-center justify-between gap-3 px-2.5 pt-2 pb-1.5 shadow-[0_-1px_0_var(--border)]">
             <span className="text-caption text-muted-foreground">Effort</span>
             <ToggleGroup
               aria-label="Reasoning effort"

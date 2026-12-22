@@ -81,12 +81,13 @@ function ComposerLoader({
   }
 
   return (
-    <div data-slot="composer-loader" data-active={active || undefined} aria-busy={active || undefined} className={cn("relative", className)} {...props}>
+    <div data-slot="composer-loader" data-active={active || undefined} aria-busy={active || undefined} className={cn("relative isolate", className)} {...props}>
       <div className="relative">{children}</div>
+      {/* Blended, so the light tints the slab and leaves solid ink, like the stop button, its own colour. */}
       <span
         ref={clipRef}
         aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-[450ms] ease-out-soft data-active:opacity-100 motion-reduce:duration-[160ms]"
+        className="pointer-events-none absolute inset-0 overflow-hidden opacity-0 mix-blend-multiply transition-opacity duration-[450ms] ease-out-soft data-active:opacity-100 motion-reduce:duration-[160ms] dark:mix-blend-screen"
         data-active={active || undefined}
         style={{ borderRadius: radius }}
       >

@@ -90,7 +90,7 @@ function AgentLimitBar({ meter, warnAt }: { meter: AgentLimitMeter; warnAt: numb
       className={cn("gap-y-2 [&_[data-slot=progress-track]]:h-2", fillClass[tone])}
     >
       <ProgressLabel className="text-ui">{meter.label}</ProgressLabel>
-      <span className="ml-auto text-ui text-muted-foreground tabular-nums data-[tone=full]:text-destructive" data-tone={tone}>
+      <span className="ml-auto text-ui text-muted-foreground tabular-nums data-[tone=full]:text-destructive-ink" data-tone={tone}>
         {text}
       </span>
     </Progress>
@@ -141,7 +141,7 @@ function AgentLimits({
         ))}
       </div>
       {(resetIn !== undefined || onUpgrade) && (
-        <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <Countdown seconds={resetIn} onReset={onReset} />
           {onUpgrade && (
             <Button size="sm" onClick={onUpgrade} className="ml-auto">

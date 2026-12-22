@@ -70,9 +70,10 @@ function AgentPlan({ steps, title = "Plan", stroke = true, className, ...props }
         {steps.map((step, index) => (
           <li key={index} data-status={step.status} className="flex h-8 min-w-0 items-center gap-2.5">
             <StepGlyph status={step.status} />
+            {/* No color transition: the shimmer text is transparent, so easing out of it blanks the label. */}
             <span
               className={cn(
-                "min-w-0 flex-1 truncate text-ui font-medium transition-colors duration-[260ms]",
+                "min-w-0 flex-1 truncate text-ui font-medium",
                 step.status === "running" && "text-shimmer",
                 step.status === "error" && "text-foreground",
                 (step.status === "done" || step.status === "pending") && "text-muted-foreground"

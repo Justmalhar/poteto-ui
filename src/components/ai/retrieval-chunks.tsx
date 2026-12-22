@@ -60,10 +60,11 @@ function RetrievalChunks({ chunks, className, ...props }: RetrievalChunksProps) 
           {chunks.map((chunk) => (
             <li key={chunk.id} className="flex flex-col gap-2 rounded-md bg-wash-faint p-3">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="min-w-0 flex-1 truncate text-ui font-medium">
-                  {chunk.document}
+                {/* The document name gives way first: the location is what tells two passages of one file apart. */}
+                <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+                  <span className="truncate text-ui font-medium">{chunk.document}</span>
                   {chunk.location ? (
-                    <span className="pl-1.5 text-caption font-medium text-muted-foreground">{chunk.location}</span>
+                    <span className="max-w-1/2 shrink-0 truncate text-caption font-medium text-muted-foreground">{chunk.location}</span>
                   ) : null}
                 </span>
                 <ChunkScore score={chunk.score} />

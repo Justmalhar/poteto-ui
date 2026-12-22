@@ -212,6 +212,8 @@ function ToolCallActions({ actions, open }: { actions: ToolCallAction[]; open: b
   const shown = actions.slice(0, ARC_ANGLES.length)
   return (
     <div data-slot="tool-call-actions" className="absolute top-0 right-0 z-0 size-0">
+      {/* Spans the gap between the card and the arc, so the pointer can reach a button without closing them. */}
+      {open && <span aria-hidden className="absolute -top-9 -left-[42px] h-[78px] w-[78px] pointer-coarse:hidden" />}
       {shown.map((action, i) => {
         const point = arcPoint(ARC_ANGLES[i])
         const delay = open ? i * 0.09 : (shown.length - 1 - i) * 0.05
@@ -312,7 +314,7 @@ function ToolCall({
         className={cn("relative z-10 flex flex-col rounded-lg bg-card", stroke && "shadow-ring")}
       >
         {hasBody ? (
-          <CollapsibleTrigger className="group/tool-head flex w-full min-w-0 items-center gap-3 rounded-lg p-4 text-left outline-none focus-visible:shadow-focus">
+          <CollapsibleTrigger className="group/tool-head flex w-full min-w-0 items-center gap-3 rounded-lg p-4 text-left outline-none focus-visible:shadow-focus motion-safe:active:not-data-disabled:scale-[0.99]">
             {head}
           </CollapsibleTrigger>
         ) : (

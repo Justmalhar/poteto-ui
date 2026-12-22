@@ -45,7 +45,7 @@ function MemoryChip({
           <span role="status" className="truncate text-muted-foreground">
             Forgotten
           </span>
-          <Button variant="ghost" size="xs" className="hover:bg-wash-firm" onClick={() => setPending(false)}>
+          <Button variant="ghost" size="xs" className="text-ui hover:bg-wash-firm" onClick={() => setPending(false)}>
             Undo
           </Button>
         </>

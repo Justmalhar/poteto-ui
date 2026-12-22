@@ -30,7 +30,7 @@ function lineText(line: TerminalLine) {
 function TerminalStatusPill({ status, exitCode }: { status: TerminalStatus; exitCode?: number }) {
   if (status === "running") {
     return (
-      <Badge variant="secondary" aria-live="polite">
+      <Badge variant="secondary" aria-live="polite" className="bg-card">
         <Spinner aria-hidden className="size-3" />
         Running
       </Badge>
@@ -102,14 +102,14 @@ function TerminalBlock({
         ref={contentRef}
         aria-live={status === "running" ? "off" : undefined}
         className="transition-[max-height] duration-[420ms] ease-fold motion-reduce:transition-none"
-        style={{ maxHeight: collapsed ? collapseAfter * LINE_PX + 24 : undefined }}
+        style={{ maxHeight: long ? (collapsed ? collapseAfter : lines.length + 1) * LINE_PX + 24 : undefined }}
       >
         {lines.map((line, index) => {
           const tone = typeof line === "string" ? undefined : line.tone
           return (
             <CodeBlockLine
               key={index}
-              className={cn(tone === "error" && "text-destructive", tone === "muted" && "text-muted-foreground")}
+              className={cn(tone === "error" && "text-destructive-ink", tone === "muted" && "text-muted-foreground")}
             >
               <motion.span initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.16, ease: "easeOut" }}>
                 {lineText(line)}
@@ -130,7 +130,7 @@ function TerminalBlock({
             size="xs"
             aria-expanded={expanded}
             onClick={() => setExpanded((value) => !value)}
-            className="-ms-1.5 text-muted-foreground hover:text-foreground"
+            className="-ms-2.5 text-muted-foreground hover:text-foreground"
           >
             {expanded ? "Collapse" : `Show all ${lines.length} lines`}
             <ChevronDownIcon

@@ -283,6 +283,8 @@ function VoiceOrb({ state, level: levelProp, muted: mutedProp = false, label, co
         ref={hostRef}
         className={cn(
           "relative block size-[82%] overflow-hidden rounded-full transition-[filter,opacity] duration-[420ms] [color:var(--orb-color)]",
+          // The sky is white at the top, so a hairline keeps the circle whole on a white slab.
+          "after:absolute after:inset-0 after:rounded-full after:shadow-ring-inset",
           // What shows before the shader draws, without WebGL, and at small sizes: the same sky, without the clouds.
           "bg-[linear-gradient(to_bottom,white_18%,color-mix(in_oklab,var(--orb-color)_48%,white)_46%,var(--orb-color)_78%)]",
           (muted || phase === "ended") && "opacity-45 saturate-0"

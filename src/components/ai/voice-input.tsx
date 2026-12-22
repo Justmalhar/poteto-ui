@@ -309,7 +309,7 @@ function VoiceInput({
           "group/voice relative h-14 max-w-full cursor-pointer touch-none overflow-hidden rounded-full bg-card text-title font-medium text-foreground outline-none select-none [-webkit-tap-highlight-color:transparent]",
           "[transition:width_420ms_cubic-bezier(0.3,1.28,0.4,1),scale_220ms_var(--pt-ease-out),box-shadow_160ms_ease] motion-reduce:[transition:width_1ms,box-shadow_160ms_ease]",
           "focus-visible:shadow-focus data-[phase=clip]:cursor-default",
-          pressable && "active:scale-[0.97]",
+          pressable && "motion-safe:active:scale-[0.97]",
           stroke && "shadow-ring-inset"
         )}
         style={{ width: open ? OPEN_W : IDLE_W, "--pull": pull.toFixed(3) } as React.CSSProperties}
@@ -410,7 +410,7 @@ function VoiceInput({
               aria-valuemin={0}
               aria-valuemax={Math.round(clip.duration / 1000)}
               aria-valuenow={0}
-              className="flex h-8 flex-1 cursor-ew-resize items-center justify-between rounded-dot outline-none focus-visible:shadow-focus group-data-[phase=cancel]/voice:[&_[data-bar]]:scale-y-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:opacity-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:[transition:scale_220ms_var(--pt-ease-drain),opacity_220ms_ease] [&_[data-bar]]:opacity-[clamp(0.3,calc((var(--prog)*var(--n)-var(--i))*99),1)]"
+              className="flex h-8 flex-1 cursor-ew-resize items-center justify-between rounded-xs outline-none focus-visible:shadow-focus group-data-[phase=cancel]/voice:[&_[data-bar]]:scale-y-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:opacity-0 group-data-[phase=cancel]/voice:[&_[data-bar]]:[transition:scale_220ms_var(--pt-ease-drain),opacity_220ms_ease] [&_[data-bar]]:opacity-[clamp(0.3,calc((var(--prog)*var(--n)-var(--i))*99),1)]"
               // --prog starts at 0 and paintProg owns it after mount, like aria-valuenow.
               style={{ "--n": n, "--prog": 0 } as React.CSSProperties}
               onPointerDown={(event) => {
@@ -455,7 +455,7 @@ function VoiceInput({
                 onDiscard?.()
                 close()
               }}
-              className="size-8 text-ink-52 hover:text-foreground group-data-[phase=cancel]/voice:opacity-0 [&_svg:not([class*='size-'])]:size-[18px]"
+              className="size-8 text-ink-3 hover:text-foreground group-data-[phase=cancel]/voice:opacity-0 [&_svg:not([class*='size-'])]:size-[18px]"
             >
               <XIcon />
             </Button>

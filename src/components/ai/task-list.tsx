@@ -90,7 +90,7 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
             onMove(index + 1)
           }
         }}
-        className="hit-area grid h-9 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-xs text-ink-3 outline-none transition-colors duration-[160ms] hover:text-foreground focus-visible:shadow-focus active:cursor-grabbing disabled:invisible group-data-dragging/task:cursor-grabbing"
+        className="hit-area grid h-9 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-xs text-ink-3 outline-none transition-[color,width] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus active:cursor-grabbing disabled:invisible disabled:w-1.5 motion-reduce:transition-none group-data-dragging/task:cursor-grabbing"
       >
         <GripVerticalIcon aria-hidden className="size-3.5" />
       </button>

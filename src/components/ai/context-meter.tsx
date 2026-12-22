@@ -113,6 +113,7 @@ function ContextMeter({
   const order = React.useMemo(() => kinds.map((_, i) => i).sort((a, b) => kinds[b].k - kinds[a].k), [kinds])
   const sizes = kinds.map((kind) => (compacted && kind.compactTo !== undefined ? kind.compactTo : kind.k))
   const used = sizes.reduce((a, b) => a + b, 0)
+  const full = used >= size
   const hotIndex = hot ? kinds.findIndex((kind) => kind.id === hot) : -1
   const target = hotIndex >= 0 ? sizes[hotIndex] : used
 
@@ -179,6 +180,7 @@ function ContextMeter({
             size="sm"
             data-quiet={compacted || undefined}
             onClick={toggle}
+            onPointerEnter={() => setHot(null)}
             className="bg-wash-firm text-ui hover:bg-wash-on data-quiet:bg-wash-faint data-quiet:text-ink-64 data-quiet:hover:bg-wash"
           >
             {compacted ? "Undo" : "Compact"}
@@ -206,8 +208,9 @@ function ContextMeter({
               data-dim={(hot !== null && kinds[i].id !== hot) || undefined}
               onPointerEnter={() => setHot(kinds[i].id)}
               className={cn(
-                "block min-w-[3px] basis-0 rounded-[2px] transition-[flex-grow,opacity] duration-[820ms,220ms] ease-fold motion-reduce:duration-[1ms,160ms] data-dim:opacity-[0.22]",
-                n === 0 && "rounded-l-xs"
+                "block min-w-[3px] basis-0 transition-[flex-grow,opacity] duration-[820ms,220ms] ease-fold motion-reduce:duration-[1ms,160ms] data-dim:opacity-[0.22]",
+                n === 0 && "rounded-l-xs",
+                full && n === order.length - 1 && "rounded-r-xs"
               )}
               style={{ flexGrow: sizes[i], background: color(i) }}
             />
@@ -215,7 +218,7 @@ function ContextMeter({
           <i
             data-dim={hot !== null || undefined}
             onPointerEnter={() => setHot(null)}
-            className="block min-w-[3px] basis-0 rounded-[2px] rounded-r-xs bg-track transition-[flex-grow,opacity] duration-[820ms,220ms] ease-fold motion-reduce:duration-[1ms,160ms] data-dim:opacity-[0.22]"
+            className={cn("block min-w-[3px] basis-0 rounded-r-xs bg-track transition-[flex-grow,opacity] duration-[820ms,220ms] ease-fold motion-reduce:duration-[1ms,160ms] data-dim:opacity-[0.22]", full && "hidden")}
             style={{ flexGrow: Math.max(size - used, 0) }}
           />
         </div>

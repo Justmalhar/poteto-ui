@@ -46,6 +46,8 @@ function ModelRouter({ models, presets = [], split: splitProp, defaultSplit, onS
   const [source, setSource] = React.useState<"preset" | "manual">("preset")
   const [hover, setHover] = React.useState<string | null>(null)
   const preset = presets.find((p) => ids.every((id) => (p.split[id] ?? 0) === (split[id] ?? 0)))?.id ?? ""
+  // The gap belongs to the later of two shares, so a model at 0% leaves none behind.
+  const firstShown = models.findIndex((m) => (split[m.id] ?? 0) > 0)
   const color = (m: RouterModel, i: number) => m.color ?? PALETTE[i % PALETTE.length]
   const price = models.reduce((sum, m) => sum + ((split[m.id] ?? 0) / 100) * m.price, 0)
   const quality = models.reduce((sum, m) => sum + ((split[m.id] ?? 0) / 100) * m.quality, 0)
@@ -84,20 +86,21 @@ function ModelRouter({ models, presets = [], split: splitProp, defaultSplit, onS
           <p className="text-caption font-medium text-muted-foreground">Projected price</p>
           <p className="mt-1 text-heading font-medium text-foreground">
             <NumberTicker value={price} format={{ style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 }} />
-            <span className="block text-caption font-medium text-muted-foreground @md:ms-1 @md:inline">per 1M tokens</span>
+            <span className="block text-caption font-medium tracking-normal text-muted-foreground @md:ms-1 @md:inline">per 1M tokens</span>
           </p>
         </div>
         <div className="rounded-md bg-wash-faint p-3">
           <p className="text-caption font-medium text-muted-foreground">Quality score</p>
           <p className="mt-1 text-heading font-medium text-foreground">
             <NumberTicker value={quality} format={{ maximumFractionDigits: 0 }} />
-            <span className="block text-caption font-medium text-muted-foreground @md:ms-1 @md:inline">of 100</span>
+            <span className="block text-caption font-medium tracking-normal text-muted-foreground @md:ms-1 @md:inline">of 100</span>
           </p>
         </div>
       </div>
       <div
         role="img"
         aria-label={`Traffic split: ${models.map((m) => `${m.name} ${split[m.id] ?? 0}%`).join(", ")}`}
+        onPointerLeave={() => setHover(null)}
         className="flex h-3 w-full overflow-hidden rounded-full"
       >
         {models.map((m, i) => (
@@ -105,12 +108,9 @@ function ModelRouter({ models, presets = [], split: splitProp, defaultSplit, onS
             key={m.id}
             data-dim={(hover && hover !== m.id) || undefined}
             onPointerEnter={() => setHover(m.id)}
-            onPointerLeave={() => setHover(null)}
-            className={cn("relative h-full min-w-0 transition-[width,opacity] data-dim:opacity-[0.22] motion-reduce:transition-none", motionClass)}
-            style={{ width: `${split[m.id] ?? 0}%` }}
-          >
-            <span className="absolute inset-y-0 start-px end-px rounded-dot" style={{ background: color(m, i) }} />
-          </span>
+            className={cn("h-full min-w-0 basis-0 transition-[flex-grow,margin,opacity] data-dim:opacity-[0.22] motion-reduce:transition-none", motionClass)}
+            style={{ flexGrow: split[m.id] ?? 0, marginInlineStart: i > firstShown && (split[m.id] ?? 0) > 0 ? 2 : 0, background: color(m, i) }}
+          />
         ))}
       </div>
       <ul className="flex flex-col gap-1">

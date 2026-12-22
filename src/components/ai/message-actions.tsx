@@ -94,7 +94,7 @@ function MessageActions({
       data-slot="message-actions"
       data-reveal={reveal}
       className={cn(
-        "flex items-center gap-0.5 transition-opacity duration-[160ms] ease-[ease]",
+        "flex items-center gap-0.5 first:-ms-1.5 transition-opacity duration-[160ms] ease-[ease]",
         reveal === "hover" &&
           "opacity-0 group-hover/message:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 has-aria-pressed:opacity-100",
         className
@@ -126,13 +126,13 @@ function MessageActions({
         <motion.span
           key={feedback === "like" ? `on${beat}` : "off"}
           className="grid"
-          initial={feedback === "like" && !reduce ? { scale: 0.4 } : false}
+          initial={beat > 0 && feedback === "like" && !reduce ? { scale: 0.4 } : false}
           animate={{ scale: 1 }}
           transition={BOUNCY}
         >
           <ThumbsUpIcon aria-hidden fill={feedback === "like" ? "currentColor" : "none"} />
         </motion.span>
-        <AnimatePresence>{feedback === "like" && !reduce && <Burst key={beat} />}</AnimatePresence>
+        <AnimatePresence>{beat > 0 && feedback === "like" && !reduce && <Burst key={beat} />}</AnimatePresence>
       </Button>
       <Button
         variant="ghost"

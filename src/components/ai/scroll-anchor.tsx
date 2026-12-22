@@ -47,7 +47,7 @@ function ScrollAnchor({ visible = true, count = 0, className, ...props }: Scroll
               <motion.span
                 key="badge"
                 aria-hidden
-                className="pointer-events-none absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-meta text-primary-foreground tabular-nums shadow-[0_0_0_2px_var(--card)]"
+                className="pointer-events-none absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-meta font-medium text-primary-foreground tabular-nums shadow-[0_0_0_2px_var(--card)]"
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: reduce ? 1 : 0.5 }}

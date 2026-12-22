@@ -160,7 +160,9 @@ function Composer({
       className={cn(
         "@container flex w-full flex-col gap-2 rounded-xl bg-card p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft motion-reduce:transition-none",
         stroke && "shadow-ring",
-        stacked && "rounded-lg p-2 focus-within:shadow-focus",
+        "has-[textarea:focus-visible]:shadow-focus",
+        !stacked && "[&>[data-slot=attachments]]:px-1 [&>[data-slot=attachments]]:pt-1",
+        stacked && "rounded-lg",
         "data-drag:bg-wash data-drag:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         disabled && "opacity-50 [&_button:disabled]:opacity-100",
         className
@@ -220,8 +222,7 @@ function Composer({
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              "block h-9 w-full resize-none rounded-sm bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground",
-              !stacked && "focus-visible:shadow-focus",
+              "block h-9 w-full resize-none scroll-fade-y rounded-sm bg-transparent px-1.5 py-2 text-title text-foreground outline-none placeholder:text-muted-foreground",
               "transition-[height] duration-[220ms] ease-fold motion-reduce:transition-none"
             )}
           />

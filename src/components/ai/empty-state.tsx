@@ -39,7 +39,7 @@ function EmptyState({
     >
       <div className="flex flex-col items-center gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[420ms] motion-safe:ease-out-soft">
         {artwork && <div aria-hidden className="mb-2">{artwork}</div>}
-        <h2 className={cn("font-display text-[28px]/8 font-semibold tracking-[-0.035em] text-balance text-foreground", artwork ? "@lg:text-[36px]/[1.15]" : "@lg:text-display")}>
+        <h2 className={cn("font-display text-[32px]/9 font-semibold tracking-[-0.012em] text-balance text-foreground", artwork ? "@lg:text-[36px]/[1.15]" : "@lg:text-display")}>
           {greeting}
         </h2>
         {description && <p className="text-prose text-balance text-muted-foreground">{description}</p>}

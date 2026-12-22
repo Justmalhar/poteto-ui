@@ -28,7 +28,7 @@ function ErrorState({
     <div
       data-slot="error-state"
       className={cn(
-        "flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-card py-2 pr-2 pl-3.5 shadow-ring",
+        "flex min-h-11 w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-card py-2 pr-2 pl-3.5 shadow-ring",
         className
       )}
       {...props}

@@ -62,13 +62,14 @@ function WebSearch({
           className="size-3.5 text-ink-3 transition-transform duration-[260ms] ease-out-soft group-data-[panel-open]/web-search:rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      {/* The bleed keeps the links' focus ring clear of the panel clip. */}
+      <CollapsibleContent className="-mx-1 px-1">
         <ol aria-live="polite" aria-busy={searching} className="flex flex-col gap-2 pt-1 pb-2">
           {queries.map((q, i) => {
             const live = searching && i === queries.length - 1 && q.results.length === 0
             return (
               <li
-                key={q.query}
+                key={i}
                 className="flex flex-col gap-0.5 animate-in fade-in-0 slide-in-from-top-1 duration-[220ms] ease-out-soft motion-reduce:animate-none"
               >
                 <div className="flex h-7 items-center gap-2 text-ui font-medium">
@@ -76,7 +77,7 @@ function WebSearch({
                   <span className={cn("truncate", live && "text-shimmer")}>{q.query}</span>
                 </div>
                 {q.results.length > 0 ? (
-                  <ul className="flex flex-col pl-5">
+                  <ul className="flex flex-col pl-4">
                     {q.results.map((source) => (
                       <li
                         key={source.url}

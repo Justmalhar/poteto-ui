@@ -25,7 +25,7 @@ function StoppedRun({
       {children}
       <div className="flex flex-wrap items-center gap-3">
         <Marker className="w-auto text-caption">
-          <MarkerIcon className="grid place-items-center">
+          <MarkerIcon className="grid w-2.5 place-items-center">
             <SquareIcon className="size-2.5 fill-current text-ink-3" />
           </MarkerIcon>
           <MarkerContent>{label}</MarkerContent>

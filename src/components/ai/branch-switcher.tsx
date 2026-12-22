@@ -18,7 +18,7 @@ function BranchSwitcher({ index, count, onIndexChange, className, ...props }: Br
       role="group"
       aria-label="Response versions"
       data-slot="branch-switcher"
-      className={cn("inline-flex items-center gap-0.5 text-caption font-medium text-muted-foreground", className)}
+      className={cn("inline-flex items-center gap-0.5 first:-ms-1.5 text-caption font-medium text-muted-foreground", className)}
       {...props}
     >
       <Button

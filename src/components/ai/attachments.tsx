@@ -107,18 +107,21 @@ function AttachmentTile({
   item: ComposerAttachment
   onRemove?: (id: string) => void
 }) {
-  const uploading = item.progress !== undefined
+  const reduce = useReducedMotion()
+  const uploading = item.progress !== undefined && !item.error
   const state = item.error ? "error" : uploading ? "uploading" : "done"
   const ring = (
     <AnimatePresence initial={false}>
       {uploading && (
         <motion.span
           key="ring"
-          className="grid place-items-center"
-          exit={{ opacity: 0, scale: 0.4 }}
+          className={cn("grid shrink-0 place-items-center", item.src && "absolute inset-0")}
+          exit={{ opacity: 0, scale: reduce ? 1 : 0.4 }}
           transition={{ duration: 0.22, ease: DRAIN }}
         >
-          <UploadRing progress={item.progress ?? 0} />
+          <span className={cn("grid place-items-center", item.src && "size-6 rounded-full glass")}>
+            <UploadRing progress={item.progress ?? 1} />
+          </span>
         </motion.span>
       )}
     </AnimatePresence>
@@ -126,16 +129,12 @@ function AttachmentTile({
 
   if (item.src) {
     return (
-      <Attachment state={state} className="size-14 min-w-0 has-data-[slot=attachment-media]:p-0">
+      <Attachment state={state} className="size-14 min-w-0 rounded-sm has-data-[slot=attachment-media]:p-0">
         <AttachmentMedia variant="image" className="size-14 rounded-sm group-data-[state=uploading]/attachment:opacity-60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.src} alt={item.name} />
         </AttachmentMedia>
-        {uploading && (
-          <span className="absolute inset-0 grid place-items-center rounded-sm">
-            <span className="grid size-6 place-items-center rounded-full glass">{ring}</span>
-          </span>
-        )}
+        {ring}
         {onRemove && <RemoveButton name={item.name} onClick={() => onRemove(item.id)} />}
       </Attachment>
     )
@@ -152,7 +151,7 @@ function AttachmentTile({
         <AttachmentTitle>{item.name}</AttachmentTitle>
         <AttachmentDescription>{item.error ? "Upload failed" : meta}</AttachmentDescription>
       </AttachmentContent>
-      <span className="shrink-0">{ring}</span>
+      {ring}
       {onRemove && <RemoveButton name={item.name} onClick={() => onRemove(item.id)} />}
     </Attachment>
   )

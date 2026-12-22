@@ -66,7 +66,7 @@ function AutonomyDial({
   return (
     <div data-slot="autonomy-dial" className={cn("@container flex w-full min-w-0 flex-col gap-4 rounded-lg bg-card p-4", stroke && "shadow-ring", className)} {...props}>
       <div className="flex flex-col gap-2">
-        <p id={`${id}-label`} className="text-label font-medium text-foreground">
+        <p id={`${id}-label`} className="px-1 text-label font-medium text-foreground">
           Autonomy
         </p>
         <div
@@ -99,7 +99,7 @@ function AutonomyDial({
                 tabIndex={checked ? 0 : -1}
                 onClick={() => select(i)}
                 className={cn(
-                  "relative h-8 min-w-0 rounded-full px-2 text-ui font-medium outline-none transition-colors duration-[160ms] focus-visible:shadow-focus active:scale-[0.96] motion-reduce:transition-none",
+                  "relative h-8 min-w-0 rounded-full px-2 text-ui font-medium outline-none transition-[color,scale] duration-[160ms] ease-out-soft focus-visible:shadow-focus motion-safe:active:scale-[0.96] motion-reduce:transition-none",
                   checked ? "text-foreground" : "text-ink-64 hover:text-foreground"
                 )}
               >
@@ -116,13 +116,18 @@ function AutonomyDial({
             )
           })}
         </div>
-        <div className="flex items-center gap-1 px-1" aria-hidden>
+        <div className="mx-1 flex gap-0.5 overflow-hidden rounded-full" aria-hidden>
           {STOPS.map((s, i) => (
-            <span key={s.value} className={cn("h-1 flex-1 rounded-full transition-colors duration-[260ms] motion-reduce:transition-none", i <= index ? "bg-primary" : "bg-track")} />
+            <span key={s.value} className={cn("h-1 flex-1 transition-colors duration-[260ms] motion-reduce:transition-none", i <= index ? "bg-primary" : "bg-track")} />
           ))}
         </div>
-        {/* The live region is the stable wrapper; the keyed paragraph remounts on every change. */}
-        <div aria-live="polite" className="relative min-h-12">
+        {/* The live region is the stable wrapper; the keyed paragraph remounts on every change. The hidden copies hold the height of the longest description, so switching never moves the list below. */}
+        <div aria-live="polite" className="grid *:col-start-1 *:row-start-1">
+          {STOPS.map((s) => (
+            <p key={s.value} aria-hidden className="invisible px-1 text-ui font-normal">
+              {s.description}
+            </p>
+          ))}
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={stop.value}

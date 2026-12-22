@@ -98,11 +98,11 @@ const BADGE: Record<AgentPresence, string | null> = {
 function AgentStack({ agents, size = "sm", className }: { agents: RosterAgent[]; size?: "default" | "sm" | "xs"; className?: string }) {
   const label = agents.map((agent) => `${agent.name} ${PRESENCE_LABEL[agent.status].toLowerCase()}`).join(", ")
   return (
-    <AvatarGroup role="img" aria-label={label} className={className}>
+    <AvatarGroup role="img" aria-label={label} className={cn(size !== "default" && "-space-x-0.5", className)}>
       {agents.map((agent) => {
         const badge = BADGE[agent.status]
         return (
-          <AgentAvatar key={agent.id} agent={agent} size={size} className={cn(agent.status === "idle" && "opacity-60")}>
+          <AgentAvatar key={agent.id} agent={agent} size={size} className={cn(agent.status === "idle" && "[&_svg]:opacity-60")}>
             {badge && <AvatarBadge className={badge} />}
           </AgentAvatar>
         )

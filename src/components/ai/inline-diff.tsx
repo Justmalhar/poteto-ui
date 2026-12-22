@@ -134,53 +134,58 @@ function InlineDiff({ original, revised, onChange, title = "Suggested edits", st
           if (state !== "pending") return <React.Fragment key={index}>{state === "accepted" ? segment.added : segment.removed}</React.Fragment>
           const n = changes.indexOf(segment) + 1
           const label = segment.removed && segment.added ? `replace "${segment.removed.trim()}" with "${segment.added.trim()}"` : segment.added ? `add "${segment.added.trim()}"` : `remove "${segment.removed.trim()}"`
+          const spaced = (edge: RegExp) => (edge.test(segment.removed) || edge.test(segment.added) ? " " : null)
           return (
-            <span
-              key={index}
-              ref={(el) => {
-                if (el) refs.current.set(segment.id, el)
-                else refs.current.delete(segment.id)
-              }}
-              role="group"
-              tabIndex={0}
-              data-change-id={segment.id}
-              aria-label={`Change ${n} of ${changes.length}: ${label}`}
-              aria-keyshortcuts="Y N"
-              className="group/change rounded-xs outline-none transition-shadow duration-[160ms] focus-visible:shadow-focus motion-reduce:transition-none"
-            >
-              {segment.removed && (
-                <del className="rounded-xs bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] px-0.5 text-muted-foreground decoration-destructive/70">
-                  {segment.removed.trim()}
-                </del>
-              )}
-              {segment.added && (
-                <ins className={cn("rounded-xs bg-[color-mix(in_srgb,var(--pt-ok)_14%,var(--card))] px-0.5 no-underline", segment.removed && "ms-1")}>{segment.added.trim()}</ins>
-              )}
-              <span className="ms-0.5 inline-flex translate-y-0.5 gap-0.5 align-baseline">
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  aria-label="Accept"
-                  onClick={() => decide(segment.id, "accepted")}
-                  className="press relative grid size-5 place-items-center rounded-full bg-wash text-ok transition-colors duration-[160ms] hover:bg-wash-firm after:absolute after:-inset-1.5"
-                >
-                  <CheckIcon aria-hidden className="size-3" strokeWidth={2.5} />
-                </button>
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  aria-label="Reject"
-                  onClick={() => decide(segment.id, "rejected")}
-                  className="press relative grid size-5 place-items-center rounded-full bg-wash text-destructive transition-colors duration-[160ms] hover:bg-wash-firm after:absolute after:-inset-1.5"
-                >
-                  <XIcon aria-hidden className="size-3" strokeWidth={2.5} />
-                </button>
+            <React.Fragment key={index}>
+              {spaced(/^\s/)}
+              <span
+                ref={(el) => {
+                  if (el) refs.current.set(segment.id, el)
+                  else refs.current.delete(segment.id)
+                }}
+                role="group"
+                tabIndex={0}
+                data-change-id={segment.id}
+                aria-label={`Change ${n} of ${changes.length}: ${label}`}
+                aria-keyshortcuts="Y N"
+                className="group/change rounded-xs outline-none transition-shadow duration-[160ms] focus-visible:shadow-focus motion-reduce:transition-none"
+              >
+                {segment.removed && (
+                  <del className="rounded-xs box-decoration-clone bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] px-0.5 text-muted-foreground decoration-destructive/70">
+                    {segment.removed.trim()}
+                  </del>
+                )}
+                {segment.removed && segment.added && " "}
+                {segment.added && (
+                  <ins className="rounded-xs box-decoration-clone bg-[color-mix(in_srgb,var(--pt-ok)_14%,var(--card))] px-0.5 no-underline">{segment.added.trim()}</ins>
+                )}
+                <span className="ms-0.5 inline-flex translate-y-0.5 gap-0.5 align-baseline">
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label="Accept"
+                    onClick={() => decide(segment.id, "accepted")}
+                    className="press relative grid size-5 place-items-center rounded-full bg-wash text-ok transition-[background-color,scale] duration-[160ms] hover:bg-wash-firm after:absolute after:-inset-1.5"
+                  >
+                    <CheckIcon aria-hidden className="size-3" strokeWidth={2.5} />
+                  </button>
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label="Reject"
+                    onClick={() => decide(segment.id, "rejected")}
+                    className="press relative grid size-5 place-items-center rounded-full bg-wash text-destructive transition-[background-color,scale] duration-[160ms] hover:bg-wash-firm after:absolute after:-inset-1.5"
+                  >
+                    <XIcon aria-hidden className="size-3" strokeWidth={2.5} />
+                  </button>
+                </span>
               </span>
-            </span>
+              {spaced(/\s$/)}
+            </React.Fragment>
           )
         })}
       </p>
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
         <p className="me-auto hidden items-center gap-1 text-caption font-medium text-muted-foreground @md:flex">
           <Kbd>Tab</Kbd> next <Kbd>Y</Kbd> accept <Kbd>N</Kbd> reject
         </p>
