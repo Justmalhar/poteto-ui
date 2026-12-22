@@ -19,7 +19,7 @@ export default function CheckboxIndeterminate() {
         />
         Allow all tools
       </Label>
-      <div className="flex flex-col gap-3 pl-7">
+      <div className="flex flex-col gap-3 pl-[26px]">
         {TOOLS.map((tool) => (
           <Label key={tool} className="text-muted-foreground">
             <Checkbox

@@ -4,7 +4,7 @@ const CELLS = [0, 1, 2, 3, 4, 5]
 
 export default function InputOtpStates() {
   return (
-    <div className="flex flex-col gap-5 rounded-lg bg-card px-2 py-5">
+    <div className="flex max-w-full flex-col gap-5 rounded-lg bg-card p-5">
       <InputOTP maxLength={6} disabled defaultValue="190245" aria-label="Expired code">
         <InputOTPGroup>
           {CELLS.map((index) => (

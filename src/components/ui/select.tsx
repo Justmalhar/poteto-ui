@@ -29,7 +29,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit min-w-0 max-w-full items-center justify-between gap-2 rounded-sm bg-transparent pe-2.5 ps-3 text-ui font-medium whitespace-nowrap shadow-[inset_0_0_0_1px_var(--input)] outline-none select-none transition-[background-color,box-shadow] motion-reduce:transition-none duration-[160ms] ease-out-soft hover:bg-wash-faint focus-visible:shadow-focus forced-colors:outline-1 forced-colors:focus-visible:outline-2 aria-invalid:focus-visible:shadow-focus data-popup-open:bg-wash disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3",
+        "flex w-fit min-w-0 max-w-full items-center justify-between gap-2 rounded-sm bg-transparent pe-2.5 ps-3 text-ui font-medium whitespace-nowrap shadow-ring outline-none select-none transition-[background-color,box-shadow] motion-reduce:transition-none duration-[160ms] ease-out-soft hover:bg-wash-faint focus-visible:shadow-focus forced-colors:outline-1 forced-colors:focus-visible:outline-2 aria-invalid:focus-visible:shadow-focus data-popup-open:bg-wash disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3",
         className
       )}
       {...props}
@@ -69,7 +69,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-[min(10rem,var(--available-width))] max-w-(--available-width) flex-col overflow-hidden rounded-lg data-[align-trigger=true]:animate-none",
+            "relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-[min(10rem,var(--available-width))] max-w-(--available-width) flex-col overflow-hidden rounded-lg data-[side=none]:min-w-[max(10rem,calc(var(--anchor-width)+--spacing(2)))] data-[align-trigger=true]:animate-none",
             floatMotion,
             className
           )}

@@ -198,7 +198,7 @@ function DateRangePanel({
             })}
           </ul>
         )}
-        <div className={cn("flex justify-center", mobile ? "p-2" : "p-3")}>
+        <div className="flex grow justify-center p-3">
           <Calendar
             mode="range"
             timeZone="UTC"
@@ -210,7 +210,7 @@ function DateRangePanel({
             numberOfMonths={months}
             endMonth={today}
             disabled={{ after: today }}
-            className={mobile ? "p-2 [--cell-size:--spacing(8)]" : undefined}
+            className={cn("p-0", mobile && "[--cell-size:--spacing(8)]")}
             classNames={{ months: "relative flex flex-wrap gap-x-6 gap-y-4" }}
           />
         </div>

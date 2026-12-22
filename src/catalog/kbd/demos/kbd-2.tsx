@@ -12,7 +12,7 @@ export default function KbdChords() {
       {shortcuts.map((shortcut) => (
         <div key={shortcut.label} className="flex items-center justify-between">
           <dt className="text-ui text-muted-foreground">{shortcut.label}</dt>
-          <dd>
+          <dd className="flex">
             <KbdGroup>
               {shortcut.keys.map((key) => (
                 <Kbd key={key}>{key}</Kbd>

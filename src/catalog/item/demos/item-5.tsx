@@ -12,7 +12,7 @@ export default function ItemAttachments() {
     <ItemGroup className="w-full max-w-sm gap-0 rounded-lg bg-card p-1 shadow-ring">
       {files.map((file, index) => (
         <div key={file.name} role="listitem">
-          {index > 0 && <ItemSeparator className="my-0" />}
+          {index > 0 && <ItemSeparator className="mx-3 my-0 data-horizontal:w-auto" />}
           <Item size="sm">
             <ItemMedia variant="icon"><file.icon /></ItemMedia>
             <ItemContent>
@@ -20,7 +20,7 @@ export default function ItemAttachments() {
               <ItemDescription>{file.meta}</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <Button variant="ghost" size="icon-sm" aria-label={`Remove ${file.name}`}><XIcon /></Button>
+              <Button variant="ghost" size="icon-sm" className="text-ink-3 hover:text-foreground" aria-label={`Remove ${file.name}`}><XIcon /></Button>
             </ItemActions>
           </Item>
         </div>

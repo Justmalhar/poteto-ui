@@ -36,7 +36,7 @@ const inputGroupAddonVariants = cva(
         "inline-start": "order-first ps-3 has-[>button]:ps-1.5 has-[>kbd]:ps-2",
         "inline-end": "order-last pe-3 has-[>button]:pe-1.5 has-[>kbd]:pe-2",
         "block-start": "order-first w-full justify-start px-3 pt-2.5 group-has-[>input]/input-group:pt-2.5 [.border-b]:pb-2.5",
-        "block-end": "order-last w-full justify-start px-3 pb-2.5 group-has-[>input]/input-group:pb-2.5 [.border-t]:pt-2.5",
+        "block-end": "order-last w-full justify-start px-3 pb-2.5 group-has-[>input]/input-group:pb-2.5 has-[button]:px-2 has-[button]:pb-2 [.border-t]:pt-2.5",
       },
     },
     defaultVariants: {
@@ -102,7 +102,7 @@ function InputGroupButton({
       type={type}
       data-size={size}
       variant={variant}
-      className={(state) => cn(inputGroupButtonVariants({ size }), typeof className === "function" ? className(state) : className)}
+      className={(state) => cn(inputGroupButtonVariants({ size }), variant === "ghost" && size?.startsWith("icon") && "text-ink-3 hover:text-foreground", typeof className === "function" ? className(state) : className)}
       {...props}
     />
   )

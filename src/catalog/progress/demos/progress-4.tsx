@@ -11,9 +11,9 @@ export default function ProgressAttachment() {
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="truncate text-ui font-medium">annual-report-2026.pdf</span>
-          <Progress value={46} aria-label="Uploading annual-report-2026.pdf" />
+          <Progress value={46} className="*:data-[slot=progress-track]:bg-rule" aria-label="Uploading annual-report-2026.pdf" />
         </div>
-        <Button variant="ghost" size="icon-xs" aria-label="Cancel upload"><XIcon /></Button>
+        <Button variant="ghost" size="icon-xs" className="text-ink-3 hover:text-foreground" aria-label="Cancel upload"><XIcon /></Button>
       </div>
       <p className="px-2 pb-1 text-title text-muted-foreground">Summarize the risks section</p>
     </div>

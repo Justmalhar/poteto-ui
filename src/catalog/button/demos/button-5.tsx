@@ -7,11 +7,11 @@ export default function ButtonMessageActions() {
       <p className="text-prose text-foreground">
         The context window holds 200K tokens. Compaction summarizes older turns once you pass 80 percent.
       </p>
-      <div className="flex items-center gap-0.5 text-ink-3">
-        <Button variant="ghost" size="icon-sm" aria-label="Copy"><CopyIcon /></Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Regenerate"><RefreshCwIcon /></Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Good response"><ThumbsUpIcon /></Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Bad response"><ThumbsDownIcon /></Button>
+      <div className="flex items-center -ms-1.5 gap-0.5">
+        <Button variant="ghost" size="icon-sm" className="text-ink-3 hover:text-foreground" aria-label="Copy"><CopyIcon /></Button>
+        <Button variant="ghost" size="icon-sm" className="text-ink-3 hover:text-foreground" aria-label="Regenerate"><RefreshCwIcon /></Button>
+        <Button variant="ghost" size="icon-sm" className="text-ink-3 hover:text-foreground" aria-label="Good response"><ThumbsUpIcon /></Button>
+        <Button variant="ghost" size="icon-sm" className="text-ink-3 hover:text-foreground" aria-label="Bad response"><ThumbsDownIcon /></Button>
       </div>
     </div>
   )

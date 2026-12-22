@@ -63,7 +63,7 @@ function ComboboxInput({
   showClear?: boolean
 }) {
   return (
-    <InputGroup className={typeof className === "function" ? "w-auto" : cn("w-auto", className)}>
+    <ComboboxPrimitive.InputGroup render={<InputGroup className={typeof className === "function" ? "w-auto" : cn("w-auto", className)} />}>
       <ComboboxPrimitive.Input
         className={typeof className === "function" ? className : undefined}
         render={<InputGroupInput disabled={disabled} />}
@@ -84,7 +84,7 @@ function ComboboxInput({
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroupAddon>}
       {children}
-    </InputGroup>
+    </ComboboxPrimitive.InputGroup>
   )
 }
 
@@ -115,7 +115,7 @@ function ComboboxContent({
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
-            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[min(calc(var(--anchor-width)+--spacing(7)),var(--available-width))] overflow-hidden rounded-lg data-[chips=true]:min-w-[min(var(--anchor-width),var(--available-width))] *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0",
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) overflow-hidden rounded-lg has-[>[data-slot=input-group]]:min-w-[min(calc(var(--anchor-width)+--spacing(7)),var(--available-width))] *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0",
             floatMotion,
             className
           )}
@@ -236,7 +236,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1 rounded-sm bg-transparent px-3 py-1 text-ui shadow-[inset_0_0_0_1px_var(--input)] transition-[background-color,box-shadow] duration-[160ms] ease-out-soft hover:bg-wash-faint focus-within:shadow-[inset_0_0_0_1px_var(--ring)] has-aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] has-data-[slot=combobox-chip]:px-1.5 motion-reduce:transition-none",
+        "flex min-h-9 flex-wrap items-center gap-1 rounded-sm bg-transparent px-3 py-1 text-ui shadow-ring transition-[background-color,box-shadow] duration-[160ms] ease-out-soft not-has-data-[slot=combobox-chip]:hover:bg-wash-faint focus-within:bg-transparent focus-within:shadow-[0_0_0_1px_var(--ring)] has-aria-invalid:shadow-[0_0_0_1px_var(--destructive)] has-data-[slot=combobox-chip]:px-1.5 motion-reduce:transition-none",
         className
       )}
       {...props}

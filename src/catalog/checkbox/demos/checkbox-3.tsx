@@ -17,7 +17,7 @@ export default function CheckboxStates() {
           <Checkbox aria-invalid />
           I agree to the usage policy
         </Label>
-        <p className="pl-7 text-caption text-destructive-ink">Accept the policy to continue.</p>
+        <p className="pl-[26px] text-caption text-destructive-ink">Accept the policy to continue.</p>
       </div>
     </div>
   )
