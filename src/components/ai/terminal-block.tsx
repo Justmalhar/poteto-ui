@@ -111,7 +111,7 @@ function TerminalBlock({
               key={index}
               className={cn(tone === "error" && "text-destructive-ink", tone === "muted" && "text-ink-3")}
             >
-              <motion.span initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.16, ease: "easeOut" }}>
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={reduce ? { duration: 0 } : { duration: 0.16, ease: "easeOut" }}>
                 {lineText(line)}
               </motion.span>
             </CodeBlockLine>

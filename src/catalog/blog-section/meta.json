@@ -1,0 +1,24 @@
+{
+  "name": "blog-section",
+  "title": "Blog Section",
+  "description": "Posts as a readable list, led by one large story, with categories and search",
+  "lead": "The layout is set in type, so it looks finished when no post has artwork and makes room when one does. Categories and search narrow the list in place, and a search with no match offers a way back.",
+  "tier": "section",
+  "category": "Content",
+  "release": "v0.2",
+  "files": ["src/components/sections/blog-section.tsx", "src/components/sections/blog-section-data.ts"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "blog-section-1", "title": "Lead story and list", "description": "Seven posts with categories, search and a button for the rest" },
+    { "id": "blog-section-2", "title": "Read next", "description": "Three rows with no lead story or filters, for the end of another page" },
+    { "id": "blog-section-3", "title": "Every length", "description": "Very long, very short and unbreakable titles in a narrow column" }
+  ],
+  "props": [
+    { "name": "posts", "type": "BlogPost[]", "default": "BLOG_POSTS", "description": "Posts of id, title, excerpt, category, date, minutes and href, with an optional author and image." },
+    { "name": "featured", "type": "string | null", "default": "the first post", "description": "The id of the post to lead with. Pass null for a plain list." },
+    { "name": "filters", "type": "boolean", "default": "true", "description": "Shows the category switch and the search field." },
+    { "name": "limit", "type": "number", "default": "4", "description": "Posts shown before Show more." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
+  ]
+}

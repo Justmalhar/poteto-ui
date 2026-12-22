@@ -1,0 +1,24 @@
+{
+  "name": "bento-section",
+  "title": "Bento Section",
+  "description": "Product ideas in one asymmetric grid, each shown by a working component",
+  "lead": "Every tile holds a real part of the library: a plan that runs, a diff that passes its tests, an approval you can press. Scenes play once when they scroll into view and rest on the finished frame. Tiles keep their reading order at every width.",
+  "tier": "section",
+  "category": "Features",
+  "release": "v0.2",
+  "files": ["src/components/sections/bento-section.tsx", "src/components/sections/bento-section-scenes.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "demos": [
+    { "id": "bento-section-1", "title": "Six tiles", "description": "A plan, a diff, sources, spend, an approval you can press and a voice reply" },
+    { "id": "bento-section-2", "title": "Linked tiles", "description": "The whole tile opens a page, while the buttons inside keep working" },
+    { "id": "bento-section-3", "title": "Your own scenes", "description": "Shipped scenes beside custom ones, in a narrow column" }
+  ],
+  "props": [
+    { "name": "tiles", "type": "BentoTile[]", "default": "BENTO_TILES", "description": "Tiles of id, title, description, size, href and scene. Any React node can be a scene." },
+    { "name": "size", "type": "\"small\" | \"wide\" | \"tall\"", "default": "\"small\"", "description": "On BentoTile. Tall takes two rows from two columns up. Wide takes two columns once there are three." },
+    { "name": "href", "type": "string", "description": "On BentoTile. Makes the whole tile a link and leaves the controls inside it usable." },
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the headline. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
+  ]
+}

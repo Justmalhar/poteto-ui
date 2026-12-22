@@ -1,0 +1,24 @@
+{
+  "name": "benchmark-section",
+  "title": "Benchmark Section",
+  "description": "Model results with a source, a date and settings behind every figure",
+  "lead": "Bars start at zero, your model is marked, and the best score is named even when it is not yours. A missing score says so instead of drawing a zero. The same figures switch to a table.",
+  "tier": "section",
+  "category": "Proof",
+  "release": "v0.2",
+  "files": ["src/components/sections/benchmark-section.tsx", "src/components/sections/benchmark-section-data.ts"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "benchmark-section-1", "title": "Three tests, three metrics", "description": "Invented models compared on accuracy, time and cost, with two missing scores" },
+    { "id": "benchmark-section-2", "title": "Table view", "description": "Cost per test as rows, with the source and settings beside each one" },
+    { "id": "benchmark-section-3", "title": "One test", "description": "A fictional release against the one before it, in a narrow column" }
+  ],
+  "props": [
+    { "name": "models", "type": "BenchmarkModel[]", "default": "BENCHMARK_MODELS", "description": "Models of id, name and detail. own marks yours." },
+    { "name": "metrics", "type": "BenchmarkMetric[]", "default": "BENCHMARK_METRICS", "description": "Tabs of label, better, max, units and results. Each result needs scores, source, date and settings." },
+    { "name": "defaultMetric", "type": "string", "default": "the first metric", "description": "The metric shown at first." },
+    { "name": "defaultView", "type": "\"chart\" | \"table\"", "default": "\"chart\"", "description": "The view shown at first." },
+    { "name": "note", "type": "ReactNode", "description": "A line under the figures. The built in example data always adds that it is invented." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." }
+  ]
+}

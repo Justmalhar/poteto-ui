@@ -24,9 +24,10 @@ function StepGlyph({ status, className }: { status: AgentPlanStepStatus; classNa
         key={status}
         aria-hidden
         className="grid place-items-center"
-        initial={reduce || status === "pending" ? false : { scale: 0.5, opacity: 0 }}
+        initial={status === "pending" ? false : { scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.26, ease: [0.24, 1.34, 0.38, 1] }}
+        // The start state is server HTML, which cannot know the setting, so reduced motion skips the travel instead.
+        transition={reduce ? { duration: 0 } : { duration: 0.26, ease: [0.24, 1.34, 0.38, 1] }}
       >
         {status === "pending" && <span className="block size-3.5 rounded-full border-[1.5px] border-rule" />}
         {status === "running" && <Spinner aria-hidden className="size-4" />}

@@ -1,0 +1,29 @@
+{
+  "name": "site-header",
+  "title": "Site Header",
+  "description": "The top bar of an AI product site, with menus, an announcement and a phone sheet",
+  "lead": "The announcement scrolls away with the page and the navigation row stays. Menus open into panels with room for one featured page, links to sections on the page mark themselves as you scroll, and narrow containers fold everything into a sheet.",
+  "tier": "section",
+  "category": "Header",
+  "release": "v0.2",
+  "files": ["src/components/sections/site-header.tsx", "src/components/sections/site-header-data.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "site-header-1", "title": "On a page", "description": "Scroll to see the row turn to glass, or dismiss the announcement and watch it fold" },
+    { "id": "site-header-2", "title": "Signed in", "description": "An avatar replaces sign in, and Pricing is the current page" },
+    { "id": "site-header-3", "title": "Phone", "description": "Every link and action moves into a sheet with folding groups" }
+  ],
+  "props": [
+    { "name": "links", "type": "SiteHeaderLink[]", "default": "SITE_LINKS", "description": "Plain pages with label and href, or menus with a label, pages and an optional feature." },
+    { "name": "activeHref", "type": "string", "description": "The current page. Without it, links to sections on this page follow the scroll." },
+    { "name": "announcement", "type": "{ label, href?, badge? } | null", "default": "null", "description": "One line above the navigation. A new label shows again after a dismissal." },
+    { "name": "onAnnouncementDismiss", "type": "() => void", "description": "Save the choice in a cookie here, so the server can leave the bar out next time." },
+    { "name": "user", "type": "{ name, href?, image? } | null", "default": "null", "description": "The signed in person. Replaces sign in with their avatar." },
+    { "name": "signIn", "type": "SectionAction | null", "default": "sample action", "description": "The quiet action for people who have an account." },
+    { "name": "primaryAction", "type": "SectionAction | null", "default": "sample action", "description": "The one solid button." },
+    { "name": "brand", "type": "{ name, mark?, href? }", "default": "sample brand", "description": "Name, mark and home link." },
+    { "name": "skipTo", "type": "string | null", "default": "\"#content\"", "description": "Where the skip link goes. It shows on first Tab." },
+    { "name": "sticky", "type": "boolean", "default": "true", "description": "Keeps the navigation row at the top of the page while it scrolls." },
+    { "name": "menuContainer", "type": "HTMLElement | RefObject", "description": "Opens the phone sheet inside this element instead of over the viewport." }
+  ]
+}

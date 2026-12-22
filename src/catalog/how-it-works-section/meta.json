@@ -1,0 +1,27 @@
+{
+  "name": "how-it-works-section",
+  "title": "How It Works Section",
+  "description": "Three to five steps beside one product scene that changes with them",
+  "lead": "One live scene carries the story: tools connect, a plan runs, an approval waits, the record lands. Steps play on their own with a pause button, or follow the page as it scrolls. Narrow containers get one picture per step.",
+  "tier": "section",
+  "category": "Features",
+  "release": "v0.2",
+  "files": ["src/components/sections/how-it-works-section.tsx", "src/components/sections/how-it-works-section-scene.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "demos": [
+    { "id": "how-it-works-section-1", "title": "Steps as tabs", "description": "A refund from request to record, playing until it needs an approval, which you give" },
+    { "id": "how-it-works-section-2", "title": "Follows the scroll", "description": "The scene stays in place and changes as each step passes, with no scroll capture" },
+    { "id": "how-it-works-section-3", "title": "Your own scene", "description": "Three steps that turn an error into a tested fix, moved by hand" }
+  ],
+  "props": [
+    { "name": "steps", "type": "HowItWorksStep[]", "default": "HOW_STEPS", "description": "Steps of id, title, description and waits. A link to #id lands on that step, and playing stops at one that waits." },
+    { "name": "scene", "type": "(step, { solo, goTo }) => ReactNode", "default": "a refund run", "description": "Draws the product at a step. Return the same component each time so it changes state. solo asks for only what the step adds." },
+    { "name": "variant", "type": "\"tabs\" | \"scroll\"", "default": "\"tabs\"", "description": "Pick steps from a list, or let the page scroll move through them." },
+    { "name": "autoPlay", "type": "boolean", "default": "true", "description": "Moves through the tabs once while in view. Never plays under reduced motion." },
+    { "name": "defaultStep", "type": "number", "default": "0", "description": "The step the tabs open on, counted from 0." },
+    { "name": "hold", "type": "number", "default": "5", "description": "Seconds each step stays while playing." },
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the headline. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "integration-diagram",
+  "title": "Integration Diagram",
+  "description": "What an agent connects to, with labelled events moving along the wires",
+  "lead": "Each pulse carries a named event, so the motion tells a story: a ticket comes in, an approval goes out, a refund follows. Point at a tool to see only its traffic, or press it to keep it. Narrow containers stack the tools and mark the active row.",
+  "tier": "section",
+  "category": "Features",
+  "release": "v0.2",
+  "files": ["src/components/sections/integration-diagram.tsx", "src/components/sections/integration-diagram-data.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "demos": [
+    { "id": "integration-diagram-1", "title": "One refund", "description": "Nine events across eight tools, with an approval in the middle" },
+    { "id": "integration-diagram-2", "title": "Model gateway", "description": "Three apps on one side, four model providers on the other" },
+    { "id": "integration-diagram-3", "title": "Stacked", "description": "No wires in a narrow column, so each event shows on its row" }
+  ],
+  "props": [
+    { "name": "sources", "type": "IntegrationNode[]", "default": "SOURCE_NODES", "description": "Tools on the left, each with id, name, detail and icon." },
+    { "name": "targets", "type": "IntegrationNode[]", "default": "TARGET_NODES", "description": "Tools on the right." },
+    { "name": "events", "type": "IntegrationEvent[]", "default": "INTEGRATION_EVENTS", "description": "What travels, in order: node, direction, label, the hub's line and an optional status." },
+    { "name": "hub", "type": "{ name, icon? }", "default": "sample hub", "description": "The product in the middle." },
+    { "name": "sourcesLabel", "type": "string", "default": "\"It reads\"", "description": "The heading over the left tools." },
+    { "name": "targetsLabel", "type": "string", "default": "\"It acts in\"", "description": "The heading over the right tools." },
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the headline. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
+  ]
+}

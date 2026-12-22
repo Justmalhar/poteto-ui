@@ -1,0 +1,26 @@
+{
+  "name": "quickstart-section",
+  "title": "Quickstart Section",
+  "description": "Code, terminal and answer that run together, from install to first streamed reply",
+  "lead": "Press Run and the lines at work light up while the terminal logs the request and the answer streams in. Bad key and rate limit runs show the error beside its fix. A recorded run is built in, so it needs no key.",
+  "tier": "section",
+  "category": "Developers",
+  "release": "v0.2",
+  "files": ["src/components/sections/quickstart-section.tsx", "src/components/sections/quickstart-section-data.ts"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "quickstart-section-1", "title": "Run it", "description": "Three languages, a streamed answer, and the two errors people meet first" },
+    { "id": "quickstart-section-2", "title": "Your own runner", "description": "A runner that throws, shown as a failed run with the reason in the log" },
+    { "id": "quickstart-section-3", "title": "Narrow", "description": "One column with two languages" }
+  ],
+  "props": [
+    { "name": "languages", "type": "QuickstartLanguage[]", "default": "QUICKSTART_LANGUAGES", "description": "Tabs of label, install, filename, command and code, with the lines that send and that stream." },
+    { "name": "outcomes", "type": "QuickstartOutcome[]", "default": "QUICKSTART_OUTCOMES", "description": "Results to try. One with a fix shows that fix when the run fails." },
+    { "name": "defaultOutcome", "type": "string", "default": "the first outcome", "description": "The outcome picked at first." },
+    { "name": "onRun", "type": "(request, signal) => AsyncIterable<QuickstartEvent>", "default": "sampleRun", "description": "Yields log, text, done and error events. Throwing ends the run as an error. Stop aborts the signal." },
+    { "name": "prompt", "type": "string", "default": "sample question", "description": "The question the code asks, shown above the answer." },
+    { "name": "primaryAction", "type": "SectionAction | null", "default": "sample action", "description": "The button under the panel." },
+    { "name": "secondaryAction", "type": "SectionAction | null", "default": "sample action", "description": "The quiet link beside it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." }
+  ]
+}

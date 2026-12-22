@@ -1,0 +1,24 @@
+{
+  "name": "contact-section",
+  "title": "Contact Section",
+  "description": "A contact form that sends each need to the right team and says when they reply",
+  "lead": "Picking a need changes the prompt, the fields and the promised reply time. Support questions get matching answers under the message, so many never become a ticket. A failed send keeps every word.",
+  "tier": "section",
+  "category": "CTA and footer",
+  "release": "v0.2",
+  "files": ["src/components/sections/contact-section.tsx", "src/components/sections/contact-section-data.tsx"],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "contact-section-1", "title": "Three needs", "description": "Sales, support and security, each with its own prompt and reply time" },
+    { "id": "contact-section-2", "title": "Answers first", "description": "Support answers that reorder as you type, with a way to say that one was enough" },
+    { "id": "contact-section-3", "title": "Failed send", "description": "One need in a narrow column, where the first try fails and keeps the text" }
+  ],
+  "props": [
+    { "name": "needs", "type": "ContactNeed[]", "default": "CONTACT_NEEDS", "description": "Teams of id, label, icon, reply, prompt, company and answers. One need hides the picker." },
+    { "name": "defaultNeed", "type": "string", "default": "the first need", "description": "The need picked at first." },
+    { "name": "onSubmit", "type": "(values) => void | Promise<void>", "description": "Resolve when it is sent. Throw an Error to show its message and keep what was typed." },
+    { "name": "onAnswered", "type": "(answer: ContactAnswer) => void", "description": "Called when a suggested answer was enough." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
+  ]
+}
