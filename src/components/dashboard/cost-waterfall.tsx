@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, Cell, XAxis, YAxis, useChartWidth } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
@@ -54,6 +54,32 @@ function cascade(sorted: RunStep[], measure: CostWaterfallMeasure) {
   return out
 }
 
+// Names take more room when the chart has it, so only a narrow chart shortens them.
+function StepAxis({ rows }: { rows: { id: string; label: string; kind: RunStepKind | "total" }[] }) {
+  const wide = (useChartWidth() ?? 0) >= 460
+  const max = wide ? 27 : 17
+  return (
+    <YAxis
+      yAxisId="label"
+      type="category"
+      dataKey="id"
+      tickLine={false}
+      axisLine={false}
+      width={wide ? 172 : 112}
+      tick={({ y, payload }) => {
+        const row = rows.find((r) => r.id === payload.value)
+        const label = row?.label ?? ""
+        return (
+          <text x={0} y={y} dy={4} className={row?.kind === "total" ? "fill-foreground! text-caption font-medium" : "fill-muted-foreground text-caption"}>
+            <title>{label}</title>
+            {label.length > max ? `${label.slice(0, max - 1).trimEnd()}\u2026` : label}
+          </text>
+        )
+      }}
+    />
+  )
+}
+
 function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mono, ...props }: CostWaterfallProps) {
   const [measure, setMeasure] = React.useState(defaultMeasure)
   const animate = !useReducedMotion()
@@ -98,24 +124,7 @@ function CostWaterfall({ title = "Run cost", steps, defaultMeasure = "cost", mon
       >
         <BarChart data={data} layout="vertical" margin={{ left: 0, right: 0, top: 0, bottom: 0 }} barCategoryGap={6}>
           <XAxis type="number" hide domain={[0, total || 1]} />
-          <YAxis
-            yAxisId="label"
-            type="category"
-            dataKey="id"
-            tickLine={false}
-            axisLine={false}
-            width={112}
-            tick={({ y, payload }) => {
-              const row = data.find((d) => d.id === payload.value)
-              const label = row?.label ?? ""
-              return (
-                <text x={0} y={y} dy={4} className={row?.kind === "total" ? "fill-foreground! text-caption font-medium" : "fill-muted-foreground text-caption"}>
-                  <title>{label}</title>
-                  {label.length > 17 ? `${label.slice(0, 16).trimEnd()}\u2026` : label}
-                </text>
-              )
-            }}
-          />
+          <StepAxis rows={data} />
           <YAxis
             yAxisId="running"
             orientation="right"

@@ -84,7 +84,7 @@ function StatsSection({
                     {stat.detail && <span className="mt-1 block text-caption">{stat.detail}</span>}
                   </dt>
                   <dd className="order-1">
-                    <Figure stat={stat} className="text-[28px]/[32px] @md:text-[36px]/[40px] @3xl:text-[48px]/[52px]" />
+                    <Figure stat={stat} className="text-[24px]/[28px] @xs:text-[28px]/[32px] @md:text-[36px]/[40px] @3xl:text-[48px]/[52px]" />
                   </dd>
                 </div>
               ))}
@@ -104,7 +104,7 @@ function StatsSection({
                     {stat.detail && <span className="mt-1 block text-caption">{stat.detail}</span>}
                   </dt>
                   <dd className="order-1">
-                    <Figure stat={stat} className="text-[36px]/[40px] @md:text-[44px]/[48px] @3xl:text-[64px]/[68px]" />
+                    <Figure stat={stat} className="text-[28px]/[32px] @xs:text-[36px]/[40px] @md:text-[44px]/[48px] @3xl:text-[64px]/[68px]" />
                   </dd>
                 </div>
               ))}
