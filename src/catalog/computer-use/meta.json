@@ -1,0 +1,33 @@
+{
+  "name": "computer-use",
+  "title": "Computer Use",
+  "description": "Watch an agent drive a browser, take the controls, and hand them back",
+  "lead": "The screen an agent is working on, with its pointer landing on what it presses. Take over for a password or a check, and the screen turns private until you hand it back with a note. Every step stays on a bar you can drag through.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/computer-use.tsx"],
+  "dependencies": ["motion", "lucide-react"],
+  "inspiration": ["Remote desktop sessions", "Multiplayer cursors"],
+  "demos": [
+    {"id": "computer-use-1", "title": "Book a train", "description": "The agent picks a train and a seat, then stops at the password. Take over, sign in and hand it back"},
+    {"id": "computer-use-2", "title": "When it stops", "description": "A blocked page, a browser that is starting, a hand back and a session that ended"},
+    {"id": "computer-use-3", "title": "Look back", "description": "A finished run to drag through step by step, with the private step kept blank"},
+    {"id": "computer-use-4", "title": "Phone screen", "description": "A phone sized page in a narrow panel, with working buttons once you take over"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. The job the agent is doing."},
+    {"name": "agent", "type": "string", "description": "Required. Its name, shown on the pointer."},
+    {"name": "status", "type": "\"connecting\" | \"acting\" | \"needs-you\" | \"you\" | \"handing-back\" | \"blocked\" | \"expired\" | \"done\"", "description": "Required. Who is driving, or why nobody is."},
+    {"name": "frames", "type": "ComputerFrame[]", "description": "Required. Each screenshot the agent saw with the action it then took. The last one is live."},
+    {"name": "screen", "type": "{ width: number; height: number }", "default": "{ width: 1280, height: 800 }", "description": "Pixel size of the screenshots. Coordinates are read against it."},
+    {"name": "live", "type": "ReactNode", "description": "Shown while a person is in control, such as a remote desktop stream. Without it the last view becomes interactive."},
+    {"name": "reason", "type": "ReactNode", "description": "Why the run stopped, or what it achieved."},
+    {"name": "onTakeOver", "type": "() => void", "description": "Stop the agent, stop recording, then set status to you."},
+    {"name": "onHandBack", "type": "(note: string) => void", "description": "Called with the note the person left about what they changed. Empty when they left none."},
+    {"name": "onSkip", "type": "() => void", "description": "Adds Skip this step when the run is blocked or needs a person."},
+    {"name": "onStop", "type": "() => void", "description": "Adds a stop button to the header."},
+    {"name": "onRestart", "type": "() => void", "description": "Adds Start again once the session has ended."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

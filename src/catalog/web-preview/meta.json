@@ -1,0 +1,37 @@
+{
+  "name": "web-preview",
+  "title": "Web Preview",
+  "description": "Try the app an agent built, beside the chat, and point at what to change",
+  "lead": "The running app in a sandbox, at desktop or phone width. Page errors are counted and go to the agent in one press. Pick any element and say what should change. When a build fails, the last version that worked stays on screen.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/web-preview.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Browser developer tools"],
+  "demos": [
+    {"id": "web-preview-1", "title": "A shop with a bug", "description": "One tea shows NaN as its price. Send the error to the agent, or pick a button and ask for a change"},
+    {"id": "web-preview-2", "title": "Failed build", "description": "The last working version stays up with the build output one press away"},
+    {"id": "web-preview-3", "title": "Asleep", "description": "Wake the app and follow the build until the page is live"},
+    {"id": "web-preview-4", "title": "Phone width", "description": "A narrow panel at phone width, with one warning from the page"}
+  ],
+  "props": [
+    {"name": "src", "type": "string", "description": "Address of the running app. Keep passing the last one that worked while a new build fails."},
+    {"name": "srcDoc", "type": "string", "description": "The app as one HTML document, when nothing serves it. Wins over src."},
+    {"name": "status", "type": "\"building\" | \"live\" | \"failed\" | \"asleep\"", "description": "Required. State of the build and the server."},
+    {"name": "address", "type": "string", "default": "src", "description": "What to show as the address."},
+    {"name": "step", "type": "string", "description": "The build step under way."},
+    {"name": "buildError", "type": "string", "description": "Output of the failed build."},
+    {"name": "logs", "type": "PreviewLog[]", "default": "[]", "description": "Messages from outside the page, such as the server log."},
+    {"name": "device", "type": "\"desktop\" | \"phone\"", "description": "Controlled width. Use defaultDevice for uncontrolled."},
+    {"name": "defaultDevice", "type": "\"desktop\" | \"phone\"", "default": "\"desktop\"", "description": "The width at first. Desktop lays the page out at 1024px and scales it to fit."},
+    {"name": "onDeviceChange", "type": "(device: PreviewDevice) => void", "description": "Called when the width changes."},
+    {"name": "sandbox", "type": "PreviewSandboxToken[]", "default": "[]", "description": "Extra rights on top of allow-scripts. allow-same-origin only counts when src is on another origin."},
+    {"name": "onFix", "type": "(problems: string) => void", "description": "Adds Ask agent to fix. Receives the build output and page errors as text."},
+    {"name": "onEdit", "type": "(element: PreviewElement, request: string) => void", "description": "Adds the element picker. With src, the page has to run PREVIEW_BRIDGE."},
+    {"name": "onWake", "type": "() => void", "description": "Adds Wake it up when asleep."},
+    {"name": "onReload", "type": "() => void", "description": "Called after the page starts over."},
+    {"name": "height", "type": "number", "default": "400", "description": "Height of the page area in px."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

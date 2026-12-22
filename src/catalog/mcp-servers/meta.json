@@ -1,0 +1,29 @@
+{
+  "name": "mcp-servers",
+  "title": "MCP Servers",
+  "description": "Connect tool servers and decide what each of their tools may do",
+  "lead": "Every MCP server in one list, with its sign in, its errors and its tools. Set a tool to allow, ask or off, or set all of them at once. A tool that rewrites its own description after you approved it is paused until you read what changed.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/mcp-servers.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Model Context Protocol", "Phone app permissions"],
+  "demos": [
+    {"id": "mcp-servers-1", "title": "A workspace of servers", "description": "Connected, signed out, expired and failed servers in one list. Add one and watch it connect"},
+    {"id": "mcp-servers-2", "title": "A tool that changed", "description": "The description you approved beside the new one, with the tool paused until you decide"},
+    {"id": "mcp-servers-3", "title": "One hundred tools", "description": "Search a large server, then set every match in one press"},
+    {"id": "mcp-servers-4", "title": "Side panel", "description": "The same list at 320px, with controls under each name"}
+  ],
+  "props": [
+    {"name": "servers", "type": "McpServer[]", "description": "Required. Each server with its status and tools."},
+    {"name": "title", "type": "string", "default": "\"Tool servers\"", "description": "The heading."},
+    {"name": "defaultOpen", "type": "string[]", "default": "[]", "description": "Ids of the servers whose tools show at first."},
+    {"name": "onPermissionChange", "type": "(serverId: string, tools: string[], permission: McpPermission) => void", "description": "Called with one tool, or with every tool the person set at once."},
+    {"name": "onReview", "type": "(serverId: string, tool: string, approve: boolean) => void", "description": "Called when a changed tool is approved or turned off. Your server must also refuse calls to it until then."},
+    {"name": "onConnect", "type": "(serverId: string) => void", "description": "Called by Sign in, Sign in again and Try again."},
+    {"name": "onRemove", "type": "(serverId: string) => void", "description": "Adds Remove server, which asks once more."},
+    {"name": "onAdd", "type": "(server: { name: string; url: string }) => void", "description": "Adds the form. The address is https, or http on this computer."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

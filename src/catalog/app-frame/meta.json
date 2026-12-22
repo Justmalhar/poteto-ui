@@ -1,0 +1,36 @@
+{
+  "name": "app-frame",
+  "title": "App Frame",
+  "description": "Run a tool server's own interface in the chat, sealed off from your page",
+  "lead": "MCP Apps send a small interface along with a tool result. This runs it in a sandbox with no origin and no network, names the server it came from, and puts every tool call, link and permission it asks for in front of the person first.",
+  "tier": "generative",
+  "category": "Frame",
+  "release": "v0.2",
+  "files": ["src/components/generative/app-frame.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["MCP Apps"],
+  "demos": [
+    {"id": "app-frame-1", "title": "Pickup slots", "description": "A booking app whose tool call waits for approval, then reports back inside the frame"},
+    {"id": "app-frame-2", "title": "Asking first", "description": "A trail map that wants the clipboard, opens a link, and has its tracking pixel blocked"},
+    {"id": "app-frame-3", "title": "When it goes wrong", "description": "Loading, a crash at the start, and an app that tried to swap itself for another page"},
+    {"id": "app-frame-4", "title": "Taller than the thread", "description": "A long list in a narrow panel that scrolls until you ask for all of it"}
+  ],
+  "props": [
+    {"name": "title", "type": "string", "description": "Required. The heading of the card."},
+    {"name": "server", "type": "{ name: string; icon?: ReactNode }", "description": "Required. The server that owns the interface. Always shown outside the frame."},
+    {"name": "html", "type": "string", "description": "The HTML of the ui:// resource. Leave it out while it loads."},
+    {"name": "csp", "type": "AppCsp", "description": "Domains from _meta.ui.csp the app may reach. Without it the app has no network at all."},
+    {"name": "permissions", "type": "AppPermission[]", "default": "[]", "description": "Rights the app declared. The person allows them, and the app reloads with them."},
+    {"name": "sandbox", "type": "AppSandboxToken[]", "default": "[]", "description": "Extra rights on top of allow-scripts: forms, modals or downloads. The type leaves out allow-same-origin."},
+    {"name": "proxy", "type": "string", "description": "Address of an MCP Apps sandbox proxy on another origin. Needed for camera, microphone and location, which browsers refuse to a frame without an origin."},
+    {"name": "toolInput", "type": "Record<string, unknown>", "description": "Arguments of the tool call, sent to the app once it starts."},
+    {"name": "toolResult", "type": "unknown", "description": "Result of the tool call, sent when the app starts and again when it changes."},
+    {"name": "onToolCall", "type": "(call: AppToolCall) => Promise<unknown>", "description": "Runs a tool the app asked for, after approval. The app gets the result, or the message of the error."},
+    {"name": "needsApproval", "type": "(call: AppToolCall) => boolean", "default": "() => true", "description": "Return false for calls that may run without asking."},
+    {"name": "onPermission", "type": "(permissions: AppPermission[], allowed: boolean) => void", "description": "Called with the answer of the person."},
+    {"name": "height", "type": "number", "default": "240", "description": "Room kept while loading, in px."},
+    {"name": "maxHeight", "type": "number", "default": "480", "description": "Taller apps scroll until the person opens them fully."},
+    {"name": "error", "type": "string", "description": "A problem your app found. Replaces the frame."},
+    {"name": "onReload", "type": "() => void", "description": "Called by Reload and Retry, after the frame starts over."}
+  ]
+}

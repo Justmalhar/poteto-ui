@@ -1,0 +1,32 @@
+{
+  "name": "code-runner",
+  "title": "Code Runner",
+  "description": "Edit and run code from an agent, with its output, charts and files below",
+  "lead": "Generated code you can change and run in place. Output from before an edit is marked as old, the failing line is lit, and an error goes back to the agent in one press. Your app runs the code and passes the result in.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/code-runner.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Notebook cells"],
+  "demos": [
+    {"id": "code-runner-1", "title": "Edit and run again", "description": "Change WEEKS to 12. The old chart fades until you run the code again"},
+    {"id": "code-runner-2", "title": "Failed, then fixed", "description": "The failing line is lit, and Fix with agent sends the error and runs the new code"},
+    {"id": "code-runner-3", "title": "Asks for input", "description": "A read-only script that stops for a number, then carries on"},
+    {"id": "code-runner-4", "title": "Limits", "description": "A loop that hit the time limit with its output cut, a memory limit, and a cold start"}
+  ],
+  "props": [
+    {"name": "code", "type": "string", "description": "Required. The code on screen."},
+    {"name": "filename", "type": "string", "description": "Required. Shown in the header and used in labels."},
+    {"name": "onCodeChange", "type": "(code: string) => void", "description": "Makes the code editable."},
+    {"name": "language", "type": "string", "default": "\"python\"", "description": "Language for highlighting."},
+    {"name": "run", "type": "CodeRun", "description": "The latest run: status, the code it used, output, time, files and the limit it hit."},
+    {"name": "onRun", "type": "(code: string) => void", "description": "Adds Run. Also called by Ctrl or Command with Enter in the editor."},
+    {"name": "onStop", "type": "() => void", "description": "Called by Stop, which takes the place of Run while the code runs."},
+    {"name": "onInput", "type": "(value: string) => void", "description": "Receives what the person typed when the program waits for input."},
+    {"name": "onFix", "type": "(error: string) => void", "description": "Adds Fix with agent after a failure. Receives the error output, or the limit that was hit."},
+    {"name": "onDownloadOutput", "type": "() => void", "description": "Adds Download all when the output is cut."},
+    {"name": "children", "type": "ReactNode", "description": "Charts, tables or images the run made."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}

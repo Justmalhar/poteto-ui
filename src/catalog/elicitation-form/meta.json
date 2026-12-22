@@ -1,0 +1,31 @@
+{
+  "name": "elicitation-form",
+  "title": "Elicitation Form",
+  "description": "Answer a tool server that pauses mid-call to ask for details",
+  "lead": "A server stops halfway and needs something from a person. This builds the form from its schema, checks the answers, and keeps no and not now apart. A link shows its full address before it opens, and only https links open at all.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/elicitation-form.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Model Context Protocol elicitation"],
+  "demos": [
+    {"id": "elicitation-form-1", "title": "Missing details", "description": "Choices, a date, an email and a switch, all built from the schema the server sent"},
+    {"id": "elicitation-form-2", "title": "Open a page", "description": "The full address first, then a wait while the person finishes in another tab"},
+    {"id": "elicitation-form-3", "title": "Requests to be careful with", "description": "A form that asks for a key, a link without https, and a name spelled with lookalike letters"},
+    {"id": "elicitation-form-4", "title": "Narrow, with an error", "description": "Every other field type at 320px, with a problem the server found and a time limit"},
+    {"id": "elicitation-form-5", "title": "How it ended", "description": "Sent, declined, closed and timed out, each as one line"}
+  ],
+  "props": [
+    {"name": "server", "type": "{ name: string; icon?: ReactNode }", "description": "Required. Who is asking. Use the name from your own list, because the request can claim any name."},
+    {"name": "request", "type": "ElicitationRequest", "description": "Required. The params of the elicitation/create request, unchanged."},
+    {"name": "status", "type": "\"pending\" | \"sending\" | \"waiting\" | \"accepted\" | \"declined\" | \"cancelled\" | \"expired\"", "default": "\"pending\"", "description": "Use waiting after a link was opened."},
+    {"name": "tool", "type": "string", "description": "The tool call that is paused."},
+    {"name": "errors", "type": "Record<string, string | undefined>", "description": "Problems the server found, by field name."},
+    {"name": "deadline", "type": "string", "description": "How long the server still waits, in words."},
+    {"name": "onRespond", "type": "(response: ElicitationResponse) => void", "description": "Accept with checked content, decline, or cancel. The shape is what MCP expects back."},
+    {"name": "onContinue", "type": "() => void", "description": "Called when the person says they finished on the page."},
+    {"name": "onReopen", "type": "() => void", "description": "Adds Answer now to a closed or expired request. The answers typed so far are kept."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+  ]
+}
