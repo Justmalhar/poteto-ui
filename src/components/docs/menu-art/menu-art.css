@@ -1,0 +1,32 @@
+/* Stills made by capture.mjs. CSS picks the theme, and the browser fetches a picture only once an element shows it. */
+[data-menu-art] { background-position: center; background-size: cover; }
+[data-menu-art="chat-starter"] { background-image: url(./chat-starter-light.webp); }
+.dark [data-menu-art="chat-starter"] { background-image: url(./chat-starter-dark.webp); }
+[data-menu-art="coding-agent"] { background-image: url(./coding-agent-light.webp); }
+.dark [data-menu-art="coding-agent"] { background-image: url(./coding-agent-dark.webp); }
+[data-menu-art="research-chat"] { background-image: url(./research-chat-light.webp); }
+.dark [data-menu-art="research-chat"] { background-image: url(./research-chat-dark.webp); }
+[data-menu-art="image-studio"] { background-image: url(./image-studio-light.webp); }
+.dark [data-menu-art="image-studio"] { background-image: url(./image-studio-dark.webp); }
+[data-menu-art="mission-control"] { background-image: url(./mission-control-light.webp); }
+.dark [data-menu-art="mission-control"] { background-image: url(./mission-control-dark.webp); }
+[data-menu-art="model-analytics"] { background-image: url(./model-analytics-light.webp); }
+.dark [data-menu-art="model-analytics"] { background-image: url(./model-analytics-dark.webp); }
+[data-menu-art="usage-dashboard"] { background-image: url(./usage-dashboard-light.webp); }
+.dark [data-menu-art="usage-dashboard"] { background-image: url(./usage-dashboard-dark.webp); }
+[data-menu-art="evals-dashboard"] { background-image: url(./evals-dashboard-light.webp); }
+.dark [data-menu-art="evals-dashboard"] { background-image: url(./evals-dashboard-dark.webp); }
+[data-menu-art="hero-section"] { background-image: url(./hero-section-light.webp); }
+.dark [data-menu-art="hero-section"] { background-image: url(./hero-section-dark.webp); }
+[data-menu-art="feature-showcase"] { background-image: url(./feature-showcase-light.webp); }
+.dark [data-menu-art="feature-showcase"] { background-image: url(./feature-showcase-dark.webp); }
+[data-menu-art="pricing-section"] { background-image: url(./pricing-section-light.webp); }
+.dark [data-menu-art="pricing-section"] { background-image: url(./pricing-section-dark.webp); }
+[data-menu-art="changelog-section"] { background-image: url(./changelog-section-light.webp); }
+.dark [data-menu-art="changelog-section"] { background-image: url(./changelog-section-dark.webp); }
+[data-menu-art="composer"] { background-image: url(./composer-light.webp); }
+.dark [data-menu-art="composer"] { background-image: url(./composer-dark.webp); }
+[data-menu-art="flight-card"] { background-image: url(./flight-card-light.webp); }
+.dark [data-menu-art="flight-card"] { background-image: url(./flight-card-dark.webp); }
+[data-menu-art="chart"] { background-image: url(./chart-light.webp); }
+.dark [data-menu-art="chart"] { background-image: url(./chart-dark.webp); }

@@ -89,12 +89,24 @@ export function byCategory<T extends { category: string }>(items: T[]) {
   return runs
 }
 
-// A few items to feature for a tier: new ones first, one per category, then the rest in order.
-export function featured<T extends { release: Release; category: string; demo?: string }>(items: T[], count: number) {
-  const ranked = [...items.filter((item) => item.release === "v0.2"), ...items.filter((item) => item.release !== "v0.2")].filter((item) => item.demo)
-  const seen = new Set<string>()
-  const spread = ranked.filter((item) => !seen.has(item.category) && seen.add(item.category))
-  return [...spread, ...ranked.filter((item) => !spread.includes(item))].slice(0, count)
+// What people come for in each tier. The menu and an empty search show these and nothing else, so both
+// stay the same length however large the catalog grows. Names are picked by word, screens by look.
+const FEATURED: Partial<Record<Tier, string[]>> = {
+  ai: ["composer", "message", "thread", "tool-call", "agent-thinking", "code-block", "model-picker", "voice-orb"],
+  generative: ["chart-answer", "table-answer", "stock-card", "weather-card", "product-card", "flight-card", "place-card", "recipe-card"],
+  base: ["button", "input", "select", "dialog", "command", "tabs", "table", "chart"],
+  template: ["chat-starter", "coding-agent", "research-chat", "image-studio"],
+  dashboard: ["mission-control", "model-analytics", "usage-dashboard", "evals-dashboard"],
+  section: ["hero-section", "feature-showcase", "pricing-section", "changelog-section"],
+}
+
+export function featured<T extends { name: string }>(tier: string, items: T[]) {
+  return (FEATURED[tier as Tier] ?? []).map((name) => {
+    const item = items.find((entry) => entry.name === name)
+    // Every page draws the menu, so a renamed item stops the build instead of dropping out of sight.
+    if (!item) throw new Error(`nav.ts features ${name}, which is not in the ${tier} tier`)
+    return item
+  })
 }
 
 export function findItem(slug: string) {

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 import { GUIDES } from "./guides"
+import { featured } from "./nav"
 import { searchScore } from "./search-match"
 import type { Release } from "@/catalog/types"
 
@@ -77,33 +78,47 @@ const GUIDE_ENTRIES: Entry[] = [
   { value: "/components", title: "All components", icon: ShapesIcon, keywords: ["All components", "index gallery"] },
 ]
 
+// Rows per section once someone types. ponytail: raise it if people scroll to the end of a section.
+const LIMIT = 8
+
 function SearchList({ groups, onHighlight, onOpen }: { groups: SearchGroup[]; onHighlight: (value: string) => void; onOpen: (href: string) => void }) {
   const [query, setQuery] = useState("")
-  const lists: { heading: string; entries: Entry[] }[] = [
-    { heading: "Getting started", entries: GUIDE_ENTRIES },
-    ...groups.map((group) => ({
-      heading: group.title,
-      entries: group.items.map(({ name, title, description, category }) => ({
-        value: name,
-        title,
-        description,
-        keywords: [title, description, group.title, category, name],
-      })),
-    })),
-  ]
-  // cmdk ranks items inside a group but leaves the groups in place, so the best match could sit below a weak one.
-  const best = (entries: Entry[]) => Math.max(...entries.map((entry) => searchScore(entry.value, query, entry.keywords)))
-  if (query.trim()) lists.sort((a, b) => best(b.entries) - best(a.entries))
+  const entry = ({ name, title, description, category }: SearchGroup["items"][number], tier: string): Entry => ({
+    value: name,
+    title,
+    description,
+    keywords: [title, description, tier, category, name],
+  })
+  // Before typing: where to start and what most people want. After: only what matches, so the list draws
+  // a few rows and not the whole catalog, with the section that holds the best match first.
+  const lists = query.trim()
+    ? [
+        { heading: "Getting started", entries: GUIDE_ENTRIES },
+        ...groups.map((group) => ({ heading: group.title, entries: group.items.map((item) => entry(item, group.title)) })),
+      ]
+        .map(({ heading, entries }) => {
+          const hits = entries
+            .map((row) => ({ row, score: searchScore(row.value, query, row.keywords) }))
+            .filter(({ score }) => score > 0)
+            .sort((a, b) => b.score - a.score)
+          return { heading, best: hits[0]?.score ?? 0, entries: hits.slice(0, LIMIT).map(({ row }) => row) }
+        })
+        .filter(({ best }) => best > 0)
+        .sort((a, b) => b.best - a.best)
+    : [
+        { heading: "Getting started", entries: GUIDE_ENTRIES },
+        { heading: "Popular", entries: groups.flatMap((group) => featured(group.tier, group.items).slice(0, 2).map((item) => entry(item, group.title))) },
+      ]
 
   return (
-    <Command loop filter={searchScore} onValueChange={onHighlight}>
+    <Command loop shouldFilter={false} onValueChange={onHighlight}>
       <CommandInput placeholder="Search components and guides" onValueChange={setQuery} />
       <CommandList className="max-h-[min(420px,60dvh)]">
         <CommandEmpty>Nothing matches that search.</CommandEmpty>
         {lists.map(({ heading, entries }) => (
           <CommandGroup key={heading} heading={heading}>
-            {entries.map(({ value, title, description, icon: Icon, keywords }) => (
-              <CommandItem key={value} value={value} keywords={keywords} onSelect={() => onOpen(hrefFor(value))}>
+            {entries.map(({ value, title, description, icon: Icon }) => (
+              <CommandItem key={value} value={value} onSelect={() => onOpen(hrefFor(value))} className="pointer-coarse:h-11">
                 {Icon && <Icon />}
                 <span className="shrink-0">{title}</span>
                 {description && <span className="hidden min-w-0 truncate font-normal text-muted-foreground sm:block">{description}</span>}
@@ -129,16 +144,17 @@ export function SearchButton({ className }: { className?: string }) {
       )}
     >
       <SearchIcon className="size-4" />
-      Quick search
-      <Kbd className="ml-auto">⌘K</Kbd>
+      Search
+      {/* "/" is on every keyboard. Command+K and Control+K work too, but each is wrong on half of them. */}
+      <Kbd className="ml-auto">/</Kbd>
     </button>
   )
 }
 
-export function SearchIconButton() {
+export function SearchIconButton({ className }: { className?: string }) {
   const open = useContext(OpenSearch)
   return (
-    <Button variant="ghost" size="icon" aria-label="Search" onClick={open}>
+    <Button variant="ghost" size="icon" className={className} aria-label="Search" onClick={open}>
       <SearchIcon />
     </Button>
   )

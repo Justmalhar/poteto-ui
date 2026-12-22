@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/docs/logo"
 import { tierHref } from "@/components/docs/nav"
-import { GITHUB } from "./landing-nav"
+import { GITHUB_URL } from "@/app/_brand/site"
 
 const COLUMNS = [
   {
@@ -28,7 +28,7 @@ const COLUMNS = [
   },
   {
     title: "Source",
-    links: [{ href: GITHUB, label: "GitHub" }],
+    links: [{ href: GITHUB_URL, label: "GitHub" }],
   },
 ]
 

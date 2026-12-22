@@ -2,108 +2,116 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
+import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { ArrowRightIcon, BookOpenIcon, PaletteIcon, ShapesIcon } from "lucide-react"
 import {
-  NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuPositioner,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import type { Tier } from "@/catalog/types"
 import { cn } from "@/lib/utils"
-import { DemoThumbnail } from "./demo-thumbnail"
 import { followHash } from "./follow-hash"
 import { GUIDES } from "./guides"
-import { byCategory, featured, slug, type NavItem, type SidebarGroup } from "./nav"
-import { ScreenThumbnail } from "./screen-thumbnail"
+import { byCategory, featured, slug, type SidebarGroup } from "./nav"
+import "./menu-art/menu-art.css"
 
-// Tier menus share the top bar with a direct link to the icon gallery.
-export const NAV_ENTRIES: { label: string; tiers: Tier[] }[] = [
+const ENTRIES: { label: string; tiers: Tier[] }[] = [
   { label: "Components", tiers: ["ai", "generative", "base"] },
   { label: "Templates", tiers: ["template"] },
   { label: "Dashboards", tiers: ["dashboard"] },
   { label: "Sections", tiers: ["section"] },
 ]
 
-// Index pages of an entry's tiers (a #section of /components does not count), so the entry reads as current there.
-const entryHrefs = (groups: SidebarGroup[]) => groups.filter((group) => !group.href.includes("#")).map((group) => group.href)
+// The picture that stands for each tier in the Components panel.
+const COVER: Partial<Record<Tier, string>> = { ai: "composer", generative: "flight-card", base: "chart" }
+
+const TRIGGER = "px-2 text-label data-current:bg-wash data-current:text-foreground xl:px-2.5"
+// Every panel shares one width and one place, so moving along the bar swaps what is inside and nothing else.
+// With its 6px padding a panel is 720px, the room between the sidebar and the window edge at 1024px.
+const PANEL = "w-[min(708px,calc(100vw-2rem))]"
+const SLIDE =
+  "data-starting-style:data-[activation-direction=left]:-translate-x-4 data-starting-style:data-[activation-direction=right]:translate-x-4 data-ending-style:data-[activation-direction=left]:translate-x-4 data-ending-style:data-[activation-direction=right]:-translate-x-4"
 
 export function MegaMenu({ groups }: { groups: SidebarGroup[] }) {
   const pathname = usePathname()
+  const [list, setList] = useState<HTMLUListElement | null>(null)
+  const [near, setNear] = useState(false)
   const icons = pathname === "/components/icons"
-  const current = (tiers: SidebarGroup[]) =>
-    entryHrefs(tiers).includes(pathname) ||
-    (!icons && tiers.some((group) => group.items.some((item) => pathname === `/components/${item.name}`)))
+  const holds = (group: SidebarGroup) =>
+    pathname === group.href || (!icons && group.items.some((item) => pathname === `/components/${item.name}`))
   const foundations = groups.find((group) => group.tier === "foundation")
+  const entries = ENTRIES.map(({ label, tiers }) => ({ label, tiers: tiers.flatMap((tier) => groups.find((group) => group.tier === tier) ?? []) }))
+
+  const item = (label: string, current: boolean, panel: React.ReactNode) => (
+    <NavigationMenuItem key={label} value={label}>
+      <NavigationMenuTrigger data-current={current || undefined} aria-current={current || undefined} className={TRIGGER}>
+        {label}
+      </NavigationMenuTrigger>
+      <NavigationMenuContent className={SLIDE}>{panel}</NavigationMenuContent>
+    </NavigationMenuItem>
+  )
 
   return (
-    <NavigationMenu aria-label="Main">
-      <NavigationMenuList className="gap-0.5">
-        {NAV_ENTRIES.map((entry) => {
-          const tiers = entry.tiers.flatMap((tier) => groups.find((group) => group.tier === tier) ?? [])
-          if (!tiers.length) return null
-          return (
-            <NavigationMenuItem key={entry.label} value={entry.label}>
-              <NavigationMenuTrigger data-current={current(tiers) || (entry.label === "Components" && pathname === "/components") || undefined} className="px-2 text-label data-current:bg-wash data-current:text-foreground xl:px-3">
-                {entry.label}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>{tiers.length > 1 ? <MultiTierPanel tiers={tiers} /> : <TierPanel group={tiers[0]} />}</NavigationMenuContent>
-            </NavigationMenuItem>
+    <NavigationMenuPrimitive.Root
+      aria-label="Main"
+      className="relative flex xl:-ml-0.5"
+      onPointerEnter={() => setNear(true)}
+      onFocus={() => setNear(true)}
+    >
+      <NavigationMenuList ref={setList} className="gap-0.5">
+        {entries.map(({ label, tiers }) =>
+          item(
+            label,
+            tiers.some(holds) || (label === "Components" && pathname === "/components"),
+            tiers.length > 1 ? <ComponentsPanel tiers={tiers} /> : <ScreensPanel group={tiers[0]} />
           )
-        })}
+        )}
         <NavigationMenuItem value="Icons">
           <NavigationMenuLink
             active={icons}
             render={<Link href="/components/icons" />}
-            className={cn(navigationMenuTriggerStyle(), "px-2 py-0 text-label data-active:bg-wash data-active:text-foreground xl:px-3")}
+            className={cn(navigationMenuTriggerStyle(), TRIGGER, "py-0 data-active:bg-wash data-active:text-foreground")}
           >
             Icons
           </NavigationMenuLink>
         </NavigationMenuItem>
-        <NavigationMenuItem value="Docs">
-          <NavigationMenuTrigger
-            data-current={pathname.startsWith("/docs") || (foundations && current([foundations])) || undefined}
-            className="px-2 text-label data-current:bg-wash data-current:text-foreground xl:px-3"
-          >
-            Docs
-          </NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <DocsPanel foundations={foundations} />
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+        {item("Docs", pathname.startsWith("/docs") || Boolean(foundations && holds(foundations)), <DocsPanel foundations={foundations} />)}
       </NavigationMenuList>
-    </NavigationMenu>
+      <NavigationMenuPositioner anchor={list} />
+      {/* The pictures start loading when the pointer reaches the bar, so they are there when a panel opens. */}
+      {near && (
+        <div aria-hidden className="absolute size-0 overflow-hidden">
+          {entries.flatMap(({ tiers }) => tiers.flatMap((group) => (COVER[group.tier] ? [COVER[group.tier]] : featured(group.tier, group.items).map(({ name }) => name)))).map((name) => (
+            <div key={name} data-menu-art={name} />
+          ))}
+        </div>
+      )}
+    </NavigationMenuPrimitive.Root>
   )
 }
 
 function PanelLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
   const pathname = usePathname()
   return (
-    <NavigationMenuLink
-      closeOnClick
-      active={pathname === href}
-      render={<Link href={href} onClick={followHash} />}
-      className={className}
-    >
+    <NavigationMenuLink closeOnClick active={pathname === href} render={<Link href={href} onClick={followHash} />} className={className}>
       {children}
     </NavigationMenuLink>
   )
 }
 
-// Grouped tiers list their categories; a short flat tier lists its items instead.
-function CategoryList({ group }: { group: SidebarGroup }) {
-  const rows = group.grouped
-    ? byCategory(group.items).map((run) => ({ key: run.category, href: `${group.href.split("#")[0]}#${slug(run.category)}`, title: run.category }))
-    : group.items.map((item) => ({ key: item.name, href: `/components/${item.name}`, title: item.title }))
+function Rows({ rows }: { rows: { href: string; title: string }[] }) {
   return (
     <ul className="flex flex-col">
-      {rows.map((row) => (
-        <li key={row.key}>
-          <PanelLink href={row.href} className="h-8 justify-between px-2.5 py-0">
-            <span className="truncate">{row.title}</span>
+      {rows.map(({ href, title }) => (
+        <li key={href}>
+          <PanelLink href={href} className="h-8 px-2.5 py-0">
+            <span className="truncate">{title}</span>
           </PanelLink>
         </li>
       ))}
@@ -111,111 +119,47 @@ function CategoryList({ group }: { group: SidebarGroup }) {
   )
 }
 
-function TierHeading({ group }: { group: SidebarGroup }) {
-  return (
-    <PanelLink href={group.href} className="flex-col items-start gap-1 px-2.5 py-2">
-      <span className="flex w-full items-baseline gap-2">
-        <span className="text-label font-medium">{group.title}</span>
-      </span>
-      <span className="line-clamp-2 text-caption font-normal text-muted-foreground">{group.blurb}</span>
-    </PanelLink>
-  )
-}
-
-function BrowseAll({ group }: { group: SidebarGroup }) {
+function ViewAll({ group }: { group: SidebarGroup }) {
   return (
     <PanelLink href={group.href} className="mt-auto h-8 gap-1.5 px-2.5 py-0 font-medium">
-      View all {group.items.length}<span className="sr-only"> {group.title}</span>
+      View all {group.items.length}
+      <span className="sr-only"> {group.title}</span>
       <ArrowRightIcon aria-hidden className="size-3.5" />
     </PanelLink>
   )
 }
 
-function Preview({ item, className }: { item: NavItem; className?: string }) {
-  if (!item.demo) return null
+function TierHeading({ group }: { group: SidebarGroup }) {
   return (
-    <div className={cn("overflow-hidden rounded-sm", item.wide ? "bg-background shadow-ring" : item.tier === "base" ? "bg-card shadow-ring" : "bg-stage", className)}>
-      {item.wide ? <ScreenThumbnail id={item.demo} fill={item.screen} /> : <DemoThumbnail id={item.demo} />}
-    </div>
+    <>
+      <span className="text-label font-medium">{group.title}</span>
+      <span className="line-clamp-2 text-caption font-normal text-muted-foreground">{group.blurb}</span>
+    </>
   )
 }
 
-// A preview can hold links of its own, so it never sits inside the anchor: the tile is a box, and its
-// link stretches over the whole tile with an ::after overlay. The tile takes the hover and focus.
-const TILE_LINK =
-  "static flex-col items-start gap-0.5 p-0 px-0.5 hover:bg-transparent focus:bg-transparent focus-visible:shadow-none data-active:bg-transparent after:absolute after:inset-0 after:rounded-sm"
-
-function Tile({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <div className={cn("relative flex flex-col gap-2 rounded-sm p-2 transition-[background-color,box-shadow] duration-[160ms] ease-out-soft has-[a:hover]:bg-wash has-[a:focus-visible]:shadow-focus motion-reduce:transition-none", className)}>
-      {children}
-    </div>
-  )
+function Art({ name, className }: { name: string; className: string }) {
+  return <span aria-hidden data-menu-art={name} className={cn("w-full rounded-xs bg-stage shadow-ring-inset", className)} />
 }
 
-function FeatureCard({ item }: { item: NavItem }) {
+// People know a component by its name, so this panel is mostly words: one picture per tier to say what
+// the tier is, then the names most people want.
+function ComponentsPanel({ tiers }: { tiers: SidebarGroup[] }) {
   return (
-    <Tile>
-      <Preview item={item} className={item.wide ? undefined : "h-[120px]"} />
-      <PanelLink href={`/components/${item.name}`} className={TILE_LINK}>
-        <span className="flex items-center gap-1.5 font-medium">
-          <span className="truncate">{item.title}</span>
-        </span>
-        <span className="line-clamp-1 text-caption font-normal text-muted-foreground">{item.description}</span>
-      </PanelLink>
-    </Tile>
-  )
-}
-
-function TierPanel({ group }: { group: SidebarGroup }) {
-  const picks = featured(group.items, group.items.some((item) => item.wide) ? 2 : 3)
-  return (
-    <div className="grid w-[min(720px,calc(100vw-2rem))] grid-cols-[220px_1fr] gap-1.5">
-      <div className="flex flex-col gap-1">
-        <TierHeading group={group} />
-        <CategoryList group={group} />
-        <BrowseAll group={group} />
-      </div>
-      <div className="flex flex-col gap-1 rounded-md bg-wash-faint p-1.5">
-        <p className="px-2 pt-1.5 text-caption text-muted-foreground">Featured</p>
-        <ul className={cn("grid gap-1", picks.length > 2 ? "grid-cols-3" : "grid-cols-2")}>
-          {picks.map((item) => (
-            <li key={item.name} className="min-w-0">
-              <FeatureCard item={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
-
-function MultiTierPanel({ tiers }: { tiers: SidebarGroup[] }) {
-  return (
-    <div className="flex max-h-[calc(100svh-6rem)] w-[min(840px,calc(100vw-2rem))] flex-col gap-1.5 overflow-y-auto overscroll-contain">
-      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tiers.length}, minmax(0, 1fr))` }}>
-        {tiers.map((group) => {
-          const pick = group.items.find((item) => ["voice-orb", "stock-card", "chart"].includes(item.name)) ?? featured(group.items, 1)[0]
-          return (
-            <div key={group.tier} className="flex min-w-0 flex-col gap-1">
-              {pick && (
-                <Tile className="gap-1.5 p-1.5">
-                  <Preview item={pick} className="h-[104px]" />
-                  <PanelLink href={`/components/${pick.name}`} className={cn(TILE_LINK, "truncate px-1 text-caption text-muted-foreground")}>
-                    <span className="truncate">
-                      {pick.title}
-                    </span>
-                  </PanelLink>
-                </Tile>
-              )}
+    <div className={cn(PANEL, "flex flex-col gap-1.5")}>
+      <div className="grid grid-cols-3 grid-rows-[auto_1fr_auto] gap-x-1.5 gap-y-1">
+        {tiers.map((group) => (
+          <div key={group.tier} className="row-span-3 grid min-w-0 grid-rows-subgrid">
+            <PanelLink href={group.href} className="flex-col items-start justify-start gap-0.5 p-1.5 pb-2 [&>:not([data-menu-art])]:px-1">
+              <Art name={COVER[group.tier] ?? ""} className="mb-1.5 aspect-[464/216]" />
               <TierHeading group={group} />
-              <CategoryList group={group} />
-              <BrowseAll group={group} />
-            </div>
-          )
-        })}
+            </PanelLink>
+            <Rows rows={featured(group.tier, group.items).map((item) => ({ href: `/components/${item.name}`, title: item.title }))} />
+            <ViewAll group={group} />
+          </div>
+        ))}
       </div>
-      <PanelLink href="/components" className="h-10 justify-between bg-wash-faint px-3 py-0">
+      <PanelLink href="/components" className="h-10 justify-between bg-wash-faint px-2.5 py-0">
         <span className="flex items-center gap-2 font-medium">
           <ShapesIcon />
           View all components
@@ -226,26 +170,50 @@ function MultiTierPanel({ tiers }: { tiers: SidebarGroup[] }) {
   )
 }
 
+// People pick a screen by its look, so this panel is mostly pictures.
+function ScreensPanel({ group }: { group: SidebarGroup }) {
+  return (
+    <div className={cn(PANEL, "grid grid-cols-[204px_1fr] gap-1.5")}>
+      <div className="flex flex-col gap-1">
+        <PanelLink href={group.href} className="flex-col items-start gap-1 px-2.5 py-2">
+          <TierHeading group={group} />
+        </PanelLink>
+        <Rows rows={byCategory(group.items).map(({ category }) => ({ href: `${group.href}#${slug(category)}`, title: category }))} />
+        <ViewAll group={group} />
+      </div>
+      <ul className="grid grid-cols-2 content-start gap-1 rounded-md bg-wash-faint p-1.5">
+        {featured(group.tier, group.items).map((item) => (
+          <li key={item.name}>
+            <PanelLink href={`/components/${item.name}`} className="flex-col items-start gap-1.5 p-1.5">
+              <Art name={item.name} className="aspect-[464/290]" />
+              <span className="px-1 font-medium">{item.title}</span>
+            </PanelLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function DocsPanel({ foundations }: { foundations?: SidebarGroup }) {
   return (
-    <div className="grid w-[min(560px,calc(100vw-2rem))] grid-cols-2 gap-1.5">
-      <div className="flex flex-col gap-1">
-        <p className="px-2.5 pt-2 pb-1 text-caption text-muted-foreground">Getting started</p>
+    <div className={cn(PANEL, "grid grid-cols-[1fr_204px] gap-1.5")}>
+      <ul className="flex flex-col">
         {GUIDES.map((guide) => (
-          <PanelLink key={guide.href} href={guide.href} className="items-start">
-            <BookOpenIcon className="mt-px" />
-            <span className="flex flex-col gap-0.5">
-              <span className="font-medium">{guide.title}</span>
-              <span className="text-caption font-normal text-muted-foreground">{guide.description}</span>
-            </span>
-          </PanelLink>
+          <li key={guide.href}>
+            <PanelLink href={guide.href} className="items-start">
+              <BookOpenIcon className="mt-px" />
+              <span className="flex flex-col gap-0.5">
+                <span className="font-medium">{guide.title}</span>
+                <span className="text-caption font-normal text-muted-foreground">{guide.description}</span>
+              </span>
+            </PanelLink>
+          </li>
         ))}
-      </div>
+      </ul>
       {foundations && (
         <div className="flex flex-col gap-1 rounded-md bg-wash-faint p-1.5">
-          <p className="flex items-baseline gap-2 px-2.5 pt-1.5 pb-1 text-caption text-muted-foreground">
-            {foundations.title}
-          </p>
+          <p className="px-2.5 pt-1.5 pb-1 text-caption text-muted-foreground">{foundations.title}</p>
           {foundations.items.map((item) => (
             <PanelLink key={item.name} href={`/components/${item.name}`} className="h-8 py-0">
               <PaletteIcon />

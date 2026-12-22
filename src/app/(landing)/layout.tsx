@@ -18,7 +18,7 @@ export default function LandingLayout({ children }: LayoutProps<"/">) {
       <LandingMotion>
         <div className="flex min-h-svh flex-col bg-background">
           <LandingNav />
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
           <LandingFooter />
         </div>
       </LandingMotion>
