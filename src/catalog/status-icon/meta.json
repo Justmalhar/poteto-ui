@@ -10,7 +10,7 @@
   "dependencies": ["lucide-react"],
   "inspiration": ["beUI status icon (concept)", "React Bits status mark (concept)"],
   "demos": [
-    { "id": "status-icon-1", "title": "Agent run", "description": "Six steps of a run: done, done with warnings, skipped, at 64 percent, waiting on you and queued" },
+    { "id": "status-icon-1", "title": "Agent run", "description": "Six steps of a run: done, a warning, skipped, at 64 percent, waiting on you and queued" },
     { "id": "status-icon-2", "title": "Every state", "description": "All eight states with their labels" },
     { "id": "status-icon-3", "title": "Changing state", "description": "One icon goes from queued to running, waits for approval, fills to 91 percent and finishes" },
     { "id": "status-icon-4", "title": "Four sizes", "description": "Progress, waiting and done from 14 to 32px" }

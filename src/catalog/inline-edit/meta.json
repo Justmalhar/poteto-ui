@@ -1,0 +1,27 @@
+{
+  "name": "inline-edit",
+  "title": "Inline Edit",
+  "description": "Rename a chat, file or agent where it stands, without the text moving",
+  "lead": "Press the text and it becomes a field in the same place, at the same size. Enter or leaving saves, Escape puts the old text back. If the save fails, your text stays with a way to retry. It can also offer a title the model wrote.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/inline-edit.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc inline edit (concept)"],
+  "demos": [
+    { "id": "inline-edit-1", "title": "Project and files", "description": "A heading and three file names, each edited in place at its own size" },
+    { "id": "inline-edit-2", "title": "Save failed", "description": "A rename that did not save keeps the new text, with Retry and Discard" },
+    { "id": "inline-edit-3", "title": "Suggested title", "description": "Editing a new chat offers a title written from the conversation" },
+    { "id": "inline-edit-4", "title": "Limits", "description": "A name with a length limit, one too long for its row, and one that is locked" }
+  ],
+  "props": [
+    { "name": "value", "type": "string", "description": "Required. The text on screen. Set it to the new text as soon as onSave runs, so it stays while saving and after a failure." },
+    { "name": "onSave", "type": "(value: string) => void", "description": "Required. Called with the trimmed text on Enter or when focus leaves, and on a retry." },
+    { "name": "label", "type": "string", "description": "Required. What the text is, such as Chat name. Names the field and its errors." },
+    { "name": "status", "type": "\"idle\" | \"saving\" | \"failed\"", "default": "\"idle\"", "description": "Set it from your request." },
+    { "name": "onDiscard", "type": "() => void", "description": "Adds a Discard button after a failure. Put the old text back here." },
+    { "name": "maxLength", "type": "number", "description": "Longer text is kept but cannot be saved, and the field says by how much." },
+    { "name": "suggestion", "type": "string", "description": "A better text offered while editing, such as a title the model wrote." }
+  ]
+}

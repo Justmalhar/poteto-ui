@@ -1,0 +1,23 @@
+{
+  "name": "label-swap",
+  "title": "Label Swap",
+  "description": "Changes a button label without the button jumping in width",
+  "lead": "Holds every label a control can show and fades whole words between them. The control keeps room for the longest one, or settles smoothly to the width of the current one. Press again midway and the fade simply turns around.",
+  "tier": "base",
+  "category": "Actions",
+  "release": "v0.2",
+  "files": ["src/components/ui/label-swap.tsx"],
+  "dependencies": [],
+  "inspiration": ["beUI text morph (concept)"],
+  "demos": [
+    { "id": "label-swap-1", "title": "Publish button", "description": "Publish agent, Publishing and Live share one button that never changes width" },
+    { "id": "label-swap-2", "title": "Two ways to fit", "description": "The same labels with room for the longest, and with a width that settles" },
+    { "id": "label-swap-3", "title": "Interrupted", "description": "A Pause and Resume button to press as fast as you like" },
+    { "id": "label-swap-4", "title": "Text that wraps", "description": "A setting whose caption changes, with height kept for the longer one" }
+  ],
+  "props": [
+    { "name": "labels", "type": "Record<string, ReactNode>", "description": "Required. Every label by state. A label can hold an icon." },
+    { "name": "value", "type": "string", "description": "Required. The state whose label shows now." },
+    { "name": "fit", "type": "\"longest\" | \"active\"", "default": "\"longest\"", "description": "Longest reserves room for every label. Active settles to the current one." }
+  ]
+}

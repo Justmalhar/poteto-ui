@@ -6,7 +6,7 @@ const STATUS_LABELS = {
   running: "Running",
   waiting: "Waiting on you",
   done: "Done",
-  warning: "Done with warnings",
+  warning: "Warning",
   failed: "Failed",
   cancelled: "Cancelled",
   skipped: "Skipped",

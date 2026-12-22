@@ -1,0 +1,25 @@
+{
+  "name": "copy-button",
+  "title": "Copy Button",
+  "description": "Copies a value, shows that it worked, and helps when the browser says no",
+  "lead": "One button for every copy action, as an icon or with a label. It can fetch the text when pressed. If the browser blocks the clipboard, it opens the text already selected, so there is always a way to copy it.",
+  "tier": "base",
+  "category": "Actions",
+  "release": "v0.2",
+  "files": ["src/components/ui/copy-button.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["beUI copy button (concept)"],
+  "demos": [
+    { "id": "copy-button-1", "title": "Project values", "description": "An icon button beside each value and one button that copies all three" },
+    { "id": "copy-button-2", "title": "Variants", "description": "Copy link in each button variant, then as two icon circles" },
+    { "id": "copy-button-3", "title": "Fetched on press", "description": "One export loads and copies as Markdown, the other fails to load" },
+    { "id": "copy-button-4", "title": "Clipboard blocked", "description": "The browser refuses, so the command opens selected and ready to copy by hand" }
+  ],
+  "props": [
+    { "name": "value", "type": "string | (() => string | Promise<string>)", "description": "Required. The text, or a function that returns or fetches it when pressed." },
+    { "name": "children", "type": "ReactNode", "description": "A visible label. Without it the button is an icon circle." },
+    { "name": "aria-label", "type": "string", "default": "\"Copy\"", "description": "Names the icon form. Say what it copies when there are several." },
+    { "name": "variant", "type": "ButtonProps[\"variant\"]", "default": "\"ghost\"", "description": "Any Button variant. Size also takes every Button size." },
+    { "name": "write", "type": "(text: string | Promise<string>) => Promise<void>", "description": "Replaces the browser clipboard, for a webview or an iframe that has its own." }
+  ]
+}

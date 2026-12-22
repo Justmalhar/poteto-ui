@@ -1,0 +1,25 @@
+{
+  "name": "expandable-text",
+  "title": "Expandable Text",
+  "description": "Folds a long prompt or note after a few lines, and only when it is long",
+  "lead": "Keeps long prompts, memories and notes from taking over the screen. It measures the text, so the button never appears for nothing, and it keeps up while text streams in. Searching the page for a folded word opens the text.",
+  "tier": "base",
+  "category": "Display",
+  "release": "v0.2",
+  "files": ["src/components/ui/expandable-text.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc expandable text (concept)"],
+  "demos": [
+    { "id": "expandable-text-1", "title": "Long prompt", "description": "A detailed request folds after five lines inside its bubble, with the reply below" },
+    { "id": "expandable-text-2", "title": "Short stays whole", "description": "Three memories folded at two lines. Only the long one gets a button" },
+    { "id": "expandable-text-3", "title": "While streaming", "description": "A summary that arrives word by word and folds once it passes three lines" },
+    { "id": "expandable-text-4", "title": "Open all", "description": "Two agent notes with one button that opens or folds both" }
+  ],
+  "props": [
+    { "name": "lines", "type": "number", "default": "4", "description": "Lines shown while folded. Text one line longer than this is shown whole." },
+    { "name": "open", "type": "boolean", "description": "Controlled state. Pair with onOpenChange." },
+    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Uncontrolled starting state." },
+    { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Called by the button, and when a page search or focus lands in folded text." },
+    { "name": "moreLabel", "type": "string", "default": "\"Show more\"", "description": "Button text while folded. lessLabel sets the text while open." }
+  ]
+}

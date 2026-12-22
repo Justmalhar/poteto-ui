@@ -1,0 +1,25 @@
+{
+  "name": "secret-field",
+  "title": "Secret Field",
+  "description": "Enter, check and copy an API key without leaving it on screen",
+  "lead": "A field for keys and tokens. It shows the result of testing the key, from checking to expired or revoked. A shown key hides itself again after a few seconds, and copying works while it stays hidden.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/secret-field.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["bencho key reveal (concept)", "React Bits key reveal (concept)"],
+  "demos": [
+    { "id": "secret-field-1", "title": "Connect a provider", "description": "A key that works, with a button that checks it again after a change" },
+    { "id": "secret-field-2", "title": "Shown only once", "description": "A new key in full, with a copy button and a warning" },
+    { "id": "secret-field-3", "title": "Every result", "description": "Checking, working, expiring, not accepted and revoked" },
+    { "id": "secret-field-4", "title": "Hides itself", "description": "A saved secret that hides after four seconds, and one locked by an admin" }
+  ],
+  "props": [
+    { "name": "status", "type": "\"idle\" | \"checking\" | \"valid\" | \"invalid\" | \"revoked\" | \"expiring\"", "default": "\"idle\"", "description": "The result of testing the key. Each has its own icon and text." },
+    { "name": "message", "type": "ReactNode", "description": "The line under the field. Replaces the default text of the status." },
+    { "name": "revealFor", "type": "number", "default": "8000", "description": "Milliseconds before a shown key hides itself. 0 keeps it shown." },
+    { "name": "defaultRevealed", "type": "boolean", "default": "false", "description": "Starts shown, for a key that appears only once." },
+    { "name": "copyable", "type": "boolean", "default": "false", "description": "Adds a copy button that works while the key is hidden." }
+  ]
+}

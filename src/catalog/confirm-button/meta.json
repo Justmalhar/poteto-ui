@@ -1,0 +1,27 @@
+{
+  "name": "confirm-button",
+  "title": "Confirm Button",
+  "description": "Confirms a risky action inside the button, then shows the result",
+  "lead": "Asks before it acts without opening a dialog. Press twice, hold, or start a countdown you can cancel. Holding is never required, because a tap or the keyboard asks instead. The same button then shows running, failed with a retry, or done with an undo.",
+  "tier": "base",
+  "category": "Actions",
+  "release": "v0.2",
+  "files": ["src/components/ui/confirm-button.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc confirm morph (concept)", "bencho hold to delete (concept)", "React Bits fuse button (concept)"],
+  "demos": [
+    { "id": "confirm-button-1", "title": "Three ways to confirm", "description": "Revoke with two presses, delete by holding, send after a countdown, each with undo" },
+    { "id": "confirm-button-2", "title": "Failed rollback", "description": "A rollback that failed, says why, and works on the next try" },
+    { "id": "confirm-button-3", "title": "Every status", "description": "Ready, running, failed with retry and done with undo" },
+    { "id": "confirm-button-4", "title": "In a list", "description": "Small quiet Revoke buttons on three API keys" }
+  ],
+  "props": [
+    { "name": "mode", "type": "\"press\" | \"hold\" | \"countdown\"", "default": "\"press\"", "description": "Press asks once more. Hold fills while held, and a tap asks instead. Countdown waits and can be cancelled." },
+    { "name": "status", "type": "\"idle\" | \"running\" | \"failed\" | \"done\"", "default": "\"idle\"", "description": "Where the action stands. Set it from your request." },
+    { "name": "onConfirm", "type": "() => void", "description": "Required. Runs once confirmed, and again on a retry." },
+    { "name": "onUndo", "type": "() => void", "description": "Adds an Undo button once done." },
+    { "name": "duration", "type": "number", "default": "1200 or 5000", "description": "Milliseconds to hold, or to wait before a countdown runs." },
+    { "name": "labels", "type": "{ confirm, running, failed, done }", "description": "Text for each step. Name the action, such as Delete all." },
+    { "name": "variant", "type": "ButtonProps[\"variant\"]", "default": "\"destructive\"", "description": "Any Button variant. Size also takes every Button size." }
+  ]
+}
