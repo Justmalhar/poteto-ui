@@ -1,0 +1,46 @@
+{
+  "name": "data-grid",
+  "title": "Data Grid",
+  "description": "A grid of thousands of rows where an agent fills the cells and you check, fix and export them",
+  "lead": "Each agent column holds one question, and the agent answers it for every row. A cell says if it is waiting, in work, sure, unsure, not found, failed or edited by a person, and opens to its sources. Edit, paste, undo and select by keyboard, and export a CSV that is safe to open.",
+  "tier": "dashboard",
+  "category": "Tables and lists",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/data-grid.tsx",
+    "src/components/dashboard/data-grid-model.ts",
+    "src/components/dashboard/data-grid-math.ts",
+    "src/components/dashboard/data-grid-cell.tsx",
+    "src/components/dashboard/data-grid-header.tsx",
+    "src/components/dashboard/data-grid-detail.tsx",
+    "src/components/dashboard/data-grid-bars.tsx",
+    "src/components/dashboard/data-grid-add-column.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["BoardUI (concept): data grid", "WAI-ARIA Authoring Practices (concept): grid pattern"],
+  "demos": [
+    { "id": "data-grid-1", "title": "Companies filling in", "description": "500 companies part way through a run, with cells to check, one fixed by hand and the cost so far" },
+    { "id": "data-grid-2", "title": "Check the answers", "description": "Every cell state once; open one to see its sources, then accept, rerun or edit it" },
+    { "id": "data-grid-3", "title": "Try five, then run the rest", "description": "Open the Team size menu to try five rows, or ask for a column of your own" },
+    { "id": "data-grid-4", "title": "5,000 rows", "description": "Scroll, sort, select a block and paste it back; only the rows in view are on the page" },
+    { "id": "data-grid-5", "title": "On a phone", "description": "The company stays in view while you scroll sideways, and a tapped row opens as a sheet of fields" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "description": "Required. Accessible name of the grid, and the name of the exported file." },
+    { "name": "title", "type": "React.ReactNode", "description": "Required. Card title." },
+    { "name": "columns", "type": "GridColumn[]", "description": "Required. Each has an id, a label, a type and optional width, hidden and frozen. An agent column adds question, answer and costPerCell. The first column always stays in view." },
+    { "name": "rows", "type": "GridRow[]", "description": "Required. id, values for plain columns and answers for agent columns, shown in the order you give. A row that did not change must keep its identity." },
+    { "name": "onCellsChange", "type": "(changes: GridChange[]) => void", "description": "Runs on an edit, paste, clear or undo. Pass the changes to applyChanges. Without it the grid is read only." },
+    { "name": "run", "type": "{ status: \"running\" | \"paused\" | \"done\"; done: number; total: number; cost: number }", "description": "Progress and dollars spent, as your backend reports them. Write its answers with receiveAnswers, which drops one that arrives after a person edited the cell." },
+    { "name": "onRun", "type": "(cells: { rowId: string; columnId: string }[]) => void", "description": "Cells to queue. A cell a person edited is included only when they chose to replace it." },
+    { "name": "onPause", "type": "() => void", "description": "Shows Pause during a run." },
+    { "name": "onResume", "type": "() => void", "description": "Shows Resume while the run is paused." },
+    { "name": "sort", "type": "{ columnId: string; desc: boolean } | null", "default": "null", "description": "The sort marked in the header." },
+    { "name": "onSortChange", "type": "(sort: { columnId: string; desc: boolean }) => void", "description": "Sort your rows here with sortRows. The grid does not sort by itself, so rows stay put while cells fill." },
+    { "name": "onColumnsChange", "type": "(columns: GridColumn[]) => void", "description": "Runs when a column is resized, hidden, shown, frozen or released." },
+    { "name": "onAddColumn", "type": "(column: { label: string; question: string; answer: GridField }) => void", "description": "Shows Ask for a column. You choose the id and add it to columns." },
+    { "name": "onDeleteRows", "type": "(rowIds: string[]) => void", "description": "Shows Delete for selected rows." },
+    { "name": "height", "type": "number", "default": "480", "description": "Tallest the grid gets, header included. Fewer rows make it shorter." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"children\" | \"action\">", "description": "Description, state and section attributes for the card. Use state for loading, empty and failed." }
+  ]
+}
