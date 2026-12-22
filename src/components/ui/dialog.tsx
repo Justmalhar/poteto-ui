@@ -31,7 +31,7 @@ function DialogOverlay({
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/32 transition-opacity duration-[220ms] ease-out-soft data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[160ms]",
+        "fixed inset-0 isolate z-50 bg-black/32 transition-opacity duration-[220ms] ease-out-soft motion-reduce:duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[160ms]",
         className
       )}
       {...props}
@@ -57,7 +57,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto rounded-xl bg-popover p-6 text-ui text-popover-foreground [--card:var(--popover)] shadow-float outline-none transition-[opacity,scale] duration-[220ms] ease-out-soft data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-[160ms] motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 sm:max-w-md",
+          "@container/dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 text-ui text-popover-foreground [--card:var(--popover)] shadow-float outline-none transition-[opacity,scale] duration-[220ms] ease-out-soft data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-[160ms] motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100",
           contained && "absolute max-h-[calc(100%-2rem)]",
           className
         )}
@@ -70,7 +70,7 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-4 right-4 text-ink-3 hover:text-foreground"
+                className="absolute top-4 end-4 text-ink-3 hover:text-foreground"
                 size="icon-sm"
               />
             }
@@ -88,7 +88,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-1.5 pr-8", className)}
+      className={cn("flex flex-col gap-1.5 pe-8", className)}
       {...props}
     />
   )
@@ -106,7 +106,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end",
+        "flex flex-col gap-2 pt-1 @min-[20rem]/dialog:flex-row @min-[20rem]/dialog:flex-wrap @min-[20rem]/dialog:justify-end",
         className
       )}
       {...props}

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
@@ -102,7 +102,7 @@ function TreeView({
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
     onKeyDownProp?.(e)
-    if (e.defaultPrevented) return
+    if (e.defaultPrevented || !(e.target instanceof HTMLElement) || !e.target.matches("[data-slot=tree-view-item]")) return
     const at = rows.findIndex((r) => r.item.id === tabId)
     const row = rows[at]
     if (!row || e.altKey || e.ctrlKey || e.metaKey) return
@@ -112,7 +112,12 @@ function TreeView({
       focus(next?.item.id)
       if (e.shiftKey && selectionMode === "multiple" && next) select(next.item, "add")
     }
-    switch (e.key) {
+    let key = e.key
+    if ((key === "ArrowLeft" || key === "ArrowRight") && getComputedStyle(e.currentTarget).direction === "rtl") {
+      key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft"
+    }
+
+    switch (key) {
       case "ArrowDown":
         move(at + 1)
         break
@@ -144,18 +149,22 @@ function TreeView({
         break
       case "*": {
         const siblings = rows.filter((r) => r.parent === row.parent && isBranch(r.item) && !r.item.disabled && !open.has(r.item.id))
-        siblings.forEach((r) => onExpandedChange?.([...expanded, ...siblings.map((s) => s.item.id)], r.item))
-        setExpanded([...expanded, ...siblings.map((s) => s.item.id)])
+        if (siblings.length === 0) break
+        const ids = [...expanded, ...siblings.map((s) => s.item.id)]
+        setExpanded(ids)
+        siblings.forEach((r) => onExpandedChange?.(ids, r.item))
         break
       }
       default: {
         if (e.key.length !== 1 || !/\S/.test(e.key)) return
         const now = e.timeStamp
         const t = typeahead.current
-        t.text = now - t.at > 500 ? e.key.toLowerCase() : t.text + e.key.toLowerCase()
+        const letter = e.key.toLowerCase()
+        t.text = now - t.at > 500 ? letter : t.text + letter
         t.at = now
-        const order = [...rows.slice(at + (t.text.length === 1 ? 1 : 0)), ...rows.slice(0, at + 1)]
-        focus(order.find((r) => textOf(r.item).startsWith(t.text))?.item.id)
+        const match = [...t.text].every((character) => character === letter) ? letter : t.text
+        const order = [...rows.slice(at + (match.length === 1 ? 1 : 0)), ...rows.slice(0, at + 1)]
+        focus(order.find((r) => textOf(r.item).startsWith(match))?.item.id)
       }
     }
     e.preventDefault()
@@ -165,7 +174,7 @@ function TreeView({
     if (el) nodes.current.set(id, el)
     else nodes.current.delete(id)
   }
-  const ctx: Ctx = { rows, open, selected, tabId, selectionMode, guides, register, setOpen, select, setFocusId }
+  const ctx: Ctx = { open, selected, tabId, selectionMode, guides, register, setOpen, select, focus, setFocusId }
 
   return (
     <ul
@@ -184,7 +193,6 @@ function TreeView({
 }
 
 type Ctx = {
-  rows: Row[]
   open: Set<string>
   selected: string[]
   tabId: string | null | undefined
@@ -193,11 +201,38 @@ type Ctx = {
   register: (id: string, el: HTMLLIElement | null) => void
   setOpen: (item: TreeViewItem, next: boolean) => void
   select: (item: TreeViewItem, mode?: "replace" | "toggle" | "add") => void
+  focus: (id: string) => void
   setFocusId: (id: string) => void
 }
 
-function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: number; pos: number; size: number; ctx: Ctx }) {
+function TreeBranch({ children, level, guides }: { children: React.ReactNode; level: number; guides: boolean }) {
+  const present = useIsPresent()
   const reduce = useReducedMotion()
+
+  return (
+    <motion.ul
+      role="group"
+      data-slot="tree-view-group"
+      aria-hidden={present ? undefined : true}
+      inert={!present}
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: "auto", opacity: 1 }}
+      exit={{ height: 0, opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.16, ease: [0.55, 0, 0.75, 0.4] } }}
+      transition={reduce ? { duration: 0 } : SNAPPY}
+      style={{ "--tree-guide-inset": `${15.5 + (level - 1) * INDENT}px` } as React.CSSProperties}
+      className={cn(
+        "relative overflow-hidden",
+        guides && "before:pointer-events-none before:absolute before:inset-y-1 before:start-(--tree-guide-inset) before:z-[1] before:w-px before:bg-rule before:transition-colors before:duration-[160ms] group-has-[:focus-visible]/tree-item:before:bg-ink-36"
+      )}
+    >
+      {children}
+    </motion.ul>
+  )
+}
+
+function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: number; pos: number; size: number; ctx: Ctx }) {
+  const labelId = React.useId()
+  const children = item.children ?? []
   const branch = isBranch(item)
   const isOpen = branch && ctx.open.has(item.id)
   const isSelected = ctx.selected.includes(item.id)
@@ -208,6 +243,7 @@ function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: 
       ref={(el) => ctx.register(item.id, el)}
       role="treeitem"
       data-slot="tree-view-item"
+      aria-labelledby={labelId}
       aria-level={level}
       aria-posinset={pos}
       aria-setsize={size}
@@ -222,17 +258,18 @@ function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: 
       className="group/tree-item outline-none [&:focus-visible>[data-slot=tree-view-row]]:shadow-[inset_0_0_0_2px_var(--ring)]"
     >
       <div
+        id={labelId}
         data-slot="tree-view-row"
         data-selected={(isSelected && !multi) || undefined}
         onClick={(e) => {
           e.stopPropagation()
-          ctx.setFocusId(item.id)
+          ctx.focus(item.id)
           ctx.select(item, multi ? "toggle" : "replace")
           if (branch && !multi) ctx.setOpen(item, !isOpen)
         }}
-        style={{ paddingLeft: 8 + (level - 1) * INDENT }}
+        style={{ paddingInlineStart: 8 + (level - 1) * INDENT }}
         className={cn(
-          "relative flex h-8 cursor-default items-center gap-1.5 rounded-sm pr-2 font-medium transition-[background-color,box-shadow] duration-[160ms] select-none hover:bg-wash data-selected:bg-wash-on motion-reduce:transition-none",
+          "relative flex h-8 cursor-default items-center gap-1.5 rounded-sm pe-2 font-medium transition-[background-color,box-shadow] duration-[160ms] select-none hover:bg-wash data-selected:bg-wash-on motion-reduce:transition-none",
           item.disabled && "pointer-events-none opacity-50"
         )}
       >
@@ -241,7 +278,7 @@ function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: 
           onClick={(e) => {
             if (!branch) return
             e.stopPropagation()
-            ctx.setFocusId(item.id)
+            ctx.focus(item.id)
             ctx.setOpen(item, !isOpen)
           }}
           className="relative grid size-4 shrink-0 place-items-center text-ink-3 after:absolute after:-inset-1.5"
@@ -251,7 +288,7 @@ function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: 
           ) : (
             branch && (
               <ChevronRightIcon
-                className={cn("size-3.5 transition-[rotate] duration-[220ms] ease-out-soft motion-reduce:transition-none", isOpen && "rotate-90")}
+                className={cn("size-3.5 transition-[rotate] duration-[220ms] ease-out-soft motion-reduce:transition-none", isOpen ? "rotate-90" : "rtl:rotate-180")}
               />
             )
           )}
@@ -269,30 +306,15 @@ function TreeNode({ item, level, pos, size, ctx }: { item: TreeViewItem; level: 
         )}
         {item.icon && <span className="flex shrink-0 text-ink-3 [&_svg]:size-4">{item.icon}</span>}
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
-        {item.badge && <span className="ml-auto flex shrink-0 items-center text-caption text-muted-foreground">{item.badge}</span>}
+        {item.badge != null && <span className="ms-auto flex shrink-0 items-center text-caption text-muted-foreground">{item.badge}</span>}
       </div>
       <AnimatePresence initial={false}>
-        {isOpen && item.children && item.children.length > 0 && (
-          <motion.ul
-            role="group"
-            data-slot="tree-view-group"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.16, ease: [0.55, 0, 0.75, 0.4] } }}
-            transition={reduce ? { duration: 0 } : SNAPPY}
-            className="relative overflow-hidden"
-          >
-            {ctx.guides && (
-              <span
-                aria-hidden
-                style={{ left: 15.5 + (level - 1) * INDENT }}
-                className="pointer-events-none absolute inset-y-1 z-[1] w-px bg-rule transition-colors duration-[160ms] group-has-[:focus-visible]/tree-item:bg-ink-36"
-              />
-            )}
-            {item.children.map((child, i) => (
-              <TreeNode key={child.id} item={child} level={level + 1} pos={i + 1} size={item.children!.length} ctx={ctx} />
+        {isOpen && children.length > 0 && (
+          <TreeBranch level={level} guides={ctx.guides}>
+            {children.map((child, i) => (
+              <TreeNode key={child.id} item={child} level={level + 1} pos={i + 1} size={children.length} ctx={ctx} />
             ))}
-          </motion.ul>
+          </TreeBranch>
         )}
       </AnimatePresence>
     </li>

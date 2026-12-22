@@ -1,6 +1,5 @@
 "use client"
 
-import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
@@ -12,7 +11,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
     <fieldset
       data-slot="field-set"
       className={cn(
-        "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
+        "flex min-w-0 flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
         className
       )}
       {...props}
@@ -52,15 +51,15 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-invalid:text-destructive",
+  "group/field flex w-full gap-2 data-invalid:text-destructive-ink",
   {
     variants: {
       orientation: {
         vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
         horizontal:
-          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>:is([role=checkbox],[role=radio])]:mt-px",
         responsive:
-          "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>:is([role=checkbox],[role=radio])]:mt-px",
       },
     },
     defaultVariants: {
@@ -90,7 +89,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-content"
       className={cn(
-        "group/field-content flex flex-1 flex-col gap-1 leading-snug",
+        "group/field-content flex min-w-0 flex-1 flex-col gap-1 leading-snug",
         className
       )}
       {...props}
@@ -106,7 +105,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:shadow-ring has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-[160ms] has-[>[data-slot=field]]:ease-out-soft has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:shadow-[0_0_0_1px_var(--ring)] has-[>[data-slot=field]]:has-[:focus-visible]:shadow-focus *:data-[slot=field]:p-3 motion-reduce:transition-none",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive-ink has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:shadow-ring motion-safe:has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-[160ms] has-[>[data-slot=field]]:ease-out-soft has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:bg-wash-faint has-[>[data-slot=field]]:has-data-checked:shadow-[0_0_0_1px_var(--ring)] has-[>[data-slot=field]]:has-[:focus-visible]:shadow-focus forced-colors:has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 *:data-[slot=field]:p-3 motion-reduce:transition-none",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
@@ -120,7 +119,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-ui font-medium text-foreground group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive",
+        "flex w-fit items-center gap-2 text-ui font-medium text-foreground group-data-disabled/field:opacity-50 group-data-invalid/field:text-destructive-ink",
         className
       )}
       {...props}
@@ -133,7 +132,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-left text-ui leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
+        "text-left text-ui leading-normal font-normal text-ink-64 group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground",
         className
@@ -181,34 +180,14 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
-  const content = useMemo(() => {
-    if (children) {
-      return children
-    }
+  const messages = [...new Set(errors?.flatMap((error) => error?.message ? [error.message] : []))]
+  const content = children ?? (messages.length > 1 ? (
+    <ul className="ms-4 flex list-disc flex-col gap-1">
+      {messages.map((message) => <li key={message}>{message}</li>)}
+    </ul>
+  ) : messages[0])
 
-    if (!errors?.length) {
-      return null
-    }
-
-    const uniqueErrors = [
-      ...new Map(errors.map((error) => [error?.message, error])).values(),
-    ]
-
-    if (uniqueErrors?.length == 1) {
-      return uniqueErrors[0]?.message
-    }
-
-    return (
-      <ul className="ml-4 flex list-disc flex-col gap-1">
-        {uniqueErrors.map(
-          (error, index) =>
-            error?.message && <li key={index}>{error.message}</li>
-        )}
-      </ul>
-    )
-  }, [children, errors])
-
-  if (!content) {
+  if (content == null || content === false || content === "") {
     return null
   }
 
@@ -216,7 +195,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-ui font-normal text-destructive", className)}
+      className={cn("text-ui font-normal text-destructive-ink", className)}
       {...props}
     >
       {content}

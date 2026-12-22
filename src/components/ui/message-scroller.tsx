@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useReducedMotion } from "motion/react"
 import {
   MessageScroller as MessageScrollerPrimitive,
   useMessageScroller,
@@ -42,7 +43,7 @@ function MessageScrollerViewport({
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
       className={cn(
-        "size-full min-h-0 min-w-0 scroll-fade-y scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",
+        "size-full min-h-0 min-w-0 scroll-fade-y scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",
         className
       )}
       {...props}
@@ -83,6 +84,7 @@ function MessageScrollerItem({
 
 function MessageScrollerButton({
   direction = "end",
+  behavior = "smooth",
   className,
   children,
   render,
@@ -91,6 +93,8 @@ function MessageScrollerButton({
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  const reduce = useReducedMotion()
+
   return (
     <MessageScrollerPrimitive.Button
       data-slot="message-scroller-button"
@@ -98,6 +102,7 @@ function MessageScrollerButton({
       data-variant={variant}
       data-size={size}
       direction={direction}
+      behavior={reduce && behavior === "smooth" ? "auto" : behavior}
       className={cn(
         "absolute inset-s-1/2 z-10 -translate-x-1/2 glass text-foreground shadow-float transition-[translate,scale,opacity] duration-[260ms] hover:bg-[color-mix(in_srgb,var(--card)_92%,transparent)] data-[active=false]:pointer-events-none data-[active=false]:scale-90 data-[active=false]:opacity-0 data-[active=false]:duration-[220ms] data-[active=false]:ease-drain data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-pop motion-reduce:translate-y-0! motion-reduce:scale-100! motion-reduce:transition-opacity data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
         className

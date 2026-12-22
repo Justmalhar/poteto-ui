@@ -13,13 +13,13 @@ const floatMotion =
   "origin-(--transform-origin) bg-popover text-popover-foreground [--card:var(--popover)] shadow-float outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[220ms] data-open:ease-out-soft data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-[160ms] motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100"
 
 const menuPopupClassName = cn(
-  "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-44 overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg p-1.5",
+  "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-[min(11rem,var(--available-width))] max-w-(--available-width) overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg p-1.5",
   floatMotion
 )
 
 // Inset leaves room for a 16px icon plus the 8px gap inside 10px padding.
 const menuItemClassName =
-  "relative flex h-9 w-full cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-[34px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-highlighted:[&_svg:not([class*='text-'])]:text-foreground [&_svg]:transition-colors [&_svg]:duration-[160ms] data-[variant=destructive]:text-destructive data-[variant=destructive]:[&_svg]:text-destructive"
+  "relative flex h-9 w-full cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-[34px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-highlighted:[&_svg:not([class*='text-'])]:text-foreground [&_svg]:transition-colors [&_svg]:duration-[160ms] data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:[&_svg]:text-destructive"
 
 /**
  * The wash that slides between items. Mount it as the last child of a
@@ -43,10 +43,18 @@ function MenuHighlight({ attribute = "data-highlighted", className }: { attribut
     const container = ref.current?.parentElement
     if (!container) return
     const selector = `[${attribute}]:not([${attribute}="false"])`
+    const resizeObserver = new ResizeObserver(() => update())
+    resizeObserver.observe(container)
+    let trackedItem: HTMLElement | undefined
     let shown = false
 
     const update = () => {
       const item = container.querySelector<HTMLElement>(selector)
+      if (trackedItem !== item) {
+        if (trackedItem) resizeObserver.unobserve(trackedItem)
+        if (item) resizeObserver.observe(item)
+        trackedItem = item ?? undefined
+      }
       if (!item) {
         shown = false
         setBox((b) => (b.visible ? { ...b, visible: false } : b))
@@ -67,7 +75,7 @@ function MenuHighlight({ attribute = "data-highlighted", className }: { attribut
         x = a.left - c.left + container.scrollLeft
         y = a.top - c.top + container.scrollTop
       }
-      setBox({
+      const nextBox = {
         x,
         y,
         width: item.offsetWidth,
@@ -75,14 +83,27 @@ function MenuHighlight({ attribute = "data-highlighted", className }: { attribut
         visible: true,
         jump: !shown,
         variant: item.dataset.variant,
-      })
+      }
+      setBox((previous) =>
+        previous.visible &&
+        previous.x === nextBox.x &&
+        previous.y === nextBox.y &&
+        previous.width === nextBox.width &&
+        previous.height === nextBox.height &&
+        previous.variant === nextBox.variant
+          ? previous
+          : nextBox
+      )
       shown = true
     }
 
     update()
     const observer = new MutationObserver(update)
-    observer.observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: [attribute] })
-    return () => observer.disconnect()
+    observer.observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: [attribute, "data-variant"] })
+    return () => {
+      observer.disconnect()
+      resizeObserver.disconnect()
+    }
   }, [attribute])
 
   const fade = { duration: 0.16, ease: "easeOut" } as const
@@ -159,7 +180,7 @@ function DropdownMenuLabel({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset || undefined}
-      className={cn("px-2.5 pt-2 pb-1 text-caption text-muted-foreground data-inset:pl-[34px]", className)}
+      className={cn("px-2.5 pt-2 pb-1 text-caption text-muted-foreground data-inset:ps-[34px]", className)}
       {...props}
     />
   )
@@ -205,7 +226,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ms-auto rtl:rotate-180" aria-hidden="true" />
     </MenuPrimitive.SubmenuTrigger>
   )
 }
@@ -213,7 +234,7 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -6,
-  side = "right",
+  side = "inline-end",
   sideOffset = 4,
   className,
   ...props
@@ -244,16 +265,19 @@ function DropdownMenuCheckboxItem({
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset || undefined}
-      className={cn(menuItemClassName, "pr-9", className)}
+      className={cn(menuItemClassName, "pe-9", className)}
       checked={checked}
       {...props}
     >
       <span
-        className="pointer-events-none absolute right-2.5 flex items-center justify-center"
+        className="pointer-events-none absolute end-2.5 flex items-center justify-center"
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
-        <MenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon className="text-foreground" />
+        <MenuPrimitive.CheckboxItemIndicator
+          keepMounted
+          className="inline-flex transition-[scale,opacity] duration-[220ms] ease-pop data-unchecked:scale-75 data-unchecked:opacity-0 motion-reduce:transition-none"
+        >
+          <CheckIcon className="text-foreground" aria-hidden="true" />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -277,15 +301,18 @@ function DropdownMenuRadioItem({
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset || undefined}
-      className={cn(menuItemClassName, "pr-9", className)}
+      className={cn(menuItemClassName, "pe-9", className)}
       {...props}
     >
       <span
-        className="pointer-events-none absolute right-2.5 flex items-center justify-center"
+        className="pointer-events-none absolute end-2.5 flex items-center justify-center"
         data-slot="dropdown-menu-radio-item-indicator"
       >
-        <MenuPrimitive.RadioItemIndicator>
-          <CheckIcon className="text-foreground" />
+        <MenuPrimitive.RadioItemIndicator
+          keepMounted
+          className="inline-flex transition-[scale,opacity] duration-[220ms] ease-pop data-unchecked:scale-75 data-unchecked:opacity-0 motion-reduce:transition-none"
+        >
+          <CheckIcon className="text-foreground" aria-hidden="true" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -304,7 +331,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
 }
 
 function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<typeof Kbd>) {
-  return <Kbd data-slot="dropdown-menu-shortcut" className={cn("ml-auto", className)} {...props} />
+  return <Kbd data-slot="dropdown-menu-shortcut" className={cn("ms-auto", className)} {...props} />
 }
 
 export {

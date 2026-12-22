@@ -40,6 +40,12 @@
   ],
   "props": [
     {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a hairline around the card when it sits on a matching surface."
+    },
+    {
       "name": "EmptyMedia variant",
       "type": "\"default\" | \"icon\"",
       "default": "\"default\"",

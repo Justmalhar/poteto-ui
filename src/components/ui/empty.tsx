@@ -1,12 +1,13 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-function Empty({ className, ...props }: React.ComponentProps<"div">) {
+function Empty({ className, stroke = false, ...props }: React.ComponentProps<"div"> & { stroke?: boolean }) {
   return (
     <div
       data-slot="empty"
+      data-stroke={stroke || undefined}
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-5 rounded-lg p-8 text-center text-balance",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-5 rounded-lg bg-card p-5 text-center text-balance text-card-foreground data-stroke:shadow-ring",
         className
       )}
       {...props}
@@ -18,7 +19,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-header"
-      className={cn("flex max-w-sm flex-col items-center gap-1.5", className)}
+      className={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-1.5", className)}
       {...props}
     />
   )
@@ -59,7 +60,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-title"
       className={cn(
-        "text-title font-medium",
+        "wrap-break-word text-title font-medium",
         className
       )}
       {...props}
@@ -72,7 +73,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <div
       data-slot="empty-description"
       className={cn(
-        "text-ui text-muted-foreground [&>a]:text-foreground [&>a]:underline [&>a]:underline-offset-4",
+        "wrap-break-word text-ui text-muted-foreground [&>a]:text-foreground [&>a]:underline [&>a]:underline-offset-4",
         className
       )}
       {...props}

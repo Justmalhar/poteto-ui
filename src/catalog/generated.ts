@@ -2300,7 +2300,8 @@ export const catalog: CatalogMeta[] = [
     "category": "Display",
     "release": "v0.1",
     "files": [
-      "src/components/ui/carousel.tsx"
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/direction.tsx"
     ],
     "dependencies": [
       "embla-carousel-react",
@@ -5216,6 +5217,12 @@ export const catalog: CatalogMeta[] = [
     ],
     "props": [
       {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds a hairline around the card when it sits on a matching surface."
+      },
+      {
         "name": "EmptyMedia variant",
         "type": "\"default\" | \"icon\"",
         "default": "\"default\"",
@@ -7039,6 +7046,12 @@ export const catalog: CatalogMeta[] = [
         "type": "\"default\" | \"outline\" | \"muted\"",
         "default": "\"default\"",
         "description": "Transparent, a ringed card slab, or a 6% wash."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "variant === \"outline\"",
+        "description": "Controls the hairline independently of the item background."
       },
       {
         "name": "size",

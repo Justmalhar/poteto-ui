@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md bg-card text-card-foreground shadow-ring transition-[background-color,box-shadow] duration-[160ms] ease-out-soft focus-within:shadow-focus has-[>a,>button]:hover:bg-wash-faint data-[state=error]:shadow-[0_0_0_1px_color-mix(in_srgb,var(--destructive)_32%,transparent)] data-[state=idle]:shadow-none data-[state=idle]:outline-1 data-[state=idle]:outline-dashed data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-rule",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md bg-card text-card-foreground data-stroke:shadow-ring transition-[background-color,box-shadow] duration-[160ms] ease-out-soft has-[:focus-visible]:shadow-focus motion-reduce:transition-none has-[>a,>button]:hover:bg-wash-faint data-stroke:data-[state=error]:shadow-[0_0_0_1px_color-mix(in_srgb,var(--destructive)_32%,transparent)] data-[state=idle]:shadow-none data-[state=idle]:outline-1 data-[state=idle]:outline-dashed data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-rule",
   {
     variants: {
       size: {
@@ -17,7 +17,7 @@ const attachmentVariants = cva(
         xs: "gap-1.5 rounded-sm text-caption has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 has-data-[slot=attachment-media]:p-1",
       },
       orientation: {
-        horizontal: "min-w-40 items-center",
+        horizontal: "min-w-[min(10rem,100%)] items-center",
         vertical: "w-24 flex-col has-data-[slot=attachment-content]:w-30",
       },
     },
@@ -27,17 +27,20 @@ const attachmentVariants = cva(
 function Attachment({
   className,
   state = "done",
+  stroke = true,
   size = "default",
   orientation = "horizontal",
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof attachmentVariants> & {
     state?: "idle" | "uploading" | "processing" | "error" | "done"
+    stroke?: boolean
   }) {
   return (
     <div
       data-slot="attachment"
       data-state={state}
+      data-stroke={stroke || undefined}
       data-size={size}
       data-orientation={orientation}
       className={cn(attachmentVariants({ size, orientation }), className)}
@@ -117,7 +120,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "mt-0.5 block min-w-0 truncate text-caption text-muted-foreground group-data-[state=error]/attachment:text-destructive",
+        "mt-0.5 block min-w-0 truncate text-caption text-muted-foreground group-data-[state=error]/attachment:text-foreground",
         "max-w-full",
         className
       )}
@@ -134,7 +137,7 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 group-data-[orientation=vertical]/attachment:gap-1",
+        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:end-3 group-data-[orientation=vertical]/attachment:gap-1",
         className
       )}
       {...props}

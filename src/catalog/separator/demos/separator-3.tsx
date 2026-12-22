@@ -7,7 +7,7 @@ export default function SeparatorMenu() {
       <div className="flex h-9 items-center rounded-sm px-2.5">Pin to sidebar</div>
       <div className="flex h-9 items-center rounded-sm px-2.5">Move to project</div>
       <Separator className="my-1" />
-      <div className="flex h-9 items-center rounded-sm px-2.5 text-destructive">Delete chat</div>
+      <div className="flex h-9 items-center rounded-sm px-2.5 text-destructive-ink">Delete chat</div>
     </div>
   )
 }

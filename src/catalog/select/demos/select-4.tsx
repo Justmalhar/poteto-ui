@@ -23,7 +23,7 @@ export default function SelectStates() {
             ))}
           </SelectContent>
         </Select>
-        <span className="text-caption text-destructive">Pick a period to continue.</span>
+        <span className="text-caption text-destructive-ink">Pick a period to continue.</span>
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="text-ui font-medium text-muted-foreground">Workspace region</span>

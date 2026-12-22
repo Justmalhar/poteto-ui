@@ -29,14 +29,14 @@ function ContextMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMen
 }
 
 function ContextMenuTrigger({ className, ...props }: ContextMenuPrimitive.Trigger.Props) {
-  return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" className={cn("select-none", className)} {...props} />
+  return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" className={cn("select-none focus-visible:shadow-focus", className)} {...props} />
 }
 
 function ContextMenuContent({
   className,
   align = "start",
   alignOffset = 4,
-  side = "right",
+  side = "inline-end",
   sideOffset = 0,
   children,
   ...props

@@ -41,7 +41,7 @@ const itemVariants = cva(
     variants: {
       variant: {
         default: "",
-        outline: "bg-card shadow-ring",
+        outline: "bg-card",
         muted: "bg-wash [a]:hover:bg-wash-firm [button]:hover:bg-wash-firm",
       },
       size: {
@@ -61,14 +61,15 @@ function Item({
   className,
   variant = "default",
   size = "default",
+  stroke = variant === "outline",
   render,
   ...props
-}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
+}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { stroke?: boolean }) {
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
-        className: cn(itemVariants({ variant, size, className })),
+        className: cn(itemVariants({ variant, size }), stroke && "shadow-ring", className),
       },
       props
     ),
@@ -118,7 +119,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-content"
       className={cn(
-        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
+        "flex min-w-0 flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
         className
       )}
       {...props}
@@ -131,7 +132,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-title"
       className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 text-label font-medium underline-offset-4 group-data-[size=xs]/item:text-ui",
+        "line-clamp-1 max-w-full wrap-break-word text-label font-medium underline-offset-4 group-data-[size=xs]/item:text-ui",
         className
       )}
       {...props}
@@ -144,7 +145,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-left text-ui font-normal text-muted-foreground group-data-[size=xs]/item:text-caption [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "line-clamp-2 wrap-break-word text-start text-ui font-normal text-ink-64 group-data-[size=xs]/item:text-caption [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
       {...props}

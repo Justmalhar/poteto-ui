@@ -108,7 +108,7 @@ function DateRangePicker({
           <CalendarIcon aria-hidden data-icon="inline-start" className="text-ink-3" />
           <span className="truncate">{value ? formatDateRange(value) : placeholder}</span>
         </PopoverTrigger>
-        <PopoverContent align={align} className="max-h-(--available-height) w-auto max-w-[calc(var(--available-width)-1rem)] gap-0 overflow-x-hidden overflow-y-auto p-0">
+        <PopoverContent align={align} className="max-h-(--available-height) w-auto max-w-(--available-width) gap-0 overflow-x-hidden overflow-y-auto p-0">
           {open && (
             <DateRangePanel
               value={value}
@@ -147,7 +147,7 @@ function DateRangePanel({
   onCancel: () => void
 }) {
   // Mounted only while open, after hydration, so reading the clock here never reaches the prerender.
-  const [clock] = React.useState(() => new Date())
+  const [clock] = React.useState(() => todayProp ?? new Date())
   const today = startOfDay(todayProp ?? clock)
   const [draft, setDraft] = React.useState<DayPickerRange | undefined>(value ?? undefined)
   const [compare, setCompare] = React.useState(!!value?.compare)
@@ -158,11 +158,12 @@ function DateRangePanel({
   const [month, setMonth] = React.useState(() => firstMonthFor(value?.to ?? today))
   const complete = draft?.from ? { from: startOfDay(draft.from), to: startOfDay(draft.to ?? draft.from) } : null
   const compareId = React.useId()
+  const comparisonId = React.useId()
 
   const pick = (preset: DateRangePreset) => {
-    const r = preset.range(today)
-    setDraft(r)
-    setMonth(firstMonthFor(r.to))
+    const range = preset.range(today)
+    setDraft(range)
+    setMonth(firstMonthFor(range.to))
   }
 
   return (
@@ -173,7 +174,7 @@ function DateRangePanel({
             aria-label="Presets"
             className={cn(
               "flex shrink-0 gap-1 p-2",
-              mobile ? "overflow-x-auto shadow-[inset_0_-1px_0_var(--border)]" : "w-40 flex-col shadow-[inset_-1px_0_0_var(--border)]",
+              mobile ? "overflow-x-auto scroll-px-2 shadow-[inset_0_-1px_0_var(--border)]" : "w-40 flex-col shadow-[inset_-1px_0_0_var(--border)]",
             )}
           >
             {presets.map((preset) => {
@@ -186,7 +187,7 @@ function DateRangePanel({
                     aria-pressed={on}
                     onClick={() => pick(preset)}
                     className={cn(
-                      "press flex h-8 w-full items-center rounded-full px-3 text-ui font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors duration-[160ms] hover:bg-wash hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none",
+                      "press flex h-8 w-full items-center rounded-full pointer-coarse:h-11 px-3 text-ui font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors duration-[160ms] hover:bg-wash hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none",
                       on && "bg-wash-on text-foreground hover:bg-wash-on",
                     )}
                   >
@@ -209,6 +210,7 @@ function DateRangePanel({
             numberOfMonths={months}
             endMonth={today}
             disabled={{ after: today }}
+            className={mobile ? "p-2 [--cell-size:--spacing(8)]" : undefined}
             classNames={{ months: "relative flex flex-wrap gap-x-6 gap-y-4" }}
           />
         </div>
@@ -216,22 +218,30 @@ function DateRangePanel({
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-3 shadow-[inset_0_1px_0_var(--border)]">
         {showCompare ? (
           <div className="flex min-w-0 items-center gap-2.5">
-            <Switch id={compareId} size="sm" checked={compare} onCheckedChange={setCompare} />
-            <label htmlFor={compareId} className="min-w-0 text-ui font-medium">
-              Compare to previous period
+            <Switch
+              id={compareId}
+              size="sm"
+              checked={compare}
+              onCheckedChange={setCompare}
+              aria-describedby={compare && complete ? comparisonId : undefined}
+            />
+            <div className="min-w-0">
+              <label htmlFor={compareId} className="text-ui font-medium">
+                Compare to previous period
+              </label>
               {compare && complete && (
-                <span className="block truncate text-caption font-normal text-muted-foreground tabular-nums">
+                <span id={comparisonId} className="block truncate text-caption text-muted-foreground tabular-nums">
                   {formatDateRange(getPreviousPeriod(complete))}
                 </span>
               )}
-            </label>
+            </div>
           </div>
         ) : (
           <span className="truncate text-caption text-muted-foreground tabular-nums">
             {complete ? `${lengthInDays(complete)} ${lengthInDays(complete) === 1 ? "day" : "days"}` : "Pick a start and end day"}
           </span>
         )}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5">
           <Button variant="ghost" size="sm" onClick={onCancel}>
             Cancel
           </Button>

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import {
   DayPicker,
   getDefaultClassNames,
+  labelDayButton,
   type DayButton,
   type Locale,
 } from "react-day-picker"
@@ -26,6 +27,7 @@ function Calendar({
   buttonVariant = "ghost",
   locale,
   formatters,
+  labels,
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
@@ -67,6 +69,16 @@ function Calendar({
           date.toLocaleString(locale?.code ?? "en-US", { month: "short" }),
         ...formatters,
       }}
+      labels={{
+        labelDayButton: (date, modifiers, options, dateLib) => {
+          if (!dateLib || (locale?.code && locale.code !== "en-US")) {
+            return labelDayButton(date, modifiers, options, dateLib)
+          }
+          const dateLabel = dateLib.format(date, "EEEE, MMMM d, y")
+          return `${modifiers.today ? "Today, " : ""}${dateLabel}${modifiers.selected ? ", selected" : ""}`
+        },
+        ...labels,
+      }}
       classNames={{
         root: cn("w-fit", defaultClassNames.root),
         months: cn(
@@ -97,11 +109,11 @@ function Calendar({
           defaultClassNames.dropdowns
         ),
         dropdown_root: cn(
-          "relative rounded-(--cell-radius)",
+          "relative rounded-(--cell-radius) has-[:focus-visible]:shadow-focus",
           defaultClassNames.dropdown_root
         ),
         dropdown: cn(
-          "absolute inset-0 bg-popover opacity-0",
+          "absolute inset-0 z-10 cursor-pointer opacity-0",
           defaultClassNames.dropdown
         ),
         caption_label: cn(
@@ -130,9 +142,9 @@ function Calendar({
           "group/day relative aspect-square h-full w-full p-0 text-center select-none",
           defaultClassNames.day
         ),
-        range_start: cn("rounded-l-full bg-wash last:rounded-r-full", defaultClassNames.range_start),
-        range_middle: cn("bg-wash first:rounded-l-full last:rounded-r-full", defaultClassNames.range_middle),
-        range_end: cn("rounded-r-full bg-wash first:rounded-l-full", defaultClassNames.range_end),
+        range_start: cn("rounded-s-full bg-wash last:rounded-e-full", defaultClassNames.range_start),
+        range_middle: cn("bg-wash first:rounded-s-full last:rounded-e-full", defaultClassNames.range_middle),
+        range_end: cn("rounded-e-full bg-wash first:rounded-s-full", defaultClassNames.range_end),
         today: cn(defaultClassNames.today),
         outside: cn("text-ink-64", defaultClassNames.outside),
         disabled: cn("opacity-40", defaultClassNames.disabled),
@@ -167,9 +179,7 @@ function Calendar({
             <ChevronDownIcon className={cn("size-4", className)} {...props} />
           )
         },
-        DayButton: ({ ...props }) => (
-          <CalendarDayButton locale={locale} {...props} />
-        ),
+        DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...props }) => {
           return (
             <td {...props}>
@@ -191,7 +201,7 @@ function CalendarDayButton({
   className,
   day,
   modifiers,
-  locale,
+  locale: _locale,
   ...props
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
   const defaultClassNames = getDefaultClassNames()
@@ -203,6 +213,7 @@ function CalendarDayButton({
 
   return (
     <Button
+      ref={ref}
       variant="ghost"
       size="icon"
       data-day={day.isoDate}
@@ -217,7 +228,7 @@ function CalendarDayButton({
       data-range-middle={modifiers.range_middle}
       data-today={modifiers.today || undefined}
       className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-full border-0 text-ui leading-none font-medium tabular-nums hover:bg-wash-firm data-today:shadow-[inset_0_0_0_1px_var(--foreground)] group-data-[focused=true]/day:shadow-focus data-[range-middle=true]:hover:bg-wash-on data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:hover:bg-ink-76 data-[range-start=true]:hover:bg-ink-76 data-[range-end=true]:hover:bg-ink-76 [&>span]:text-meta [&>span]:opacity-70",
+        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-full border-0 text-ui leading-none font-medium tabular-nums hover:bg-wash-firm data-today:shadow-[inset_0_0_0_1px_var(--foreground)] focus-visible:z-20 data-today:focus-visible:shadow-focus data-[range-middle=true]:hover:bg-wash-on data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground aria-selected:[--ring:var(--pt-signal)] data-[selected-single=true]:hover:bg-[color-mix(in_srgb,var(--primary)_84%,var(--card))] data-[range-start=true]:hover:bg-[color-mix(in_srgb,var(--primary)_84%,var(--card))] data-[range-end=true]:hover:bg-[color-mix(in_srgb,var(--primary)_84%,var(--card))] [&>span]:text-meta [&>span]:opacity-70",
         defaultClassNames.day,
         className
       )}

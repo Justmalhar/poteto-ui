@@ -1,13 +1,12 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
-      role="navigation"
       aria-label="pagination"
       data-slot="pagination"
       className={cn("@container mx-auto flex w-full justify-center", className)}
@@ -23,7 +22,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5 tabular-nums @md:gap-1", className)}
+      className={cn("flex min-w-0 flex-wrap items-center justify-center gap-0.5 tabular-nums @md:gap-1", className)}
       {...props}
     />
   )
@@ -42,26 +41,46 @@ function PaginationLink({
   className,
   isActive,
   size = "icon",
+  href,
+  onClick,
+  "aria-disabled": ariaDisabled,
   ...props
 }: PaginationLinkProps) {
+  const disabled = ariaDisabled === true || ariaDisabled === "true"
+  const variant = isActive ? "secondary" : "ghost"
+  const linkClass = cn(
+    isActive ? "bg-wash-on shadow-ring hover:bg-wash-on" : "text-ink-64 hover:text-foreground",
+    "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+    className
+  )
+  const linkProps = {
+    "aria-current": isActive ? ("page" as const) : undefined,
+    "aria-disabled": ariaDisabled,
+    "data-slot": "pagination-link",
+    "data-active": isActive,
+    ...props,
+  }
+
+  if (href !== undefined) {
+    return (
+      <a
+        href={disabled ? undefined : href}
+        role={disabled ? "link" : undefined}
+        className={cn(buttonVariants({ variant, size }), linkClass)}
+        onClick={disabled ? undefined : onClick}
+        {...linkProps}
+      />
+    )
+  }
+
   return (
     <Button
-      variant={isActive ? "secondary" : "ghost"}
+      variant={variant}
       size={size}
-      className={cn(
-        isActive ? "bg-wash-on hover:bg-wash-on" : "text-ink-64 hover:text-foreground",
-        "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-        className
-      )}
+      className={linkClass}
       nativeButton={false}
-      render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
-      }
+      disabled={disabled}
+      render={<a onClick={disabled ? undefined : onClick} {...linkProps} />}
     />
   )
 }
@@ -73,12 +92,12 @@ function PaginationPrevious({
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={text || "Previous page"}
       size="default"
       className={cn("@max-md:w-9 @max-md:px-0!", className)}
       {...props}
     >
-      <ChevronLeftIcon data-icon="inline-start" />
+      <ChevronLeftIcon className="rtl:rotate-180" aria-hidden="true" data-icon="inline-start" />
       <span className="hidden @md:block">{text}</span>
     </PaginationLink>
   )
@@ -91,13 +110,13 @@ function PaginationNext({
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={text || "Next page"}
       size="default"
       className={cn("@max-md:w-9 @max-md:px-0!", className)}
       {...props}
     >
       <span className="hidden @md:block">{text}</span>
-      <ChevronRightIcon data-icon="inline-end" />
+      <ChevronRightIcon className="rtl:rotate-180" aria-hidden="true" data-icon="inline-end" />
     </PaginationLink>
   )
 }
@@ -117,7 +136,6 @@ function PaginationEllipsis({
       {...props}
     >
       <MoreHorizontalIcon />
-      <span className="sr-only">More pages</span>
     </span>
   )
 }

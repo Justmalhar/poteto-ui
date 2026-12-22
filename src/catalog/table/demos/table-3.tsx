@@ -37,7 +37,7 @@ export default function TableSelectable() {
             }}
               className="cursor-pointer"
             >
-              <TableCell className="font-mono text-caption text-muted-foreground">{run.id}</TableCell>
+              <TableCell className="font-mono text-caption text-ink-64">{run.id}</TableCell>
               <TableCell className="w-full max-w-0 truncate font-medium">{run.task}</TableCell>
               <TableCell><Badge variant={run.status}>{run.label}</Badge></TableCell>
             </TableRow>

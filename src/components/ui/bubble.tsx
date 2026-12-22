@@ -20,7 +20,7 @@ const bubbleVariants = cva(
     variants: {
       variant: {
         default:
-          "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-ink-76",
+          "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground *:data-[slot=bubble-content]:[--ring:var(--pt-signal)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-ink-76",
         secondary:
           "*:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-wash-firm",
         muted:
@@ -28,11 +28,11 @@ const bubbleVariants = cva(
         tinted:
           "*:data-[slot=bubble-content]:bg-[color-mix(in_srgb,var(--pt-signal)_10%,var(--card))] *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--pt-signal)_16%,var(--card))]",
         outline:
-          "*:data-[slot=bubble-content]:bg-card *:data-[slot=bubble-content]:shadow-ring [&>[data-slot=bubble-content]:is(button,a):hover]:bg-wash",
+          "*:data-[slot=bubble-content]:bg-card data-stroke:*:data-[slot=bubble-content]:shadow-ring [&>[data-slot=bubble-content]:is(button,a):hover]:bg-wash",
         ghost:
           "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-wash",
         destructive:
-          "*:data-[slot=bubble-content]:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))]",
+          "*:data-[slot=bubble-content]:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))]",
       },
     },
     defaultVariants: {
@@ -44,17 +44,20 @@ const bubbleVariants = cva(
 function Bubble({
   variant = "default",
   align = "start",
+  stroke = variant === "outline",
   className,
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
     align?: "start" | "end"
+    stroke?: boolean
   }) {
   return (
     <div
       data-slot="bubble"
       data-variant={variant}
       data-align={align}
+      data-stroke={stroke || undefined}
       className={cn(bubbleVariants({ variant }), className)}
       {...props}
     />
@@ -71,7 +74,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 overflow-hidden rounded-lg px-4 py-2.5 text-prose font-normal wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-[background-color,box-shadow,scale] [button,a]:duration-[160ms] [button,a]:ease-out-soft [button,a]:outline-none motion-safe:[button,a]:active:scale-[0.96] [button,a]:focus-visible:shadow-focus",
+          "w-fit max-w-full min-w-0 overflow-hidden rounded-lg px-4 py-2.5 text-prose font-normal wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-[background-color,box-shadow,scale] [button,a]:duration-[160ms] [button,a]:ease-out-soft [button,a]:outline-none motion-safe:[button,a]:active:scale-[0.96] [button,a]:focus-visible:shadow-focus motion-reduce:[button,a]:transition-none",
           className
         ),
       },
@@ -93,8 +96,8 @@ const bubbleReactionsVariants = cva(
         bottom: "bottom-0 translate-y-3/4",
       },
       align: {
-        start: "left-3",
-        end: "right-3",
+        start: "start-3",
+        end: "end-3",
       },
     },
     defaultVariants: {

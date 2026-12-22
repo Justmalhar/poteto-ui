@@ -13,7 +13,7 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="trace"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-1.5 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-xs *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:shadow-focus",
+        "flex w-full min-w-0 flex-col gap-1.5 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-xs *:has-[>[data-slot=trace-line]]:text-start *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:shadow-focus",
         className
       )}
       {...props}
@@ -24,6 +24,7 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
 function TraceLine({
   className,
   status,
+  children,
   ...props
 }: React.ComponentProps<"span"> & {
   status?: "running" | "error" | "pending"
@@ -33,11 +34,14 @@ function TraceLine({
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        "flex min-h-6 w-fit max-w-full min-w-0 items-center gap-2 text-ui font-medium text-muted-foreground transition-colors duration-[160ms] in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:text-shimmer",
+        "flex min-h-6 w-fit max-w-full min-w-0 items-center gap-2 text-ui font-medium text-muted-foreground transition-colors duration-[160ms] in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-foreground motion-reduce:transition-none data-[status=running]:*:data-[slot=trace-title]:text-shimmer",
         className
       )}
       {...props}
-    />
+    >
+      {status && <span className="sr-only">{status === "error" ? "Error: " : `${status}: `}</span>}
+      {children}
+    </span>
   )
 }
 
@@ -47,7 +51,7 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="trace-icon"
       aria-hidden="true"
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center text-ink-3 in-data-[status=error]:text-destructive [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5 [[data-slot=trace-title]~&]:-ml-1",
+        "flex size-4 shrink-0 items-center justify-center text-ink-3 in-data-[status=error]:text-destructive [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5 [[data-slot=trace-title]~&]:-ms-1",
         className
       )}
       {...props}
@@ -73,7 +77,7 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "shrink-0 font-mono text-caption font-normal text-muted-foreground tabular-nums",
+        "min-w-0 truncate font-mono text-caption font-normal text-muted-foreground tabular-nums",
         className
       )}
       {...props}
@@ -112,13 +116,13 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-collapsible-trigger -mx-2 flex h-8 w-fit max-w-[calc(100%+1rem)] min-w-0 cursor-pointer items-center gap-1 rounded-full px-2 text-left text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus motion-safe:active:scale-[0.96] has-[[data-status=error]]:text-destructive motion-reduce:transition-none",
+        "group/trace-collapsible-trigger -mx-2 flex h-8 w-fit max-w-[calc(100%+1rem)] min-w-0 cursor-pointer items-center gap-1 rounded-full px-2 text-start text-ui font-medium text-muted-foreground outline-none transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:text-foreground focus-visible:shadow-focus motion-safe:active:scale-[0.96] has-[[data-status=error]]:text-foreground motion-reduce:transition-none",
         className
       )}
       {...props}
     >
       {children}
-      <TraceIcon className="transition-transform duration-[260ms] ease-out-soft group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-reduce:transition-none">
+      <TraceIcon className="transition-transform duration-[260ms] ease-out-soft rtl:rotate-180 group-aria-expanded/trace-collapsible-trigger:rotate-90 rtl:group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-reduce:transition-none">
         <ChevronRightIcon />
       </TraceIcon>
     </CollapsibleTrigger>
@@ -135,7 +139,7 @@ function TraceCollapsibleContent({
       <div
         data-slot="trace-collapsible-content-inner"
         className={cn(
-          "mt-1 mb-1 min-w-0 pr-1 pl-3 wrap-break-word text-muted-foreground",
+          "mt-1 mb-1 min-w-0 pe-1 ps-3 wrap-break-word text-muted-foreground",
           className
         )}
       >

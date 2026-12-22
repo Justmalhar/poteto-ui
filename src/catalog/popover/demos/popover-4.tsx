@@ -16,7 +16,6 @@ export default function PopoverContextUsage() {
       <Popover>
         <PopoverTrigger
           className="press flex h-8 items-center gap-2 rounded-full px-3 text-caption font-medium tabular-nums outline-none hover:bg-wash focus-visible:shadow-focus"
-          aria-label="Context usage"
         >
           <span className="relative size-3.5 rounded-full bg-track">
             <span
@@ -24,6 +23,7 @@ export default function PopoverContextUsage() {
               style={{ background: `conic-gradient(var(--foreground) ${(used / WINDOW) * 360}deg, transparent 0)` }}
             />
           </span>
+          <span className="sr-only">Context usage </span>
           {Math.round((used / WINDOW) * 100)}%
         </PopoverTrigger>
         <PopoverContent side="top" align="end" className="w-72">

@@ -28,7 +28,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/32 transition-opacity duration-[220ms] ease-out-soft data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[160ms]",
+        "fixed inset-0 isolate z-50 bg-black/32 transition-opacity duration-[220ms] ease-out-soft motion-reduce:duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[160ms]",
         className
       )}
       {...props}
@@ -56,11 +56,12 @@ function SheetContent({
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={side}
+        data-close-button={showCloseButton || undefined}
         className={cn(
           [
-            "fixed z-50 flex flex-col gap-4 overflow-y-auto rounded-xl bg-popover [--card:var(--popover)] text-ui text-popover-foreground shadow-float outline-none transition-[translate,opacity] duration-[420ms] ease-out-soft data-ending-style:duration-[220ms] motion-reduce:transition-opacity motion-reduce:duration-[160ms]",
-            "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:sm:max-w-sm data-[side=right]:data-starting-style:translate-x-[calc(100%+1rem)] data-[side=right]:data-ending-style:translate-x-[calc(100%+1rem)]",
-            "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-[calc(100%-1rem)] data-[side=left]:sm:max-w-sm data-[side=left]:data-starting-style:-translate-x-[calc(100%+1rem)] data-[side=left]:data-ending-style:-translate-x-[calc(100%+1rem)]",
+            "fixed z-50 flex flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover [--card:var(--popover)] text-ui text-popover-foreground shadow-float outline-none transition-[translate,opacity] duration-[420ms] ease-out-soft data-ending-style:duration-[220ms] motion-reduce:transition-opacity motion-reduce:duration-[160ms]",
+            "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:max-w-sm data-[side=right]:data-starting-style:translate-x-[calc(100%+1rem)] data-[side=right]:data-ending-style:translate-x-[calc(100%+1rem)]",
+            "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-[calc(100%-1rem)] data-[side=left]:max-w-sm data-[side=left]:data-starting-style:-translate-x-[calc(100%+1rem)] data-[side=left]:data-ending-style:-translate-x-[calc(100%+1rem)]",
             "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:max-h-[calc(100dvh-1rem)] data-[side=bottom]:data-starting-style:translate-y-[calc(100%+1rem)] data-[side=bottom]:data-ending-style:translate-y-[calc(100%+1rem)]",
             "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:max-h-[calc(100dvh-1rem)] data-[side=top]:data-starting-style:-translate-y-[calc(100%+1rem)] data-[side=top]:data-ending-style:-translate-y-[calc(100%+1rem)]",
             "motion-reduce:data-starting-style:translate-x-0 motion-reduce:data-starting-style:translate-y-0 motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:translate-x-0 motion-reduce:data-ending-style:translate-y-0 motion-reduce:data-ending-style:opacity-0",
@@ -77,7 +78,7 @@ function SheetContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-4 right-4 text-ink-3 hover:text-foreground"
+                className="absolute top-4 end-4 text-ink-3 hover:text-foreground"
                 size="icon-sm"
               />
             }
@@ -95,7 +96,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-1 p-6 pr-14 pb-0", className)}
+      className={cn("flex flex-col gap-1 p-6 pb-0 in-data-close-button:pe-14", className)}
       {...props}
     />
   )

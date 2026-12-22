@@ -36,11 +36,11 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
       data-slot="toast"
       className={cn(
         "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-top rounded-lg bg-popover text-popover-foreground [--card:var(--popover)] shadow-float will-change-transform outline-none select-none focus-visible:shadow-focus not-data-expanded:has-data-behind:bg-wash not-data-expanded:has-data-behind:shadow-ring",
-        "[--gap:10px] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:14px] [--scale:calc(max(0,1-(var(--toast-index)*0.05)))] [--shrink:calc(1-var(--scale))]",
-        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_420ms_var(--pt-ease-out),opacity_220ms_ease,height_220ms_var(--pt-ease-out),background-color_220ms_ease,box-shadow_220ms_ease] motion-reduce:[transition:opacity_160ms_ease,background-color_160ms_ease]",
+        "[--gap:10px] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:14px] [--scale:calc(max(0,1-(var(--toast-index)*0.05)))] [--shrink:calc(1-var(--scale))] [--stack-transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] data-expanded:[--stack-transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
+        "h-(--height) transform-(--stack-transform) [transition:transform_420ms_var(--pt-ease-out),opacity_220ms_ease,height_220ms_var(--pt-ease-out),background-color_220ms_ease,box-shadow_220ms_ease] motion-reduce:[transition:opacity_160ms_ease,background-color_160ms_ease]",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
-        "data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-        "data-limited:opacity-0 data-starting-style:opacity-0 data-starting-style:[transform:translateY(24px)] motion-reduce:data-starting-style:[transform:none]",
+        "data-expanded:h-(--toast-height) data-swiping:not-data-ending-style:transition-none",
+        "data-limited:opacity-0 data-starting-style:opacity-0 data-starting-style:[transform:translateY(24px)] motion-reduce:data-starting-style:transform-(--stack-transform) motion-reduce:data-ending-style:transform-(--stack-transform)! motion-reduce:data-ending-style:opacity-0",
         "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
@@ -62,7 +62,7 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
     <ToastPrimitive.Content
       data-slot="toast-content"
       className={cn(
-        "flex h-full min-h-16 items-center gap-3 overflow-hidden py-3 pr-3 pl-4 transition-opacity duration-[220ms] ease-out-soft data-behind:opacity-0 data-expanded:opacity-100",
+        "flex h-full min-h-16 items-center gap-3 overflow-hidden py-3 pr-3 pl-4 transition-opacity duration-[220ms] ease-out-soft motion-reduce:duration-[160ms] data-behind:opacity-0 data-expanded:opacity-100",
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("line-clamp-2 text-ui text-muted-foreground", className)}
+      className={cn("line-clamp-2 text-ui text-ink-64", className)}
       {...props}
     />
   )
@@ -139,7 +139,7 @@ const toastIcons: Record<string, React.ReactNode> = {
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
-  const icon = type ? toastIcons[type] : null
+  const icon = type && Object.prototype.hasOwnProperty.call(toastIcons, type) ? toastIcons[type] : null
   if (!icon) return null
 
   return (

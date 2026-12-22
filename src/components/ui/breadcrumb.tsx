@@ -34,7 +34,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn("inline-flex shrink-0 items-center gap-1 has-data-[slot=breadcrumb-page]:min-w-0 has-data-[slot=breadcrumb-page]:shrink", className)}
+      className={cn("inline-flex min-w-0 shrink items-center gap-1 has-data-[slot=breadcrumb-page]:shrink-0 has-data-[slot=breadcrumb-page]:max-w-[60%]", className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ function BreadcrumbLink({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
-        className: cn("rounded-xs whitespace-nowrap outline-none transition-[color,box-shadow] duration-[160ms] hover:text-foreground focus-visible:shadow-focus", className),
+        className: cn("min-w-0 truncate rounded-xs outline-none transition-[color,box-shadow] duration-[160ms] hover:text-foreground focus-visible:shadow-focus", className),
       },
       props
     ),
@@ -64,8 +64,6 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
       aria-current="page"
       className={cn("block truncate font-medium text-foreground", className)}
       {...props}
@@ -83,10 +81,10 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("shrink-0 text-ink-5 [&>svg]:size-3.5", className)}
+      className={cn("shrink-0 text-ink-3 [&>svg]:size-3.5", className)}
       {...props}
     >
-      {children ?? <ChevronRightIcon />}
+      {children ?? <ChevronRightIcon className="rtl:rotate-180" />}
     </li>
   )
 }
@@ -107,7 +105,6 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontalIcon />
-      <span className="sr-only">More</span>
     </span>
   )
 }

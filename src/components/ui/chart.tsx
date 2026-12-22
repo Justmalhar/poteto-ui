@@ -80,6 +80,7 @@ function ChartContainer({
   // the series of their gradient's stops for the dimming rules to match.
   const handlePointerOver = (event: React.PointerEvent<HTMLDivElement>) => {
     onPointerOver?.(event)
+    if (event.defaultPrevented) return
     event.currentTarget
       .querySelectorAll('[fill^="url(#"]:not([data-series]),[stroke^="url(#"]:not([data-series])')
       .forEach((mark) => {
@@ -89,7 +90,7 @@ function ChartContainer({
     const target = event.target as Element
     const legendKey = target.closest?.("[data-legend-key]")?.getAttribute("data-legend-key")
     const key = legendKey ?? seriesOf(target)
-    setActive(key && key in config ? key : null)
+    setActive(key && Object.hasOwn(config, key) ? key : null)
   }
 
   return (
@@ -99,9 +100,7 @@ function ChartContainer({
         data-chart={chartId}
         data-active={active ?? undefined}
         data-mono={mono || undefined}
-        // Recharts marks its surface role="application"; a labelled chart reads
-        // better as one image with that label.
-        role={props["aria-label"] ? "img" : undefined}
+        role={props["aria-label"] || props["aria-labelledby"] ? "region" : undefined}
         onPointerOver={handlePointerOver}
         onPointerLeave={(event) => {
           onPointerLeave?.(event)
@@ -109,7 +108,7 @@ function ChartContainer({
         }}
         style={mono ? { ...MONO, ...style } : style}
         className={cn(
-          "flex min-w-0 aspect-video justify-center text-caption [&_.recharts-wrapper]:max-w-full [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-track [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-wash [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+          "flex min-w-0 aspect-video justify-center text-caption [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-track [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-wash [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
           className
         )}
         {...props}
@@ -134,48 +133,49 @@ function seriesOf(mark: Element) {
   return source.match(/var\(--color-([\w-]+)\)/)?.[1] ?? null
 }
 
+// Escape every character that could have meaning inside a CSS string.
+function cssString(value: string) {
+  return `"${value.replace(/[^a-zA-Z0-9_-]/gu, (character) =>
+    `\\${character.codePointAt(0)!.toString(16)} `
+  )}"`
+}
+
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(
-    ([, config]) => config.theme ?? config.color
-  )
-
-  if (!colorConfig.length) {
-    return null
-  }
-
-  const paint = (key: string) => `[fill="var(--color-${key})"],[stroke="var(--color-${key})"],[data-series="${key}"]`
+  const root = `[data-chart=${cssString(id)}]`
   const marks = `[fill^="var(--color-"],[stroke^="var(--color-"],[data-series]`
-  const dim = `
-[data-chart=${id}] :is(${marks}) { transition: opacity 160ms ease; }
-[data-chart=${id}][data-active] :is(${marks}) { opacity: 0.22; }
-${colorConfig.map(([key]) => `[data-chart=${id}][data-active="${key}"] :is(${paint(key)}) { opacity: 1; }`).join("\n")}
-`
+  const activeRules = Object.keys(config).map((key) => {
+    const paint = cssString(`var(--color-${key})`)
+    const series = cssString(key)
+    return `${root}[data-active=${series}] :is([fill=${paint}],[stroke=${paint}],[data-series=${series}]) { opacity: 1; }`
+  })
+
+  const palettes = Object.entries(THEMES).map(([theme, prefix]) => {
+    const declarations = Object.entries(config).flatMap(([key, item]) => {
+      const color = item.theme?.[theme as keyof typeof THEMES] ?? item.color
+      // A paint value must stay inside its custom property declaration.
+      if (!color || /[;{}<>\\]|\/\*|\*\//.test(color)) return []
+      const property = cssString(key).slice(1, -1)
+      return `--color-${property}: ${color};`
+    })
+    return declarations.length ? `${prefix} ${root} { ${declarations.join(" ")} }` : ""
+  })
 
   return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: dim + Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
-${colorConfig
-  .map(([key, itemConfig]) => {
-    const color =
-      itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ??
-      itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
-  })
-  .join("\n")}
-}
-`
-          )
-          .join("\n"),
-      }}
-    />
+    <style>
+      {`
+        @media (prefers-reduced-motion: no-preference) {
+          ${root} :is(${marks}) { transition: opacity 160ms ease; }
+        }
+        ${root}[data-active] :is(${marks}) { opacity: 0.22; }
+        ${activeRules.join("\n")}
+        ${palettes.join("\n")}
+      `}
+    </style>
   )
 }
 
 const ChartTooltip = RechartsPrimitive.Tooltip
+const chartNumberFormat = new Intl.NumberFormat("en-US")
 
 function ChartTooltipContent({
   active,
@@ -252,7 +252,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-36 items-start gap-1.5 rounded-sm bg-popover px-2.5 py-2 text-caption text-popover-foreground shadow-float",
+        "grid [--card:var(--popover)] min-w-36 items-start gap-1.5 rounded-sm bg-popover px-2.5 py-2 text-caption text-popover-foreground shadow-float",
         className
       )}
     >
@@ -273,7 +273,7 @@ function ChartTooltipContent({
                   indicator === "dot" && "items-center"
                 )}
               >
-                {formatter && item?.value !== undefined && item.name ? (
+                {formatter && item.value !== undefined && item.name != null ? (
                   formatter(item.value, item.name, item, index, item.payload)
                 ) : (
                   <>
@@ -316,7 +316,7 @@ function ChartTooltipContent({
                       {item.value != null && (
                         <span className="font-medium text-foreground tabular-nums">
                           {typeof item.value === "number"
-                            ? item.value.toLocaleString()
+                            ? chartNumberFormat.format(item.value)
                             : String(item.value)}
                         </span>
                       )}
@@ -375,7 +375,7 @@ function ChartLegendContent({
               key={index}
               data-legend-key={seriesKey}
               data-dim={(active !== null && active !== seriesKey) || undefined}
-              className="flex cursor-default items-center gap-1.5 text-muted-foreground transition-opacity duration-[160ms] data-dim:opacity-22 [&>svg]:size-3 [&>svg]:text-ink-3"
+              className="flex cursor-default items-center gap-1.5 text-muted-foreground transition-opacity duration-[160ms] motion-reduce:transition-none data-dim:opacity-22 [&>svg]:size-3 [&>svg]:text-ink-3"
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />
@@ -387,7 +387,7 @@ function ChartLegendContent({
                   }}
                 />
               )}
-              {itemConfig?.label}
+              {itemConfig?.label ?? item.value}
             </div>
           )
         })}
@@ -428,7 +428,8 @@ function getPayloadConfigFromPayload(
     ] as string
   }
 
-  return configLabelKey in config ? config[configLabelKey] : config[key]
+  if (Object.hasOwn(config, configLabelKey)) return config[configLabelKey]
+  if (Object.hasOwn(config, key)) return config[key]
 }
 
 export {

@@ -70,7 +70,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}{" "}
-      <ChevronDownIcon className="relative top-px ml-1 size-3.5 text-ink-3 transition-transform duration-[220ms] ease-out-soft group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+      <ChevronDownIcon className="relative top-px ms-1 size-3.5 text-ink-3 transition-[rotate] duration-[220ms] ease-out-soft group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
     </NavigationMenuPrimitive.Trigger>
   )
 }
@@ -83,7 +83,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "h-full w-auto p-1.5 transition-[opacity,translate] duration-[260ms] ease-out-soft data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2 data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2 motion-reduce:translate-x-0! motion-reduce:transition-opacity",
+        "h-full w-auto max-w-full p-1.5 [&>*]:max-w-full transition-[opacity,translate] duration-[260ms] ease-out-soft data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2 data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2 motion-reduce:translate-x-0! motion-reduce:transition-opacity",
         className
       )}
       {...props}
@@ -109,13 +109,13 @@ function NavigationMenuPositioner({
         alignOffset={alignOffset}
         collisionPadding={collisionPadding}
         className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[260ms] ease-out-soft data-instant:transition-none motion-reduce:transition-none before:absolute data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:h-2.5",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-h-(--available-height) max-w-(--available-width) transition-[top,left,right,bottom] duration-[260ms] ease-out-soft data-instant:transition-none motion-reduce:transition-none before:absolute data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:h-2.5",
           className
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-float [--card:var(--popover)] outline-none transition-[opacity,width,height,scale] duration-[260ms] ease-out-soft data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-[160ms] data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:scale-100! motion-reduce:transition-opacity">
-          <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
+        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) w-(--popup-width) max-h-(--available-height) max-w-full origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-float [--card:var(--popover)] outline-none transition-[opacity,width,height,scale] duration-[260ms] ease-out-soft data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-[160ms] data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:scale-100! motion-reduce:transition-opacity">
+          <NavigationMenuPrimitive.Viewport className="relative size-full overflow-x-hidden overflow-y-auto overscroll-contain rounded-[inherit]" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>

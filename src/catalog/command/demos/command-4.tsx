@@ -28,7 +28,7 @@ export default function CommandSlashPalette() {
                 <CommandItem key={id} value={id} onSelect={() => setText(`/${id} `)}>
                   <Icon />
                   <span>/{id}</span>
-                  <span className="ml-auto truncate text-caption text-muted-foreground">{hint}</span>
+                  <span className="ml-auto truncate text-caption text-ink-76">{hint}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

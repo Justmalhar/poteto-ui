@@ -14,12 +14,14 @@ function Slider({
   ...props
 }: SliderPrimitive.Root.Props & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel" | "getAriaValueText">) {
   const current = value ?? defaultValue
-  // A plain number is one thumb; only an empty value falls back to a two thumb range.
-  const _values = Array.isArray(current) ? current : typeof current === "number" ? [current] : [min, max]
+  const thumbCount = Array.isArray(current) ? current.length : 1
+  const rootClassName = "data-horizontal:w-full data-vertical:h-full"
 
   return (
     <SliderPrimitive.Root
-      className={cn("data-horizontal:w-full data-vertical:h-full", className)}
+      className={typeof className === "function"
+        ? (state) => cn(rootClassName, className(state))
+        : cn(rootClassName, className)}
       data-slot="slider"
       defaultValue={defaultValue}
       value={value}
@@ -38,17 +40,22 @@ function Slider({
             className="bg-primary select-none data-horizontal:h-full data-vertical:w-full"
           />
         </SliderPrimitive.Track>
-        {Array.from({ length: _values.length }, (_, index) => (
+        {Array.from({ length: thumbCount }, (_, index) => (
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
-            // The name belongs on the thumb's input, where assistive tech focuses, not on the group.
-            aria-label={ariaLabel && _values.length > 1 ? `${ariaLabel}, ${index === 0 ? "minimum" : "maximum"}` : ariaLabel}
+            index={index}
+            // Base UI applies these labels to the input inside each thumb.
+            aria-label={
+              ariaLabel && thumbCount > 1
+                ? `${ariaLabel}, ${index === 0 ? "minimum" : index === thumbCount - 1 ? "maximum" : index + 1}`
+                : ariaLabel
+            }
             aria-labelledby={ariaLabelledBy}
             // Per thumb props: what each thumb announces, such as "12M tokens" for a step on a log scale.
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className="relative block size-4 shrink-0 cursor-grab rounded-full bg-primary shadow-[0_0_0_2px_var(--card)] transition-[box-shadow,scale] duration-[160ms] ease-out-soft select-none after:absolute after:-inset-3 pointer-coarse:after:-inset-3.5 motion-safe:active:scale-[0.96] has-[:focus-visible]:shadow-focus data-dragging:cursor-grabbing data-disabled:pointer-events-none motion-reduce:transition-none"
+            className="relative block size-4 shrink-0 cursor-grab rounded-full bg-primary shadow-[0_0_0_2px_var(--card)] transition-[box-shadow,scale] duration-[160ms] ease-out-soft select-none after:absolute after:-inset-3 pointer-coarse:after:-inset-3.5 forced-colors:outline-1 forced-colors:has-[:focus-visible]:outline-2 motion-safe:active:scale-[0.96] has-[:focus-visible]:z-10 has-[:focus-visible]:shadow-focus data-dragging:cursor-grabbing data-disabled:pointer-events-none motion-reduce:transition-none"
           />
         ))}
       </SliderPrimitive.Control>

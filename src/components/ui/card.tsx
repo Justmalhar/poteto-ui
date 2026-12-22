@@ -26,7 +26,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-lg px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
+        "group/card-header @container/card-header grid w-full min-w-0 auto-rows-min items-start gap-1 rounded-t-lg px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
         className
       )}
       {...props}
@@ -39,7 +39,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "text-title font-medium group-data-[size=sm]/card:text-label",
+        "min-w-0 wrap-break-word text-title font-medium group-data-[size=sm]/card:text-label",
         className
       )}
       {...props}
@@ -51,7 +51,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-ui text-muted-foreground", className)}
+      className={cn("min-w-0 wrap-break-word text-ui text-muted-foreground", className)}
       {...props}
     />
   )
@@ -85,7 +85,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 rounded-b-lg bg-wash-faint px-(--card-spacing) py-3 shadow-[inset_0_1px_0_var(--border)]",
+        "flex flex-wrap items-center gap-2 rounded-b-lg bg-wash-faint px-(--card-spacing) py-3 shadow-[inset_0_1px_0_var(--border)]",
         className
       )}
       {...props}

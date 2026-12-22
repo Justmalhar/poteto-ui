@@ -52,13 +52,13 @@ function CommandInput({ className, ...props }: React.ComponentProps<typeof Comma
   return (
     <div
       data-slot="command-input-wrapper"
-      className="mb-1.5 flex h-9 shrink-0 items-center gap-2 rounded-sm bg-wash px-2.5 transition-[background-color] duration-[160ms] focus-within:bg-wash-firm"
+      className="mb-1.5 flex h-9 shrink-0 items-center gap-2 rounded-sm bg-wash px-2.5 transition-[background-color] duration-[160ms] focus-within:bg-wash-firm has-[:focus-visible]:shadow-focus forced-colors:has-[:focus-visible]:outline-2 motion-reduce:transition-none"
     >
       <SearchIcon aria-hidden className="size-4 shrink-0 text-ink-3" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "w-full bg-transparent text-ui font-medium outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          "w-full min-w-0 bg-transparent text-title md:text-ui font-medium outline-none placeholder:text-ink-64 disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         {...props}
@@ -87,7 +87,7 @@ function CommandEmpty({ className, ...props }: React.ComponentProps<typeof Comma
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-6 text-center text-ui text-muted-foreground", className)}
+      className={cn("py-6 text-center text-ui text-ink-64", className)}
       {...props}
     />
   )
@@ -103,7 +103,7 @@ function CommandGroup({ className, ref, ...props }: React.ComponentProps<typeof 
       }}
       data-slot="command-group"
       className={cn(
-        "overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-caption **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-caption **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-ink-64",
         className
       )}
       {...props}
@@ -149,19 +149,19 @@ function CommandItem({ className, children, ref, ...props }: React.ComponentProp
       }}
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex h-9 cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-[160ms] [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-[selected=true]:[&_svg:not([class*='text-'])]:text-foreground",
+        "group/command-item relative flex h-9 cursor-default items-center gap-2 rounded-sm px-2.5 text-ui font-medium outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-[160ms] motion-reduce:[&_svg]:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3 data-[selected=true]:[&_svg:not([class*='text-'])]:text-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto hidden text-foreground group-data-[checked=true]/command-item:block group-has-data-[slot=command-shortcut]/command-item:hidden" />
+      <CheckIcon aria-hidden className="ms-auto hidden text-foreground group-data-[checked=true]/command-item:block group-has-data-[slot=command-shortcut]/command-item:hidden" />
     </CommandPrimitive.Item>
   )
 }
 
 function CommandShortcut({ className, ...props }: React.ComponentProps<typeof Kbd>) {
-  return <Kbd data-slot="command-shortcut" className={cn("ml-auto", className)} {...props} />
+  return <Kbd data-slot="command-shortcut" className={cn("ms-auto", className)} {...props} />
 }
 
 export {

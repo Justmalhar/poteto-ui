@@ -20,7 +20,7 @@ export default function InputOtpStates() {
             ))}
           </InputOTPGroup>
         </InputOTP>
-        <p id="input-otp-3-error" className="text-caption text-destructive">That code did not match. Try again.</p>
+        <p id="input-otp-3-error" className="text-caption text-destructive-ink">That code did not match. Try again.</p>
       </div>
     </div>
   )

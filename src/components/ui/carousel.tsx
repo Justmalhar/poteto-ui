@@ -8,6 +8,7 @@ import useEmblaCarousel, {
 import { useReducedMotion } from "motion/react"
 
 import { Button } from "@/components/ui/button"
+import { useDirection } from "@/components/ui/direction"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -51,14 +52,17 @@ function Carousel({
   className,
   children,
   onKeyDown,
+  dir,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
   const axis = orientation ?? (opts?.axis === "y" ? "vertical" : "horizontal")
-  const direction = opts?.direction ?? "ltr"
+  const inheritedDirection = useDirection()
+  const direction = opts?.direction ?? (dir === "rtl" || dir === "ltr" ? dir : inheritedDirection)
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
       axis: axis === "horizontal" ? "x" : "y",
+      direction,
     },
     plugins
   )
@@ -94,7 +98,7 @@ function Carousel({
 
       const target = event.target as HTMLElement
       if (target.closest("[data-slot=carousel]") !== event.currentTarget) return
-      if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return
+      if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=slider], [role=combobox], [role=listbox], [role=menu], [role=tablist], [role=radiogroup]")) return
 
       const [prev, next] = axis === "vertical"
         ? ["ArrowUp", "ArrowDown"]
@@ -129,8 +133,9 @@ function Carousel({
       }}
     >
       <div
+        dir={direction}
         onKeyDown={handleKeyDown}
-        className={cn("relative rounded-lg outline-none focus-visible:shadow-focus", className)}
+        className={cn("relative min-w-0 rounded-lg outline-none focus-visible:shadow-focus", className)}
         role="region"
         tabIndex={0}
         aria-roledescription="carousel"
@@ -153,14 +158,14 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
       ref={carouselRef}
       className={cn(
         "overflow-hidden",
-        orientation === "horizontal" ? "-my-1 py-1" : "-mx-1 px-1"
+        orientation === "horizontal" ? "-my-1 py-1" : "px-1"
       )}
       data-slot="carousel-content"
     >
       <div
         className={cn(
           "flex",
-          orientation === "horizontal" ? "-ml-3" : "-mt-3 flex-col",
+          orientation === "horizontal" ? "-ml-3 rtl:-mr-3 rtl:ml-0" : "-mt-3 flex-col",
           className
         )}
         {...props}
@@ -179,7 +184,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-3" : "pt-3",
+        orientation === "horizontal" ? "pl-3 rtl:pr-3 rtl:pl-0" : "pt-3",
         className
       )}
       {...props}
@@ -191,6 +196,8 @@ function CarouselPrevious({
   className,
   variant = "outline",
   size = "icon-sm",
+  disabled,
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
@@ -203,12 +210,15 @@ function CarouselPrevious({
       className={cn(
         "absolute touch-manipulation rounded-full bg-card",
         orientation === "horizontal"
-          ? "inset-y-0 -left-12 my-auto"
+          ? "inset-y-0 -left-12 my-auto rtl:-right-12 rtl:left-auto rtl:[&_svg]:rotate-180"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
+      disabled={disabled || !canScrollPrev}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) scrollPrev()
+      }}
       {...props}
     >
       <ChevronLeftIcon />
@@ -221,6 +231,8 @@ function CarouselNext({
   className,
   variant = "outline",
   size = "icon-sm",
+  disabled,
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
@@ -233,12 +245,15 @@ function CarouselNext({
       className={cn(
         "absolute touch-manipulation rounded-full bg-card",
         orientation === "horizontal"
-          ? "inset-y-0 -right-12 my-auto"
+          ? "inset-y-0 -right-12 my-auto rtl:-left-12 rtl:right-auto rtl:[&_svg]:rotate-180"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
+      disabled={disabled || !canScrollNext}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) scrollNext()
+      }}
       {...props}
     >
       <ChevronRightIcon />

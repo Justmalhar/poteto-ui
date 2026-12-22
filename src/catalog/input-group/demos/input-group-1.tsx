@@ -10,7 +10,7 @@ export default function InputGroupSearch() {
           <SearchIcon />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <kbd className="inline-flex h-5 items-center bg-wash px-1.5 font-mono text-meta text-muted-foreground">Cmd K</kbd>
+          <kbd className="inline-flex h-5 items-center bg-wash px-1.5 font-mono text-meta text-ink-64">Cmd K</kbd>
         </InputGroupAddon>
       </InputGroup>
     </div>

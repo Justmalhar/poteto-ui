@@ -11,7 +11,7 @@ export default function CollapsibleOpen() {
         Thought for 8 seconds
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <p className="mt-2 ml-2 rounded-md bg-wash-faint px-4 py-3 text-ui text-muted-foreground">
+        <p className="mt-2 ml-2 rounded-md bg-wash-faint px-4 py-3 text-ui text-ink-64">
           The user wants a price comparison. I should check both vendors&apos; current plans, normalise to monthly cost per seat, then flag the annual discount separately.
         </p>
       </CollapsibleContent>

@@ -25,7 +25,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
-      className={cn("flex h-10 items-center gap-0.5 rounded-full bg-card p-1 shadow-ring", className)}
+      className={cn("flex min-h-10 max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-card p-1 shadow-ring", className)}
       {...props}
     />
   )
@@ -48,7 +48,7 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Dro
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex h-8 items-center rounded-full px-3 text-ui font-medium outline-none select-none transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash focus-visible:shadow-focus active:scale-[0.96] data-popup-open:bg-wash-on disabled:opacity-50 motion-reduce:active:scale-100",
+        "flex h-8 items-center rounded-full px-3 text-ui font-medium outline-none select-none transition-[background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash focus-visible:shadow-focus active:scale-[0.96] data-popup-open:bg-wash-on disabled:opacity-50 data-disabled:opacity-50 motion-reduce:active:scale-100",
         className
       )}
       {...props}

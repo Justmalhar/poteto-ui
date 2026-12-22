@@ -19,8 +19,8 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
         "has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:shadow-[0_0_0_1px_var(--ring)]",
         "has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:shadow-[0_0_0_1px_var(--destructive)]",
         // Only a disabled control fades the group; a disabled Send button inside must not.
-        "has-[[data-slot=input-group-control]:disabled]:pointer-events-none has-[[data-slot=input-group-control]:disabled]:opacity-50",
-        "has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        "has-[[data-slot=input-group-control]:disabled]:opacity-50",
+        "has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
         className
       )}
       {...props}
@@ -33,8 +33,8 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first pl-3 has-[>button]:-ml-1.5 has-[>kbd]:-ml-1",
-        "inline-end": "order-last pr-3 has-[>button]:-mr-1.5 has-[>kbd]:-mr-1",
+        "inline-start": "order-first ps-3 has-[>button]:ps-1.5 has-[>kbd]:ps-2",
+        "inline-end": "order-last pe-3 has-[>button]:pe-1.5 has-[>kbd]:pe-2",
         "block-start": "order-first w-full justify-start px-3 pt-2.5 group-has-[>input]/input-group:pt-2.5 [.border-b]:pb-2.5",
         "block-end": "order-last w-full justify-start px-3 pb-2.5 group-has-[>input]/input-group:pb-2.5 [.border-t]:pt-2.5",
       },
@@ -48,6 +48,7 @@ const inputGroupAddonVariants = cva(
 function InputGroupAddon({
   className,
   align = "inline-start",
+  onClick,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
@@ -57,10 +58,15 @@ function InputGroupAddon({
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) {
-          return
-        }
-        e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus()
+        onClick?.(e)
+        if (e.defaultPrevented || !(e.target instanceof Element)) return
+
+        const interactive = e.target.closest("a, button, input, label, select, textarea, [role=button], [tabindex]")
+        if (interactive && e.currentTarget.contains(interactive)) return
+
+        e.currentTarget.parentElement
+          ?.querySelector<HTMLElement>(":scope > input:not([type=hidden]), :scope > textarea")
+          ?.focus()
       }}
       {...props}
     />
@@ -96,7 +102,7 @@ function InputGroupButton({
       type={type}
       data-size={size}
       variant={variant}
-      className={cn(inputGroupButtonVariants({ size }), className)}
+      className={(state) => cn(inputGroupButtonVariants({ size }), typeof className === "function" ? className(state) : className)}
       {...props}
     />
   )

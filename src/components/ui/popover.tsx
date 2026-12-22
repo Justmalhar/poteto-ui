@@ -36,7 +36,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "z-50 flex w-72 max-w-(--available-width) flex-col gap-3 rounded-lg p-4 text-ui origin-(--transform-origin) bg-popover text-popover-foreground [--card:var(--popover)] shadow-float outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[220ms] data-open:ease-out-soft data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-[160ms] motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100",
+            "z-50 flex w-72 max-h-(--available-height) max-w-(--available-width) overflow-y-auto overscroll-contain flex-col gap-3 rounded-lg p-4 text-ui origin-(--transform-origin) bg-popover text-popover-foreground [--card:var(--popover)] shadow-float outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[220ms] data-open:ease-out-soft data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-[160ms] motion-reduce:data-open:zoom-in-100 motion-reduce:data-closed:zoom-out-100",
             className
           )}
           {...props}

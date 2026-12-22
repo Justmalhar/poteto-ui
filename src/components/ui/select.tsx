@@ -13,7 +13,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 }
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
-  return <SelectPrimitive.Value data-slot="select-value" className={cn("flex flex-1 text-left", className)} {...props} />
+  return <SelectPrimitive.Value data-slot="select-value" className={cn("flex min-w-0 flex-1 text-start", className)} {...props} />
 }
 
 function SelectTrigger({
@@ -29,7 +29,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-2 rounded-sm bg-transparent pr-2.5 pl-3 text-ui font-medium whitespace-nowrap shadow-[inset_0_0_0_1px_var(--input)] outline-none select-none transition-[background-color,box-shadow] duration-[160ms] ease-out-soft hover:bg-wash-faint focus-visible:shadow-focus data-popup-open:bg-wash disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3",
+        "flex w-fit min-w-0 max-w-full items-center justify-between gap-2 rounded-sm bg-transparent pe-2.5 ps-3 text-ui font-medium whitespace-nowrap shadow-[inset_0_0_0_1px_var(--input)] outline-none select-none transition-[background-color,box-shadow] motion-reduce:transition-none duration-[160ms] ease-out-soft hover:bg-wash-faint focus-visible:shadow-focus forced-colors:outline-1 forced-colors:focus-visible:outline-2 aria-invalid:focus-visible:shadow-focus data-popup-open:bg-wash disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-3",
         className
       )}
       {...props}
@@ -69,16 +69,18 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-40 overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg p-1.5 data-[align-trigger=true]:animate-none",
+            "relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-[min(10rem,var(--available-width))] max-w-(--available-width) flex-col overflow-hidden rounded-lg data-[align-trigger=true]:animate-none",
             floatMotion,
             className
           )}
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectPrimitive.List className="relative isolate min-h-0 scroll-py-1.5 overflow-x-hidden overflow-y-auto overscroll-contain p-1.5">
+            {children}
+            <MenuHighlight />
+          </SelectPrimitive.List>
           <SelectScrollDownButton />
-          <MenuHighlight />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
@@ -97,12 +99,12 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
 
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
   return (
-    <SelectPrimitive.Item data-slot="select-item" className={cn(menuItemClassName, "pr-9", className)} {...props}>
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 items-center gap-2 truncate whitespace-nowrap">
+    <SelectPrimitive.Item data-slot="select-item" className={cn(menuItemClassName, "pe-9", className)} {...props}>
+      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
-        render={<span className="pointer-events-none absolute right-2.5 flex size-4 items-center justify-center" />}
+        render={<span className="pointer-events-none absolute end-2.5 flex size-4 items-center justify-center" />}
       >
         <CheckIcon className="pointer-events-none text-foreground" />
       </SelectPrimitive.ItemIndicator>

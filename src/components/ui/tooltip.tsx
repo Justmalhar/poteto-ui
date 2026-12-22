@@ -42,18 +42,18 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-50"
+        className="isolate z-50 data-anchor-hidden:invisible"
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-sm bg-foreground px-2.5 py-1.5 text-ui font-medium text-background has-data-[slot=kbd]:pr-1.5 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[160ms] data-open:ease-out-soft data-instant:animate-none data-closed:hidden motion-reduce:data-open:zoom-in-100 **:data-[slot=kbd]:bg-background/15 **:data-[slot=kbd]:text-background",
+            "z-50 inline-flex w-fit max-w-[min(20rem,var(--available-width))] [overflow-wrap:anywhere] origin-(--transform-origin) items-center gap-1.5 rounded-sm bg-foreground px-2.5 py-1.5 text-ui font-medium text-background shadow-float has-data-[slot=kbd]:pr-1.5 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-open:duration-[160ms] data-open:ease-out-soft data-instant:animate-none data-closed:hidden motion-reduce:data-open:zoom-in-100 **:data-[slot=kbd]:bg-background/15 **:data-[slot=kbd]:text-background",
             className
           )}
           {...props}
         >
           {children}
-          <TooltipPrimitive.Arrow className="size-2 rotate-45 rounded-dot bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1 data-[side=inline-end]:-left-1 data-[side=inline-start]:-right-1" />
+          <TooltipPrimitive.Arrow className="size-2 rotate-45 rounded-dot bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1 data-[side=inline-end]:-start-1 data-[side=inline-start]:-end-1" />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>

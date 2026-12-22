@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-ink-76 dark:hover:bg-ink-76",
+        default: "bg-primary text-primary-foreground [--ring:var(--pt-signal)] hover:bg-[color-mix(in_srgb,var(--primary)_84%,var(--card))]",
         secondary: "bg-wash text-foreground hover:bg-wash-firm aria-expanded:bg-wash-on",
         outline: "bg-card text-foreground shadow-ring hover:bg-wash aria-expanded:bg-wash",
         ghost: "text-foreground hover:bg-wash aria-expanded:bg-wash",
         destructive:
-          "bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] text-destructive hover:bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))]",
+          "bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))] text-destructive-ink hover:bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))]",
         link: "rounded-sm text-foreground underline-offset-4 hover:underline motion-safe:active:scale-100",
       },
       size: {
@@ -43,10 +43,13 @@ function Button({ className, variant = "default", size = "default", loading = fa
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-variant={variant}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={typeof className === "function"
+        ? (state) => cn(buttonVariants({ variant, size }), className(state))
+        : cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
       {loading ? (

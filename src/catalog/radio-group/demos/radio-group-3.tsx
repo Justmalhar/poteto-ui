@@ -14,7 +14,7 @@ export default function RadioGroupStates() {
           <Label><RadioGroupItem value="md" aria-invalid /> Markdown</Label>
           <Label><RadioGroupItem value="json" aria-invalid /> JSON</Label>
         </RadioGroup>
-        <p className="text-caption text-destructive">Pick a format to export this chat.</p>
+        <p className="text-caption text-destructive-ink">Pick a format to export this chat.</p>
       </div>
     </div>
   )
