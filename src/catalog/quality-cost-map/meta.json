@@ -1,0 +1,37 @@
+{
+  "name": "quality-cost-map",
+  "title": "Quality Cost Map",
+  "description": "Pick a model or prompt by score against price, and see which choices are never worth it",
+  "lead": "Every model or prompt placed by its score and its cost, with a line through the ones that are best for their price. Anything under the line is beaten by a better, cheaper choice, and it is named. Scores from too few answers are hollow and never win. Press two to compare them.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/quality-cost-map.tsx",
+    "src/components/dashboard/quality-cost-map-chart.tsx",
+    "src/components/dashboard/quality-cost-map-model.ts",
+    "src/components/dashboard/chart-view-toggle.tsx",
+    "src/components/dashboard/quality-cost-map-data.ts"
+  ],
+  "dependencies": ["lucide-react", "recharts"],
+  "inspiration": ["BoardUI (concept): scatter chart card"],
+  "demos": [
+    { "id": "quality-cost-map-1", "title": "Choose a model", "description": "Nine choices sized by traffic, two of them pinned and compared" },
+    { "id": "quality-cost-map-2", "title": "Choose a prompt", "description": "Versions of one prompt on a linear scale; the draft looks best but has too few graded answers" },
+    { "id": "quality-cost-map-3", "title": "Narrow and mono", "description": "Names that do not fit wait until you point at the mark, and the beaten choices are listed below" },
+    { "id": "quality-cost-map-4", "title": "Grading live", "description": "Start grading to watch a score settle and join the line once it has enough answers" }
+  ],
+  "props": [
+    { "name": "data", "type": "{ name: string; quality: number; cost: number; requests: number; samples: number }[]", "description": "Required. One entry per model, prompt or configuration. quality runs from 0 to 1." },
+    { "name": "title", "type": "string", "default": "\"Quality against cost\"", "description": "Card title." },
+    { "name": "minSamples", "type": "number", "default": "100", "description": "Scores with fewer graded answers are drawn hollow and left out of the line and of any verdict." },
+    { "name": "defaultPinned", "type": "string[]", "default": "[]", "description": "Up to two names to compare at the start." },
+    { "name": "onPinnedChange", "type": "(names: string[]) => void", "description": "Runs when the compared choices change." },
+    { "name": "defaultLog", "type": "boolean", "default": "true", "description": "Start with a logarithmic cost axis." },
+    { "name": "qualityLabel", "type": "string", "default": "\"Eval score\"", "description": "Name of the vertical axis." },
+    { "name": "costLabel", "type": "string", "default": "\"Cost per 1,000 requests\"", "description": "Name of the horizontal axis." },
+    { "name": "requestsLabel", "type": "string", "default": "\"Requests\"", "description": "What the size of a mark counts." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Draw the line and its marks in ink." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Description, action, state and section attributes for the card. An action replaces the chart and table switch." }
+  ]
+}

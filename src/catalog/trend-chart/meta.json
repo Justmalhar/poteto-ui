@@ -1,13 +1,14 @@
 {
   "name": "trend-chart",
   "title": "Trend Chart",
-  "description": "One metric over time as line, area, bars or a sparkline",
-  "lead": "A chart card for a single series. Switch how it is drawn, overlay the previous period as a dashed ghost, and hover any point to see both values and the change.",
+  "description": "One metric or several over time, with a range strip, event markers and today marked as unfinished",
+  "lead": "A chart card for a metric over time. Switch how it is drawn, compare it with the previous period or split it into series, mark deploys and prompt changes, and narrow a long range with a strip. A period that is still counting is hatched and never compared with a finished one.",
   "tier": "dashboard",
   "category": "Charts",
   "release": "v0.2",
   "files": [
     "src/components/dashboard/trend-chart.tsx",
+    "src/components/dashboard/trend-chart-parts.tsx",
     "src/components/dashboard/trend-chart-data.ts"
   ],
   "dependencies": [
@@ -34,6 +35,16 @@
       "id": "trend-chart-3",
       "title": "Sparkline",
       "description": "A compact strip with low, peak and latest, averaged instead of summed"
+    },
+    {
+      "id": "trend-chart-4",
+      "title": "Series, events and a range",
+      "description": "Sixty days by model with a range strip, numbered events and today hatched because it is still counting"
+    },
+    {
+      "id": "trend-chart-5",
+      "title": "Scores as lines",
+      "description": "Averages overlay instead of stacking, and each line is named where it ends"
     }
   ],
   "props": [
@@ -44,8 +55,8 @@
     },
     {
       "name": "data",
-      "type": "{ label: string; value: number; previous?: number; color?: string }[]",
-      "description": "Required. One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area."
+      "type": "{ label: string; value: number; previous?: number; color?: string; values?: Record<string, number> }[]",
+      "description": "Required. One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area. Give values to hold one number per series key."
     },
     {
       "name": "defaultType",
@@ -93,6 +104,38 @@
       "type": "boolean",
       "default": "false",
       "description": "Swap the hue for ink."
+    },
+    {
+      "name": "series",
+      "type": "{ key: string; label: string; color?: string }[]",
+      "description": "Splits each point into parts read from its values. Summed metrics stack; averages and latest values overlay."
+    },
+    {
+      "name": "unfinished",
+      "type": "boolean",
+      "default": "false",
+      "description": "The last point is still counting. It is hatched and left out of the change, the average and the peak."
+    },
+    {
+      "name": "events",
+      "type": "{ at: string; title: string }[]",
+      "description": "Deploys, prompt changes and incidents. at is the label of a point. Each gets a numbered pin and a line in the list below."
+    },
+    {
+      "name": "brush",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a strip under the plot to narrow the range. The headline figure follows the range."
+    },
+    {
+      "name": "defaultRange",
+      "type": "[number, number]",
+      "description": "First and last point shown at the start, as indexes into data."
+    },
+    {
+      "name": "domain",
+      "type": "[number | \"auto\", number | \"auto\"]",
+      "description": "Range of the value axis for the line type. Areas and bars always start at zero."
     },
     {
       "name": "...props",

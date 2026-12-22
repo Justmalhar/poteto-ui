@@ -1,0 +1,23 @@
+{
+  "name": "uptime-tracker",
+  "title": "Uptime Tracker",
+  "description": "Ninety days of health per service, where a bad day stands taller than a good one",
+  "lead": "One tick per day for each service. Trouble is taller as well as a different color, so the row reads without color. Point at a day or step through with the arrow keys to see what happened; Page Up and Page Down jump between bad days.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": ["src/components/dashboard/uptime-tracker.tsx", "src/components/dashboard/uptime-tracker-data.ts"],
+  "dependencies": [],
+  "inspiration": ["Tremor (concept): tracker"],
+  "demos": [
+    { "id": "uptime-tracker-1", "title": "Three services", "description": "Slow days, partial and full outages, planned work and the latest incidents" },
+    { "id": "uptime-tracker-2", "title": "Gaps and a live outage", "description": "Days before launch show as no data and stay out of the percentage" },
+    { "id": "uptime-tracker-3", "title": "Narrow", "description": "A small panel shows the last 30 days at a size you can still point at" }
+  ],
+  "props": [
+    { "name": "services", "type": "{ name: string; days: UptimeDay[] }[]", "description": "Required. One row per service, with its days oldest first." },
+    { "name": "UptimeDay", "type": "{ date: string; status: \"operational\" | \"slow\" | \"partial\" | \"outage\" | \"maintenance\" | \"none\"; downMinutes?: number; incident?: { title: string; href?: string } }", "description": "One day in UTC. The percentage comes from downMinutes, and days with no data stay out of it." },
+    { "name": "title", "type": "string", "default": "\"Uptime\"", "description": "Card title." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Description, action, state and section attributes for the card." }
+  ]
+}

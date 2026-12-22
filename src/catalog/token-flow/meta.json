@@ -1,0 +1,34 @@
+{
+  "name": "token-flow",
+  "title": "Token Flow",
+  "description": "Follow tokens and spend from source to model to outcome, and see how much was wasted",
+  "lead": "A flow from what asked, through the model that ran, to how it ended. Retried and failed work is a red strand you can trace back to its source. Point at a name or a ribbon to isolate its path, press to keep it. Narrow panels show ranked bars instead.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/token-flow.tsx",
+    "src/components/dashboard/token-flow-chart.tsx",
+    "src/components/dashboard/token-flow-model.ts",
+    "src/components/dashboard/chart-view-toggle.tsx",
+    "src/components/dashboard/token-flow-data.ts"
+  ],
+  "dependencies": ["lucide-react", "recharts"],
+  "inspiration": ["Evil Charts (concept): sankey", "BoardUI (concept): path isolation"],
+  "demos": [
+    { "id": "token-flow-1", "title": "A week of spend", "description": "Six sources, three models and the four ways a request can end" },
+    { "id": "token-flow-2", "title": "Before and after a fix", "description": "Code review stays pinned while the week changes, so the drop in waste is easy to see" },
+    { "id": "token-flow-3", "title": "Narrow", "description": "Ranked bars with the same isolation, since a flow is unreadable at this width" },
+    { "id": "token-flow-4", "title": "Loading, empty and failed", "description": "Switch the state, or retry the failed one" }
+  ],
+  "props": [
+    { "name": "data", "type": "TokenFlowRecord[]", "description": "Required. One record per source, model and outcome, with tokens, cost, requests and whether the work was wasted." },
+    { "name": "title", "type": "string", "default": "\"Token flow\"", "description": "Card title." },
+    { "name": "defaultMeasure", "type": "\"cost\" | \"tokens\" | \"requests\"", "default": "\"cost\"", "description": "What the widths stand for at the start." },
+    { "name": "defaultPinned", "type": "{ source?: string; model?: string; outcome?: string }", "description": "Path to isolate at the start. One name picks a node, two pick a ribbon." },
+    { "name": "onPinnedChange", "type": "(pick: FlowPick | null) => void", "description": "Runs when someone keeps or clears a path, so the rest of the page can filter by it." },
+    { "name": "minShare", "type": "number", "default": "0.03", "description": "Sources and models under this share fold into Other. Outcomes never fold." },
+    { "name": "mono", "type": "boolean", "default": "false", "description": "Draw useful work in ink instead of blue." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Description, action, state and section attributes for the card. An action replaces the chart and table switch." }
+  ]
+}

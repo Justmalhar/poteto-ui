@@ -1,22 +1,61 @@
 {
   "name": "dashboard-panel",
   "title": "Dashboard Panel",
-  "description": "The card every dashboard block sits on, with a title row for controls",
-  "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it.",
+  "description": "The card every dashboard block sits on, with loading, empty and failed states",
+  "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it, so they all take the same loading, empty and failed states.",
   "tier": "dashboard",
   "category": "Shells",
   "screen": false,
   "release": "v0.2",
-  "files": ["src/components/dashboard/dashboard-panel.tsx"],
-  "dependencies": [],
+  "files": [
+    "src/components/dashboard/dashboard-panel.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "demos": [
-    { "id": "dashboard-panel-1", "title": "Panel with controls", "description": "A title, a short line under it and a range toggle on the title row" },
-    { "id": "dashboard-panel-2", "title": "Panels in a grid", "description": "Two panels side by side that stack when the grid is narrow" }
+    {
+      "id": "dashboard-panel-1",
+      "title": "Panel with controls",
+      "description": "A title, a short line under it and a range toggle on the title row"
+    },
+    {
+      "id": "dashboard-panel-2",
+      "title": "Panels in a grid",
+      "description": "Two panels side by side that stack when the grid is narrow"
+    },
+    {
+      "id": "dashboard-panel-3",
+      "title": "Loading, failed and empty",
+      "description": "Retry the failed panel to see it recover; no state changes the panel's height"
+    }
   ],
   "props": [
-    { "name": "title", "type": "ReactNode", "description": "Required. Heading on the title row. It also labels the section for assistive tech." },
-    { "name": "description", "type": "ReactNode", "description": "Muted line under the title." },
-    { "name": "action", "type": "ReactNode", "description": "Controls on the title row, such as a range toggle or a menu." },
-    { "name": "...props", "type": "React.ComponentProps<\"section\">", "description": "Spread onto the section." }
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "description": "Required. Heading on the title row. It also labels the section for assistive tech."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Muted line under the title."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "description": "Controls on the title row, such as a range toggle or a menu."
+    },
+    {
+      "name": "state",
+      "type": "\"ready\" | \"loading\" | \"empty\" | \"failed\" | { type: \"empty\"; title?; description?; action? } | { type: \"failed\"; title?; reason?; onRetry?; retrying? }",
+      "default": "\"ready\"",
+      "description": "What the body shows. The panel keeps the height of its children, and the controls on the title row stay usable. Pass an object to word the empty or failed state and to offer a retry."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<\"section\">",
+      "description": "Spread onto the section."
+    }
   ]
 }

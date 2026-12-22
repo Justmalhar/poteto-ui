@@ -1,0 +1,93 @@
+{
+  "name": "volume-rate-chart",
+  "title": "Volume Rate Chart",
+  "description": "Error rate over request volume, faded where there is too little traffic to judge",
+  "lead": "Two plots share one time axis: the rate on top and the volume under it. Point at either to read both. The rate turns faint and dashed where volume is too low to mean anything, and incidents are shaded across both plots.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/volume-rate-chart.tsx",
+    "src/components/dashboard/chart-view-toggle.tsx",
+    "src/components/dashboard/volume-rate-chart-data.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "recharts"
+  ],
+  "inspiration": [
+    "BoardUI (concept): combo chart card",
+    "Evil Charts (concept): composed chart"
+  ],
+  "demos": [
+    {
+      "id": "volume-rate-chart-1",
+      "title": "A day with an incident",
+      "description": "Errors by hour with two shaded incidents and a quiet night"
+    },
+    {
+      "id": "volume-rate-chart-2",
+      "title": "Low volume",
+      "description": "An internal agent where most hours have too few calls, and some have none"
+    },
+    {
+      "id": "volume-rate-chart-3",
+      "title": "Narrow and mono",
+      "description": "Ink only, for a side panel"
+    },
+    {
+      "id": "volume-rate-chart-4",
+      "title": "Failed, then loaded",
+      "description": "Retry to load the chart"
+    }
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ label: string; volume: number; failed: number }[]",
+      "description": "Required. One entry per period. The rate is failed over volume."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Requests and errors\"",
+      "description": "Card title."
+    },
+    {
+      "name": "minVolume",
+      "type": "number",
+      "default": "100",
+      "description": "Periods with less volume keep a faint, dashed rate and never count as the worst."
+    },
+    {
+      "name": "incidents",
+      "type": "{ from: string; to: string; title: string }[]",
+      "default": "[]",
+      "description": "Shaded across both plots and listed below. from and to are labels in data."
+    },
+    {
+      "name": "volumeLabel",
+      "type": "string",
+      "default": "\"Requests\"",
+      "description": "Name of the lower plot."
+    },
+    {
+      "name": "rateLabel",
+      "type": "string",
+      "default": "\"Error rate\"",
+      "description": "Name of the upper plot."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "Draw the bars in ink instead of blue."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+      "description": "Description, action, state and section attributes for the card."
+    }
+  ]
+}

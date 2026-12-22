@@ -1,0 +1,75 @@
+{
+  "name": "cohort-retention",
+  "title": "Cohort Retention",
+  "description": "See if people keep coming back, without comparing a finished week with an open one",
+  "lead": "A row for each group of new people and a column for each period since. Periods that have not ended are hatched and left out of the average, and groups too small to trust are dimmed. Point at a cell, or use the arrow keys, to read it against the average.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/cohort-retention.tsx",
+    "src/components/dashboard/cohort-retention-data.ts"
+  ],
+  "dependencies": [],
+  "inspiration": [
+    "BoardUI (concept): heatmap chart card"
+  ],
+  "demos": [
+    {
+      "id": "cohort-retention-1",
+      "title": "Weekly groups",
+      "description": "Groups from Nov 2 on keep more people; the holiday week is too small to count"
+    },
+    {
+      "id": "cohort-retention-2",
+      "title": "Monthly head counts",
+      "description": "People instead of percent, with months as the period"
+    },
+    {
+      "id": "cohort-retention-3",
+      "title": "Narrow",
+      "description": "The first column stays put while the weeks scroll"
+    },
+    {
+      "id": "cohort-retention-4",
+      "title": "Failed, then loaded",
+      "description": "Retry to load the table"
+    }
+  ],
+  "props": [
+    {
+      "name": "cohorts",
+      "type": "{ label: string; size: number; returned: number[]; open?: boolean }[]",
+      "description": "Required. One entry per group: its size and how many came back in each later period. Set open when the last period has not ended."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Retention\"",
+      "description": "Card title."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "default": "\"week\"",
+      "description": "Name of one period, singular."
+    },
+    {
+      "name": "minSize",
+      "type": "number",
+      "default": "50",
+      "description": "Groups smaller than this are dimmed and left out of the average."
+    },
+    {
+      "name": "defaultUnit",
+      "type": "\"percent\" | \"count\"",
+      "default": "\"percent\"",
+      "description": "What the cells show at the start."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+      "description": "Description, action, state and section attributes for the card."
+    }
+  ]
+}

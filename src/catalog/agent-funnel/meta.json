@@ -1,0 +1,80 @@
+{
+  "name": "agent-funnel",
+  "title": "Agent Funnel",
+  "description": "See where conversations drop out before they are resolved, and why",
+  "lead": "Each stage shows its share of everyone who started and of the stage before it, with both labeled. Press a stage to open the reasons people left after it, each linked to its conversations. The biggest loss is open to begin with.",
+  "tier": "dashboard",
+  "category": "Charts",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/agent-funnel.tsx",
+    "src/components/dashboard/agent-funnel-data.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "BoardUI (concept): funnel and stage bars cards"
+  ],
+  "demos": [
+    {
+      "id": "agent-funnel-1",
+      "title": "Chat and email",
+      "description": "Five stages with the biggest loss open; switch the channel to compare"
+    },
+    {
+      "id": "agent-funnel-2",
+      "title": "A stage nobody reaches",
+      "description": "Every booking fails, so the later stages read zero without breaking"
+    },
+    {
+      "id": "agent-funnel-3",
+      "title": "Narrow",
+      "description": "Stages stack as rows with the same reasons"
+    },
+    {
+      "id": "agent-funnel-4",
+      "title": "Failed, then loaded",
+      "description": "Retry to load the funnel"
+    }
+  ],
+  "props": [
+    {
+      "name": "segments",
+      "type": "{ label: string; stages: FunnelStage[] }[]",
+      "description": "Required. One funnel, or several to switch between, such as channels or models."
+    },
+    {
+      "name": "FunnelStage",
+      "type": "{ name: string; count: number; drops?: { reason: string; count: number; href?: string }[] }",
+      "description": "A stage, how many reached it, and why some went no further. A gap between the reasons and the loss is shown as unknown."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Resolution funnel\"",
+      "description": "Card title."
+    },
+    {
+      "name": "noun",
+      "type": "[string, string]",
+      "default": "[\"conversation\", \"conversations\"]",
+      "description": "What is counted, singular and plural."
+    },
+    {
+      "name": "defaultStage",
+      "type": "number",
+      "description": "Index of the stage whose losses are open at the start. Defaults to the biggest loss."
+    },
+    {
+      "name": "onStageChange",
+      "type": "(stage: string | null) => void",
+      "description": "Runs when a stage is opened or closed."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+      "description": "Description, action, state and section attributes for the card."
+    }
+  ]
+}
