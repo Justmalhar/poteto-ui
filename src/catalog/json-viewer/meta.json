@@ -1,0 +1,30 @@
+{
+  "name": "json-viewer",
+  "title": "JSON Viewer",
+  "description": "Explore what a tool was sent and what came back, even while it is still arriving",
+  "lead": "A tree for tool input and output. It reads half finished JSON as it streams, points at the exact mistake when the text is broken and shows everything before it, and stays quick with thousands of values. Data is only ever shown as text.",
+  "tier": "ai",
+  "category": "Tool use",
+  "release": "v0.2",
+  "files": ["src/components/ai/json-viewer.tsx", "src/components/ai/json-parse.ts"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc (concept): JSON viewer"],
+  "demos": [
+    { "id": "json-viewer-1", "title": "A tool result", "description": "Select a row for its path and full value; the token is masked on screen and in copies" },
+    { "id": "json-viewer-2", "title": "Still arriving", "description": "Arguments the model is writing, with the unfinished parts marked" },
+    { "id": "json-viewer-3", "title": "Broken and cut off", "description": "A missing comma shown at its line and column, and a result the server cut short with its long ids intact" },
+    { "id": "json-viewer-4", "title": "Seven thousand values, narrow", "description": "Search for a city or an id: the match opens its branch, even on a page that is not shown yet" }
+  ],
+  "props": [
+    { "name": "json", "type": "string", "description": "JSON text, whole or still arriving. Prefer it to value, because long numbers stay exact." },
+    { "name": "value", "type": "unknown", "description": "A parsed value, when there is no text." },
+    { "name": "title", "type": "ReactNode", "default": "\"JSON\"", "description": "Shown in the header and used to name the tree." },
+    { "name": "streaming", "type": "boolean", "default": "false", "description": "The text is still arriving, so an early end is not a mistake." },
+    { "name": "truncated", "type": "string", "description": "Why the text was cut. Marks the unfinished values and shows this line under the tree." },
+    { "name": "redacted", "type": "string[]", "description": "Names or full paths to mask, on screen, in search and in copies. The browser still has the data, so strip real secrets on the server." },
+    { "name": "defaultDepth", "type": "number", "default": "2", "description": "How many levels start open." },
+    { "name": "pageSize", "type": "number", "default": "50", "description": "Children of one list shown before the next page is asked for." },
+    { "name": "maxHeight", "type": "number", "default": "336", "description": "Height of the tree in px before it scrolls." },
+    { "name": "stroke", "type": "boolean", "default": "false", "description": "A hairline ring instead of the grey fill." }
+  ]
+}

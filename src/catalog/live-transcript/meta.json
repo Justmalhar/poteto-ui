@@ -1,0 +1,32 @@
+{
+  "name": "live-transcript",
+  "title": "Live Transcript",
+  "description": "Follow a voice call in text and see which words were never heard",
+  "lead": "The written side of a realtime call. Words the recognizer may still change stay grey, an answer you cut off shows what was never spoken, and a name it got wrong can be fixed where it stands.",
+  "tier": "ai",
+  "category": "Voice",
+  "release": "v0.2",
+  "files": ["src/components/ai/live-transcript.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["OpenAI realtime (concept): truncated audio", "affectui (concept): Voice session"],
+  "demos": [
+    { "id": "live-transcript-1", "title": "A booking by phone", "description": "An interrupted answer, a name to correct and a sentence that is still being heard" },
+    { "id": "live-transcript-2", "title": "When the line is bad", "description": "Lost, slow, muted and ended, each in plain words with the sentence that was cut off" },
+    { "id": "live-transcript-3", "title": "Live", "description": "Guesses settle into words, a tool runs, and the caller cuts in" }
+  ],
+  "props": [
+    { "name": "entries", "type": "TranscriptEntry[]", "description": "Required. Lines and tool runs in order. A line has text, tentative words, and optionally heard, cutOff and unsure." },
+    { "name": "name", "type": "string", "description": "Required. Who is on the line. The part before a comma labels each line." },
+    { "name": "voice", "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"", "description": "Required. What the assistant is doing. Drives the orb and the status." },
+    { "name": "call", "type": "\"live\" | \"slow\" | \"reconnecting\" | \"ended\"", "default": "\"live\"", "description": "The state of the line." },
+    { "name": "muted", "type": "boolean", "default": "false", "description": "The microphone is off." },
+    { "name": "seconds", "type": "number", "description": "Length of the call so far." },
+    { "name": "delay", "type": "number", "description": "Seconds until an answer starts, shown when the line is slow." },
+    { "name": "level", "type": "number", "description": "Voice level from 0 to 1 for the orb." },
+    { "name": "announce", "type": "\"you\" | \"all\" | \"off\"", "default": "\"you\"", "description": "Which finished lines a screen reader reads. The assistant already speaks aloud, so by default only your own lines are confirmed." },
+    { "name": "onMutedChange", "type": "(muted: boolean) => void", "description": "Adds the mute button." },
+    { "name": "onEnd", "type": "() => void", "description": "Adds the end call button." },
+    { "name": "onSayRest", "type": "(id: string) => void", "description": "Adds a button that asks for the words that were never spoken." },
+    { "name": "onCorrect", "type": "(id: string, from: string, to: string) => void", "description": "Makes the unsure words editable." }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "find-in-thread",
+  "title": "Find in Thread",
+  "description": "Search one long conversation, even the parts that are folded or not loaded yet",
+  "lead": "A find bar that knows the thread. It opens folded reasoning and tool output, asks for messages that are not on the page, and keeps counting while a reply streams in. Command F or Control F opens it, and a second press goes to the browser's own find.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.2",
+  "files": ["src/components/ai/find-in-thread.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["uiarc (concept): Search field", "beui (concept): Morphing search"],
+  "demos": [
+    { "id": "find-in-thread-1", "title": "With the thread map", "description": "Every match is marked in the text and on the map; one of them sits inside folded reasoning, and stepping to it opens the fold" },
+    { "id": "find-in-thread-2", "title": "Folded and not loaded", "description": "Two matches hide in a closed log and one in a message that is not on the page; go back with the up arrow to reach them" },
+    { "id": "find-in-thread-3", "title": "While a reply streams", "description": "The count grows with the reply, and the match you are on stays put" },
+    { "id": "find-in-thread-4", "title": "No match, narrow panel", "description": "Nothing here, so the bar offers the next place to look" }
+  ],
+  "props": [
+    { "name": "container", "type": "RefObject<HTMLElement | null>", "description": "Required. An element that holds the Thread. Messages are found by the messageId of each ThreadItem." },
+    { "name": "messages", "type": "{ id: string; text: string }[]", "description": "Every message in order as plain text. Needed only when some are not mounted, or keep folded text out of the page." },
+    { "name": "onRequest", "type": "(id: string) => void", "description": "Mount the message that holds the match. The bar scrolls to it once it is there." },
+    { "name": "onMatchesChange", "type": "(matches: Record<string, number>) => void", "description": "Matches per message id. Pass it to ThreadMap as matches." },
+    { "name": "open", "type": "boolean", "description": "Controls the bar. Use defaultOpen to leave it uncontrolled." },
+    { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Called by the shortcut, the close button and Escape." },
+    { "name": "defaultQuery", "type": "string", "default": "\"\"", "description": "Text to look for when the bar first opens." },
+    { "name": "shortcut", "type": "boolean", "default": "true", "description": "Answers Command F or Control F while focus is inside the container. The browser gets the shortcut everywhere else, and on the second press." },
+    { "name": "emptyAction", "type": "ReactNode", "description": "Shown when nothing matches, such as a button that searches every chat." }
+  ]
+}

@@ -569,6 +569,16 @@ Composer Menu, Paste Chip, Selection Toolbar, Ghost Text, Parameter Panel and Re
 - **Private details are checked in the browser before sending.** The list shows enough to recognize each one and never enough to use it. A policy block can only be replaced.
 - **A control that is off says why,** in its own row.
 
+#### 10.3.31 Long threads (v0.2)
+
+Thread Map, Find in Thread, Response Compare, Live Transcript, Read Aloud and JSON Viewer.
+
+- **They read the Thread, they do not own it.** Each finds messages by `data-message-id`, so any host layout works, and asks for a message that is not mounted yet.
+- **Marks on the words** use the CSS highlight API, so the message markup is never touched. The current match is ink on paper, other matches use `--pt-pick`, and disagreement uses `--pt-warn`.
+- **Only final words are spoken.** Guesses, counters and streaming text stay out of live regions, and a count is announced once it holds still.
+- **What was not said is shown as not said:** struck words were never heard, skipped code says it is not read aloud.
+- **A masked value is masked everywhere:** in rows, previews, search, copies and error excerpts.
+
 ### 10.4 Generative UI
 
 Answer cards an assistant renders inside its message from a tool result. All share one frame so a thread of mixed answers looks like one product.

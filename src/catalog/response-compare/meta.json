@@ -1,0 +1,29 @@
+{
+  "name": "response-compare",
+  "title": "Response Compare",
+  "description": "Ask several models at once, see where they disagree and keep one answer",
+  "lead": "Answers sit side by side in the thread and each one streams, stops or fails on its own. The words they disagree on are marked in the text and lined up below. Pick one, or merge them, and the conversation goes on from there.",
+  "tier": "ai",
+  "category": "Messages",
+  "release": "v0.2",
+  "files": ["src/components/ai/response-compare.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["affectui (concept): Parallel attempts"],
+  "demos": [
+    { "id": "response-compare-1", "title": "Three answers", "description": "Point at a row under the answers to find those words in each one, then pick an answer or merge all three" },
+    { "id": "response-compare-2", "title": "Blind choice", "description": "Two drafts without names, time or cost; the authors appear once you pick" },
+    { "id": "response-compare-3", "title": "One ready, one stopped, one failed", "description": "Every answer has its own next step, and a retry never touches the others" },
+    { "id": "response-compare-4", "title": "Live", "description": "Two models start and finish at their own pace; stop one and the other keeps going" }
+  ],
+  "props": [
+    { "name": "responses", "type": "CompareResponse[]", "description": "Required. id, name, icon, text, status, error, seconds and cost of each answer. Two to four read best." },
+    { "name": "onSelect", "type": "(id: string | null) => void", "description": "Required. The reader picked an answer, or went back to compare with null." },
+    { "name": "selectedId", "type": "string | null", "default": "null", "description": "The answer the thread continues with. The others fold away." },
+    { "name": "differences", "type": "{ label: string; values: Record<string, string> }[]", "description": "What each answer says about one point, in its exact words, by response id. Leave an id out when that answer does not mention it." },
+    { "name": "blind", "type": "boolean", "default": "false", "description": "Hides names, time and cost until an answer is picked." },
+    { "name": "onStop", "type": "(id: string) => void", "description": "Stops one answer. Without it the stop button is absent." },
+    { "name": "onRetry", "type": "(id: string) => void", "description": "Runs a failed or stopped answer again." },
+    { "name": "onMerge", "type": "() => void", "description": "Asks for one answer made from all of them. Ready once two are done." },
+    { "name": "merged", "type": "CompareResponse", "description": "The merged answer. It has the same states as the others." }
+  ]
+}

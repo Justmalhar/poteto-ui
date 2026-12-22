@@ -1,0 +1,26 @@
+{
+  "name": "thread-map",
+  "title": "Thread Map",
+  "description": "See a whole conversation at a glance and jump to any message, error or file",
+  "lead": "One tick per message beside the thread. Errors, approvals and files get their own mark, the grey block shows where you are, and pointing at a tick shows the question with its answer.",
+  "tier": "ai",
+  "category": "Thread",
+  "release": "v0.2",
+  "files": ["src/components/ai/thread-map.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["assistant-ui (concept): Conversation map"],
+  "demos": [
+    { "id": "thread-map-1", "title": "A long working thread", "description": "Point at a tick to preview it, press to jump, drag to scrub; Shift with an arrow key visits only the marks" },
+    { "id": "thread-map-2", "title": "A thousand messages", "description": "Only forty messages are on the page; pressing an earlier spot loads that part first and then goes there" },
+    { "id": "thread-map-3", "title": "Narrow panel", "description": "Fits a 320px side panel, and the preview shrinks to the room that is left" },
+    { "id": "thread-map-4", "title": "While the agent works", "description": "Ticks and marks appear as messages arrive, and looking back does not pull you to the newest one" }
+  ],
+  "props": [
+    { "name": "items", "type": "ThreadMapItem[]", "description": "Required. Every message in order, loaded or not: id, role, text, and optionally mark, markLabel, loaded and streaming." },
+    { "name": "container", "type": "RefObject<HTMLElement | null>", "description": "Required. An element that holds the Thread. Items are matched by the messageId of each ThreadItem." },
+    { "name": "matches", "type": "Record<string, number>", "description": "Search matches per message id. Takes what FindInThread sends to onMatchesChange." },
+    { "name": "onRequest", "type": "(id: string) => void", "description": "Called when the reader picks a message that is not on the page. The map goes there as soon as it mounts." },
+    { "name": "minItems", "type": "number", "default": "6", "description": "Shorter threads show no map." },
+    { "name": "defaultPreviewId", "type": "string", "description": "Opens with the preview of this message showing, until the reader points somewhere else." }
+  ]
+}

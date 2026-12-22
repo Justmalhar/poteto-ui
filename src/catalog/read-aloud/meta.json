@@ -1,0 +1,29 @@
+{
+  "name": "read-aloud",
+  "title": "Read Aloud",
+  "description": "Listen to an answer, follow the spoken word and press any word to go there",
+  "lead": "Plays the audio you supply, one part at a time, so listening can start before the answer is finished. It says what it skips, such as code, and says plainly when there is no voice.",
+  "tier": "ai",
+  "category": "Voice",
+  "release": "v0.2",
+  "files": ["src/components/ai/read-aloud.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["assistant-ui (concept): Read aloud"],
+  "demos": [
+    { "id": "read-aloud-1", "title": "Pick up where you left off", "description": "Paused in the middle of an answer; code is shown but not read, and a soft hum stands in for the voice service" },
+    { "id": "read-aloud-2", "title": "While the answer is written", "description": "Press Listen right away: playback waits when it catches up and goes on by itself" },
+    { "id": "read-aloud-3", "title": "The browser's own voice", "description": "No audio needed; if the browser has no voice, it says so instead of offering a button" },
+    { "id": "read-aloud-4", "title": "Failed part and no voice", "description": "Play to the second sentence to see one part fail, then try it again or skip it" }
+  ],
+  "props": [
+    { "name": "parts", "type": "ReadAloudPart[]", "description": "Required. The answer in reading order. Speech has text and audio with src, duration and optional word times; code and tables have a label and their content." },
+    { "name": "streaming", "type": "boolean", "default": "false", "description": "More parts are on the way, so the end of the list is a wait and not the end." },
+    { "name": "device", "type": "boolean", "default": "false", "description": "Reads parts without audio with the browser's own voice." },
+    { "name": "unavailable", "type": "string", "description": "Why nothing can be read. Replaces the Listen button." },
+    { "name": "voices", "type": "{ id: string; name: string; description?: string }[]", "description": "Adds a voice menu when there are two or more." },
+    { "name": "voiceId", "type": "string", "description": "The chosen voice." },
+    { "name": "onVoiceChange", "type": "(id: string) => void", "description": "Send new audio for the parts in that voice." },
+    { "name": "onRetry", "type": "(id: string) => void", "description": "Make the voice for a failed part again." },
+    { "name": "defaultPlace", "type": "{ part: string; word: number }", "description": "Opens paused at the word where the reader stopped last time." }
+  ]
+}
