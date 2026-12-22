@@ -12462,6 +12462,71 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "status-icon",
+    "title": "Status Icon",
+    "description": "One glyph for every state a run can be in, each with its own shape",
+    "lead": "Shows where a run, step or tool call stands. The ring fills, turns or closes as the state changes, and every state has its own shape, so color is never the only clue. Waiting on you and skipped are states here, not afterthoughts.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/status-icon.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "beUI status icon (concept)",
+      "React Bits status mark (concept)"
+    ],
+    "demos": [
+      {
+        "id": "status-icon-1",
+        "title": "Agent run",
+        "description": "Six steps of a run: done, done with warnings, skipped, at 64 percent, waiting on you and queued"
+      },
+      {
+        "id": "status-icon-2",
+        "title": "Every state",
+        "description": "All eight states with their labels"
+      },
+      {
+        "id": "status-icon-3",
+        "title": "Changing state",
+        "description": "One icon goes from queued to running, waits for approval, fills to 91 percent and finishes"
+      },
+      {
+        "id": "status-icon-4",
+        "title": "Four sizes",
+        "description": "Progress, waiting and done from 14 to 32px"
+      }
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "\"queued\" | \"running\" | \"waiting\" | \"done\" | \"warning\" | \"failed\" | \"cancelled\" | \"skipped\"",
+        "description": "Required. Sets the shape, the color and the spoken label."
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "description": "0 to 100. Fills the ring while running. Without it the ring turns."
+      },
+      {
+        "name": "aria-hidden",
+        "type": "boolean",
+        "description": "Set it when the state is already written beside the icon."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"size-4\"",
+        "description": "Size with size-*, override the color with text-*."
+      }
+    ],
+    "registryDependencies": []
+  },
+  {
     "name": "stock-card",
     "title": "Stock Card",
     "description": "A quote with its price, trend and key stats, plus a compare view",

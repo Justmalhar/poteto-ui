@@ -1,12 +1,8 @@
-import type { Metadata } from "next"
 import { cn } from "@/lib/utils"
 import { Code, DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
+import { pageMetadata } from "@/components/docs/pages"
 
-export const metadata: Metadata = {
-  title: "Theming",
-  description: "Ink, the wash ladder, radii, type, motion and dark mode",
-  alternates: { canonical: "/docs/theming" },
-}
+export const metadata = pageMetadata("/docs/theming")
 
 const INK = `color-mix(in srgb, var(--foreground) 6%, var(--card))`
 

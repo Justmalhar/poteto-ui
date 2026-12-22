@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next"
-import { catalog } from "@/catalog/generated"
-import { navGroups } from "@/components/docs/nav"
-import { GUIDES } from "@/components/docs/guides"
+import { PAGES } from "@/components/docs/pages"
 import { SITE_URL } from "./_brand/site"
 
+// No lastModified: hosts build from a shallow clone, where every file carries the date of the deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/components", ...navGroups().map((group) => group.href).filter((href) => !href.includes("#")), ...GUIDES.map((guide) => guide.href), ...catalog.map((item) => `/components/${item.name}`)]
-  return paths.map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }))
+  return [{ url: SITE_URL }, ...PAGES.map((page) => ({ url: `${SITE_URL}${page.path}` }))]
 }

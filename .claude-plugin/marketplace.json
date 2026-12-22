@@ -1,0 +1,12 @@
+{
+  "name": "poteto",
+  "description": "Poteto UI for coding agents",
+  "owner": { "name": "Poteto UI", "url": "https://github.com/Justmalhar/poteto-ui" },
+  "plugins": [
+    {
+      "name": "poteto-ui",
+      "source": "./.claude-plugin/poteto-ui",
+      "description": "Build AI chat interfaces with Poteto UI: search the components, read their props and install them with the shadcn CLI"
+    }
+  ]
+}

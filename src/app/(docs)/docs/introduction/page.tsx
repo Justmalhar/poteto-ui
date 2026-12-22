@@ -1,14 +1,10 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 import { DocsArticle, DocsHeader, DocsSection, P, PageNav, TextLink } from "@/components/docs/docs-page"
 import { navGroups } from "@/components/docs/nav"
+import { pageMetadata } from "@/components/docs/pages"
 
-export const metadata: Metadata = {
-  title: "Introduction",
-  description: "What Poteto UI is and how its tiers fit together",
-  alternates: { canonical: "/docs/introduction" },
-}
+export const metadata = pageMetadata("/docs/introduction")
 
 const PRINCIPLES = [
   ["Quiet chrome, loud content", "Interface chrome stays grayscale. Color is saved for the conversation, the data and the person using it."],
@@ -48,20 +44,19 @@ export default function IntroductionPage() {
 
       <DocsSection id="tiers" title="The tiers">
         <P>Components are grouped by how much of an interface they cover. Base is the layer that the other tiers build on.</P>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {tiers.map((group) => (
-            <Link
+            <li
               key={group.tier}
-              href={group.href}
-              className="focus-ring group flex flex-col gap-1 rounded-lg bg-stage p-5 transition-colors duration-[160ms] hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--pt-stage))]"
+              className="relative flex flex-col gap-1 rounded-lg bg-stage p-5 transition-colors duration-[160ms] has-focus-visible:shadow-focus hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--pt-stage))]"
             >
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="text-title font-medium">{group.title}</span>
-              </span>
-              <span className="text-ui font-normal text-muted-foreground">{group.blurb}</span>
-            </Link>
+              <Link href={group.href} className="text-title font-medium outline-none after:absolute after:inset-0 after:rounded-lg">
+                {group.title}
+              </Link>
+              <p className="text-ui font-normal text-muted-foreground">{group.blurb}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </DocsSection>
 
       <DocsSection id="principles" title="Principles">

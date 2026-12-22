@@ -1,14 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ChevronRightIcon } from "lucide-react"
 import { TIER_LABELS, type Tier } from "@/catalog/types"
 import { byCategory, categoryOrder, navGroups, slimItem, slug, tierHref } from "./nav"
+import { PageJsonLd } from "./json-ld"
+import { pageMetadata } from "./pages"
 import { TierGallery, type GallerySection } from "./tier-gallery"
 
-export function tierMetadata(tier: Tier): Metadata {
-  const { title, blurb } = TIER_LABELS[tier]
-  return { title, description: blurb, alternates: { canonical: tierHref(tier) } }
-}
+export const tierMetadata = (tier: Tier) => pageMetadata(tierHref(tier))
 
 // Tiers that live under Components carry it as a breadcrumb; the others are top level.
 const UNDER_COMPONENTS: Tier[] = ["ai", "generative", "base"]
@@ -43,6 +41,7 @@ export function TierIndex({ tier }: { tier: Tier }) {
 
   return (
     <div className="flex flex-col gap-8 pt-8">
+      <PageJsonLd path={tierHref(tier)} />
       <IndexHeader eyebrow={eyebrow} title={title}>
         {blurb}
       </IndexHeader>

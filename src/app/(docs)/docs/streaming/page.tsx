@@ -1,13 +1,10 @@
 import { Code, DocsArticle, DocsHeader, DocsSection, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
 import { commandsFor, readSource } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
+import { pageMetadata } from "@/components/docs/pages"
 import Chat from "./chat"
 
-export const metadata = {
-  title: "Streaming chat",
-  description: "Connect a composer and thread to a streaming Next.js route with cancellation and error handling.",
-  alternates: { canonical: "/docs/streaming" },
-}
+export const metadata = pageMetadata("/docs/streaming")
 
 export default async function StreamingGuide() {
   const [commands, client, server] = await Promise.all([

@@ -5,8 +5,22 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Docs pages show component source, which they read from disk again when their cache expires.
   outputFileTracingIncludes: {
-    "/{components,docs}/**": ["src/{components,catalog}/**/*.{ts,tsx}"],
+    "/{components,docs,md,llms-full,llms-full.txt,llms.txt,skill.md}/**": ["src/{components,catalog}/**/*.{ts,tsx}", "skills/**/*.md"],
+    "/mcp": ["src/{components,catalog}/**/*.{ts,tsx}"],
   },
+  rewrites: async () => ({
+    // An agent that asks a page for Markdown gets it at the same address, before the prerendered HTML is matched.
+    beforeFiles: [
+      {
+        source: "/:path(docs/.+|components|components/.+|templates|dashboards|sections)",
+        has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }],
+        destination: "/md/:path",
+      },
+    ],
+    // Every docs page answers as Markdown at <its path>.md (src/app/md).
+    afterFiles: [{ source: "/:path*.md", destination: "/md/:path*" }],
+    fallback: [],
+  }),
   turbopack: {
     root: import.meta.dirname,
     rules: {

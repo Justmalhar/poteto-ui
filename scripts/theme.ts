@@ -5,6 +5,13 @@ type Rules = { [key: string]: string | Rules }
 
 const SKIP = [/^@import/, /^@custom-variant/, /^@layer base/, /\.docs-code/]
 
+// The variables the theme reads its three families from. `family` is for apps that load the Fontsource package instead of next/font.
+const FONTS = [
+  { name: "font-inter", title: "Inter", font: { import: "Inter", variable: "--font-inter", family: "'Inter Variable', sans-serif" } },
+  { name: "font-plus-jakarta-sans", title: "Plus Jakarta Sans", font: { import: "Plus_Jakarta_Sans", variable: "--font-jakarta", weight: ["500", "600"], family: "'Plus Jakarta Sans Variable', sans-serif" } },
+  { name: "font-geist-mono", title: "Geist Mono", font: { import: "Geist_Mono", variable: "--font-geist-mono", family: "'Geist Mono Variable', monospace" } },
+]
+
 function blocks(body: string) {
   const out: { head: string; body?: string }[] = []
   let i = 0
@@ -35,6 +42,7 @@ function rules(body: string): Rules {
   const out: Rules = {}
   for (const block of blocks(body)) {
     if (block.body !== undefined) out[block.head] = rules(block.body)
+    else if (block.head.startsWith("@")) out[block.head] = {}
     else {
       const colon = block.head.indexOf(":")
       out[block.head.slice(0, colon).trim()] = block.head.slice(colon + 1).trim().replace(/\s+/g, " ")
@@ -49,11 +57,50 @@ function vars(body: string) {
   return out
 }
 
+const readGlobals = (root: string) => readFileSync(join(root, "src/app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
+
+export function fontItems() {
+  return FONTS.map(({ name, title, font }) => ({
+    name,
+    type: "registry:font",
+    title,
+    description: `${title}, in the variable the Poteto theme reads.`,
+    font: { provider: "google", subsets: ["latin"], ...font },
+  }))
+}
+
+// One `shadcn init <url>` that sets up an app and leaves a chat screen in it. init overwrites files without asking,
+// so the page takes a route of its own instead of app/page.tsx.
+export function startItem(root: string, site: string) {
+  const css: Rules = {}
+  for (const block of blocks(readGlobals(root))) {
+    if (/^@import (?!"tailwindcss")/.test(block.head)) css[block.head] = {}
+    else if (block.head === "@layer base" && block.body) css[block.head] = rules(block.body)
+  }
+  return {
+    name: "start",
+    type: "registry:base",
+    extends: "none",
+    title: "Poteto start",
+    description: "The Poteto theme, fonts, cn helper and registry entry, with a chat screen at /poteto.",
+    config: {
+      style: "base-nova",
+      iconLibrary: "lucide",
+      tailwind: { baseColor: "neutral" },
+      registries: { "@poteto": `${site}/r/{name}.json` },
+    },
+    dependencies: ["shadcn", "tw-animate-css"],
+    registryDependencies: ["@poteto/poteto", "@poteto/utils", ...FONTS.map((font) => `@poteto/${font.name}`), "@poteto/chat-starter"],
+    files: [{ path: "scripts/start-page.tsx", type: "registry:page", target: "app/poteto/page.tsx" }],
+    css,
+    docs: "Poteto is ready. Start your dev server and open /poteto to see the chat screen.",
+  }
+}
+
 export function themeItem(root: string) {
-  const source = readFileSync(join(root, "src/app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
   const cssVars: Record<"theme" | "light" | "dark", Record<string, string>> = { theme: {}, light: {}, dark: {} }
   const css: Rules = {}
-  for (const block of blocks(source)) {
+  for (const block of blocks(readGlobals(root))) {
     if (SKIP.some((pattern) => pattern.test(block.head)) || block.body === undefined) continue
     if (block.head === "@theme inline") cssVars.theme = vars(block.body)
     else if (block.head === ":root") cssVars.light = vars(block.body)

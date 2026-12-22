@@ -10,13 +10,20 @@ import { Kbd } from "@/components/ui/kbd"
 import { ComponentFallback } from "@/components/docs/component-fallback"
 import { DemoFrame } from "@/components/docs/demo-frame"
 import { DocsCodeBlock } from "@/components/docs/code-block"
-import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
+import { highlight } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
+import { loadItem } from "@/components/docs/item-source"
+import { PageJsonLd } from "@/components/docs/json-ld"
 import { getInstallCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
 import { DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode, TextLink } from "@/components/docs/docs-page"
+import { pageMetadata } from "@/components/docs/pages"
 import { catalogNeighbours, findItem, slimItem, slug as slugify, tierHref } from "@/components/docs/nav"
 import { ShowcaseCard } from "@/components/docs/showcase-card"
 import { accessibilityFacts, motionFacts } from "@/components/docs/source-facts"
+
+// Every slug is prerendered, so an unknown one waits for its own render and answers 404. Without this the
+// shared shell goes out first, and with it a 200.
+export const ensureStatic = "navigation"
 
 export function generateStaticParams() {
   return catalog.map((item) => ({ slug: item.name }))
@@ -24,8 +31,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await props.params
-  const item = findItem(slug)
-  return item ? { title: item.title, description: item.description, alternates: { canonical: `/components/${item.name}` } } : { title: "Page not found" }
+  return findItem(slug) ? pageMetadata(`/components/${slug}`) : { title: "Page not found" }
 }
 
 export default function ComponentPage(props: PageProps<"/components/[slug]">) {
@@ -41,31 +47,17 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
   const item = findItem(slug)
   if (!item) notFound()
 
-  const demos = await Promise.all(
-    item.demos.map(async (demo) => {
-      const code = await readSource(`src/catalog/${item.name}/demos/${demo.id}.tsx`)
-      return { ...demo, id: `${item.name}/${demo.id}`, code, html: await highlight(code) }
-    })
-  )
+  const { installable, imports, requires, ...plain } = await loadItem(item)
+  const demos = await Promise.all(plain.demos.map(async (demo) => ({ ...demo, id: `${item.name}/${demo.id}`, html: await highlight(demo.code) })))
+  const sources = await Promise.all(plain.sources.map(async (source) => ({ ...source, html: await highlight(source.code) })))
   const commands = await Promise.all(
     INSTALL_MANAGERS.map(async ({ id: manager }) => {
       const code = getInstallCommand(item.name, manager)
       return { manager, code, html: await highlight(code, "bash") }
     })
   )
-  const sources = await Promise.all(
-    item.files.map(async (path) => {
-      const code = await readSource(path)
-      return { path, code, html: await highlight(code) }
-    })
-  )
-  const installable = item.tier !== "foundation"
-  const requires = (item.registryDependencies ?? []).flatMap((dep) => findItem(dep.replace("@poteto/", "")) ?? [])
   const surface = item.tier === "base" ? "card" : "stage"
   const tall = isScreen(item)
-  // The first file is the component. Any other file is a helper, unless a demo imports it too.
-  const usedInDemos = (path: string) => demos.some((demo) => demo.code.includes(`"${path.replace("src/", "@/").replace(/\.tsx?$/, "")}"`))
-  const imports = installable ? usageSnippet(sources.filter((source, index) => index === 0 || usedInDemos(source.path))) : ""
   const usage = imports ? await highlight(imports) : null
   const [hero, ...examples] = demos
   const a11y = accessibilityFacts(sources.map((source) => source.code))
@@ -90,6 +82,7 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
 
   return (
     <DocsArticle toc={toc}>
+      <PageJsonLd path={`/components/${item.name}`} />
       <DocsHeader
         eyebrow={crumbs}
         title={item.title}

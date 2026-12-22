@@ -2,9 +2,11 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { preProcessFile } from "typescript"
 import { RELEASES, TIER_CATEGORIES, TIERS, registryType, type CatalogMeta } from "../src/catalog/types"
-import { themeItem } from "./theme"
+import { fontItems, startItem, themeItem } from "./theme"
 
 const ROOT = process.cwd()
+// Not SITE_URL: registry.json is committed, so a local run has to write the public address too.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "poteto-ui.vercel.app"}`
 const CATALOG = join(ROOT, "src/catalog")
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const BANNED_TEXT: [RegExp, string][] = [
@@ -208,8 +210,13 @@ function writeRegistry(metas: CatalogMeta[]) {
   const registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "poteto",
-    homepage: "https://poteto-ui.vercel.app",
-    items: [themeItem(ROOT), utils, ...items],
+    homepage: SITE,
+    // The CLI can follow a URL in any app. It stops at an @poteto name until the app has the registry entry.
+    items: [startItem(ROOT, SITE), themeItem(ROOT), ...fontItems(), utils, ...items].map((item) =>
+      "registryDependencies" in item
+        ? { ...item, registryDependencies: item.registryDependencies.map((name) => name.replace(/^@poteto\/(.+)$/, `${SITE}/r/$1.json`)) }
+        : item
+    ),
   }
   writeFileSync(join(ROOT, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
 }

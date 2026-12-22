@@ -3,7 +3,11 @@ import type { ReactNode } from "react"
 import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { DocsCodeBlock } from "./code-block"
+import { ProviderIcon } from "@/components/ai/icons"
+import { SITE_URL } from "@/app/_brand/site"
+import { CopyPage } from "./copy-page"
 import { highlight } from "./highlight"
+import { PageJsonLd } from "./json-ld"
 import { neighbours } from "./nav"
 import { Toc, type TocEntry } from "./toc"
 
@@ -35,7 +39,10 @@ export function DocsHeader({ eyebrow, title, lead, actions }: { eyebrow: string 
       )}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <h1 className="font-display text-[38px]/[44px] font-semibold tracking-[-0.04em]">{title}</h1>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        <div className="flex flex-wrap items-center gap-2">
+          {actions}
+          <CopyPage site={SITE_URL} claude={<ProviderIcon provider="claude" variant="mono" />} chatgpt={<ProviderIcon provider="openai" variant="mono" />} />
+        </div>
       </div>
       <p className="max-w-2xl text-prose text-muted-foreground">{lead}</p>
     </header>
@@ -63,10 +70,12 @@ export async function Code({ code, lang = "tsx", label }: { code: string; lang?:
   return <DocsCodeBlock html={await highlight(code, lang)} code={code} label={label} />
 }
 
+// Every guide ends with this, and it knows the address of the guide, so the structured data goes out here too.
 export function PageNav({ href }: { href: string }) {
   const { previous, next } = neighbours(href)
   return (
     <nav aria-label="Previous and next" className="grid gap-3 sm:grid-cols-2">
+      <PageJsonLd path={href} />
       {previous ? (
         <Link href={previous.href} className="focus-ring flex flex-col gap-1 rounded-lg bg-card p-5 shadow-ring transition-colors duration-[160ms] hover:bg-wash-faint">
           <span className="flex items-center gap-1.5 text-caption text-muted-foreground">

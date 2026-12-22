@@ -1,0 +1,12 @@
+{
+  "name": "poteto-ui",
+  "displayName": "Poteto UI",
+  "description": "Build AI chat interfaces with Poteto UI: search the components, read their props and install them with the shadcn CLI",
+  "author": { "name": "Poteto UI", "url": "https://github.com/Justmalhar/poteto-ui" },
+  "homepage": "https://poteto-ui.vercel.app/docs/mcp",
+  "repository": "https://github.com/Justmalhar/poteto-ui",
+  "keywords": ["react", "shadcn", "chat", "ai", "components"],
+  "mcpServers": {
+    "poteto-ui": { "type": "http", "url": "https://poteto-ui.vercel.app/mcp" }
+  }
+}

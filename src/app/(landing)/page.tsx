@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import { catalog } from "@/catalog/generated"
 import { Chapters } from "@/components/landing/chapters"
 import { ClosingCta } from "@/components/landing/closing-cta"
 import { Hero } from "@/components/landing/hero"
+import { SiteJsonLd } from "@/components/docs/json-ld"
 
 export const metadata: Metadata = {
   title: { absolute: "Poteto UI: components for AI chat interfaces" },
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   return (
     <>
-      <Hero />
+      <SiteJsonLd />
+      <Hero total={catalog.length} />
       <Chapters />
       <ClosingCta />
     </>
