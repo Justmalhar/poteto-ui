@@ -2,7 +2,7 @@
 
 import { PotetoMark } from "@/components/templates/poteto-mark"
 import * as React from "react"
-import { PanelLeftCloseIcon, PanelLeftOpenIcon, SearchIcon, SearchXIcon, SquarePenIcon } from "lucide-react"
+import { PanelLeftCloseIcon, PanelLeftOpenIcon, SearchIcon, SearchXIcon, SquarePenIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -198,13 +198,26 @@ function ThreadList({
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search chats"
                     aria-label="Search chats"
-                    className="pl-8"
+                    className="px-8 [&::-webkit-search-cancel-button]:appearance-none"
                   />
+                  {query && (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => {
+                        setQuery("")
+                        searchRef.current?.focus()
+                      }}
+                      className="focus-ring hit-area absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-full text-ink-3 transition-colors duration-[160ms] hover:bg-wash hover:text-foreground"
+                    >
+                      <XIcon aria-hidden className="size-3.5" />
+                    </button>
+                  )}
                 </div>
               </SidebarHeader>
               <SidebarContent>
                 {sections.length === 0 && (
-                  <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
+                  <div className="flex flex-col items-center gap-2 px-4 py-10 text-center [--card:var(--sidebar)]">
                     <SearchXIcon aria-hidden className="size-5 text-ink-3" />
                     <p className="text-ui text-foreground">No chats match &ldquo;{query.trim()}&rdquo;</p>
                     <Button variant="secondary" size="sm" onClick={() => setQuery("")}>
@@ -241,7 +254,7 @@ function ThreadList({
                 ))}
               </SidebarContent>
               <SidebarFooter className="p-3">
-                <div className="flex items-center gap-2.5 rounded-sm p-1.5">
+                <div className="flex items-center gap-2.5 px-1 py-1.5">
                   <Avatar size="sm">
                     <AvatarFallback>{user.initials}</AvatarFallback>
                   </Avatar>

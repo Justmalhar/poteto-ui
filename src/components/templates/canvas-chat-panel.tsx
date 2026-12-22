@@ -96,9 +96,9 @@ function CanvasChatPanel({ artifact, version: index, onVersionChange, onClose }:
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.defaultPrevented) onClose()
       }}
-      className="@container flex h-full min-h-0 w-full flex-col bg-background"
+      className="@container flex h-full min-h-0 w-full flex-col"
     >
-      <header className="flex h-14 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
+      <header className="flex h-14 shrink-0 items-center gap-2 pr-3 pl-4 shadow-[inset_0_-1px_0_var(--border)]">
         <Icon aria-hidden className="hidden size-4 shrink-0 text-ink-3 @sm:block" />
         <div className="flex min-w-0 flex-1 flex-col">
           <h2 className="truncate text-label font-medium text-foreground">{artifact.script.title}</h2>

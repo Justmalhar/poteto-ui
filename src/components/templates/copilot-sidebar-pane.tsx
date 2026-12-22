@@ -98,7 +98,7 @@ function CopilotSidebarPane({
             </div>
             <Suggestions items={suggestions} onSelect={onSend} />
           </div>
-          <div className="px-3 pb-3">{composer}</div>
+          <div className="px-4 pb-3">{composer}</div>
         </div>
       ) : (
         <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1" contentClassName="px-4 py-4 @3xl:px-4">

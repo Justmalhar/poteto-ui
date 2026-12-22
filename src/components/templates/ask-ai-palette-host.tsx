@@ -46,7 +46,7 @@ function AskAiPaletteHost({ current, onNavigate, onSearch, searchRef, shortcut, 
         </button>
       </header>
       <div className="flex min-h-0 flex-1">
-        <nav aria-label="Docs" className="hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto px-3 py-6 @3xl:flex">
+        <nav aria-label="Docs" className="hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto px-1.5 py-10 @3xl:flex">
           {sections.map((section) => (
             <div key={section} className="flex flex-col gap-0.5">
               <span className="px-2.5 pb-1 text-caption text-muted-foreground">{section}</span>
@@ -72,11 +72,11 @@ function AskAiPaletteHost({ current, onNavigate, onSearch, searchRef, shortcut, 
 
 function DocArticle({ page }: { page: DocPage }) {
   return (
-    <article className="min-h-0 flex-1 overflow-y-auto px-5 py-8 @md:px-10 @md:py-10">
+    <article className="min-h-0 flex-1 overflow-y-auto px-4 py-8 @md:px-10 @md:py-10">
       <div className="mx-auto flex max-w-[640px] flex-col gap-4">
         <span className="text-caption text-muted-foreground">{page.section}</span>
         <h1 className="-mt-2 text-heading font-medium text-foreground @md:text-figure/[38px]">{page.title}</h1>
-        <p className="text-title font-normal text-muted-foreground">{page.summary}</p>
+        <p className="text-title font-normal text-pretty text-muted-foreground">{page.summary}</p>
         {page.body.map((paragraph) => (
           <p key={paragraph} className="text-prose font-normal text-ink-2">
             {paragraph}

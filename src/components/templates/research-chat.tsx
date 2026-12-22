@@ -53,7 +53,7 @@ function ResearchChat({
 
   return (
     <div data-slot="research-chat" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
+      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-4">
         <span className="min-w-0 truncate text-label font-medium text-foreground">{research.sections[0]?.question ?? "Research"}</span>
         {!empty && (
           <Button size="sm" onClick={research.reset}>

@@ -15,8 +15,8 @@ function VoiceCaptions({ lines }: { lines: Line[] }) {
   const userAt = lines.findLastIndex((line) => line.role === "user")
   const shown = userAt < 0 ? [] : lines.slice(userAt, userAt + 2)
   return (
-    <div className="flex w-full flex-col-reverse overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-5 text-center">
+    <div className="flex max-h-full w-full flex-col-reverse overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_16px)]">
+      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-5 pt-4 text-center">
         {shown.map((line) =>
           line.role === "user" ? (
             <StreamingText key={line.id} text={lineText(line)} streaming={live(line)} caret={false} className="text-title text-muted-foreground" />

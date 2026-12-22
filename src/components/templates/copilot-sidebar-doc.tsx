@@ -21,7 +21,7 @@ type CopilotSidebarDocProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
 function CopilotSidebarDoc({ blocks, selectedId, changedId, onSelect, paneOpen, onTogglePane, toggleRef, className, ...props }: CopilotSidebarDocProps) {
   return (
     <div className={cn("flex h-full min-h-0 w-full min-w-0 flex-col bg-background", className)} {...props}>
-      <header className="flex h-12 shrink-0 items-center gap-2 px-3">
+      <header className="flex h-12 shrink-0 items-center gap-2 px-4">
         <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1 text-ui font-medium">
           <FileTextIcon aria-hidden className="size-4 shrink-0 text-ink-3" />
           <span className="hidden shrink-0 text-muted-foreground @sm:inline">Product</span>
@@ -31,7 +31,7 @@ function CopilotSidebarDoc({ blocks, selectedId, changedId, onSelect, paneOpen, 
           </span>
         </nav>
         <span className="hidden shrink-0 text-caption text-muted-foreground @lg:inline">Edited just now</span>
-        <AvatarGroup className="hidden @md:flex">
+        <AvatarGroup className="hidden -space-x-0.5 [--card:var(--background)] @md:flex">
           {["AK", "JL", "SR"].map((initials) => (
             <Avatar key={initials} size="sm">
               <AvatarFallback>{initials}</AvatarFallback>

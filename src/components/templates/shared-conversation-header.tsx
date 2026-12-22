@@ -13,7 +13,7 @@ type SharedConversationHeaderProps = {
 
 function SharedConversationHeader({ conversation, onCopyLink, onReport }: SharedConversationHeaderProps) {
   return (
-    <header className="flex shrink-0 items-center gap-2 px-3 py-3 shadow-[inset_0_-1px_0_var(--border)] @2xl:gap-3 @2xl:px-6">
+    <header className="flex shrink-0 items-center gap-2 px-4 py-3 shadow-[inset_0_-1px_0_var(--border)] @2xl:gap-3 @2xl:px-6">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h1 className="truncate text-title font-medium text-foreground">{conversation.title}</h1>
         <div className="flex min-w-0 items-center gap-1.5 text-caption text-muted-foreground">
@@ -21,7 +21,7 @@ function SharedConversationHeader({ conversation, onCopyLink, onReport }: Shared
             <AvatarFallback className="bg-signal/10 text-signal">{conversation.sharedBy.initials}</AvatarFallback>
           </Avatar>
           <span className="truncate">Shared by {conversation.sharedBy.name}</span>
-          <span className="hidden shrink-0 @md:inline">on {conversation.date}</span>
+          <span className="-ms-0.5 hidden shrink-0 @md:inline">on {conversation.date}</span>
         </div>
       </div>
       <Button variant="outline" size="sm" onClick={onCopyLink} aria-label="Copy link" className="@md:has-data-[icon=inline-start]:pl-2.5">

@@ -14,6 +14,7 @@ import {
   GitPullRequestIcon,
   PauseIcon,
 } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 import { AgentPlan } from "@/components/ai/agent-plan"
@@ -101,7 +102,7 @@ function AgentTurn({ run, agent, items }: { run: Run; agent: AgentId; items: { s
   const info = agentById(agent)
   const signedOff = agent === "reviewer" && run.status === "done"
   return (
-    <ThreadItem messageId={`${run.id}-${items[0].index}`} className="-m-1 p-1">
+    <ThreadItem messageId={`${run.id}-${items[0].index}`} className={cn("-m-1 p-1", run.status === "paused" && "[&_.animate-spin]:[animation-play-state:paused] [&_.text-shimmer]:[animation-play-state:paused]")}>
       <div className="flex min-w-0 gap-3">
         <AgentAvatar agent={info} size="sm" className="mt-px" />
         <div className="flex min-w-0 flex-1 flex-col gap-3">

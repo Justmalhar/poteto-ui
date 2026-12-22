@@ -55,7 +55,7 @@ function GenerativeChat({
 
   return (
     <div data-slot="generative-chat" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 @md:px-4">
+      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-4">
         <span className="truncate text-label font-medium text-foreground">Interactive answers</span>
         {!empty && (
           <Button size="sm" onClick={chat.reset}>

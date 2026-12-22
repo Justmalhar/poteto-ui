@@ -45,15 +45,15 @@ function MultiAgentChat({
       onSubmit={start}
       autoFocus={sent}
       onStop={run.stop}
-      placeholder={empty ? "Describe the task" : run.busy ? "Agents are working" : "Give the team another task"}
+      placeholder={empty ? "Describe the task" : status === "paused" ? "Paused" : run.busy ? "Agents are working" : "Give the team another task"}
     />
   )
 
   return (
     <div data-slot="multi-agent-chat" className={cn("@container flex h-full min-h-0 w-full bg-background", className)} {...props}>
-      <AgentRoster run={run} className="hidden @2xl:flex" />
+      <AgentRoster run={run} className="hidden pt-1.5 @2xl:flex" />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="flex h-12 shrink-0 items-center gap-2 px-3 @md:px-4">
+        <header className="flex h-12 shrink-0 items-center gap-2 px-4">
           <span className="@2xl:hidden">
             <AgentStack run={run} />
           </span>
@@ -73,7 +73,7 @@ function MultiAgentChat({
             </Button>
           )}
           {run.busy && (
-            <Button variant="ghost" size="icon-sm" aria-label="Stop run" onClick={run.stop} className="text-ink-3 hover:text-foreground">
+            <Button variant="ghost" size="icon-sm" aria-label="Stop run" onClick={run.stop} className="text-ink-3 hover:text-foreground @max-md:hidden">
               <SquareIcon aria-hidden className="fill-current" />
             </Button>
           )}

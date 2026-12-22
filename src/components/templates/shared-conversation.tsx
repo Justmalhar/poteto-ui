@@ -89,7 +89,7 @@ function SharedConversation({ conversation = SHARED_CONVERSATION, className, ...
           <span className="hidden min-w-0 truncate text-ui text-muted-foreground @md:block">
             Pick up where {conversation.sharedBy.name.split(" ")[0]} left off
           </span>
-          <Button onClick={() => setContinuing(true)} className="shrink-0">
+          <Button onClick={() => setContinuing(true)} className="flex-1 @md:flex-none">
             <MessageSquarePlusIcon aria-hidden data-icon="inline-start" />
             Continue this conversation
           </Button>

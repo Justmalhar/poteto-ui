@@ -169,7 +169,7 @@ function AssistantModal({ defaultOpen = false, quickReplies = QUICK_REPLIES, cla
           </motion.span>
         </AnimatePresence>
         {!seen && (
-          <span aria-hidden className="absolute top-0.5 right-0.5 size-3.5 rounded-full bg-destructive shadow-[0_0_0_2px_var(--background)]" />
+          <span aria-hidden className="absolute top-0.5 right-0.5 size-3.5 rounded-full bg-destructive shadow-[0_0_0_2px_var(--pt-stage)]" />
         )}
       </button>
     </div>

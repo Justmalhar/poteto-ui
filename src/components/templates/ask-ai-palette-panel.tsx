@@ -148,7 +148,7 @@ function AnswerView({ question, answer, thinking, onBack, onAsk, onContinue }: A
           }}
           aria-label="Ask a follow-up"
           placeholder="Ask a follow-up"
-          className="min-w-0 flex-1 bg-transparent text-title font-medium outline-none placeholder:text-muted-foreground"
+          className="min-w-0 flex-1 bg-transparent text-title md:text-ui font-medium outline-none placeholder:text-muted-foreground"
         />
         <span className="hidden shrink-0 items-center gap-1 text-caption text-muted-foreground @md:flex">
           <Kbd>⌫</Kbd> to go back

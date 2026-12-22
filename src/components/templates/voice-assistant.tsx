@@ -111,11 +111,11 @@ function VoiceAssistant({ defaultMode = "voice", defaultVoice = VOICES[0].id, de
             <p role="status" className={cn("h-5 text-label font-medium text-muted-foreground", phase === "thinking" && "text-shimmer")}>
               {status}
             </p>
-            <div aria-live="polite" className="flex max-h-[34%] min-h-0 w-full">
+            <div aria-live="polite" className="-mt-4 flex h-[34%] min-h-0 w-full items-start">
               {captions && !ended && <VoiceCaptions lines={session.lines} />}
               {ended && (
-                <div className="mx-auto flex flex-col items-center gap-3 px-5 text-center">
-                  <p className="text-prose text-muted-foreground">
+                <div className="mx-auto flex flex-col items-center gap-3 px-5 pt-4 text-center">
+                  <p className="text-prose text-balance text-muted-foreground">
                     {clock(session.seconds)} with {VOICES.find((v) => v.id === voice)?.name}. The transcript is saved in text mode.
                   </p>
                   <Button onClick={session.restart}>

@@ -186,8 +186,8 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
       <aside aria-label="History" className="hidden w-64 shrink-0 bg-stage @2xl/studio:flex @2xl/studio:flex-col">
         {history}
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-1 px-2 shadow-[inset_0_-1px_0_var(--border)] @md/studio:px-4">
+      <div className="@container flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 shrink-0 items-center gap-1 pr-3 pl-2 shadow-[inset_0_-1px_0_var(--border)] @md/studio:px-4">
           <Button
             variant="ghost"
             size="icon"
@@ -206,7 +206,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
 
         <div ref={scroller} className="@container min-h-0 flex-1 overflow-y-auto">
           {session.runs.length === 0 ? (
-            <div className="mx-auto flex h-full max-w-[560px] flex-col items-center justify-center gap-3 px-4 pb-8 text-center">
+            <div className="mx-auto flex h-full max-w-[680px] flex-col items-center justify-center gap-3 px-4 pb-8 text-center">
               <h2 className="font-display text-heading font-medium text-foreground">Describe an image</h2>
               <p className="text-prose text-balance text-muted-foreground">Pick a ratio, a style and how many takes, then send. Images draw locally from your words.</p>
               <Suggestions items={PROMPT_IDEAS} onSelect={generate} className="justify-center pt-1" />
@@ -226,7 +226,7 @@ function ImageStudio({ sessions: initial = SESSIONS, defaultStyle = "cinematic",
           )}
         </div>
 
-        <div className="mx-auto flex w-full max-w-[760px] shrink-0 flex-col gap-1.5 px-3 pt-2 pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="mx-auto flex w-full max-w-[960px] shrink-0 flex-col gap-1.5 px-3 pt-2 @md:px-5 pb-[max(env(safe-area-inset-bottom),12px)]">
           <Composer
             value={draft}
             onValueChange={setDraft}

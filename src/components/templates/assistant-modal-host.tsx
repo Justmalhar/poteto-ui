@@ -33,7 +33,7 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
         <div className="mx-auto flex max-w-[880px] flex-col gap-4 pt-4 @md:pt-8">
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-heading font-semibold tracking-tight text-foreground @lg:text-figure">Billing</h1>
-            <p className="text-ui text-muted-foreground">Plan, payment method and invoices for the Northwind workspace.</p>
+            <p className="text-ui text-pretty text-muted-foreground">Plan, payment method and invoices for the Northwind workspace.</p>
           </div>
           <div className="grid gap-3 @2xl:grid-cols-3">
             {[
@@ -48,8 +48,8 @@ function AssistantModalHost({ className, ...props }: React.ComponentProps<"div">
               </div>
             ))}
           </div>
-          <section aria-labelledby={invoicesHeading} className="rounded-lg bg-card p-2">
-            <h2 id={invoicesHeading} className="px-2 pt-2 pb-1 text-label font-medium text-foreground">
+          <section aria-labelledby={invoicesHeading} className="rounded-lg bg-card px-1 py-2">
+            <h2 id={invoicesHeading} className="px-3 pt-2 pb-1 text-label font-medium text-foreground">
               Invoices
             </h2>
             <Table>

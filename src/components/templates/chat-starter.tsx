@@ -102,7 +102,7 @@ function ChatStarter({
       onValueChange={setDraft}
       onEditLast={editLast}
       onStop={chat.stop}
-      toastSlot={setToastSlot}
+      toastSlot={empty ? undefined : setToastSlot}
       placeholder={empty ? "Ask anything" : "Ask a follow-up"}
       panel={
         <ComposerPanelChip
@@ -119,7 +119,7 @@ function ChatStarter({
 
   return (
     <Toaster toastManager={toasts} contained container={toastSlot}>
-      <div data-slot="chat-starter" className={cn("@container flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
+      <div data-slot="chat-starter" className={cn("@container relative flex h-full min-h-0 w-full flex-col bg-background", className)} {...props}>
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-4 @md:px-6">
           <Button size="sm" className="h-8" onClick={newChat}>
             <SquarePenIcon aria-hidden data-icon="inline-start" />
@@ -137,6 +137,8 @@ function ChatStarter({
               onSubmit={(text) => send(text, files.take())}
               composer={composer}
             />
+            {/* Above the composer a toast would cover the greeting, so it rises from the bottom edge until the thread starts. */}
+            <div ref={setToastSlot} className="absolute inset-x-0 bottom-0" />
           </div>
         ) : (
           <Thread streaming={chat.busy} footer={composer} className="min-h-0 flex-1">

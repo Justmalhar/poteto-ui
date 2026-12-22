@@ -30,7 +30,9 @@ export default function ThreadListDefault() {
           }}
         />
         <div className="hidden min-w-0 flex-1 flex-col @lg:flex">
-          <h2 className="truncate px-5 py-4 text-label font-medium">{active?.title ?? "New conversation"}</h2>
+          <div className="flex h-14 shrink-0 items-center px-5">
+            <h2 className="truncate text-label font-medium">{active?.title ?? "New conversation"}</h2>
+          </div>
           <Thread
             streaming={chat.busy}
             className="min-h-0 flex-1"

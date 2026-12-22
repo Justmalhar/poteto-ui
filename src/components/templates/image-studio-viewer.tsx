@@ -34,12 +34,12 @@ function ImageStudioViewer({ viewing, onClose, onVary, onUpscale, container }: I
       {/* Important beats the dialog's own viewport max-w-md; the min() keeps the 1rem gutter on narrow screens. */}
       <DialogContent container={container} className="@container max-w-[min(56rem,calc(100%-2rem))]! gap-4 p-5 pt-14">
         <div className="grid gap-4 @2xl:grid-cols-[minmax(0,1fr)_16rem] @2xl:gap-5">
-          <div className="grid min-h-0 place-items-center rounded-md bg-wash">
+          <div className="grid min-h-0 place-items-center overflow-hidden rounded-md bg-wash">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
               alt={run.prompt}
-              className={cn("max-h-[52dvh] w-auto max-w-full rounded-md object-contain @2xl:max-h-[68dvh]", ASPECT_CLASS[run.aspect])}
+              className={cn("max-h-[52dvh] w-auto max-w-full object-contain @2xl:max-h-[68dvh]", ASPECT_CLASS[run.aspect])}
             />
           </div>
           <div className="flex min-w-0 flex-col gap-4">
@@ -69,7 +69,7 @@ function ImageStudioViewer({ viewing, onClose, onVary, onUpscale, container }: I
               <Button
                 nativeButton={false}
                 render={<a href={src} download={`poteto-${image.seed}.svg`} />}
-                className="flex-1"
+                className="flex-1 @2xl:basis-full"
               >
                 <DownloadIcon aria-hidden data-icon="inline-start" />
                 Download

@@ -17,7 +17,7 @@ type ImageStudioHistoryProps = {
 function ImageStudioHistory({ sessions, activeId, onSelect, onNewSession, className }: ImageStudioHistoryProps) {
   return (
     <nav aria-label="Image history" className={cn("flex h-full min-h-0 flex-col", className)}>
-      <div className="flex items-center justify-between gap-2 p-3 pb-2">
+      <div className="flex items-center h-14 shrink-0 justify-between gap-2 px-3">
         <span className="px-1 text-label font-medium text-foreground">History</span>
         <Button size="sm" onClick={onNewSession}>
           <SquarePenIcon aria-hidden data-icon="inline-start" />

@@ -131,7 +131,7 @@ function AskAiPalette({ defaultPage = "webhooks", recentQuestions = RECENT_QUEST
                   finalFocus={() => openerRef.current?.isConnected ? openerRef.current : searchRef.current}
                   aria-modal
                   aria-label={mode === "search" ? "Search docs or ask AI" : "AI answer"}
-                  className="relative flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-xl bg-popover [--card:var(--popover)] text-popover-foreground shadow-float"
+                  className="relative flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-lg bg-popover [--card:var(--popover)] text-popover-foreground shadow-float"
                 >
                   <Dialog.Close className="sr-only" tabIndex={-1}>Close search</Dialog.Close>
                   {mode === "search" ? (

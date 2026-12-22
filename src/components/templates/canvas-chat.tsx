@@ -66,7 +66,7 @@ function CanvasChat({
 
   const main = (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-background">
-      <header className="flex h-12 shrink-0 items-center gap-1 px-3">
+      <header className={cn("flex h-14 shrink-0 items-center gap-1 px-4", showCanvas && !compact && "shadow-[inset_0_-1px_0_var(--border)]")}>
         <span className="min-w-0 flex-1 truncate text-label font-medium text-foreground">
           {chat.artifacts[0]?.script.title ?? "Canvas"}
         </span>

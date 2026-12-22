@@ -131,7 +131,7 @@ function PastList({ onOpen, onNewChat }: { onOpen: (conversation: PastConversati
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{conversation.preview}</span>
-                  <Badge variant={conversation.status === "Open" ? "warn" : "wash"}>{conversation.status}</Badge>
+                  <Badge variant={conversation.status === "Open" ? "warn" : "outline"}>{conversation.status}</Badge>
                 </span>
               </span>
               <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-ink-3" />

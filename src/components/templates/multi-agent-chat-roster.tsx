@@ -49,25 +49,27 @@ function AgentStack({ run }: { run: AgentRun }) {
 
 function AgentProgressStrip({ run }: { run: AgentRun }) {
   return (
-    <ol aria-label="Progress by agent" className="mx-auto grid w-full max-w-[720px] grid-cols-4 gap-3 px-4 pb-3 @md:px-6">
-      {AGENTS.map((agent) => {
-        const progress = run.progressOf(agent.id)
-        const status = run.statusOf(agent.id)
-        return (
-          <li key={agent.id} data-status={status} className="flex min-w-0 flex-col gap-1.5">
-            <span
-              className={cn(
-                "truncate text-meta font-medium text-muted-foreground transition-colors duration-[260ms]",
-                status === "working" && "text-foreground"
-              )}
-            >
-              {agent.name}
-            </span>
-            <Progress value={progress * 100} aria-label={`${agent.name}, ${Math.round(progress * 100)} percent`} />
-          </li>
-        )
-      })}
-    </ol>
+    <div className="@container">
+      <ol aria-label="Progress by agent" className="mx-auto grid w-full max-w-[720px] grid-cols-4 gap-3 px-4 pb-3 @3xl:px-6">
+        {AGENTS.map((agent) => {
+          const progress = run.progressOf(agent.id)
+          const status = run.statusOf(agent.id)
+          return (
+            <li key={agent.id} data-status={status} className="flex min-w-0 flex-col gap-1.5">
+              <span
+                className={cn(
+                  "truncate text-meta font-medium text-muted-foreground transition-colors duration-[260ms]",
+                  status === "working" && "text-foreground"
+                )}
+              >
+                {agent.name}
+              </span>
+              <Progress value={progress * 100} aria-label={`${agent.name}, ${Math.round(progress * 100)} percent`} />
+            </li>
+          )
+        })}
+      </ol>
+    </div>
   )
 }
 

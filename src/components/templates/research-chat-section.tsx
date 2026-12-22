@@ -60,7 +60,7 @@ function SourceCards({ section }: { section: Section }) {
       {section.script.sources.map((source, i) => (
         <li
           key={source.url}
-          className="w-44 shrink-0 snap-start animate-in fade-in-0 zoom-in-95 fill-mode-backwards duration-[260ms] ease-pop motion-reduce:animate-none"
+          className="w-40 shrink-0 snap-start animate-in fade-in-0 zoom-in-95 fill-mode-backwards duration-[260ms] ease-pop motion-reduce:animate-none @md:w-44"
           style={{ animationDelay: `${i * 60}ms` }}
         >
           <a
@@ -155,11 +155,11 @@ function Related({ items, onAsk }: { items: string[]; onAsk: (question: string) 
       <h3 className="flex items-center gap-2 text-title font-medium text-foreground">Related</h3>
       <ul className="flex flex-col">
         {items.map((item) => (
-          <li key={item} className="shadow-[inset_0_1px_0_var(--border)] first:shadow-none">
+          <li key={item} className="flex shadow-[inset_0_1px_0_var(--border)] first:shadow-none">
             <button
               type="button"
               onClick={() => onAsk(item)}
-              className="group flex w-full items-center gap-3 rounded-sm px-1 py-3 text-left text-prose text-foreground outline-none transition-[background-color,color] duration-[160ms] hover:text-muted-foreground focus-visible:shadow-focus"
+              className="-mx-2 flex min-w-0 flex-1 items-center gap-3 rounded-sm px-2 py-3 text-left text-prose text-foreground outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus"
             >
               <CornerDownRightIcon aria-hidden className="size-4 shrink-0 text-ink-3" />
               <span className="min-w-0 flex-1">{item}</span>

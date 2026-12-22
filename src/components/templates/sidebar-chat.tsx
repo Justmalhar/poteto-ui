@@ -122,7 +122,7 @@ function SidebarChat({
     <div ref={rootRef} data-slot="sidebar-chat" className={cn("@container relative flex h-full min-h-0 w-full overflow-hidden bg-background", className)} {...props}>
       <div className="hidden h-full @min-[720px]:flex">{list(true)}</div>
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <header className="flex h-12 shrink-0 items-center gap-1 px-2 @min-[720px]:px-3">
+        <header className="flex h-12 shrink-0 items-center gap-1 pr-4 pl-2 @min-[720px]:h-14 @min-[720px]:px-3">
           <Button
             variant="ghost"
             size="icon"
