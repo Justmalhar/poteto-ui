@@ -12,7 +12,7 @@ const order: OrderData = {
   carrier: "FedEx",
   trackingNumber: "7712 4490 3021",
   timeline: { placed: "Dec 9", packed: "Dec 10", shipped: "Dec 11", delivered: "Dec 14" },
-  items: [{ name: "Studio monitor headphones", variant: "Black", quantity: 1, price: 249, swatch: "var(--color-ink-76)" }],
+  items: [{ name: "Studio monitor headphones", variant: "Black", quantity: 1, price: 249, swatch: "color-mix(in srgb, black 82%, white)" }],
 }
 
 export default function OrderStatusDelivered() {

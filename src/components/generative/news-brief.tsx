@@ -84,10 +84,13 @@ function NewsSkeleton() {
   return (
     <div className="flex flex-col">
       {Array.from({ length: 3 }, (_, i) => (
-        <div key={i} className="flex flex-col gap-2 border-t border-border py-3 first:border-t-0 first:pt-0">
+        <div key={i} className="flex flex-col gap-1.5 border-t border-border py-3 first:border-t-0 first:pt-1 last:pb-0">
           <Skeleton className="h-5 w-32 rounded-full" />
           <Skeleton className="my-0.5 h-3.5 w-72 max-w-full rounded-full" />
-          <Skeleton className="my-0.5 h-3 w-full rounded-full" />
+          <div className="flex flex-col">
+            <Skeleton className="my-[2.5px] h-3 w-full rounded-full" />
+            <Skeleton className="my-[2.5px] h-3 w-2/3 rounded-full" />
+          </div>
         </div>
       ))}
     </div>
@@ -112,7 +115,7 @@ function NewsBrief({ data, listLabel, onFollowUp, actions, state = "ready", ...p
             {data.figures && data.figures.length > 0 && (
               <dl className="grid grid-cols-2 gap-2 @md/answer-card:grid-cols-3">
                 {data.figures.map((f) => (
-                  <div key={f.label} className="flex min-w-0 flex-col gap-0.5 rounded-sm bg-wash-faint px-3 py-2.5">
+                  <div key={f.label} className="flex min-w-0 flex-col gap-0.5 rounded-sm bg-wash-faint px-3 py-2.5 last:odd:col-span-2 @md/answer-card:last:odd:col-span-1">
                     <dt className="truncate text-caption font-medium text-muted-foreground">{f.label}</dt>
                     <dd className="flex flex-wrap items-baseline gap-x-2">
                       <NumberTicker value={f.value} format={f.format ?? { maximumFractionDigits: 2 }} className="text-title font-medium text-foreground" />
@@ -162,9 +165,9 @@ function NewsBrief({ data, listLabel, onFollowUp, actions, state = "ready", ...p
                 <ul className="flex flex-col gap-2">
                   {data.changes.map((c) => (
                     <li key={c.text} className="flex min-w-0 items-start gap-2.5">
-                      <Badge variant={CHANGE_BADGE[c.kind].variant} className="mt-[-2px] w-[76px] justify-start">
-                        {CHANGE_BADGE[c.kind].label}
-                      </Badge>
+                      <span className="mt-[-2.5px] flex w-[76px] shrink-0">
+                        <Badge variant={CHANGE_BADGE[c.kind].variant} className={c.kind === "resolved" ? "bg-wash-firm" : undefined}>{CHANGE_BADGE[c.kind].label}</Badge>
+                      </span>
                       <span className="min-w-0 text-ui font-medium text-foreground">{c.text}</span>
                     </li>
                   ))}

@@ -74,7 +74,7 @@ function StepTrack({ status, timeline }: { status: OrderStep; timeline?: OrderDa
             >
               {done && <CheckIcon aria-hidden className="size-3" strokeWidth={3} />}
             </span>
-            <span className={cn("truncate text-caption font-medium", done ? "text-foreground" : "text-muted-foreground")}>
+            <span className={cn("truncate text-meta font-medium @[17rem]/answer-card:text-caption", done ? "text-foreground" : "text-muted-foreground")}>
               {STEP_LABELS[step]}
               <span className="sr-only">{done ? ", done" : ", pending"}</span>
             </span>

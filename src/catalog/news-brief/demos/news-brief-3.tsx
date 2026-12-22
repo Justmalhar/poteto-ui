@@ -7,8 +7,8 @@ const market: NewsBriefData = {
   title: "Markets at the close",
   source: "US markets, Dec 18 close",
   figures: [
-    { label: "S&P 500", value: 6412.3, change: 0.84 },
-    { label: "Nasdaq", value: 21208.9, change: 1.37 },
+    { label: "S&P 500", value: 6412.3, change: 0.84, format: { minimumFractionDigits: 2 } },
+    { label: "Nasdaq", value: 21208.9, change: 1.37, format: { minimumFractionDigits: 2 } },
     { label: "10Y yield", value: 4.12, change: -0.06, changeUnit: "points", format: { minimumFractionDigits: 2, maximumFractionDigits: 2 } },
   ],
   headlines: [

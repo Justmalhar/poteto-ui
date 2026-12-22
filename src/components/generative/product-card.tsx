@@ -210,16 +210,20 @@ function VariantPicker({
   )
 }
 
-function ProductSkeleton() {
+function ProductSkeleton({ groups = 2 }: { groups?: number }) {
   return (
     <div className="flex flex-col gap-4 @md/answer-card:grid @md/answer-card:grid-cols-[176px_1fr]">
       <Skeleton className="h-40 w-full rounded-md @md/answer-card:h-full @md/answer-card:min-h-44" />
       <div className="flex flex-col gap-3">
-        <Skeleton className="h-4 w-40 rounded-full" />
+        <Skeleton className="my-[1.5px] h-3.5 w-40 max-w-full rounded-full" />
         <Skeleton className="h-8 w-32 rounded-xs" />
-        <Skeleton className="h-7 w-56 max-w-full rounded-full" />
-        <Skeleton className="h-7 w-48 max-w-full rounded-full" />
-        <Skeleton className="h-4 w-36 rounded-full" />
+        {Array.from({ length: groups }, (_, i) => (
+          <div key={i} className="flex flex-col gap-1.5">
+            <Skeleton className="my-0.5 h-3 w-20 rounded-full" />
+            <Skeleton className="h-7 w-52 max-w-full rounded-full" />
+          </div>
+        ))}
+        <Skeleton className="my-[1.5px] h-3.5 w-36 max-w-full rounded-full" />
       </div>
     </div>
   )
@@ -259,7 +263,7 @@ function ProductCardContent({ data, defaultSelection, onAddToCart, onNotify, act
         source={source ?? data?.brand ?? "Shopping"}
         action={data?.tag && <Badge variant="wash">{data.tag}</Badge>}
       />
-      <AnswerCardBody skeleton={<ProductSkeleton />}>
+      <AnswerCardBody skeleton={<ProductSkeleton groups={data && groups.length} />}>
         {data && (
           <div className="flex flex-col gap-4 @md/answer-card:grid @md/answer-card:grid-cols-[176px_1fr]">
             <ProductArtTile
@@ -346,7 +350,7 @@ function CompareSkeleton() {
   return (
     <div className="grid gap-2 @lg/answer-card:grid-cols-3">
       {Array.from({ length: 3 }, (_, i) => (
-        <Skeleton key={i} className="h-28 rounded-md @lg/answer-card:h-72" />
+        <Skeleton key={i} className="h-[149px] rounded-md @lg/answer-card:h-[346px]" />
       ))}
     </div>
   )
@@ -362,7 +366,7 @@ function CompareTile({ product, onAdd }: { product: ProductData; onAdd?: (p: Pro
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-ui font-medium text-foreground">{product.name}</span>
           {(product.brand || product.tag) && (
-            <span className="flex min-w-0 items-center gap-1.5">
+            <span className="flex min-h-[18px] min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
               {product.brand && <span className="truncate text-caption font-medium text-muted-foreground">{product.brand}</span>}
               {product.tag && (
                 <Badge variant="ok" className="h-[18px] px-1.5">
@@ -372,7 +376,7 @@ function CompareTile({ product, onAdd }: { product: ProductData; onAdd?: (p: Pro
             </span>
           )}
         </div>
-        <span className="flex items-center gap-1.5 text-caption font-medium">
+        <span className="flex flex-wrap items-center gap-x-1.5 text-caption font-medium">
           <span className="text-foreground tabular-nums">{product.rating.toFixed(1)}</span>
           <Stars value={product.rating} className="[&_svg]:size-3" />
           <span className="sr-only">out of 5 stars</span>

@@ -110,9 +110,9 @@ function AnswerCardBody({ skeleton, className, children, ...props }: AnswerCardB
         {...props}
       >
         <CircleXIcon aria-hidden className="size-4 shrink-0 text-destructive" />
-        <p className="min-w-0 flex-1 text-ui font-medium text-foreground">{error ?? "The tool did not return a result."}</p>
+        <p className="min-w-0 flex-1 basis-32 text-ui font-medium text-foreground">{error ?? "The tool did not return a result."}</p>
         {onRetry && (
-          <Button variant="secondary" size="sm" onClick={onRetry} className="bg-card hover:bg-wash">
+          <Button variant="secondary" size="sm" onClick={onRetry} className="ml-auto bg-card hover:bg-wash-firm">
             <RotateCcwIcon data-icon="inline-start" aria-hidden />
             Retry
           </Button>

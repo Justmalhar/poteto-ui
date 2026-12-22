@@ -37,7 +37,7 @@ export default function MotionSprings() {
           </Card>
         ))}
       </div>
-      <Button variant="secondary" size="sm" onClick={() => setOn((value) => !value)}>
+      <Button variant="secondary" size="sm" className="bg-card hover:bg-wash-firm" onClick={() => setOn((value) => !value)}>
         {on ? <RotateCcw /> : <Play />}
         {on ? "Reset" : "Play"}
       </Button>

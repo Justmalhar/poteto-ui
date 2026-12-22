@@ -121,9 +121,18 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
               aria-label="Hourly temperature"
             >
               <LineChart data={data.hourly} margin={{ top: 8, right: 4, bottom: 0, left: 4 }}>
-                <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={6} interval="preserveStartEnd" minTickGap={16} />
+                <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={6} interval="equidistantPreserveStart" padding={{ left: 12, right: 12 }} minTickGap={16} />
                 <YAxis hide domain={["dataMin - 2", "dataMax + 2"]} />
-                <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator />} />
+                <ChartTooltip cursor={false} content={
+                    <ChartTooltipContent
+                      formatter={(value) => (
+                        <>
+                          <span className="flex-1 text-muted-foreground">Temperature</span>
+                          <span className="font-medium text-foreground tabular-nums">{deg(Number(value))}</span>
+                        </>
+                      )}
+                    />
+                  } />
                 <Line
                   dataKey="temperature"
                   type="monotone"
@@ -131,6 +140,7 @@ function WeatherCard({ data, actions, state = "ready", ...props }: WeatherCardPr
                   strokeWidth={2}
                   dot={false}
                   isAnimationActive={!reduce}
+                  animationDuration={820}
                 />
               </LineChart>
             </ChartContainer>

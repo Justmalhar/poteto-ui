@@ -6,7 +6,7 @@ export default function MotionPress() {
   return (
     <Card className="w-full max-w-md">
       <CardContent className="flex flex-col items-center gap-5">
-        <p className="text-caption text-muted-foreground">Press and hold. Everything shrinks to 0.96 over 160ms.</p>
+        <p className="text-center text-caption text-balance text-muted-foreground">Press and hold. Everything shrinks to 0.96 over 160ms.</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Button>
             <ArrowUp />

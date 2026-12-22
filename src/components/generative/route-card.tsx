@@ -180,7 +180,7 @@ function StepRow({ step, now }: { step: RouteStep; now?: boolean }) {
       <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-card text-ink-3 shadow-ring">
         <Icon aria-hidden className="size-3.5" />
       </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-[3.5px]">
         <span className="min-w-0 text-ui font-medium text-foreground">
           {step.line && (
             <span
@@ -196,7 +196,7 @@ function StepRow({ step, now }: { step: RouteStep; now?: boolean }) {
         </span>
         {step.detail && <span className="text-caption font-medium text-muted-foreground">{step.detail}</span>}
       </div>
-      {step.distance && <span className="shrink-0 pt-0.5 text-caption font-medium text-muted-foreground tabular-nums">{step.distance}</span>}
+      {step.distance && <span className="shrink-0 pt-1 text-caption font-medium text-muted-foreground tabular-nums">{step.distance}</span>}
     </li>
   )
 }
@@ -208,14 +208,14 @@ function RoutePanel({ plan, started, collapsed }: { plan: RoutePlan; started: bo
   const hidden = plan.steps.length - collapsed
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <div className="flex flex-col">
+      <div className="flex flex-col gap-x-4 gap-y-1 @3xs/answer-card:flex-row @3xs/answer-card:items-end @3xs/answer-card:justify-between">
+        <div className="flex min-w-0 flex-col">
           <Eta minutes={plan.minutes} />
           <span className="text-ui font-medium text-muted-foreground">
             {plan.distance} via {plan.via}
           </span>
         </div>
-        <div className="flex flex-col items-start @xs/answer-card:items-end">
+        <div className="flex shrink-0 flex-col items-start @3xs/answer-card:items-end">
           <span className="text-ui font-medium text-foreground tabular-nums">Arrive {plan.arrive}</span>
           {plan.note && (
             <span
@@ -240,7 +240,7 @@ function RoutePanel({ plan, started, collapsed }: { plan: RoutePlan; started: bo
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((o) => !o)}
-          className="-mt-1 flex w-fit items-center gap-1 rounded-full text-ui font-medium text-muted-foreground outline-none transition-colors duration-[160ms] hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none"
+          className="hit-area -mt-1 flex w-fit items-center gap-1 rounded-full text-ui font-medium text-muted-foreground outline-none transition-colors duration-[160ms] hover:text-foreground focus-visible:shadow-focus motion-reduce:transition-none"
         >
           {open ? "Show fewer steps" : `Show all ${plan.steps.length} steps`}
           <ChevronDownIcon
@@ -257,17 +257,22 @@ function RouteSkeleton() {
   return (
     <>
       <Skeleton className="aspect-[2/1] max-h-56 w-full rounded-sm" />
-      <Skeleton className="h-9 w-full rounded-full" />
-      <div className="flex flex-col gap-1.5">
-        <Skeleton className="h-8 w-28 rounded-xs" />
-        <Skeleton className="h-3.5 w-44 rounded-full" />
-      </div>
-      {Array.from({ length: 3 }, (_, i) => (
-        <div key={i} className="flex items-center gap-3">
-          <Skeleton className="size-6 rounded-full" />
-          <Skeleton className="h-3.5 w-52 max-w-full rounded-full" />
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-9 w-full rounded-full" />
+        <div className="flex flex-col pt-1">
+          <Skeleton className="h-8 w-28 rounded-xs" />
+          <Skeleton className="my-[1.5px] h-3.5 w-44 max-w-full rounded-full" />
         </div>
-      ))}
+        <div className="flex flex-col">
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="flex items-center gap-3 py-2">
+              <Skeleton className="size-6 shrink-0 rounded-full" />
+              <Skeleton className="h-3.5 w-52 max-w-full rounded-full" />
+            </div>
+          ))}
+        </div>
+        <Skeleton className="-mt-1 mb-[1.5px] h-3.5 w-28 rounded-full" />
+      </div>
     </>
   )
 }

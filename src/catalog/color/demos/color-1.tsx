@@ -29,13 +29,15 @@ function Slab({ title, note, style }: { title: string; note: string; style?: CSS
 
 export default function ColorInkModel() {
   return (
-    <div className="@container flex w-full max-w-2xl flex-col gap-3 @xl:flex-row">
-      <Slab title="Card slab" note="color-mix(ink 6%, var(--card))" />
-      <Slab
-        title="Stage slab"
-        note="Same classes, --card set to the stage grey"
-        style={{ "--card": "var(--pt-stage)" } as CSSProperties}
-      />
+    <div className="@container w-full max-w-2xl">
+      <div className="flex flex-col gap-3 @xl:flex-row">
+        <Slab title="Card slab" note="color-mix(ink 6%, var(--card))" />
+        <Slab
+          title="Stage slab"
+          note="Same classes, --card set to the stage grey"
+          style={{ "--card": "var(--pt-stage)" } as CSSProperties}
+        />
+      </div>
     </div>
   )
 }

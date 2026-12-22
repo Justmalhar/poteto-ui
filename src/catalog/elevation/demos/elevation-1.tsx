@@ -24,7 +24,7 @@ export default function ElevationTiers() {
           </div>
         ))}
         <div className="relative h-28 overflow-hidden rounded-lg bg-card @sm:col-span-2">
-          <div className="absolute top-1/2 left-1/2 size-40 -translate-x-1/2 -translate-y-1/2 animate-[spin_9s_linear_infinite] motion-reduce:animate-none">
+          <div className="absolute top-1/2 left-32 size-40 -translate-x-1/2 -translate-y-1/2 animate-[spin_9s_linear_infinite] motion-reduce:animate-none">
             <span className="absolute top-0 left-2 size-14 rounded-full" style={{ background: "var(--chart-1)" }} />
             <span className="absolute right-0 bottom-4 size-12 rounded-full" style={{ background: "var(--chart-2)" }} />
             <span className="absolute right-8 top-6 size-9 rounded-full" style={{ background: "var(--chart-4)" }} />

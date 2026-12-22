@@ -13,8 +13,8 @@ const order: OrderData = {
   trackingNumber: "1Z 999 AA1 0123",
   timeline: { placed: "Dec 18", packed: "Dec 19", shipped: "Dec 20" },
   items: [
-    { name: "Merino crew sweater", variant: "Oat, M", quantity: 1, price: 128, swatch: "color-mix(in srgb, var(--chart-4) 30%, var(--card))" },
-    { name: "Wool hiking socks", variant: "Charcoal", quantity: 2, price: 24, swatch: "var(--color-ink-64)" },
+    { name: "Merino crew sweater", variant: "Oat, M", quantity: 1, price: 128, swatch: "color-mix(in srgb, var(--chart-4) 24%, white)" },
+    { name: "Wool hiking socks", variant: "Charcoal", quantity: 2, price: 24, swatch: "color-mix(in srgb, black 66%, white)" },
   ],
 }
 

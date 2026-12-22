@@ -70,10 +70,9 @@ type FlightOptionsCardProps = FlightCardBaseProps & {
 const money = (value: number, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value)
 
-const stopsLabel = (leg: FlightLeg) =>
-  leg.stops.length === 0
-    ? "Nonstop"
-    : `${leg.stops.length} ${leg.stops.length === 1 ? "stop" : "stops"}, ${leg.stops.map((s) => s.airport).join(", ")}`
+const stopsCount = (leg: FlightLeg) =>
+  leg.stops.length === 0 ? "Nonstop" : `${leg.stops.length} ${leg.stops.length === 1 ? "stop" : "stops"}`
+const stopsAirports = (leg: FlightLeg) => leg.stops.map((s) => `, ${s.airport}`).join("")
 
 function AirlineBadge({ code, name, className }: { code: string; name: string; className?: string }) {
   return (
@@ -103,7 +102,11 @@ function DurationLine({ leg }: { leg: FlightLeg }) {
         </span>
         <PlaneIcon className="absolute -right-0.5 size-3 rotate-45 fill-current text-ink-3" strokeWidth={0} />
       </span>
-      <span className={cn("max-w-full truncate", leg.stops.length === 0 && "text-ok")}>{stopsLabel(leg)}</span>
+      <span className={cn("max-w-full truncate", leg.stops.length === 0 && "text-ok")}>
+        {stopsCount(leg)}
+        {/* The layover line below names the airports again, so a narrow card can drop them here. */}
+        <span className="hidden @[17rem]/answer-card:inline">{stopsAirports(leg)}</span>
+      </span>
     </div>
   )
 }
@@ -113,7 +116,7 @@ function LegRow({ leg }: { leg: FlightLeg }) {
   return (
     <div className="flex flex-col gap-1.5">
       {leg.label && <span className="text-caption font-medium text-muted-foreground">{leg.label}</span>}
-      <div className="flex items-center gap-3 @md/answer-card:gap-4">
+      <div className="flex items-center gap-2 @[17rem]/answer-card:gap-3 @md/answer-card:gap-4">
         <div className="flex shrink-0 flex-col">
           <span className="text-title font-medium text-foreground tabular-nums @md/answer-card:text-heading">{leg.depart}</span>
           <span className="text-caption font-medium text-muted-foreground">{leg.from}</span>
@@ -214,21 +217,32 @@ function FlightSkeleton({ legs = 1 }: { legs?: number }) {
   return (
     <>
       {Array.from({ length: legs }, (_, i) => (
-        <div key={i} className="flex items-center gap-4">
-          <div className="flex flex-col gap-1">
-            <Skeleton className="h-5 w-16 rounded-full" />
-            <Skeleton className="h-3 w-8 rounded-full" />
+        <div key={i} className="flex flex-col gap-1.5">
+          {legs > 1 && <Skeleton className="my-0.5 h-3 w-28 rounded-full" />}
+          <div className="flex h-12 items-center gap-4">
+            <div className="flex flex-col gap-1">
+              <Skeleton className="h-5 w-16 rounded-full" />
+              <Skeleton className="h-3 w-8 rounded-full" />
+            </div>
+            <Skeleton className="h-2 flex-1 rounded-full" />
+            <div className="flex flex-col items-end gap-1">
+              <Skeleton className="h-5 w-16 rounded-full" />
+              <Skeleton className="h-3 w-8 rounded-full" />
+            </div>
           </div>
-          <Skeleton className="h-2 flex-1 rounded-full" />
-          <div className="flex flex-col items-end gap-1">
-            <Skeleton className="h-5 w-16 rounded-full" />
-            <Skeleton className="h-3 w-8 rounded-full" />
-          </div>
+          <Skeleton className="my-0.5 h-3 w-14 rounded-full" />
         </div>
       ))}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <Skeleton className="h-8 w-56 max-w-full rounded-full" />
-        <Skeleton className="h-8 w-20 rounded-xs" />
+      <div className="flex flex-col gap-3 border-t border-border pt-4 @md/answer-card:flex-row @md/answer-card:items-end @md/answer-card:justify-between">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Skeleton className="my-0.5 h-3 w-16 rounded-full" />
+          <Skeleton className="h-8 w-44 max-w-full rounded-full" />
+          <Skeleton className="my-0.5 h-3 w-40 max-w-full rounded-full" />
+        </div>
+        <div className="flex shrink-0 flex-col @md/answer-card:items-end">
+          <Skeleton className="h-8 w-20 rounded-xs" />
+          <Skeleton className="my-0.5 h-3 w-28 rounded-full" />
+        </div>
       </div>
     </>
   )
@@ -257,7 +271,7 @@ function FlightCard({
         source={source ?? (data ? `${data.airline}, ${roundTrip ? "round trip" : "one way"}` : "Flights")}
         action={data && <AirlineBadge code={data.airlineCode} name={data.airline} />}
       />
-      <AnswerCardBody skeleton={<FlightSkeleton />}>
+      <AnswerCardBody skeleton={<FlightSkeleton legs={data?.legs.length} />}>
         {data && fare && (
           <>
             <div className="flex flex-col gap-4">
@@ -330,7 +344,7 @@ function OptionsSkeleton() {
   return (
     <div className="-mx-2 flex flex-col gap-1">
       {Array.from({ length: 3 }, (_, i) => (
-        <Skeleton key={i} className="h-[68px] w-full rounded-sm" />
+        <Skeleton key={i} className="h-[55px] w-full rounded-sm" />
       ))}
     </div>
   )
@@ -370,7 +384,7 @@ function FlightOptionsCard({
                 <label
                   key={o.id}
                   className={cn(
-                    "relative flex min-w-0 cursor-pointer items-center gap-3 rounded-sm px-2 py-2.5 transition-[background-color,scale] duration-[160ms] ease-out-soft has-focus-visible:shadow-focus active:scale-[0.99] motion-reduce:transition-none",
+                    "relative flex min-w-0 cursor-pointer items-center gap-2 rounded-sm px-2 py-2.5 @[17rem]/answer-card:gap-3 transition-[background-color,scale] duration-[160ms] ease-out-soft has-focus-visible:shadow-focus active:scale-[0.99] motion-reduce:transition-none",
                     checked ? "bg-wash" : "hover:bg-wash-faint",
                     phase !== "idle" && "pointer-events-none"
                   )}
@@ -387,14 +401,17 @@ function FlightOptionsCard({
                   <AirlineBadge code={o.airlineCode} name={o.airline} />
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-ui font-medium text-foreground tabular-nums">
-                      <span className="whitespace-nowrap">
-                        {leg.depart} to {leg.arrive}
-                        {leg.dayOffset ? (
-                          <sup className="ml-0.5 text-meta text-ember">
-                            +{leg.dayOffset}
-                            <span className="sr-only"> day</span>
-                          </sup>
-                        ) : null}
+                      <span>
+                        <span className="whitespace-nowrap">{leg.depart} to</span>{" "}
+                        <span className="whitespace-nowrap">
+                          {leg.arrive}
+                          {leg.dayOffset ? (
+                            <sup className="ml-0.5 text-meta text-ember">
+                              +{leg.dayOffset}
+                              <span className="sr-only"> day</span>
+                            </sup>
+                          ) : null}
+                        </span>
                       </span>
                       {o.tag && (
                         <Badge variant="ok" className="h-[18px] px-1.5">
@@ -402,8 +419,10 @@ function FlightOptionsCard({
                         </Badge>
                       )}
                     </span>
-                    <span className="truncate text-caption font-medium text-muted-foreground">
-                      {o.airline}, {leg.duration}, <span className={leg.stops.length === 0 ? "text-ok" : undefined}>{stopsLabel(leg)}</span>
+                    <span className="text-caption font-medium text-muted-foreground @[17rem]/answer-card:truncate">
+                      {/* The badge already carries the airline, so its name goes last and truncates first. */}
+                      {leg.duration}, <span className={leg.stops.length === 0 ? "text-ok" : undefined}>{stopsCount(leg)}</span>
+                      {stopsAirports(leg)}, {o.airline}
                     </span>
                   </div>
                   <div className="flex shrink-0 flex-col items-end">

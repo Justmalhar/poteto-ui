@@ -21,7 +21,7 @@ const lamp: ProductData = {
       options: [
         { id: "sand", label: "Sand", swatch: "var(--chart-4)" },
         { id: "clay", label: "Clay", swatch: "var(--chart-3)" },
-        { id: "slate", label: "Slate", swatch: "var(--color-ink-64)" },
+        { id: "slate", label: "Slate", swatch: "color-mix(in srgb, black 60%, white)" },
       ],
     },
   ],

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, Text, XAxis, YAxis, type XAxisTickContentProps } from "recharts"
 import { ChartColumnIcon, ChartLineIcon, ChartPieIcon, TableIcon } from "lucide-react"
 import {
   ChartContainer,
@@ -84,12 +84,40 @@ function tooltipFormatter(config: ChartConfig, format?: Intl.NumberFormatOptions
   return TooltipRow
 }
 
-function ChartSkeleton() {
+function ChartSkeleton({ data }: { data?: ChartAnswerData }) {
   return (
     <>
-      <Skeleton className="my-[3px] h-3.5 w-72 max-w-full rounded-full" />
-      <Skeleton className="h-56 w-full rounded-sm" />
+      <div className="flex flex-col gap-2">
+        {data?.figure && <Skeleton className="h-8 w-40 max-w-full rounded-xs" />}
+        <div className="flex flex-col">
+          <Skeleton className="my-0.5 h-3.5 w-full rounded-full" />
+          <Skeleton className="my-0.5 h-3.5 w-2/3 rounded-full" />
+        </div>
+      </div>
+      {data?.kind === "donut" ? (
+        <div className="flex flex-col items-center gap-4 @md/answer-card:flex-row @md/answer-card:gap-6">
+          <Skeleton className="size-48 shrink-0 rounded-full" />
+          <div className="flex w-full min-w-0 flex-col">
+            {data.rows.slice(0, 5).map((_, i) => (
+              <div key={i} className="border-t border-border py-2 first:border-t-0">
+                <Skeleton className="my-[1.5px] h-3.5 w-full rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <Skeleton className="h-56 w-full rounded-sm" />
+      )}
     </>
+  )
+}
+
+// Wraps each category inside its own band, so a long name breaks onto a second line instead of hiding its neighbours.
+function BandTick({ payload, width, visibleTicksCount, tickFormatter: _, ...props }: XAxisTickContentProps) {
+  return (
+    <Text {...props} width={Number(width) / visibleTicksCount} className="recharts-cartesian-axis-tick-value">
+      {String(payload.value)}
+    </Text>
   )
 }
 
@@ -97,8 +125,19 @@ function CartesianView({ data, config, reduce }: { data: ChartAnswerData; config
   const series = data.series.slice(0, 5)
   const fmt = new Intl.NumberFormat("en-US", { ...data.format, notation: "compact", maximumFractionDigits: 1 })
   const grid = <CartesianGrid vertical={false} />
-  const x = <XAxis dataKey={data.categoryKey} tickLine={false} axisLine={false} tickMargin={8} minTickGap={12} />
-  const y = <YAxis tickLine={false} axisLine={false} width={44} tickMargin={4} tickFormatter={(v: number) => fmt.format(v)} />
+  // Past six bars the bands are too narrow to wrap a word, so recharts goes back to thinning the labels.
+  const everyLabel = data.kind === "bar" && data.rows.length <= 6
+  const x = (
+    <XAxis
+      dataKey={data.categoryKey}
+      tickLine={false}
+      axisLine={false}
+      tickMargin={8}
+      minTickGap={12}
+      {...(everyLabel && { interval: 0, height: 40, tick: BandTick })}
+    />
+  )
+  const y = <YAxis tickLine={false} axisLine={false} width={48} tickMargin={4} tickFormatter={(v: number) => fmt.format(v)} />
   const tooltip = (
     <ChartTooltip
       cursor={data.kind === "bar" ? undefined : false}
@@ -115,7 +154,7 @@ function CartesianView({ data, config, reduce }: { data: ChartAnswerData; config
         {tooltip}
         {legend}
         {series.map((s) => (
-          <Bar key={s.key} dataKey={s.key} fill={`var(--color-${s.key})`} radius={4} maxBarSize={28} isAnimationActive={!reduce} />
+          <Bar key={s.key} dataKey={s.key} fill={`var(--color-${s.key})`} radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={!reduce} />
         ))}
       </BarChart>
     )
@@ -137,6 +176,7 @@ function CartesianView({ data, config, reduce }: { data: ChartAnswerData; config
           dot={false}
           activeDot={{ r: 4 }}
           isAnimationActive={!reduce}
+          animationDuration={820}
         />
       ))}
     </LineChart>
@@ -184,7 +224,7 @@ function ChartAnswer({ data, defaultView = "chart", mono, actions, state = "read
           )
         }
       />
-      <AnswerCardBody skeleton={<ChartSkeleton />}>
+      <AnswerCardBody skeleton={<ChartSkeleton data={data} />}>
         {data && (
           <>
             <div className="flex flex-col gap-2">
@@ -214,11 +254,11 @@ function ChartAnswer({ data, defaultView = "chart", mono, actions, state = "read
                           innerRadius="70%"
                           outerRadius="98%"
                           paddingAngle={2}
-                          cornerRadius={4}
                           strokeWidth={0}
                           startAngle={90}
                           endAngle={-270}
                           isAnimationActive={!reduce}
+                          animationDuration={820}
                         >
                           {slices.map((s) => (
                             <Cell key={s.key} fill={`var(--color-${s.key})`} />

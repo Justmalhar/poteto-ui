@@ -3,10 +3,10 @@ import { Card, CardContent } from "@/components/ui/card"
 export default function TypographyPairing() {
   return (
     <Card className="w-full max-w-xl">
-      <CardContent className="flex flex-col gap-6">
+      <CardContent className="@container flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-mono text-caption text-muted-foreground">Plus Jakarta Sans, 600</span>
-          <p className="font-display text-figure font-semibold tracking-[-0.012em] sm:text-display">What are we building?</p>
+          <p className="font-display text-figure font-semibold tracking-[-0.012em] @lg:text-display">What are we building?</p>
         </div>
         <div className="flex flex-col gap-1">
           <span className="font-mono text-caption text-muted-foreground">Inter, 400 and 500</span>

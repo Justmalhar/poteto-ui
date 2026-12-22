@@ -14,7 +14,9 @@ export default function ElevationFocus() {
             <ArrowUp className="size-4" strokeWidth={2} />
           </span>
         </div>
-        <p className="font-mono text-caption text-pretty text-muted-foreground">0 0 0 2px var(--card), 0 0 0 4px var(--ring)</p>
+        <p className="font-mono text-caption text-muted-foreground">
+          <span className="whitespace-nowrap">0 0 0 2px var(--card),</span> <span className="whitespace-nowrap">0 0 0 4px var(--ring)</span>
+        </p>
         <div className="flex flex-col gap-3">
           <p className="text-caption text-muted-foreground">Press Tab to move the ring through these.</p>
           <div className="flex items-center gap-3">

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { format } from "date-fns"
-import { CalendarPlusIcon, CalendarIcon, ClockIcon, MapPinIcon, VideoIcon, XIcon } from "lucide-react"
+import { CalendarPlusIcon, CalendarIcon, CheckIcon, ClockIcon, MapPinIcon, VideoIcon, XIcon } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -84,9 +84,15 @@ function EventSkeleton() {
     <div className="flex gap-3">
       <Skeleton className="h-[66px] w-14 shrink-0 rounded-sm" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <Skeleton className="my-[1.5px] h-3.5 w-56 max-w-full rounded-full" />
+        <div className="flex flex-col">
+          <Skeleton className="my-[1.5px] h-3.5 w-56 max-w-full rounded-full" />
+          <Skeleton className="my-[1.5px] h-3.5 w-32 max-w-full rounded-full @xs/answer-card:hidden" />
+        </div>
         <Skeleton className="my-[1.5px] h-3.5 w-44 max-w-full rounded-full" />
-        <Skeleton className="mt-1 h-8 w-40 max-w-full rounded-full" />
+        <div className="mt-1 flex flex-col gap-1">
+          <Skeleton className="h-8 w-32 max-w-full rounded-full" />
+          <Skeleton className="my-0.5 h-3 w-28 max-w-full rounded-full @xs/answer-card:hidden" />
+        </div>
       </div>
     </div>
   )
@@ -110,7 +116,7 @@ function EventCard({ data, added = false, onAdd, actions, state = "ready", ...pr
               <p className="flex min-w-0 items-start gap-1.5 text-ui font-medium text-muted-foreground">
                 <ClockIcon aria-hidden className="mt-[1.5px] size-3.5 shrink-0 text-ink-3" />
                 <span>
-                  <time dateTime={data.start}>{format(start, "EEEE, MMMM d")}</time>,{" "}
+                  <time dateTime={data.start} className="whitespace-nowrap">{format(start, "EEEE, MMM d")}</time>,{" "}
                   <span className="whitespace-nowrap tabular-nums">{timeRange(start, end)}</span>
                 </span>
               </p>
@@ -131,7 +137,7 @@ function EventCard({ data, added = false, onAdd, actions, state = "ready", ...pr
       </AnswerCardBody>
       <AnswerCardFooter>
         <AnswerCardAction variant={added ? "secondary" : "default"} disabled={added} onClick={onAdd}>
-          <CalendarPlusIcon data-icon="inline-start" aria-hidden />
+          {added ? <CheckIcon data-icon="inline-start" aria-hidden /> : <CalendarPlusIcon data-icon="inline-start" aria-hidden />}
           {added ? "Added to calendar" : "Add to calendar"}
         </AnswerCardAction>
         {actions}
@@ -186,7 +192,7 @@ function EventCreateCard({ draft, calendar = "Calendar", onCreate, onCancel, ...
           <Field label="Title">
             <Input value={form.title} onChange={(e) => set({ title: e.target.value })} required />
           </Field>
-          <div className="grid grid-cols-1 gap-3 @2xs/answer-card:grid-cols-2 @md/answer-card:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="grid grid-cols-1 gap-3 @[17rem]/answer-card:grid-cols-2 @md/answer-card:grid-cols-[1.4fr_1fr_1fr]">
             <div className="col-span-full @md/answer-card:col-span-1">
               <Field label="Date">
                 <Input type="date" value={form.date} onChange={(e) => set({ date: e.target.value })} required />

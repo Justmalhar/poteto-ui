@@ -40,7 +40,6 @@ type PlaceCardProps = Omit<React.ComponentProps<typeof AnswerCard>, "children"> 
     onAction?: (action: PlaceAction) => void
   }
 
-
 // ponytail: a drawn street grid, not real tiles; pass a map element through children of your own card if you need one
 function MapPlaceholder({ label }: { label: string }) {
   return (
@@ -135,7 +134,7 @@ function PlaceCard({ data, source, onAction, state = "ready", ...props }: PlaceC
                       <span className="text-foreground">{r.author}</span>
                       <Stars value={r.rating} className="[&_svg]:size-3" />
                       <span className="sr-only">{r.rating} stars</span>
-                      <span className="ml-auto shrink-0">{r.when}</span>
+                      <span className="shrink-0 @[17rem]/answer-card:ml-auto">{r.when}</span>
                     </figcaption>
                   </figure>
                 ))}

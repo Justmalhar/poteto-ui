@@ -50,6 +50,8 @@ const money = (value: number, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value)
 const compact = (value: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(value)
 
+const signedPercent = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`
+
 function trendColor(change: number) {
   return change >= 0 ? "var(--pt-ok)" : "var(--destructive)"
 }
@@ -91,6 +93,7 @@ function Sparkline({
           strokeWidth={1.5}
           fill={`url(#fill-${id})`}
           isAnimationActive={!reduce}
+          animationDuration={820}
         />
       </AreaChart>
     </ChartContainer>
@@ -215,7 +218,18 @@ function StockCompareCard({ data, actions, source, title, state = "ready", ...pr
               <LineChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: 4 }}>
                 <XAxis dataKey="i" hide />
                 <YAxis hide domain={["dataMin - 0.5", "dataMax + 0.5"]} />
-                <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+                <ChartTooltip cursor={false} content={
+                    <ChartTooltipContent
+                      hideLabel
+                      formatter={(value, name, item) => (
+                        <>
+                          <span className="size-2 shrink-0 rounded-dot" style={{ background: item.color }} />
+                          <span className="flex-1 text-muted-foreground">{config[String(name)]?.label}</span>
+                          <span className="font-medium text-foreground tabular-nums">{signedPercent(Number(value))}</span>
+                        </>
+                      )}
+                    />
+                  } />
                 {quotes.map((q, index) => (
                   <Line
                     key={q.symbol}
@@ -225,6 +239,7 @@ function StockCompareCard({ data, actions, source, title, state = "ready", ...pr
                     strokeWidth={2}
                     dot={false}
                     isAnimationActive={!reduce}
+                    animationDuration={820}
                   />
                 ))}
               </LineChart>

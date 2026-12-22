@@ -47,6 +47,7 @@ type RecipeCardProps = Omit<React.ComponentProps<typeof AnswerCard>, "children">
     actions?: React.ReactNode
   }
 
+const GRID = "@lg/answer-card:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
 const METRIC = new Set(["g", "kg", "ml", "l"])
 const PLURAL: Record<string, string> = { cup: "cups", can: "cans", pinch: "pinches", slice: "slices", bunch: "bunches" }
 const FRACTIONS: [number, string][] = [
@@ -176,7 +177,7 @@ function CookMode({ steps, onExit }: { steps: RecipeStep[]; onExit: () => void }
         </AnimatePresence>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <AnswerCardAction disabled={index === 0} onClick={() => go(index - 1)} className="bg-card hover:bg-wash">
+        <AnswerCardAction disabled={index === 0} onClick={() => go(index - 1)} className="bg-card hover:bg-wash-firm">
           <ChevronLeftIcon data-icon="inline-start" aria-hidden />
           Back
         </AnswerCardAction>
@@ -189,19 +190,38 @@ function CookMode({ steps, onExit }: { steps: RecipeStep[]; onExit: () => void }
   )
 }
 
-function RecipeSkeleton() {
+function RecipeSkeleton({ compact }: { compact: boolean }) {
   return (
     <>
       <div className="grid grid-cols-2 gap-3 @md/answer-card:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-[34px] rounded-sm" />
+        {Array.from({ length: compact ? 2 : 4 }, (_, i) => (
+          <Skeleton key={i} className="h-[33px] rounded-sm" />
         ))}
       </div>
       <Skeleton className="h-7 w-36 rounded-full" />
-      <div className="flex flex-col gap-2.5">
-        {Array.from({ length: 5 }, (_, i) => (
-          <Skeleton key={i} className="h-4 w-56 max-w-full rounded-full" />
-        ))}
+      <div className={cn("grid gap-5", !compact && GRID)}>
+        <div className="flex min-w-0 flex-col gap-3">
+          <Skeleton className="my-0.5 h-3.5 w-24 rounded-full" />
+          <div className={compact ? "grid gap-x-4 gap-y-1.5 @sm/answer-card:grid-cols-2" : "flex flex-col gap-3"}>
+            {Array.from({ length: compact ? 5 : 7 }, (_, i) => (
+              <Skeleton key={i} className="my-[1.5px] h-3.5 w-48 max-w-full rounded-full" />
+            ))}
+          </div>
+        </div>
+        {!compact && (
+          <div className="flex min-w-0 flex-col gap-3">
+            <Skeleton className="my-0.5 h-3.5 w-14 rounded-full" />
+            {Array.from({ length: 4 }, (_, i) => (
+              <div key={i} className="flex gap-3">
+                <Skeleton className="size-5 shrink-0 rounded-full" />
+                <div className="flex min-w-0 flex-1 flex-col pt-[1.5px]">
+                  <Skeleton className="my-[1.5px] h-3.5 w-full rounded-full" />
+                  <Skeleton className="my-[1.5px] h-3.5 w-2/3 rounded-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </>
   )
@@ -228,7 +248,7 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
   return (
     <AnswerCard state={data || state === "error" ? state : "loading"} {...props}>
       <AnswerCardHeader icon={<ChefHatIcon />} title={data?.title ?? "Recipe"} source={data?.source ?? "Recipes"} />
-      <AnswerCardBody skeleton={<RecipeSkeleton />}>
+      <AnswerCardBody skeleton={<RecipeSkeleton compact={compact} />}>
         {data &&
           (inCookMode ? (
             <CookMode steps={data.steps} onExit={() => setCooking(false)} />
@@ -261,7 +281,7 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
                 )}
                 <ServingsStepper value={servings} onChange={setServings} />
               </div>
-              <div className={cn("grid gap-5", !compact && "@lg/answer-card:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
+              <div className={cn("grid gap-5", !compact && GRID)}>
                 <section aria-labelledby={`${listId}-ing`} className="flex min-w-0 flex-col gap-3">
                   <h4 id={`${listId}-ing`} className="text-label font-medium text-foreground">
                     Ingredients
@@ -286,7 +306,7 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
                         return (
                           <li key={i}>
                             <label className="-mx-1.5 flex cursor-pointer items-start gap-2.5 rounded-xs px-1.5 py-1 text-ui font-medium hover:bg-wash-faint">
-                              <Checkbox checked={on} onCheckedChange={(v) => toggle(i, v)} className="mt-px" />
+                              <Checkbox checked={on} onCheckedChange={(v) => toggle(i, v)} className="mt-[-0.5px]" />
                               <span className={cn("min-w-0 transition-opacity duration-[160ms] motion-reduce:transition-none", on && "line-through opacity-50")}>
                                 <IngredientText item={item} scale={scale} />
                               </span>
@@ -311,7 +331,7 @@ function RecipeCard({ data, compact = false, actions, state = "ready", ...props 
                           >
                             {i + 1}
                           </span>
-                          <p className="min-w-0 text-ui font-normal text-foreground">
+                          <p className="min-w-0 pt-[1.5px] text-ui font-normal text-foreground">
                             <span className="sr-only">Step {i + 1}: </span>
                             {step.text}
                             {step.timer && <span className="ml-1.5 text-caption font-medium whitespace-nowrap text-muted-foreground">{step.timer}</span>}
