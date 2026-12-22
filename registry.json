@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "poteto",
-  "homepage": "https://poteto-ui.dev",
+  "homepage": "https://poteto-ui.vercel.app",
   "items": [
     {
       "name": "poteto",

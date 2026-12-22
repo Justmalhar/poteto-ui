@@ -208,7 +208,7 @@ function writeRegistry(metas: CatalogMeta[]) {
   const registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "poteto",
-    homepage: "https://poteto-ui.dev",
+    homepage: "https://poteto-ui.vercel.app",
     items: [themeItem(ROOT), utils, ...items],
   }
   writeFileSync(join(ROOT, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)

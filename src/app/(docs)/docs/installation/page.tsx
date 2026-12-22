@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { SITE_URL } from "@/app/_brand/site"
 import { Code, DocsArticle, DocsHeader, DocsSection, InlineCode, P, PageNav, TextLink } from "@/components/docs/docs-page"
 import { InstallTabs } from "@/components/docs/install-tabs"
 import { commandsFor, readSource } from "@/components/docs/highlight"
@@ -11,11 +12,12 @@ export const metadata: Metadata = {
 
 const REGISTRY = `{
   "registries": {
-    "@poteto": "https://poteto-ui.dev/r/{name}.json"
+    "@poteto": "${SITE_URL}/r/{name}.json"
   }
 }`
 
 const FONTS = `import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
+import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jakarta" })
@@ -48,7 +50,7 @@ export default function Page() {
 export default async function InstallationPage() {
   const helper = await readSource("src/lib/utils.ts")
   const initCommands = await commandsFor("init -b base -p nova")
-  const addCommands = await commandsFor("add @poteto/chat-starter")
+  const addCommands = await commandsFor("add @poteto/poteto @poteto/chat-starter")
 
   return (
     <DocsArticle
@@ -99,7 +101,8 @@ export default async function InstallationPage() {
       <DocsSection id="add" title="Add a component">
         <P>
           Install any item by name. The chat starter is a good first one: it brings the thread, composer, model picker and everything
-          they depend on.
+          they depend on. Name <InlineCode>@poteto/poteto</InlineCode>, the theme, in this first command, because the CLI replaces the
+          colors, radii and fonts from init only when you ask for the theme by name.
         </P>
         <InstallTabs commands={addCommands} />
         <P>

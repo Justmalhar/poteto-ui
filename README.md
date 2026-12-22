@@ -29,18 +29,18 @@ Add the registry to your `components.json`:
 ```json
 {
   "registries": {
-    "@poteto": "https://poteto-ui.dev/r/{name}.json"
+    "@poteto": "https://poteto-ui.vercel.app/r/{name}.json"
   }
 }
 ```
 
-Then install an item with your package manager:
+Then install an item with your package manager. Name `@poteto/poteto`, the theme, in this first command, because the CLI replaces the colors, radii and fonts from init only when you ask for the theme by name.
 
 ```bash
-bunx --bun shadcn@latest add @poteto/composer
-pnpm dlx shadcn@latest add @poteto/composer
-npx shadcn@latest add @poteto/composer
-yarn dlx shadcn@latest add @poteto/composer
+bunx --bun shadcn@latest add @poteto/poteto @poteto/chat-starter
+pnpm dlx shadcn@latest add @poteto/poteto @poteto/chat-starter
+npx shadcn@latest add @poteto/poteto @poteto/chat-starter
+yarn dlx shadcn@latest add @poteto/poteto @poteto/chat-starter
 ```
 
 Provider icons work on their own. Other components depend on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. If the CLI prompts to replace your existing helper, merge [the Poteto configuration](src/lib/utils.ts) into your helper file and keep other exports. Your existing theme values may take precedence. Load the fonts and expose their variables.
