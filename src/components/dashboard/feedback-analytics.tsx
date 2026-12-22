@@ -37,30 +37,27 @@ function FeedbackAnalytics({ data = FEEDBACK_ANALYTICS, defaultTheme, defaultOpe
           title="Feedback"
           description="How people rate the answers, what they complain about and where to look first. Last 30 days."
         />
-        <StatGrid>
-          <StatCard label="CSAT" value={data.csat} format="percent" delta={data.csatDelta} deltaLabel="vs last 30 days" className="shadow-ring" />
-          <StatCard label="Thumbs up" value={data.thumbsUp} format="percent" delta={data.thumbsDelta} deltaLabel="vs last 30 days" className="shadow-ring" />
+        <StatGrid className="grid-cols-2">
+          <StatCard label="CSAT" value={data.csat} format="percent" delta={data.csatDelta} deltaLabel="vs prior 30 days" />
+          <StatCard label="Thumbs up" value={data.thumbsUp} format="percent" delta={data.thumbsDelta} deltaLabel="vs prior 30 days" />
           <StatCard
             label="Reports"
             value={data.reports}
             delta={data.reportsDelta}
             lowerIsBetter
-            deltaLabel="vs last 30 days"
-            className="shadow-ring"
+            deltaLabel="vs prior 30 days"
           />
           <StatCard
-            label="Time to resolve"
+            label="Median hours to resolve"
             value={data.resolutionHours}
             format="compact"
             delta={data.resolutionDelta}
             lowerIsBetter
-            deltaLabel="vs last 30 days"
-            action={<span className="text-caption text-muted-foreground">hours, median</span>}
-            className="shadow-ring"
+            deltaLabel="vs prior 30 days"
           />
         </StatGrid>
-        <div className="@container/fb flex flex-col gap-4">
-          <div className="grid items-start gap-4 @3xl/fb:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="@container/fb flex flex-col gap-3">
+          <div className="grid gap-3 @3xl/fb:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <TrendChart
               title="Low ratings"
               description="One or two stars a day, against the 30 days before"
@@ -72,7 +69,7 @@ function FeedbackAnalytics({ data = FEEDBACK_ANALYTICS, defaultTheme, defaultOpe
             />
             <RatingDistribution rows={data.ratings} title="Ratings by surface" />
           </div>
-          <div className="grid items-start gap-4 @3xl/fb:grid-cols-2">
+          <div className="grid items-start gap-3 @3xl/fb:grid-cols-2">
             <FeedbackAnalyticsThemes themes={data.themes} defaultOpen={defaultTheme} />
             <FeedbackAnalyticsFeed entries={data.feed} themes={data.themes} defaultOpenId={defaultOpenId} />
           </div>

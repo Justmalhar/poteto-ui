@@ -9,7 +9,7 @@ const config = Object.fromEntries(MODELS.map((m, i) => [m.key, { label: m.label,
 
 const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
-  maximumFractionDigits: 0,
+  maximumFractionDigits: 1,
 })
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -20,7 +20,7 @@ const usd = new Intl.NumberFormat("en-US", {
 function TokensByModelChart({ data }: { data: TokenPoint[] }) {
   const id = React.useId().replace(/:/g, "")
   return (
-    <ChartContainer config={config} className="aspect-auto h-64 w-full">
+    <ChartContainer config={config} className="aspect-auto h-69 w-full">
       <AreaChart data={data} margin={{ left: 0, right: 8, top: 8 }}>
         <defs>
           {MODELS.map((m) => (
@@ -31,7 +31,7 @@ function TokensByModelChart({ data }: { data: TokenPoint[] }) {
           ))}
         </defs>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={24} />
+        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={24} />
         <YAxis tickLine={false} axisLine={false} width={44} tickFormatter={(v: number) => compact.format(v)} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <ChartLegend content={<ChartLegendContent />} />
@@ -44,6 +44,7 @@ function TokensByModelChart({ data }: { data: TokenPoint[] }) {
             fill={`url(#${id}-${m.key})`}
             stroke={`var(--color-${m.key})`}
             strokeWidth={1.5}
+            animationDuration={820}
           />
         ))}
       </AreaChart>
@@ -81,7 +82,7 @@ function SpendByModelChart({ data }: { data: { key: string; model: string; spend
               />
             }
           />
-          <Bar dataKey="spend" radius={6} barSize={20} />
+          <Bar dataKey="spend" radius={[0, 6, 6, 0]} barSize={20} />
         </BarChart>
       </ChartContainer>
       <ul className="flex flex-col gap-2 text-caption">

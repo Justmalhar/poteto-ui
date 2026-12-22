@@ -126,7 +126,7 @@ function DashboardShellHeader({ crumbs = [], actions, className, children, ...pr
   return (
     <header
       data-slot="dashboard-shell-header"
-      className={cn("flex h-12 shrink-0 items-center gap-1 px-2 shadow-[inset_0_-1px_0_var(--border)] @md/shell:px-4", className)}
+      className={cn("flex h-12 shrink-0 items-center gap-1 px-2 shadow-[inset_0_-1px_0_var(--border)] @md/shell:px-4", shell?.variant === "inset" && "bg-background @2xl/shell:bg-transparent", className)}
       {...props}
     >
       {shell && (
@@ -179,13 +179,13 @@ function DashboardShellContent({ className, children, ...props }: React.Componen
       data-slot="dashboard-shell-content"
       className={cn(
         "min-h-0 flex-1 overflow-y-auto",
-        // The inset slab is already a card, so panels inside it take a hairline to stay distinct.
-        inset ? "bg-stage @2xl/shell:bg-card @2xl/shell:[&_[data-slot=dashboard-panel]]:shadow-ring" : "bg-stage",
+        // The inset slab is already a card, so panels and stat cards inside it take a hairline to stay distinct.
+        inset ? "bg-stage @2xl/shell:bg-card @2xl/shell:[&_[data-slot=dashboard-panel]]:shadow-ring @2xl/shell:[&_[data-slot=stat-card]]:shadow-ring" : "bg-stage",
         className,
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 p-3 @md/shell:p-5">{children}</div>
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 p-3 @md/shell:p-5">{children}</div>
     </div>
   )
 }
@@ -203,7 +203,7 @@ function DashboardPageHeader({ title, description, toolbar, actions, className, 
   return (
     <div
       data-slot="dashboard-page-header"
-      className={cn("flex flex-col gap-3 @4xl/shell:flex-row @4xl/shell:items-end @4xl/shell:justify-between", className)}
+      className={cn("flex flex-col gap-3 pb-1 @4xl/shell:flex-row @4xl/shell:items-end @4xl/shell:justify-between", className)}
       {...props}
     >
       <div className="min-w-0">

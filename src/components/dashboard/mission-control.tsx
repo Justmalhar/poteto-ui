@@ -112,6 +112,7 @@ function MissionControl({ data = MISSION_CONTROL, defaultActive = "mission", ...
       {...props}
     >
       <DashboardShellHeader
+        className="pr-3 @md/shell:pr-5"
         crumbs={["Acme AI", "Operate", "Mission control"]}
         actions={
           <RunningNow
@@ -128,27 +129,25 @@ function MissionControl({ data = MISSION_CONTROL, defaultActive = "mission", ...
           description="Every agent in the fleet, what it is doing and what it needs from you."
         />
         {data.away && (
-          <AwaySummary items={awayItems} away={data.away.away} since={data.away.since} stroke onAction={(item) => (item.group === "failed" ? update(item.id, { status: "running", outcome: undefined }) : openRun(item.id))} />
+          <AwaySummary items={awayItems} away={data.away.away} since={data.away.since} className="@2xl/shell:shadow-ring" onAction={(item) => (item.group === "failed" ? update(item.id, { status: "running", outcome: undefined }) : openRun(item.id))} />
         )}
-        <StatGrid>
+        <StatGrid className="grid-cols-2">
           <StatCard
             label="Active agents"
             value={activeAgents}
-            className="shadow-ring"
             action={<span className="text-caption text-muted-foreground tabular-nums">of {lanes.length}</span>}
           />
-          <StatCard label="Runs today" value={data.runsToday} delta={data.runsDelta} deltaLabel="vs yesterday" className="shadow-ring" />
+          <StatCard label="Runs today" value={data.runsToday} delta={data.runsDelta} deltaLabel="vs yesterday" />
           <StatCard
             label="Needs review"
             value={review.length}
-            className="shadow-ring"
             action={failed.length > 0 && <span className="text-caption text-destructive tabular-nums">{failed.length} failed</span>}
           />
-          <StatCard label="Spend today" value={spend} format="currency" delta={data.spendDelta} lowerIsBetter deltaLabel="vs yesterday" className="shadow-ring" />
+          <StatCard label="Spend today" value={spend} format="currency" delta={data.spendDelta} lowerIsBetter deltaLabel="vs yesterday" />
         </StatGrid>
         <AgentLanes lanes={lanes} now={now} onBlockSelect={(block) => setRunId(block.id)} />
         <div className="@container/row">
-          <div className="grid items-start gap-4 @2xl/row:grid-cols-2">
+          <div className="grid items-start gap-3 @2xl/row:grid-cols-2">
             <DashboardPanel title="Inbox" description={review.length ? `${review.length} waiting on you` : "Nothing waiting on you"}>
               <AgentInbox items={inbox} approvedStatus="running" onItemsChange={onItemsChange} onAction={(item, action) => action === "open" && openRun(item.id)} />
             </DashboardPanel>

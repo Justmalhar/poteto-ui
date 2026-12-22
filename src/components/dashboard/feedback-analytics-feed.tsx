@@ -97,9 +97,9 @@ function FeedbackAnalyticsFeed({ entries, themes, defaultOpenId = null }: Feedba
         </ToggleGroup>
       }
     >
-      <ol aria-label="Recent feedback" className="-mx-1 flex flex-col">
+      <ol aria-label="Recent feedback" className="flex flex-col">
         {shown.map((e) => (
-          <li key={e.id} className="flex gap-3 rounded-md px-1 py-2.5 not-first:shadow-[inset_0_1px_0_var(--border)]">
+          <li key={e.id} className="flex gap-3 py-2.5 not-first:shadow-[inset_0_1px_0_var(--border)]">
             <Avatar aria-hidden size="sm" className="mt-0.5">
               <AvatarFallback>{e.user.initials}</AvatarFallback>
             </Avatar>
@@ -116,7 +116,7 @@ function FeedbackAnalyticsFeed({ entries, themes, defaultOpenId = null }: Feedba
                 <Button
                   variant="ghost"
                   size="xs"
-                  className="ml-auto text-muted-foreground hover:text-foreground"
+                  className="-mr-2.5 ml-auto text-muted-foreground hover:text-foreground"
                   onClick={() => setOpenId(e.id)}
                   aria-label={`Open the conversation ${e.user.name} rated`}
                 >

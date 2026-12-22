@@ -44,7 +44,7 @@ function GuardrailsSave({ open, onOpenChange, changes, coverage, onConfirm }: Gu
           {groups.map(({ policy, items }) => (
             <section key={policy.id} className="flex flex-col gap-1.5">
               <h3 className="text-caption text-muted-foreground">{policy.title}</h3>
-              <ul className="flex flex-col gap-px overflow-hidden rounded-sm bg-wash">
+              <ul className="flex flex-col gap-px overflow-hidden rounded-sm bg-wash shadow-ring">
                 {items.map((c) => (
                   <li key={c.field} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-popover px-3 py-2 text-ui">
                     <span className="truncate">{c.field}</span>

@@ -5,6 +5,7 @@ import {
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
+  ChartStackSegment,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -35,9 +36,9 @@ export default function ChartStackedBars() {
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
         <BarStack radius={4}>
-          <Bar dataKey="chat" fill="var(--color-chat)" />
-          <Bar dataKey="files" fill="var(--color-files)" />
-          <Bar dataKey="tools" fill="var(--color-tools)" />
+          <Bar dataKey="chat" shape={ChartStackSegment} fill="var(--color-chat)" />
+          <Bar dataKey="files" shape={ChartStackSegment} fill="var(--color-files)" />
+          <Bar dataKey="tools" shape={ChartStackSegment} fill="var(--color-tools)" />
         </BarStack>
       </BarChart>
     </ChartContainer>

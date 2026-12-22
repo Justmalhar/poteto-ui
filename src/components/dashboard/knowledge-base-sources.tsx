@@ -38,7 +38,7 @@ function Dropzone({ uploads, onFiles, onCancel }: { uploads: ComposerAttachment[
         <span className="text-ui font-medium">
           Drop files or <span className="underline underline-offset-2">browse</span>
         </span>
-        <span className="text-caption text-muted-foreground">PDF, DOCX, Markdown, HTML or CSV, up to 50 MB each</span>
+        <span className="text-caption text-balance text-muted-foreground">PDF, DOCX, Markdown, HTML or CSV, up to 50 MB</span>
         <input
           type="file"
           multiple
@@ -81,7 +81,7 @@ function ConnectorRow({ c, onSync }: { c: Connector; onSync: (id: Connector["id"
           {c.state === "syncing" ? "Syncing" : c.state === "error" ? "Sync failed" : "Synced"}
         </span>
         <span className="text-muted-foreground tabular-nums">
-          {c.items.toLocaleString("en-US")} items, {c.lastSync}
+          {c.items.toLocaleString("en-US")} items, {c.lastSync.toLowerCase()}
         </span>
       </span>
       <Button
@@ -156,7 +156,7 @@ function StoragePanel({ extraGb }: { extraGb: number }) {
           ))}
         </div>
       </div>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-caption">
+      <ul className="flex flex-col gap-1.5 text-caption">
         {segments.map((s, i) => (
           <li key={s.label} className="flex items-center gap-2">
             <span aria-hidden className="size-2 shrink-0 rounded-dot" style={{ background: `var(--chart-${i + 1})` }} />

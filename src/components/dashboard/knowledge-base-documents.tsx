@@ -51,45 +51,47 @@ function DocumentsPanel({ documents, query, onRetry }: { documents: KbDocument[]
   const indexing = documents.filter((d) => d.status === "indexing").length
   return (
     <DashboardPanel title="Documents" description={`${documents.length} documents${indexing ? `, ${indexing} indexing` : ""}`}>
-      <Table className="min-w-[640px]">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Source</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="text-right">Chunks</TableHead>
-            <TableHead className="text-right">Tokens</TableHead>
-            <TableHead className="text-right">Updated</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {shown.map((d) => (
-            <TableRow key={d.id}>
-              <TableCell className="max-w-60">
-                <span className="flex min-w-0 items-center gap-2">
-                  <FileTextIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
-                  <span className="truncate font-medium">{d.name}</span>
-                </span>
-                {d.status === "failed" && <span className="mt-0.5 block truncate pl-5.5 text-caption text-destructive">{d.error}</span>}
-              </TableCell>
-              <TableCell className="text-muted-foreground">{SOURCE_LABEL[d.source]}</TableCell>
-              <TableCell>
-                <DocStatusCell doc={d} onRetry={onRetry} />
-              </TableCell>
-              <TableCell className="text-right tabular-nums">{d.status === "ready" ? num.format(d.chunks) : <span className="text-muted-foreground">0</span>}</TableCell>
-              <TableCell className="text-right tabular-nums">{d.status === "ready" ? num.format(d.tokens) : <span className="text-muted-foreground">0</span>}</TableCell>
-              <TableCell className="text-right text-muted-foreground tabular-nums">{d.updated}</TableCell>
-            </TableRow>
-          ))}
-          {shown.length === 0 && (
+      <div className="-mx-3">
+        <Table className="min-w-[640px]">
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={6} className="py-6 text-center text-muted-foreground">
-                No documents match &ldquo;{query}&rdquo;
-              </TableCell>
+              <TableHead>Name</TableHead>
+              <TableHead>Source</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Chunks</TableHead>
+              <TableHead className="text-right">Tokens</TableHead>
+              <TableHead className="text-right">Updated</TableHead>
             </TableRow>
-          )}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {shown.map((d) => (
+              <TableRow key={d.id}>
+                <TableCell className="max-w-60">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <FileTextIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
+                    <span className="truncate font-medium">{d.name}</span>
+                  </span>
+                  {d.status === "failed" && <span className="mt-0.5 block truncate pl-5.5 text-caption text-destructive">{d.error}</span>}
+                </TableCell>
+                <TableCell className="text-muted-foreground">{SOURCE_LABEL[d.source]}</TableCell>
+                <TableCell>
+                  <DocStatusCell doc={d} onRetry={onRetry} />
+                </TableCell>
+                <TableCell className="text-right tabular-nums">{d.status === "ready" ? num.format(d.chunks) : <span className="text-muted-foreground">0</span>}</TableCell>
+                <TableCell className="text-right tabular-nums">{d.status === "ready" ? num.format(d.tokens) : <span className="text-muted-foreground">0</span>}</TableCell>
+                <TableCell className="text-right text-muted-foreground tabular-nums">{d.updated}</TableCell>
+              </TableRow>
+            ))}
+            {shown.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={6} className="py-6 text-center text-muted-foreground">
+                  No documents match &ldquo;{query}&rdquo;
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </DashboardPanel>
   )
 }

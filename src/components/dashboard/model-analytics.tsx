@@ -72,7 +72,7 @@ function ModelAnalytics({ defaultFilter = EMPTY_FILTER, defaultRange = DEFAULT_R
             className="@4xl/shell:flex-col @4xl/shell:items-stretch"
             toolbar={
               <div className="flex w-full flex-col items-start gap-2 @3xl/shell:flex-row">
-                <DateRangePicker value={range} onValueChange={setRange} today={MODEL_ANALYTICS_TODAY} size="sm" className="bg-card" />
+                <DateRangePicker value={range} onValueChange={setRange} today={MODEL_ANALYTICS_TODAY} size="sm" className="h-8 bg-card" />
                 <FilterBar
                   facets={facets}
                   value={filter}
@@ -99,18 +99,18 @@ function ModelAnalytics({ defaultFilter = EMPTY_FILTER, defaultRange = DEFAULT_R
               </Empty>
             </DashboardPanel>
           ) : (
-            <div className="@container/ma flex flex-col gap-4">
+            <div className="@container/ma flex flex-col gap-3">
               <MetricTabs
                 metrics={data.metrics}
                 title="Traffic"
                 description={data.hasPrev ? "Against the previous period of the same length" : undefined}
                 defaultCompare={data.hasPrev}
               />
-              <div className="grid gap-4 @2xl/ma:grid-cols-2">
+              <div className="grid gap-3 @2xl/ma:grid-cols-2">
                 <ModelUsage data={data.usage} defaultMeasure="cost" />
                 <LatencyRange data={data.latency} target={LATENCY_TARGET} title={`Latency on ${data.latestDay}`} />
               </div>
-              <div className="grid gap-4 @2xl/ma:grid-cols-2">
+              <div className="grid gap-3 @2xl/ma:grid-cols-2">
                 <TokenBudget
                   data={data.budget}
                   limit={data.budgetLimit}

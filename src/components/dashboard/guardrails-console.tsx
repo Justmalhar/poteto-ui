@@ -110,7 +110,7 @@ function GuardrailsConsole({ config, defaultPrompt = "" }: GuardrailsConsoleProp
 
       {run && (
         <div className="@container/console grid items-start gap-3 @2xl/panel:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
-          <ol aria-label="Rules" className="flex flex-col gap-px overflow-hidden rounded-md bg-wash">
+          <ol aria-label="Rules" className="flex flex-col gap-px overflow-hidden rounded-md bg-wash shadow-ring">
             {run.results.map((r, i) => {
               const state = i < step ? r.status : i === step ? "checking" : "waiting"
               return (

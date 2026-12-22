@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel"
+import { useDashboardRoot } from "@/components/dashboard/dashboard-shell"
 import { API_KEYS, type ApiKey } from "@/components/dashboard/usage-dashboard-data"
 
 function newSecret() {
@@ -24,6 +25,7 @@ function newSecret() {
 }
 
 function CreateKeyDialog({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (key: ApiKey) => void }) {
+  const root = useDashboardRoot()
   const [name, setName] = React.useState("")
   const [secret, setSecret] = React.useState<string | null>(null)
   const [copied, setCopied] = React.useState(false)
@@ -60,7 +62,7 @@ function CreateKeyDialog({ open, onOpenChange, onCreate }: { open: boolean; onOp
         }
       }}
     >
-      <DialogContent>
+      <DialogContent container={root}>
         {secret ? (
           <>
             <DialogHeader>
@@ -129,40 +131,42 @@ function ApiKeysPanel({ query }: { query: string }) {
         </Button>
       }
     >
-      <Table className="min-w-[560px]">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Key</TableHead>
-            <TableHead>Owner</TableHead>
-            <TableHead>Created</TableHead>
-            <TableHead className="text-right">Last used</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {shown.map((k) => (
-            <TableRow key={k.id}>
-              <TableCell>
-                <span className="flex items-center gap-2 font-medium">
-                  <KeyRoundIcon aria-hidden className="size-3.5 text-ink-3" />
-                  {k.name}
-                </span>
-              </TableCell>
-              <TableCell className="font-mono text-caption text-muted-foreground">{k.masked}</TableCell>
-              <TableCell className="text-muted-foreground">{k.owner}</TableCell>
-              <TableCell className="text-muted-foreground">{k.created}</TableCell>
-              <TableCell className="text-right text-muted-foreground">{k.lastUsed}</TableCell>
-            </TableRow>
-          ))}
-          {shown.length === 0 && (
+      <div className="-mx-3">
+        <Table className="min-w-[560px]">
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={5} className="py-6 text-center text-muted-foreground">
-                No keys match &ldquo;{query}&rdquo;
-              </TableCell>
+              <TableHead>Name</TableHead>
+              <TableHead>Key</TableHead>
+              <TableHead>Owner</TableHead>
+              <TableHead>Created</TableHead>
+              <TableHead className="text-right">Last used</TableHead>
             </TableRow>
-          )}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {shown.map((k) => (
+              <TableRow key={k.id}>
+                <TableCell>
+                  <span className="flex items-center gap-2 font-medium">
+                    <KeyRoundIcon aria-hidden className="size-3.5 text-ink-3" />
+                    {k.name}
+                  </span>
+                </TableCell>
+                <TableCell className="font-mono text-caption text-muted-foreground">{k.masked}</TableCell>
+                <TableCell className="text-muted-foreground">{k.owner}</TableCell>
+                <TableCell className="text-muted-foreground">{k.created}</TableCell>
+                <TableCell className="text-right text-muted-foreground">{k.lastUsed}</TableCell>
+              </TableRow>
+            ))}
+            {shown.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={5} className="py-6 text-center text-muted-foreground">
+                  No keys match &ldquo;{query}&rdquo;
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
       <CreateKeyDialog open={open} onOpenChange={setOpen} onCreate={(key) => setKeys((all) => [key, ...all])} />
     </DashboardPanel>
   )

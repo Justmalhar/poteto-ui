@@ -67,13 +67,13 @@ function ModelAnalyticsRequests({ requests }: { requests: ModelAnalyticsRequest[
         <SheetContent container={root} side="right" className="gap-0 p-0 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:@sm/shell:max-w-md">
           {shown && (
             <>
-              <SheetHeader className="shadow-[inset_0_-1px_0_var(--border)]">
+              <SheetHeader className="gap-1.5 p-5 pb-4 shadow-[inset_0_-1px_0_var(--border)]">
                 <SheetTitle className="font-mono">{shown.id}</SheetTitle>
                 <SheetDescription>
                   {shown.model} for {shown.project}, {shown.started}
                 </SheetDescription>
               </SheetHeader>
-              <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+              <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
                 <dl className="grid grid-cols-3 gap-3 text-caption">
                   {[
                     ["Cost", usd.format(shown.cost)],

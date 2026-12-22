@@ -50,11 +50,11 @@ function MissionControlRunSheet({ runId, lanes, now, onOpenChange, onApprove }: 
                 {r.lane.agent} on {r.lane.model}, run {r.block.id}
               </SheetDescription>
             </SheetHeader>
-            <div className="flex flex-col gap-4 px-3 pb-3">
+            <div className="flex flex-col gap-4 px-5 pb-5">
               {detail.kind === "trace" ? (
-                <TraceWaterfall key={r.block.id + r.block.status} root={detail.root} className="shadow-ring" />
+                <TraceWaterfall key={r.block.id + r.block.status} root={detail.root} className="p-0 @md:p-0" />
               ) : (
-                <AgentTree key={r.block.id} root={detail.root} title="Sub-agents" onApprove={onApprove} className="shadow-ring" />
+                <AgentTree key={r.block.id} root={detail.root} title="Sub-agents" onApprove={onApprove} className="p-0 @md:p-0" />
               )}
             </div>
           </>

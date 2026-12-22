@@ -6,6 +6,7 @@ import {
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
+  ChartStackSegment,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -139,18 +140,18 @@ function KnowledgeBase({ defaultRange = "7d", defaultQuery, ...props }: Knowledg
           <StoragePanel extraGb={uploadedGb} />
         </div>
         <DocumentsPanel documents={ingest.documents} query={query} onRetry={ingest.retryDoc} />
-        <div className="grid gap-3 @4xl/shell:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid items-start gap-3 @4xl/shell:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <RetrievalTestPanel defaultQuery={defaultQuery} />
           <DashboardPanel title="Retrieval queries" description="Questions the copilot sent to this index">
             <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full">
               <BarChart data={queries.series} margin={{ left: 0, right: 0, top: 8 }}>
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={20} />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
-                <BarStack radius={3}>
-                  <Bar dataKey="answered" fill="var(--color-answered)" />
-                  <Bar dataKey="unanswered" fill="var(--color-unanswered)" />
+                <BarStack radius={[3, 3, 0, 0]}>
+                  <Bar dataKey="answered" shape={ChartStackSegment} fill="var(--color-answered)" />
+                  <Bar dataKey="unanswered" shape={ChartStackSegment} fill="var(--color-unanswered)" />
                 </BarStack>
               </BarChart>
             </ChartContainer>

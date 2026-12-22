@@ -14,7 +14,7 @@ function FeedbackAnalyticsThemes({ themes, defaultOpen }: { themes: ComplaintThe
   const top = Math.max(...themes.map((t) => t.count))
   return (
     <DashboardPanel title="Top complaints" description={`${num.format(total)} low ratings with a comment, grouped by theme`}>
-      <Accordion defaultValue={defaultOpen ? [defaultOpen] : []} className="-mx-2 gap-0.5">
+      <Accordion defaultValue={defaultOpen ? [defaultOpen] : []} className="-mx-2 w-auto gap-0.5">
         {themes.map((t, i) => (
           <AccordionItem key={t.id} value={t.id} className="rounded-md">
             <AccordionTrigger className="min-h-0 items-start gap-3 rounded-md px-2 py-2.5 text-ui **:data-[slot=accordion-trigger-icon]:mt-0.5 **:data-[slot=accordion-trigger-icon]:ml-0">
@@ -27,7 +27,7 @@ function FeedbackAnalyticsThemes({ themes, defaultOpen }: { themes: ComplaintThe
                   </span>
                 </span>
                 <span className="flex items-center gap-3">
-                  <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-track">
+                  <span aria-hidden className="h-1.5 flex-1">
                     <span className="block h-full rounded-full bg-foreground" style={{ width: `${(t.count / top) * 100}%` }} />
                   </span>
                   <StatDelta delta={t.delta} lowerIsBetter className="w-14 shrink-0 justify-end" />

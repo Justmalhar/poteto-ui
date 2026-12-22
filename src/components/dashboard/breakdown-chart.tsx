@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart, BarStack, CartesianGrid, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
-import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
+import { ChartContainer, ChartLegend, ChartLegendContent, ChartStackSegment, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { DashboardPanel, type DashboardPanelProps } from "@/components/dashboard/dashboard-panel"
@@ -157,6 +157,7 @@ function BreakdownChart({
               <Bar
                 key={s.key}
                 dataKey={s.key}
+                shape={ChartStackSegment}
                 fill={`var(--color-${s.key})`}
                 fillOpacity={active?.from === "table" && active.key !== s.key ? 0.22 : 1}
                 isAnimationActive={animate}

@@ -7,6 +7,7 @@ import {
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
+  ChartStackSegment,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -147,14 +148,14 @@ function AgentRunsDashboard({ defaultRange = "24h", defaultStatus = "all", ...pr
           <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full">
             <BarChart data={data.series} margin={{ left: 0, right: 0, top: 8 }}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
+              <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={20} />
               <YAxis tickLine={false} axisLine={false} width={36} />
               <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
               <ChartLegend content={<ChartLegendContent />} />
-              <BarStack radius={3}>
-                <Bar dataKey="succeeded" fill="var(--color-succeeded)" />
-                <Bar dataKey="failed" fill="var(--color-failed)" />
-                <Bar dataKey="running" fill="var(--color-running)" />
+              <BarStack radius={[3, 3, 0, 0]}>
+                <Bar dataKey="succeeded" shape={ChartStackSegment} fill="var(--color-succeeded)" />
+                <Bar dataKey="failed" shape={ChartStackSegment} fill="var(--color-failed)" />
+                <Bar dataKey="running" shape={ChartStackSegment} fill="var(--color-running)" />
               </BarStack>
             </BarChart>
           </ChartContainer>

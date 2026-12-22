@@ -114,10 +114,10 @@ function Guardrails({ data = GUARDRAILS, defaultTab = "policies", defaultPrompt,
           }
         />
         <Tabs value={tab} onValueChange={(v) => setTab(v as GuardrailsTab)} className="gap-4">
-          <TabsList variant="line" className="no-scrollbar max-w-full justify-start overflow-x-auto">
+          <TabsList variant="line" className="no-scrollbar -ml-1.5 max-w-full justify-start overflow-x-auto">
             <TabsTrigger value="policies">
               Policies
-              {dirty && <span aria-label="unsaved changes" className="size-1.5 rounded-full bg-warn" />}
+              {dirty && <span aria-label="unsaved changes" className="absolute top-2 -right-1 size-1.5 rounded-full bg-warn" />}
             </TabsTrigger>
             <TabsTrigger value="incidents">
               Incidents

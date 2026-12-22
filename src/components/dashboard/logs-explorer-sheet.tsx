@@ -36,19 +36,19 @@ function Timing({ phases, failed }: { phases: LogPhase[]; failed: boolean }) {
       {phases.map((p, i) => {
         const bad = failed && i === phases.length - 2
         return (
-          <li key={p.name} className="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4rem] items-center gap-3 rounded-xs px-2 py-1.5">
+          <li key={p.name} className="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4rem] items-center gap-3 py-1.5">
             <span className="truncate text-caption">{p.name}</span>
             <span aria-hidden className="relative h-2 rounded-full bg-track">
               <span
                 className={cn("absolute inset-y-0 rounded-full", bad ? "bg-destructive" : PHASE_BAR[p.tone])}
-                style={{ left: `${(p.start / total) * 100}%`, width: `max(3px, ${(p.duration / total) * 100}%)` }}
+                style={{ left: `min(${(p.start / total) * 100}%, 100% - 3px)`, width: `max(3px, ${(p.duration / total) * 100}%)` }}
               />
             </span>
             <span className="text-right text-caption tabular-nums">{formatLatency(p.duration)}</span>
           </li>
         )
       })}
-      <li className="flex items-center justify-between px-2 pt-2 text-caption text-muted-foreground shadow-[inset_0_1px_0_var(--border)]">
+      <li className="flex items-center justify-between pt-2 text-caption text-muted-foreground shadow-[inset_0_1px_0_var(--border)]">
         <span>Total</span>
         <span className="font-medium text-foreground tabular-nums">{formatLatency(total)}</span>
       </li>
@@ -82,7 +82,7 @@ function LogsExplorerSheet({ entry, onOpenChange }: LogsExplorerSheetProps) {
                 <span className="font-mono">{e.id}</span> on {e.model}, Dec 20 at {e.time} UTC
               </SheetDescription>
             </SheetHeader>
-            <dl className="mx-5 grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-md bg-wash text-caption">
+            <dl className="mx-2 grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-md bg-wash text-caption">
               {[
                 ["Latency", formatLatency(e.latency)],
                 ["Tokens", num.format(e.tokens)],
@@ -105,7 +105,7 @@ function LogsExplorerSheet({ entry, onOpenChange }: LogsExplorerSheetProps) {
               </p>
             )}
             <Tabs key={e.id} defaultValue="request" className="min-h-0 flex-1 gap-0 pt-4">
-              <TabsList variant="line" className="mx-5 shrink-0">
+              <TabsList variant="line" className="mr-5 ml-3.5 shrink-0">
                 <TabsTrigger value="request">Request</TabsTrigger>
                 <TabsTrigger value="response">Response</TabsTrigger>
                 <TabsTrigger value="headers">Headers</TabsTrigger>

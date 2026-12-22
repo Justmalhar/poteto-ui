@@ -4,7 +4,7 @@ import * as React from "react"
 import { Bar, BarChart, BarStack, CartesianGrid, ReferenceLine, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
+import { ChartContainer, ChartStackSegment, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { NumberTicker } from "@/components/ai/number-ticker"
 import { DashboardPanel, type DashboardPanelProps } from "@/components/dashboard/dashboard-panel"
 
@@ -107,8 +107,8 @@ function TokenBudget({
             }}
           />
           <BarStack radius={[4, 4, 0, 0]}>
-            <Bar dataKey="within" fill="var(--color-within)" isAnimationActive={animate} />
-            <Bar dataKey="over" fill={`url(#${id}-hatch)`} isAnimationActive={animate} />
+            <Bar dataKey="within" shape={ChartStackSegment} fill="var(--color-within)" isAnimationActive={animate} />
+            <Bar dataKey="over" shape={ChartStackSegment} fill={`url(#${id}-hatch)`} isAnimationActive={animate} />
           </BarStack>
           <ReferenceLine
             y={limit}

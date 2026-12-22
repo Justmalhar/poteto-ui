@@ -85,10 +85,10 @@ function RunTraceSheet({
                 <RunStatusBadge status={r.status} />
               </div>
               <SheetDescription>
-                {r.agent}, triggered by {r.trigger.toLowerCase()} on {r.started}
+                {r.agent}, triggered by {r.trigger === "API" ? "API" : r.trigger.toLowerCase()} on {r.started}
               </SheetDescription>
             </SheetHeader>
-            <dl className="mx-5 grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-md bg-wash text-caption">
+            <dl className="mx-2 grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-md bg-wash text-caption">
               {[
                 ["Duration", r.status === "running" ? "Running" : formatDuration(r.duration)],
                 ["Tokens", num.format(r.tokens)],

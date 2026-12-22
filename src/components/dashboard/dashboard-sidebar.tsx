@@ -172,8 +172,11 @@ function DashboardSidebar({
       data-slot="dashboard-sidebar"
       data-collapsed={collapsed || undefined}
       className={cn(
-        "flex h-full min-h-0 flex-col gap-3 overflow-hidden py-3 transition-[width] duration-[420ms] ease-fold motion-reduce:transition-none",
-        inSheet ? "w-full" : collapsed ? "w-14" : "w-60",
+        "flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-3 transition-[width] duration-[420ms] ease-fold motion-reduce:transition-none",
+        // Centres the workspace row on the 48px page header; the inset header sits 8px lower.
+        !inSheet && shell?.variant === "flat" ? "pt-1" : "pt-3",
+        // The children take the rail width at once, so the icons hold still while the sidebar folds around them.
+        inSheet ? "w-full" : collapsed ? "w-14 *:w-14" : "w-60",
         className,
       )}
       {...props}
@@ -187,7 +190,7 @@ function DashboardSidebar({
                 aria-label={collapsed ? `Workspace: ${ws?.name}. Switch workspace` : undefined}
                 className={cn(
                   "press flex w-full items-center gap-2.5 rounded-sm text-left outline-none transition-colors duration-[160ms] hover:bg-wash focus-visible:shadow-focus aria-expanded:bg-wash motion-reduce:transition-none",
-                  collapsed ? "size-10 justify-center p-0" : "h-11 px-2",
+                  collapsed ? "size-10 justify-center p-0" : "h-10 px-2",
                 )}
               />
             }
@@ -349,7 +352,7 @@ function DashboardSidebar({
                   aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                   aria-expanded={!collapsed}
                   onClick={flip}
-                  className={cn("text-ink-3 hover:text-foreground", !user && !collapsed && "ml-auto")}
+                  className={cn("text-ink-3 hover:text-foreground aria-expanded:not-hover:bg-transparent", !user && !collapsed && "ml-auto")}
                 />
               }
             >

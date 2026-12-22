@@ -435,11 +435,19 @@ function getPayloadConfigFromPayload(
   if (Object.hasOwn(config, key)) return config[key]
 }
 
+/** Pass as `shape` to each Bar in a BarStack. It leaves a 2px gap under every part but the lowest, less under thin parts so they stay visible. BarStack rounds the ends. */
+function ChartStackSegment({ x, y, width, height, value, fill, fillOpacity, className }: RechartsPrimitive.BarShapeProps) {
+  if (!height) return null
+  const gap = Array.isArray(value) && value[0] > 0 ? Math.min(2, height / 3) : 0
+  return <rect x={x} y={y} width={width} height={height - gap} fill={fill} fillOpacity={fillOpacity} className={className} />
+}
+
 export {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   ChartLegend,
   ChartLegendContent,
+  ChartStackSegment,
   ChartStyle,
 }

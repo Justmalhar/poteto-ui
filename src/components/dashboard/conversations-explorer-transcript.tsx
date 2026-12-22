@@ -186,8 +186,8 @@ function ConversationsTranscriptSheet({ conversation, index, total, onOpenChange
       >
         {c && (
           <>
-            <SheetHeader className="gap-2 p-5 pr-14 pb-4 shadow-[inset_0_-1px_0_var(--border)]">
-              <div className="flex min-w-0 items-center gap-2">
+            <SheetHeader className="gap-2 p-5 pb-4 in-data-close-button:pe-5 shadow-[inset_0_-1px_0_var(--border)]">
+              <div className="flex min-w-0 items-center gap-2 pr-9">
                 <SheetTitle className="truncate">{c.title}</SheetTitle>
                 {c.reviewed && <Badge variant="ok">Reviewed</Badge>}
               </div>

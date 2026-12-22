@@ -46,7 +46,7 @@ function RangeToggle({ value, onValueChange }: { value: DashboardRange; onValueC
 
 function SearchField({ value, onValueChange, placeholder }: { value: string; onValueChange: (value: string) => void; placeholder: string }) {
   return (
-    <InputGroup className="h-8 w-auto min-w-40 flex-1 bg-card @2xl/shell:w-48 @2xl/shell:flex-none">
+    <InputGroup className="h-8 w-auto min-w-40 flex-1 bg-card @2xl/shell:w-56 @2xl/shell:flex-none">
       <InputGroupAddon>
         <SearchIcon aria-hidden />
       </InputGroupAddon>

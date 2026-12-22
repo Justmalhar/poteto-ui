@@ -21,11 +21,11 @@ function Diff({ expected, output }: { expected: string; output: string }) {
         p.type === "same" ? (
           <span key={i}>{p.text}</span>
         ) : p.type === "del" ? (
-          <del key={i} className="mx-px rounded-dot bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))] text-foreground decoration-destructive">
+          <del key={i} className="mx-px rounded-dot px-0.5 bg-[color-mix(in_srgb,var(--destructive)_16%,var(--card))] text-foreground decoration-destructive">
             {p.text}
           </del>
         ) : (
-          <ins key={i} className="mx-px rounded-dot bg-[color-mix(in_srgb,var(--pt-ok)_18%,var(--card))] text-foreground no-underline">
+          <ins key={i} className="mx-px rounded-dot px-0.5 bg-[color-mix(in_srgb,var(--pt-ok)_18%,var(--card))] text-foreground no-underline">
             {p.text}
           </ins>
         )
@@ -51,7 +51,7 @@ function CaseRow({ c, result, threshold, phase }: { c: EvalCase; result: CaseRes
               e.stopPropagation()
               setOpen((o) => !o)
             }}
-            className="press flex size-6 items-center justify-center rounded-full text-ink-3 outline-none hover:bg-wash hover:text-foreground focus-visible:shadow-focus"
+            className="press hit-area -ml-1 flex size-6 items-center justify-center rounded-full text-ink-3 outline-none hover:bg-wash hover:text-foreground focus-visible:shadow-focus"
           >
             <ChevronRightIcon aria-hidden className={cn("size-4 transition-transform duration-[260ms] ease-out-soft motion-reduce:transition-none", open && "rotate-90")} />
           </button>
@@ -110,32 +110,34 @@ function EvalCasesTable({
   threshold: number
 }) {
   return (
-    <Table className="min-w-[720px]">
-      <TableHeader>
-        <TableRow>
-          <TableHead className="w-8 pr-0">
-            <span className="sr-only">Expand</span>
-          </TableHead>
-          <TableHead>Input</TableHead>
-          <TableHead>Expected</TableHead>
-          <TableHead>Output</TableHead>
-          <TableHead className="text-right">Score</TableHead>
-          <TableHead>Result</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {cases.map((c) => (
-          <CaseRow key={c.id} c={c} result={results[c.id]} threshold={threshold} phase={phases[c.id] ?? "idle"} />
-        ))}
-        {cases.length === 0 && (
+    <div className="-mx-3">
+      <Table className="min-w-[720px]">
+        <TableHeader>
           <TableRow>
-            <TableCell colSpan={6} className="py-6 text-center text-muted-foreground">
-              No cases match this search
-            </TableCell>
+            <TableHead className="w-8 pr-0">
+              <span className="sr-only">Expand</span>
+            </TableHead>
+            <TableHead>Input</TableHead>
+            <TableHead>Expected</TableHead>
+            <TableHead>Output</TableHead>
+            <TableHead className="text-right">Score</TableHead>
+            <TableHead className="w-24">Result</TableHead>
           </TableRow>
-        )}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {cases.map((c) => (
+            <CaseRow key={c.id} c={c} result={results[c.id]} threshold={threshold} phase={phases[c.id] ?? "idle"} />
+          ))}
+          {cases.length === 0 && (
+            <TableRow>
+              <TableCell colSpan={6} className="py-6 text-center text-muted-foreground">
+                No cases match this search
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 

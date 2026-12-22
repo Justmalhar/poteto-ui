@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart, BarStack, CartesianGrid, Cell, ReferenceArea, XAxis, YAxis } from "recharts"
 import { useReducedMotion } from "motion/react"
-import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
+import { ChartContainer, ChartLegend, ChartLegendContent, ChartStackSegment, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import type { LogEntry } from "@/components/dashboard/log-stream"
 import { minuteLabel } from "@/components/dashboard/log-stream-data"
 
@@ -115,13 +115,13 @@ function LogsExplorerHistogram({ entries, span, range, onRangeChange }: LogsExpl
       <ChartContainer config={config} aria-label={summary} className="aspect-auto h-40 w-full" initialDimension={{ width: 640, height: 160 }}>
         <BarChart data={data} margin={{ left: 0, right: 4, top: 6, bottom: 0 }} barCategoryGap={1}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} minTickGap={28} />
-          <YAxis tickLine={false} axisLine={false} width={28} allowDecimals={false} />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} interval="equidistantPreserveStart" minTickGap={28} />
+          <YAxis tickLine={false} axisLine={false} width={28} tickCount={3} allowDecimals={false} />
           {!drag && <ChartTooltip content={<ChartTooltipContent labelFormatter={(l) => `${l} UTC`} />} />}
           <ChartLegend content={<ChartLegendContent />} />
           <BarStack radius={[2, 2, 0, 0]}>
             {KEYS.map((key) => (
-              <Bar key={key} dataKey={key} fill={`var(--color-${key})`} isAnimationActive={animate && !drag}>
+              <Bar key={key} dataKey={key} shape={ChartStackSegment} fill={`var(--color-${key})`} isAnimationActive={animate && !drag}>
                 {data.map((d) => (
                   <Cell key={d.bucket} fillOpacity={!sel || (d.bucket >= sel[0] && d.bucket <= sel[1]) ? 1 : 0.28} />
                 ))}

@@ -102,7 +102,7 @@ function LogsExplorer({
           title="Logs"
           description="Every request to the API as it lands. Drag across the chart to zoom into a window."
           toolbar={
-            <div className="flex flex-wrap items-center gap-2 [&_[data-slot=popover-trigger]:not([data-variant=secondary])]:bg-card">
+            <div className="flex flex-wrap items-center gap-2 @4xl/shell:flex-nowrap [&_[data-slot=popover-trigger]:not([data-variant=secondary])]:bg-card">
               <ToggleGroup aria-label="Level" value={[level]} onValueChange={(v) => v[0] && setLevel(v[0] as LogLevelFilter)} className="bg-card shadow-ring">
                 {LEVELS.map((l) => (
                   <ToggleGroupItem key={l.value} value={l.value} size="sm">
@@ -148,7 +148,7 @@ function LogsExplorer({
             )
           }
         >
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md bg-wash text-caption @lg/panel:grid-cols-4">
+          <dl className="-mx-3 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-wash text-caption @lg/panel:grid-cols-4">
             {stats.map(([k, v, alert]) => (
               <div key={k} className="flex flex-col gap-0.5 bg-card px-3 py-2">
                 <dt className="text-muted-foreground">{k}</dt>

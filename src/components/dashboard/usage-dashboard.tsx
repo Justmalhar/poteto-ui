@@ -96,47 +96,49 @@ function UsageDashboard({ defaultRange = "7d", ...props }: UsageDashboardProps) 
         </div>
         <div className="grid gap-3 @4xl/shell:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <DashboardPanel title="Top projects" description="Ranked by spend">
-            <Table className="min-w-[520px]">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Project</TableHead>
-                  <TableHead className="text-right">Requests</TableHead>
-                  <TableHead className="text-right">Tokens</TableHead>
-                  <TableHead className="text-right">Spend</TableHead>
-                  <TableHead className="w-28">Share</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {projects.map((p) => (
-                  <TableRow key={p.name}>
-                    <TableCell>
-                      <span className="flex items-center gap-2">
-                        <span className="font-medium">{p.name}</span>
-                        <Badge variant={ENV_VARIANT[p.env as keyof typeof ENV_VARIANT]}>{p.env}</Badge>
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">{compact.format(p.requests)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{compact.format(p.tokens)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{usd.format(p.spend)}</TableCell>
-                    <TableCell>
-                      <span className="flex items-center gap-2">
-                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-track">
-                          <span className="block h-full rounded-full bg-chart-1" style={{ width: `${Math.min(100, p.share * 250)}%` }} />
-                        </span>
-                        <span className="w-8 text-right text-caption text-muted-foreground tabular-nums">{Math.round(p.share * 100)}%</span>
-                      </span>
-                    </TableCell>
-                  </TableRow>
-                ))}
-                {projects.length === 0 && (
+            <div className="-mx-3">
+              <Table className="min-w-[520px]">
+                <TableHeader>
                   <TableRow>
-                    <TableCell colSpan={5} className="py-6 text-center text-muted-foreground">
-                      No projects match &ldquo;{query}&rdquo;
-                    </TableCell>
+                    <TableHead>Project</TableHead>
+                    <TableHead className="text-right">Requests</TableHead>
+                    <TableHead className="text-right">Tokens</TableHead>
+                    <TableHead className="text-right">Spend</TableHead>
+                    <TableHead className="w-28">Share</TableHead>
                   </TableRow>
-                )}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {projects.map((p) => (
+                    <TableRow key={p.name}>
+                      <TableCell>
+                        <span className="flex items-center gap-2">
+                          <span className="font-medium">{p.name}</span>
+                          <Badge variant={ENV_VARIANT[p.env as keyof typeof ENV_VARIANT]}>{p.env}</Badge>
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{compact.format(p.requests)}</TableCell>
+                      <TableCell className="text-right tabular-nums">{compact.format(p.tokens)}</TableCell>
+                      <TableCell className="text-right tabular-nums">{usd.format(p.spend)}</TableCell>
+                      <TableCell>
+                        <span className="flex items-center gap-2">
+                          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-track">
+                            <span className="block h-full rounded-full bg-chart-1" style={{ width: `${p.share * 100}%` }} />
+                          </span>
+                          <span className="w-8 text-right text-caption text-muted-foreground tabular-nums">{Math.round(p.share * 100)}%</span>
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {projects.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="py-6 text-center text-muted-foreground">
+                        No projects match &ldquo;{query}&rdquo;
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </DashboardPanel>
           <RateLimits />
         </div>

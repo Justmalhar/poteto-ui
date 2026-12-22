@@ -37,14 +37,14 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 function RatingCell({ rating }: { rating: Conversation["rating"] }) {
   if (rating === "up")
     return (
-      <span className="inline-flex items-center gap-1 text-ok">
+      <span className="inline-flex items-center gap-1 align-middle text-ok">
         <ThumbsUpIcon aria-hidden className="size-4" />
         <span className="sr-only">Thumbs up</span>
       </span>
     )
   if (rating === "down")
     return (
-      <span className="inline-flex items-center gap-1 text-destructive">
+      <span className="inline-flex items-center gap-1 align-middle text-destructive">
         <ThumbsDownIcon aria-hidden className="size-4" />
         <span className="sr-only">Thumbs down</span>
       </span>
@@ -121,8 +121,6 @@ function ConversationsExplorer({ conversations: initial = CONVERSATIONS, default
   const rated = shown.filter((c) => c.rating)
   const upRate = rated.length ? rated.filter((c) => c.rating === "up").length / rated.length : 0
   const openCount = shown.filter((c) => !c.reviewed).length
-  // On the inset slab the cards sit on card, so they take a hairline to stay distinct.
-  const ring = variant === "inset" ? "shadow-ring" : undefined
 
   const patch = (ids: string[], p: ReviewPatch | ((c: Conversation) => ReviewPatch)) =>
     setItems((prev) => prev.map((c) => (ids.includes(c.id) ? { ...c, ...(typeof p === "function" ? p(c) : p) } : c)))
@@ -212,11 +210,11 @@ function ConversationsExplorer({ conversations: initial = CONVERSATIONS, default
           <DashboardShellHeader crumbs={["Acme AI", "Observe", "Conversations"]} />
           <DashboardShellContent>
             <DashboardPageHeader title="Conversations" description="Read what people asked, how the model answered and how they rated it." />
-            <StatGrid>
-              <StatCard className={ring} label="Conversations" value={shown.length} action={<span className="text-caption text-muted-foreground tabular-nums">of {items.length}</span>} />
-              <StatCard className={ring} label="Thumbs up rate" value={upRate} format="percent" action={<span className="text-caption text-muted-foreground tabular-nums">{rated.length} rated</span>} />
-              <StatCard className={ring} label="Needs review" value={openCount} />
-              <StatCard className={ring} label="Spend" value={shown.reduce((n, c) => n + c.cost, 0)} format="currency" />
+            <StatGrid className="grid-cols-2">
+              <StatCard label="Conversations" value={shown.length} action={<span className="text-caption text-muted-foreground tabular-nums">of {items.length}</span>} />
+              <StatCard label="Thumbs up rate" value={upRate} format="percent" action={<span className="text-caption text-muted-foreground tabular-nums">{rated.length} rated</span>} />
+              <StatCard label="Needs review" value={openCount} />
+              <StatCard label="Spend" value={shown.reduce((n, c) => n + c.cost, 0)} format="currency" />
             </StatGrid>
             <DashboardPanel title="All conversations" description="Open one to read the transcript and review it">
               <DataTable

@@ -69,7 +69,7 @@ function SuiteList({ suites, active, scores, onSelect }: { suites: EvalSuite[]; 
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-0.5">
                   <span className="font-mono text-ui tabular-nums">{score.toFixed(2)}</span>
-                  <span className={cn("text-meta", pass ? "text-muted-foreground" : "text-destructive")}>{pass ? `above ${s.threshold}` : `below ${s.threshold}`}</span>
+                  <span className={cn("text-meta", pass ? "text-muted-foreground" : "text-destructive")}>{pass ? `above ${s.threshold.toFixed(2)}` : `below ${s.threshold.toFixed(2)}`}</span>
                 </span>
               </button>
             </li>
@@ -89,42 +89,44 @@ function Comparison({ suite, latestScore }: { suite: EvalSuite; latestScore: num
       description="Baseline is the last run promoted to main"
       action={regressions > 0 ? <Badge variant="destructive">{regressions} regressed</Badge> : <Badge variant="ok">No regressions</Badge>}
     >
-      <Table className="min-w-[420px]">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Metric</TableHead>
-            <TableHead className="text-right">Baseline</TableHead>
-            <TableHead className="text-right">Latest</TableHead>
-            <TableHead className="text-right">Change</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {metrics.map((m) => {
-            const bad = isRegression(m)
-            const diff = m.latest - m.baseline
-            const Arrow = diff >= 0 ? ArrowUpRightIcon : ArrowDownRightIcon
-            const pct = m.unit ? `${((diff / m.baseline) * 100).toFixed(1)}%` : diff.toFixed(2)
-            return (
-              <TableRow key={m.name} className={cn(bad && "bg-[color-mix(in_srgb,var(--destructive)_7%,var(--card))] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))]")}>
-                <TableCell className="font-medium">
-                  <span className="flex items-center gap-2">
-                    {m.name}
-                    {bad && <span className="text-meta text-destructive">Regression</span>}
-                  </span>
-                </TableCell>
-                <TableCell className="text-right font-mono text-caption text-muted-foreground tabular-nums">{formatMetric(m, m.baseline)}</TableCell>
-                <TableCell className="text-right font-mono text-caption tabular-nums">{formatMetric(m, m.latest)}</TableCell>
-                <TableCell className="text-right">
-                  <span className={cn("inline-flex items-center gap-1 font-mono text-caption tabular-nums", bad ? "text-destructive" : "text-muted-foreground")}>
-                    <Arrow aria-hidden className="size-3.5" />
-                    {pct.replace("-", "")}
-                  </span>
-                </TableCell>
-              </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
+      <div className="-mx-3">
+        <Table className="min-w-[420px]">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Metric</TableHead>
+              <TableHead className="text-right">Baseline</TableHead>
+              <TableHead className="text-right">Latest</TableHead>
+              <TableHead className="text-right">Change</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {metrics.map((m) => {
+              const bad = isRegression(m)
+              const diff = m.latest - m.baseline
+              const Arrow = diff >= 0 ? ArrowUpRightIcon : ArrowDownRightIcon
+              const pct = m.unit ? `${((diff / m.baseline) * 100).toFixed(1)}%` : diff.toFixed(2)
+              return (
+                <TableRow key={m.name} className={cn(bad && "bg-[color-mix(in_srgb,var(--destructive)_7%,var(--card))] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,var(--card))]")}>
+                  <TableCell className="font-medium">
+                    <span className="flex items-center gap-2">
+                      {m.name}
+                      {bad && <span className="text-meta text-destructive">Regression</span>}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-caption text-muted-foreground tabular-nums">{formatMetric(m, m.baseline)}</TableCell>
+                  <TableCell className="text-right font-mono text-caption tabular-nums">{formatMetric(m, m.latest)}</TableCell>
+                  <TableCell className="text-right">
+                    <span className={cn("inline-flex items-center gap-1 font-mono text-caption tabular-nums", bad ? "text-destructive" : "text-muted-foreground")}>
+                      <Arrow aria-hidden className="size-3.5" />
+                      {pct.replace("-", "")}
+                    </span>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </div>
     </DashboardPanel>
   )
 }
@@ -179,6 +181,7 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
   return (
     <DashboardShell sidebar={<PlatformSidebar active={nav} onActiveChange={setNav} />} {...props}>
       <DashboardShellHeader
+        className="pr-3 @md/shell:pr-5"
         crumbs={["Acme AI", "Platform", "Evals"]}
         actions={
           <Button size="sm" loading={run !== null} disabled={run !== null} onClick={() => setRun({ suite: suite.id, index: 0 })}>
@@ -214,16 +217,15 @@ function EvalsDashboard({ defaultRange = "7d", defaultSuite = SUITES[0].id, ...p
             <ChartContainer config={config} className="aspect-auto h-56 w-full">
               <LineChart data={chartData} margin={{ left: 0, right: 12, top: 8 }}>
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={20} />
-                <YAxis domain={[0.5, 1]} tickLine={false} axisLine={false} width={36} tickFormatter={(v: number) => v.toFixed(1)} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="equidistantPreserveStart" minTickGap={20} />
+                <YAxis domain={[0.5, 1]} ticks={[0.5, 0.6, 0.7, 0.8, 0.9, 1]} tickLine={false} axisLine={false} width={36} tickFormatter={(v: number) => v.toFixed(1)} />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
                 <ReferenceLine
                   y={suite.threshold}
                   stroke="var(--destructive)"
                   strokeDasharray="4 4"
-                  label={{ value: `Threshold ${suite.threshold}`, position: "insideBottomLeft", fill: "var(--destructive)", fontSize: 11 }}
                 />
-                <Line dataKey={suite.id} type="monotone" stroke={`var(--color-${suite.id})`} strokeWidth={2} dot={{ r: 2.5 }} activeDot={{ r: 4 }} />
+                <Line dataKey={suite.id} type="monotone" stroke={`var(--color-${suite.id})`} strokeWidth={2} dot={{ r: 2.5 }} activeDot={{ r: 4 }} animationDuration={820} />
               </LineChart>
             </ChartContainer>
           </DashboardPanel>
