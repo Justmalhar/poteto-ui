@@ -179,7 +179,7 @@ function ModelPicker({
                 <ToggleGroupItem
                   key={option.value}
                   value={option.value}
-                  className="h-7 rounded-full px-2.5 text-ui font-medium text-ink-64 transition-[background-color,color,box-shadow] duration-[160ms] hover:bg-transparent hover:text-foreground focus-visible:shadow-focus focus-visible:ring-0 aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring data-pressed:bg-card"
+                  className="h-7 rounded-full px-2.5 text-ui font-medium text-ink-64 transition-[background-color,color,box-shadow] duration-[160ms] hover:bg-transparent hover:text-foreground focus-visible:shadow-focus focus-visible:ring-0 aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring data-pressed:bg-card dark:aria-pressed:bg-rule dark:data-pressed:bg-rule"
                 >
                   {option.label}
                 </ToggleGroupItem>

@@ -100,7 +100,7 @@ function ToggleGroupItem({
               initial={reduce || context.thumbId ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={reduce ? { duration: 0 } : snappy}
-              className="absolute inset-0 rounded-[inherit] bg-card shadow-ring"
+              className="absolute inset-0 rounded-[inherit] bg-card shadow-ring dark:bg-rule"
             />
           )}
           <span className="relative inline-flex items-center gap-1.5">{renderProps.children}</span>

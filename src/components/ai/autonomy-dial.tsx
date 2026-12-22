@@ -108,7 +108,7 @@ function AutonomyDial({
                     layoutId={`${id}-thumb`}
                     transition={reduce ? { duration: 0 } : SNAPPY}
                     aria-hidden
-                    className="absolute inset-0 rounded-full bg-card shadow-ring"
+                    className="absolute inset-0 rounded-full bg-card shadow-ring dark:bg-rule"
                   />
                 )}
                 <span className="relative block truncate">{s.label}</span>

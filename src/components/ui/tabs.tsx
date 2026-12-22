@@ -58,7 +58,7 @@ function TabsList({
           "pointer-events-none absolute -z-10 transition-[left,top,width,height] duration-[260ms] ease-out-soft motion-reduce:transition-none",
           variant === "line"
             ? "bg-foreground group-data-[orientation=horizontal]/tabs-list:bottom-0 group-data-[orientation=horizontal]/tabs-list:left-(--active-tab-left) group-data-[orientation=horizontal]/tabs-list:h-0.5 group-data-[orientation=horizontal]/tabs-list:w-(--active-tab-width) group-data-[orientation=horizontal]/tabs-list:rounded-full group-data-[orientation=vertical]/tabs-list:top-(--active-tab-top) group-data-[orientation=vertical]/tabs-list:end-0 group-data-[orientation=vertical]/tabs-list:h-(--active-tab-height) group-data-[orientation=vertical]/tabs-list:w-0.5 group-data-[orientation=vertical]/tabs-list:rounded-full"
-            : "top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-full bg-card shadow-ring group-data-[orientation=vertical]/tabs-list:rounded-md"
+            : "top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-full bg-card shadow-ring dark:bg-rule group-data-[orientation=vertical]/tabs-list:rounded-md"
         )}
       />
     </TabsPrimitive.List>

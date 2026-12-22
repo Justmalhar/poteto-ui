@@ -24,7 +24,7 @@ function FrameAction({ label, className, ...props }: React.ComponentProps<typeof
         render={<Button variant="ghost" size="icon-sm" {...props} />}
         aria-label={label}
         className={cn(
-          "text-ink-64 hover:bg-card hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring",
+          "text-ink-64 hover:bg-card hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-ring dark:hover:bg-rule dark:aria-pressed:bg-rule",
           className
         )}
       />

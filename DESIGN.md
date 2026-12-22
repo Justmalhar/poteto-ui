@@ -360,7 +360,7 @@ Decisions that differ from stock shadcn:
 | Popover, Hover Card, Tooltip | Float tier. Tooltip is `rounded-sm`, `text-ui`, 400ms in, instant out. | |
 | Dialog, Alert Dialog, Sheet, Drawer | `rounded-xl`, float tier, scrim `rgba(0,0,0,0.32)`. Dialog enters `scale: 0.98` to 1 over 220ms. Drawer is a bottom sheet with a 36 by 4 grabber. | |
 | Card, Item, Empty | Slab at `rounded-lg`, flat on `--pt-stage`, ring tier on `--background`. | bencho slabs |
-| Tabs, Toggle, Toggle Group | Segmented: wash track, white slab thumb that slides with `snappy`. Underline tabs slide an ink bar. | bencho:liq-toggle |
+| Tabs, Toggle, Toggle Group | Segmented: wash track, white slab thumb that slides with `snappy`. In dark the thumb is `rule`, so it sits above the track instead of reading as a hole. Underline tabs slide an ink bar. | bencho:liq-toggle |
 | Switch, Checkbox, Radio Group, Slider | Ink when on, `track` when off. Checkbox draws its tick with a path animation over 220ms. Switch thumb stretches on press. | bencho:liq-toggle, bencho:checklist |
 | Avatar | Circle, 20 / 24 / 32 / 40, initials on `wash`. Groups overlap by 6 with a 2px `--card` ring. | bencho:huddle |
 | Accordion, Collapsible | Separated by space, not rules. Chevron turns 180 degrees in 220ms; height uses `snappy`. | |
