@@ -36,6 +36,8 @@ type NewsletterProps = {
   description?: React.ReactNode
   /** Called with a valid address. Return a promise to hold the button until it settles; reject to show the error. */
   onSubscribe?: (email: string) => void | Promise<void>
+  /** Shown once it worked. */
+  successText?: (email: string) => React.ReactNode
   className?: string
 }
 
@@ -43,6 +45,7 @@ function FooterNewsletter({
   title = "The Poteto letter",
   description = "What shipped and what we learned, once a month.",
   onSubscribe,
+  successText = (address) => <>Subscribed. The next letter goes to {address}.</>,
   className,
 }: NewsletterProps) {
   const id = React.useId()
@@ -84,7 +87,7 @@ function FooterNewsletter({
       {subscribedEmail ? (
         <p role="status" className="mt-1 flex min-h-9 items-center gap-2 text-ui font-medium text-foreground">
           <CheckIcon aria-hidden className="size-4 shrink-0 text-ok" strokeWidth={2.5} />
-          <span className="min-w-0 break-words">Subscribed. The next letter goes to {subscribedEmail}.</span>
+          <span className="min-w-0 break-words">{successText(subscribedEmail)}</span>
         </p>
       ) : (
         <div className="mt-1 flex gap-1.5">

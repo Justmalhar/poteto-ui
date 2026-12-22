@@ -1,0 +1,35 @@
+{
+  "name": "status-page",
+  "title": "Status Page",
+  "description": "Tells customers what is wrong, who it touches and what to do until it is fixed",
+  "lead": "The headline is the problem in plain words, and the first thing under it is what a customer can do now, with a line to copy. Models are checked for slow first words and weaker answers as well as downtime, because that is how AI products usually fail.",
+  "tier": "template",
+  "category": "Site pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/status-page.tsx",
+    "src/components/templates/status-page-data.ts",
+    "src/components/templates/status-page-parts.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Tremor (concept): status monitoring blocks"],
+  "demos": [
+    { "id": "status-page-1", "title": "Slow in one region", "description": "Two problems no uptime check would catch: a slow first word and weaker answers" },
+    { "id": "status-page-2", "title": "Everything works", "description": "The quiet day. Get updates shows what happens when the sign up fails" },
+    { "id": "status-page-3", "title": "Outage on a phone", "description": "Most requests fail, batch jobs are paused, and the page says what not to do" }
+  ],
+  "props": [
+    { "name": "services", "type": "StatusService[]", "default": "SERVICES", "description": "One row per model or product, with one cell per region: a state and what was measured." },
+    { "name": "regions", "type": "string[]", "default": "REGIONS", "description": "Column names, in the order of the cells." },
+    { "name": "state", "type": "\"ok\" | \"slow\" | \"weak\" | \"partial\" | \"outage\" | \"maintenance\" | \"none\"", "description": "On a cell and on an incident. The worst one gives the page its headline." },
+    { "name": "incidents", "type": "StatusIncident[]", "default": "INCIDENTS", "description": "Open problems with impact, updates and advice. With none, the headline comes from the cells, so the page never claims health it did not measure." },
+    { "name": "advice", "type": "{ title: string; text: string; code?: string }[]", "description": "On StatusIncident. What a customer can do before the fix, with a line to copy." },
+    { "name": "planned", "type": "PlannedWork[]", "default": "PLANNED", "description": "Work announced ahead of time." },
+    { "name": "uptime", "type": "UptimeService[]", "default": "UPTIME", "description": "Days per service for the Uptime Tracker." },
+    { "name": "history", "type": "PastIncident[]", "default": "HISTORY", "description": "Closed problems, each with its cause and what changed." },
+    { "name": "updated", "type": "string", "default": "\"Checked at 09:52 UTC\"", "description": "When the cells were measured, already formatted." },
+    { "name": "onSubscribe", "type": "(email: string) => void | Promise<void>", "description": "Called with a valid address. Reject to show the error. Without it the button is hidden." },
+    { "name": "brand, support", "type": "{ name, mark, href }, { label, href } | null", "description": "The name in the header and the link beside it." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height and scrolls inside it." }
+  ]
+}

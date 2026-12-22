@@ -618,13 +618,10 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Threads and setup | Shared Conversation | Read-only transcript with a way to continue it yourself. | assistant-ui (concept): Shared conversation | v0.2 |
 | Threads and setup | Chat Settings | Personalization, model, memory, connectors and data controls with a save bar. | assistant-ui (concept): Settings panel | v0.2 |
 | Threads and setup | Onboarding | First-run steps that end in a working composer. | assistant-ui (concept): Onboarding | v0.2 |
-
----|---|---|---|
-| Chat Starter | Thread, Composer, Model picker, Empty state, Suggestions, Toasts. Wired to the Vercel AI SDK with one env key. The free starter. | boardui:application/agent-chat | v0.1 |
-| Agent Workspace | Sidebar with chat history (search, date groups), thread, a right panel for artifacts and tool output, Composer Panel. | boardui (concept): AI Chat | v0.2 |
-| Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | Later |
-| Image Studio | Prompt composer, generation cards in a grid, history rail. | boardui (concept): AI Image Generation | Later |
-| Generative Chat | Chat Starter plus the Generative UI cards bound to sample tools. | boardui (concept): Weather Chat, Stocks Chat | Later |
+| Site pages | Landing Page | The Sections tier composed from one content object: header, hero with the product at work, proof, pricing, questions, footer. | Poteto | v0.2 |
+| Site pages | Status Page | The worst incident as the headline, what to do now, updates, every service by region, 90 days, what was learned. Weaker answers count as trouble. | Poteto | v0.2 |
+| Site pages | API Reference | Endpoint list, fields, and a console that sends the request and shows each event as it arrives. | Poteto | v0.2 |
+| Site pages | Error Pages | Not found, broken, private, offline, deleted, maintenance. Each repeats what the person tried and offers the next step. | Poteto | v0.2 |
 
 ---
 

@@ -37,6 +37,8 @@ type QuickstartSectionProps = Omit<React.ComponentProps<"section">, "title"> & {
   defaultOutcome?: string
   /** The question the code asks, shown above the answer. */
   prompt?: string
+  /** The finished answer shown before anyone presses Run. */
+  answer?: string
   /** Yields what the run prints, writes and ends with. Stop aborts the signal. */
   onRun?: QuickstartRunner
   primaryAction?: SectionAction | null
@@ -46,7 +48,6 @@ type QuickstartSectionProps = Omit<React.ComponentProps<"section">, "title"> & {
 type Phase = "sending" | "streaming" | "done" | "error" | "stopped"
 type Run = { phase: Phase; log: TerminalLine[]; text: string; seconds?: number }
 
-const FINISHED: Run = { phase: "done", log: SAMPLE_LOG, text: QUICKSTART_ANSWER, seconds: 1.6 }
 const STARTED: Run = { phase: "sending", log: [], text: "" }
 
 function reduceRun(run: Run, event: QuickstartEvent | { type: "start" | "stop" }): Run {
@@ -127,6 +128,7 @@ function QuickstartSection({
   outcomes = QUICKSTART_OUTCOMES,
   defaultOutcome = outcomes[0]?.id,
   prompt = QUICKSTART_PROMPT,
+  answer = QUICKSTART_ANSWER,
   onRun = sampleRun,
   primaryAction = { label: "Get an API key", href: "#" },
   secondaryAction = { label: "Read the docs", href: "#" },
@@ -138,7 +140,7 @@ function QuickstartSection({
   const language = languages.find((item) => item.id === stored) ?? languages[0]
   const [outcomeId, setOutcomeId] = React.useState(defaultOutcome)
   const outcome = outcomes.find((item) => item.id === outcomeId) ?? outcomes[0]
-  const [run, dispatch] = React.useReducer(reduceRun, FINISHED)
+  const [run, dispatch] = React.useReducer(reduceRun, { phase: "done", log: SAMPLE_LOG, text: answer, seconds: 1.6 })
   const runButton = React.useRef<HTMLButtonElement>(null)
   const controller = React.useRef<AbortController>(null)
   const busy = run.phase === "sending" || run.phase === "streaming"

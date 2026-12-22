@@ -57,7 +57,7 @@ function HeroSection({
   const minimal = layout === "minimal"
 
   const calls = waitlist ? (
-    <WaitlistForm {...(typeof waitlist === "object" ? waitlist : {})} className={cn(!centered && "items-start")} />
+    <WaitlistForm {...(typeof waitlist === "object" ? waitlist : {})} className={cn(!centered && "items-start text-left")} />
   ) : (
     <SectionActions primary={primaryAction} secondary={secondaryAction} className={cn(!centered && "@md:items-center @md:justify-start items-start")} />
   )

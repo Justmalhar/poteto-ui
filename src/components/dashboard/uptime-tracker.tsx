@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { DashboardPanel, type DashboardPanelProps } from "@/components/dashboard/dashboard-panel"
 
-type UptimeStatus = "operational" | "slow" | "partial" | "outage" | "maintenance" | "none"
+type UptimeStatus = "operational" | "weak" | "slow" | "partial" | "outage" | "maintenance" | "none"
 
 type UptimeDay = {
   /** ISO date, YYYY-MM-DD, read as UTC. */
@@ -25,6 +25,8 @@ type UptimeTrackerProps = Omit<DashboardPanelProps, "title" | "children"> & {
 // Trouble stands taller than a good day, so the row still reads without color.
 const STATUS: Record<UptimeStatus, { label: string; tick: string }> = {
   operational: { label: "Operational", tick: "h-[38%] bg-ok" },
+  // On time, but scoring below normal. A plain uptime check never sees it.
+  weak: { label: "Weaker answers", tick: "h-[48%] bg-warn" },
   slow: { label: "Slow answers", tick: "h-[58%] bg-warn" },
   partial: { label: "Partly down", tick: "h-[80%] bg-ember" },
   outage: { label: "Down", tick: "h-full bg-destructive" },

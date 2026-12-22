@@ -289,17 +289,19 @@ function SiteHeader({
             {!user && signIn && <ActionButton action={signIn} variant="ghost" className="hidden text-ink-64 hover:text-foreground @3xl:inline-flex" />}
             {primaryAction && <ActionButton action={primaryAction} className="hidden @xs:inline-flex" />}
             {account}
-            <PhoneMenu
-              links={links}
-              active={active}
-              container={menuContainer}
-              actions={
-                <>
-                  {primaryAction && <ActionButton action={primaryAction} size="lg" />}
-                  {!user && signIn && <ActionButton action={signIn} size="lg" variant="secondary" />}
-                </>
-              }
-            />
+            {(links.length > 0 || primaryAction || (!user && signIn)) && (
+              <PhoneMenu
+                links={links}
+                active={active}
+                container={menuContainer}
+                actions={
+                  <>
+                    {primaryAction && <ActionButton action={primaryAction} size="lg" />}
+                    {!user && signIn && <ActionButton action={signIn} size="lg" variant="secondary" />}
+                  </>
+                }
+              />
+            )}
           </div>
         </div>
       </header>

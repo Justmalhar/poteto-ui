@@ -1,0 +1,30 @@
+{
+  "name": "landing-page",
+  "title": "Landing Page",
+  "description": "A finished product site, from header to footer, written in one content file",
+  "lead": "A whole marketing site for a support agent called Marlow. The product in the hero is real: open a ticket and approve the shipment. Every section is a line in one typed list, so you change the story, the order and the length in a single file.",
+  "tier": "template",
+  "category": "Site pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/landing-page.tsx",
+    "src/components/templates/landing-page-data.tsx",
+    "src/components/templates/landing-page-hero.tsx",
+    "src/components/templates/landing-page-scenes.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["Magic UI (concept): AI agent landing template"],
+  "demos": [
+    { "id": "landing-page-1", "title": "A support agent", "description": "Eleven sections for one product. Approve the shipment in the hero, then watch the refund further down" },
+    { "id": "landing-page-2", "title": "A model API on a phone", "description": "Same template, other content: code you can run and test results come first" },
+    { "id": "landing-page-3", "title": "Before launch", "description": "Two sections and a waitlist, for the weeks when there is nothing to buy yet" }
+  ],
+  "props": [
+    { "name": "content", "type": "LandingContent", "default": "MARLOW", "description": "Brand, header, sections and footer. Copy landing-page-data.tsx and write your own." },
+    { "name": "sections", "type": "LandingSection[]", "description": "On LandingContent. Each entry names a section and takes that section's own props. The order of the list is the order of the page." },
+    { "name": "section", "type": "\"hero\" | \"logos\" | \"how-it-works\" | \"bento\" | \"features\" | \"quickstart\" | \"benchmark\" | \"integrations\" | \"stats\" | \"testimonials\" | \"pricing\" | \"faq\" | \"cta\"", "description": "On LandingSection. Give an entry an id to link to it from the header." },
+    { "name": "header", "type": "SiteHeaderProps", "description": "On LandingContent. Links, announcement and actions." },
+    { "name": "footer", "type": "SiteFooterProps", "description": "On LandingContent. Link columns, newsletter, status and legal line." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height and scrolls inside it." }
+  ]
+}

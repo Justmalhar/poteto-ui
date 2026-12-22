@@ -1,0 +1,37 @@
+{
+  "name": "api-reference",
+  "title": "API Reference",
+  "description": "API docs where you send the request on the page and watch the answer arrive",
+  "lead": "Each endpoint sits beside a form that sends it. A streamed answer shows every event with its time, and pointing at an event marks the words it carried. The same form writes the curl, TypeScript and Python for the values you typed.",
+  "tier": "template",
+  "category": "Site pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/api-reference.tsx",
+    "src/components/templates/api-reference-data.ts",
+    "src/components/templates/api-reference-code.ts",
+    "src/components/templates/api-reference-console.tsx",
+    "src/components/templates/api-reference-response.tsx",
+    "src/components/templates/api-reference-docs.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["HorizonX (concept): developer docs shell"],
+  "demos": [
+    { "id": "api-reference-1", "title": "A streamed answer", "description": "Send it, then point at an event to see which words it carried. Set temperature to 2 to see a field error" },
+    { "id": "api-reference-2", "title": "A key that does not work", "description": "The error says what to do, and the test key gets you going again" },
+    { "id": "api-reference-3", "title": "An endpoint on its way out", "description": "A phone page with the last day it works and a link to what replaces it. No key yet" },
+    { "id": "api-reference-4", "title": "A stream that breaks", "description": "The words that arrived stay on the page next to what went wrong" }
+  ],
+  "props": [
+    { "name": "endpoints", "type": "ApiEndpoint[]", "default": "ENDPOINTS", "description": "Method, path, fields, errors, events and an example response. The page, the form and the code all come from it." },
+    { "name": "params", "type": "ApiParam[]", "description": "On ApiEndpoint. A field with options becomes a select, a boolean becomes a switch, and required fields are checked before sending." },
+    { "name": "deprecated", "type": "{ until: string; reason: string; replacement?: { id: string; label: string } }", "description": "On ApiEndpoint. Says when it stops and links to what replaces it." },
+    { "name": "onSend", "type": "(request: ApiRequest, signal: AbortSignal) => AsyncIterable<ApiReply>", "default": "sampleSend", "description": "Makes the call and yields status, event, body, error and done as they arrive. Stop aborts the signal." },
+    { "name": "defaultReply", "type": "ApiReply[]", "default": "RECORDED", "description": "A reply shown on the first endpoint before anyone sends." },
+    { "name": "defaultEndpoint, onEndpointChange", "type": "string, (id: string) => void", "description": "The endpoint to open, and a call when it changes, for your router." },
+    { "name": "defaultApiKey", "type": "string", "default": "\"\"", "description": "Fills the key field, for people who are signed in. The code samples never contain it." },
+    { "name": "testKey", "type": "string | null", "default": "TEST_KEY", "description": "A key anyone may use, offered beside the field. Null hides it." },
+    { "name": "brand", "type": "{ name: string; mark?: ReactNode; href?: string }", "description": "The name above the list of endpoints." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height and scrolls inside it." }
+  ]
+}

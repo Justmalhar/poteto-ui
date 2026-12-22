@@ -1,0 +1,38 @@
+{
+  "name": "error-pages",
+  "title": "Error Pages",
+  "description": "Seven dead ends told as a short chat, each with a way out",
+  "lead": "The address you tried is the question and the error is the reply. Covers not found, crashed, offline, no access and maintenance, plus the two a chat app meets most: a chat that was deleted and a chat that is private.",
+  "tier": "template",
+  "category": "Site pages",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/error-pages.tsx",
+    "src/components/templates/error-pages-data.ts",
+    "src/components/templates/error-pages-parts.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Untitled UI (concept): 404 sections"],
+  "demos": [
+    { "id": "error-pages-1", "title": "Page not found", "description": "Three close pages, and a field to ask for the right one. Try bread" },
+    { "id": "error-pages-2", "title": "Our fault", "description": "Tries again by itself and waits longer after a miss. The second try works" },
+    { "id": "error-pages-3", "title": "Private chat", "description": "On a phone. Open it with your other account, or ask for access" },
+    { "id": "error-pages-4", "title": "Offline", "description": "On a phone. The message you wrote waits on the page and sends when you are back" },
+    { "id": "error-pages-5", "title": "Deleted, no access and maintenance", "description": "Pick one. Each says who can help or when it ends" }
+  ],
+  "props": [
+    { "name": "kind", "type": "\"not-found\" | \"crashed\" | \"offline\" | \"no-access\" | \"maintenance\" | \"deleted-chat\" | \"private-chat\"", "description": "Picks the title, the text and the status code. Each has words that hold for any product." },
+    { "name": "tried", "type": "string", "description": "The address, or for offline the message that did not send." },
+    { "name": "title, description", "type": "string, ReactNode", "description": "Replace the default words with what you know, such as who deleted it and when." },
+    { "name": "matches", "type": "ErrorMatch[]", "description": "Links to pages close to the one they wanted." },
+    { "name": "onAsk", "type": "(text: string) => void | ErrorMatch[] | Promise<void | ErrorMatch[]>", "description": "Turns on the field at the bottom. Return matches to list them, or nothing if you open a chat." },
+    { "name": "actions", "type": "ErrorAction[]", "description": "Buttons or links. onAction may return a promise, and done is the line that replaces the button." },
+    { "name": "accounts, onSwitchAccount", "type": "ErrorAccount[], (id: string) => void | Promise<unknown>", "description": "Other accounts on this device. Reject with a message if that one cannot open it either." },
+    { "name": "onRetry", "type": "() => Promise<unknown>", "description": "Called by the button, by the countdown and when the browser is back online. Reject to keep waiting." },
+    { "name": "retryAfter", "type": "number", "description": "Seconds before the first try. It doubles after each miss, up to a minute." },
+    { "name": "backTitle", "type": "string", "default": "\"It works again\"", "description": "Replaces the title once a retry worked." },
+    { "name": "requestId", "type": "string", "description": "Shown with a copy button, for support." },
+    { "name": "links", "type": "{ label: string; href: string }[]", "description": "Quiet links beside the status code." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height." }
+  ]
+}

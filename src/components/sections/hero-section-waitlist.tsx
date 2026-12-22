@@ -72,14 +72,14 @@ function WaitlistForm({
   }
 
   return (
-    <div className={cn("flex w-full max-w-md flex-col items-center", className)}>
+    <div className={cn("flex w-full max-w-md flex-col items-center text-center", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {joined ? (
           <motion.div
             key="done"
             {...fade}
             role="status"
-            className="flex w-full flex-col items-center gap-2 text-center"
+            className="flex w-full flex-col gap-2 [align-items:inherit]"
           >
             <span className="grid size-10 place-items-center rounded-full bg-wash text-ok">
               <CheckIcon aria-hidden className="size-5" strokeWidth={2.5} />
@@ -99,7 +99,7 @@ function WaitlistForm({
             </Button>
           </motion.div>
         ) : (
-          <motion.form key="form" {...fade} noValidate onSubmit={submit} className="flex w-full flex-col items-center gap-2">
+          <motion.form key="form" {...fade} noValidate onSubmit={submit} className="flex w-full flex-col gap-2 [align-items:inherit]">
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>

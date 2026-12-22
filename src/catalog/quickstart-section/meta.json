@@ -19,6 +19,7 @@
     { "name": "defaultOutcome", "type": "string", "default": "the first outcome", "description": "The outcome picked at first." },
     { "name": "onRun", "type": "(request, signal) => AsyncIterable<QuickstartEvent>", "default": "sampleRun", "description": "Yields log, text, done and error events. Throwing ends the run as an error. Stop aborts the signal." },
     { "name": "prompt", "type": "string", "default": "sample question", "description": "The question the code asks, shown above the answer." },
+    { "name": "answer", "type": "string", "default": "sample answer", "description": "The finished answer shown before anyone presses Run." },
     { "name": "primaryAction", "type": "SectionAction | null", "default": "sample action", "description": "The button under the panel." },
     { "name": "secondaryAction", "type": "SectionAction | null", "default": "sample action", "description": "The quiet link beside it." },
     { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." }
