@@ -331,7 +331,10 @@ function ChartTooltipContent({
   )
 }
 
-const ChartLegend = RechartsPrimitive.Legend
+// Recharts measures the legend only when it mounts, so a new chart width needs a new legend to reserve the right height.
+function ChartLegend(props: React.ComponentProps<typeof RechartsPrimitive.Legend>) {
+  return <RechartsPrimitive.Legend key={RechartsPrimitive.useChartWidth()} {...props} />
+}
 
 function ChartLegendContent({
   className,
