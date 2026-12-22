@@ -57,11 +57,11 @@ export function ThemeLab() {
   const css = `:root, .dark {\n${Object.entries(tokens).map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}`
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-7 rounded-xl bg-stage p-6 [--card:var(--pt-stage)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="flex flex-col gap-7 rounded-xl bg-stage p-5 sm:p-6 [--card:var(--pt-stage)]">
         <div className="flex flex-col gap-2.5">
           <span id="accent-label" className="flex justify-between text-label font-medium">Accent <span className="font-normal text-muted-foreground">{accent}</span></span>
-          <RadioGroup aria-labelledby="accent-label" value={accent} onValueChange={(next) => setAccent(String(next))} className="flex gap-2.5">
+          <RadioGroup aria-labelledby="accent-label" value={accent} onValueChange={(next) => setAccent(String(next))} className="flex gap-2 sm:gap-2.5">
             {ACCENTS.map((entry) => (
               <Radio.Root key={entry.name} value={entry.name} aria-label={entry.name} style={{ background: entry.tokens["--primary"] }} className="press focus-ring size-10 rounded-full ring-foreground ring-offset-3 ring-offset-stage data-checked:ring-2" />
             ))}

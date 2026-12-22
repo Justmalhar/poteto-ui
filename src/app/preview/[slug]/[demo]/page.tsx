@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils"
 
 type Props = PageProps<"/preview/[slug]/[demo]">
 
+// Every demo is prerendered, so an unknown address waits for its own render and answers 404 instead of 200.
+export const ensureStatic = "navigation"
+
 export function generateStaticParams() {
   return catalog.flatMap((item) => item.demos.map((demo) => ({ slug: item.name, demo: demo.id })))
 }

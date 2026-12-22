@@ -1,6 +1,8 @@
 // The hero artwork as a scene with depth. coast-depth.webp holds two stacked maps: how near each pixel is,
 // and which pixels belong to the meadow and Poteto. The shader walks from near to far and stops at the first
-// surface it meets, so near things move more than far things and cover what is behind them.
+// surface it meets, so near things move more than far things and cover what is behind them. Surfaces are thin:
+// a ray can pass behind Poteto and find nothing, where the scene moved and left a gap. The gap is filled with
+// the background beside it, mirrored at the point where the ray went behind.
 
 const VERTEX = `attribute vec2 corner; varying vec2 uv;
 void main() { uv = vec2(corner.x, 1.0 - corner.y); gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0); }`
@@ -16,11 +18,16 @@ float matte(vec2 p) { return texture2D(map, vec2(p.x, 0.5 + clamp(p.y, 0.004, 0.
 
 void main() {
   vec2 p = uv;
+  float open = 1.0;
+  bool hit = false;
   for (int i = 0; i < 28; i++) {
     float layer = 1.0 - float(i) / 27.0;
     p = uv + shift * layer;
-    if (depth(p) >= layer - 0.02) break;
+    float gap = depth(p) - layer;
+    if (gap >= -0.02 && gap < 0.09) { hit = true; break; }
+    if (gap < 0.0) open = layer;
   }
+  if (!hit) p = uv + shift * (2.0 * open - depth(uv + shift * open));
   float near = depth(p);
 
   // Wind: the closest flowers and grass lean a little, more at the top of the blade.
