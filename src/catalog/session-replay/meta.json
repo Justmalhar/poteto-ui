@@ -1,0 +1,36 @@
+{
+  "name": "session-replay",
+  "title": "Session Replay",
+  "description": "Play an agent session back like a video, with every message, tool call and screen on one timeline",
+  "lead": "One agent session on one timeline: messages, model turns, tool calls and screens, with a step list that follows the playhead. Long waits are folded into a marked gap while the clock keeps the real time, and errors, approvals and cost jumps are marked so you can go straight to them. A running session has a live edge you can leave and return to.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/session-replay.tsx",
+    "src/components/dashboard/session-replay-timeline.tsx",
+    "src/components/dashboard/session-replay-steps.tsx",
+    "src/components/dashboard/session-replay-time.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "session-replay-1", "title": "Browser session", "description": "Opened at the first error, with an approval wait folded, a private step and a link to the moment" },
+    { "id": "session-replay-2", "title": "Coding session", "description": "No screens, 1h 43m on the clock and two long waits folded away, at 5 times the speed" },
+    { "id": "session-replay-3", "title": "Still running", "description": "New steps arrive at the live edge; scrub back to look around, then go to live" },
+    { "id": "session-replay-4", "title": "Narrow, private step", "description": "The steps sit under the screen, and a private step shows its time but not its content" },
+    { "id": "session-replay-5", "title": "Recording did not load", "description": "The panel says what is missing, and Retry brings the replay back" }
+  ],
+  "props": [
+    { "name": "title", "type": "React.ReactNode", "description": "Required. The job the session was for." },
+    { "name": "steps", "type": "SessionStep[]", "description": "Required. Steps in order. Each has an id, a kind (message, model, tool, screen or approval), a label, start and duration in seconds, and optional status, text, person, input, output, error, view, at, tokens, cost and private." },
+    { "name": "live", "type": "boolean", "default": "false", "description": "The session is still running. The panel opens at the live edge and offers a way back to it." },
+    { "name": "duration", "type": "number", "default": "the end of the last step", "description": "Session length in seconds. While live, send the time elapsed so far." },
+    { "name": "defaultTime", "type": "number", "default": "0", "description": "Seconds to open at, such as the moment in a shared link." },
+    { "name": "defaultSpeed", "type": "number", "default": "1", "description": "Playback speed to start with: 1, 2, 5 or 10." },
+    { "name": "foldAfter", "type": "number", "default": "10", "description": "Waits longer than this many seconds are folded on the timeline." },
+    { "name": "screen", "type": "{ width: number; height: number }", "default": "{ width: 800, height: 450 }", "description": "Pixel size of the screens. Every point is read against it." },
+    { "name": "linkFor", "type": "(seconds: number) => string", "description": "Returns the address of a moment. Adds a button that copies it." },
+    { "name": "state", "type": "DashboardPanelState", "default": "\"ready\"", "description": "Loading, empty or failed, as on Dashboard Panel." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Spread onto the panel, including description and action." }
+  ]
+}

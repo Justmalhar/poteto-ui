@@ -657,13 +657,15 @@ Dashboards are for watching agents, models and spend. Shells and Pages are full 
 | Charts | Trend Chart, Breakdown Chart, Model Usage, Token Budget, Latency Range, Activity Heatmap, Cost Waterfall, Uptime Tracker, Token Flow, Quality Cost Map, Agent Funnel, Cohort Retention, Volume Rate Chart |
 | Tables and lists | Data Table, Filter Bar, Task Board |
 | Activity | Activity Feed, Agent Lanes, Away Summary, Running Now |
-| Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue |
+| Agent ops | Agent Inbox, Trace Waterfall, Agent Tree, Review Queue, Session Replay, Run Compare, Session Wall |
 | Pages | Usage Dashboard, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics |
 
 - **States:** every block passes `state` to `DashboardPanel`: loading, empty or failed. The panel keeps the height its content takes, says what happened, and Retry keeps the focus.
 - **Unfinished periods** are hatched and stay out of every comparison and average.
 - **Small samples** are marked, and never win a comparison.
 - **One value axis per plot.** Two measures get two plots with a shared time axis.
+- **A run that did not finish never wins a comparison.**
+- **Live tiles keep their places.** New requests wait behind a button that says how many there are.
 - **Every chart has a table** or an equal list, reachable from the panel's title row.
 
 Base additions for dashboards: Date Range Picker, Tree View. AI additions: Inline Diff, Permission Request, Autonomy Dial, Model Router, Agent Roster, Code Diff, Voice Orb.

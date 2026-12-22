@@ -1,0 +1,30 @@
+{
+  "name": "run-compare",
+  "title": "Run Compare",
+  "description": "See where two runs of the same task part ways, and which one did it better",
+  "lead": "Two runs of the same task side by side: outcome, cost, time and tokens, then their steps matched up. Equal steps fold away, so the first place where the runs part is the first thing you read, with the changed words marked. A run that failed or is still going never wins on cost or time.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/run-compare.tsx",
+    "src/components/dashboard/run-compare-steps.tsx",
+    "src/components/dashboard/run-compare-align.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "run-compare-1", "title": "One failed", "description": "Two models on one task; they part where only one of them read the docs" },
+    { "id": "run-compare-2", "title": "Both finished", "description": "The second run is 44% faster, and the first difference shows why: it ran fewer tests" },
+    { "id": "run-compare-3", "title": "Still running", "description": "Steps match up as they arrive, and no winner is named until the run ends" },
+    { "id": "run-compare-4", "title": "No shared steps, narrow", "description": "Two runs that went different ways from the start, stacked for a side panel" }
+  ],
+  "props": [
+    { "name": "a", "type": "CompareRun", "description": "Required. The run to compare against: id, label, model, status, a one sentence outcome and its steps." },
+    { "name": "b", "type": "CompareRun", "description": "Required. The other run. Differences are read as b against a." },
+    { "name": "steps", "type": "CompareStep[]", "description": "On CompareRun: the steps in order, each with an id, name, duration in seconds and optional input, output, status, tokens and cost. Run totals are the sums of these." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Compare runs\"", "description": "Panel heading, usually the task." },
+    { "name": "onOpenRun", "type": "(run: CompareRun) => void", "description": "Adds a button to each run that opens it." },
+    { "name": "state", "type": "DashboardPanelState", "default": "\"ready\"", "description": "Loading, empty or failed, as on Dashboard Panel." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Spread onto the panel, including description and action." }
+  ]
+}

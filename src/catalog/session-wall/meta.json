@@ -1,0 +1,33 @@
+{
+  "name": "session-wall",
+  "title": "Session Wall",
+  "description": "Watch six or two hundred agents at once, with the ones that need you first",
+  "lead": "A wall of agent sessions for the person watching over them. Each tile says what the agent is doing right now, the ones that need a person come first, and no tile moves while you read. New requests wait behind a button until you ask for them. Filter by status or agent, pause the updates, and open a tile to answer it.",
+  "tier": "dashboard",
+  "category": "Agent ops",
+  "release": "v0.2",
+  "files": [
+    "src/components/dashboard/session-wall.tsx",
+    "src/components/dashboard/session-wall-tile.tsx",
+    "src/components/dashboard/session-wall-sheet.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "session-wall-1", "title": "Six sessions", "description": "Large tiles with screens and output; two wait for an answer and one has gone quiet" },
+    { "id": "session-wall-2", "title": "A team of 24", "description": "Live updates in place, while new requests collect behind a button in the title row" },
+    { "id": "session-wall-3", "title": "A fleet of 200", "description": "Compact tiles with one clock for all of them, and off-screen tiles left unpainted" },
+    { "id": "session-wall-4", "title": "Paused, narrow", "description": "Updates held while you read, with a count of what has changed since" }
+  ],
+  "props": [
+    { "name": "sessions", "type": "WallSession[]", "description": "Required. Each has an id, agent, task, status (needs-you, running, failed, idle or done), activity and startedAt, and optional seenAt, lines, view and cost. Send a new object only for a session that changed." },
+    { "name": "now", "type": "number", "description": "Required. The current time in seconds, on the same clock as startedAt. The wall has no timer of its own." },
+    { "name": "title", "type": "React.ReactNode", "default": "\"Sessions\"", "description": "Panel heading." },
+    { "name": "density", "type": "\"large\" | \"medium\" | \"compact\"", "default": "from the number of sessions", "description": "Tile size. Large tiles show the screen or the latest output." },
+    { "name": "staleAfter", "type": "number", "default": "60", "description": "Seconds without news before a running tile says so." },
+    { "name": "defaultPaused", "type": "boolean", "default": "false", "description": "Start with the updates held." },
+    { "name": "onRespond", "type": "(id: string, answer: \"approve\" | \"decline\") => void", "description": "Adds Approve and Decline to the sheet of a session that needs a person." },
+    { "name": "onOpenSession", "type": "(id: string) => void", "description": "Adds a button to the sheet that opens the session in full." },
+    { "name": "state", "type": "DashboardPanelState", "default": "\"ready\"", "description": "Loading, empty or failed, as on Dashboard Panel." },
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"children\">", "description": "Spread onto the panel." }
+  ]
+}
