@@ -1,0 +1,27 @@
+{
+  "name": "image-viewer",
+  "title": "Image Viewer",
+  "description": "Open a picture from a chat or gallery and look closely, with zoom, pan and keys",
+  "lead": "The picture grows out of its thumbnail and goes back to it. Zoom with the wheel, a pinch, a double click or the keys, and the point under your finger stays put. A long screenshot opens at its top at a size you can read, instead of shrinking to a thread.",
+  "tier": "base",
+  "category": "Overlays",
+  "release": "v0.2",
+  "files": ["src/components/ui/image-viewer.tsx", "src/components/ui/image-viewer-view.ts"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "inspiration": ["beui image viewer (concept)", "kobra lightbox (concept)"],
+  "demos": [
+    { "id": "image-viewer-1", "title": "Four concepts in a chat", "description": "Open one, zoom in on the small print, and pick it from the viewer" },
+    { "id": "image-viewer-2", "title": "Very tall and very wide", "description": "A full page capture that scrolls, and a panorama you travel along" },
+    { "id": "image-viewer-3", "title": "Not ready and broken", "description": "One ready, one still being made, and one that failed with a way to try again" },
+    { "id": "image-viewer-4", "title": "Inside a panel", "description": "Covers a narrow side panel instead of the page, and opens from a button too" }
+  ],
+  "props": [
+    { "name": "images", "type": "ViewerImage[]", "description": "Required. Each has alt, and can have src, title, caption, width, height and download. Leave src out while it is being made." },
+    { "name": "ImageViewerTrigger index", "type": "number", "description": "Required. Wraps a thumbnail and opens that picture." },
+    { "name": "open", "type": "boolean", "description": "Opens it from your own state. Pairs with onOpenChange." },
+    { "name": "index", "type": "number", "description": "The picture on show. Pairs with onIndexChange." },
+    { "name": "actions", "type": "(image, index) => ReactNode", "description": "Buttons in the top bar for the picture on show, such as Edit." },
+    { "name": "onDownload", "type": "(image, index) => void", "description": "Replaces the download link, for files that need a signed address." },
+    { "name": "container", "type": "RefObject<HTMLElement>", "description": "Covers this element instead of the page." }
+  ]
+}

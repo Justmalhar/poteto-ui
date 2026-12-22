@@ -1,0 +1,27 @@
+{
+  "name": "image-compare",
+  "title": "Image Compare",
+  "description": "Two versions of one picture behind a divider you drag, or swapped while you hold",
+  "lead": "For before and after an edit, or the same prompt on two models. Slide the divider for a large change, or hold to flip for a small one. It works while the second picture is still being made.",
+  "tier": "base",
+  "category": "Display",
+  "release": "v0.2",
+  "files": ["src/components/ui/image-compare.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc image compare (concept)", "beui before after slider (concept)"],
+  "demos": [
+    { "id": "image-compare-1", "title": "Before and after an edit", "description": "Drag, press anywhere, or use the arrow keys to move the divider" },
+    { "id": "image-compare-2", "title": "Hold to flip", "description": "Swaps the pictures in place, which shows a small change best" },
+    { "id": "image-compare-3", "title": "Top and bottom", "description": "A divider that moves up and down, with its position shown outside" },
+    { "id": "image-compare-4", "title": "Making and failed", "description": "One side that arrives after six seconds, and one that did not load" }
+  ],
+  "props": [
+    { "name": "before", "type": "CompareImage", "description": "Required. The left or top picture: src, alt and label. Leave src out while it is being made." },
+    { "name": "after", "type": "CompareImage", "description": "Required. The right or bottom picture." },
+    { "name": "mode", "type": "\"slide\" | \"flip\"", "default": "\"slide\"", "description": "Flip shows the before picture while you hold. A short press keeps it." },
+    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "Which way the divider moves." },
+    { "name": "ratio", "type": "number", "default": "4 / 3", "description": "Width divided by height. Reserves the space before anything loads." },
+    { "name": "position", "type": "number", "description": "How much of the before picture shows, 0 to 100. Pairs with onPositionChange." },
+    { "name": "defaultPosition", "type": "number", "default": "50", "description": "Where the divider starts." }
+  ]
+}

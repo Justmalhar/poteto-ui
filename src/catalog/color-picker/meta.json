@@ -1,0 +1,26 @@
+{
+  "name": "color-picker",
+  "title": "Color Picker",
+  "description": "Choose a color by eye or by code, and see at once if text in it can be read",
+  "lead": "For theme settings and image tools. Drag, type a hex, take a color from the screen where the browser allows it, or reuse a saved one. Given a background, it says whether text in that color can be read and offers the nearest shade that can.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/color-picker.tsx", "src/components/ui/color-picker-color.ts"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc color picker (concept)", "kobra color picker (concept)", "beui color picker (concept)"],
+  "demos": [
+    { "id": "color-picker-1", "title": "A brand color", "description": "Themes a chat preview, saves colors, and checks them on white" },
+    { "id": "color-picker-2", "title": "In a popover", "description": "A mask color with opacity, opened from a row in a settings panel" },
+    { "id": "color-picker-3", "title": "Hard to read", "description": "Two colors that fail on their background, each with a one press fix, and one that passes" },
+    { "id": "color-picker-4", "title": "Narrow, with greys", "description": "Go to black or white and back, and the hue stays where you left it" }
+  ],
+  "props": [
+    { "name": "value", "type": "string", "description": "Hex with 3, 4, 6 or 8 digits. Pairs with onValueChange, which gets 6, or 8 when see-through." },
+    { "name": "defaultValue", "type": "string", "default": "\"#3d7bff\"", "description": "Where it starts when it keeps its own state." },
+    { "name": "alpha", "type": "boolean", "default": "false", "description": "Adds an opacity strip." },
+    { "name": "swatches", "type": "{ value, label }[]", "description": "Saved colors, each with a name that is read out." },
+    { "name": "onSave", "type": "(value: string) => void", "description": "Adds a button that saves the color. You add it to swatches." },
+    { "name": "contrastWith", "type": "{ value, label }", "description": "The background to check against. Shows the ratio, a verdict and a fix." }
+  ]
+}

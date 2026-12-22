@@ -1,0 +1,28 @@
+{
+  "name": "banner",
+  "title": "Banner",
+  "description": "One line at the top for news, an outage, a trial that ends or a read only mode",
+  "lead": "A strip for what everyone on the page has to know. Several of them share one line with the most urgent first, and it never turns by itself. It is there from the first paint and keeps its height as you step through, so the page does not jump.",
+  "tier": "base",
+  "category": "Feedback",
+  "release": "v0.2",
+  "files": ["src/components/ui/banner.tsx"],
+  "dependencies": ["class-variance-authority", "lucide-react"],
+  "inspiration": ["uiarc announcement bar (concept)", "transitions.dev banner stacking (concept)"],
+  "demos": [
+    { "id": "banner-1", "title": "Three in one line", "description": "An outage, a trial and some news, ranked by urgency, each with one action" },
+    { "id": "banner-2", "title": "Tones", "description": "Read only, a budget nearly spent, an outage and its end" },
+    { "id": "banner-3", "title": "An outage from start to end", "description": "Read out as it appears, checks again, then says it is over" },
+    { "id": "banner-4", "title": "In a narrow panel", "description": "Wraps to a few lines, and one that cannot be dismissed" }
+  ],
+  "props": [
+    { "name": "variant", "type": "\"default\" | \"warn\" | \"destructive\" | \"ok\"", "default": "\"default\"", "description": "The tone, with the same names as Alert. In a queue it also sets the order." },
+    { "name": "title", "type": "ReactNode", "description": "The few words that matter most. children holds the rest of the line." },
+    { "name": "action", "type": "ReactNode", "description": "One button or link." },
+    { "name": "open", "type": "boolean", "description": "Folds the banner away or back. Without it, the close button hides it." },
+    { "name": "onDismiss", "type": "() => void", "description": "Shows the close button. Store the answer, and read it on the server so the banner is never drawn." },
+    { "name": "announce", "type": "\"off\" | \"status\" | \"alert\"", "default": "\"off\"", "description": "Read out when it appears. Use alert only for an outage that has just started." },
+    { "name": "BannerQueue items", "type": "BannerItem[]", "description": "Required. The same fields with an id, and dismissible set to false for one that has to stay." },
+    { "name": "BannerQueue onDismiss", "type": "(id: string) => void", "description": "Called with the id. Leave that item out of items next time." }
+  ]
+}

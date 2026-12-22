@@ -1,0 +1,30 @@
+{
+  "name": "audio-trim",
+  "title": "Audio Trim",
+  "description": "Keep one part of a recording, with exact times and a button that cuts silence",
+  "lead": "Two handles on the waveform pick the part to keep, to a tenth of a second by key. Play only that part before you send it, or cut the silence at both ends in one press. It draws the loudness you give it and never loads or decodes audio itself.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/audio-trim.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["React Bits trim range (concept)", "bencho audio trim (concept)"],
+  "demos": [
+    { "id": "audio-trim-1", "title": "A voice note", "description": "Drag the handles or use the arrow keys, play the kept part, then send it" },
+    { "id": "audio-trim-2", "title": "Shortest and longest", "description": "A voice sample of 10 to 30 seconds that says when it reaches a limit" },
+    { "id": "audio-trim-3", "title": "Not ready to trim", "description": "Decoding, no sound found, and one that failed and works on the next try" },
+    { "id": "audio-trim-4", "title": "Narrow", "description": "In 300 pixels, with silence at both ends to cut" }
+  ],
+  "props": [
+    { "name": "peaks", "type": "number[]", "description": "Loudness from 0 to 1, evenly spaced. Leave out while decoding." },
+    { "name": "duration", "type": "number", "description": "Required. Length of the recording in seconds." },
+    { "name": "value", "type": "[start, end]", "description": "The kept part in seconds. Pairs with onValueChange." },
+    { "name": "min", "type": "number", "default": "0.5", "description": "Shortest part in seconds. max sets the longest." },
+    { "name": "playing", "type": "boolean", "default": "false", "description": "Shows Pause. Your audio element does the playing." },
+    { "name": "time", "type": "number", "description": "Where playback is, in seconds. Draws the playhead." },
+    { "name": "onPlayingChange", "type": "(playing: boolean) => void", "description": "Play from the start of the part, or stop. Called with false at its end." },
+    { "name": "failed", "type": "boolean", "default": "false", "description": "Says the recording could not be read." },
+    { "name": "onRetry", "type": "() => void", "description": "Adds a button when it failed or holds no sound." },
+    { "name": "children", "type": "ReactNode", "description": "Buttons that use the result, such as Send." }
+  ]
+}
