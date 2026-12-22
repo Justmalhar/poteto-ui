@@ -1,0 +1,33 @@
+{
+  "name": "diagram-answer",
+  "title": "Diagram Answer",
+  "description": "A flow, a loop or a tree drawn from plain data, with every step readable as a list",
+  "lead": "Send steps and links, and the card works out the drawing. It reads left to right when there is room and top to bottom on a phone. Pick a step to see what leads there and what comes next, or switch to the numbered list.",
+  "tier": "generative",
+  "category": "Data",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/diagram-answer.tsx",
+    "src/components/generative/diagram-answer-layout.ts",
+    "src/components/generative/diagram-answer-data.ts"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["assistant-ui Mermaid diagram (concept)"],
+  "demos": [
+    { "id": "diagram-answer-1", "title": "A decision", "description": "A refund process with two ways through; pick a step to follow it" },
+    { "id": "diagram-answer-2", "title": "A running job", "description": "A deploy that looped once and now waits for you" },
+    { "id": "diagram-answer-3", "title": "Being drawn", "description": "Left to right when there is room, and steps make way as each new one arrives" },
+    { "id": "diagram-answer-4", "title": "A tree with a loose end", "description": "One link leads nowhere, and the card says so and asks for a fix" },
+    { "id": "diagram-answer-5", "title": "As a list", "description": "The same process as numbered steps" }
+  ],
+  "props": [
+    { "name": "data", "type": "DiagramData", "description": "The tool output: title, summary, nodes (label, detail, note, kind, status) and edges (from, to, label). Without it the card shows loading." },
+    { "name": "streaming", "type": "boolean", "default": "false", "description": "Set while nodes still arrive. Links to nodes that are not here yet wait quietly." },
+    { "name": "defaultView", "type": "\"diagram\" | \"list\"", "default": "\"diagram\", or \"list\" above 24 nodes", "description": "How it opens." },
+    { "name": "direction", "type": "\"auto\" | \"down\" | \"right\"", "default": "\"auto\"", "description": "Auto reads left to right when that fits, and top to bottom otherwise." },
+    { "name": "defaultNodeId", "type": "string", "description": "The step that starts picked." },
+    { "name": "onRepair", "type": "(broken: DiagramEdge[]) => void", "description": "Adds a button that asks the model to fix links that lead nowhere." },
+    { "name": "actions", "type": "ReactNode", "description": "Extra footer pills after Copy as Mermaid." },
+    { "name": "state", "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"", "default": "\"ready\"", "description": "The shared answer card states, for when the tool itself is loading or failed." }
+  ]
+}

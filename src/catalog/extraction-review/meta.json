@@ -1,0 +1,34 @@
+{
+  "name": "extraction-review",
+  "title": "Extraction Review",
+  "description": "Check what a model read from a document, with each field linked to the place it came from",
+  "lead": "Pick a field and the page moves to the words it was read from. Only the doubtful ones ask for a decision, each with a reason in plain words, and Enter moves to the next. What you change comes back as a list of corrections.",
+  "tier": "generative",
+  "category": "Data",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/extraction-review.tsx",
+    "src/components/generative/extraction-review-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Affect UI extraction review (concept)", "Orb UI form card (concept)"],
+  "demos": [
+    { "id": "extraction-review-1", "title": "Invoice", "description": "A smudged digit, a date that reads two ways and an empty PO number" },
+    { "id": "extraction-review-2", "title": "Still reading", "description": "Fields arrive one by one, and nothing opens until the last one is in" },
+    { "id": "extraction-review-3", "title": "Two pages, one impossible date", "description": "A lease with an end date that does not exist and a save that fails once" },
+    { "id": "extraction-review-4", "title": "Receipt on a phone", "description": "One handwritten number to check, and the correction kept as a test case" }
+  ],
+  "props": [
+    { "name": "data", "type": "ExtractionData", "description": "The tool output: title, source file, pages (an image or positioned text) and fields with a status, a reason, other readings and the box they were read from." },
+    { "name": "status", "type": "\"review\" | \"saving\" | \"saved\" | \"failed\"", "default": "\"review\"", "description": "Where the accepted fields stand. Set it from your request." },
+    { "name": "defaultFieldId", "type": "string", "default": "the first field in doubt", "description": "The field that starts open." },
+    { "name": "validate", "type": "(field: ExtractionField, value: string) => string | undefined", "description": "Returns what is wrong with a typed value. The field then stays open with that sentence." },
+    { "name": "onAccept", "type": "(result: ExtractionResult) => void", "description": "Called once nothing is in doubt, with every value and a list of what the person changed." },
+    { "name": "acceptLabel", "type": "string", "default": "\"Use these details\"", "description": "Names what happens next, such as \"Book the invoice\"." },
+    { "name": "actions", "type": "ReactNode", "description": "Extra footer pills." },
+    { "name": "state", "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"", "default": "\"ready\"", "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading." },
+    { "name": "updated", "type": "string", "description": "Shown beside the source when state is \"stale\"." },
+    { "name": "error", "type": "string", "description": "Error copy for the alert when state is \"error\"." },
+    { "name": "onRetry", "type": "() => void", "description": "Adds a Retry pill to the error alert." }
+  ]
+}

@@ -576,6 +576,12 @@ Answer cards an assistant renders inside its message from a tool result. All sha
 | Table answer | Sortable table with sticky header, `text-ui` rows at 36px, numeric columns right-aligned with tabular numerals, CSV copy. | boardui:application/data-table | v0.2 |
 | Chart answer | Bar, line, area and donut, palette from 2.5, mono toggle, hover dims siblings to 0.22. | bencho:budget-donut, bencho:stacked-bars | Later |
 | Calendar event | Date block, title, time range, attendees stack, Add to calendar pill. | Poteto | Later |
+| Extraction review | The page beside the fields read from it. Picking a field moves the page to its words. Doubt comes with a written reason, and corrections go back as test cases. | Poteto | v0.2 |
+| Email draft | Recipients, subject and text to edit, one press rewrites that keep the sentences the person wrote, and checks before Send. Send names who gets it. | Poteto | v0.2 |
+| Checkout | Items, charges and one exact total. A yes covers one total, currency and seller. Lines that do not add up block payment. The payment field belongs to the provider. | Poteto | v0.2 |
+| Diagram | A flow laid out from nodes and links, loops included, with the same steps as a numbered list and a Mermaid copy. | Poteto | v0.2 |
+| Scenario | A forecast with a likely range against a baseline, and sliders for its inputs. Every input says whether it is known or a guess. | Poteto | v0.2 |
+| App frame | An app from a tool server in a sandbox of its own, with the rights it asked for. Rules in 10.3.29. | Poteto | v0.2 |
 
 ### 10.5 Templates
 

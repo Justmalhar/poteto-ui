@@ -1,0 +1,36 @@
+{
+  "name": "checkout-card",
+  "title": "Checkout Card",
+  "description": "Let an assistant buy something only after a clear yes to one exact total",
+  "lead": "A yes covers one total from one seller. If either changes, the button asks you to accept the new one before it can pay. The card adds up the lines itself and stops when they do not match, and card numbers stay with your payment provider.",
+  "tier": "generative",
+  "category": "Commerce",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/checkout-card.tsx",
+    "src/components/generative/checkout-card-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Orb UI checkout card (concept)", "assistant-ui cart and receipt (concept)"],
+  "demos": [
+    { "id": "checkout-card-1", "title": "Ready to pay", "description": "Three items, two saved cards and the total next to the button" },
+    { "id": "checkout-card-2", "title": "The price moved", "description": "Delivery now costs $5.50, so the new total needs its own yes" },
+    { "id": "checkout-card-3", "title": "Sold out", "description": "Remove the item that is gone, wait for a new total, then accept it" },
+    { "id": "checkout-card-4", "title": "Declined, then a bank check", "description": "A new card in the provider's own form, on a phone's width" },
+    { "id": "checkout-card-5", "title": "Afterwards", "description": "The receipt, a refund and a purchase you turned down" }
+  ],
+  "props": [
+    { "name": "order", "type": "CheckoutOrder", "description": "The shop's quote: id, seller, items, charges, total, currency, delivery and terms. Without it the card shows loading." },
+    { "name": "status", "type": "CheckoutStatus", "default": "{ type: \"ready\" }", "description": "One of ready, checking, paying, verify, paid, declined, refunded or cancelled, with what each one needs." },
+    { "name": "seenTotal", "type": "number", "description": "The total the person saw before, if the price has moved since then. A total that changes while the card is open is caught without it." },
+    { "name": "methods", "type": "CheckoutMethod[]", "description": "Saved ways to pay, such as \"Visa ending 4242\"." },
+    { "name": "payment", "type": "ReactNode", "description": "Your payment provider's own element. The card never asks for a card number itself." },
+    { "name": "paymentReady", "type": "boolean", "default": "true", "description": "Set false until the provider's element says it is complete." },
+    { "name": "provider", "type": "string", "description": "Who handles the payment. Adds a line that says so." },
+    { "name": "onPay", "type": "(approval: CheckoutApproval) => void", "description": "Called with the quote id, seller, total, currency and method the person agreed to. Refuse it on the server if the quote has changed." },
+    { "name": "onCancel", "type": "() => void", "description": "Adds a Do not buy button." },
+    { "name": "onRefresh", "type": "() => void", "description": "Adds a button that asks for a new quote when the numbers are wrong or something is sold out." },
+    { "name": "onRemoveItem", "type": "(id: string) => void", "description": "Adds Remove to sold out items. Send back a new quote afterwards." },
+    { "name": "state", "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"", "default": "\"ready\"", "description": "The shared answer card states, for when the tool itself is loading or failed." }
+  ]
+}

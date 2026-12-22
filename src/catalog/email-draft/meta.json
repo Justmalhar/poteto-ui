@@ -1,0 +1,39 @@
+{
+  "name": "email-draft",
+  "title": "Email Draft",
+  "description": "Review, change and send a message the assistant wrote, with a check before it leaves",
+  "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text.",
+  "tier": "generative",
+  "category": "Communication",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/email-draft.tsx",
+    "src/components/generative/email-draft-data.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["Orb UI email card (concept)"],
+  "demos": [
+    { "id": "email-draft-1", "title": "Ready to send", "description": "Add a sentence, ask for a shorter version, then send it and take it back" },
+    { "id": "email-draft-2", "title": "Caught before sending", "description": "A blank left in the text and an attachment that is not there" },
+    { "id": "email-draft-3", "title": "Being written", "description": "The text arrives live, nobody is on the To line yet, and the first send fails" },
+    { "id": "email-draft-4", "title": "Chat message", "description": "The same card for a channel, with a check of your own" }
+  ],
+  "props": [
+    { "name": "message", "type": "EmailMessage", "description": "The tool output: to, cc, subject, body and attachments. Without it the card shows loading." },
+    { "name": "onChange", "type": "(message: EmailMessage) => void", "description": "Every edit the person makes. Pass the message back in." },
+    { "name": "status", "type": "\"drafting\" | \"ready\" | \"rewriting\" | \"sending\" | \"sent\" | \"failed\"", "default": "\"ready\"", "description": "Where the draft stands. Set the new body and \"ready\" together when a rewrite lands." },
+    { "name": "kind", "type": "\"email\" | \"message\"", "default": "\"email\"", "description": "A message has no subject, no Cc and no address checks." },
+    { "name": "from", "type": "string", "description": "The account it is sent from." },
+    { "name": "organization", "type": "{ name: string; domain: string }", "description": "Your company. People on any other domain are pointed out." },
+    { "name": "warnings", "type": "string[]", "description": "Your own checks, one sentence each. They ask for a second press before sending." },
+    { "name": "rewrites", "type": "string[]", "default": "[\"Shorter\", \"Warmer\", \"More direct\"]", "description": "One press instructions for the model." },
+    { "name": "onRewrite", "type": "(instruction: string, keep: string[]) => void", "description": "Asks for a rewrite. The second argument holds the sentences the person wrote, for the model to leave alone." },
+    { "name": "onSend", "type": "(message: EmailMessage) => void", "description": "Called only by a press on Send, or by the second press when something needs a look." },
+    { "name": "onUndo", "type": "() => void", "description": "Adds Undo to a sent message. Pass it only while the message can still be taken back." },
+    { "name": "onAttach", "type": "() => void", "description": "Adds an Attach button. Open your file picker and put the file on the message." },
+    { "name": "sentAt", "type": "string", "description": "Shown once sent, such as \"Today, 9:42 AM\"." },
+    { "name": "problem", "type": "string", "description": "Why sending failed, in one sentence." },
+    { "name": "actions", "type": "ReactNode", "description": "Extra footer pills after Send." },
+    { "name": "state", "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"", "default": "\"ready\"", "description": "The shared answer card states, for when the tool itself is loading or failed." }
+  ]
+}

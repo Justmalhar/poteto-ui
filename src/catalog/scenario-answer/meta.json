@@ -1,0 +1,32 @@
+{
+  "name": "scenario-answer",
+  "title": "Scenario Answer",
+  "description": "Move one assumption and watch the forecast change, with every guess marked as a guess",
+  "lead": "Each input says whether it was read somewhere or guessed. Move one and your own function works out the new forecast, drawn as a range against the baseline on a scale that holds still. Past what has been seen before, the card calls it a rough sketch.",
+  "tier": "generative",
+  "category": "Data",
+  "release": "v0.2",
+  "files": [
+    "src/components/generative/scenario-answer.tsx",
+    "src/components/generative/scenario-answer-data.ts"
+  ],
+  "dependencies": ["lucide-react", "recharts"],
+  "inspiration": ["Orb UI scenario card (concept)"],
+  "demos": [
+    { "id": "scenario-answer-1", "title": "Next year's revenue", "description": "Four inputs, two of them guesses, with saved scenarios and an explanation" },
+    { "id": "scenario-answer-2", "title": "Worked out on a server", "description": "Each change takes a moment, and past 80% there is not enough data" },
+    { "id": "scenario-answer-3", "title": "Outside what is known", "description": "Two inputs go past anything seen so far, so the range is only a sketch" },
+    { "id": "scenario-answer-4", "title": "On a phone", "description": "Two inputs under the chart, from the baseline" }
+  ],
+  "props": [
+    { "name": "data", "type": "ScenarioData", "description": "The tool output: title, measure, inputs with their basis (known or guess), and the baseline forecast. Without it the card shows loading." },
+    { "name": "calculate", "type": "(values: ScenarioValues) => ScenarioForecast | null | Promise<ScenarioForecast | null>", "description": "Your model. Return null when there is not enough data. An older answer that arrives late is ignored." },
+    { "name": "scenarios", "type": "ScenarioPreset[]", "description": "Saved sets of values, shown next to the baseline." },
+    { "name": "defaultScenario", "type": "{ values: ScenarioValues; forecast: ScenarioForecast }", "description": "Starts from other values than the baseline." },
+    { "name": "onSave", "type": "(values: ScenarioValues, forecast: ScenarioForecast) => void", "description": "Adds a save button. Add the values to scenarios with a name." },
+    { "name": "onExplain", "type": "(values: ScenarioValues, forecast: ScenarioForecast) => void", "description": "Adds a button that asks the model why the forecast moved." },
+    { "name": "explanation", "type": "string", "description": "The model's answer. It goes away when an input moves again." },
+    { "name": "actions", "type": "ReactNode", "description": "Extra footer pills." },
+    { "name": "state", "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"", "default": "\"ready\"", "description": "The shared answer card states, for when the tool itself is loading or failed." }
+  ]
+}
