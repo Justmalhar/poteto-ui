@@ -1,0 +1,26 @@
+{
+  "name": "swipe-row",
+  "title": "Swipe Row",
+  "description": "Swipe a row to archive, snooze or delete it, with the same actions in a menu",
+  "lead": "A short swipe shows the actions, a full swipe runs the first one, and the row turns into an Undo. Only one row stays open. The menu is built from the same list of actions and cannot be left out, so mouse, keyboard and screen reader users get everything too.",
+  "tier": "base",
+  "category": "Data",
+  "release": "v0.2",
+  "files": ["src/components/ui/swipe-row.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react", "motion"],
+  "inspiration": ["uiarc swipe actions (concept)"],
+  "demos": [
+    { "id": "swipe-row-1", "title": "Inbox", "description": "Conversations to archive or snooze to the left, and mark as read to the right" },
+    { "id": "swipe-row-2", "title": "Every state", "description": "At rest, open on each side, and done with an Undo" },
+    { "id": "swipe-row-3", "title": "Approvals", "description": "Allow a tool with one swipe and deny it with the other, on a narrow screen" },
+    { "id": "swipe-row-4", "title": "200 rows", "description": "A long archive where every row shares one menu" }
+  ],
+  "props": [
+    { "name": "actions", "type": "[SwipeAction, ...SwipeAction[]]", "description": "Required, at least one. The first on each side sits at the edge and runs on a full swipe. All of them fill the menu." },
+    { "name": "label", "type": "string", "description": "Required. What the row is. Names its menu." },
+    { "name": "done", "type": "{ label: string; onUndo?: () => void } | null", "description": "Set it after an action to show what happened and an Undo button. Clear it to bring the row back." },
+    { "name": "defaultOpen", "type": "\"start\" | \"end\"", "description": "Shows the actions of one side at first." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Turns off the swipe and the menu." },
+    { "name": "SwipeRowGroup", "type": "component", "description": "Wraps a list, so one row is open at a time and all share one menu." }
+  ]
+}

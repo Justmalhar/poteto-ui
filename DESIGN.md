@@ -344,7 +344,7 @@ Release targets: **v0.1** is the minimum to build a complete chat app. **v0.2** 
 
 ### 10.2 Base
 
-Poteto owns its base layer the way shadcn does: source files in the registry, built on Radix primitives, restyled to this file. The set is shadcn's full catalog plus Watermelon UI's Input Mask, so any shadcn screen can be rebuilt in Poteto. Every AI element is composed from these and never reaches for a raw Radix primitive or a one-off button.
+Poteto owns its base layer the way shadcn does: source files in the registry, built on Base UI primitives, restyled to this file. The set is shadcn's full catalog plus Watermelon UI's Input Mask, so any shadcn screen can be rebuilt in Poteto. Every AI element is composed from these and never reaches for a raw Base UI primitive or a one-off button.
 
 Every base component ships several named demos, the way Watermelon UI shows 10 to 38 variants per component (`Button 1` to `Button 38`, each with a one-line description of exactly what it shows). Poteto's minimum is 4 demos per component, covering default, sizes, states (disabled, loading, invalid), and one composition seen in chat UIs.
 
@@ -370,6 +370,18 @@ Decisions that differ from stock shadcn:
 | Calendar, Date Picker | Day cells 36px circles, today ringed, selected ink, range in `wash`. | |
 | Chart | Section 2.5 palette, mono option, hover dims siblings to 0.22. | bencho:stacked-bars |
 | Kbd | 20px, `rounded-xs`, wash, `text-meta` mono. | |
+| Copy Button, Label Swap, Status Icon | The answer appears where the hand already is. A label changes without the button jumping in width. Every state has its own shape, never color alone. When the browser blocks the clipboard, the text is offered for copying by hand. | beUI (concepts) |
+| Confirm Button, Inline Edit, Secret Field, Expandable Text | Work happens in place: a risky action is confirmed inside its button, a name is edited where it stands, a key is never left on screen, long text folds only when it is long. | uiarc, bencho (concepts) |
+| Number Field | Reads what people type: `128k`, `$5`, `1,5` and `1,000`. A number out of range stays as typed, says the limit and offers it. It is never changed in silence. | uiarc scrub input (concept) |
+| Tag Input | A pasted list splits into tags. A wrong value stays visible, says what is wrong and can be fixed in place. | uiarc (concept) |
+| Toolbar | One tab stop, arrow keys inside. Actions that do not fit fold into a More menu, last ones first. | Base UI toolbar |
+| File Dropzone | Drop, paste or browse. Every file shows how far it is and why it failed. Retry appears only when trying again can help. | uiarc (concept) |
+| Sortable List, Swipe Row | Never by gesture alone: rows also move with the arrow keys, and every swipe action is also in a menu. A move that fails to save goes back, a removed row can be undone. | beUI, uiarc (concepts) |
+| Shortcut Recorder | Refuses keys that would block typing, and names the action that already uses a combination. | uiarc (concept) |
+| Image Viewer, Image Compare | The picture grows out of its thumbnail and lands back on it. Zoom keeps the point under the pointer. Long screenshots open at a size that can be read. The divider also works with the keys, and holding is never required. | beUI, uiarc (concepts) |
+| Audio Trim | The inner edge of a handle is the exact time. Limits are said in words when a handle reaches one. | React Bits, bencho (concepts) |
+| Color Picker | Says whether text in the color can be read, and offers the nearest color that can. A grey keeps the hue it had. | uiarc, kobra (concepts) |
+| Banner | One line. Urgent news first, and a queue keeps one height so the page does not move. Only an outage that has just started interrupts a screen reader. | uiarc (concept) |
 | Sidebar, Resizable, Scroll Area, Separator, Breadcrumb, Navigation Menu, Aspect Ratio, Carousel, Label, Field, Form, Typography | Stock shadcn API with Poteto tokens. Scroll Area adds the 24px Scroll Fade at clipped edges. | boardui:foundations/scroll-fade |
 
 ### 10.3 AI Elements
@@ -804,7 +816,7 @@ Every visible part is built from Poteto components. Live previews import the reg
 ## 12. Engineering conventions
 
 - **Distribution:** a shadcn registry (`registry.json`), installable with `bunx shadcn@latest add https://<host>/r/<name>.json`. Each item declares its files, npm dependencies and the `cssVars` it reads.
-- **Stack:** Next.js App Router with bun, React 19, Tailwind CSS v4 (`@theme inline` maps the tokens above to utilities), Radix primitives under Base, `motion` (`motion/react`) for springs and layout animation, lucide-react for icons, `class-variance-authority` for variants, `cn()` from shadcn utils.
+- **Stack:** Next.js App Router with bun, React 19, Tailwind CSS v4 (`@theme inline` maps the tokens above to utilities), Base UI primitives under Base, `motion` (`motion/react`) for springs and layout animation, lucide-react for icons, `class-variance-authority` for variants, `cn()` from shadcn utils.
 - **One component, one folder:** `registry/poteto/<name>/` holding the component, an optional stylesheet for keyframes that Tailwind cannot express, and a README with props. Keep files atomic.
 - **Styling:** Tailwind utilities first; a co-located CSS file only for keyframes, `color-mix` recipes and pseudo-element hit areas. All motion values reference the `--pt-ease-*` and `--pt-dur-*` tokens.
 - **Props:** every visual knob is optional with this file's default: `radius`, `stroke`, `fill: "light" | "dark"`, `mono`, `sound`, `overshoot`.

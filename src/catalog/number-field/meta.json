@@ -1,0 +1,32 @@
+{
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "An exact number you can type, step or drag, that understands 128k and $5",
+  "lead": "One field for temperature, token limits and budgets. Type 128k, $5 or 1,500, step with the arrow keys, or drag the label. Shift takes big steps and Option takes fine ones. A number outside the range stays as typed, says the limit and offers it.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/number-field.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "inspiration": ["uiarc scrub input (concept)", "Base UI number field"],
+  "demos": [
+    { "id": "number-field-1", "title": "Model settings", "description": "Temperature, context limit and budget, each with a label to drag and a default to return to" },
+    { "id": "number-field-2", "title": "In a form", "description": "Two required limits with labels and hints, sent as plain numbers" },
+    { "id": "number-field-3", "title": "States", "description": "Over the limit, empty, read only and disabled" },
+    { "id": "number-field-4", "title": "Cost estimate", "description": "Three narrow fields without buttons that move a monthly total as you drag" }
+  ],
+  "props": [
+    { "name": "value", "type": "number | null", "description": "The number, or null when the field is empty. Use defaultValue to leave it uncontrolled." },
+    { "name": "onValueChange", "type": "(value: number | null) => void", "description": "Runs with numbers inside the range only. One outside stays in the field and blocks its form." },
+    { "name": "label", "type": "ReactNode", "description": "Names the field. Leave it out to use a FieldLabel with the same id." },
+    { "name": "scrub", "type": "boolean", "default": "false", "description": "Drag the label sideways to change the number. Escape puts it back." },
+    { "name": "min", "type": "number", "description": "Lowest number allowed. Use max for the highest." },
+    { "name": "step", "type": "number", "default": "1", "description": "One arrow key press. smallStep and largeStep default to a tenth and ten times this." },
+    { "name": "decimals", "type": "number", "description": "Digits kept after the decimal mark. Use 0 for whole numbers." },
+    { "name": "prefix", "type": "string", "description": "Shown before the number, such as $." },
+    { "name": "unit", "type": "string", "description": "Shown after the number, such as tokens. It may be typed too." },
+    { "name": "resetValue", "type": "number | null", "description": "Adds a reset button while the value differs from this." },
+    { "name": "steppers", "type": "boolean", "default": "true", "description": "Shows the minus and plus buttons." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Sets the marks for thousands and decimals. Fixed by default so the server and browser agree." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "tag-input",
+  "title": "Tag Input",
+  "description": "Type or paste a list of values, such as domains, emails or stop sequences",
+  "lead": "For lists people type themselves. Enter or a comma adds, a paste splits, and a repeat points at the one already there. A wrong value stays and says why, ready to fix. In literal mode spaces and new lines are drawn, because they change what a model does.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/tag-input.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc tag input (concept)"],
+  "demos": [
+    { "id": "tag-input-1", "title": "Agent access", "description": "Allowed domains checked as you add them, and stop sequences with visible spaces" },
+    { "id": "tag-input-2", "title": "Invites", "description": "A form that holds back until the unfinished email is fixed" },
+    { "id": "tag-input-3", "title": "Limits", "description": "A full list, an empty one, a locked one and a tag too long for its row" },
+    { "id": "tag-input-4", "title": "Stop preview", "description": "Each stop sequence cuts the sample reply where the model would end" }
+  ],
+  "props": [
+    { "name": "value", "type": "string[]", "description": "The tags in order, wrong ones included. Use defaultValue to leave it uncontrolled." },
+    { "name": "onValueChange", "type": "(value: string[], invalid: string[]) => void", "description": "Runs with every tag, and with the ones that fail validate so you can hold back the save." },
+    { "name": "validate", "type": "(tag: string) => string | null | undefined", "description": "Returns why a tag is wrong. It stays, marked, and blocks its form until it is fixed." },
+    { "name": "normalize", "type": "(tag: string) => string", "description": "Cleans a tag before it is added and compared. Trims by default." },
+    { "name": "literal", "type": "boolean", "default": "false", "description": "Keeps spaces and commas and draws them. Type \\n for a new line." },
+    { "name": "max", "type": "number", "description": "Most tags allowed. What does not fit stays in the field." },
+    { "name": "noun", "type": "string", "default": "\"value\"", "description": "What one tag is, for the spoken hints." },
+    { "name": "name", "type": "string", "description": "Sends one form value for each valid tag." }
+  ]
+}

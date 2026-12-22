@@ -1,0 +1,28 @@
+{
+  "name": "shortcut-recorder",
+  "title": "Shortcut Recorder",
+  "description": "Let people choose their own keys, and see what already uses them",
+  "lead": "Press the field, then the new keys. It names the action that already has them and offers to take them over, and it refuses keys the browser keeps. Tab always leaves and Escape always cancels. The same stored text draws Mac or Windows keys and checks the press in your app.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/shortcut-recorder.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc shortcut recorder (concept)"],
+  "demos": [
+    { "id": "shortcut-recorder-1", "title": "Shortcut settings", "description": "Four chat shortcuts that know about each other, one changed from its default" },
+    { "id": "shortcut-recorder-2", "title": "Send key", "description": "Change how a message is sent, then try it in the field below" },
+    { "id": "shortcut-recorder-3", "title": "States", "description": "Keys used twice, keys not set, and keys an admin locked" },
+    { "id": "shortcut-recorder-4", "title": "Cheat sheet", "description": "The same bindings drawn for a Mac and for Windows" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "description": "Required. What the shortcut does." },
+    { "name": "value", "type": "string | null", "description": "Such as Mod+Shift+K. Mod is Command on a Mac and Ctrl elsewhere. Use defaultValue to leave it uncontrolled." },
+    { "name": "onValueChange", "type": "(value: string | null, replaced?: ShortcutBinding) => void", "description": "Runs with the new keys, and with the binding that lost them when the person took them over." },
+    { "name": "bindings", "type": "ShortcutBinding[]", "description": "The other shortcuts in your app, to find clashes." },
+    { "name": "resetValue", "type": "string | null", "description": "Adds a reset button while the keys differ from this." },
+    { "name": "reserved", "type": "Record<string, string>", "description": "More keys to refuse, with what they do." },
+    { "name": "platform", "type": "\"mac\" | \"windows\"", "description": "Shows and reads keys for one platform. Found by itself when left out." },
+    { "name": "matchesShortcut", "type": "(event, value, platform) => boolean", "description": "Exported helper. True when a key press is the stored shortcut." }
+  ]
+}

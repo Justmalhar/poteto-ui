@@ -1,0 +1,28 @@
+{
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "A row of actions with one tab stop that folds into a More menu when space runs out",
+  "lead": "Arrow keys move along the row, and Tab goes past it. The bar measures the room it has and moves the least important actions into a menu, with their icons, ticks and shortcuts. A disabled action can still be reached and says why.",
+  "tier": "base",
+  "category": "Actions",
+  "release": "v0.2",
+  "files": ["src/components/ui/toolbar.tsx"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "inspiration": ["Base UI toolbar", "kobra toolbar (concept)"],
+  "demos": [
+    { "id": "toolbar-1", "title": "Formatting bar", "description": "Text styles, lists and a model action above a draft, in three groups" },
+    { "id": "toolbar-2", "title": "Folds by priority", "description": "Drag the width and watch Copy stay while Share and Report move to the menu" },
+    { "id": "toolbar-3", "title": "Vertical", "description": "Image tools in a column, driven by the up and down arrows" },
+    { "id": "toolbar-4", "title": "Labels", "description": "Named actions for selected conversations, with one an editor may not use" }
+  ],
+  "props": [
+    { "name": "aria-label", "type": "string", "description": "Required. Names the row, such as Formatting." },
+    { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "A vertical bar uses the up and down arrows and does not fold." },
+    { "name": "moreLabel", "type": "string", "default": "\"More\"", "description": "Names the menu that holds what does not fit." },
+    { "name": "label", "type": "string", "description": "On ToolbarButton, required. The name, tooltip and menu text. Unique in its toolbar." },
+    { "name": "priority", "type": "number", "default": "0", "description": "On ToolbarButton. Higher stays in the bar longer. The last of equals folds first." },
+    { "name": "pressed", "type": "boolean", "description": "On ToolbarButton. Makes it a toggle, and a ticked item in the menu." },
+    { "name": "shortcut", "type": "string", "description": "On ToolbarButton. Shown in the tooltip and the menu." },
+    { "name": "disabledReason", "type": "string", "description": "On ToolbarButton. Why it cannot be used now." }
+  ]
+}

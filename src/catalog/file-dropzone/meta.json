@@ -1,0 +1,30 @@
+{
+  "name": "file-dropzone",
+  "title": "File Dropzone",
+  "description": "Drop, paste or browse files and follow each one until your agent can search it",
+  "lead": "Takes files by drop, paste, folder or the file picker, and says why it refused any. Uploaded and indexed are two halves of one bar, because a file that has arrived still cannot be searched. Large batches fold into a summary with the failures first.",
+  "tier": "base",
+  "category": "Inputs",
+  "release": "v0.2",
+  "files": ["src/components/ui/file-dropzone.tsx"],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["uiarc file dropzone (concept)"],
+  "demos": [
+    { "id": "file-dropzone-1", "title": "Knowledge files", "description": "Four files at each step between uploading and ready to search" },
+    { "id": "file-dropzone-2", "title": "Failed and cancelled", "description": "One file failed to upload and one could not be read, each with its reason and a retry" },
+    { "id": "file-dropzone-3", "title": "200 files", "description": "A help center import as one summary, with the three failures on top" },
+    { "id": "file-dropzone-4", "title": "Live run", "description": "Four sample files go through the checks: two pass, two are refused with a reason" }
+  ],
+  "props": [
+    { "name": "files", "type": "DropzoneFile[]", "description": "Each file with its status: uploading, uploaded, indexing, ready, failed or cancelled. Update it from your upload." },
+    { "name": "onFilesAdd", "type": "(files: File[]) => void", "description": "Required. Runs with the files that passed the checks. Start the upload here." },
+    { "name": "onRetry", "type": "(ids: string[]) => void", "description": "Runs for one file, or for every failed one from the summary." },
+    { "name": "onCancel", "type": "(ids: string[]) => void", "description": "Stops an upload or the indexing." },
+    { "name": "onRemove", "type": "(id: string) => void", "description": "Takes a finished or failed file off the list." },
+    { "name": "onReject", "type": "(rejected: RejectedFile[]) => void", "description": "Runs with files refused for their type, size, being a duplicate, or a full list." },
+    { "name": "accept", "type": "string", "description": "Same as a file input, such as .pdf,.docx,image/*." },
+    { "name": "maxSize", "type": "number", "description": "Largest file in bytes. maxFiles limits how many the list holds." },
+    { "name": "maxVisible", "type": "number", "default": "6", "description": "Rows shown before the rest fold into a summary." },
+    { "name": "name", "type": "string", "description": "Sends the id of each ready file with a form." }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "sortable-list",
+  "title": "Sortable List",
+  "description": "Put rows in order by drag, touch or keyboard, and undo the move if the save fails",
+  "lead": "Drag a handle, press the arrow keys, or press the handle and use the up and down buttons. Return a promise from onReorder and the list shows the save, then puts the old order back if it fails. Rows stay flat, locked rows keep their place, and long lists scroll near the edge.",
+  "tier": "base",
+  "category": "Data",
+  "release": "v0.2",
+  "files": ["src/components/ui/sortable-list.tsx"],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["beui sortable list (concept)"],
+  "demos": [
+    { "id": "sortable-list-1", "title": "Prompt order", "description": "The parts of a system prompt, with the safety rules locked in first place" },
+    { "id": "sortable-list-2", "title": "Save and roll back", "description": "The first save fails and the old order returns, with a way to try again" },
+    { "id": "sortable-list-3", "title": "Long plan", "description": "Fourteen steps in a short panel that scrolls while you drag near an edge" },
+    { "id": "sortable-list-4", "title": "In a form", "description": "Rows of different heights that send their order with the form" }
+  ],
+  "props": [
+    { "name": "items", "type": "T[]", "description": "Required. Each has an id and a label. Set locked on one that must keep its place." },
+    { "name": "onReorder", "type": "(items: T[]) => void | Promise<unknown>", "description": "Required. Runs once per move. Set the items when the save works, and reject to roll back." },
+    { "name": "children", "type": "(item: T, state: SortableState) => ReactNode", "description": "Required. Draws a row beside its handle. The state says if it is being moved or saved, and its index." },
+    { "name": "aria-label", "type": "string", "description": "Required. Names the list." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Turns off every handle." },
+    { "name": "name", "type": "string", "description": "Sends the id of each row in order with a form." },
+    { "name": "rowClassName", "type": "string", "description": "Classes for each row." }
+  ]
+}
