@@ -59,7 +59,7 @@ export function RunControl({ parts, children }: { parts: RunControlPart[]; child
               animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateX: 10, scale: 0.88 }}
               transition={reduce ? { duration: 0.16 } : SPRING}
-              className="col-start-1 row-start-1 flex min-w-0 items-center justify-center p-3 pt-14 sm:p-8"
+              className="col-start-1 row-start-1 flex min-w-0 items-center justify-center p-3 pt-14 sm:px-[max(2rem,calc(50%-18.5rem))] sm:pb-6"
             >
               <Demo id={`${active}/${active}-1`} />
             </motion.div>

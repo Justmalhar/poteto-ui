@@ -11,6 +11,7 @@ const screens = ["mission-control", "image-studio", "model-analytics", "coding-a
   return { name: item.name, title: item.title, demo: item.demos[0].id }
 })
 const control = [
+  { slug: "computer-use", title: "Take the wheel.", text: "Watch the agent use a browser, step in where it needs you, then hand it back." },
   { slug: "message-queue", title: "Talk while it works.", text: "Add a note mid-run and choose when the agent reads it: after the run, at the next step or right now." },
   { slug: "budget-gate", title: "Cap what it spends.", text: "The run pauses at your limit and says what finishing would cost before you decide." },
   { slug: "checkpoint-timeline", title: "Go back a step.", text: "Restore any earlier point, and see what a restore cannot take back." },
