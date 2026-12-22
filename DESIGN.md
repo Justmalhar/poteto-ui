@@ -602,19 +602,14 @@ The docs follow BoardUI's structure (captures in [`reference/boardui-index.jpg`]
 
 The site has two ways in that share one structure: a **top bar** with a mega menu for quick access to every tier, and a **sidebar** tree for moving between pages. Both are built from the same data (`navGroups()` and `sidebarGroups()` in `src/components/docs/nav.ts`, which read the catalog, `TIER_ORDER`, `TIER_LABELS` and `TIER_CATEGORIES`), so a new catalog item or category appears everywhere without a code change.
 
-Sidebar groups, in order:
+Every docs address is also a row of `PAGES` in `src/components/docs/pages.ts`, with its title, its one-line description, its search title and summary, and the pages above it. The sitemap, `/llms.txt`, the Markdown versions, page metadata, social images and structured data all read that table, so a page cannot be in one and missing from another.
 
-1. **New in v0.2:** every item with release `v0.2`, collapsed by default (it repeats items listed below)
-2. **Getting started:** Introduction, Installation, Theming, then All components
-3. **Foundations:** Color, Elevation, Iconography, Motion, Typography
-4. **AI Elements:** every entry in 10.3, grouped by category
-5. **Generative UI:** every entry in 10.4
-6. **Dashboards:** every entry in 10.6, grouped by category
-7. **Base:** every entry in 10.2, grouped by category
-8. **Templates:** every entry in 10.5, grouped by category
-9. **Sections:** marketing sections for the site around an AI product (Hero, Features, Pricing, Social proof, FAQ, CTA and footer, Changelog)
+The sidebar shows one of two lists:
 
-A tier is grouped under category subheads when it declares `TIER_CATEGORIES`, or when it has more than 12 items (categories then sort alphabetically). Each tier opens with an **Overview** row that links to its index page. AI Elements sit above Base because they are why someone comes to Poteto. Items released in v0.2 carry a quiet `New` label; planned items a muted `Soon`.
+- **Guides and the component directory:** Getting started (the guides in `src/components/docs/guides.ts`, in order: Introduction, Installation, MCP server, Streaming chat, Theming), then Library (All components and the seven tiers).
+- **Inside a tier:** a switcher for the section, an Overview link to the index page of the tier, then its items. Category headings appear when the tier is grouped and has at least two items per category.
+
+A tier is grouped when it declares `TIER_CATEGORIES`, or when it has more than 12 items (categories then sort alphabetically). The tiers run in `TIER_ORDER`: AI Elements, Generative UI, Base, Templates, Dashboards, Sections, Foundations. AI Elements come first because they are why someone comes to Poteto.
 
 Index routes, one per tier:
 
@@ -660,20 +655,20 @@ Every index (`/components` and the tier routes in 11.1) is a shadcn-blocks style
 
 ### 11.4 Component page anatomy
 
-In this order, matching BoardUI's detail pages:
+In this order:
 
-1. **Header:** a breadcrumb of the tier and category (each a link into the tier index, the category at its `#category` filter), the H1 (component name), and at the right an **Open preview** button for full screens and page sections that opens `/preview/<slug>/<slug>-1` in a new tab. A lead paragraph of two or three sentences: what it is, where it sits in a chat UI, what the variants are.
-2. **Preview / Code:** a segmented control (`Preview` with `eye` 16, `Code` with `code` 16) on the left, a split **Copy page** button on the right whose menu offers Copy as Markdown, Open in Claude, Open in ChatGPT, View as Markdown.
-3. **Preview frame:** `rounded-xl` with the ring tier, min height 340, `--pt-stage` well. Variants switch with a segmented control centered at the top of the frame. Components are shown in context: Agent Thinking sits above a real composer under a real user message, never floating alone.
-4. **Installation:** tabs `CLI` and `Manual`. CLI shows package manager tabs (`bun` first, then `pnpm`, `npm`, `yarn`) over a single command: `bunx shadcn@latest add https://poteto-ui.vercel.app/r/<name>.json`. Manual shows the files to copy, the npm packages, and the CSS variables to add. A one-line note under the tabs: "Dark mode ready: follows Poteto tokens automatically."
-5. **Usage:** the import and the smallest working example.
-6. **One section per variant:** H2, one paragraph that describes what the variant looks like and when to use it, a live preview, and a collapsible `usage` snippet.
-7. **Props:** a table with Prop, Type, Default, Description. Types in mono, defaults in mono chips.
+1. **Header:** a breadcrumb of the tier and category (each a link into the tier index, the category at its `#category` filter), the H1 (component name) and a lead paragraph of two or three sentences: what it is, where it sits in a chat UI, what the variants are. At the right, full screens and page sections have an **Open preview** button that opens `/preview/<slug>/<slug>-1` in a new tab. Every component page and guide has **Copy page** beside it.
+2. **Copy page** (`src/components/docs/copy-page.tsx`): a split button. The main part copies the Markdown version of the page (11.6), swaps its icon for a check and announces the result through a `status` region, including a failure. The menu has View as Markdown, Open in Claude and Open in ChatGPT. The last two open a new chat with a one-sentence prompt that holds the `.md` address. On a narrow screen the actions wrap under the title.
+3. **First example:** a frame with `rounded-xl` and the ring tier. Its bar has a segmented control (`Preview`, `Code`) on the left. On the right are the phone width and restart actions, or line wrap and copy when the code shows, and a link that opens the preview in a new tab. The well is `--pt-stage`, or the card slab for Base, at least 340px high and 560px for full screens. Components are shown in context: Agent Thinking sits above a real composer under a real user message, never floating alone.
+4. **Installation:** package manager tabs (`bun` first, then `pnpm`, `npm`, `yarn`) over a single command, `bunx --bun shadcn@latest add @poteto/<name>`, with a link to the one-time setup. The choice of manager carries across pages. **Manual installation** is a disclosure under it with the items to add first, the npm packages and the files to copy.
+5. **Usage:** the import, generated from the exports of the files the item installs.
+6. **Examples:** one section per remaining demo, with an H3, one line that says what it shows, and the same frame as the first example.
+7. **API reference:** a table with Prop, Type, Default, Description. Types in mono, defaults in mono chips. In a narrow column it becomes a list.
 8. **Accessibility:** generated from the component source, never written by hand: the Base UI primitives it is built on, the `role` values and `aria-*` attributes it sets, and the keys its handlers test. Skipped when the source sets none. It claims nothing the code does not say.
 9. **Motion:** generated from the source: the curve tokens, durations, springs and keyframe utilities used, and how reduced motion is handled (`motion-reduce` variants, a `prefers-reduced-motion` query, `useReducedMotion`), or that the source has no reduced motion branch. Skipped for components that do not move.
 10. **Related:** two showcase cards, Previous and Next, for the catalog items either side in sidebar order.
 
-Base component pages swap steps 3 and 6 for the Watermelon UI variant grid: a 2-column grid (1 on mobile) of numbered demos (`Button 1`, `Button 2`), each cell with its title, a one-line description of exactly what it shows, a `code` toggle that flips the cell to its source, and the live demo centered in a 280px well.
+Foundations have no Installation or Usage, because the theme installs them. An address with no component behind it answers 404 with the not-found page: the route sets `ensureStatic = "navigation"`, so the server knows the status before it sends anything.
 
 ### 11.5 Writing voice
 
@@ -681,14 +676,27 @@ Plain, concrete, visual. Describe what the reader will see: "A 3 by 3 dot grid c
 
 ### 11.6 For agents
 
-- Every page is available as Markdown at `/<path>.md` and through Copy page.
-- `/llms.txt` lists every page with a one-line description; `/llms-full.txt` concatenates them.
-- The registry at `/r/registry.json` and `/r/<name>.json` works with the shadcn CLI and the shadcn MCP server.
-- An Agent Skill (`skills/poteto-ui/SKILL.md`) teaches an agent to pick and compose Poteto components and to follow this file.
+- **Markdown for every page.** Each guide, index and component page answers as `text/markdown` at `<its path>.md`, and at its own address when the request accepts `text/markdown`. `next.config.ts` rewrites both to `src/app/md`. A `Link` header names the HTML page as the canonical one.
+- **One source for both versions.** Component pages take their HTML and their Markdown from `loadItem` (`src/components/docs/item-source.ts`) and the catalog. A guide is a TSX page, and that page is the only copy of its text: `guide-markdown.tsx` walks the elements the page returns and writes them as Markdown. A guide that uses a client component with no Markdown form fails the build, so text cannot go missing unnoticed.
+- **`/llms.txt`** follows [llmstxt.org](https://llmstxt.org): title, summary, a start for coding agents with the same setup command as the installation guide, then every page by tier with one line and its `.md` address.
+- **`/llms-full.txt`** holds every page without its example code. The examples are most of the text, so the pages with their examples are split into one file per tier, `/llms-full/<tier>.txt`.
+- **MCP server** at `/mcp`, documented in `/docs/mcp`. It reads the same Markdown.
+- **Registry** at `/r/registry.json` and `/r/<name>.json`, for the shadcn CLI and the shadcn MCP server.
+- **Agent skill** in `skills/poteto-ui/SKILL.md`, also served at `/skill.md`. It says how to pick, install and compose components, and points to `/llms.txt` and the guides for everything that is written down there.
+
+For search engines, `pageMetadata` gives every page its own title, description, canonical address and social image (`/og/<path>`, drawn by one route). Structured data is limited to what the site can stand behind: `WebSite` and `SoftwareSourceCode` on the landing page, `BreadcrumbList` on every docs page and `TechArticle` on guides and component pages. It names no authors, ratings or dates. The sitemap has no `lastModified`, because hosts build from a shallow clone where every file carries the date of the deploy.
 
 ### 11.7 Docs stack
 
-Next.js App Router in the same repo, MDX for pages, Fumadocs Core (headless) for the page tree, search index and table of contents, with every visible surface built from Poteto components rather than a docs theme. Live previews import the registry source directly, so the docs can never drift from what the CLI installs. Deployed on Vercel.
+Next.js App Router in the same repo, with cached, prerendered pages. There is no MDX and no docs framework:
+
+- **Guides** are TSX pages under `src/app/(docs)/docs/`, written with the parts in `src/components/docs/docs-page.tsx`.
+- **Component pages** are one route that renders `src/catalog/<name>/meta.json`, the demo files and the component source.
+- **Page tree and search index** come from the catalog and the list of guides, in `nav.ts` and `pages.ts`. Search runs in the browser with `cmdk`.
+- **Table of contents** is a list each page passes to `DocsArticle`.
+- **Code** is highlighted on the server with Shiki.
+
+Every visible part is built from Poteto components. Live previews import the registry source directly, so the docs cannot drift from what the CLI installs. Deployed on Vercel.
 
 ---
 

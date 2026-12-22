@@ -21,17 +21,28 @@ Then read the page of every item you picked, before you write code. The address 
 
 ## 2. Set up once
 
-Skip this step if `components.json` lists `@poteto`.
+Look at the project, then take the first line that is true:
 
-SETUP-STEPS
+- **`components.json` lists `@poteto`.** The project is set up. Go to step 3.
+- **The app has a theme of its own.** Keep it. Leave out the command below, and install by address in step 3. https://poteto-ui.vercel.app/docs/installation.md has the details under "Keep your own theme".
+- **The app is new, or the user wants the Poteto look.** The command below replaces the theme colors and files such as `lib/utils.ts` without asking. If git shows uncommitted changes, ask the user before you run it. Run it in the root of the app:
+
+```bash
+bunx --bun shadcn@latest init https://poteto-ui.vercel.app/r/start.json
+```
+
+It adds a chat screen at `/poteto`. You are done when that page renders.
 
 ## 3. Install
 
 ```bash
+# a project that lists @poteto
 bunx --bun shadcn@latest add @poteto/<name> @poteto/<other-name>
+# an app that keeps its own theme
+bunx --bun shadcn@latest add https://poteto-ui.vercel.app/r/<name>.json
 ```
 
-Use the runner of the lockfile in the project: `npx`, `pnpm dlx` or `yarn dlx` in place of `bunx --bun`. The CLI also adds every Poteto item and npm package the component needs. When it asks to overwrite a file the user has edited, keep the file of the user.
+Use the runner of the lockfile in the project: `npx`, `pnpm dlx` or `yarn dlx` in place of `bunx --bun`. The CLI also adds every Poteto item and npm package the component needs. When it asks to replace a file the user has edited, keep that file and merge the change by hand.
 
 Import from the path on the page of the component, for example `@/components/ai/composer`.
 
@@ -56,4 +67,4 @@ Read https://poteto-ui.vercel.app/docs/theming.md before you write markup of you
 
 ## 6. Check
 
-Run the type checker, then open the screen in light and dark, at 390px and on a desktop. Send a message, stop it halfway, and walk the controls with the keyboard. If colors or type look like plain Tailwind, the theme is missing: go back to step 2.
+Run the type checker, then open the screen in light and dark, at 390px and on a desktop. Send a message, stop it halfway, and walk the controls with the keyboard. If text sizes or greys look like plain Tailwind, the Poteto tokens are missing from the global stylesheet: compare it with the installation guide.

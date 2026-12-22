@@ -12,9 +12,9 @@ export const GUIDES: (DocsLink & { headline: string; summary: string })[] = [
   {
     href: "/docs/installation",
     title: "Installation",
-    description: "Set up shadcn, add the registry and install your first component",
+    description: "Set up a project and get a working chat screen with one command",
     headline: "Installation with the shadcn CLI",
-    summary: "Add Poteto UI to a Next.js and Tailwind CSS app with the shadcn CLI: the registry, the theme, the fonts and a first chat screen, with bun, pnpm, npm or yarn.",
+    summary: "Add Poteto UI to a Next.js and Tailwind CSS app with one shadcn CLI command. It sets up the registry, the theme and the fonts, and adds a working chat screen.",
   },
   {
     href: "/docs/mcp",

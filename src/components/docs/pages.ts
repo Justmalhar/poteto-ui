@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { catalog } from "@/catalog/generated"
 import { TIER_LABELS, type CatalogMeta, type Tier } from "@/catalog/types"
 import { SITE_NAME, SITE_URL } from "@/app/_brand/site"
 import { GUIDES } from "./guides"

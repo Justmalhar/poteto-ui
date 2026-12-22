@@ -1,6 +1,6 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/app/_brand/site"
 import { TIER_LABELS, type CatalogMeta } from "@/catalog/types"
-import { getInstallCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
+import { getInstallCommand, getShadcnCommand, INSTALL_MANAGERS, startArgs } from "@/components/sections/install-command-data"
 import { GUIDES } from "./guides"
 import { guideMarkdown } from "./guide-markdown"
 import { loadItem } from "./item-source"
@@ -75,29 +75,15 @@ export async function pageMarkdown(path: string) {
   return guide.includes(bun.runner) ? join([guide, RUNNERS]) : guide
 }
 
-// The setup commands, read out of the installation guide so that llms.txt never disagrees with it.
-async function setupSteps() {
-  const guide = await guideMarkdown("/docs/installation")
-  return guide
-    .split(/^## /m)
-    .slice(1)
-    .flatMap((section) => {
-      const command = section.match(/```bash\n([\s\S]*?)\n```/)?.[1]
-      return command ? [`${section.split("\n")[0]}: \`${command}\``] : []
-    })
-    .map((step, index) => `${index + 1}. ${step}`)
-    .join("\n")
-}
-
 // https://llmstxt.org: a title, a summary, free text without headings, then sections of links.
-export async function llmsTxt() {
+export function llmsTxt() {
   return join([
     `# ${SITE_NAME}`,
     `> ${SITE_DESCRIPTION}`,
-    "Start here if you are a coding agent. Poteto UI is a shadcn registry, not an npm package: the shadcn CLI copies the source of each component into the project. Run the setup once, in the root of a Next.js app with Tailwind CSS 4.",
-    await setupSteps(),
-    `${RUNNERS} ${markdownLink("Installation", "/docs/installation")} covers fonts and how to keep an existing theme.`,
-    `To add a component later, run \`${getInstallCommand("<name>")}\`. The name is the last part of its address below. Read the page of a component before you use it: it has the import, the props and working examples. Prefer a finished template or block over building the same screen from parts.`,
+    "Start here if you are a coding agent. Poteto UI is a shadcn registry, not an npm package: the shadcn CLI copies the source of each component into the project. If components.json lists `@poteto`, the project is set up. If not, run this once, in the root of a Next.js app with Tailwind CSS 4:",
+    fence(getShadcnCommand(startArgs(SITE_URL)), "bash"),
+    `The command replaces the theme colors, and files that share a name with its own, without asking. In an app that already has a theme, do not run it. Follow ${markdownLink("Keep your own theme", "/docs/installation#own-theme")} instead. ${RUNNERS}`,
+    `To add a component after that, run \`${getInstallCommand("<name>")}\`. The name is the last part of its address below. Read the page of a component before you use it: it has the import, the props and working examples. Prefer a finished template or block over building the same screen from parts.`,
     join(["## Guides", GUIDES.map((guide) => linkLine({ ...guide, path: guide.href })).join("\n")]),
     ...navGroups().map((group) => join([`## ${group.title}`, groupLines(group)])),
     join([
