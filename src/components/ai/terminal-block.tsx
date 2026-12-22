@@ -109,7 +109,7 @@ function TerminalBlock({
           return (
             <CodeBlockLine
               key={index}
-              className={cn(tone === "error" && "text-destructive-ink", tone === "muted" && "text-muted-foreground")}
+              className={cn(tone === "error" && "text-destructive-ink", tone === "muted" && "text-ink-3")}
             >
               <motion.span initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.16, ease: "easeOut" }}>
                 {lineText(line)}

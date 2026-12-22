@@ -57,7 +57,7 @@ Poteto uses shadcn's standard variable names so it themes with the host app. Val
 | `--secondary` | ink 6% | ink 8% | Wash pill (secondary actions, chips) |
 | `--secondary-foreground` | `#17181a` | `#ffffff` | |
 | `--muted` | ink 6% | ink 8% | User bubble, inline code, tracks |
-| `--muted-foreground` | `#6f6e68` | `#828282` | Secondary text (AA: 5.1:1 light, 4.5:1 on dark card) |
+| `--muted-foreground` | `#6f6e68` | `#8c8c8c` | Secondary text (AA: 5.1:1 light, 5.2:1 on dark card, 4.5:1 on dark popover). On a `muted` fill use `text-ink-3` |
 | `--accent` | ink 10% | ink 12% | Hover and pressed wash |
 | `--accent-foreground` | `#17181a` | `#ffffff` | |
 | `--border` | `rgba(23,24,26,0.08)` | `rgba(255,255,255,0.08)` | Hairline ring (`--pane-edge` in bencho) |
@@ -770,7 +770,7 @@ Next.js App Router in the same repo, MDX for pages, Fumadocs Core (headless) for
   --secondary: color-mix(in srgb, var(--foreground) 8%, var(--card));
   --secondary-foreground: #ffffff;
   --muted: color-mix(in srgb, var(--foreground) 8%, var(--card));
-  --muted-foreground: #828282;
+  --muted-foreground: #8c8c8c;
   --accent: color-mix(in srgb, var(--foreground) 12%, var(--card));
   --accent-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.08);
