@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, PlusIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -158,10 +158,10 @@ function Guardrails({ data = GUARDRAILS, defaultTab = "policies", defaultPrompt,
                               onClick={() => toggleTopic(t)}
                               className={cn(
                                 "focus-ring inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-caption font-medium outline-none transition-[background-color,color,scale] duration-[160ms] active:scale-[0.96] motion-reduce:transition-none",
-                                on ? "bg-primary text-primary-foreground" : "bg-wash text-muted-foreground hover:bg-wash-firm hover:text-foreground",
+                                on ? "bg-primary text-primary-foreground" : "bg-wash text-ink-3 hover:bg-wash-firm hover:text-foreground",
                               )}
                             >
-                              {on && <CheckIcon aria-hidden className="size-3" />}
+                              {on ? <CheckIcon aria-hidden className="size-3" /> : <PlusIcon aria-hidden className="size-3" />}
                               {t}
                             </button>
                           )

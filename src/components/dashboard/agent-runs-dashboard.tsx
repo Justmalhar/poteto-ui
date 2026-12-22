@@ -167,7 +167,7 @@ function AgentRunsDashboard({ defaultRange = "24h", defaultStatus = "all", ...pr
             data={runs}
             getRowId={(r) => r.id}
             onRowClick={(r) => setOpenId(r.id)}
-            searchPlaceholder="Search run ID or agent"
+            searchPlaceholder="Search runs"
             minWidth={680}
             empty={{ title: "No runs match these filters", description: "Clear a filter or widen the date range." }}
             toolbar={

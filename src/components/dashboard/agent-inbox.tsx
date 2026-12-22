@@ -120,7 +120,7 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
   return (
     <div data-slot="agent-inbox" onKeyDown={onKeyDown} className={cn("@container/inbox flex min-w-0 flex-col gap-3", className)} {...props}>
       <div className="flex items-center gap-3">
-        <div className="no-scrollbar -m-1 min-w-0 flex-1 overflow-x-auto p-1">
+        <div className="no-scrollbar -m-1 min-w-0 flex-1 overflow-x-auto p-1 pr-5 [mask-image:linear-gradient(to_left,transparent,black_20px)] @md/inbox:[mask-image:none]">
           <ToggleGroup aria-label="Filter tasks" value={[filter]} onValueChange={(v) => v[0] && setFilter(v[0] as InboxFilter)}>
             {FILTERS.map((f) => {
               const n = f.value === "all" ? items.length : counts[f.value]
@@ -146,7 +146,7 @@ function AgentInbox({ items: itemsProp, defaultItems = [], onItemsChange, onActi
           <span className="ml-0.5">to move</span>
         </p>
       </div>
-      <ul ref={listRef} tabIndex={-1} aria-label="Agent tasks" className="relative outline-none flex flex-col gap-0.5">
+      <ul ref={listRef} tabIndex={-1} aria-label="Agent tasks" className="relative -mx-3 flex flex-col gap-0.5 outline-none">
         <AnimatePresence initial={false} mode="popLayout">
           {visible.map((item) => (
             <motion.li

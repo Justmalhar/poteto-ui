@@ -5,7 +5,7 @@ import { ProviderIcon } from "@/components/ai/icons"
 import { ModelPicker } from "@/components/ai/model-picker"
 
 const MODELS = [
-  { id: "opus-5-5", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" />, description: "Deepest reasoning for hard problems" },
+  { id: "opus-5-5", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" />, description: "For the hardest problems" },
   { id: "sonnet-5-5", name: "Claude Sonnet", icon: <ProviderIcon provider="claude" />, description: "Balanced speed and quality" },
   { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" />, description: "Writing and analysis" },
   { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" />, description: "Long documents and images" },
