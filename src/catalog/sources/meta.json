@@ -7,14 +7,14 @@
   "category": "Knowledge",
   "release": "v0.1",
   "files": ["src/components/ai/sources.tsx"],
-  "dependencies": ["@base-ui/react", "lucide-react"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["assistant-ui Sources", "ChatGPT search sources pill"],
   "demos": [
     {"id": "sources-1", "title": "Under an answer", "description": "Six sources folded into a chip, one press from the full list"},
     {"id": "sources-2", "title": "Open list", "description": "Each page as a row with its icon, title and domain, ready to open"}
   ],
   "props": [
-    {"name": "sources", "type": "{ url: string; title: string; description?: string }[]", "description": "The pages, in citation order."},
+    {"name": "sources", "type": "{ url: string; title: string; description?: string }[]", "description": "Required. The pages, in citation order."},
     {"name": "max", "type": "number", "default": "3", "description": "How many favicons overlap in the chip."},
     {"name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the list open. Pass open and onOpenChange to control it."}
   ]

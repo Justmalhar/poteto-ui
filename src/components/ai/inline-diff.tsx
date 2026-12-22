@@ -59,7 +59,7 @@ function applyDecisions(segments: InlineDiffSegment[], decisions: Record<number,
   return segments.map((s) => (s.type === "same" ? s.text : decisions[s.id] === "accepted" ? s.added : s.removed)).join("")
 }
 
-type InlineDiffProps = Omit<React.ComponentProps<"div">, "onChange"> & {
+type InlineDiffProps = Omit<React.ComponentProps<"div">, "onChange" | "title"> & {
   original: string
   revised: string
   onChange?: (text: string) => void

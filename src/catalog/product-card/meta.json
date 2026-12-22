@@ -46,7 +46,7 @@
     },
     {
       "name": "onAddToCart",
-      "type": "(product, quantity, selection) => void",
+      "type": "(product: ProductData, quantity: number, selection: Record<string, string>) => void",
       "description": "Called when Add to cart is pressed. ProductCompareCard passes only the product."
     },
     {
@@ -62,13 +62,35 @@
     {
       "name": "source",
       "type": "string",
-      "description": "Overrides the source line, which defaults to the brand."
+      "default": "the brand",
+      "description": "Overrides the source line."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "the number of picks",
+      "description": "On ProductCompareCard: overrides the title."
     },
     {
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

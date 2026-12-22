@@ -15,7 +15,7 @@
     { "id": "rating-distribution-3", "title": "Mono by model", "description": "Ink strengths instead of the red to green ramp, one bar per model" }
   ],
   "props": [
-    { "name": "rows", "type": "RatingRow[]", "description": "One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs." },
+    { "name": "rows", "type": "RatingRow[]", "description": "Required. One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs." },
     { "name": "scale", "type": "\"stars\" | \"thumbs\"", "default": "\"stars\"", "description": "Rating scale; sets the levels, colors and the headline figure." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Ratings\"", "description": "Panel heading." },
     { "name": "showTotal", "type": "boolean", "default": "true", "description": "Adds an All bar on top when there is more than one row." },

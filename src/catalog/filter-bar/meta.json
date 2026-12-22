@@ -18,9 +18,9 @@
     { "id": "filter-bar-3", "title": "Saved view", "description": "A view opened with filters applied, a long selection folded into one chip" }
   ],
   "props": [
-    { "name": "facets", "type": "FilterFacet[]", "description": "Each facet has an id, label, optional icon and options with value, label and count." },
-    { "name": "value", "type": "{ query: string; facets: Record<string, string[]> }", "description": "The search text and the picked values per facet." },
-    { "name": "onValueChange", "type": "(value: FilterValue) => void", "description": "Called with the next value on every change." },
+    { "name": "facets", "type": "FilterFacet[]", "description": "Required. Each facet has an id, label, optional icon and options with value, label and count." },
+    { "name": "value", "type": "{ query: string; facets: Record<string, string[]> }", "description": "Required. The search text and the picked values per facet." },
+    { "name": "onValueChange", "type": "(value: FilterValue) => void", "description": "Required. Called with the next value on every change." },
     { "name": "searchPlaceholder", "type": "string", "default": "\"Search\"", "description": "Placeholder and accessible name of the search field." },
     { "name": "children", "type": "React.ReactNode", "description": "Trailing controls on the same row, such as a save button." }
   ]

@@ -15,10 +15,11 @@
     {"id": "agent-roster-3", "title": "Paused run", "description": "A custom title and a paused agent while the others wait or finish"}
   ],
   "props": [
-    {"name": "agents", "type": "{ id: string; name: string; role?: string; icon?: ReactNode; status: AgentPresence }[]", "description": "On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."},
+    {"name": "agents", "type": "{ id: string; name: string; role?: string; icon?: ReactNode; status: AgentPresence }[]", "description": "Required. On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."},
     {"name": "title", "type": "ReactNode", "default": "\"Agents\"", "description": "On AgentRoster. Heading above the list, beside the done count."},
-    {"name": "size", "type": "\"default\" | \"sm\" | \"xs\"", "default": "\"sm\"", "description": "On AgentStack and AgentAvatar. Avatar size."},
-    {"name": "agent", "type": "{ name: string; icon?: ReactNode }", "description": "On AgentAvatar. Falls back to a bot icon."},
-    {"name": "PresenceGlyph.status", "type": "AgentPresence", "description": "The glyph alone, for your own rows."}
+    {"name": "AgentStack.size", "type": "\"default\" | \"sm\" | \"xs\"", "default": "\"sm\"", "description": "Size of every avatar in the stack."},
+    {"name": "AgentAvatar.size", "type": "\"default\" | \"sm\" | \"xs\"", "default": "\"default\"", "description": "Avatar size."},
+    {"name": "agent", "type": "{ name: string; icon?: ReactNode }", "description": "Required. On AgentAvatar. Falls back to a bot icon."},
+    {"name": "PresenceGlyph.status", "type": "AgentPresence", "description": "Required. The glyph alone, for your own rows."}
   ]
 }

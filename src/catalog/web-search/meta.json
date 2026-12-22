@@ -7,14 +7,14 @@
   "category": "Knowledge",
   "release": "v0.1",
   "files": ["src/components/ai/web-search.tsx"],
-  "dependencies": ["@base-ui/react", "lucide-react"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["boardui (concept): Web Search", "assistant-ui Web search"],
   "demos": [
     {"id": "web-search-1", "title": "Live search", "description": "Three searches stream in with their results, then fold to a summary"},
     {"id": "web-search-2", "title": "Finished search", "description": "A folded summary above the answer, one press from every query and page"}
   ],
   "props": [
-    {"name": "queries", "type": "{ query: string; results: Source[] }[]", "description": "The searches in order. Append queries and results as they stream; new rows animate in."},
+    {"name": "queries", "type": "{ query: string; results: Source[] }[]", "description": "Required. The searches in order. Append queries and results as they stream; new rows animate in."},
     {"name": "searching", "type": "boolean", "default": "false", "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends."},
     {"name": "defaultOpen", "type": "boolean", "default": "searching", "description": "Initial state. Pass open and onOpenChange to control it."}
   ]

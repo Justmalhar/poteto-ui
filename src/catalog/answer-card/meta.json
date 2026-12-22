@@ -58,7 +58,7 @@
     {
       "name": "title",
       "type": "ReactNode",
-      "description": "On AnswerCardHeader: the card title, truncated to one line."
+      "description": "Required. On AnswerCardHeader: the card title, truncated to one line."
     },
     {
       "name": "source",
@@ -78,7 +78,7 @@
     {
       "name": "value",
       "type": "number",
-      "description": "On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
+      "description": "Required. On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
     },
     {
       "name": "format",

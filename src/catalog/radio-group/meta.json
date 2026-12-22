@@ -52,7 +52,7 @@
     {
       "name": "RadioGroupItem value",
       "type": "unknown",
-      "description": "On RadioGroupItem. The value this item selects."
+      "description": "Required. On RadioGroupItem. The value this item selects."
     },
     {
       "name": "disabled",

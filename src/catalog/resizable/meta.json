@@ -54,7 +54,7 @@
     {
       "name": "defaultSize",
       "type": "number | string",
-      "description": "Starting size of the panel, as a percentage string or pixels."
+      "description": "On ResizablePanel. Starting size of the panel, as a percentage string or pixels."
     }
   ]
 }

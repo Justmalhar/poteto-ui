@@ -11,7 +11,7 @@
     "src/components/dashboard/stat-card-sparkline.tsx",
     "src/components/dashboard/stat-card-data.ts"
   ],
-  "dependencies": ["lucide-react", "motion"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["AffectUI (concept): KPI cards", "Poteto usage dashboard KPI row"],
   "demos": [
     { "id": "stat-card-1", "title": "KPI row", "description": "Tokens, spend, requests and latency; spend and latency count a drop as good news" },
@@ -20,8 +20,8 @@
     { "id": "stat-card-4", "title": "Every format", "description": "Percent, score, a duration that switches to seconds, a flat delta and a status badge" }
   ],
   "props": [
-    { "name": "label", "type": "string", "description": "What the figure measures." },
-    { "name": "value", "type": "number", "description": "The figure. Fractions for percent, milliseconds for duration." },
+    { "name": "label", "type": "string", "description": "Required. What the figure measures." },
+    { "name": "value", "type": "number", "description": "Required. The figure. Fractions for percent, milliseconds for duration." },
     { "name": "format", "type": "\"number\" | \"compact\" | \"currency\" | \"percent\" | \"duration\" | \"ms\" | \"seconds\" | \"minutes\" | \"hours\" | \"score\"", "default": "\"number\"", "description": "How the figure is written. Duration takes milliseconds and steps up through seconds, minutes and hours as the figure grows; minutes and hours take the figure in that unit." },
     { "name": "delta", "type": "number", "description": "Change against the previous period as a fraction. Omit to hide the row." },
     { "name": "lowerIsBetter", "type": "boolean", "default": "false", "description": "Colour a drop green and a rise red, for spend, latency and errors." },
@@ -29,6 +29,8 @@
     { "name": "series", "type": "number[]", "description": "Values drawn as a sparkline under the figure." },
     { "name": "loading", "type": "boolean", "default": "false", "description": "Swap the figure, delta and sparkline for skeletons in the same shape." },
     { "name": "action", "type": "React.ReactNode", "description": "An icon or badge on the label row." },
-    { "name": "StatGrid", "type": "React.ComponentProps<\"div\">", "description": "Wraps cards in four, two or one columns by its own width." }
+    { "name": "StatGrid", "type": "React.ComponentProps<\"div\">", "description": "Wraps cards in four, two or one columns by its own width." },
+    { "name": "MetricValue", "type": "{ value: number; format?: MetricFormat; className?: string }", "description": "The animated figure alone, for your own layout." },
+    { "name": "StatDelta", "type": "{ delta: number; lowerIsBetter?: boolean; label?: string }", "description": "The change alone, with its arrow and good or bad color." }
   ]
 }

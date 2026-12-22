@@ -47,7 +47,7 @@
     },
     {
       "name": "variant",
-      "type": "Button variant",
+      "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
       "default": "\"secondary\"",
       "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."
     },

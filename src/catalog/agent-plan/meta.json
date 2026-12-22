@@ -34,7 +34,7 @@
     {
       "name": "steps",
       "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
-      "description": "The plan in order. Elapsed is in seconds and hidden while pending."
+      "description": "Required. The plan in order. Elapsed is in seconds and hidden while pending."
     },
     {
       "name": "title",

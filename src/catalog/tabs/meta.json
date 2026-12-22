@@ -61,6 +61,7 @@
     {
       "name": "defaultValue",
       "type": "any",
+      "default": "first tab",
       "description": "On Tabs. The tab selected on first render."
     }
   ]

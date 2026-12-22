@@ -37,7 +37,8 @@
     {
       "name": "source",
       "type": "string",
-      "description": "Overrides the source line, which defaults to the category and distance."
+      "default": "category and distance",
+      "description": "Overrides the source line."
     },
     {
       "name": "onAction",

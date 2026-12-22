@@ -15,14 +15,14 @@
     { "id": "site-footer-3", "title": "Large wordmark", "description": "The brand name set huge under the footer and faded into the page" }
   ],
   "props": [
-    { "name": "brand", "type": "{ name: string; mark?: ReactNode; href?: string }", "description": "Your name and mark. Defaults to the Poteto mark as a placeholder." },
-    { "name": "tagline", "type": "ReactNode", "description": "One line under the brand." },
-    { "name": "columns", "type": "{ title: string; links: { label: string; href: string; badge?: string }[] }[]", "description": "Up to four link columns. They fold into an accordion when the container is narrow." },
+    { "name": "brand", "type": "{ name: string; mark?: ReactNode; href?: string }", "default": "the Poteto mark", "description": "Your name and mark." },
+    { "name": "tagline", "type": "ReactNode", "default": "sample copy", "description": "One line under the brand." },
+    { "name": "columns", "type": "{ title: string; links: { label: string; href: string; badge?: string }[] }[]", "default": "FOOTER_COLUMNS", "description": "Up to four link columns. They fold into an accordion when the container is narrow." },
     { "name": "newsletter", "type": "boolean | NewsletterProps", "default": "true", "description": "The email field. Pass onSubscribe to receive the address; a rejected promise shows its message as the error." },
     { "name": "themeToggle", "type": "boolean", "default": "true", "description": "The system, light and dark switch. It reads and sets the theme through next-themes." },
-    { "name": "status", "type": "{ label: string; href?: string; tone?: \"ok\" | \"warn\" | \"down\" } | null", "description": "A status link with a coloured dot. Pass null to hide it." },
-    { "name": "legal", "type": "ReactNode", "description": "The copyright line. Write the year as a fixed string." },
-    { "name": "legalLinks", "type": "{ label: string; href: string }[]", "description": "Small links beside the legal line." },
+    { "name": "status", "type": "{ label: string; href?: string; tone?: \"ok\" | \"warn\" | \"down\" } | null", "default": "sample link", "description": "A status link with a coloured dot. Pass null to hide it." },
+    { "name": "legal", "type": "ReactNode", "default": "sample copy", "description": "The copyright line. Write the year as a fixed string." },
+    { "name": "legalLinks", "type": "{ label: string; href: string }[]", "default": "sample links", "description": "Small links beside the legal line." },
     { "name": "wordmark", "type": "boolean", "default": "false", "description": "Sets the brand name across the full width below the footer, fading out at the bottom." }
   ]
 }

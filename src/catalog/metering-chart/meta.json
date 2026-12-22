@@ -18,11 +18,11 @@
     { "id": "metering-chart-3", "title": "Narrow column", "description": "Bars thin out and the axis skips labels to fit a side panel" }
   ],
   "props": [
-    { "name": "data", "type": "{ label: string; value: number | null }[]", "description": "One entry per day of the month. Null marks days still to come." },
+    { "name": "data", "type": "{ label: string; value: number | null }[]", "description": "Required. One entry per day of the month. Null marks days still to come." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Metered usage\"", "description": "Panel heading." },
     { "name": "description", "type": "React.ReactNode", "description": "Line under the heading." },
     { "name": "format", "type": "MetricFormat", "default": "\"compact\"", "description": "How the totals, axis and tooltip are written." },
-    { "name": "today", "type": "number", "description": "Index of today's bar. Defaults to the last day with a value." },
+    { "name": "today", "type": "number", "default": "last day with a value", "description": "Index of today's bar." },
     { "name": "live", "type": "boolean", "default": "true", "description": "Stripe and pulse today's bar, show Today and the Live badge. Off for a closed month. Reduced motion keeps the stripes, drops the pulse." },
     { "name": "unit", "type": "string", "default": "\"Usage\"", "description": "Name of the measure in the tooltip and the chart label." }
   ]

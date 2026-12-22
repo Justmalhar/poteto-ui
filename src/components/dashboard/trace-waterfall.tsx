@@ -44,7 +44,7 @@ function walk(span: TraceSpan, visit: (s: TraceSpan) => void) {
   span.children?.forEach((c) => walk(c, visit))
 }
 
-type TraceWaterfallProps = Omit<DashboardPanelProps, "title"> & {
+type TraceWaterfallProps = Omit<DashboardPanelProps, "title" | "onSelect"> & {
   root: TraceSpan
   title?: React.ReactNode
   /** Span shown in the detail panel first. Defaults to the slowest step. */

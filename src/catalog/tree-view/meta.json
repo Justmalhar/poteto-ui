@@ -16,7 +16,7 @@
     { "id": "tree-view-4", "title": "Lazy loading", "description": "Branches fetch their children on first expand and show a spinner meanwhile" }
   ],
   "props": [
-    { "name": "items", "type": "TreeViewItem[]", "description": "Nodes with id, label, icon, badge, children, hasChildren, loading and disabled." },
+    { "name": "items", "type": "TreeViewItem[]", "description": "Required. Nodes with id, label, icon, badge, children, hasChildren, loading and disabled." },
     { "name": "selectionMode", "type": "\"single\" | \"multiple\" | \"none\"", "default": "\"single\"", "description": "Multiple adds check marks and Shift plus arrow range picking." },
     { "name": "expanded", "type": "string[]", "description": "Controlled open branch ids. Pair with onExpandedChange." },
     { "name": "defaultExpanded", "type": "string[]", "default": "[]", "description": "Open branch ids on first render." },

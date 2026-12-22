@@ -16,10 +16,10 @@
     { "id": "cta-section-4", "title": "Ink slab", "description": "An inverted slab that keeps its contrast in light and dark mode" }
   ],
   "props": [
-    { "name": "title", "type": "ReactNode", "description": "The closing headline, rendered as an h2." },
-    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." },
-    { "name": "primaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "description": "The ink pill. Pass null to hide it." },
-    { "name": "secondaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "description": "The chevron link. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The closing headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." },
+    { "name": "primaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "default": "sample link", "description": "The ink pill. Pass null to hide it." },
+    { "name": "secondaryAction", "type": "{ label: string; href?: string; onClick?: () => void } | null", "default": "sample link", "description": "The chevron link. Pass null to hide it." },
     { "name": "install", "type": "string | { slug: string } | null", "default": "null", "description": "A literal command or a Poteto component slug with a package manager selector." },
     { "name": "note", "type": "ReactNode", "description": "A small line at the bottom, such as trial terms." },
     { "name": "variant", "type": "\"plain\" | \"slab\" | \"ink\"", "default": "\"plain\"", "description": "Plain sits on the background, slab puts a white card on the stage, ink inverts that card." }

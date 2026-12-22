@@ -53,6 +53,21 @@
       "description": "On Toaster. How many toasts stay in the stack before the oldest drops."
     },
     {
+      "name": "title, description",
+      "type": "ReactNode",
+      "description": "On toast.add. The message and one quieter line under it."
+    },
+    {
+      "name": "type",
+      "type": "\"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
+      "description": "On toast.add. Picks the icon before the title. Leave it out for none."
+    },
+    {
+      "name": "actionProps",
+      "type": "React.ComponentProps<\"button\">",
+      "description": "On toast.add. Adds a button. Its label is children and onClick runs the action."
+    },
+    {
       "name": "timeout",
       "type": "number",
       "default": "5000",

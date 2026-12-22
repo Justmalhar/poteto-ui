@@ -41,6 +41,7 @@
     {
       "name": "kinds",
       "type": "{ id: string; name: string; k: number; compactTo?: number; color?: string }[]",
+      "default": "DEFAULT_KINDS",
       "description": "Token counts in thousands. Kinds with compactTo shrink on Compact."
     },
     {
@@ -92,7 +93,7 @@
     {
       "name": "ContextRing.used",
       "type": "number",
-      "description": "Thousands of tokens used. Any usage above zero draws at least a short arc."
+      "description": "Required. Thousands of tokens used. Any usage above zero draws at least a short arc."
     },
     {
       "name": "ContextRing.window",

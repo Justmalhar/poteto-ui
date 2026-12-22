@@ -51,26 +51,31 @@
     {
       "name": "announcement",
       "type": "{ label: string; href?: string; badge?: string } | null",
+      "default": "sample link",
       "description": "The pill above the headline. Pass null to hide it."
     },
     {
       "name": "title",
       "type": "ReactNode",
+      "default": "sample copy",
       "description": "The display headline, rendered as the page h1."
     },
     {
       "name": "description",
       "type": "ReactNode",
+      "default": "sample copy",
       "description": "One muted sentence under the headline."
     },
     {
       "name": "primaryAction",
       "type": "{ label: string; href?: string; onClick?: () => void } | null",
+      "default": "sample link",
       "description": "The ink pill. Pass null to hide it."
     },
     {
       "name": "secondaryAction",
       "type": "{ label: string; href?: string; onClick?: () => void } | null",
+      "default": "sample link",
       "description": "The chevron link beside the pill. Pass null to hide it."
     },
     {
@@ -87,13 +92,26 @@
     {
       "name": "media",
       "type": "ReactNode",
-      "description": "The product below or beside the copy. Defaults to HeroChat; pass null for none."
+      "default": "<HeroChat />",
+      "description": "The product below or beside the copy. Pass null for none. The minimal layout starts with none."
+    },
+    {
+      "name": "HeroChat suggestions",
+      "type": "string[]",
+      "default": "SUGGESTIONS",
+      "description": "Prompt chips under the sample chat."
+    },
+    {
+      "name": "HeroChat replies",
+      "type": "{ keywords: RegExp; text: string }[]",
+      "default": "REPLIES",
+      "description": "Scripted answers. The first one whose keywords match the message streams in."
     },
     {
       "name": "dots",
       "type": "boolean",
-      "default": "true",
-      "description": "The faint dot field behind the headline. Off by default in the minimal layout."
+      "default": "layout !== \"minimal\"",
+      "description": "The faint dot field behind the headline."
     }
   ]
 }

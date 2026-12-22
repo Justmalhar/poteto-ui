@@ -37,7 +37,7 @@
     {
       "name": "code",
       "type": "string",
-      "description": "The source. It can grow while streaming."
+      "description": "Required. The source. It can grow while streaming."
     },
     {
       "name": "language",
@@ -67,6 +67,18 @@
       "type": "boolean",
       "default": "true",
       "description": "Without a header the copy button floats in the corner on hover."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"destructive\"",
+      "default": "\"default\"",
+      "description": "Destructive tints the block red, for error output."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "default": "\"default\"",
+      "description": "sm drops to 12px text with tighter padding."
     }
   ]
 }

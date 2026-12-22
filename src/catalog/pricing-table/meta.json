@@ -21,7 +21,7 @@
     { "name": "plans", "type": "ComparePlan[]", "default": "COMPARE_PLANS", "description": "Columns: name, price text, unit, CTA label, optional href and recommended." },
     { "name": "groups", "type": "CompareGroup[]", "default": "COMPARE_GROUPS", "description": "Titled groups of rows. Each row has a feature, an optional hint shown as a tooltip, and a value per plan id." },
     { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "On the stage the table is a white slab; on the background it is edged by a hairline." },
-    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro above the table." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "default": "sample copy", "description": "The section intro above the table." },
     { "name": "onSelectPlan", "type": "(plan: ComparePlan) => void", "description": "Called when a header CTA without an href is pressed." }
   ]
 }

@@ -7,7 +7,7 @@
   "category": "Observability",
   "release": "v0.2",
   "files": ["src/components/ai/model-router.tsx"],
-  "dependencies": ["motion"],
+  "dependencies": [],
   "inspiration": ["LLM gateway routing consoles", "bencho:stacked-bars"],
   "demos": [
     {"id": "model-router-1", "title": "Three model presets", "description": "Switch between Cost, Balanced and Quality; the bar folds and both figures roll"},
@@ -15,7 +15,7 @@
     {"id": "model-router-3", "title": "Manual only", "description": "A primary and a fallback with no presets, in a narrow column"}
   ],
   "props": [
-    {"name": "models", "type": "{ id: string; name: string; price: number; quality: number; color?: string }[]", "description": "Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."},
+    {"name": "models", "type": "{ id: string; name: string; price: number; quality: number; color?: string }[]", "description": "Required. Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."},
     {"name": "presets", "type": "{ id: string; label: string; split: Record<string, number> }[]", "default": "[]", "description": "Named splits shown as a toggle group. The active one highlights while the split matches it."},
     {"name": "split", "type": "Record<string, number>", "description": "Controlled shares in percent, summing to 100."},
     {"name": "defaultSplit", "type": "Record<string, number>", "default": "first preset, or even", "description": "Starting shares when uncontrolled."},

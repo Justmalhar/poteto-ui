@@ -32,17 +32,17 @@
     {
       "name": "index",
       "type": "number",
-      "description": "Zero-based index of the version on screen."
+      "description": "Required. Zero-based index of the version on screen."
     },
     {
       "name": "count",
       "type": "number",
-      "description": "Total versions. Below 2 the switcher renders nothing."
+      "description": "Required. Total versions. Below 2 the switcher renders nothing."
     },
     {
       "name": "onIndexChange",
       "type": "(index: number) => void",
-      "description": "Called with the next or previous index."
+      "description": "Required. Called with the next or previous index."
     }
   ]
 }

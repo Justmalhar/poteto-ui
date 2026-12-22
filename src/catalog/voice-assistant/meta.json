@@ -12,7 +12,7 @@
     "src/components/templates/voice-assistant-transcript.tsx",
     "src/components/templates/use-voice-session.ts"
   ],
-  "dependencies": ["lucide-react", "motion"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["assistant-ui (concept): Voice conversation", "assistant-ui (concept): Orb"],
   "demos": [
     {

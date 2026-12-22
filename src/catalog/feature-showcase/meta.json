@@ -15,10 +15,10 @@
     { "id": "feature-showcase-3", "title": "Single row", "description": "One feature with its tool approval, for a focused page section" }
   ],
   "props": [
-    { "name": "items", "type": "ShowcaseItem[]", "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab. Defaults to SHOWCASE_ITEMS." },
+    { "name": "items", "type": "ShowcaseItem[]", "default": "SHOWCASE_ITEMS", "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab." },
     { "name": "variant", "type": "\"rows\" | \"tabs\"", "default": "\"rows\"", "description": "Rows stack every item and alternate sides; tabs show one at a time." },
-    { "name": "eyebrow", "type": "ReactNode", "description": "The quiet line above the section headline. Pass null to hide it." },
-    { "name": "title", "type": "ReactNode", "description": "The section headline, rendered as an h2." },
-    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." }
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the section headline. Pass null to hide it." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
   ]
 }

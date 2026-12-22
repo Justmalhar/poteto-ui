@@ -15,9 +15,9 @@
     { "id": "logo-cloud-3", "title": "Rotating slots", "description": "Twelve marks cycling through four slots, with pause and set controls" }
   ],
   "props": [
-    { "name": "items", "type": "{ name: string; style?: WordmarkStyle; glyph?: WordmarkGlyph }[]", "description": "The customers. Style picks the type treatment (display, mono, serif, caps or rounded) and glyph adds a small mark. Defaults to twelve fictional WORDMARKS." },
+    { "name": "items", "type": "{ name: string; style?: \"display\" | \"mono\" | \"serif\" | \"caps\" | \"rounded\"; glyph?: \"dot\" | \"ring\" | \"diamond\" | \"bars\" | \"slash\" }[]", "default": "WORDMARKS", "description": "The customers. Style picks the type treatment and glyph adds a small mark. The default is twelve fictional names." },
     { "name": "variant", "type": "\"row\" | \"grid\" | \"carousel\"", "default": "\"row\"", "description": "Row wraps on the background, grid puts tiles on the stage, carousel rotates four slots." },
-    { "name": "title", "type": "ReactNode", "description": "The quiet line above the marks, rendered as an h2." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the marks, rendered as an h2." },
     { "name": "interval", "type": "number", "default": "3200", "description": "Milliseconds between sets in the carousel." }
   ]
 }

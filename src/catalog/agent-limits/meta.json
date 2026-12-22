@@ -15,8 +15,8 @@
     { "id": "agent-limits-3", "title": "Watch it fill", "description": "Send messages until the bar goes amber, then red. The limit resets itself after fifteen seconds" }
   ],
   "props": [
-    { "name": "AgentLimits.plan", "type": "string", "description": "Plan name, shown as a badge beside the title." },
-    { "name": "AgentLimits.meters", "type": "{ label: string; used: number; limit: number; format?: (value: number) => string }[]", "description": "One bar per limit. Format turns raw counts into text such as 1.74M." },
+    { "name": "AgentLimits.plan", "type": "string", "description": "Required. Plan name, shown as a badge beside the title." },
+    { "name": "AgentLimits.meters", "type": "{ label: string; used: number; limit: number; format?: (value: number) => string }[]", "description": "Required. One bar per limit. Format turns raw counts into text such as 1.74M." },
     { "name": "AgentLimits.title", "type": "string", "default": "\"Usage\"", "description": "Card heading." },
     { "name": "AgentLimits.warnAt", "type": "number", "default": "0.8", "description": "Share of a limit where its bar turns amber. A full limit is always red." },
     { "name": "AgentLimits.resetIn", "type": "number", "description": "Seconds until the limits reset. Counts down in place with tabular numerals." },
@@ -24,9 +24,10 @@
     { "name": "AgentLimits.onUpgrade", "type": "() => void", "description": "Shows the Upgrade pill and handles its press." },
     { "name": "AgentLimits.upgradeLabel", "type": "string", "default": "\"Upgrade\"", "description": "Label for the Upgrade pill." },
     { "name": "AgentLimits.stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." },
-    { "name": "AgentLimitNotice.reason", "type": "ReactNode", "description": "One line on what ran out." },
+    { "name": "AgentLimitNotice.reason", "type": "ReactNode", "description": "Required. One line on what ran out." },
     { "name": "AgentLimitNotice.resetIn", "type": "number", "description": "Seconds until the limit resets, shown under the reason." },
     { "name": "AgentLimitNotice.onReset", "type": "() => void", "description": "Called when the countdown reaches zero." },
-    { "name": "AgentLimitNotice.onUpgrade", "type": "() => void", "description": "Shows a 28px Upgrade pill at the right." }
+    { "name": "AgentLimitNotice.onUpgrade", "type": "() => void", "description": "Shows a 28px Upgrade pill at the right." },
+    { "name": "AgentLimitNotice.upgradeLabel", "type": "string", "default": "\"Upgrade\"", "description": "Label for the Upgrade pill." }
   ]
 }

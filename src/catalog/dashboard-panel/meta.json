@@ -14,7 +14,7 @@
     { "id": "dashboard-panel-2", "title": "Panels in a grid", "description": "Two panels side by side that stack when the grid is narrow" }
   ],
   "props": [
-    { "name": "title", "type": "ReactNode", "description": "Heading on the title row. It also labels the section for assistive tech." },
+    { "name": "title", "type": "ReactNode", "description": "Required. Heading on the title row. It also labels the section for assistive tech." },
     { "name": "description", "type": "ReactNode", "description": "Muted line under the title." },
     { "name": "action", "type": "ReactNode", "description": "Controls on the title row, such as a range toggle or a menu." },
     { "name": "...props", "type": "React.ComponentProps<\"section\">", "description": "Spread onto the section." }

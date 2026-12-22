@@ -41,7 +41,12 @@
     {
       "name": "maxLength",
       "type": "number",
-      "description": "Number of cells. Required by input-otp."
+      "description": "Required. Number of cells."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "description": "Required. On InputOTPSlot. Which character the cell shows, counting from 0."
     },
     {
       "name": "pattern",
@@ -59,9 +64,14 @@
       "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
     },
     {
-      "name": "value / onChange",
-      "type": "string / (value: string) => void",
-      "description": "Controlled value. Leave value out and pass defaultValue for an uncontrolled field."
+      "name": "value",
+      "type": "string",
+      "description": "Controlled value; pair with onChange. Leave it out and pass defaultValue for an uncontrolled field."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value on every edit."
     },
     {
       "name": "defaultValue",

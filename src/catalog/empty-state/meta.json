@@ -9,6 +9,7 @@
   "files": [
     "src/components/ai/empty-state.tsx"
   ],
+  "dependencies": ["lucide-react"],
   "inspiration": [
     "boardui (concept): Empty state",
     "assistant-ui (concept): Welcome"
@@ -29,6 +30,7 @@
     {
       "name": "suggestionLayout",
       "type": "\"chips\" | \"list\"",
+      "default": "\"chips\"",
       "description": "Display examples as chips or a list of prompts."
     },
     {
@@ -39,7 +41,7 @@
     {
       "name": "greeting",
       "type": "ReactNode",
-      "description": "The headline. Display size once there is room, smaller on narrow screens."
+      "description": "Required. The headline. Display size once there is room, smaller on narrow screens."
     },
     {
       "name": "description",
@@ -60,6 +62,7 @@
     {
       "name": "composer",
       "type": "ReactNode",
+      "default": "<Composer />",
       "description": "Replaces the default composer."
     }
   ]

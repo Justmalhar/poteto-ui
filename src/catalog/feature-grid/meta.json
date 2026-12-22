@@ -15,12 +15,12 @@
     { "id": "feature-grid-3", "title": "Spotlight tile", "description": "A large tile with live memory chips beside five smaller cards" }
   ],
   "props": [
-    { "name": "items", "type": "{ icon: ReactNode; title: string; description: string }[]", "description": "The features, in reading order. Defaults to the first six of FEATURES." },
+    { "name": "items", "type": "{ icon: ReactNode; title: string; description: string }[]", "default": "first six FEATURES", "description": "The features, in reading order." },
     { "name": "variant", "type": "\"plain\" | \"cards\" | \"spotlight\"", "default": "\"plain\"", "description": "Plain sits on the background, cards and spotlight put white slabs on the stage." },
     { "name": "columns", "type": "3 | 4", "default": "3", "description": "Columns at full width. Spotlight always uses three." },
     { "name": "featured", "type": "{ icon: ReactNode; title: string; description: string; media: ReactNode }", "description": "The large tile in the spotlight variant, spanning two columns and two rows." },
-    { "name": "eyebrow", "type": "ReactNode", "description": "The quiet line above the headline." },
-    { "name": "title", "type": "ReactNode", "description": "The section headline, rendered as an h2." },
-    { "name": "description", "type": "ReactNode", "description": "One muted sentence under the headline." }
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy", "description": "The quiet line above the headline." },
+    { "name": "title", "type": "ReactNode", "default": "sample copy", "description": "The section headline, rendered as an h2." },
+    { "name": "description", "type": "ReactNode", "default": "sample copy", "description": "One muted sentence under the headline." }
   ]
 }

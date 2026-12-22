@@ -10,8 +10,7 @@
     "src/components/ui/tooltip.tsx"
   ],
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react"
   ],
   "inspiration": [
     "shadcn Tooltip"

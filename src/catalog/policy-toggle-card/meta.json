@@ -15,13 +15,13 @@
     { "id": "policy-toggle-card-3", "title": "Off and unsaved", "description": "A switched off policy marked as changed, at chat column width" }
   ],
   "props": [
-    { "name": "title", "type": "string", "description": "Policy name; also labels the switch." },
+    { "name": "title", "type": "string", "description": "Required. Policy name; also labels the switch." },
     { "name": "description", "type": "string", "description": "One line on what the policy does." },
     { "name": "icon", "type": "LucideIcon", "default": "ShieldIcon", "description": "Icon in the tile, drawn solid while the policy is on." },
     { "name": "enabled", "type": "boolean", "description": "Controls the switch. Leave it out and the card keeps its own state." },
     { "name": "defaultEnabled", "type": "boolean", "default": "true", "description": "Starting switch state when enabled is left out." },
     { "name": "onEnabledChange", "type": "(enabled: boolean) => void", "description": "Called when the switch flips." },
-    { "name": "levels", "type": "PolicyLevel[]", "description": "Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on." },
+    { "name": "levels", "type": "PolicyLevel[]", "description": "Required. Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on." },
     { "name": "sensitivity", "type": "string", "description": "Selected level value. Leave it out and the card keeps its own state." },
     { "name": "defaultSensitivity", "type": "string", "default": "the middle level", "description": "Starting level when sensitivity is left out." },
     { "name": "onSensitivityChange", "type": "(value: string) => void", "description": "Called when a level is picked." },

@@ -67,7 +67,8 @@
     {
       "name": "approvedStatus",
       "type": "\"done\" | \"running\"",
-      "description": "Where an approved item goes: Done (default), or back to Running when the agent resumes after approval."
+      "default": "\"done\"",
+      "description": "Where an approved item goes: Done, or back to Running when the agent resumes after approval."
     }
   ]
 }

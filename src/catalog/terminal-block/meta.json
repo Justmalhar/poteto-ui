@@ -14,10 +14,10 @@
     {"id": "terminal-block-2", "title": "Long output that fails", "description": "A failing build streams type errors in red, folds its long output and ends on Exit 1"}
   ],
   "props": [
-    {"name": "command", "type": "string", "description": "The command, shown after a muted $ in the header."},
-    {"name": "lines", "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]", "description": "Output so far. Append to stream."},
+    {"name": "command", "type": "string", "description": "Required. The command, shown after a muted $ in the header."},
+    {"name": "lines", "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]", "description": "Required. Output so far. Append to stream."},
     {"name": "status", "type": "\"running\" | \"ok\" | \"error\"", "default": "\"ok\"", "description": "Running shows a spinner pill and cursor and keeps the view pinned to the newest line."},
-    {"name": "exitCode", "type": "number", "description": "Shown in the exit pill. Defaults to 0 for ok and 1 for error."},
+    {"name": "exitCode", "type": "number", "default": "0 for ok, 1 for error", "description": "Shown in the exit pill."},
     {"name": "duration", "type": "number", "description": "Seconds the command ran, shown once it ends."},
     {"name": "collapseAfter", "type": "number", "default": "12", "description": "Line count above which the output folds behind a Show all toggle."}
   ]

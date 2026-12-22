@@ -18,7 +18,7 @@
     { "id": "log-stream-3", "title": "Errors only", "description": "Select a failed request to read its message beside the list" }
   ],
   "props": [
-    { "name": "entries", "type": "LogEntry[]", "description": "Requests newest first, each with time, bucket, status, level, method, route, model, latency, tokens and cost." },
+    { "name": "entries", "type": "LogEntry[]", "description": "Required. Requests newest first, each with time, bucket, status, level, method, route, model, latency, tokens and cost." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Live tail\"", "description": "Panel heading." },
     { "name": "live", "type": "boolean", "description": "Whether rows are flowing. Leave it out and the stream keeps its own state." },
     { "name": "defaultLive", "type": "boolean", "default": "true", "description": "Starting state when live is left out." },
@@ -27,7 +27,7 @@
     { "name": "selectedId", "type": "string | null", "default": "null", "description": "Row drawn as selected." },
     { "name": "limit", "type": "number", "default": "100", "description": "Most rows drawn at once; older ones stay in entries." },
     { "name": "height", "type": "number | string", "default": "420", "description": "Height of the scrolling list." },
-    { "name": "empty", "type": "React.ReactNode", "description": "Shown when entries is empty." },
+    { "name": "empty", "type": "React.ReactNode", "default": "a short notice", "description": "Shown when entries is empty." },
     { "name": "useLiveTail", "type": "(initial, next, { live, interval, max }) => T[]", "description": "Hook that prepends next(n) on an interval while live, carrying on a seeded sequence." }
   ]
 }

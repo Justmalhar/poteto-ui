@@ -14,7 +14,7 @@
     {"id": "question-flow-2", "title": "Three questions", "description": "Step dots track progress, and the summary marks any question you skipped"}
   ],
   "props": [
-    {"name": "questions", "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]", "description": "Asked in order. Keys 1 to 9 pick an option; Enter continues."},
+    {"name": "questions", "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]", "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues."},
     {"name": "onComplete", "type": "(answers: Record<string, string | null>) => void", "description": "Called after the last question. Skipped questions are null."},
     {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring."}
   ]

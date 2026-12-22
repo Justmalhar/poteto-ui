@@ -9,9 +9,7 @@
   "files": [
     "src/components/ui/skeleton.tsx"
   ],
-  "dependencies": [
-    "cn"
-  ],
+  "dependencies": [],
   "inspiration": [
     "shadcn skeleton"
   ],

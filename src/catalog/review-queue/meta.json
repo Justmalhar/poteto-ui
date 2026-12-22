@@ -18,10 +18,10 @@
     { "id": "review-queue-2", "title": "Narrow queue", "description": "Three lower risk items at chat column width, down to the cleared state" }
   ],
   "props": [
-    { "name": "items", "type": "ReviewItem[]", "description": "Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview." },
+    { "name": "items", "type": "ReviewItem[]", "description": "Required. Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Review queue\"", "description": "Panel heading." },
     { "name": "onDecision", "type": "(item: ReviewItem, decision: ReviewDecision, edit?: string) => void", "description": "Called on approve, edit, reject or skip. An edit passes the new text." },
     { "name": "onUndo", "type": "(item: ReviewItem) => void", "description": "Called when the last decision is undone." },
-    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel, which takes focus for the single key shortcuts." }
+    { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\" | \"onKeyDown\">", "description": "Spread onto the panel, which takes focus for the single key shortcuts." }
   ]
 }

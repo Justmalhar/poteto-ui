@@ -15,7 +15,7 @@
     {"id": "voice-orb-3", "title": "Inline status pills", "description": "Small orbs beside a label for thinking, muted and call ended"}
   ],
   "props": [
-    {"name": "state", "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"ended\"", "description": "What the assistant is doing."},
+    {"name": "state", "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"ended\"", "description": "Required. What the assistant is doing."},
     {"name": "level", "type": "number", "description": "Audio level from 0 to 1 while listening or speaking. Left out, the orb follows a built in speech rhythm."},
     {"name": "muted", "type": "boolean", "default": "false", "description": "Greys the orb while keeping its state, for a muted mic during a call."},
     {"name": "label", "type": "string", "description": "Accessible name. Without it the orb is hidden from assistive tech, so pair it with visible status text."},

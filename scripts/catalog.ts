@@ -103,8 +103,14 @@ function validate(metas: CatalogMeta[], problems: Problem[]) {
       if (!demo.title?.trim() || !demo.description?.trim()) fail(`demo ${demo.id} needs title and description`)
       for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${demo.title} ${demo.description}`)) fail(`demo ${demo.id} title or description contains ${label}`)
     }
+    const source = (meta.files ?? []).filter((file) => existsSync(join(ROOT, file))).map((file) => readFileSync(join(ROOT, file), "utf8")).join("\n")
     for (const prop of meta.props ?? []) {
       for (const [pattern, label] of BANNED_TEXT) if (pattern.test(`${prop.description} ${prop.type}`)) fail(`prop ${prop.name} contains ${label}`)
+      // A row can name its component, as in "SidebarMenuButton size" or "On ChartContainer.", and that component has to exist.
+      const owner = prop.description?.match(/^(?:Required\. )?On [^.:]+[.:]/)?.[0].replace(/Required|On /g, "") ?? ""
+      for (const [part] of `${prop.name} ${owner}`.matchAll(/\b(?:[A-Z]|use[A-Z])\w+/g)) {
+        if (!new RegExp(`\\b${part}\\b`).test(source)) fail(`prop ${prop.name} names ${part}, which the item's files do not contain`)
+      }
     }
     if (meta.screen !== undefined && typeof meta.screen !== "boolean") fail("screen must be a boolean")
   }
@@ -154,30 +160,24 @@ function resolveAll(metas: CatalogMeta[]): CatalogMeta[] {
   return metas.map((meta) => (meta.tier === "foundation" ? { ...meta, registryDependencies: [] } : { ...meta, ...closure(meta, owner) }))
 }
 
+// An item lists exactly the packages its own files import. Manual installs run that list as is.
 function validatePackages(metas: CatalogMeta[], problems: Problem[]) {
-  const byName = new Map(metas.map((meta) => [meta.name, meta]))
+  const host = new Set(["react", "react-dom", "next"])
   for (const meta of metas) {
     if (meta.tier === "foundation") continue
-    const packages = new Set(["react", "react-dom", "next"])
-    const graph = new Set([meta])
-    for (const item of graph) {
-      for (const dep of item.dependencies ?? []) packages.add(dep)
-      for (const ref of item.registryDependencies ?? []) {
-        const dependency = byName.get(ref.replace(/^@poteto\//, ""))
-        if (dependency) graph.add(dependency)
-      }
-    }
-
+    const fail = (message: string) => problems.push({ where: `src/catalog/${meta.name}/meta.json`, message })
+    const listed = new Set(meta.dependencies)
+    const imported = new Map<string, string>()
     for (const file of meta.files) {
       const source = readFileSync(join(ROOT, file), "utf8")
       for (const { fileName } of preProcessFile(source, true, true).importedFiles) {
         if (fileName.startsWith(".") || fileName.startsWith("@/")) continue
         const name = fileName.split("/").slice(0, fileName.startsWith("@") ? 2 : 1).join("/")
-        if (!packages.has(name)) {
-          problems.push({ where: `src/catalog/${meta.name}/meta.json`, message: `${file} imports ${name} but the registry does not install it` })
-        }
+        if (!host.has(name)) imported.set(name, file)
       }
     }
+    for (const [name, file] of imported) if (!listed.has(name)) fail(`${file} imports ${name} but dependencies does not list it`)
+    for (const name of listed) if (!imported.has(name)) fail(`dependencies lists ${name} but no file of the item imports it`)
   }
 }
 

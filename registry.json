@@ -661,8 +661,7 @@
       "title": "Agent Workspace",
       "description": "A three-pane agent workspace that folds to fit any width",
       "dependencies": [
-        "lucide-react",
-        "react-resizable-panels"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -706,8 +705,7 @@
       "title": "Alert",
       "description": "An inline notice that explains what happened and what to do",
       "dependencies": [
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -820,9 +818,7 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "Keeps media at a fixed shape at any width",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -944,8 +940,7 @@
       "title": "Avatar",
       "description": "Shows who is in a chat with a photo, initials or an icon",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -988,8 +983,7 @@
       "description": "Small pills for counts, labels and status",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -1079,7 +1073,6 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1099,8 +1092,7 @@
       "description": "Joins related actions into one pill",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -1120,8 +1112,7 @@
       "description": "Pick a day or a range from a month of day circles",
       "dependencies": [
         "react-day-picker",
-        "lucide-react",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -1201,9 +1192,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "The slab that holds a panel, flat on grey or ringed on white",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -1223,7 +1212,7 @@
         "embla-carousel-react",
         "motion",
         "lucide-react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -1245,10 +1234,7 @@
       "type": "registry:component",
       "title": "Change Summary",
       "description": "A compact list of what moved this week, good news and bad",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/dashboard-panel",
@@ -1266,7 +1252,9 @@
       "type": "registry:block",
       "title": "Changelog Section",
       "description": "Dated releases with version badges and tagged change lists",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/badge",
@@ -1293,8 +1281,7 @@
       "title": "Chart",
       "description": "Recharts in the Poteto palette, with mono ink and hover focus",
       "dependencies": [
-        "recharts",
-        "cn"
+        "recharts"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -1584,8 +1571,7 @@
       "description": "A field that narrows a long list as you type",
       "dependencies": [
         "@base-ui/react",
-        "lucide-react",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -1607,8 +1593,7 @@
       "description": "Search and run any action from the keyboard",
       "dependencies": [
         "cmdk",
-        "lucide-react",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -1710,8 +1695,7 @@
       "title": "Context Menu",
       "description": "Actions for whatever is under the pointer, by right click or long press",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -2088,8 +2072,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "lucide-react",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -2128,8 +2111,7 @@
       "title": "Empty",
       "description": "Tells people what belongs here and how to add the first one",
       "dependencies": [
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -2146,7 +2128,9 @@
       "type": "registry:component",
       "title": "Empty State",
       "description": "Greets people on a new chat and gets them typing",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/button",
@@ -2629,8 +2613,7 @@
       "title": "Hover Card",
       "description": "Previews a mention, source or model without taking a click",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -2704,9 +2687,7 @@
       "type": "registry:component",
       "title": "Inline Citation",
       "description": "Credits a source right in the sentence, one hover from the page",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/hover-card",
@@ -2803,8 +2784,7 @@
       "description": "A list row for chats, files and settings, with room for actions",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -2822,9 +2802,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Shows a shortcut as keycaps in menus, hints and tooltips",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -3099,8 +3077,7 @@
       "title": "Menubar",
       "description": "Desktop app menus in one pill row, opening neighbours as you glide",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -3262,9 +3239,7 @@
       "title": "Model Analytics",
       "description": "See what every model costs, how fast it is and where tokens go",
       "dependencies": [
-        "lucide-react",
-        "recharts",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -3384,9 +3359,7 @@
       "type": "registry:component",
       "title": "Model Router",
       "description": "Split traffic across models and see the price and quality it buys",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/number-ticker",
@@ -3795,8 +3768,7 @@
       "title": "Popover",
       "description": "A floating panel for a share link, a quick form or a breakdown",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -3814,8 +3786,7 @@
       "title": "Pricing Section",
       "description": "Plan cards with a yearly toggle that shows what you save",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -3911,8 +3882,7 @@
       "title": "Progress",
       "description": "Shows how far a known task has come, or that it is still working",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -4146,7 +4116,6 @@
       "description": "The model's thinking, folded away until you want to read it",
       "dependencies": [
         "motion",
-        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4261,7 +4230,6 @@
       "title": "Retrieval Chunks",
       "description": "Show the passages behind an answer, ranked by relevance",
       "dependencies": [
-        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4340,7 +4308,6 @@
       "title": "Run Activity",
       "description": "Everything an agent did on the way to its answer, in one fold",
       "dependencies": [
-        "@base-ui/react",
         "motion",
         "lucide-react"
       ],
@@ -4433,8 +4400,7 @@
       "description": "Choose one value from a list that opens right where it sits",
       "dependencies": [
         "@base-ui/react",
-        "lucide-react",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -4453,8 +4419,7 @@
       "title": "Separator",
       "description": "A hairline that divides content when space is not enough",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -4713,9 +4678,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Placeholder shapes that hold the layout while content loads",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -4750,7 +4713,6 @@
       "title": "Sources",
       "description": "Show where an answer came from, one press from the full list",
       "dependencies": [
-        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -4769,9 +4731,7 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Shows that something is working when progress is unknown",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -4788,8 +4748,7 @@
       "title": "Stat Card",
       "description": "One headline figure that rolls, with a delta that knows good from bad",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -4817,7 +4776,7 @@
       "title": "Stats Section",
       "description": "Big numbers that are true on first paint and roll when they change",
       "dependencies": [
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -4940,9 +4899,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Rows of data that line up, with numbers that align by digit",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils"
       ],
@@ -5115,7 +5072,9 @@
       "type": "registry:block",
       "title": "Testimonials",
       "description": "Customer quotes as a grid, one featured quote or flowing columns",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/avatar",
@@ -5335,7 +5294,6 @@
       "title": "Tool Call",
       "description": "Show each tool an agent calls, from running to done or failed",
       "dependencies": [
-        "@base-ui/react",
         "motion",
         "lucide-react"
       ],
@@ -5379,8 +5337,7 @@
       "title": "Tooltip",
       "description": "Names an icon after a short rest and vanishes when you leave",
       "dependencies": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "@poteto/utils"
@@ -5542,9 +5499,7 @@
       "type": "registry:component",
       "title": "Usage Meter",
       "description": "Plan and credit usage by category, with a warning before the limit",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@poteto/utils",
         "@poteto/badge",
@@ -5564,8 +5519,7 @@
       "title": "Voice Assistant",
       "description": "A full screen voice call with a live orb, captions and text mode",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@poteto/utils",
@@ -5669,7 +5623,6 @@
       "title": "Web Search",
       "description": "Follow the searches an agent runs and the pages it reads",
       "dependencies": [
-        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [

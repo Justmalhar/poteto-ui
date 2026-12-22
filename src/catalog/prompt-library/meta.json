@@ -47,6 +47,7 @@
     {
       "name": "defaultPromptId",
       "type": "string",
+      "default": "first prompt",
       "description": "Prompt open on first render. At phone width it opens straight into the detail."
     },
     {

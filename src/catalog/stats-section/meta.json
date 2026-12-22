@@ -7,7 +7,7 @@
   "category": "Social proof",
   "release": "v0.2",
   "files": ["src/components/sections/stats-section.tsx"],
-  "dependencies": ["motion"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["Poteto landing numbers", "Vercel and Stripe stat bands"],
   "demos": [
     { "id": "stats-section-1", "title": "On the background", "description": "Four bare figures under a quiet label, two by two when narrow" },
@@ -18,7 +18,8 @@
     { "name": "stats", "type": "Stat[]", "default": "STATS", "description": "Value, label and optional Intl format, prefix, suffix and detail line. Up to four per row." },
     { "name": "layout", "type": "\"inline\" | \"panel\"", "default": "\"inline\"", "description": "Inline sets bare figures under a small label. Panel adds the section headline and puts figures in a divided slab." },
     { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "The tone the section sits on." },
-    { "name": "title", "type": "ReactNode", "description": "The small label in inline layout, the headline in panel layout." },
-    { "name": "eyebrow, description", "type": "ReactNode", "description": "Eyebrow shows in panel layout; description is a muted line under the title." }
+    { "name": "title", "type": "ReactNode", "default": "sample copy in panel", "description": "The small label in inline layout, the headline in panel layout." },
+    { "name": "eyebrow", "type": "ReactNode", "default": "sample copy in panel", "description": "The quiet line above the title, in panel layout only." },
+    { "name": "description", "type": "ReactNode", "description": "A muted line under the title." }
   ]
 }

@@ -7,14 +7,14 @@
   "category": "Knowledge",
   "release": "v0.1",
   "files": ["src/components/ai/retrieval-chunks.tsx"],
-  "dependencies": ["@base-ui/react", "lucide-react"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["assistant-ui Retrieval chunks", "NotebookLM source passages"],
   "demos": [
     {"id": "retrieval-chunks-1", "title": "Open passages", "description": "An HR answer with three passages from two documents, best match first"},
     {"id": "retrieval-chunks-2", "title": "Collapsed by default", "description": "A runbook answer that keeps its five passages one press away"}
   ],
   "props": [
-    {"name": "chunks", "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]", "description": "The passages, best first. score runs 0 to 1."},
+    {"name": "chunks", "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]", "description": "Required. The passages, best first. score runs 0 to 1."},
     {"name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the passages open. Pass open and onOpenChange to control it."}
   ]
 }

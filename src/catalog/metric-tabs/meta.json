@@ -18,11 +18,11 @@
     { "id": "metric-tabs-3", "title": "Narrow column", "description": "Tabs scroll sideways in a side panel while the chart keeps its width" }
   ],
   "props": [
-    { "name": "metrics", "type": "MetricTab[]", "description": "One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }." },
+    { "name": "metrics", "type": "MetricTab[]", "description": "Required. One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Overview\"", "description": "Panel heading." },
     { "name": "description", "type": "React.ReactNode", "description": "Line under the heading, such as the date range." },
     { "name": "value", "type": "string", "description": "Selected metric id, when controlled." },
-    { "name": "defaultValue", "type": "string", "description": "Metric selected on first render. Defaults to the first." },
+    { "name": "defaultValue", "type": "string", "default": "first metric", "description": "Metric selected on first render." },
     { "name": "onValueChange", "type": "(id: string) => void", "description": "Called when another tab is picked." },
     { "name": "defaultChart", "type": "\"area\" | \"bar\"", "default": "\"area\"", "description": "Chart type on first render." },
     { "name": "defaultCompare", "type": "boolean", "default": "false", "description": "Show the previous period dashed on first render. The toggle appears only when points carry previous values." }

@@ -30,9 +30,11 @@
     }
   ],
   "props": [
-    { "name": "workspaces", "type": "{ id: string; name: string; plan?: string; avatar?: string }[]", "description": "Workspaces in the switcher at the top." },
-    { "name": "workspaceId", "type": "string", "description": "The current workspace when controlled; pair with onWorkspaceChange. defaultWorkspaceId sets it uncontrolled." },
-    { "name": "sections", "type": "{ id: string; label?: string; items: { id; label; icon; count?; href? }[] }[]", "description": "Nav groups. An item with href renders a link, otherwise a button." },
+    { "name": "workspaces", "type": "{ id: string; name: string; plan?: string; avatar?: string }[]", "description": "Required. Workspaces in the switcher at the top." },
+    { "name": "workspaceId", "type": "string", "description": "The current workspace when controlled. Pair with onWorkspaceChange." },
+    { "name": "defaultWorkspaceId", "type": "string", "default": "first workspace", "description": "The current workspace on first render when uncontrolled." },
+    { "name": "onWorkspaceChange", "type": "(id: string) => void", "description": "Called when a workspace is picked." },
+    { "name": "sections", "type": "{ id: string; label?: string; items: { id; label; icon; count?; href? }[] }[]", "description": "Required. Nav groups. An item with href renders a link, otherwise a button." },
     { "name": "active", "type": "string", "description": "Id of the current item, marked with aria-current. Control it when the sidebar sits in a shell, so the docked and sheet copies agree." },
     { "name": "defaultActive", "type": "string", "default": "first item", "description": "The current item when uncontrolled." },
     { "name": "onActiveChange", "type": "(id: string) => void", "description": "Called when an item is picked." },
@@ -41,7 +43,8 @@
     { "name": "usage", "type": "{ used: number; total: number; label?: string; note?: string }", "description": "Credits for the footer card and its ring." },
     { "name": "onUpgrade", "type": "() => void", "description": "Called by the Upgrade button." },
     { "name": "user", "type": "{ name: string; email: string; avatar?: string }", "description": "The signed in person, shown in the bottom row." },
-    { "name": "collapsed", "type": "boolean", "description": "Icon rail when true; pair with onCollapsedChange. defaultCollapsed sets it uncontrolled." },
+    { "name": "collapsed", "type": "boolean", "description": "Icon rail when true. Pair with onCollapsedChange." },
+    { "name": "defaultCollapsed", "type": "boolean", "default": "false", "description": "Starts folded to the icon rail." },
     { "name": "onCollapsedChange", "type": "(collapsed: boolean) => void", "description": "Called by the fold button and by Cmd+B or Ctrl+B while focus or the pointer is inside." }
   ]
 }

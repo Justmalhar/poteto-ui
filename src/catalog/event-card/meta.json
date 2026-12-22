@@ -54,7 +54,7 @@
     {
       "name": "draft",
       "type": "EventDraft",
-      "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
+      "description": "Required. On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
     },
     {
       "name": "calendar",

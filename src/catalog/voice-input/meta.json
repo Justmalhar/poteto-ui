@@ -15,7 +15,7 @@
     { "id": "voice-input-3", "title": "Your microphone", "description": "Feed real levels through getLevel and the waveform follows your voice" }
   ],
   "props": [
-    { "name": "getLevel", "type": "() => number", "description": "Returns the input level from 0 to 1, read every 70ms while recording. Defaults to a speech-shaped stand-in, so no microphone is needed." },
+    { "name": "getLevel", "type": "() => number", "default": "a simulated voice", "description": "Returns the input level from 0 to 1, read every 70ms while recording. The default needs no microphone." },
     { "name": "playback", "type": "boolean", "default": "true", "description": "Keeps the take as a clip with play, scrub and discard. Turn off to hand it over and close." },
     { "name": "onRecord", "type": "(clip: { levels: number[]; duration: number }) => void", "description": "Called on release with the sampled levels and the length in ms. Takes under half a second are ignored." },
     { "name": "onDiscard", "type": "() => void", "description": "Called when a take is slid away, escaped, or a clip is discarded." },

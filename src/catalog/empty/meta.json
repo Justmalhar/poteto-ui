@@ -10,8 +10,7 @@
     "src/components/ui/empty.tsx"
   ],
   "dependencies": [
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority"
   ],
   "inspiration": [
     "bencho slabs"

@@ -111,7 +111,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "events",
         "type": "ActivityEvent[]",
-        "description": "Events newest first. Each has a day, actor, verb, object, time and optional attachment."
+        "description": "Required. Events newest first. Each has a day, actor, verb, object, time and optional attachment."
       },
       {
         "name": "title",
@@ -187,7 +187,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ date: string; count: number }[] | { day: number; hour: number; count: number }[]",
-        "description": "Days as ISO dates read in UTC, or weekday (0 is Sunday) and hour pairs for the hours mode."
+        "description": "Required. Days as ISO dates read in UTC, or weekday (0 is Sunday) and hour pairs for the hours mode."
       },
       {
         "name": "mode",
@@ -215,7 +215,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -362,7 +362,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "approvedStatus",
         "type": "\"done\" | \"running\"",
-        "description": "Where an approved item goes: Done (default), or back to Running when the agent resumes after approval."
+        "default": "\"done\"",
+        "description": "Where an approved item goes: Done, or back to Running when the agent resumes after approval."
       }
     ],
     "registryDependencies": [
@@ -412,12 +413,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "lanes",
         "type": "AgentLane[]",
-        "description": "One lane per agent, each with blocks that have a start, an optional end and a status."
+        "description": "Required. One lane per agent, each with blocks that have a start, an optional end and a status."
       },
       {
         "name": "now",
         "type": "number",
-        "description": "The current time in minutes after the axis start. Blocks without an end reach it."
+        "description": "Required. The current time in minutes after the axis start. Blocks without an end reach it."
       },
       {
         "name": "span",
@@ -497,12 +498,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "AgentLimits.plan",
         "type": "string",
-        "description": "Plan name, shown as a badge beside the title."
+        "description": "Required. Plan name, shown as a badge beside the title."
       },
       {
         "name": "AgentLimits.meters",
         "type": "{ label: string; used: number; limit: number; format?: (value: number) => string }[]",
-        "description": "One bar per limit. Format turns raw counts into text such as 1.74M."
+        "description": "Required. One bar per limit. Format turns raw counts into text such as 1.74M."
       },
       {
         "name": "AgentLimits.title",
@@ -546,7 +547,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "AgentLimitNotice.reason",
         "type": "ReactNode",
-        "description": "One line on what ran out."
+        "description": "Required. One line on what ran out."
       },
       {
         "name": "AgentLimitNotice.resetIn",
@@ -562,6 +563,12 @@ export const catalog: CatalogMeta[] = [
         "name": "AgentLimitNotice.onUpgrade",
         "type": "() => void",
         "description": "Shows a 28px Upgrade pill at the right."
+      },
+      {
+        "name": "AgentLimitNotice.upgradeLabel",
+        "type": "string",
+        "default": "\"Upgrade\"",
+        "description": "Label for the Upgrade pill."
       }
     ],
     "registryDependencies": [
@@ -606,7 +613,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "steps",
         "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
-        "description": "The plan in order. Elapsed is in seconds and hidden while pending."
+        "description": "Required. The plan in order. Elapsed is in seconds and hidden while pending."
       },
       {
         "name": "title",
@@ -665,7 +672,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "agents",
         "type": "{ id: string; name: string; role?: string; icon?: ReactNode; status: AgentPresence }[]",
-        "description": "On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."
+        "description": "Required. On AgentRoster and AgentStack. Status is idle, working, waiting, done or paused."
       },
       {
         "name": "title",
@@ -674,20 +681,26 @@ export const catalog: CatalogMeta[] = [
         "description": "On AgentRoster. Heading above the list, beside the done count."
       },
       {
-        "name": "size",
+        "name": "AgentStack.size",
         "type": "\"default\" | \"sm\" | \"xs\"",
         "default": "\"sm\"",
-        "description": "On AgentStack and AgentAvatar. Avatar size."
+        "description": "Size of every avatar in the stack."
+      },
+      {
+        "name": "AgentAvatar.size",
+        "type": "\"default\" | \"sm\" | \"xs\"",
+        "default": "\"default\"",
+        "description": "Avatar size."
       },
       {
         "name": "agent",
         "type": "{ name: string; icon?: ReactNode }",
-        "description": "On AgentAvatar. Falls back to a bot icon."
+        "description": "Required. On AgentAvatar. Falls back to a bot icon."
       },
       {
         "name": "PresenceGlyph.status",
         "type": "AgentPresence",
-        "description": "The glyph alone, for your own rows."
+        "description": "Required. The glyph alone, for your own rows."
       }
     ],
     "registryDependencies": [
@@ -866,7 +879,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "root",
         "type": "AgentNode",
-        "description": "The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval."
+        "description": "Required. The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval."
       },
       {
         "name": "title",
@@ -912,8 +925,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/use-narrow.ts"
     ],
     "dependencies": [
-      "lucide-react",
-      "react-resizable-panels"
+      "lucide-react"
     ],
     "inspiration": [
       "boardui (concept): AI Chat",
@@ -968,8 +980,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/alert.tsx"
     ],
     "dependencies": [
-      "class-variance-authority",
-      "cn"
+      "class-variance-authority"
     ],
     "inspiration": [
       "boardui:base/notification"
@@ -1060,7 +1071,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "variant",
-        "type": "Button variant",
+        "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
         "default": "\"secondary\"",
         "description": "On AlertDialogCancel. The wash pill keeps the confirm action visually first."
       },
@@ -1134,7 +1145,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "ReactNode",
-        "description": "On AnswerCardHeader: the card title, truncated to one line."
+        "description": "Required. On AnswerCardHeader: the card title, truncated to one line."
       },
       {
         "name": "source",
@@ -1154,7 +1165,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "value",
         "type": "number",
-        "description": "On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
+        "description": "Required. On AnswerCardDelta: the signed change. Its sign picks the triangle and the color."
       },
       {
         "name": "format",
@@ -1255,9 +1266,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/aspect-ratio.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "shadcn aspect-ratio"
     ],
@@ -1287,7 +1296,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "ratio",
         "type": "number",
-        "description": "Width divided by height, such as 16 / 9."
+        "description": "Required. Width divided by height, such as 16 / 9."
       }
     ],
     "registryDependencies": []
@@ -1406,7 +1415,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "ComposerAttachment[]",
-        "description": "id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+        "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
       },
       {
         "name": "onRemove",
@@ -1516,8 +1525,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/avatar.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "bencho:huddle"
@@ -1610,12 +1618,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "AwayItem[]",
-        "description": "Items with a group of needs, failed or done, a title and optional meta."
+        "description": "Required. Items with a group of needs, failed or done, a title and optional meta."
       },
       {
         "name": "away",
         "type": "string",
-        "description": "How long the person was gone, such as 4h 12m."
+        "description": "Required. How long the person was gone, such as 4h 12m."
       },
       {
         "name": "since",
@@ -1646,7 +1654,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "React.ComponentProps<\"section\">",
+        "type": "Omit<React.ComponentProps<\"section\">, \"title\">",
         "description": "Spread onto the card."
       }
     ],
@@ -1667,8 +1675,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react",
-      "class-variance-authority",
-      "cn"
+      "class-variance-authority"
     ],
     "inspiration": [
       "boardui:base/badges"
@@ -1749,17 +1756,17 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "index",
         "type": "number",
-        "description": "Zero-based index of the version on screen."
+        "description": "Required. Zero-based index of the version on screen."
       },
       {
         "name": "count",
         "type": "number",
-        "description": "Total versions. Below 2 the switcher renders nothing."
+        "description": "Required. Total versions. Below 2 the switcher renders nothing."
       },
       {
         "name": "onIndexChange",
         "type": "(index: number) => void",
-        "description": "Called with the next or previous index."
+        "description": "Required. Called with the next or previous index."
       }
     ],
     "registryDependencies": [
@@ -1864,7 +1871,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ period: string; model: string; project: string; agent: string; tokens: number; cost: number; requests: number }[]",
-        "description": "Flat usage records. The card sums them per period and per slice."
+        "description": "Required. Flat usage records. The card sums them per period and per slice."
       },
       {
         "name": "title",
@@ -1898,7 +1905,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -1924,7 +1931,6 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
-      "cn",
       "lucide-react"
     ],
     "inspiration": [
@@ -1994,8 +2000,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react",
-      "class-variance-authority",
-      "cn"
+      "class-variance-authority"
     ],
     "inspiration": [
       "boardui:base/buttons"
@@ -2062,8 +2067,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "react-day-picker",
-      "lucide-react",
-      "cn"
+      "lucide-react"
     ],
     "inspiration": [
       "shadcn Calendar"
@@ -2142,7 +2146,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "buttonVariant",
-        "type": "Button variant",
+        "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
         "default": "\"ghost\"",
         "description": "Variant of the previous and next month buttons."
       }
@@ -2242,9 +2246,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/card.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "bencho slabs"
     ],
@@ -2307,7 +2309,7 @@ export const catalog: CatalogMeta[] = [
       "embla-carousel-react",
       "motion",
       "lucide-react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "bencho:carousel",
@@ -2340,12 +2342,17 @@ export const catalog: CatalogMeta[] = [
         "name": "orientation",
         "type": "\"horizontal\" | \"vertical\"",
         "default": "\"horizontal\"",
-        "description": "Scroll axis."
+        "description": "Scroll axis. Follows opts.axis when left out."
       },
       {
         "name": "opts",
         "type": "EmblaOptionsType",
         "description": "Embla options such as align, loop and dragFree."
+      },
+      {
+        "name": "plugins",
+        "type": "EmblaPluginType[]",
+        "description": "Embla plugins, such as autoplay."
       },
       {
         "name": "setApi",
@@ -2368,10 +2375,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/dashboard/change-summary.tsx"
     ],
-    "dependencies": [
-      "lucide-react",
-      "motion"
-    ],
+    "dependencies": [],
     "inspiration": [
       "AffectUI (concept): metric changes list",
       "Weekly digest emails (concept)"
@@ -2392,7 +2396,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "ChangeItem[]",
-        "description": "Rows of id, label, value, format, delta, lowerIsBetter and an optional series for the trend."
+        "description": "Required. Rows of id, label, value, format, delta, lowerIsBetter and an optional series for the trend."
       },
       {
         "name": "title",
@@ -2429,7 +2433,9 @@ export const catalog: CatalogMeta[] = [
       "src/components/sections/changelog-section-data.ts",
       "src/components/sections/marketing-copy.tsx"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "lucide-react"
+    ],
     "inspiration": [
       "Linear changelog",
       "Vercel changelog",
@@ -2474,11 +2480,13 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "more",
         "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "A chevron link under the releases. Pass null to hide it."
       },
       {
         "name": "eyebrow, title, description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section intro."
       }
     ],
@@ -2499,8 +2507,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/chart.tsx"
     ],
     "dependencies": [
-      "recharts",
-      "cn"
+      "recharts"
     ],
     "inspiration": [
       "bencho:stacked-bars",
@@ -2543,7 +2550,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "config",
         "type": "ChartConfig",
-        "description": "On ChartContainer. Label, icon and color or theme colors per series key; each color becomes --color-<key>."
+        "description": "Required. On ChartContainer. Label, icon and color or theme colors per series key; each color becomes --color-<key>."
       },
       {
         "name": "mono",
@@ -2590,6 +2597,11 @@ export const catalog: CatalogMeta[] = [
         "name": "labelKey",
         "type": "string",
         "description": "On ChartTooltipContent. Data field used for the heading label."
+      },
+      {
+        "name": "ChartStackSegment",
+        "type": "component",
+        "description": "Pass as shape to each Bar in a Recharts BarStack. It leaves a small gap between the parts and BarStack rounds the ends."
       }
     ],
     "registryDependencies": []
@@ -2945,7 +2957,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "code",
         "type": "string",
-        "description": "The source. It can grow while streaming."
+        "description": "Required. The source. It can grow while streaming."
       },
       {
         "name": "language",
@@ -2975,6 +2987,18 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Without a header the copy button floats in the corner on hover."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"destructive\"",
+        "default": "\"default\"",
+        "description": "Destructive tints the block red, for error output."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\"",
+        "default": "\"default\"",
+        "description": "sm drops to 12px text with tighter padding."
       }
     ],
     "registryDependencies": [
@@ -3019,7 +3043,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "diff",
         "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }",
-        "description": "On FileDiffView. The file and its lines in order."
+        "description": "Required. On FileDiffView. The file and its lines in order."
       },
       {
         "name": "lineNumbers",
@@ -3070,12 +3094,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "added",
         "type": "number",
-        "description": "On DiffStat. Lines added."
+        "description": "Required. On DiffStat. Lines added."
       },
       {
         "name": "removed",
         "type": "number",
-        "description": "On DiffStat. Lines removed."
+        "description": "Required. On DiffStat. Lines removed."
       }
     ],
     "registryDependencies": [
@@ -3276,8 +3300,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react",
-      "lucide-react",
-      "cn"
+      "lucide-react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3328,6 +3351,12 @@ export const catalog: CatalogMeta[] = [
         "name": "anchor",
         "type": "RefObject<HTMLElement>",
         "description": "On ComboboxContent. Element the list aligns to, from useComboboxAnchor when using chips."
+      },
+      {
+        "name": "showRemove",
+        "type": "boolean",
+        "default": "true",
+        "description": "On ComboboxChip. Shows the x button that removes the value."
       }
     ],
     "registryDependencies": [
@@ -3349,8 +3378,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "cmdk",
-      "lucide-react",
-      "cn"
+      "lucide-react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3407,6 +3435,18 @@ export const catalog: CatalogMeta[] = [
         "description": "On CommandDialog. Screen reader title for the dialog."
       },
       {
+        "name": "description",
+        "type": "string",
+        "default": "\"Search for a command to run...\"",
+        "description": "On CommandDialog. Screen reader description for the dialog."
+      },
+      {
+        "name": "showCloseButton",
+        "type": "boolean",
+        "default": "false",
+        "description": "On CommandDialog. Shows an x button in the corner."
+      },
+      {
         "name": "open",
         "type": "boolean",
         "description": "On CommandDialog. Open state; pair with onOpenChange."
@@ -3459,7 +3499,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "{ id: string; label: string; value: number }[]",
-        "description": "The parts. Ranked by value on render; colour follows the id, not the rank."
+        "description": "Required. The parts. Ranked by value on render; colour follows the id, not the rank."
       },
       {
         "name": "title",
@@ -3486,7 +3526,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "total",
         "type": "number",
-        "description": "The whole, when the parts do not add up to it. Defaults to their sum."
+        "default": "sum of the parts",
+        "description": "The whole, when the parts do not add up to it."
       },
       {
         "name": "mono",
@@ -3550,7 +3591,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "stacked",
         "type": "boolean",
-        "description": "Keep the field above the toolbar. Defaults to true when a model picker is present."
+        "default": "true with a model",
+        "description": "Keeps the field above the toolbar."
       },
       {
         "name": "status",
@@ -3837,13 +3879,23 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "ComposerPanelMode.value",
         "type": "\"agent\" | \"ask\" | \"plan\" | string",
+        "description": "Controlled mode. Pair with onValueChange."
+      },
+      {
+        "name": "ComposerPanelMode.defaultValue",
+        "type": "\"agent\" | \"ask\" | \"plan\" | string",
         "default": "\"agent\"",
-        "description": "Controlled mode. Uncontrolled starts on Agent."
+        "description": "Mode on first render when uncontrolled."
+      },
+      {
+        "name": "ComposerPanelMode.onValueChange",
+        "type": "(mode: string) => void",
+        "description": "Called when a mode is picked."
       },
       {
         "name": "ComposerPanelContext.used",
         "type": "number",
-        "description": "Thousands of tokens in the window. Drives the ring and the percentage."
+        "description": "Required. Thousands of tokens in the window. Drives the ring and the percentage."
       },
       {
         "name": "ComposerPanelContext.window",
@@ -3870,8 +3922,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/context-menu.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -3902,9 +3953,9 @@ export const catalog: CatalogMeta[] = [
     "props": [
       {
         "name": "side",
-        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
-        "default": "\"right\"",
-        "description": "On ContextMenuContent. Which side of the pointer the menu opens to."
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"inline-start\" | \"inline-end\"",
+        "default": "\"inline-end\"",
+        "description": "On ContextMenuContent. Which side of the pointer the menu opens to. inline-end is the right in left to right text."
       },
       {
         "name": "variant",
@@ -3960,6 +4011,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "kinds",
         "type": "{ id: string; name: string; k: number; compactTo?: number; color?: string }[]",
+        "default": "DEFAULT_KINDS",
         "description": "Token counts in thousands. Kinds with compactTo shrink on Compact."
       },
       {
@@ -4011,7 +4063,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "ContextRing.used",
         "type": "number",
-        "description": "Thousands of tokens used. Any usage above zero draws at least a short arc."
+        "description": "Required. Thousands of tokens used. Any usage above zero draws at least a short arc."
       },
       {
         "name": "ContextRing.window",
@@ -4221,7 +4273,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "steps",
         "type": "{ id: string; label: string; kind: \"llm\" | \"tool\" | \"agent\"; cost: number; tokens: number }[]",
-        "description": "Every step of one run, in any order. The card sorts them costliest first."
+        "description": "Required. Every step of one run, in any order. The card sorts them costliest first."
       },
       {
         "name": "title",
@@ -4243,7 +4295,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -4301,21 +4353,25 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The closing headline, rendered as an h2."
       },
       {
         "name": "description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "One muted sentence under the headline."
       },
       {
         "name": "primaryAction",
         "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "The ink pill. Pass null to hide it."
       },
       {
         "name": "secondaryAction",
         "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "The chevron link. Pass null to hide it."
       },
       {
@@ -4370,7 +4426,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "ReactNode",
-        "description": "Heading on the title row. It also labels the section for assistive tech."
+        "description": "Required. Heading on the title row. It also labels the section for assistive tech."
       },
       {
         "name": "description",
@@ -4457,7 +4513,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "DashboardPageHeader title",
         "type": "React.ReactNode",
-        "description": "The page title."
+        "description": "Required. The page title."
       },
       {
         "name": "DashboardPageHeader description",
@@ -4526,17 +4582,28 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "workspaces",
         "type": "{ id: string; name: string; plan?: string; avatar?: string }[]",
-        "description": "Workspaces in the switcher at the top."
+        "description": "Required. Workspaces in the switcher at the top."
       },
       {
         "name": "workspaceId",
         "type": "string",
-        "description": "The current workspace when controlled; pair with onWorkspaceChange. defaultWorkspaceId sets it uncontrolled."
+        "description": "The current workspace when controlled. Pair with onWorkspaceChange."
+      },
+      {
+        "name": "defaultWorkspaceId",
+        "type": "string",
+        "default": "first workspace",
+        "description": "The current workspace on first render when uncontrolled."
+      },
+      {
+        "name": "onWorkspaceChange",
+        "type": "(id: string) => void",
+        "description": "Called when a workspace is picked."
       },
       {
         "name": "sections",
         "type": "{ id: string; label?: string; items: { id; label; icon; count?; href? }[] }[]",
-        "description": "Nav groups. An item with href renders a link, otherwise a button."
+        "description": "Required. Nav groups. An item with href renders a link, otherwise a button."
       },
       {
         "name": "active",
@@ -4582,7 +4649,13 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "collapsed",
         "type": "boolean",
-        "description": "Icon rail when true; pair with onCollapsedChange. defaultCollapsed sets it uncontrolled."
+        "description": "Icon rail when true. Pair with onCollapsedChange."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts folded to the icon rail."
       },
       {
         "name": "onCollapsedChange",
@@ -4647,22 +4720,22 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "columns",
         "type": "DataTableColumn<T>[]",
-        "description": "Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column."
+        "description": "Required. Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column."
       },
       {
         "name": "data",
         "type": "T[]",
-        "description": "Rows to show. Search, sort and paging run on this array."
+        "description": "Required. Rows to show. Search, sort and paging run on this array."
       },
       {
         "name": "getRowId",
         "type": "(row: T) => string",
-        "description": "Stable key for each row, also used for selection."
+        "description": "Required. Stable key for each row, also used for selection."
       },
       {
         "name": "label",
         "type": "string",
-        "description": "Accessible name for the table."
+        "description": "Required. Accessible name for the table."
       },
       {
         "name": "selectable",
@@ -4699,6 +4772,11 @@ export const catalog: CatalogMeta[] = [
         "description": "Row density on first render."
       },
       {
+        "name": "onDensityChange",
+        "type": "(density: \"comfortable\" | \"compact\") => void",
+        "description": "Called when the reader switches the row density."
+      },
+      {
         "name": "defaultPageSize",
         "type": "number",
         "default": "10",
@@ -4717,6 +4795,12 @@ export const catalog: CatalogMeta[] = [
         "description": "Shows the global search field."
       },
       {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "default": "\"Search\"",
+        "description": "Hint in the search field, also its accessible name."
+      },
+      {
         "name": "toolbar",
         "type": "React.ReactNode",
         "description": "Extra controls placed on the toolbar."
@@ -4724,6 +4808,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "empty",
         "type": "{ title: string; description?: string }",
+        "default": "{ title: \"Nothing here yet\", description: \"Rows appear here as soon as there is data.\" }",
         "description": "Copy for the empty state when there is no data."
       },
       {
@@ -4989,7 +5074,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "snapPoints",
-        "type": "DrawerSnapPoint[]",
+        "type": "(number | string)[]",
         "description": "On Drawer. Heights the sheet rests at between closed and full."
       },
       {
@@ -5014,8 +5099,7 @@ export const catalog: CatalogMeta[] = [
     "dependencies": [
       "@base-ui/react",
       "motion",
-      "lucide-react",
-      "cn"
+      "lucide-react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -5059,7 +5143,7 @@ export const catalog: CatalogMeta[] = [
         "name": "inset",
         "type": "boolean",
         "default": "false",
-        "description": "On items and labels. Indents the text to line up with rows that have a 16px icon."
+        "description": "On DropdownMenuItem, DropdownMenuLabel, DropdownMenuCheckboxItem, DropdownMenuRadioItem and DropdownMenuSubTrigger. Indents the text to line up with rows that have a 16px icon."
       },
       {
         "name": "align",
@@ -5111,21 +5195,22 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultValue",
         "type": "string",
-        "description": "The message as originally sent."
+        "description": "Required. The message as originally sent."
       },
       {
         "name": "onSave",
         "type": "(value: string) => void",
-        "description": "Called with the trimmed new text. Save is disabled until the text changes."
+        "description": "Required. Called with the trimmed new text. Save is disabled until the text changes."
       },
       {
         "name": "onCancel",
         "type": "() => void",
-        "description": "Called by Cancel or Escape."
+        "description": "Required. Called by Cancel or Escape."
       },
       {
         "name": "note",
         "type": "ReactNode",
+        "default": "\"Saving creates a new branch. The original reply stays one click away.\"",
         "description": "Text beside the branch icon explaining what saving does."
       },
       {
@@ -5187,8 +5272,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/empty.tsx"
     ],
     "dependencies": [
-      "class-variance-authority",
-      "cn"
+      "class-variance-authority"
     ],
     "inspiration": [
       "bencho slabs"
@@ -5242,6 +5326,9 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/empty-state.tsx"
     ],
+    "dependencies": [
+      "lucide-react"
+    ],
     "inspiration": [
       "boardui (concept): Empty state",
       "assistant-ui (concept): Welcome"
@@ -5262,6 +5349,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "suggestionLayout",
         "type": "\"chips\" | \"list\"",
+        "default": "\"chips\"",
         "description": "Display examples as chips or a list of prompts."
       },
       {
@@ -5272,7 +5360,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "greeting",
         "type": "ReactNode",
-        "description": "The headline. Display size once there is room, smaller on narrow screens."
+        "description": "Required. The headline. Display size once there is room, smaller on narrow screens."
       },
       {
         "name": "description",
@@ -5293,6 +5381,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "composer",
         "type": "ReactNode",
+        "default": "<Composer />",
         "description": "Replaces the default composer."
       }
     ],
@@ -5335,7 +5424,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "reason",
         "type": "ReactNode",
-        "description": "One plain sentence saying what went wrong."
+        "description": "Required. One plain sentence saying what went wrong."
       },
       {
         "name": "onRetry",
@@ -5490,7 +5579,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "draft",
         "type": "EventDraft",
-        "description": "On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
+        "description": "Required. On EventCreateCard: the proposed title, date, startTime, endTime and attendees."
       },
       {
         "name": "calendar",
@@ -5603,11 +5692,13 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "contact",
         "type": "{ text?: string; label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "The line under the list for anything the questions miss. Pass null to hide it."
       },
       {
         "name": "eyebrow, title, description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section intro."
       }
     ],
@@ -5658,7 +5749,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "{ icon: ReactNode; title: string; description: string }[]",
-        "description": "The features, in reading order. Defaults to the first six of FEATURES."
+        "default": "first six FEATURES",
+        "description": "The features, in reading order."
       },
       {
         "name": "variant",
@@ -5680,16 +5772,19 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "eyebrow",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The quiet line above the headline."
       },
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section headline, rendered as an h2."
       },
       {
         "name": "description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "One muted sentence under the headline."
       }
     ],
@@ -5739,7 +5834,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "ShowcaseItem[]",
-        "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab. Defaults to SHOWCASE_ITEMS."
+        "default": "SHOWCASE_ITEMS",
+        "description": "Rows of id, label, icon, eyebrow, title, description, points and media. Label and icon name the tab."
       },
       {
         "name": "variant",
@@ -5750,16 +5846,19 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "eyebrow",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The quiet line above the section headline. Pass null to hide it."
       },
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section headline, rendered as an h2."
       },
       {
         "name": "description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "One muted sentence under the headline."
       }
     ],
@@ -5963,17 +6062,17 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "facets",
         "type": "FilterFacet[]",
-        "description": "Each facet has an id, label, optional icon and options with value, label and count."
+        "description": "Required. Each facet has an id, label, optional icon and options with value, label and count."
       },
       {
         "name": "value",
         "type": "{ query: string; facets: Record<string, string[]> }",
-        "description": "The search text and the picked values per facet."
+        "description": "Required. The search text and the picked values per facet."
       },
       {
         "name": "onValueChange",
         "type": "(value: FilterValue) => void",
-        "description": "Called with the next value on every change."
+        "description": "Required. Called with the next value on every change."
       },
       {
         "name": "searchPlaceholder",
@@ -6038,7 +6137,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultFare",
         "type": "string",
-        "description": "On FlightCard: the fare id selected at first. Defaults to the first fare."
+        "default": "first fare",
+        "description": "On FlightCard: the fare id selected at first."
       },
       {
         "name": "onFareChange",
@@ -6048,7 +6148,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultSelected",
         "type": "string",
-        "description": "On FlightOptionsCard: the option id selected at first. Defaults to the tagged option."
+        "default": "the tagged option",
+        "description": "On FlightOptionsCard: the option id selected at first."
       },
       {
         "name": "onHold",
@@ -6063,13 +6164,35 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "source",
         "type": "string",
-        "description": "Overrides the source line, which defaults to the airline and trip type."
+        "default": "airline and trip type",
+        "description": "Overrides the source line. FlightOptionsCard counts its options by default."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "the route",
+        "description": "On FlightOptionsCard: overrides the title."
       },
       {
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ],
     "registryDependencies": [
@@ -6119,12 +6242,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "src",
         "type": "string",
-        "description": "The finished image. It covers the card and forms during a run."
+        "description": "Required. The finished image. It covers the card and forms during a run."
       },
       {
         "name": "alt",
         "type": "string",
-        "description": "Description of the finished image."
+        "description": "Required. Description of the finished image."
       },
       {
         "name": "progress",
@@ -6386,26 +6509,31 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "announcement",
         "type": "{ label: string; href?: string; badge?: string } | null",
+        "default": "sample link",
         "description": "The pill above the headline. Pass null to hide it."
       },
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The display headline, rendered as the page h1."
       },
       {
         "name": "description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "One muted sentence under the headline."
       },
       {
         "name": "primaryAction",
         "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "The ink pill. Pass null to hide it."
       },
       {
         "name": "secondaryAction",
         "type": "{ label: string; href?: string; onClick?: () => void } | null",
+        "default": "sample link",
         "description": "The chevron link beside the pill. Pass null to hide it."
       },
       {
@@ -6422,13 +6550,26 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "media",
         "type": "ReactNode",
-        "description": "The product below or beside the copy. Defaults to HeroChat; pass null for none."
+        "default": "<HeroChat />",
+        "description": "The product below or beside the copy. Pass null for none. The minimal layout starts with none."
+      },
+      {
+        "name": "HeroChat suggestions",
+        "type": "string[]",
+        "default": "SUGGESTIONS",
+        "description": "Prompt chips under the sample chat."
+      },
+      {
+        "name": "HeroChat replies",
+        "type": "{ keywords: RegExp; text: string }[]",
+        "default": "REPLIES",
+        "description": "Scripted answers. The first one whose keywords match the message streams in."
       },
       {
         "name": "dots",
         "type": "boolean",
-        "default": "true",
-        "description": "The faint dot field behind the headline. Off by default in the minimal layout."
+        "default": "layout !== \"minimal\"",
+        "description": "The faint dot field behind the headline."
       }
     ],
     "registryDependencies": [
@@ -6457,8 +6598,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/hover-card.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "shadcn Hover Card"
@@ -6537,7 +6677,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "iconography-3",
         "title": "Status icons",
-        "description": "Success, error, warning and info in their solid status colors"
+        "description": "Success, error and warning in their solid status colors, info in quiet grey"
       }
     ],
     "registryDependencies": []
@@ -6573,7 +6713,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "provider",
         "type": "Provider",
-        "description": "A key such as claude or openai. Import providers for the list of keys and providerNames for their display names."
+        "description": "Required. A key such as claude or openai. Import providers for the list of keys and providerNames for their display names."
       },
       {
         "name": "variant",
@@ -6675,9 +6815,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/inline-citation.tsx"
     ],
-    "dependencies": [
-      "@base-ui/react"
-    ],
+    "dependencies": [],
     "inspiration": [
       "assistant-ui Inline citation",
       "Perplexity answer citations"
@@ -6698,12 +6836,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "index",
         "type": "number",
-        "description": "The number shown in the pill, matching the source's position in the Sources row."
+        "description": "Required. The number shown in the pill, matching the source's position in the Sources row."
       },
       {
         "name": "source",
         "type": "{ url: string; title: string; description?: string }",
-        "description": "The page the claim rests on. The domain and favicon letter come from url."
+        "description": "Required. The page the claim rests on. The domain and favicon letter come from url."
       },
       {
         "name": "delay",
@@ -6756,12 +6894,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "original",
         "type": "string",
-        "description": "The text before the edit."
+        "description": "Required. The text before the edit."
       },
       {
         "name": "revised",
         "type": "string",
-        "description": "The text the assistant suggests. Diffed against original word by word."
+        "description": "Required. The text the assistant suggests. Diffed against original word by word."
       },
       {
         "name": "onChange",
@@ -6959,7 +7097,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "maxLength",
         "type": "number",
-        "description": "Number of cells. Required by input-otp."
+        "description": "Required. Number of cells."
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "description": "Required. On InputOTPSlot. Which character the cell shows, counting from 0."
       },
       {
         "name": "pattern",
@@ -6977,9 +7120,14 @@ export const catalog: CatalogMeta[] = [
         "description": "On InputOTPSlot. Rings the cell in the destructive hue and colors its digit."
       },
       {
-        "name": "value / onChange",
-        "type": "string / (value: string) => void",
-        "description": "Controlled value. Leave value out and pass defaultValue for an uncontrolled field."
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value; pair with onChange. Leave it out and pass defaultValue for an uncontrolled field."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "description": "Called with the new value on every edit."
       },
       {
         "name": "defaultValue",
@@ -7007,8 +7155,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react",
-      "class-variance-authority",
-      "cn"
+      "class-variance-authority"
     ],
     "inspiration": [
       "bencho slabs"
@@ -7037,7 +7184,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "item-5",
         "title": "Attachment list",
-        "description": "Two uploaded files under a composer, split by a hairline, each removable"
+        "description": "Two uploaded files in one ringed card, split by a hairline, each with a remove button"
       }
     ],
     "props": [
@@ -7086,9 +7233,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/kbd.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "boardui:base/kbd"
     ],
@@ -7283,12 +7428,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ label: string; p50: number; p95: number; p99?: number }[]",
-        "description": "One entry per hour in milliseconds, oldest first. The last is the latest hour."
+        "description": "Required. One entry per hour in milliseconds, oldest first. The last is the latest hour."
       },
       {
         "name": "target",
         "type": "number",
-        "description": "The p95 target in milliseconds, drawn as a dashed line."
+        "description": "Required. The p95 target in milliseconds, drawn as a dashed line."
       },
       {
         "name": "title",
@@ -7304,7 +7449,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -7346,7 +7491,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "url",
         "type": "string",
-        "description": "The link. The domain and favicon letter are derived from it."
+        "description": "Required. The link. The domain and favicon letter are derived from it."
       },
       {
         "name": "title",
@@ -7417,7 +7562,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "entries",
         "type": "LogEntry[]",
-        "description": "Requests newest first, each with time, bucket, status, level, method, route, model, latency, tokens and cost."
+        "description": "Required. Requests newest first, each with time, bucket, status, level, method, route, model, latency, tokens and cost."
       },
       {
         "name": "title",
@@ -7467,6 +7612,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "empty",
         "type": "React.ReactNode",
+        "default": "a short notice",
         "description": "Shown when entries is empty."
       },
       {
@@ -7523,8 +7669,9 @@ export const catalog: CatalogMeta[] = [
     "props": [
       {
         "name": "items",
-        "type": "{ name: string; style?: WordmarkStyle; glyph?: WordmarkGlyph }[]",
-        "description": "The customers. Style picks the type treatment (display, mono, serif, caps or rounded) and glyph adds a small mark. Defaults to twelve fictional WORDMARKS."
+        "type": "{ name: string; style?: \"display\" | \"mono\" | \"serif\" | \"caps\" | \"rounded\"; glyph?: \"dot\" | \"ring\" | \"diamond\" | \"bars\" | \"slash\" }[]",
+        "default": "WORDMARKS",
+        "description": "The customers. Style picks the type treatment and glyph adds a small mark. The default is twelve fictional names."
       },
       {
         "name": "variant",
@@ -7535,6 +7682,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The quiet line above the marks, rendered as an h2."
       },
       {
@@ -7676,7 +7824,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "text",
         "type": "string",
-        "description": "Markdown received so far."
+        "description": "Required. Markdown received so far."
       },
       {
         "name": "streaming",
@@ -7724,7 +7872,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "memories",
         "type": "{ id: string; text: string }[]",
-        "description": "The memories written this turn. Renders nothing when empty."
+        "description": "Required. The memories written this turn. Renders nothing when empty."
       },
       {
         "name": "onForget",
@@ -7760,8 +7908,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/menubar.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -7844,12 +7991,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "role",
         "type": "\"user\" | \"assistant\"",
-        "description": "User renders a right-aligned wash bubble; assistant renders plain prose."
+        "description": "Required. User renders a right-aligned wash bubble; assistant renders plain prose."
       },
       {
         "name": "avatar",
         "type": "ReactNode",
-        "description": "Assistant only. A 24px mark at the top left, hidden below the sm breakpoint."
+        "description": "Assistant only. A 24px mark at the top left, hidden when the message is narrower than 512px."
       },
       {
         "name": "footer",
@@ -7970,7 +8117,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ label: string; value: number | null }[]",
-        "description": "One entry per day of the month. Null marks days still to come."
+        "description": "Required. One entry per day of the month. Null marks days still to come."
       },
       {
         "name": "title",
@@ -7992,7 +8139,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "today",
         "type": "number",
-        "description": "Index of today's bar. Defaults to the last day with a value."
+        "default": "last day with a value",
+        "description": "Index of today's bar."
       },
       {
         "name": "live",
@@ -8056,7 +8204,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "metrics",
         "type": "MetricTab[]",
-        "description": "One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }."
+        "description": "Required. One tab each: id, label, value, format, delta, lowerIsBetter and points of { label, value, previous }."
       },
       {
         "name": "title",
@@ -8077,7 +8225,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultValue",
         "type": "string",
-        "description": "Metric selected on first render. Defaults to the first."
+        "default": "first metric",
+        "description": "Metric selected on first render."
       },
       {
         "name": "onValueChange",
@@ -8186,9 +8335,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/dashboard/model-analytics-data.ts"
     ],
     "dependencies": [
-      "lucide-react",
-      "recharts",
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "Langfuse (concept): Model usage and cost",
@@ -8279,7 +8426,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "models",
         "type": "{ id: string; name: string; description?: string; icon?: ReactNode }[]",
-        "description": "Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
+        "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
       },
       {
         "name": "value",
@@ -8440,9 +8587,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/model-router.tsx"
     ],
-    "dependencies": [
-      "motion"
-    ],
+    "dependencies": [],
     "inspiration": [
       "LLM gateway routing consoles",
       "bencho:stacked-bars"
@@ -8468,7 +8613,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "models",
         "type": "{ id: string; name: string; price: number; quality: number; color?: string }[]",
-        "description": "Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."
+        "description": "Required. Price is dollars per million tokens, quality is 0 to 100. Colors default to the chart palette."
       },
       {
         "name": "presets",
@@ -8546,7 +8691,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ provider: string; model: string; tokens: number; cost: number; requests: number }[]",
-        "description": "One row per model."
+        "description": "Required. One row per model."
       },
       {
         "name": "title",
@@ -8580,7 +8725,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -8675,6 +8820,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "description",
         "type": "ReactNode",
+        "default": "\"A planner splits it, then a researcher, a coder and a reviewer take turns until it is signed off.\"",
         "description": "Muted line under the greeting."
       },
       {
@@ -9008,7 +9154,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "value",
         "type": "number",
-        "description": "The number to show. Changing it rolls the digits."
+        "description": "Required. The number to show. Changing it rolls the digits."
       },
       {
         "name": "format",
@@ -9208,7 +9354,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "size",
-        "type": "Button size",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
         "default": "\"icon\"",
         "description": "On PaginationLink. icon is 36px; icon-sm fits dense footers."
       },
@@ -9216,7 +9362,7 @@ export const catalog: CatalogMeta[] = [
         "name": "text",
         "type": "string",
         "default": "\"Previous\" or \"Next\"",
-        "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint."
+        "description": "On PaginationPrevious and PaginationNext. The label, hidden when the pagination is narrower than 448px."
       },
       {
         "name": "aria-disabled",
@@ -9268,22 +9414,22 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "agent",
         "type": "string",
-        "description": "Who is asking."
+        "description": "Required. Who is asking."
       },
       {
         "name": "action",
         "type": "string",
-        "description": "What it wants to do, as a verb phrase such as Read your calendar."
+        "description": "Required. What it wants to do, as a verb phrase such as Read your calendar."
       },
       {
         "name": "reason",
         "type": "ReactNode",
-        "description": "Why it needs the access."
+        "description": "Required. Why it needs the access."
       },
       {
         "name": "scope",
         "type": "string[]",
-        "description": "The exact grants, shown as chips."
+        "description": "Required. The exact grants, shown as chips."
       },
       {
         "name": "icon",
@@ -9363,7 +9509,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "source",
         "type": "string",
-        "description": "Overrides the source line, which defaults to the category and distance."
+        "default": "category and distance",
+        "description": "Overrides the source line."
       },
       {
         "name": "onAction",
@@ -9543,7 +9690,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "string",
-        "description": "Policy name; also labels the switch."
+        "description": "Required. Policy name; also labels the switch."
       },
       {
         "name": "description",
@@ -9575,7 +9722,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "levels",
         "type": "PolicyLevel[]",
-        "description": "Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on."
+        "description": "Required. Sensitivity levels, loosest first, each with a label, an optional description and the share of traffic it acts on."
       },
       {
         "name": "sensitivity",
@@ -9641,8 +9788,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/popover.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "shadcn Popover",
@@ -9708,8 +9854,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/sections/marketing-copy.tsx"
     ],
     "dependencies": [
-      "lucide-react",
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "shadcn blocks pricing",
@@ -9767,11 +9912,13 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "eyebrow, title, description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section intro above the toggle."
       },
       {
         "name": "note",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "A small line under the cards. Pass null to hide it."
       },
       {
@@ -9786,6 +9933,12 @@ export const catalog: CatalogMeta[] = [
         "description": "Rates per million input and output tokens for the usage variant."
       },
       {
+        "name": "UsagePricing defaultModel",
+        "type": "string",
+        "default": "second model",
+        "description": "Id of the model selected on first render."
+      },
+      {
         "name": "UsagePricing defaultTokens",
         "type": "number",
         "default": "120000000",
@@ -9796,6 +9949,12 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "0.75",
         "description": "Share of tokens billed at the input rate in the estimate."
+      },
+      {
+        "name": "UsagePricing cta",
+        "type": "{ label: string; href?: string; onClick?: () => void }",
+        "default": "sample link",
+        "description": "The pill under the estimate."
       }
     ],
     "registryDependencies": [
@@ -9866,6 +10025,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "eyebrow, title, description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section intro above the table."
       },
       {
@@ -9929,7 +10089,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "onAddToCart",
-        "type": "(product, quantity, selection) => void",
+        "type": "(product: ProductData, quantity: number, selection: Record<string, string>) => void",
         "description": "Called when Add to cart is pressed. ProductCompareCard passes only the product."
       },
       {
@@ -9945,13 +10105,35 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "source",
         "type": "string",
-        "description": "Overrides the source line, which defaults to the brand."
+        "default": "the brand",
+        "description": "Overrides the source line."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "the number of picks",
+        "description": "On ProductCompareCard: overrides the title."
       },
       {
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ],
     "registryDependencies": [
@@ -9974,8 +10156,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/progress.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "boardui:base/progress",
@@ -10007,7 +10188,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "value",
         "type": "number | null",
-        "description": "0 to 100 by default. Null shows the indeterminate pulse."
+        "description": "Required. 0 to 100 by default. Null shows the indeterminate pulse."
       },
       {
         "name": "ProgressLabel / ProgressValue",
@@ -10162,6 +10343,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultPromptId",
         "type": "string",
+        "default": "first prompt",
         "description": "Prompt open on first render. At phone width it opens straight into the detail."
       },
       {
@@ -10248,12 +10430,14 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultPromptId",
         "type": "string",
-        "description": "The prompt open on first render. Defaults to the first."
+        "default": "first prompt",
+        "description": "The prompt open on first render."
       },
       {
         "name": "defaultVersionId",
         "type": "string",
-        "description": "The version selected on first render. Defaults to the newest."
+        "default": "newest version",
+        "description": "The version selected on first render."
       },
       {
         "name": "defaultTab",
@@ -10322,7 +10506,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "questions",
         "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]",
-        "description": "Asked in order. Keys 1 to 9 pick an option; Enter continues."
+        "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues."
       },
       {
         "name": "onComplete",
@@ -10396,7 +10580,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "RadioGroupItem value",
         "type": "unknown",
-        "description": "On RadioGroupItem. The value this item selects."
+        "description": "Required. On RadioGroupItem. The value this item selects."
       },
       {
         "name": "disabled",
@@ -10448,7 +10632,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "rows",
         "type": "RatingRow[]",
-        "description": "One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs."
+        "description": "Required. One bar per row: a label and counts per rating, lowest first. Five counts for stars, two for thumbs."
       },
       {
         "name": "scale",
@@ -10499,7 +10683,6 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "motion",
-      "@base-ui/react",
       "lucide-react"
     ],
     "inspiration": [
@@ -10528,7 +10711,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "duration",
         "type": "number",
-        "description": "Seconds spent thinking. Defaults to the time measured while streaming."
+        "default": "the measured time",
+        "description": "Seconds spent thinking. Leave it out and the time is measured while streaming."
       },
       {
         "name": "defaultOpen",
@@ -10748,7 +10932,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultSize",
         "type": "number | string",
-        "description": "Starting size of the panel, as a percentage string or pixels."
+        "description": "On ResizablePanel. Starting size of the panel, as a percentage string or pixels."
       }
     ],
     "registryDependencies": []
@@ -10765,7 +10949,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/retrieval-chunks.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
       "lucide-react"
     ],
     "inspiration": [
@@ -10788,7 +10971,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "chunks",
         "type": "{ id: string; document: string; snippet: string; score: number; location?: string }[]",
-        "description": "The passages, best first. score runs 0 to 1."
+        "description": "Required. The passages, best first. score runs 0 to 1."
       },
       {
         "name": "defaultOpen",
@@ -10838,7 +11021,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "ReviewItem[]",
-        "description": "Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview."
+        "description": "Required. Items with a title, agent, risk from 0 to 100, optional reason and a message or diff preview."
       },
       {
         "name": "title",
@@ -10858,7 +11041,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "Omit<DashboardPanelProps, \"title\">",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"onKeyDown\">",
         "description": "Spread onto the panel, which takes focus for the single key shortcuts."
       }
     ],
@@ -10916,7 +11099,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultMode",
         "type": "\"drive\" | \"transit\" | \"walk\" | \"bike\"",
-        "description": "The tab selected at first. Defaults to the first mode with a plan."
+        "default": "first mode with a plan",
+        "description": "The tab selected at first."
       },
       {
         "name": "onModeChange",
@@ -10942,13 +11126,29 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "source",
         "type": "string",
-        "description": "Overrides the source line, which defaults to the starting point."
+        "default": "the starting point",
+        "description": "Overrides the source line."
       },
       {
         "name": "state",
         "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
         "default": "\"ready\"",
-        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
       }
     ],
     "registryDependencies": [
@@ -10971,7 +11171,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/trace.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
       "motion",
       "lucide-react"
     ],
@@ -10995,7 +11194,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "({ type: \"note\"; text: string } | { type: \"tool\"; name: string; detail?: string; icon?: ReactNode; status?: \"pending\" | \"running\" | \"done\" | \"error\"; duration?: number })[]",
-        "description": "Commentary and tool calls in order."
+        "description": "Required. Commentary and tool calls in order."
       },
       {
         "name": "status",
@@ -11062,7 +11261,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "tasks",
         "type": "BackgroundTask[]",
-        "description": "Tasks with a title, status, elapsed seconds and optional progress from 0 to 1."
+        "description": "Required. Tasks with a title, status, elapsed seconds and optional progress from 0 to 1."
       },
       {
         "name": "onPause",
@@ -11087,7 +11286,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "ButtonProps",
+        "type": "Omit<ButtonProps, \"children\">",
         "description": "Spread onto the pill."
       }
     ],
@@ -11215,8 +11414,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "dependencies": [
       "@base-ui/react",
-      "lucide-react",
-      "cn"
+      "lucide-react"
     ],
     "inspiration": [
       "bencho:magnet-select",
@@ -11284,8 +11482,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/separator.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "boardui:base/divider"
@@ -11519,6 +11716,44 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "On SidebarProvider. Whether the rail starts open. The provider saves the state in the sidebar_state cookie; read it on the server and pass it here to keep it across visits."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "On SidebarProvider. Controlled state. Pair with onOpenChange."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "On SidebarProvider. Called when the desktop rail opens or closes."
+      },
+      {
+        "name": "side",
+        "type": "\"left\" | \"right\"",
+        "default": "\"left\"",
+        "description": "On Sidebar. The edge the rail sits on."
+      },
+      {
+        "name": "tooltip",
+        "type": "string | React.ComponentProps<typeof TooltipContent>",
+        "description": "On SidebarMenuButton. Label shown beside the icon while the rail is folded to icons."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"sm\" | \"lg\"",
+        "default": "\"default\"",
+        "description": "On SidebarMenuButton. 32, 28 or 48px tall."
+      },
+      {
+        "name": "useSidebar()",
+        "type": "{ state: \"expanded\" | \"collapsed\"; open: boolean; setOpen: (open: boolean) => void; isMobile: boolean; openMobile: boolean; setOpenMobile: (open: boolean) => void; toggleSidebar: () => void }",
+        "description": "Reads and sets the rail state from any component inside SidebarProvider."
       }
     ],
     "registryDependencies": [
@@ -11756,16 +11991,19 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "brand",
         "type": "{ name: string; mark?: ReactNode; href?: string }",
-        "description": "Your name and mark. Defaults to the Poteto mark as a placeholder."
+        "default": "the Poteto mark",
+        "description": "Your name and mark."
       },
       {
         "name": "tagline",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "One line under the brand."
       },
       {
         "name": "columns",
         "type": "{ title: string; links: { label: string; href: string; badge?: string }[] }[]",
+        "default": "FOOTER_COLUMNS",
         "description": "Up to four link columns. They fold into an accordion when the container is narrow."
       },
       {
@@ -11783,16 +12021,19 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "status",
         "type": "{ label: string; href?: string; tone?: \"ok\" | \"warn\" | \"down\" } | null",
+        "default": "sample link",
         "description": "A status link with a coloured dot. Pass null to hide it."
       },
       {
         "name": "legal",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The copyright line. Write the year as a fixed string."
       },
       {
         "name": "legalLinks",
         "type": "{ label: string; href: string }[]",
+        "default": "sample links",
         "description": "Small links beside the legal line."
       },
       {
@@ -11819,9 +12060,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/skeleton.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "shadcn skeleton"
     ],
@@ -11944,7 +12183,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/sources.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
       "lucide-react"
     ],
     "inspiration": [
@@ -11967,7 +12205,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "sources",
         "type": "{ url: string; title: string; description?: string }[]",
-        "description": "The pages, in citation order."
+        "description": "Required. The pages, in citation order."
       },
       {
         "name": "max",
@@ -11997,9 +12235,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/spinner.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "shadcn spinner"
     ],
@@ -12049,8 +12285,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/dashboard/stat-card-data.ts"
     ],
     "dependencies": [
-      "lucide-react",
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "AffectUI (concept): KPI cards",
@@ -12082,12 +12317,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "label",
         "type": "string",
-        "description": "What the figure measures."
+        "description": "Required. What the figure measures."
       },
       {
         "name": "value",
         "type": "number",
-        "description": "The figure. Fractions for percent, milliseconds for duration."
+        "description": "Required. The figure. Fractions for percent, milliseconds for duration."
       },
       {
         "name": "format",
@@ -12132,6 +12367,16 @@ export const catalog: CatalogMeta[] = [
         "name": "StatGrid",
         "type": "React.ComponentProps<\"div\">",
         "description": "Wraps cards in four, two or one columns by its own width."
+      },
+      {
+        "name": "MetricValue",
+        "type": "{ value: number; format?: MetricFormat; className?: string }",
+        "description": "The animated figure alone, for your own layout."
+      },
+      {
+        "name": "StatDelta",
+        "type": "{ delta: number; lowerIsBetter?: boolean; label?: string }",
+        "description": "The change alone, with its arrow and good or bad color."
       }
     ],
     "registryDependencies": [
@@ -12152,7 +12397,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/sections/marketing-copy.tsx"
     ],
     "dependencies": [
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "Poteto landing numbers",
@@ -12197,12 +12442,19 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "ReactNode",
+        "default": "sample copy in panel",
         "description": "The small label in inline layout, the headline in panel layout."
       },
       {
-        "name": "eyebrow, description",
+        "name": "eyebrow",
         "type": "ReactNode",
-        "description": "Eyebrow shows in panel layout; description is a muted line under the title."
+        "default": "sample copy in panel",
+        "description": "The quiet line above the title, in panel layout only."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "A muted line under the title."
       }
     ],
     "registryDependencies": [
@@ -12261,12 +12513,14 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "source",
         "type": "string",
-        "description": "Overrides the source line, which defaults to the exchange and as of time."
+        "default": "exchange and as of time",
+        "description": "Overrides the source line."
       },
       {
         "name": "title",
         "type": "string",
-        "description": "On StockCompareCard: overrides the title, which defaults to the tickers joined by vs."
+        "default": "tickers joined by vs",
+        "description": "On StockCompareCard: overrides the title."
       },
       {
         "name": "state",
@@ -12389,7 +12643,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "text",
         "type": "string",
-        "description": "Everything received so far. Appending to it fades in only the new part."
+        "description": "Required. Everything received so far. Appending to it fades in only the new part."
       },
       {
         "name": "streaming",
@@ -12437,7 +12691,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "(string | { label: string; icon?: ReactNode; value?: string })[]",
-        "description": "Chip labels, optionally with an icon and a value to send instead of the label."
+        "description": "Required. Chip labels, optionally with an icon and a value to send instead of the label."
       },
       {
         "name": "onSelect",
@@ -12526,9 +12780,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ui/table.tsx"
     ],
-    "dependencies": [
-      "cn"
-    ],
+    "dependencies": [],
     "inspiration": [
       "boardui:application/data-table"
     ],
@@ -12701,6 +12953,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultValue",
         "type": "any",
+        "default": "first tab",
         "description": "On Tabs. The tab selected on first render."
       }
     ],
@@ -12985,12 +13238,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "command",
         "type": "string",
-        "description": "The command, shown after a muted $ in the header."
+        "description": "Required. The command, shown after a muted $ in the header."
       },
       {
         "name": "lines",
         "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]",
-        "description": "Output so far. Append to stream."
+        "description": "Required. Output so far. Append to stream."
       },
       {
         "name": "status",
@@ -13001,7 +13254,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "exitCode",
         "type": "number",
-        "description": "Shown in the exit pill. Defaults to 0 for ok and 1 for error."
+        "default": "0 for ok, 1 for error",
+        "description": "Shown in the exit pill."
       },
       {
         "name": "duration",
@@ -13038,7 +13292,9 @@ export const catalog: CatalogMeta[] = [
       "src/components/sections/testimonials-data.ts",
       "src/components/sections/marketing-copy.tsx"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "lucide-react"
+    ],
     "inspiration": [
       "shadcn blocks testimonials",
       "Linear customer stories",
@@ -13083,6 +13339,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "eyebrow, title, description",
         "type": "ReactNode",
+        "default": "sample copy",
         "description": "The section intro. Pass null to drop a line."
       }
     ],
@@ -13332,7 +13589,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "React.ComponentProps<\"div\">",
+        "type": "Omit<React.ComponentProps<\"div\">, \"onSelect\">",
         "description": "Spread onto the root, which fills its parent's height."
       }
     ],
@@ -13398,6 +13655,21 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "3",
         "description": "On Toaster. How many toasts stay in the stack before the oldest drops."
+      },
+      {
+        "name": "title, description",
+        "type": "ReactNode",
+        "description": "On toast.add. The message and one quieter line under it."
+      },
+      {
+        "name": "type",
+        "type": "\"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
+        "description": "On toast.add. Picks the icon before the title. Leave it out for none."
+      },
+      {
+        "name": "actionProps",
+        "type": "React.ComponentProps<\"button\">",
+        "description": "On toast.add. Adds a button. Its label is children and onClick runs the action."
       },
       {
         "name": "timeout",
@@ -13611,12 +13883,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "data",
         "type": "{ label: string; value: number }[]",
-        "description": "One bar per run or day."
+        "description": "Required. One bar per run or day."
       },
       {
         "name": "limit",
         "type": "number",
-        "description": "The budget line. The part of a bar above it is drawn as overage."
+        "description": "Required. The budget line. The part of a bar above it is drawn as overage."
       },
       {
         "name": "title",
@@ -13633,7 +13905,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "format",
         "type": "Intl.NumberFormatOptions",
-        "default": "{ notation: \"compact\" }",
+        "default": "{ notation: \"compact\", maximumFractionDigits: 2 }",
         "description": "Number format for the limit, tooltip and summary, always en-US."
       },
       {
@@ -13644,7 +13916,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -13689,12 +13961,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "name",
         "type": "string",
-        "description": "Tool name in the head."
+        "description": "Required. Tool name in the head."
       },
       {
         "name": "command",
         "type": "string",
-        "description": "The exact command or payload, shown as code with a copy button."
+        "description": "Required. The exact command or payload, shown as code with a copy button."
       },
       {
         "name": "variant",
@@ -13766,7 +14038,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/tool-call.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
       "motion",
       "lucide-react"
     ],
@@ -13795,7 +14066,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "name",
         "type": "string",
-        "description": "Tool name shown in the head at 14px."
+        "description": "Required. Tool name shown in the head at 14px."
       },
       {
         "name": "status",
@@ -13892,17 +14163,17 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "name",
         "type": "string",
-        "description": "Tool name in the head."
+        "description": "Required. Tool name in the head."
       },
       {
         "name": "error",
         "type": "string",
-        "description": "The reason it failed, shown in full."
+        "description": "Required. The reason it failed, shown in full."
       },
       {
         "name": "attempt",
         "type": "number",
-        "description": "Which attempt just failed, starting at 1."
+        "description": "Required. Which attempt just failed, starting at 1."
       },
       {
         "name": "maxAttempts",
@@ -13955,8 +14226,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/ui/tooltip.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
-      "cn"
+      "@base-ui/react"
     ],
     "inspiration": [
       "shadcn Tooltip"
@@ -14041,7 +14311,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "root",
         "type": "TraceSpan",
-        "description": "The run as a span tree. Each span has a kind, start and duration in seconds, and optional cost, tokens, input, output, error and children."
+        "description": "Required. The run as a span tree. Each span has a kind, start and duration in seconds, and optional cost, tokens, input, output, error and children."
       },
       {
         "name": "title",
@@ -14052,7 +14322,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "defaultSelected",
         "type": "string",
-        "description": "Id of the span shown in the detail panel first. Defaults to the slowest step."
+        "default": "the slowest step",
+        "description": "Id of the span shown in the detail panel first."
       },
       {
         "name": "defaultCollapsed",
@@ -14123,7 +14394,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "items",
         "type": "TreeViewItem[]",
-        "description": "Nodes with id, label, icon, badge, children, hasChildren, loading and disabled."
+        "description": "Required. Nodes with id, label, icon, badge, children, hasChildren, loading and disabled."
       },
       {
         "name": "selectionMode",
@@ -14216,12 +14487,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "title",
         "type": "string",
-        "description": "Card title, also the start of the chart's accessible summary."
+        "description": "Required. Card title, also the start of the chart's accessible summary."
       },
       {
         "name": "data",
         "type": "{ label: string; value: number; previous?: number; color?: string }[]",
-        "description": "One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area."
+        "description": "Required. One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area."
       },
       {
         "name": "defaultType",
@@ -14272,7 +14543,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "...props",
-        "type": "DashboardPanelProps",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
       }
     ],
@@ -14440,9 +14711,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/dashboard/usage-meter.tsx"
     ],
-    "dependencies": [
-      "motion"
-    ],
+    "dependencies": [],
     "inspiration": [
       "AffectUI (concept): usage meter",
       "OpenAI platform (concept): billing limits"
@@ -14468,12 +14737,12 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "categories",
         "type": "{ id: string; label: string; value: number }[]",
-        "description": "What used the allowance, stacked in this order."
+        "description": "Required. What used the allowance, stacked in this order."
       },
       {
         "name": "limit",
         "type": "number",
-        "description": "The allowance for the cycle."
+        "description": "Required. The allowance for the cycle."
       },
       {
         "name": "format",
@@ -14536,8 +14805,7 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/use-voice-session.ts"
     ],
     "dependencies": [
-      "lucide-react",
-      "motion"
+      "lucide-react"
     ],
     "inspiration": [
       "assistant-ui (concept): Voice conversation",
@@ -14634,7 +14902,8 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "getLevel",
         "type": "() => number",
-        "description": "Returns the input level from 0 to 1, read every 70ms while recording. Defaults to a speech-shaped stand-in, so no microphone is needed."
+        "default": "a simulated voice",
+        "description": "Returns the input level from 0 to 1, read every 70ms while recording. The default needs no microphone."
       },
       {
         "name": "playback",
@@ -14719,7 +14988,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "state",
         "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"ended\"",
-        "description": "What the assistant is doing."
+        "description": "Required. What the assistant is doing."
       },
       {
         "name": "level",
@@ -14835,7 +15104,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/web-search.tsx"
     ],
     "dependencies": [
-      "@base-ui/react",
       "lucide-react"
     ],
     "inspiration": [
@@ -14858,7 +15126,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "queries",
         "type": "{ query: string; results: Source[] }[]",
-        "description": "The searches in order. Append queries and results as they stream; new rows animate in."
+        "description": "Required. The searches in order. Append queries and results as they stream; new rows animate in."
       },
       {
         "name": "searching",

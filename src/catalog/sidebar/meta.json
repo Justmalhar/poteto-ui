@@ -65,6 +65,44 @@
       "type": "boolean",
       "default": "false",
       "description": "On SidebarMenuAction. Hides the action until the row is hovered or focused, on fine pointers only."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "true",
+      "description": "On SidebarProvider. Whether the rail starts open. The provider saves the state in the sidebar_state cookie; read it on the server and pass it here to keep it across visits."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "On SidebarProvider. Controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "On SidebarProvider. Called when the desktop rail opens or closes."
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\"",
+      "default": "\"left\"",
+      "description": "On Sidebar. The edge the rail sits on."
+    },
+    {
+      "name": "tooltip",
+      "type": "string | React.ComponentProps<typeof TooltipContent>",
+      "description": "On SidebarMenuButton. Label shown beside the icon while the rail is folded to icons."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"lg\"",
+      "default": "\"default\"",
+      "description": "On SidebarMenuButton. 32, 28 or 48px tall."
+    },
+    {
+      "name": "useSidebar()",
+      "type": "{ state: \"expanded\" | \"collapsed\"; open: boolean; setOpen: (open: boolean) => void; isMobile: boolean; openMobile: boolean; setOpenMobile: (open: boolean) => void; toggleSidebar: () => void }",
+      "description": "Reads and sets the rail state from any component inside SidebarProvider."
     }
   ]
 }

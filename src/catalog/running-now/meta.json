@@ -17,11 +17,11 @@
     { "id": "running-now-2", "title": "Three states", "description": "Idle, running and done side by side, each opening its own list" }
   ],
   "props": [
-    { "name": "tasks", "type": "BackgroundTask[]", "description": "Tasks with a title, status, elapsed seconds and optional progress from 0 to 1." },
+    { "name": "tasks", "type": "BackgroundTask[]", "description": "Required. Tasks with a title, status, elapsed seconds and optional progress from 0 to 1." },
     { "name": "onPause", "type": "(id: string) => void", "description": "Called by a running task's Pause button." },
     { "name": "onResume", "type": "(id: string) => void", "description": "Called by a paused task's Resume button." },
     { "name": "onCancel", "type": "(id: string) => void", "description": "Called by an unfinished task's Cancel button." },
     { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"end\"", "description": "Which edge of the pill the list lines up with." },
-    { "name": "...props", "type": "ButtonProps", "description": "Spread onto the pill." }
+    { "name": "...props", "type": "Omit<ButtonProps, \"children\">", "description": "Spread onto the pill." }
   ]
 }

@@ -15,10 +15,10 @@
     {"id": "permission-request-3", "title": "Narrow panel", "description": "A database request in a side panel, with the actions in a two by two grid"}
   ],
   "props": [
-    {"name": "agent", "type": "string", "description": "Who is asking."},
-    {"name": "action", "type": "string", "description": "What it wants to do, as a verb phrase such as Read your calendar."},
-    {"name": "reason", "type": "ReactNode", "description": "Why it needs the access."},
-    {"name": "scope", "type": "string[]", "description": "The exact grants, shown as chips."},
+    {"name": "agent", "type": "string", "description": "Required. Who is asking."},
+    {"name": "action", "type": "string", "description": "Required. What it wants to do, as a verb phrase such as Read your calendar."},
+    {"name": "reason", "type": "ReactNode", "description": "Required. Why it needs the access."},
+    {"name": "scope", "type": "string[]", "description": "Required. The exact grants, shown as chips."},
     {"name": "icon", "type": "ReactNode", "default": "<BotIcon />", "description": "Agent or resource icon."},
     {"name": "decision", "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null", "description": "Controlled decision. Use defaultDecision for uncontrolled."},
     {"name": "defaultDecision", "type": "\"once\" | \"hour\" | \"always\" | \"deny\" | null", "default": "null", "description": "Starting decision. Set it to start folded as a record."},

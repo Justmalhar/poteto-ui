@@ -31,7 +31,7 @@
     {
       "name": "reason",
       "type": "ReactNode",
-      "description": "One plain sentence saying what went wrong."
+      "description": "Required. One plain sentence saying what went wrong."
     },
     {
       "name": "onRetry",

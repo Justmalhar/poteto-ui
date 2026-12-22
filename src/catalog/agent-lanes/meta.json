@@ -18,8 +18,8 @@
     { "id": "agent-lanes-3", "title": "Narrow scroll", "description": "At chat column width the timeline scrolls sideways under sticky lane labels" }
   ],
   "props": [
-    { "name": "lanes", "type": "AgentLane[]", "description": "One lane per agent, each with blocks that have a start, an optional end and a status." },
-    { "name": "now", "type": "number", "description": "The current time in minutes after the axis start. Blocks without an end reach it." },
+    { "name": "lanes", "type": "AgentLane[]", "description": "Required. One lane per agent, each with blocks that have a start, an optional end and a status." },
+    { "name": "now", "type": "number", "description": "Required. The current time in minutes after the axis start. Blocks without an end reach it." },
     { "name": "span", "type": "number", "default": "60", "description": "Minutes the axis covers before it stretches past now." },
     { "name": "axisStart", "type": "number", "default": "540", "description": "Minute of the day the axis starts at, 540 for 09:00." },
     { "name": "tick", "type": "number", "default": "15", "description": "Minutes between axis labels." },

@@ -39,12 +39,12 @@
     {
       "name": "data",
       "type": "{ label: string; p50: number; p95: number; p99?: number }[]",
-      "description": "One entry per hour in milliseconds, oldest first. The last is the latest hour."
+      "description": "Required. One entry per hour in milliseconds, oldest first. The last is the latest hour."
     },
     {
       "name": "target",
       "type": "number",
-      "description": "The p95 target in milliseconds, drawn as a dashed line."
+      "description": "Required. The p95 target in milliseconds, drawn as a dashed line."
     },
     {
       "name": "title",
@@ -60,7 +60,7 @@
     },
     {
       "name": "...props",
-      "type": "DashboardPanelProps",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
       "description": "Description, action and section attributes for the card."
     }
   ]

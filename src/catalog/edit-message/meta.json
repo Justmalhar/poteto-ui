@@ -31,21 +31,22 @@
     {
       "name": "defaultValue",
       "type": "string",
-      "description": "The message as originally sent."
+      "description": "Required. The message as originally sent."
     },
     {
       "name": "onSave",
       "type": "(value: string) => void",
-      "description": "Called with the trimmed new text. Save is disabled until the text changes."
+      "description": "Required. Called with the trimmed new text. Save is disabled until the text changes."
     },
     {
       "name": "onCancel",
       "type": "() => void",
-      "description": "Called by Cancel or Escape."
+      "description": "Required. Called by Cancel or Escape."
     },
     {
       "name": "note",
       "type": "ReactNode",
+      "default": "\"Saving creates a new branch. The original reply stays one click away.\"",
       "description": "Text beside the branch icon explaining what saving does."
     },
     {

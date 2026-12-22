@@ -10,8 +10,7 @@
     "src/components/ui/menubar.tsx"
   ],
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react"
   ],
   "inspiration": [
     "bencho:magnet-select",

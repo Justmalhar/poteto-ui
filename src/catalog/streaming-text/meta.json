@@ -14,7 +14,7 @@
     {"id": "streaming-text-2", "title": "Chunk sizes", "description": "The same answer streamed one word at a time and five words at a time"}
   ],
   "props": [
-    {"name": "text", "type": "string", "description": "Everything received so far. Appending to it fades in only the new part."},
+    {"name": "text", "type": "string", "description": "Required. Everything received so far. Appending to it fades in only the new part."},
     {"name": "streaming", "type": "boolean", "default": "false", "description": "Shows the caret and sets aria-busy."},
     {"name": "caret", "type": "boolean", "default": "true", "description": "Turn off to stream without the caret."}
   ]

@@ -40,6 +40,6 @@
     { "name": "productName", "type": "string", "default": "\"Poteto\"", "description": "Name beside the mark in the header." },
     { "name": "user", "type": "ThreadUser", "default": "THREAD_USER", "description": "Name, email, initials and plan shown in the footer." },
     { "name": "toastContainer", "type": "HTMLElement | null", "description": "Renders the Undo and share toasts into this element instead of along the sidebar's bottom edge." },
-    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root, which fills its parent's height." }
+    { "name": "...props", "type": "Omit<React.ComponentProps<\"div\">, \"onSelect\">", "description": "Spread onto the root, which fills its parent's height." }
   ]
 }

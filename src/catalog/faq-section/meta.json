@@ -22,7 +22,7 @@
     { "name": "layout", "type": "\"stacked\" | \"split\"", "default": "\"stacked\"", "description": "Stacked centres the intro over the list. Split pins the intro to the left from a wide container." },
     { "name": "searchable", "type": "boolean", "default": "false", "description": "Adds a filter field that matches questions and answers, marks matches and shows an empty state." },
     { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "On the stage the questions sit in a white slab so the open fill stays visible." },
-    { "name": "contact", "type": "{ text?: string; label: string; href?: string; onClick?: () => void } | null", "description": "The line under the list for anything the questions miss. Pass null to hide it." },
-    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro." }
+    { "name": "contact", "type": "{ text?: string; label: string; href?: string; onClick?: () => void } | null", "default": "sample link", "description": "The line under the list for anything the questions miss. Pass null to hide it." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "default": "sample copy", "description": "The section intro." }
   ]
 }

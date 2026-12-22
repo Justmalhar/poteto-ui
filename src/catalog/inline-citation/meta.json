@@ -9,9 +9,7 @@
   "files": [
     "src/components/ai/inline-citation.tsx"
   ],
-  "dependencies": [
-    "@base-ui/react"
-  ],
+  "dependencies": [],
   "inspiration": [
     "assistant-ui Inline citation",
     "Perplexity answer citations"
@@ -32,12 +30,12 @@
     {
       "name": "index",
       "type": "number",
-      "description": "The number shown in the pill, matching the source's position in the Sources row."
+      "description": "Required. The number shown in the pill, matching the source's position in the Sources row."
     },
     {
       "name": "source",
       "type": "{ url: string; title: string; description?: string }",
-      "description": "The page the claim rests on. The domain and favicon letter come from url."
+      "description": "Required. The page the claim rests on. The domain and favicon letter come from url."
     },
     {
       "name": "delay",

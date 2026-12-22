@@ -40,7 +40,7 @@
     {
       "name": "data",
       "type": "{ period: string; model: string; project: string; agent: string; tokens: number; cost: number; requests: number }[]",
-      "description": "Flat usage records. The card sums them per period and per slice."
+      "description": "Required. Flat usage records. The card sums them per period and per slice."
     },
     {
       "name": "title",
@@ -74,7 +74,7 @@
     },
     {
       "name": "...props",
-      "type": "DashboardPanelProps",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
       "description": "Description, action and section attributes for the card."
     }
   ]

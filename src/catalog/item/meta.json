@@ -11,8 +11,7 @@
   ],
   "dependencies": [
     "@base-ui/react",
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority"
   ],
   "inspiration": [
     "bencho slabs"
@@ -41,7 +40,7 @@
     {
       "id": "item-5",
       "title": "Attachment list",
-      "description": "Two uploaded files under a composer, split by a hairline, each removable"
+      "description": "Two uploaded files in one ringed card, split by a hairline, each with a remove button"
     }
   ],
   "props": [

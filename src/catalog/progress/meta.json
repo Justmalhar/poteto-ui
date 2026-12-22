@@ -10,8 +10,7 @@
     "src/components/ui/progress.tsx"
   ],
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react"
   ],
   "inspiration": [
     "boardui:base/progress",
@@ -43,7 +42,7 @@
     {
       "name": "value",
       "type": "number | null",
-      "description": "0 to 100 by default. Null shows the indeterminate pulse."
+      "description": "Required. 0 to 100 by default. Null shows the indeterminate pulse."
     },
     {
       "name": "ProgressLabel / ProgressValue",

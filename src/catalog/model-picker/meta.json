@@ -33,7 +33,7 @@
     {
       "name": "models",
       "type": "{ id: string; name: string; description?: string; icon?: ReactNode }[]",
-      "description": "Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
+      "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
     },
     {
       "name": "value",

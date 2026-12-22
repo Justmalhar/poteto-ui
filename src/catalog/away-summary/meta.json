@@ -18,13 +18,13 @@
     { "id": "away-summary-3", "title": "All quiet", "description": "Nothing needs you and nothing failed, so only Done has items" }
   ],
   "props": [
-    { "name": "items", "type": "AwayItem[]", "description": "Items with a group of needs, failed or done, a title and optional meta." },
-    { "name": "away", "type": "string", "description": "How long the person was gone, such as 4h 12m." },
+    { "name": "items", "type": "AwayItem[]", "description": "Required. Items with a group of needs, failed or done, a title and optional meta." },
+    { "name": "away", "type": "string", "description": "Required. How long the person was gone, such as 4h 12m." },
     { "name": "since", "type": "string", "description": "When they left, such as 13:05." },
     { "name": "limit", "type": "number", "default": "2", "description": "Items listed per group; the rest are counted." },
     { "name": "stroke", "type": "boolean", "default": "false", "description": "Draws a hairline ring for a card on a same-tone background." },
     { "name": "onAction", "type": "(item: AwayItem) => void", "description": "Called by an item's Review, Retry or View button." },
     { "name": "onDismiss", "type": "() => void", "description": "Called once the card has folded away after Dismiss." },
-    { "name": "...props", "type": "React.ComponentProps<\"section\">", "description": "Spread onto the card." }
+    { "name": "...props", "type": "Omit<React.ComponentProps<\"section\">, \"title\">", "description": "Spread onto the card." }
   ]
 }

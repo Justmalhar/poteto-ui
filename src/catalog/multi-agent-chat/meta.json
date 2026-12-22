@@ -37,6 +37,7 @@
     {
       "name": "description",
       "type": "ReactNode",
+      "default": "\"A planner splits it, then a researcher, a coder and a reviewer take turns until it is signed off.\"",
       "description": "Muted line under the greeting."
     },
     {

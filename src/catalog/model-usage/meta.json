@@ -39,7 +39,7 @@
     {
       "name": "data",
       "type": "{ provider: string; model: string; tokens: number; cost: number; requests: number }[]",
-      "description": "One row per model."
+      "description": "Required. One row per model."
     },
     {
       "name": "title",
@@ -73,7 +73,7 @@
     },
     {
       "name": "...props",
-      "type": "DashboardPanelProps",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
       "description": "Description, action and section attributes for the card."
     }
   ]

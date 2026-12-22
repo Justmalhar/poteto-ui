@@ -54,7 +54,7 @@
     },
     {
       "name": "snapPoints",
-      "type": "DrawerSnapPoint[]",
+      "type": "(number | string)[]",
       "description": "On Drawer. Heights the sheet rests at between closed and full."
     },
     {

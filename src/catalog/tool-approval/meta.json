@@ -14,8 +14,8 @@
     {"id": "tool-approval-2", "title": "Slide to confirm", "description": "Drag the thumb to the end to clear a cache, or press Deny"}
   ],
   "props": [
-    {"name": "name", "type": "string", "description": "Tool name in the head."},
-    {"name": "command", "type": "string", "description": "The exact command or payload, shown as code with a copy button."},
+    {"name": "name", "type": "string", "description": "Required. Tool name in the head."},
+    {"name": "command", "type": "string", "description": "Required. The exact command or payload, shown as code with a copy button."},
     {"name": "variant", "type": "\"buttons\" | \"slide\"", "default": "\"buttons\"", "description": "Pill pair, or a slide-to-confirm track beside a Deny pill."},
     {"name": "approveLabel", "type": "string", "default": "\"Run\"", "description": "Label of the approve pill, also used as Slide to <label>."},
     {"name": "onApprove", "type": "() => void", "description": "Called once on approve, by press, slide or Enter."},

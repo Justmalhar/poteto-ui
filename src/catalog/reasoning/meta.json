@@ -7,7 +7,7 @@
   "category": "Reasoning",
   "release": "v0.1",
   "files": ["src/components/ai/reasoning.tsx"],
-  "dependencies": ["motion", "@base-ui/react", "lucide-react"],
+  "dependencies": ["motion", "lucide-react"],
   "inspiration": ["assistant-ui Reasoning", "boardui:application/agent-thinking"],
   "demos": [
     {"id": "reasoning-1", "title": "Live, then done", "description": "Reasoning streams in open, then folds away as the answer arrives"},
@@ -15,7 +15,7 @@
   ],
   "props": [
     {"name": "streaming", "type": "boolean", "default": "false", "description": "Shows the shimmering Thinking label and counts elapsed time."},
-    {"name": "duration", "type": "number", "description": "Seconds spent thinking. Defaults to the time measured while streaming."},
+    {"name": "duration", "type": "number", "default": "the measured time", "description": "Seconds spent thinking. Leave it out and the time is measured while streaming."},
     {"name": "defaultOpen", "type": "boolean", "default": "streaming", "description": "Initial state. Uncontrolled, it opens while streaming and folds when streaming ends. Pass open and onOpenChange to control it."}
   ]
 }

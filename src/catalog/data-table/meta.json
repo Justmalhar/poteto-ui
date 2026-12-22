@@ -45,22 +45,22 @@
     {
       "name": "columns",
       "type": "DataTableColumn<T>[]",
-      "description": "Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column."
+      "description": "Required. Header, value, cell renderer, sortable, align, width, hideable and defaultHidden per column."
     },
     {
       "name": "data",
       "type": "T[]",
-      "description": "Rows to show. Search, sort and paging run on this array."
+      "description": "Required. Rows to show. Search, sort and paging run on this array."
     },
     {
       "name": "getRowId",
       "type": "(row: T) => string",
-      "description": "Stable key for each row, also used for selection."
+      "description": "Required. Stable key for each row, also used for selection."
     },
     {
       "name": "label",
       "type": "string",
-      "description": "Accessible name for the table."
+      "description": "Required. Accessible name for the table."
     },
     {
       "name": "selectable",
@@ -97,6 +97,11 @@
       "description": "Row density on first render."
     },
     {
+      "name": "onDensityChange",
+      "type": "(density: \"comfortable\" | \"compact\") => void",
+      "description": "Called when the reader switches the row density."
+    },
+    {
       "name": "defaultPageSize",
       "type": "number",
       "default": "10",
@@ -115,6 +120,12 @@
       "description": "Shows the global search field."
     },
     {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "default": "\"Search\"",
+      "description": "Hint in the search field, also its accessible name."
+    },
+    {
       "name": "toolbar",
       "type": "React.ReactNode",
       "description": "Extra controls placed on the toolbar."
@@ -122,6 +133,7 @@
     {
       "name": "empty",
       "type": "{ title: string; description?: string }",
+      "default": "{ title: \"Nothing here yet\", description: \"Rows appear here as soon as there is data.\" }",
       "description": "Copy for the empty state when there is no data."
     },
     {

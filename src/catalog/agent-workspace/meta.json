@@ -12,8 +12,7 @@
     "src/components/templates/workspace-panel.tsx"
   ],
   "dependencies": [
-    "lucide-react",
-    "react-resizable-panels"
+    "lucide-react"
   ],
   "inspiration": [
     "boardui (concept): AI Chat",

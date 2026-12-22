@@ -18,7 +18,7 @@
     { "id": "agent-tree-2", "title": "Indented list", "description": "At chat column width the tree becomes an indented list with one branch folded" }
   ],
   "props": [
-    { "name": "root", "type": "AgentNode", "description": "The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval." },
+    { "name": "root", "type": "AgentNode", "description": "Required. The orchestrator. Each node has a name, status, own cost, elapsed seconds and optional children and approval." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Agent tree\"", "description": "Panel heading." },
     { "name": "defaultCollapsed", "type": "string[]", "default": "[]", "description": "Ids of agents whose sub-agents start folded." },
     { "name": "onApprove", "type": "(id: string) => void", "description": "Called by the Approve button on a waiting agent." },

@@ -35,12 +35,12 @@
     {
       "name": "role",
       "type": "\"user\" | \"assistant\"",
-      "description": "User renders a right-aligned wash bubble; assistant renders plain prose."
+      "description": "Required. User renders a right-aligned wash bubble; assistant renders plain prose."
     },
     {
       "name": "avatar",
       "type": "ReactNode",
-      "description": "Assistant only. A 24px mark at the top left, hidden below the sm breakpoint."
+      "description": "Assistant only. A 24px mark at the top left, hidden when the message is narrower than 512px."
     },
     {
       "name": "footer",

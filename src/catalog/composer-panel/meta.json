@@ -27,8 +27,10 @@
     { "name": "ComposerPanelChip.aria-label", "type": "string", "description": "Names the setting. A menu chip appends its current choice, so \"Branch\" is announced as \"Branch, main\"." },
     { "name": "ComposerPanelMode.modes", "type": "ComposerPanelOption[]", "default": "AGENT_MODES", "description": "Agent, Ask and Plan, each with an icon and a one-line description." },
     { "name": "ComposerPanelMode.aria-label", "type": "string", "default": "\"Agent mode\"", "description": "Announced with the current mode, as in \"Agent mode, Plan\"." },
-    { "name": "ComposerPanelMode.value", "type": "\"agent\" | \"ask\" | \"plan\" | string", "default": "\"agent\"", "description": "Controlled mode. Uncontrolled starts on Agent." },
-    { "name": "ComposerPanelContext.used", "type": "number", "description": "Thousands of tokens in the window. Drives the ring and the percentage." },
+    { "name": "ComposerPanelMode.value", "type": "\"agent\" | \"ask\" | \"plan\" | string", "description": "Controlled mode. Pair with onValueChange." },
+    { "name": "ComposerPanelMode.defaultValue", "type": "\"agent\" | \"ask\" | \"plan\" | string", "default": "\"agent\"", "description": "Mode on first render when uncontrolled." },
+    { "name": "ComposerPanelMode.onValueChange", "type": "(mode: string) => void", "description": "Called when a mode is picked." },
+    { "name": "ComposerPanelContext.used", "type": "number", "description": "Required. Thousands of tokens in the window. Drives the ring and the percentage." },
     { "name": "ComposerPanelContext.window", "type": "number", "default": "200", "description": "Window size in thousands of tokens." }
   ]
 }

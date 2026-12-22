@@ -49,12 +49,14 @@
     {
       "name": "source",
       "type": "string",
-      "description": "Overrides the source line, which defaults to the exchange and as of time."
+      "default": "exchange and as of time",
+      "description": "Overrides the source line."
     },
     {
       "name": "title",
       "type": "string",
-      "description": "On StockCompareCard: overrides the title, which defaults to the tickers joined by vs."
+      "default": "tickers joined by vs",
+      "description": "On StockCompareCard: overrides the title."
     },
     {
       "name": "state",

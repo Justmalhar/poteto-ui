@@ -11,7 +11,7 @@
     "src/components/dashboard/model-analytics-requests.tsx",
     "src/components/dashboard/model-analytics-data.ts"
   ],
-  "dependencies": ["lucide-react", "recharts", "motion"],
+  "dependencies": ["lucide-react"],
   "inspiration": [
     "Langfuse (concept): Model usage and cost",
     "Helicone (concept): Request analytics"

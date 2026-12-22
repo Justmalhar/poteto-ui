@@ -9,9 +9,7 @@
   "files": [
     "src/components/ui/table.tsx"
   ],
-  "dependencies": [
-    "cn"
-  ],
+  "dependencies": [],
   "inspiration": [
     "boardui:application/data-table"
   ],

@@ -9,9 +9,7 @@
   "files": [
     "src/components/ui/spinner.tsx"
   ],
-  "dependencies": [
-    "cn"
-  ],
+  "dependencies": [],
   "inspiration": [
     "shadcn spinner"
   ],

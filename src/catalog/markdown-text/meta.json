@@ -29,7 +29,7 @@
     {
       "name": "text",
       "type": "string",
-      "description": "Markdown received so far."
+      "description": "Required. Markdown received so far."
     },
     {
       "name": "streaming",

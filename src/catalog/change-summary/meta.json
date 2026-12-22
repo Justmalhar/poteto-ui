@@ -9,14 +9,14 @@
   "files": [
     "src/components/dashboard/change-summary.tsx"
   ],
-  "dependencies": ["lucide-react", "motion"],
+  "dependencies": [],
   "inspiration": ["AffectUI (concept): metric changes list", "Weekly digest emails (concept)"],
   "demos": [
     { "id": "change-summary-1", "title": "Weekly digest", "description": "Six agent metrics with trend lines tinted by whether the move is good news" },
     { "id": "change-summary-2", "title": "Narrow, no trends", "description": "In a slim column the trend lines drop and the figures stay aligned" }
   ],
   "props": [
-    { "name": "items", "type": "ChangeItem[]", "description": "Rows of id, label, value, format, delta, lowerIsBetter and an optional series for the trend." },
+    { "name": "items", "type": "ChangeItem[]", "description": "Required. Rows of id, label, value, format, delta, lowerIsBetter and an optional series for the trend." },
     { "name": "title", "type": "React.ReactNode", "default": "\"What moved\"", "description": "Panel heading." },
     { "name": "description", "type": "React.ReactNode", "description": "Line under the heading, such as the two periods compared." },
     { "name": "action", "type": "React.ReactNode", "description": "Controls on the title row." }

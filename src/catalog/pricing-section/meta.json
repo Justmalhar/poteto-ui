@@ -12,7 +12,7 @@
     "src/components/sections/pricing-section-usage.tsx",
     "src/components/sections/pricing-section-data.ts"
   ],
-  "dependencies": ["lucide-react", "motion"],
+  "dependencies": ["lucide-react"],
   "inspiration": ["shadcn blocks pricing", "Linear and Vercel pricing pages", "OpenAI and Anthropic API pricing"],
   "demos": [
     { "id": "pricing-section-1", "title": "Three plans", "description": "Free, Plus and Team with the yearly toggle on and Plus filled as the recommended plan" },
@@ -25,11 +25,13 @@
     { "name": "defaultBilling", "type": "\"monthly\" | \"yearly\"", "default": "\"yearly\"", "description": "Billing period selected on first render. The toggle hides when no plan is cheaper yearly." },
     { "name": "currency", "type": "string", "default": "\"USD\"", "description": "ISO currency code used to format every price." },
     { "name": "surface", "type": "\"background\" | \"stage\"", "default": "\"background\"", "description": "The tone the section sits on. Cards retone so the recommended plan stays the one filled slab." },
-    { "name": "eyebrow, title, description", "type": "ReactNode", "description": "The section intro above the toggle." },
-    { "name": "note", "type": "ReactNode", "description": "A small line under the cards. Pass null to hide it." },
+    { "name": "eyebrow, title, description", "type": "ReactNode", "default": "sample copy", "description": "The section intro above the toggle." },
+    { "name": "note", "type": "ReactNode", "default": "sample copy", "description": "A small line under the cards. Pass null to hide it." },
     { "name": "onSelectPlan", "type": "(plan: PricingPlan, billing: Billing) => void", "description": "Called when a plan CTA without an href is pressed." },
     { "name": "UsagePricing models", "type": "ApiModel[]", "default": "API_MODELS", "description": "Rates per million input and output tokens for the usage variant." },
+    { "name": "UsagePricing defaultModel", "type": "string", "default": "second model", "description": "Id of the model selected on first render." },
     { "name": "UsagePricing defaultTokens", "type": "number", "default": "120000000", "description": "Starting tokens a month on the log slider, from one million to ten billion." },
-    { "name": "UsagePricing inputShare", "type": "number", "default": "0.75", "description": "Share of tokens billed at the input rate in the estimate." }
+    { "name": "UsagePricing inputShare", "type": "number", "default": "0.75", "description": "Share of tokens billed at the input rate in the estimate." },
+    { "name": "UsagePricing cta", "type": "{ label: string; href?: string; onClick?: () => void }", "default": "sample link", "description": "The pill under the estimate." }
   ]
 }

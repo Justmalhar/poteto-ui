@@ -7,7 +7,7 @@
   "category": "Tool use",
   "release": "v0.1",
   "files": ["src/components/ai/tool-call.tsx"],
-  "dependencies": ["@base-ui/react", "motion", "lucide-react"],
+  "dependencies": ["motion", "lucide-react"],
   "inspiration": ["assistant-ui Tool call", "bencho:action-node"],
   "demos": [
     {"id": "tool-call-1", "title": "Pending, running, done", "description": "A docs search goes from pending to running to done; hover for quick actions"},
@@ -15,7 +15,7 @@
     {"id": "tool-call-3", "title": "Arguments and result open", "description": "A database query opened to show its SQL and the rows it returned"}
   ],
   "props": [
-    {"name": "name", "type": "string", "description": "Tool name shown in the head at 14px."},
+    {"name": "name", "type": "string", "description": "Required. Tool name shown in the head at 14px."},
     {"name": "status", "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"", "default": "\"done\"", "description": "Drives the status at the right of the head."},
     {"name": "args", "type": "unknown", "description": "Arguments. Strings render as is, anything else as formatted JSON."},
     {"name": "result", "type": "unknown", "description": "Result, rendered under the arguments when the card opens."},

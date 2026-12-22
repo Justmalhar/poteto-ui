@@ -12,8 +12,7 @@
   "dependencies": [
     "@base-ui/react",
     "motion",
-    "lucide-react",
-    "cn"
+    "lucide-react"
   ],
   "inspiration": [
     "bencho:magnet-select",
@@ -57,7 +56,7 @@
       "name": "inset",
       "type": "boolean",
       "default": "false",
-      "description": "On items and labels. Indents the text to line up with rows that have a 16px icon."
+      "description": "On DropdownMenuItem, DropdownMenuLabel, DropdownMenuCheckboxItem, DropdownMenuRadioItem and DropdownMenuSubTrigger. Indents the text to line up with rows that have a 16px icon."
     },
     {
       "name": "align",

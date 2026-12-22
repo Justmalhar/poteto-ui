@@ -54,7 +54,7 @@ function AgentAvatar({ agent, size = "default", className, children }: AgentAvat
 
 const ACTIVE: AgentPresence[] = ["working", "waiting", "paused"]
 
-function AgentRoster({ agents, title = "Agents", className, ...props }: React.ComponentProps<"aside"> & { agents: RosterAgent[]; title?: React.ReactNode }) {
+function AgentRoster({ agents, title = "Agents", className, ...props }: Omit<React.ComponentProps<"aside">, "title"> & { agents: RosterAgent[]; title?: React.ReactNode }) {
   return (
     <aside aria-label={typeof title === "string" ? title : "Agents"} className={cn("flex w-72 shrink-0 flex-col gap-1 bg-stage p-3", className)} {...props}>
       <div className="flex h-9 items-center justify-between px-2">

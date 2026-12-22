@@ -15,8 +15,8 @@
     {"id": "inline-diff-3", "title": "Narrow column", "description": "The same review in a side panel width, with shortcut hints tucked away"}
   ],
   "props": [
-    {"name": "original", "type": "string", "description": "The text before the edit."},
-    {"name": "revised", "type": "string", "description": "The text the assistant suggests. Diffed against original word by word."},
+    {"name": "original", "type": "string", "description": "Required. The text before the edit."},
+    {"name": "revised", "type": "string", "description": "Required. The text the assistant suggests. Diffed against original word by word."},
     {"name": "onChange", "type": "(text: string) => void", "description": "Called with the resulting text after every accept, reject or undo. Pending changes keep the original words."},
     {"name": "title", "type": "ReactNode", "default": "\"Suggested edits\"", "description": "Heading above the paragraph."},
     {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."},

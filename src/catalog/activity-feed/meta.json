@@ -18,7 +18,7 @@
     { "id": "activity-feed-3", "title": "Agents only", "description": "Filtered to agents at chat column width, with Show more paging" }
   ],
   "props": [
-    { "name": "events", "type": "ActivityEvent[]", "description": "Events newest first. Each has a day, actor, verb, object, time and optional attachment." },
+    { "name": "events", "type": "ActivityEvent[]", "description": "Required. Events newest first. Each has a day, actor, verb, object, time and optional attachment." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Activity\"", "description": "Panel heading." },
     { "name": "pageSize", "type": "number", "default": "6", "description": "Events shown at first and added by each Show more." },
     { "name": "defaultFilter", "type": "\"all\" | \"agents\" | \"people\"", "default": "\"all\"", "description": "Filter tab selected on first render." },

@@ -17,12 +17,12 @@
     { "id": "compact-breakdown-2", "title": "Context window", "description": "What filled the last request, in mono for a quiet side panel" }
   ],
   "props": [
-    { "name": "items", "type": "{ id: string; label: string; value: number }[]", "description": "The parts. Ranked by value on render; colour follows the id, not the rank." },
+    { "name": "items", "type": "{ id: string; label: string; value: number }[]", "description": "Required. The parts. Ranked by value on render; colour follows the id, not the rank." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Breakdown\"", "description": "Panel heading." },
     { "name": "description", "type": "React.ReactNode", "description": "Line under the heading." },
     { "name": "action", "type": "React.ReactNode", "description": "Controls on the title row, such as a period toggle." },
     { "name": "format", "type": "MetricFormat", "default": "\"number\"", "description": "How the total and each part are written." },
-    { "name": "total", "type": "number", "description": "The whole, when the parts do not add up to it. Defaults to their sum." },
+    { "name": "total", "type": "number", "default": "sum of the parts", "description": "The whole, when the parts do not add up to it." },
     { "name": "mono", "type": "boolean", "default": "false", "description": "Swap the hues for ink strengths." }
   ]
 }

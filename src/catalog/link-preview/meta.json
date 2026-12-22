@@ -30,7 +30,7 @@
     {
       "name": "url",
       "type": "string",
-      "description": "The link. The domain and favicon letter are derived from it."
+      "description": "Required. The link. The domain and favicon letter are derived from it."
     },
     {
       "name": "title",

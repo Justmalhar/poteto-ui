@@ -10,8 +10,7 @@
     "src/components/ui/separator.tsx"
   ],
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react"
   ],
   "inspiration": [
     "boardui:base/divider"

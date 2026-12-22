@@ -14,9 +14,9 @@
     {"id": "tool-failure-2", "title": "Attempts run out", "description": "Each Retry fails with a new error until no automatic retries are left"}
   ],
   "props": [
-    {"name": "name", "type": "string", "description": "Tool name in the head."},
-    {"name": "error", "type": "string", "description": "The reason it failed, shown in full."},
-    {"name": "attempt", "type": "number", "description": "Which attempt just failed, starting at 1."},
+    {"name": "name", "type": "string", "description": "Required. Tool name in the head."},
+    {"name": "error", "type": "string", "description": "Required. The reason it failed, shown in full."},
+    {"name": "attempt", "type": "number", "description": "Required. Which attempt just failed, starting at 1."},
     {"name": "maxAttempts", "type": "number", "description": "Shows Attempt n of max and notes when no automatic retries are left."},
     {"name": "retrying", "type": "boolean", "default": "false", "description": "Spins the Retry pill and swaps the status to Running."},
     {"name": "onRetry", "type": "() => void", "description": "Retry this call only. The turn is not restarted."},

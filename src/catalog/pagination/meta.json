@@ -47,7 +47,7 @@
     },
     {
       "name": "size",
-      "type": "Button size",
+      "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
       "default": "\"icon\"",
       "description": "On PaginationLink. icon is 36px; icon-sm fits dense footers."
     },
@@ -55,7 +55,7 @@
       "name": "text",
       "type": "string",
       "default": "\"Previous\" or \"Next\"",
-      "description": "On PaginationPrevious and PaginationNext. The label shown from the sm breakpoint."
+      "description": "On PaginationPrevious and PaginationNext. The label, hidden when the pagination is narrower than 448px."
     },
     {
       "name": "aria-disabled",

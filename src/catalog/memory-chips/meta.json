@@ -32,7 +32,7 @@
     {
       "name": "memories",
       "type": "{ id: string; text: string }[]",
-      "description": "The memories written this turn. Renders nothing when empty."
+      "description": "Required. The memories written this turn. Renders nothing when empty."
     },
     {
       "name": "onForget",

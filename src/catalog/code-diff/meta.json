@@ -15,7 +15,7 @@
     {"id": "code-diff-3", "title": "Changed files", "description": "Three files under a total count, with only the first one open"}
   ],
   "props": [
-    {"name": "diff", "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }", "description": "On FileDiffView. The file and its lines in order."},
+    {"name": "diff", "type": "{ path: string; language?: string; lines: { type: \"context\" | \"added\" | \"removed\"; text: string }[] }", "description": "Required. On FileDiffView. The file and its lines in order."},
     {"name": "lineNumbers", "type": "boolean", "default": "true", "description": "On FileDiffView. Old and new line numbers in the gutter."},
     {"name": "oldStart", "type": "number", "default": "1", "description": "On FileDiffView. First line number on the old side."},
     {"name": "newStart", "type": "number", "default": "1", "description": "On FileDiffView. First line number on the new side."},
@@ -24,7 +24,7 @@
     {"name": "defaultOpen", "type": "boolean", "default": "true", "description": "On FileDiffView. Starting state when uncontrolled."},
     {"name": "open", "type": "boolean", "description": "On FileDiffView. Controlled state; pair with onOpenChange."},
     {"name": "onOpenChange", "type": "(open: boolean) => void", "description": "On FileDiffView. Called when the header is pressed."},
-    {"name": "added", "type": "number", "description": "On DiffStat. Lines added."},
-    {"name": "removed", "type": "number", "description": "On DiffStat. Lines removed."}
+    {"name": "added", "type": "number", "description": "Required. On DiffStat. Lines added."},
+    {"name": "removed", "type": "number", "description": "Required. On DiffStat. Lines removed."}
   ]
 }

@@ -44,7 +44,8 @@
     {
       "name": "defaultMode",
       "type": "\"drive\" | \"transit\" | \"walk\" | \"bike\"",
-      "description": "The tab selected at first. Defaults to the first mode with a plan."
+      "default": "first mode with a plan",
+      "description": "The tab selected at first."
     },
     {
       "name": "onModeChange",
@@ -70,13 +71,29 @@
     {
       "name": "source",
       "type": "string",
-      "description": "Overrides the source line, which defaults to the starting point."
+      "default": "the starting point",
+      "description": "Overrides the source line."
     },
     {
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

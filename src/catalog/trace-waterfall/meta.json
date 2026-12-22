@@ -18,9 +18,9 @@
     { "id": "trace-waterfall-2", "title": "Narrow and folded", "description": "The sub-agent folded, the failed tool call selected and details below the waterfall" }
   ],
   "props": [
-    { "name": "root", "type": "TraceSpan", "description": "The run as a span tree. Each span has a kind, start and duration in seconds, and optional cost, tokens, input, output, error and children." },
+    { "name": "root", "type": "TraceSpan", "description": "Required. The run as a span tree. Each span has a kind, start and duration in seconds, and optional cost, tokens, input, output, error and children." },
     { "name": "title", "type": "React.ReactNode", "default": "\"Trace\"", "description": "Panel heading." },
-    { "name": "defaultSelected", "type": "string", "description": "Id of the span shown in the detail panel first. Defaults to the slowest step." },
+    { "name": "defaultSelected", "type": "string", "default": "the slowest step", "description": "Id of the span shown in the detail panel first." },
     { "name": "defaultCollapsed", "type": "string[]", "default": "[]", "description": "Ids of spans folded on first render." },
     { "name": "onSelect", "type": "(span: TraceSpan) => void", "description": "Called when a span is selected by click, Enter or Space." },
     { "name": "...props", "type": "Omit<DashboardPanelProps, \"title\">", "description": "Spread onto the panel." }

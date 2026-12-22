@@ -11,8 +11,7 @@
   ],
   "dependencies": [
     "@base-ui/react",
-    "lucide-react",
-    "cn"
+    "lucide-react"
   ],
   "inspiration": [
     "bencho:magnet-select",

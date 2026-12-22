@@ -39,7 +39,7 @@
     {
       "name": "steps",
       "type": "{ id: string; label: string; kind: \"llm\" | \"tool\" | \"agent\"; cost: number; tokens: number }[]",
-      "description": "Every step of one run, in any order. The card sorts them costliest first."
+      "description": "Required. Every step of one run, in any order. The card sorts them costliest first."
     },
     {
       "name": "title",
@@ -61,7 +61,7 @@
     },
     {
       "name": "...props",
-      "type": "DashboardPanelProps",
+      "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
       "description": "Description, action and section attributes for the card."
     }
   ]

@@ -9,9 +9,7 @@
   "files": [
     "src/components/ui/kbd.tsx"
   ],
-  "dependencies": [
-    "cn"
-  ],
+  "dependencies": [],
   "inspiration": [
     "boardui:base/kbd"
   ],

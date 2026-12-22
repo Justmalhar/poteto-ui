@@ -65,7 +65,7 @@
     {
       "name": "DashboardPageHeader title",
       "type": "React.ReactNode",
-      "description": "The page title."
+      "description": "Required. The page title."
     },
     {
       "name": "DashboardPageHeader description",

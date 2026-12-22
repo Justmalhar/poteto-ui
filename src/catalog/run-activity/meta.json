@@ -7,14 +7,14 @@
   "category": "Tool use",
   "release": "v0.1",
   "files": ["src/components/ai/run-activity.tsx", "src/components/ui/trace.tsx"],
-  "dependencies": ["@base-ui/react", "motion", "lucide-react"],
+  "dependencies": ["motion", "lucide-react"],
   "inspiration": ["assistant-ui Run activity", "shadcn Trace"],
   "demos": [
     {"id": "run-activity-1", "title": "Live, then folded", "description": "Calls spin and check off as they stream in, then fold away when the answer lands"},
     {"id": "run-activity-2", "title": "Folded after the fact", "description": "A bug fix answer with its run folded above, including a failed test and the passing rerun"}
   ],
   "props": [
-    {"name": "items", "type": "({ type: \"note\"; text: string } | { type: \"tool\"; name: string; detail?: string; icon?: ReactNode; status?: \"pending\" | \"running\" | \"done\" | \"error\"; duration?: number })[]", "description": "Commentary and tool calls in order."},
+    {"name": "items", "type": "({ type: \"note\"; text: string } | { type: \"tool\"; name: string; detail?: string; icon?: ReactNode; status?: \"pending\" | \"running\" | \"done\" | \"error\"; duration?: number })[]", "description": "Required. Commentary and tool calls in order."},
     {"name": "status", "type": "\"running\" | \"done\"", "default": "\"done\"", "description": "Running shimmers the trigger and keeps the list open; done folds it."},
     {"name": "duration", "type": "number", "description": "Seconds the run took, for Worked for 42s."},
     {"name": "children", "type": "ReactNode", "description": "The final answer, always visible below the fold."},

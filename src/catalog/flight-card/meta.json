@@ -42,7 +42,8 @@
     {
       "name": "defaultFare",
       "type": "string",
-      "description": "On FlightCard: the fare id selected at first. Defaults to the first fare."
+      "default": "first fare",
+      "description": "On FlightCard: the fare id selected at first."
     },
     {
       "name": "onFareChange",
@@ -52,7 +53,8 @@
     {
       "name": "defaultSelected",
       "type": "string",
-      "description": "On FlightOptionsCard: the option id selected at first. Defaults to the tagged option."
+      "default": "the tagged option",
+      "description": "On FlightOptionsCard: the option id selected at first."
     },
     {
       "name": "onHold",
@@ -67,13 +69,35 @@
     {
       "name": "source",
       "type": "string",
-      "description": "Overrides the source line, which defaults to the airline and trip type."
+      "default": "airline and trip type",
+      "description": "Overrides the source line. FlightOptionsCard counts its options by default."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "the route",
+      "description": "On FlightOptionsCard: overrides the title."
     },
     {
       "name": "state",
       "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
       "default": "\"ready\"",
-      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert. Without data the card shows loading."
+      "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+    },
+    {
+      "name": "updated",
+      "type": "string",
+      "description": "Shown beside the source when state is \"stale\", such as \"Updated 2h ago\"."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error copy for the alert when state is \"error\"."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "description": "Adds a Retry pill to the error alert."
     }
   ]
 }

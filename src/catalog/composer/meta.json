@@ -48,7 +48,8 @@
     {
       "name": "stacked",
       "type": "boolean",
-      "description": "Keep the field above the toolbar. Defaults to true when a model picker is present."
+      "default": "true with a model",
+      "description": "Keeps the field above the toolbar."
     },
     {
       "name": "status",

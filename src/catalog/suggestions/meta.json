@@ -13,7 +13,7 @@
     {"id": "suggestions-2", "title": "With icons", "description": "Centered chips with leading icons, and a Replay that reruns the entrance"}
   ],
   "props": [
-    {"name": "items", "type": "(string | { label: string; icon?: ReactNode; value?: string })[]", "description": "Chip labels, optionally with an icon and a value to send instead of the label."},
+    {"name": "items", "type": "(string | { label: string; icon?: ReactNode; value?: string })[]", "description": "Required. Chip labels, optionally with an icon and a value to send instead of the label."},
     {"name": "onSelect", "type": "(value: string) => void", "description": "Called with the chip's value when pressed."}
   ]
 }

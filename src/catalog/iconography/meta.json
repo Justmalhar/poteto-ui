@@ -28,7 +28,7 @@
     {
       "id": "iconography-3",
       "title": "Status icons",
-      "description": "Success, error, warning and info in their solid status colors"
+      "description": "Success, error and warning in their solid status colors, info in quiet grey"
     }
   ]
 }

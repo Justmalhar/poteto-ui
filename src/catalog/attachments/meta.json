@@ -41,7 +41,7 @@
     {
       "name": "items",
       "type": "ComposerAttachment[]",
-      "description": "id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+      "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
     },
     {
       "name": "onRemove",
