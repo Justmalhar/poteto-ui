@@ -63,7 +63,7 @@ function Points({ points }: { points: string[] }) {
   return (
     <ul className="mt-6 flex flex-col gap-2.5">
       {points.map((point) => (
-        <li key={point} className="flex items-start gap-2.5 text-label font-normal text-foreground">
+        <li key={point} className="flex items-start gap-2.5 text-label font-normal text-pretty text-foreground">
           <span aria-hidden className="mt-px grid size-[18px] shrink-0 place-items-center rounded-full bg-wash">
             <CheckIcon className="size-3 text-foreground" strokeWidth={2.5} />
           </span>
@@ -101,7 +101,7 @@ function FeatureShowcase({
         <SectionIntro id={id} eyebrow={eyebrow} title={title} description={description} />
         {variant === "tabs" ? (
           <Tabs defaultValue={items[0]?.id} className="mt-12 items-center gap-10 @3xl:mt-16">
-            <TabsList aria-label="Features" className="no-scrollbar max-w-full justify-start overflow-x-auto">
+            <TabsList aria-label="Features" className="no-scrollbar max-w-full justify-start overflow-x-auto [&_svg]:hidden @md:[&_svg]:block">
               {items.map((item) => (
                 <TabsTrigger key={item.id} value={item.id} className="shrink-0">
                   {item.icon}

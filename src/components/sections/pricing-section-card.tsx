@@ -35,7 +35,7 @@ function FeatureList({ features }: { features: PricingPlan["features"] }) {
             ) : (
               <MinusIcon aria-hidden className="mt-px size-4 shrink-0 text-ink-3" />
             )}
-            <span>
+            <span className="text-pretty">
               {!included && <span className="sr-only">Not included: </span>}
               {feature.label}
             </span>
@@ -95,7 +95,8 @@ function PlanCard({ plan, billing, currency, surface, onSelect }: PlanCardProps)
           )}
           {price && price.monthly > 0 && <span className="text-ui text-muted-foreground">{plan.unit ?? "a month"}</span>}
         </p>
-        <p className="text-caption text-muted-foreground">{terms}</p>
+        {/* A unit that wraps in one card must not push its terms off the line the other cards share. */}
+        <p className="mt-auto text-caption text-muted-foreground">{terms}</p>
       </div>
 
       <Button

@@ -27,15 +27,15 @@ function sorted(changes: Release["changes"]) {
   return KINDS.flatMap(({ kind, label }) => changes.filter((change) => change.kind === kind).map((change) => ({ ...change, label })))
 }
 
-function ChangeList({ changes, dense }: { changes: Release["changes"]; dense?: boolean }) {
+function ChangeList({ changes, dense, className }: { changes: Release["changes"]; dense?: boolean; className?: string }) {
   return (
-    <ul className={cn("flex flex-col", dense ? "gap-2" : "gap-3")}>
+    <ul className={cn("flex flex-col", dense ? "gap-2" : "gap-3", className)}>
       {sorted(changes).map((change) => (
         <li key={change.text} className="flex items-start gap-3 text-ui">
           <Badge variant="wash" className="w-[68px] shrink-0">
             {change.label}
           </Badge>
-          <span className="pt-0.5">{change.text}</span>
+          <span className="pt-0.5 text-pretty">{change.text}</span>
         </li>
       ))}
     </ul>
@@ -50,9 +50,9 @@ function Timeline({ releases, stage }: { releases: Release[]; stage: boolean }) 
           {/* The rail runs through the dots in a gutter of its own; at wide widths it moves between the date and the entry. */}
           <span aria-hidden className="absolute top-0 bottom-0 left-[5px] @3xl:left-[167px]">
             <span className={cn("absolute top-2 left-0 w-px bg-rule", index === releases.length - 1 ? "h-0" : "-bottom-2")} />
-            <span className="absolute top-1.5 -left-[4px] size-[9px] rounded-full bg-foreground shadow-[0_0_0_4px_var(--background)] in-data-[surface=stage]:shadow-[0_0_0_4px_var(--pt-stage)]" />
+            <span className="absolute top-1.5 -left-[4px] size-[9px] rounded-full @3xl:top-[11px] bg-foreground shadow-[0_0_0_4px_var(--background)] in-data-[surface=stage]:shadow-[0_0_0_4px_var(--pt-stage)]" />
           </span>
-          <div className="flex items-center gap-3 @3xl:sticky @3xl:top-8 @3xl:flex-col @3xl:items-end @3xl:gap-2 @3xl:self-start @3xl:text-right">
+          <div className="flex items-center gap-3 @3xl:sticky @3xl:top-8 @3xl:flex-col @3xl:items-end @3xl:gap-2 @3xl:self-start @3xl:pt-1.5 @3xl:text-right">
             <time dateTime={release.date} className="text-label font-medium">
               {printDate(release.date)}
             </time>
@@ -68,7 +68,8 @@ function Timeline({ releases, stage }: { releases: Release[]; stage: boolean }) 
                 {release.media}
               </div>
             )}
-            <ChangeList changes={release.changes} />
+            {/* The list sits right on the stage there, so its wash badges mix against the stage. */}
+            <ChangeList changes={release.changes} className={cn(stage && "[--card:var(--pt-stage)]")} />
           </article>
         </li>
       ))}

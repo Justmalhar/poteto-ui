@@ -95,7 +95,7 @@ function PricingTable({
               surface === "background" && "[--card:var(--background)] shadow-ring"
             )}
           >
-            <table className="w-full border-separate border-spacing-0 text-left text-ui">
+            <table className="w-full border-separate border-spacing-0 text-left text-ui @5xl:table-fixed">
               <caption className="sr-only">Features by plan</caption>
               <colgroup>
                 <col className="w-[150px] @2xl:w-[200px] @4xl:w-[260px]" />
@@ -105,16 +105,16 @@ function PricingTable({
               </colgroup>
               <thead>
                 <tr>
-                  <th scope="col" className={cn(PIN, "top-0 z-30 p-4 align-bottom shadow-[inset_-1px_0_0_var(--border),inset_0_-1px_0_var(--border)]")}>
+                  <th scope="col" className={cn(PIN, "top-0 z-30 min-w-32 p-4 align-bottom shadow-[inset_-1px_0_0_var(--border),inset_0_-1px_0_var(--border)]")}>
                     <span className="sr-only">Feature</span>
                   </th>
                   {plans.map((plan) => (
                     <th
                       key={plan.id}
                       scope="col"
-                      className={cn("sticky top-0 z-20 min-w-[136px] p-4 align-top font-normal shadow-[inset_0_-1px_0_var(--border)]", cellTone(plan))}
+                      className={cn("sticky top-0 z-20 p-4 align-bottom font-normal shadow-[inset_0_-1px_0_var(--border)]", plan.recommended ? "min-w-44" : "min-w-[136px]", cellTone(plan))}
                     >
-                      <div className="flex h-full flex-col gap-3">
+                      <div className="flex flex-col gap-3">
                         <div className="flex min-h-[22px] flex-wrap items-center gap-x-2 gap-y-1">
                           <span className="text-label font-medium">{plan.name}</span>
                           {plan.recommended && <Badge>Recommended</Badge>}

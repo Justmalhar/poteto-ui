@@ -93,7 +93,7 @@ function FaqSection({
           {shown.map((item) => (
             <AccordionItem key={item.question} value={item.question}>
               <AccordionTrigger className="min-h-14 px-5 py-4 text-title">
-                <span>
+                <span className="text-balance">
                   <Highlight text={item.question} query={needle} />
                 </span>
               </AccordionTrigger>
@@ -127,9 +127,9 @@ function FaqSection({
   )
 
   const contactLine = contact && (
-    <p className="flex flex-wrap items-center gap-x-1 text-label text-muted-foreground">
+    <p className={cn("flex flex-wrap items-center gap-x-2 text-label text-muted-foreground", !split && "justify-center")}>
       {contact.text}
-      <ActionLink action={contact} className="-ms-1" />
+      <ActionLink action={contact} className="-mx-2" />
     </p>
   )
 

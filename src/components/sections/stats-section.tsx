@@ -78,13 +78,13 @@ function StatsSection({
             />
             <dl className={cn("mt-12 grid w-full gap-px overflow-hidden rounded-lg bg-track", cols)}>
               {stats.map((stat) => (
-                <div key={stat.label} className="flex min-w-0 flex-col gap-2 bg-card p-6 @3xl:p-8">
-                  <dt className="order-2 text-ui font-normal text-muted-foreground">
+                <div key={stat.label} className="flex min-w-0 flex-col gap-2 bg-card p-4 @md:p-6 @3xl:p-8">
+                  <dt className="order-2 text-ui font-normal text-pretty text-muted-foreground">
                     {stat.label}
                     {stat.detail && <span className="mt-1 block text-caption">{stat.detail}</span>}
                   </dt>
                   <dd className="order-1">
-                    <Figure stat={stat} className="text-[36px]/[40px] @3xl:text-[48px]/[52px]" />
+                    <Figure stat={stat} className="text-[28px]/[32px] @md:text-[36px]/[40px] @3xl:text-[48px]/[52px]" />
                   </dd>
                 </div>
               ))}
@@ -96,7 +96,7 @@ function StatsSection({
               {title ?? "Poteto by the numbers"}
             </h2>
             {description && <p className="mt-3 max-w-md text-center text-ui text-muted-foreground">{description}</p>}
-            <dl className={cn("mt-10 grid w-full gap-x-6 gap-y-12 @3xl:mt-14", cols)}>
+            <dl className={cn("mt-10 grid w-full gap-x-4 gap-y-12 @3xl:mt-14 @3xl:gap-x-6", cols)}>
               {stats.map((stat) => (
                 <div key={stat.label} className="flex min-w-0 flex-col items-center gap-2 text-center">
                   <dt className="order-2 text-label font-normal text-pretty text-muted-foreground @3xl:text-title @3xl:font-normal">
@@ -104,7 +104,7 @@ function StatsSection({
                     {stat.detail && <span className="mt-1 block text-caption">{stat.detail}</span>}
                   </dt>
                   <dd className="order-1">
-                    <Figure stat={stat} className="text-[44px]/[48px] @3xl:text-[64px]/[68px]" />
+                    <Figure stat={stat} className="text-[36px]/[40px] @md:text-[44px]/[48px] @3xl:text-[64px]/[68px]" />
                   </dd>
                 </div>
               ))}

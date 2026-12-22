@@ -123,7 +123,7 @@ function SiteFooter({
           {columns.length > 0 && (
             <nav aria-label="Footer" className="min-w-0 @4xl:flex-1 @4xl:max-w-2xl">
               {/* Narrow containers fold each column into a disclosure; wide ones show every link. */}
-              <Accordion multiple className="-mx-4 @2xl:hidden">
+              <Accordion multiple className="-mx-4 w-auto @2xl:hidden">
                 {columns.map((column) => (
                   <AccordionItem key={column.title} value={column.title}>
                     <AccordionTrigger>{column.title}</AccordionTrigger>
@@ -134,7 +134,7 @@ function SiteFooter({
                 ))}
               </Accordion>
               <div
-                className="hidden gap-8 @2xl:grid"
+                className="hidden gap-8 @2xl:grid @4xl:pt-2.5"
                 style={{ gridTemplateColumns: `repeat(${Math.min(columns.length, 4)}, minmax(0, 1fr))` }}
               >
                 {columns.map((column) => (
@@ -154,7 +154,7 @@ function SiteFooter({
             {legalLinks.length > 0 && (
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 {legalLinks.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.label} className="flex">
                     <a href={link.href} className="focus-ring rounded-xs text-caption text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">
                       {link.label}
                     </a>
@@ -167,7 +167,7 @@ function SiteFooter({
             {status && (
               <a
                 href={status.href ?? "#"}
-                className="focus-ring flex h-7 items-center gap-2 rounded-full px-1 text-caption font-medium text-ink-64 transition-colors duration-[160ms] hover:text-foreground"
+                className="focus-ring -ms-1 flex h-7 items-center gap-2 rounded-full px-1 text-caption font-medium text-ink-64 transition-colors duration-[160ms] hover:text-foreground"
               >
                 <span aria-hidden className={cn("size-2 rounded-full", TONE[status.tone ?? "ok"])} />
                 {status.label}
@@ -180,7 +180,7 @@ function SiteFooter({
       {wordmark && (
         <p
           aria-hidden
-          className="pointer-events-none -mt-2 text-center font-display text-[28cqi]/[0.8] font-semibold tracking-[-0.06em] text-wash-on select-none [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+          className="pointer-events-none -mt-2 pe-[0.06em] text-center font-display text-[28cqi]/[0.8] font-semibold tracking-[-0.06em] text-wash-on select-none [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
         >
           {brand.name}
         </p>

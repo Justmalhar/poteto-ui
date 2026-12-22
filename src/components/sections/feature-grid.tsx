@@ -20,8 +20,8 @@ const FEATURES: Feature[] = [
   { icon: <QuoteIcon />, title: "Cites every claim", description: "Each answer links to the page, row or line it came from, so checking takes one click." },
   { icon: <ShieldCheckIcon />, title: "Asks before it acts", description: "Anything that writes, sends or spends waits for your approval, with the exact command shown." },
   { icon: <BrainIcon />, title: "Remembers what matters", description: "Keeps the preferences you confirm and forgets any of them the moment you ask." },
-  { icon: <WorkflowIcon />, title: "Finishes multi-step work", description: "Plans the steps, calls the tools and reports back with the result, not a to-do list." },
-  { icon: <PlugIcon />, title: "Reads your whole stack", description: "Docs, drives, repos and databases connect in minutes and stay read-only by default." },
+  { icon: <WorkflowIcon />, title: "Finishes multi-step work", description: "Plans the steps, calls the tools and reports back with the result, not a to\u2011do list." },
+  { icon: <PlugIcon />, title: "Reads your whole stack", description: "Docs, drives, repos and databases connect in minutes and stay read\u2011only by default." },
   { icon: <GaugeIcon />, title: "Shows what it costs", description: "Tokens, time and spend on every run, in plain numbers you can export." },
   { icon: <LockIcon />, title: "Private by default", description: "Your workspace never trains a model, and admins choose where data is stored." },
   { icon: <PenLineIcon />, title: "Writes in your voice", description: "Learns your team's tone from what you have shipped and drafts to match it." },
@@ -92,7 +92,7 @@ function FeatureGrid({
                   <p className="text-label font-normal text-pretty text-muted-foreground">{featured.description}</p>
                 </div>
               </div>
-              <div className="mx-2 mb-2 flex flex-1 items-center rounded-md p-4 shadow-ring @3xl:p-6">{featured.media}</div>
+              <div className="mx-2 mb-2 flex flex-1 items-center rounded-md p-3 shadow-ring @3xl:p-5">{featured.media}</div>
             </li>
           )}
           {items.map((feature) => (

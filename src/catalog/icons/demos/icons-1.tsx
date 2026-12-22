@@ -32,7 +32,7 @@ export default function ProviderGallery() {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <InputGroup className="min-w-36 flex-1">
           <InputGroupAddon><SearchIcon aria-hidden /></InputGroupAddon>
-          <InputGroupInput type="search" placeholder="Search providers" aria-label="Search providers" value={query} onChange={(event) => setQuery(event.target.value)} />
+          <InputGroupInput type="search" placeholder="Search" aria-label="Search providers" value={query} onChange={(event) => setQuery(event.target.value)} />
         </InputGroup>
         <Tabs value={mono ? "mono" : "color"} onValueChange={(value) => setMono(value === "mono")}>
           <TabsList aria-label="Icon style">
@@ -41,14 +41,14 @@ export default function ProviderGallery() {
           </TabsList>
         </Tabs>
       </div>
-      <div className="grid max-h-96 grid-cols-3 gap-1 overflow-y-auto p-1 @sm:grid-cols-5 @xl:grid-cols-7">
+      <div className="grid max-h-96 grid-cols-3 gap-1 overflow-y-auto mask-b-from-[calc(100%-1.5rem)] p-1 pb-6 @sm:grid-cols-5 @xl:grid-cols-7">
         {matches.map((key) => (
           <button
             key={key}
             type="button"
             aria-label={`Copy ${providerNames[key]} JSX`}
             onClick={() => copy(key)}
-            className="press focus-ring flex min-w-0 flex-col items-center gap-2 rounded-md px-1 py-3 text-caption hover:bg-wash"
+            className="press focus-ring flex min-w-0 flex-col items-center gap-2 rounded-md px-1 py-3 text-caption transition-[background-color,scale] ease-out-soft hover:bg-wash"
           >
             {feedback?.copied === key ? <CheckIcon aria-hidden className="size-7 text-ok" /> : <ProviderIcon provider={key} variant={mono ? "mono" : "color"} size={28} />}
             <span className="w-full truncate">{providerNames[key]}</span>

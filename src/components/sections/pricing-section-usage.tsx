@@ -76,16 +76,16 @@ function UsagePricing({
         {model ? <div className="mt-12 grid w-full max-w-[520px] gap-3 @2xl:max-w-none @2xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className={cn("flex flex-col rounded-lg bg-card p-2", TONE[surface].plain)}>
             <p className="px-4 pt-4 pb-2 text-caption text-muted-foreground">Rates per million tokens</p>
-            <RadioGroup aria-label="Model" value={model.id} onValueChange={(value) => setModelId(value as string)} className="gap-1">
+            <RadioGroup aria-label="Model" value={model.id} onValueChange={(value) => setModelId(value as string)} className="flex-1 gap-1">
               {models.map((entry) => (
                 <label
                   key={entry.id}
-                  className="flex cursor-pointer items-center gap-4 rounded-md p-4 transition-colors duration-[160ms] hover:bg-wash-faint has-data-checked:bg-wash motion-reduce:transition-none"
+                  className="flex flex-1 cursor-pointer items-center gap-4 rounded-md p-4 transition-colors duration-[160ms] hover:bg-wash-faint has-data-checked:bg-wash motion-reduce:transition-none"
                 >
                   <RadioGroupItem value={entry.id} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-label font-medium">{entry.name}</span>
-                    <span className="text-caption font-normal text-muted-foreground">{entry.description}</span>
+                    <span className="text-caption font-normal text-pretty text-muted-foreground">{entry.description}</span>
                   </span>
                   <span className="grid shrink-0 grid-cols-[auto_auto] gap-x-2 gap-y-0.5 text-right text-caption tabular-nums">
                     <span className="text-muted-foreground">In</span>
@@ -164,7 +164,7 @@ function UsagePricing({
           </div>
         </div> : <p className="mt-12 text-ui text-muted-foreground">No models available.</p>}
 
-        {note && <p className="mt-8 text-center text-caption text-muted-foreground">{note}</p>}
+        {note && <p className="mt-8 text-center text-caption text-balance text-muted-foreground">{note}</p>}
       </div>
     </section>
   )

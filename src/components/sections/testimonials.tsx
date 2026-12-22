@@ -36,7 +36,7 @@ function Testimonials({
       <div className={cn(SECTION_COLUMN, SECTION_PAD, "flex flex-col items-center")}>
         <SectionIntro id={id} eyebrow={eyebrow} title={title} description={description} />
 
-        {layout === "featured" && <FeaturedQuote items={items} className="mt-14 @3xl:mt-20" />}
+        {layout === "featured" && <FeaturedQuote items={items} className={cn("mt-14 @3xl:mt-20", surface === "stage" && "[--card:var(--pt-stage)]")} />}
 
         {layout === "grid" && (
           <div className="mt-12 grid w-full gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">

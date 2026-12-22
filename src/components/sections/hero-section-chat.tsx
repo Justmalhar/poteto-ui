@@ -101,7 +101,7 @@ function HeroChat({ title = "Poteto", suggestions = SUGGESTIONS, replies = REPLI
 
   return (
     <div data-slot="hero-chat" className={cn("@container flex h-[580px] min-h-0 w-full flex-col overflow-hidden rounded-xl bg-card", className)}>
-      <div className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-5">
+      <div className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-4">
         <span className="text-ui font-medium text-foreground">{title}</span>
         <span className="text-caption text-muted-foreground">{streaming ? "Working" : "Ready"}</span>
         {touched && (
@@ -115,10 +115,10 @@ function HeroChat({ title = "Poteto", suggestions = SUGGESTIONS, replies = REPLI
         streaming={streaming}
         defaultScrollPosition="start"
         className="min-h-0 flex-1"
-        contentClassName="flex flex-col gap-6 px-4 py-4 @md:px-6"
+        contentClassName="flex flex-col gap-6 py-4"
         footer={
           <div className="flex flex-col gap-2.5">
-            {!streaming && <Suggestions items={suggestions} onSelect={send} className="no-scrollbar flex-nowrap overflow-x-auto [&>*]:shrink-0" />}
+            {!streaming && <Suggestions items={suggestions} onSelect={send} className="no-scrollbar -mx-4 flex-nowrap overflow-x-auto px-4 [&>*]:shrink-0" />}
             <Composer status={streaming ? "streaming" : "idle"} onSubmit={send} onStop={stop} placeholder="Ask about your docs" />
           </div>
         }

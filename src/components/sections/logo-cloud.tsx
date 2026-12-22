@@ -37,13 +37,13 @@ function LogoCloud({
         ) : grid ? (
           <ul className="mt-8 grid grid-cols-2 gap-2 @2xl:grid-cols-4">
             {items.map((item) => (
-              <li key={item.name} className="grid h-24 place-items-center rounded-lg bg-card px-4 text-ink-64 @3xl:h-28">
-                <WordmarkLogo {...item} />
+              <li key={item.name} className="flex h-24 items-center justify-center rounded-lg bg-card text-ink-64 @3xl:h-28">
+                <WordmarkLogo {...item} className="scale-[0.85] @md:scale-100" />
               </li>
             ))}
           </ul>
         ) : (
-          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-6 @3xl:gap-x-14">
+          <ul className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-10 gap-y-6 @3xl:gap-x-14">
             {items.map((item) => (
               <li key={item.name} className="text-ink-64">
                 <WordmarkLogo {...item} />

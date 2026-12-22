@@ -121,7 +121,7 @@ function WaitlistForm({
                 }}
                 aria-invalid={!!error || undefined}
                 aria-describedby={`${id}-hint`}
-                className="h-10 min-w-0 flex-1 rounded-full bg-transparent px-4 text-title text-foreground outline-none placeholder:text-muted-foreground md:text-label"
+                className="h-10 w-full min-w-0 rounded-full bg-transparent px-4 text-title text-foreground outline-none placeholder:text-muted-foreground md:text-label"
               />
               <Button type="submit" size="lg" loading={pending} className="h-10">
                 {submitLabel}

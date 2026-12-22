@@ -14,7 +14,7 @@ export default function IconographyRestHover() {
     <Card className="w-full max-w-md">
       <CardContent className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <p className="text-prose">The fix is to debounce the resize handler so layout only recalculates once per frame.</p>
+          <p className="text-prose text-pretty">The fix is to debounce the resize handler so layout only recalculates once per frame.</p>
           <div className="-ml-1.5 flex gap-0.5">
             {actions.map(({ label, Icon }) => (
               <button

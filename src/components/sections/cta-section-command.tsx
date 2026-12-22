@@ -81,7 +81,7 @@ export function CopyCommand({ className, command: source }: { className?: string
   }
 
   return (
-    <div className={cn("relative flex min-h-12 w-full max-w-[510px] min-w-0 items-center gap-3 rounded-full bg-card px-2 py-1.5 text-left shadow-ring", className)}>
+    <div className={cn("relative flex min-h-12 w-full max-w-[510px] min-w-0 items-center gap-3 rounded-xl bg-card px-2 py-1.5 text-left shadow-ring", className)}>
       {typeof source !== "string" && <Select value={manager} onValueChange={(value) => {
         if (isPackageManager(value)) setManager(value)
       }}>
@@ -94,7 +94,7 @@ export function CopyCommand({ className, command: source }: { className?: string
       </Select>}
       <code className="min-w-0 flex-1 font-mono text-caption leading-5 break-words select-all">{command}</code>
       <button type="button" aria-label="Copy install command" onClick={copy}
-        className="press focus-ring hit-area grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-[160ms] hover:bg-wash">
+        className="press focus-ring hit-area grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash hover:text-foreground">
         {status ? status.ok ? <CheckIcon className="size-4" /> : <CircleAlertIcon className="size-4" /> : <CopyIcon className="size-4" />}
       </button>
       <span role="status" className={status && !status.ok ? "absolute inset-x-0 top-full mt-1 text-center text-caption" : "sr-only"}>

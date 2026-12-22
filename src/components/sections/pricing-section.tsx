@@ -44,9 +44,9 @@ function EnterpriseRow({ offer, surface }: { offer: EnterpriseOffer; surface: Su
         <h3 className="text-title font-medium">{offer.name}</h3>
         <p className="max-w-lg text-ui font-normal text-pretty text-muted-foreground">{offer.description}</p>
       </div>
-      <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 @md:grid-cols-2 @3xl:shrink-0">
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-3 @md:grid-cols-2 @3xl:shrink-0">
         {offer.features.map((feature) => (
-          <li key={feature} className="flex items-center gap-2.5 text-ui">
+          <li key={feature} className="flex items-center gap-3 text-ui">
             <CheckIcon aria-hidden className="size-4 shrink-0" />
             {feature}
           </li>
@@ -99,12 +99,12 @@ function PricingSection({
               aria-label="Billing period"
               value={[billing]}
               onValueChange={(value) => value[0] && setBilling(value[0] as Billing)}
-              className={cn(surface === "stage" && "bg-wash-on")}
+              className={cn(surface === "stage" && "data-[variant=default]:bg-wash-on dark:data-[variant=default]:bg-wash")}
             >
               <ToggleGroupItem value="monthly" className="px-4">Monthly</ToggleGroupItem>
               <ToggleGroupItem value="yearly" className="px-4">Yearly</ToggleGroupItem>
             </ToggleGroup>
-            <Badge variant="ok">Save up to {savings}% yearly</Badge>
+            <Badge variant="ok" className={cn(surface === "stage" && "[--card:var(--pt-stage)]")}>Save up to {savings}% yearly</Badge>
           </div>
         )}
 
@@ -120,7 +120,7 @@ function PricingSection({
           </div>
         )}
 
-        {note && <p className="mt-8 text-center text-caption text-muted-foreground">{note}</p>}
+        {note && <p className="mt-8 text-center text-caption text-balance text-muted-foreground">{note}</p>}
       </div>
     </section>
   )

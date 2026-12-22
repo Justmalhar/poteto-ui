@@ -35,7 +35,7 @@ function SectionIntro({ id, eyebrow, title, description, align = "center", class
       <h2 id={id} className={cn(HEADLINE, "max-w-3xl", eyebrow && "mt-3")}>
         {title}
       </h2>
-      {description && <p className={cn(LEAD, "mt-5 max-w-xl")}>{description}</p>}
+      {description && <p className={cn(LEAD, "mt-5 max-w-xl", align === "center" && "text-balance")}>{description}</p>}
     </div>
   )
 }
@@ -68,13 +68,14 @@ function SectionActions({
 }) {
   if (!primary && !secondary) return null
   return (
-    <div className={cn("flex flex-col items-center gap-3 @md:flex-row @md:gap-5", className)}>
+    <div className={cn("flex flex-col items-center gap-3 @md:flex-row @md:gap-7", className)}>
       {primary && (
         <Button size="lg" nativeButton={false} render={<a href={primary.href ?? "#"} onClick={primary.onClick} />}>
           {primary.label}
         </Button>
       )}
-      {secondary && <ActionLink action={secondary} />}
+      {/* The link's own padding hangs outside the column, so its label lines up with the pill above it. */}
+      {secondary && <ActionLink action={secondary} className="-mx-2" />}
     </div>
   )
 }

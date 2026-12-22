@@ -20,8 +20,9 @@ function Vignette({ children, onReplay, className }: { children: React.ReactNode
   return (
     <div className={cn("@container w-full rounded-[28px] bg-stage p-2 @md:p-5", className)}>
       <div className="relative flex min-h-[340px] flex-col justify-end gap-4 rounded-lg bg-card p-4 @md:p-5">
+        {/* Top left, because the user bubble owns the right edge and covers the button once the thread fills the slab. */}
         {onReplay && (
-          <Button variant="ghost" size="icon-sm" aria-label="Replay" onClick={onReplay} className="absolute top-2 right-2 text-ink-3 hover:text-foreground">
+          <Button variant="ghost" size="icon-sm" aria-label="Replay" onClick={onReplay} className="absolute top-2 left-2 text-ink-3 hover:text-foreground">
             <RotateCcwIcon />
           </Button>
         )}

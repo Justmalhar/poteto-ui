@@ -22,7 +22,7 @@ function QuoteText({ quote, highlight }: Pick<Testimonial, "quote" | "highlight"
 
 function Byline({ item, size = "default" }: { item: Testimonial; size?: "default" | "lg" }) {
   return (
-    <figcaption className="flex min-w-0 items-center gap-3">
+    <figcaption className="flex min-w-0 max-w-full items-center gap-3 text-start">
       <Avatar size={size}>
         <AvatarFallback>{initials(item.name)}</AvatarFallback>
       </Avatar>

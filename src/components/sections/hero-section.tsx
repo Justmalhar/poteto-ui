@@ -24,10 +24,10 @@ function Announcement({ label, href = "#", badge }: HeroAnnouncement) {
   return (
     <a
       href={href}
-      className="focus-ring press group flex h-8 max-w-full items-center gap-2 rounded-full bg-card pr-2.5 pl-1 text-ui font-medium shadow-ring transition-colors duration-[160ms] hover:bg-wash"
+      className="focus-ring press group flex h-8 max-w-full items-center gap-2 rounded-full bg-card pr-2.5 pl-1 text-ui font-medium shadow-ring transition-[color,background-color,scale] duration-[160ms] ease-out-soft hover:bg-wash"
     >
       {badge ? (
-        <span className="flex h-6 shrink-0 items-center rounded-full bg-primary px-2.5 text-meta font-medium text-primary-foreground">{badge}</span>
+        <span className="flex h-6 shrink-0 items-center rounded-full bg-primary px-2 text-meta font-medium text-primary-foreground">{badge}</span>
       ) : (
         <span aria-hidden className="w-2" />
       )}
@@ -83,7 +83,7 @@ function HeroSection({
         </div>
       ) : (
         <>
-          {description && <p className={cn(LEAD, "mt-6", centered ? "max-w-xl" : "max-w-lg")}>{description}</p>}
+          {description && <p className={cn(LEAD, "mt-6", centered ? "max-w-xl text-balance" : "max-w-lg")}>{description}</p>}
           <div className={cn("mt-10 flex w-full flex-col gap-4", centered ? "items-center" : "items-start")}>{calls}</div>
         </>
       )}

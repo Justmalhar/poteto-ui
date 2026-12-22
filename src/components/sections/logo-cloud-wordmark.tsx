@@ -9,7 +9,7 @@ const STYLE: Record<WordmarkStyle, string> = {
   display: "font-display text-[22px]/[28px] font-semibold tracking-[-0.03em]",
   mono: "font-mono text-[19px]/[28px] font-medium tracking-[-0.04em] lowercase",
   serif: "font-serif text-[23px]/[28px] italic tracking-[-0.01em]",
-  caps: "font-sans text-[14px]/[28px] font-semibold tracking-[0.2em] uppercase",
+  caps: "font-sans text-[14px]/[28px] font-semibold tracking-[0.2em] uppercase -me-[0.2em]",
   rounded: "font-display text-[22px]/[28px] font-medium tracking-[-0.05em] lowercase",
 }
 

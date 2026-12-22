@@ -80,11 +80,11 @@ function FooterNewsletter({
       <h3 id={`${id}-title`} className="text-ui font-medium text-foreground">
         {title}
       </h3>
-      {description && <p className="text-ui font-normal text-muted-foreground">{description}</p>}
+      {description && <p className="text-ui font-normal text-pretty text-muted-foreground">{description}</p>}
       {subscribedEmail ? (
-        <p role="status" className="mt-1 flex h-9 items-center gap-2 text-ui font-medium text-foreground">
-          <CheckIcon aria-hidden className="size-4 text-ok" strokeWidth={2.5} />
-          Subscribed. The next letter goes to {subscribedEmail}.
+        <p role="status" className="mt-1 flex min-h-9 items-center gap-2 text-ui font-medium text-foreground">
+          <CheckIcon aria-hidden className="size-4 shrink-0 text-ok" strokeWidth={2.5} />
+          <span className="min-w-0 break-words">Subscribed. The next letter goes to {subscribedEmail}.</span>
         </p>
       ) : (
         <div className="mt-1 flex gap-1.5">

@@ -35,10 +35,10 @@ function CtaSection({
       >
         {title}
       </h2>
-      {description && <p className={cn(LEAD, "mt-6 max-w-lg")}>{description}</p>}
+      {description && <p className={cn(LEAD, "mt-6 max-w-lg text-balance")}>{description}</p>}
       <SectionActions primary={primaryAction} secondary={secondaryAction} className="mt-10" />
       {install && <CopyCommand command={install} className="mt-6" />}
-      {note && <p className="mt-4 text-caption text-muted-foreground">{note}</p>}
+      {note && <p className="mt-4 text-caption text-balance text-muted-foreground">{note}</p>}
     </div>
   )
 
