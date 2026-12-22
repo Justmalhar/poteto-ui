@@ -64,7 +64,7 @@
 }
 .coast-gulls svg:nth-child(2) { margin: 3px 0 0 40px; width: 16px; }
 .coast-gulls svg:last-child { margin: 6px 0 0 13px; width: 12px; }
-/* Keep the artwork and its animation coordinates on the same crop. */
+/* Keep the artwork and its animation coordinates on the same crop. A 32px copy of the scene sits under it, so the hero is never an empty sky while the artwork loads. */
 .coast-art {
   --anchor: 50%;
   position: absolute;
@@ -72,7 +72,7 @@
   translate: calc(-1 * var(--anchor)) 0;
   height: 100%;
   aspect-ratio: 1942 / 809;
-  background: url(/brand/coast.webp) center / 100% 100% no-repeat;
+  background: url(./coast.webp) center / 100% 100% no-repeat, url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASogAA4APu1mq04ppaQiMAgBMB2JbACdAGt/8YgiGFyAB8AA/t4TWgO010rDoELuHm0nx7+WzqzRdWbek/3oM3+1w/LJ+45/TRE4mzkg5F/9LCc7nggi3//sELtwzVIsbZ/NkM0s/8qzqmFgLD/vR++QCVfGL4DMGQfDndS6JzGO4edfTSPU9LqPkym6xmMpfjoHsAAA) center / 100% 100% no-repeat;
   z-index: -1;
 }
 .coast-blink { fill: #244abc; opacity: 0; }
@@ -172,6 +172,6 @@
   .coast-gulls { top: 61%; left: 14%; }
 }
 .dark .coast { --sky: #01072d; }
-.dark .coast-art { background-image: url(/brand/coast-night.webp); }
+.dark .coast-art { background-image: url(./coast-night.webp), url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASogAA4APu1iqU2ppaOiMAgBMB2JaACw7CHHiTZ89+29bwYkYAD+8VApdBVwlKg8r0tNVB5WL6stPyWDEbJbfBcMxlxEUm52cGKo9cbwvK/BldtVIhtzTzLTW7o+XyUpb2EDRqre1gpOCl09CA8XIce5I3jvgQAA); }
 .dark .coast-gulls { display: none; }
 .dark .coast-command { background: rgb(8 12 62 / 68%); }

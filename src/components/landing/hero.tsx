@@ -1,10 +1,15 @@
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
+import coast from "@/app/(landing)/coast.webp"
+import coastNight from "@/app/(landing)/coast-night.webp"
 import { CopyCommand } from "@/components/sections/cta-section-command"
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="coast relative isolate flex flex-col items-center overflow-clip px-5 text-center text-white">
+      {/* The artwork is a CSS background, which browsers find late and fetch at low priority. */}
+      <link rel="preload" as="image" type="image/webp" href={coast.src} media="(prefers-color-scheme: light)" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp" href={coastNight.src} media="(prefers-color-scheme: dark)" fetchPriority="high" />
       <div aria-hidden className="coast-scene">
         <div className="coast-gulls">
           {[0, 1, 2].map((i) => (
