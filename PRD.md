@@ -23,12 +23,12 @@ One owned, open component library in which the AI elements are built only from t
 | Foundations | Color, typography, motion, elevation, iconography pages | Yes |
 | Base | The full shadcn base-nova catalog restyled, with at least 4 demos each | Yes |
 | AI Elements | Message, streaming, reasoning, composer, thread, attachments, model picker, suggestions, tool calls, agent plan, sources and citations, context meter and more | Yes |
-| Generative UI | Answer cards rendered from tool output: weather, stock, place, table, event, order; v0.2 adds flight, product, chart answer, route, recipe, news brief | Yes |
+| Generative UI | Cards drawn from tool output: weather, stock, place, table, event, order. v0.2 adds flight, product, chart answer, route, recipe and news brief | Yes |
 | Dashboards | Shells, metric cards, charts, tables and lists, activity and agent ops blocks, and full pages for AI platforms | v0.2 |
 | Templates | 26 finished screens: chat apps, agents, embedded assistants, threads and setup; v0.2 adds account and workspace screens and builders | Yes |
 | Sections | 12 marketing sections for the site around an AI product: hero, features, pricing, social proof, FAQ, CTA and footer, changelog | v0.2 |
 
-Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a Figma kit, voice capture.
+Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a Figma kit, real voice capture (the voice components are interface only).
 
 ## Functional requirements
 
@@ -36,7 +36,7 @@ Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a
 2. Base components keep the exported API of stock shadcn base-nova, so existing shadcn code compiles against them.
 3. AI elements import only from `@/components/ui/*`, never from a primitive library directly.
 4. Each component has a docs page with live preview, source, install commands for bun, pnpm, npm and yarn, props and demos.
-5. All demos run without network access or API keys.
+5. All demos run without network access or API keys. The streaming guide calls one route on the docs site itself.
 
 ## Non-functional requirements
 
@@ -52,4 +52,4 @@ Out of scope for v0.1: a model runtime or AI SDK adapter, hosted chat backend, a
 
 - `bun run check` and `next build` pass with zero errors.
 - Every catalog item renders on its docs page with zero console errors.
-- A fresh Next.js app can install `@poteto/chat-starter` and render it without editing.
+- A fresh Next.js app that follows the installation guide installs `@poteto/chat-starter` and `@poteto/usage-dashboard`, passes `next build` and matches the docs preview in light and dark.

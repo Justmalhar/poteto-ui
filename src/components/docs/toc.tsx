@@ -36,7 +36,7 @@ export function Toc({ entries }: { entries: TocEntry[] }) {
   }, [entries])
   if (!entries.length) return null
   return (
-    <nav aria-label="On this page" className="sticky top-24 hidden max-h-[calc(100svh-8rem)] w-[200px] shrink-0 flex-col gap-2 self-start overflow-y-auto xl:flex">
+    <nav aria-label="On this page" className="sticky top-24 -mx-1.5 hidden max-h-[calc(100svh-8rem)] w-[212px] shrink-0 flex-col gap-2 self-start overflow-y-auto px-1.5 pb-1.5 xl:flex">
       <p className="text-ui font-medium">On this page</p>
       <ul className="flex flex-col gap-1.5">
         {entries.map((entry) => (
@@ -45,7 +45,7 @@ export function Toc({ entries }: { entries: TocEntry[] }) {
               href={`#${entry.id}`}
               aria-current={active === entry.id ? "location" : undefined}
               className={cn(
-                "block text-ui font-normal text-muted-foreground transition-colors duration-[160ms] hover:text-foreground",
+                "focus-ring block rounded-dot text-ui font-normal text-muted-foreground transition-colors duration-[160ms] hover:text-foreground",
                 entry.depth && "pl-3",
                 active === entry.id && "font-medium text-foreground"
               )}

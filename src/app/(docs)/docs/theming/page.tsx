@@ -48,6 +48,24 @@ const MOTION = [
   ["ease-fold", "Width and size changes that should read as folding"],
 ]
 
+const PROVIDER = `import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
+import { ThemeProvider } from "next-themes"
+import "./globals.css"
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jakarta" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning className={\`\${inter.variable} \${jakarta.variable} \${mono.variable} antialiased\`}>
+      <body>
+        <ThemeProvider attribute="class">{children}</ThemeProvider>
+      </body>
+    </html>
+  )
+}`
+
 const DARK = `@custom-variant dark (&:is(.dark *));
 
 .dark {
@@ -78,10 +96,10 @@ export default function ThemingPage() {
 
       <DocsSection id="ink" title="One ink, one slab">
         <P>
-          There is one ink, the foreground, and one slab, the surface a component sits on. Every grey is a percentage of ink mixed into
+          There is one ink, the foreground, and one slab, the surface a component sits on. Every wash is a percentage of ink mixed into
           the slab, so the same token stays correct in light mode, in dark mode and on any card color.
         </P>
-        <Code code={INK} lang="css" label="Every grey is a mix" />
+        <Code code={INK} lang="css" label="The value of bg-wash" />
         <P>
           Poteto uses the standard shadcn variable names, <InlineCode>--background</InlineCode>, <InlineCode>--card</InlineCode>,{" "}
           <InlineCode>--primary</InlineCode> and the rest, so it themes with your app. Its own additions carry a{" "}
@@ -89,21 +107,21 @@ export default function ThemingPage() {
           slab sits on. See <TextLink href="/components/color">Color</TextLink> for the full palette.
         </P>
         <P>
-          The <InlineCode>@poteto/poteto</InlineCode> foundation supplies these tokens and utilities. The companion{" "}
-          <InlineCode>@poteto/utils</InlineCode> item supplies the configured <InlineCode>cn</InlineCode> helper. The CLI adds both
-          through registry dependencies. For manual setup, merge the foundation CSS and helper before adding component files.
+          <TextLink href="/docs/installation">Installation</TextLink> writes the tokens to your <InlineCode>globals.css</InlineCode>.
+          To change the look of your app, edit the values there, under <InlineCode>:root</InlineCode> for light and{" "}
+          <InlineCode>.dark</InlineCode> for dark.
         </P>
       </DocsSection>
 
       <DocsSection id="wash" title="The wash ladder">
         <P>
-          These are the only greys a component may use. Each is a utility named for its intent, never a raw grey or a hex value.
+          These are the grey fills that components use. Each utility is named for its purpose, not its shade.
         </P>
         <DocsTable
           head={["Utility", "Ink", "Use"]}
           rows={WASH.map(([name, mix, use, swatch]) => [
-            <span key="name" className="flex items-center gap-2.5">
-              <span aria-hidden className={cn("size-4 shrink-0 rounded-xs", swatch)} />
+            <span key="name" className="flex items-baseline gap-2.5">
+              <span aria-hidden className={cn("size-4 shrink-0 self-center rounded-xs", swatch)} />
               {name}
             </span>,
             mix,
@@ -148,9 +166,14 @@ export default function ThemingPage() {
 
       <DocsSection id="dark" title="Dark mode">
         <P>
-          Dark mode is a <InlineCode>.dark</InlineCode> class on the root element, which <InlineCode>next-themes</InlineCode> sets for you.
-          The theme redefines the base tokens under that class. Because every grey is mixed from ink and slab, the wash ladder, rings and
-          text follow on their own, with no dark colors hardcoded in the components.
+          The dark tokens apply when the root element has the <InlineCode>dark</InlineCode> class. A new Next.js app does not set it.
+          Install <InlineCode>next-themes</InlineCode> and add its provider to the layout from{" "}
+          <TextLink href="/docs/installation#fonts">Installation</TextLink>. It follows the system setting.
+        </P>
+        <Code code={PROVIDER} label="app/layout.tsx" />
+        <P>
+          The theme redefines the base tokens under that class. The wash ladder has no dark values of its own, because it is mixed from
+          ink and slab. These are the values that set the dark surfaces.
         </P>
         <Code code={DARK} lang="css" label="app/globals.css" />
         <P>

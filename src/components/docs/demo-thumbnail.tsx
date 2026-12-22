@@ -8,7 +8,7 @@ import { Demo } from "./demo"
 // fades out at the bottom edge instead of shrinking until its text is unreadable.
 const CANVAS = 420
 const PADDING = 40
-const MIN_SCALE = 0.6
+const MIN_SCALE = 0.4
 
 type Fit = { scale: number; top: boolean }
 

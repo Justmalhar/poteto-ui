@@ -5,6 +5,11 @@
 const unique = (values: string[]) => [...new Set(values)].sort()
 const all = (code: string, pattern: RegExp) => [...code.matchAll(pattern)].map((match) => match[1])
 
+// The roles ARIA 1.2 defines. Components also take a role prop for chat and team roles, such as "assistant" or "owner".
+const ARIA_ROLES = new Set(
+  "alert alertdialog application article banner blockquote button caption cell checkbox code columnheader combobox complementary contentinfo definition deletion dialog directory document emphasis feed figure form generic grid gridcell group heading img insertion link list listbox listitem log main marquee math menu menubar menuitem menuitemcheckbox menuitemradio meter navigation none note option paragraph presentation progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status strong subscript superscript switch tab table tablist tabpanel term textbox time timer toolbar tooltip tree treegrid treeitem".split(" ")
+)
+
 const KEY_NAMES = new Set(["Enter", "Escape", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", "Backspace", "Delete"])
 
 // Key names count only on lines that test a key (event.key, a switch case), in files with a key handler.
@@ -22,7 +27,7 @@ export type AccessibilityFacts = { roles: string[]; aria: string[]; keys: string
 
 export function accessibilityFacts(sources: string[]): AccessibilityFacts | null {
   const code = sources.join("\n")
-  const roles = unique(all(code, /\brole(?:=|:\s*)\{?\s*["']([a-z]+)["']/g))
+  const roles = unique(all(code, /\brole(?:=|:\s*)\{?\s*["']([a-z]+)["']/g).filter((role) => ARIA_ROLES.has(role)))
   // JSX attributes (aria-label=) and quoted object keys ("aria-label":), not Tailwind aria-* variants.
   const aria = unique([...all(code, /\s(aria-[a-z]+)=/g), ...all(code, /["'](aria-[a-z]+)["']\s*:/g)])
   const keys = unique(sources.flatMap(handledKeys))
@@ -54,6 +59,7 @@ export function motionFacts(sources: string[]): MotionFacts | null {
   const keyframes = unique([...all(code, /\banimate-(blink|drift|shimmer|pulse|spin|ping|bounce)\b/g), ...(/\btext-shimmer\b/.test(code) ? ["text-shimmer"] : [])])
   const reduced = [
     /motion-reduce:/.test(code) && "motion-reduce variants",
+    /motion-safe:/.test(code) && "motion-safe variants",
     /prefers-reduced-motion/.test(code) && "a prefers-reduced-motion query",
     /useReducedMotion/.test(code) && "useReducedMotion from motion/react",
   ].filter((entry): entry is string => Boolean(entry))

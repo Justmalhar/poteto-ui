@@ -2,12 +2,13 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
-import { BookOpenIcon, SearchIcon, ShapesIcon } from "lucide-react"
+import { BookOpenIcon, SearchIcon, ShapesIcon, type LucideIcon } from "lucide-react"
 import { CommandDialog, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 import { GUIDES } from "./guides"
+import { searchScore } from "./search-match"
 import type { Release } from "@/catalog/types"
 
 // The minimal shape search needs; the sidebar's groups carry more and fit it.
@@ -21,18 +22,6 @@ export function useNavEntry(name: string) {
   const group = useContext(Groups).find((entry) => entry.items.some((item) => item.name === name))
   const item = group?.items.find((entry) => entry.name === name)
   return group && item && { section: group.title, title: item.title }
-}
-
-// Substring match on the title first, then on the other keywords, so "tool" finds Tool call, not Color.
-// Hyphens read as spaces, so "tool-call" also finds Tool call.
-const normalise = (text: string) => text.toLowerCase().replace(/-/g, " ")
-
-function filter(value: string, search: string, keywords: string[] = []) {
-  const query = normalise(search.trim())
-  const [title = normalise(value), ...rest] = keywords.map(normalise)
-  if (title.startsWith(query)) return 1
-  if (title.includes(query)) return 0.8
-  return rest.some((keyword) => keyword.includes(query)) ? 0.4 : 0
 }
 
 export function SearchProvider({ groups, children }: { groups: SearchGroup[]; children: ReactNode }) {
@@ -60,7 +49,7 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
   const warm = (value: string) => {
     clearTimeout(settle.current)
-    if (value) settle.current = setTimeout(() => router.prefetch(value.startsWith("/") ? value : `/components/${value}`, { kind: "full" }), 150)
+    if (value) settle.current = setTimeout(() => router.prefetch(hrefFor(value), { kind: "full" }), 150)
   }
 
   const go = (href: string) => {
@@ -72,41 +61,58 @@ export function SearchProvider({ groups, children }: { groups: SearchGroup[]; ch
     <OpenSearch.Provider value={() => setOpen(true)}>
       <Groups.Provider value={groups}>{children}</Groups.Provider>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search the docs" description="Find a page or a component" className="top-4 sm:top-1/4 sm:max-w-xl">
-        <Command loop filter={filter} onValueChange={warm}>
-          <CommandInput placeholder="Search components and guides" />
-          <CommandList className="max-h-[min(420px,60dvh)]">
-            <CommandEmpty>Nothing matches that search.</CommandEmpty>
-            <CommandGroup heading="Getting started">
-              {GUIDES.map((guide) => (
-                <CommandItem key={guide.href} value={guide.href} keywords={[guide.title, guide.description]} onSelect={() => go(guide.href)}>
-                  <BookOpenIcon />
-                  {guide.title}
-                </CommandItem>
-              ))}
-              <CommandItem value="/components" keywords={["All components", "index gallery"]} onSelect={() => go("/components")}>
-                <ShapesIcon />
-                All components
-              </CommandItem>
-            </CommandGroup>
-            {groups.map((group) => (
-              <CommandGroup key={group.tier} heading={group.title}>
-                {group.items.map((item) => (
-                  <CommandItem
-                    key={item.name}
-                    value={item.name}
-                    keywords={[item.title, item.description, group.title, item.category, item.name]}
-                    onSelect={() => go(`/components/${item.name}`)}
-                  >
-                    <span className="shrink-0">{item.title}</span>
-                    <span className="hidden min-w-0 truncate font-normal text-muted-foreground sm:block">{item.description}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            ))}
-          </CommandList>
-        </Command>
+        <SearchList groups={groups} onHighlight={warm} onOpen={go} />
       </CommandDialog>
     </OpenSearch.Provider>
+  )
+}
+
+// A guide's value is its address, a component's value is its name.
+const hrefFor = (value: string) => (value.startsWith("/") ? value : `/components/${value}`)
+
+type Entry = { value: string; title: string; description?: string; icon?: LucideIcon; keywords: string[] }
+
+const GUIDE_ENTRIES: Entry[] = [
+  ...GUIDES.map(({ href, title, description }) => ({ value: href, title, icon: BookOpenIcon, keywords: [title, description] })),
+  { value: "/components", title: "All components", icon: ShapesIcon, keywords: ["All components", "index gallery"] },
+]
+
+function SearchList({ groups, onHighlight, onOpen }: { groups: SearchGroup[]; onHighlight: (value: string) => void; onOpen: (href: string) => void }) {
+  const [query, setQuery] = useState("")
+  const lists: { heading: string; entries: Entry[] }[] = [
+    { heading: "Getting started", entries: GUIDE_ENTRIES },
+    ...groups.map((group) => ({
+      heading: group.title,
+      entries: group.items.map(({ name, title, description, category }) => ({
+        value: name,
+        title,
+        description,
+        keywords: [title, description, group.title, category, name],
+      })),
+    })),
+  ]
+  // cmdk ranks items inside a group but leaves the groups in place, so the best match could sit below a weak one.
+  const best = (entries: Entry[]) => Math.max(...entries.map((entry) => searchScore(entry.value, query, entry.keywords)))
+  if (query.trim()) lists.sort((a, b) => best(b.entries) - best(a.entries))
+
+  return (
+    <Command loop filter={searchScore} onValueChange={onHighlight}>
+      <CommandInput placeholder="Search components and guides" onValueChange={setQuery} />
+      <CommandList className="max-h-[min(420px,60dvh)]">
+        <CommandEmpty>Nothing matches that search.</CommandEmpty>
+        {lists.map(({ heading, entries }) => (
+          <CommandGroup key={heading} heading={heading}>
+            {entries.map(({ value, title, description, icon: Icon, keywords }) => (
+              <CommandItem key={value} value={value} keywords={keywords} onSelect={() => onOpen(hrefFor(value))}>
+                {Icon && <Icon />}
+                <span className="shrink-0">{title}</span>
+                {description && <span className="hidden min-w-0 truncate font-normal text-muted-foreground sm:block">{description}</span>}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        ))}
+      </CommandList>
+    </Command>
   )
 }
 

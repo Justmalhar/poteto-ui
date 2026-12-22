@@ -56,7 +56,7 @@ export function P({ children }: { children: ReactNode }) {
 }
 
 export function InlineCode({ children }: { children: ReactNode }) {
-  return <code className="rounded-xs bg-muted px-1.5 py-0.5 font-mono text-ui break-words text-foreground">{children}</code>
+  return <code className="inline-block max-w-full rounded-xs bg-muted px-1.5 py-0.5 font-mono text-ui break-words text-foreground">{children}</code>
 }
 
 export async function Code({ code, lang = "tsx", label }: { code: string; lang?: string; label?: string }) {
@@ -112,9 +112,9 @@ export function DocsTable({ head, rows, layout = "standard" }: {
       <table className={cn("w-full text-left", stack && "hidden @2xl/table:table", props && "table-fixed")}>
         {props && (
           <colgroup>
-            <col className="w-[22%]" />
-            <col className="w-[29%]" />
-            <col className="w-[14%]" />
+            <col className="w-[20%]" />
+            <col className="w-[26%]" />
+            <col className="w-[20%]" />
             <col />
           </colgroup>
         )}
@@ -162,7 +162,7 @@ export function DocsTable({ head, rows, layout = "standard" }: {
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-foreground underline decoration-rule underline-offset-4 transition-colors duration-[160ms] hover:decoration-foreground">
+    <Link href={href} className="focus-ring rounded-dot font-medium text-foreground underline decoration-rule underline-offset-4 transition-colors duration-[160ms] hover:decoration-foreground">
       {children}
     </Link>
   )

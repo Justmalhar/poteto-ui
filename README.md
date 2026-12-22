@@ -1,65 +1,64 @@
 # Poteto UI
 
-Tastefully made shadcn-style components for AI chat interfaces, in six installable tiers:
+shadcn components for AI chat interfaces. Browse them at [poteto-ui.vercel.app](https://poteto-ui.vercel.app). They come in six installable tiers:
 
-1. **Base**: an owned component library equivalent to shadcn (buttons, inputs, menus, overlays, data), built on Base UI and restyled to one design language.
-2. **AI Elements**: threads, composers, streaming text, reasoning, tool calls, approvals, citations, voice input, usage limits and more, composed only from Base.
-3. **Generative UI**: 13 answer cards an assistant draws in the chat (weather, stocks, places, tables, events, orders, flights, products, chart answers, routes, recipes, news briefs), sharing one frame.
-4. **Dashboards**: shells, metric cards, charts, tables, activity and agent ops blocks for watching agents, models and spend, plus full pages (Usage, Agent Runs, Evals, Knowledge Base, Mission Control, Model Analytics, Conversations Explorer, Logs Explorer, Feedback Analytics, Guardrails). Every block is data-driven through props and lays out by its own width.
-5. **Templates**: 26 finished screens (the blocks of the shadcn world) in six groups. Chat apps: Chat Starter, Sidebar Chat, Canvas Chat, Research Chat, Generative Chat, Image Studio, Voice Assistant. Agents: Agent Workspace, Multi-agent Chat, Coding Agent, Agent Builder. Embedded assistants: Assistant Modal, Copilot Sidebar, Ask AI Palette. Threads and setup: Thread List, Shared Conversation, Chat Settings, Onboarding. Account and workspace: Sign In, Plans and Billing, Team Members, Projects, Prompt Library, Notifications Center. Builders: Model Playground, Prompt Versions. Each runs from a local script with no API key.
-6. **Sections**: 12 marketing sections for the site around an AI product: hero, feature grid and showcase, logo cloud, pricing and plan table, testimonials, stats, FAQ, changelog, CTA and site footer. Full width, laid out by container width, content through props.
+1. **Base** has the same exports as shadcn, from buttons to charts. It is built on Base UI and restyled to one design language.
+2. **AI Elements** cover the conversation: threads, composers, streaming text, reasoning, tool calls, approvals, citations and voice input. They are composed only from Base.
+3. **Generative UI** holds the cards an assistant draws in the chat, such as weather, stocks, orders and routes. Every card shares one frame.
+4. **Dashboards** hold shells, metric cards, charts, tables, activity and agent ops blocks, and ten full pages for watching agents, models and spend.
+5. **Templates** are 26 finished screens, from a chat starter to a coding agent, sign in and billing. Each one runs from a local script with no API key.
+6. **Sections** are marketing sections for the site around an AI product: hero, features, pricing, testimonials, FAQ and footer.
 
-Five Foundations pages document the tokens they share.
-
-The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
+A seventh group, Foundations, documents the tokens they share. The design language is specified in [DESIGN.md](DESIGN.md). Rules for coding agents are in [AGENTS.md](AGENTS.md).
 
 ## Install a component
 
-Initialize shadcn with the Base UI preset using one of these commands.
+Run these in the root of a Next.js app with Tailwind CSS 4. The [installation guide](https://poteto-ui.vercel.app/docs/installation) has the same commands for pnpm, npm and yarn, and shows how to keep a theme you already have.
 
 ```bash
 bunx --bun shadcn@latest init -b base -p nova
-pnpm dlx shadcn@latest init -b base -p nova
-npx shadcn@latest init -b base -p nova
-yarn dlx shadcn@latest init -b base -p nova
-```
-
-Add the registry to your `components.json`:
-
-```json
-{
-  "registries": {
-    "@poteto": "https://poteto-ui.vercel.app/r/{name}.json"
-  }
-}
-```
-
-Then install an item with your package manager. Name `@poteto/poteto`, the theme, in this first command, because the CLI replaces the colors, radii and fonts from init only when you ask for the theme by name.
-
-```bash
+bunx --bun shadcn@latest registry add "@poteto=https://poteto-ui.vercel.app/r/{name}.json"
 bunx --bun shadcn@latest add @poteto/poteto @poteto/chat-starter
-pnpm dlx shadcn@latest add @poteto/poteto @poteto/chat-starter
-npx shadcn@latest add @poteto/poteto @poteto/chat-starter
-yarn dlx shadcn@latest add @poteto/poteto @poteto/chat-starter
 ```
 
-Provider icons work on their own. Other components depend on `@poteto/utils`, which depends on `@poteto/poteto`, the theme. The first install merges the Poteto tokens, utilities and keyframes into your `globals.css`. If the CLI prompts to replace your existing helper, merge [the Poteto configuration](src/lib/utils.ts) into your helper file and keep other exports. Your existing theme values may take precedence. Load the fonts and expose their variables.
+`@poteto/poteto` is the theme. Name it in the first install, because the CLI replaces the colors, radii and fonts from init only when you ask for the theme by name. The CLI asks before it replaces the theme and `lib/utils.ts`. In a new app, answer `y` both times.
+
+Load the three fonts in `app/layout.tsx`. The theme reads them from these variables.
 
 ```tsx
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
+import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jakarta" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable} antialiased`}>
+      <body>{children}</body>
+    </html>
+  )
+}
 ```
 
-Then point `--font-sans`, `--font-display` and `--font-mono` in your `@theme inline` block at `var(--font-inter)`, `var(--font-jakarta)` and `var(--font-geist-mono)`.
+Then render the component.
 
-For a manual install, copy `src/lib/utils.ts` for the configured `cn` helper and merge the Poteto foundation item into `globals.css` before copying a component. The foundation supplies the wash ladder, type scale, radii and motion utilities that component source expects.
+```tsx
+import { ChatStarter } from "@/components/templates/chat-starter"
+
+export default function Page() {
+  return (
+    <div className="h-svh">
+      <ChatStarter />
+    </div>
+  )
+}
+```
 
 ## Provider icons
 
-Use the install command above with `@poteto/icons`. The two files only need React.
+Provider icons need only React, not the theme. Once the registry is set up, install them with `add @poteto/icons`.
 
 ```tsx
 import { ProviderIcon } from "@/components/ai/icons"
@@ -83,18 +82,18 @@ The SVG artwork comes from [LobeHub Icons](https://github.com/lobehub/lobe-icons
 ```bash
 bun install
 bun run dev            # docs at http://localhost:3000
-bun run catalog        # regenerate registry.json and src/catalog/generated.ts
+bun run catalog        # regenerate registry.json, src/catalog/generated.ts and src/catalog/demo-loaders.ts
 bun run check          # validate the catalog, lint banned patterns, type check
 bun run registry:build # write public/r/*.json for the shadcn CLI
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production origin before deploying. It feeds `metadataBase`, the OG images, robots.txt and the sitemap. Unset, it falls back to `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, then localhost.
+The site needs its own address for `metadataBase`, the OG images, robots.txt, the sitemap and the registry command in the installation guide. On Vercel it reads `VERCEL_PROJECT_PRODUCTION_URL`. On another host, set `NEXT_PUBLIC_SITE_URL` before you build (see `.env.example`).
 
 ## Add a component
 
-1. Write the source in `src/components/ui/<name>.tsx` (Base) or `src/components/ai/<name>.tsx` (AI Elements).
+1. Write the source in the folder of its tier. [AGENTS.md](AGENTS.md) lists the folders and the rules for each.
 2. Add `src/catalog/<name>/meta.json` and demos in `src/catalog/<name>/demos/<name>-<n>.tsx`. Copy `src/catalog/button` as the template.
-3. Run `bun run catalog`. The docs index, the detail page and the registry entry appear automatically.
+3. Run `bun run catalog`. The docs index, the detail page and the registry entry appear without any other change.
 
 ## Credits
 

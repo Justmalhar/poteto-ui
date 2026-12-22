@@ -13,7 +13,7 @@ import { DocsCodeBlock } from "@/components/docs/code-block"
 import { highlight, readSource, usageSnippet } from "@/components/docs/highlight"
 import { InstallTabs } from "@/components/docs/install-tabs"
 import { getInstallCommand, INSTALL_MANAGERS } from "@/components/sections/install-command-data"
-import { DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode } from "@/components/docs/docs-page"
+import { DocsArticle, DocsHeader, DocsSection, DocsTable, InlineCode, TextLink } from "@/components/docs/docs-page"
 import { catalogNeighbours, findItem, slimItem, slug as slugify, tierHref } from "@/components/docs/nav"
 import { ShowcaseCard } from "@/components/docs/showcase-card"
 import { accessibilityFacts, motionFacts } from "@/components/docs/source-facts"
@@ -25,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await props.params
   const item = findItem(slug)
-  return item ? { title: item.title, description: item.description, alternates: { canonical: `/components/${item.name}` } } : {}
+  return item ? { title: item.title, description: item.description, alternates: { canonical: `/components/${item.name}` } } : { title: "Page not found" }
 }
 
 export default function ComponentPage(props: PageProps<"/components/[slug]">) {
@@ -63,7 +63,9 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
   const requires = (item.registryDependencies ?? []).flatMap((dep) => findItem(dep.replace("@poteto/", "")) ?? [])
   const surface = item.tier === "base" ? "card" : "stage"
   const tall = isScreen(item)
-  const imports = installable ? usageSnippet(sources) : ""
+  // The first file is the component. Any other file is a helper, unless a demo imports it too.
+  const usedInDemos = (path: string) => demos.some((demo) => demo.code.includes(`"${path.replace("src/", "@/").replace(/\.tsx?$/, "")}"`))
+  const imports = installable ? usageSnippet(sources.filter((source, index) => index === 0 || usedInDemos(source.path))) : ""
   const usage = imports ? await highlight(imports) : null
   const [hero, ...examples] = demos
   const a11y = accessibilityFacts(sources.map((source) => source.code))
@@ -110,9 +112,13 @@ async function ComponentDetail({ params }: { params: PageProps<"/components/[slu
 
       {installable && (
         <DocsSection id="installation" title="Installation">
+          <p className="text-ui text-muted-foreground">
+            First Poteto component in this project? Follow <TextLink href="/docs/installation">Installation</TextLink> once to add the
+            registry and the theme.
+          </p>
           <InstallTabs commands={commands} />
           <details className="group">
-            <summary className="cursor-pointer text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
+            <summary className="focus-ring w-fit cursor-pointer rounded-xs text-ui font-medium text-muted-foreground transition-colors duration-[160ms] hover:text-foreground">Manual installation</summary>
             <div className="mt-3 flex flex-col gap-3">
               {item.name === "icons" ? (
                 <p className="text-ui text-muted-foreground">Copy both files into your project. Icons only need React.</p>

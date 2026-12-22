@@ -97,10 +97,10 @@ export function DemoFrame({ id, html, code, surface = "stage", tall }: DemoFrame
           <Demo id={id} />
         </div>
       </TabsContent>
-      <TabsContent value="code" className="m-2 mt-0 overflow-hidden rounded-lg bg-muted">
+      <TabsContent value="code" className="m-2 mt-0 overflow-hidden rounded-lg bg-muted has-[pre:focus-visible]:shadow-focus">
         <div
           className={cn(
-            "docs-code overflow-auto p-4 font-mono text-ui leading-5",
+            "docs-code overflow-auto p-4 font-mono text-ui leading-5 [&_pre]:outline-none",
             tall ? "h-[560px]" : "h-[340px]",
             wrap && "[&_pre]:whitespace-pre-wrap [&_pre]:[overflow-wrap:anywhere]"
           )}

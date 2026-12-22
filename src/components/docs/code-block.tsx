@@ -10,9 +10,9 @@ export function DocsCodeBlock({ html, code, label, className }: { html: string; 
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
   return (
-    <div className={cn("overflow-hidden rounded-md bg-muted", className)}>
+    <div className={cn("overflow-hidden rounded-md bg-muted has-[pre:focus-visible]:shadow-focus", className)}>
       <div className="flex h-10 items-center justify-between pr-1.5 pl-4">
-        <span className="text-caption text-muted-foreground">{label}</span>
+        <span className="text-caption text-ink-3">{label}</span>
         <span className="sr-only" aria-live="polite">{copied ? "Copied" : ""}</span>
         <Button
           variant="ghost"
@@ -31,7 +31,7 @@ export function DocsCodeBlock({ html, code, label, className }: { html: string; 
         </Button>
       </div>
       <div
-        className="docs-code max-h-[420px] overflow-auto px-4 pb-4 font-mono text-[13px] leading-5"
+        className="docs-code max-h-[420px] overflow-auto px-4 pb-4 font-mono text-[13px] leading-5 [&_pre]:outline-none"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>
