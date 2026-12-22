@@ -58,7 +58,13 @@ export function themeItem(root: string) {
     if (block.head === "@theme inline") cssVars.theme = vars(block.body)
     else if (block.head === ":root") cssVars.light = vars(block.body)
     else if (block.head === ".dark") cssVars.dark = vars(block.body)
-    else css[block.head] = rules(block.body)
+    else {
+      const parsed = rules(block.body)
+      // The shadcn CLI garbles a rule nested two deep in a utility, and the app that installs it stops compiling.
+      const deep = Object.values(parsed).some((rule) => typeof rule !== "string" && Object.values(rule).some((inner) => typeof inner !== "string"))
+      if (block.head.startsWith("@utility") && deep) throw new Error(`${block.head}: nest one level at most, or the shadcn CLI writes invalid CSS`)
+      css[block.head] = parsed
+    }
   }
   return {
     name: "poteto",

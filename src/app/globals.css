@@ -187,6 +187,13 @@
   --muted-foreground: #8c8c8c;
   --accent: color-mix(in srgb, var(--foreground) 12%, var(--card));
   --accent-foreground: #ffffff;
+  /* Same as light. `shadcn init` writes its own dark values for these, and they would win if we left them out. */
+  --destructive: #e5484d;
+  --chart-1: #3d7bff;
+  --chart-2: #d77bf2;
+  --chart-3: #ff7a1a;
+  --chart-4: #ffbe1a;
+  --chart-5: #34c759;
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.08);
   --ring: rgba(255, 255, 255, 0.45);
@@ -235,10 +242,8 @@
 
 @utility press {
   transition: scale var(--pt-dur-instant) var(--pt-ease-out);
-  @media (prefers-reduced-motion: no-preference) {
-    &:active:not(:disabled):not([aria-disabled="true"]) {
-      scale: 0.96;
-    }
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    scale: 0.96;
   }
 }
 
@@ -320,6 +325,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .press:active {
+    scale: none;
+  }
   .text-shimmer {
     color: var(--muted-foreground);
     background-image: none;
