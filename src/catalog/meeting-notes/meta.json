@@ -1,0 +1,49 @@
+{
+  "name": "meeting-notes",
+  "title": "Meeting Notes",
+  "description": "Notes that link to the moment each thing was said, with decisions, owned tasks and corrections",
+  "lead": "A meeting recorder and its notes on one screen. Nothing records until everyone agrees. Press the time on a note to hear the moment behind it, and a note nobody said is marked instead of hidden among the rest. Rename a voice once and it changes everywhere, or take a line out of the recording.",
+  "tier": "template",
+  "category": "Chat apps",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/meeting-notes.tsx",
+    "src/components/templates/meeting-notes-data.ts",
+    "src/components/templates/meeting-notes-list.tsx",
+    "src/components/templates/meeting-notes-parts.tsx",
+    "src/components/templates/meeting-notes-transcript.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "meeting-notes-1", "title": "After the meeting", "description": "Press a time to go to the moment, name Voice 3, and give the last task an owner" },
+    { "id": "meeting-notes-2", "title": "Ask, then record", "description": "Ask Tom again, start, and watch lines and notes arrive. The demo runs faster than a real meeting" },
+    { "id": "meeting-notes-3", "title": "When the notes stop", "description": "Two notes were written, the transcript is safe, and writing starts again on request" },
+    { "id": "meeting-notes-4", "title": "Phone width", "description": "Notes and transcript take turns, and a note opens its line" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "description": "Required. Name of the meeting." },
+    { "name": "date", "type": "string", "description": "Already formatted, such as Tuesday, June 30." },
+    { "name": "people", "type": "MeetingPerson[]", "description": "Required. Everyone in the meeting. Set unknown on a voice without a name, and consent before recording." },
+    { "name": "lines", "type": "TranscriptLine[]", "description": "Required. Who said what, with start and end in seconds. Set unsure on words that may be misheard and live on a line still being heard." },
+    { "name": "notes", "type": "MeetingNote[]", "description": "Required. Points, decisions, tasks and open questions with the ids of the lines they rest on. A note without a line is marked." },
+    { "name": "status", "type": "\"consent\" | \"recording\" | \"paused\" | \"writing\" | \"ready\" | \"failed\"", "description": "Required. Where the meeting is." },
+    { "name": "time", "type": "number", "description": "Required. Place in the recording in seconds, or how long it has run." },
+    { "name": "duration", "type": "number", "description": "Required. Length of the recording in seconds." },
+    { "name": "playing", "type": "boolean", "default": "false", "description": "Whether your audio element is playing." },
+    { "name": "sending", "type": "\"sending\" | \"sent\" | \"failed\"", "description": "How sending the tasks went." },
+    { "name": "defaultPane", "type": "\"notes\" | \"transcript\"", "default": "\"notes\"", "description": "With room for one column, the side that shows first." },
+    { "name": "onPlayingChange", "type": "(playing: boolean) => void", "description": "Play or pause your audio element." },
+    { "name": "onSeek", "type": "(seconds: number) => void", "description": "Move your audio element to this second." },
+    { "name": "onStart", "type": "() => void", "description": "Start recording. Waits until everyone answered." },
+    { "name": "onPauseChange", "type": "(paused: boolean) => void", "description": "Adds Pause and Resume." },
+    { "name": "onStop", "type": "() => void", "description": "End the recording and write the notes." },
+    { "name": "onRetry", "type": "() => void", "description": "Write the notes again after they stopped." },
+    { "name": "onAskAgain", "type": "(person: string) => void", "description": "Ask someone for consent again." },
+    { "name": "onNotesChange", "type": "(notes: MeetingNote[]) => void", "description": "Makes notes editable: text, owner, done and removal with Undo." },
+    { "name": "onLineChange", "type": "(line: string, text: string) => void", "description": "Correct what the model heard." },
+    { "name": "onLineRemove", "type": "(line: string) => void", "description": "Take a line and its sound out of the recording. Notes that rested on it alone are then marked." },
+    { "name": "onLineRestore", "type": "(line: TranscriptLine) => void", "description": "Adds Undo after a line is removed." },
+    { "name": "onRenamePerson", "type": "(person: string, name: string) => void", "description": "Name a voice once for every line and task." },
+    { "name": "onSendTasks", "type": "() => void", "description": "Adds Send to owners. Waits until every open task has one." }
+  ]
+}

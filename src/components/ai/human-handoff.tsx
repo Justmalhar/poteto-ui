@@ -49,6 +49,8 @@ type HumanHandoffProps = Omit<RunCardProps, "morph" | "announce" | "children"> &
   onEmail?: (address: string) => void
   /** Prefills the email field. */
   email?: string
+  /** Staff: what your team calls the agent, such as "the assistant". Starts with a lowercase letter unless it is a name. */
+  agentName?: string
   /** Staff: join the chat. */
   onTake?: () => void
   /** Staff: give the chat back to the agent, with a note for it. */
@@ -104,7 +106,8 @@ function customerHead(state: HandoffState, reason: string): Head {
   }
 }
 
-function staffHead(state: HandoffState, customer: HandoffPerson, reason: string): Head {
+function staffHead(state: HandoffState, customer: HandoffPerson, reason: string, agent: string): Head {
+  const Agent = agent.charAt(0).toUpperCase() + agent.slice(1)
   switch (state.type) {
     case "offered":
       return { icon: <UserRoundIcon aria-hidden className="size-4 text-ink-3" />, title: `${customer.name} may ask for you`, detail: reason }
@@ -115,11 +118,11 @@ function staffHead(state: HandoffState, customer: HandoffPerson, reason: string)
     case "email":
       return { icon: <MailIcon aria-hidden className="size-4 text-ink-3" />, title: `${customer.name} wants an email`, detail: `${state.address}${state.by ? `, promised by ${state.by}` : ""}`, person: customer }
     case "joining":
-      return { icon: <StatusIcon aria-hidden status="running" />, title: "Joining the chat", detail: `The agent stops writing to ${first(customer.name)} now.`, person: customer }
+      return { icon: <StatusIcon aria-hidden status="running" />, title: "Joining the chat", detail: `${Agent} stops writing to ${first(customer.name)} now.`, person: customer }
     case "active":
-      return { icon: <StatusIcon aria-hidden status="done" />, title: `You are talking to ${customer.name}`, detail: "The agent stays quiet until you hand back.", person: customer }
+      return { icon: <StatusIcon aria-hidden status="done" />, title: `You are talking to ${customer.name}`, detail: `${Agent} stays quiet until you hand back.`, person: customer }
     case "returned":
-      return { icon: <CornerDownRightIcon aria-hidden className="size-4 text-ink-3" />, title: "Back with the agent", detail: state.note ? `Your note: ${state.note}` : "You left no note." }
+      return { icon: <CornerDownRightIcon aria-hidden className="size-4 text-ink-3" />, title: `Back with ${agent}`, detail: state.note ? `Your note: ${state.note}` : "You left no note." }
   }
 }
 
@@ -221,6 +224,7 @@ function HumanHandoff({
   onCancel,
   onEmail,
   email = "",
+  agentName = "the agent",
   onTake,
   onReturn,
   className,
@@ -230,7 +234,7 @@ function HumanHandoff({
   const root = React.useRef<HTMLDivElement>(null)
   const [form, setForm] = React.useState<"summary" | "email" | "return" | null>(null)
   const staff = side === "staff"
-  const head = staff ? staffHead(state, customer, reason) : customerHead(state, reason)
+  const head = staff ? staffHead(state, customer, reason, agentName) : customerHead(state, reason)
 
   const pending = state.type === "offered" || state.type === "waiting" || state.type === "closed"
   const reads = pending || state.type === "joining" || (staff && (state.type === "active" || state.type === "email"))
@@ -275,7 +279,7 @@ function HumanHandoff({
           <section aria-labelledby={`${id}-summary`} className="mx-2 mt-1 rounded-sm bg-wash-faint px-3 py-2.5 last:mb-2">
             <div className="flex min-h-7 items-center justify-between gap-2">
               <h3 id={`${id}-summary`} className="text-caption font-medium text-muted-foreground">
-                {staff ? "Summary from the agent" : state.type === "joining" ? `What ${first(state.person.name)} is reading` : "What they will read"}
+                {staff ? `Summary from ${agentName}` : state.type === "joining" ? `What ${first(state.person.name)} is reading` : "What they will read"}
               </h3>
               {canEdit && (
                 <Button variant="ghost" size="sm" data-opens="summary" className="-mr-2" onClick={() => setForm("summary")}>
@@ -318,7 +322,7 @@ function HumanHandoff({
         )}
         {open === "return" && onReturn && (
           <WriteForm
-            label="Note for the agent"
+            label={`Note for ${agentName}`}
             hint="It reads this before it writes again."
             defaultValue=""
             send="Hand back"

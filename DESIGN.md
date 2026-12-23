@@ -667,11 +667,12 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Chat apps | Generative Chat | Chat Starter plus the Generative UI cards bound to sample tools. | boardui (concept): Weather Chat, Stocks Chat | v0.2 |
 | Chat apps | Image Studio | Prompt composer, generation cards in a grid, history rail, detail dialog. | boardui (concept): AI Image Generation | v0.2 |
 | Chat apps | Voice Assistant | Voice orb with listening, thinking and speaking states, live transcript, text mode. | Poteto | v0.2 |
+| Chat apps | Meeting Notes | Consent first, then a live transcript, then notes that each open the moment they rest on. A note nobody said is marked. | Poteto | v0.2 |
 | Agents | Agent Workspace | Chat history, thread, a right panel for artifacts and tool output, Composer Panel. | boardui (concept): AI Chat | v0.1 |
 | Agents | Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | v0.2 |
 | Agents | Coding Agent | Task list, tool calls, terminal, tool approval, a diff and files panel. | Poteto | v0.2 |
 | Agents | Agent Builder | Agent form (instructions, model, tools, knowledge) beside a live preview chat. | Poteto | v0.2 |
-| Builders | Workflow Canvas | Graph editor and live run on the same steps, with a list form for phones and screen readers. | Poteto | v0.2 |
+| Agents | Support Handoff | Queue, chat and brief for the person who takes over. Reason, what was tried and what was promised come first; a draft is never sent for them. | Poteto | v0.2 |
 | Embedded assistants | Assistant Modal | Launcher bubble that opens a floating support chat over a host app. | assistant-ui (concept): Assistant modal | v0.2 |
 | Embedded assistants | Copilot Sidebar | Resizable assistant pane that reads the host selection and applies changes. | assistant-ui (concept): Assistant sidebar | v0.2 |
 | Embedded assistants | Ask AI Palette | Command palette whose top row asks AI and answers inline. | Poteto | v0.2 |
@@ -679,6 +680,17 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Threads and setup | Shared Conversation | Read-only transcript with a way to continue it yourself. | assistant-ui (concept): Shared conversation | v0.2 |
 | Threads and setup | Chat Settings | Personalization, model, memory, connectors and data controls with a save bar. | assistant-ui (concept): Settings panel | v0.2 |
 | Threads and setup | Onboarding | First-run steps that end in a working composer. | assistant-ui (concept): Onboarding | v0.2 |
+| Account and workspace | Connectors | Apps the assistant may use, with reading and changing apart. A control moves once the server agrees. | Poteto | v0.2 |
+| Account and workspace | Notifications Center | Agent runs, approvals, mentions and billing alerts in one inbox. | Poteto | v0.2 |
+| Account and workspace | Plans and Billing | Plan, usage, upgrades, card and invoices on one billing page. | Poteto | v0.2 |
+| Account and workspace | Projects | Group chats, files and instructions into project workspaces. | Poteto | v0.2 |
+| Account and workspace | Prompt Library | Saved prompts with fill-in fields, a live preview and one-click use. | Poteto | v0.2 |
+| Account and workspace | Sign In | Sign in and sign up with SSO, magic links and a code check. | Poteto | v0.2 |
+| Account and workspace | Team Members | Invite people, set roles and manage seats for a workspace. | Poteto | v0.2 |
+| Builders | Workflow Canvas | Graph editor and live run on the same steps, with a list form for phones and screen readers. | Poteto | v0.2 |
+| Builders | Ask Dashboard | Questions become charts with their query and assumptions in view. Pinned answers keep the last good numbers. | Poteto | v0.2 |
+| Builders | Model Playground | Tune a prompt and its parameters, then compare models side by side. | Poteto | v0.2 |
+| Builders | Prompt Versions | Track every prompt change, catch regressions and promote safely. | Poteto | v0.2 |
 | Site pages | Landing Page | The Sections tier composed from one content object: header, hero with the product at work, proof, pricing, questions, footer. | Poteto | v0.2 |
 | Site pages | Status Page | The worst incident as the headline, what to do now, updates, every service by region, 90 days, what was learned. Weaker answers count as trouble. | Poteto | v0.2 |
 | Site pages | API Reference | Endpoint list, fields, and a console that sends the request and shows each event as it arrives. | Poteto | v0.2 |

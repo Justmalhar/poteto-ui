@@ -1,0 +1,45 @@
+{
+  "name": "ask-dashboard",
+  "title": "Ask Dashboard",
+  "description": "Ask a question about your data, check the query, and pin the answer to a dashboard",
+  "lead": "A question becomes a chart or a table with its time range, row count and query in view. Correct what counts as revenue from a menu, edit the query, or pin the answer. Each pinned tile keeps its question, its place and its last good numbers when a refresh fails.",
+  "tier": "template",
+  "category": "Builders",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/ask-dashboard.tsx",
+    "src/components/templates/ask-dashboard-data.ts",
+    "src/components/templates/ask-dashboard-turn.tsx",
+    "src/components/templates/ask-dashboard-basis.tsx",
+    "src/components/templates/ask-dashboard-board.tsx"
+  ],
+  "dependencies": ["lucide-react", "motion"],
+  "inspiration": ["Tremor (concept): Chart compositions"],
+  "demos": [
+    { "id": "ask-dashboard-1", "title": "Weekly review", "description": "Change how refunds are counted, then pin the answer and move it on the dashboard" },
+    { "id": "ask-dashboard-2", "title": "When it cannot answer", "description": "No access, no rows, a costly query that waits for a yes, and tiles that failed or went stale" },
+    { "id": "ask-dashboard-3", "title": "First question", "description": "An empty dashboard. Pick a question, watch it run, then pin the answer" },
+    { "id": "ask-dashboard-4", "title": "Phone width", "description": "Asking and the dashboard take turns in one column" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "description": "Required. The dashboard's name." },
+    { "name": "source", "type": "string", "description": "Required. Where the numbers come from and how fresh they are, as text." },
+    { "name": "turns", "type": "AskTurn[]", "description": "Required. Questions in order. Each has a status, and once known its query, assumptions, answer, note and fixes." },
+    { "name": "tiles", "type": "AskTile[]", "description": "Required. Pinned answers in order. A stale or failed tile keeps its last good numbers." },
+    { "name": "suggestions", "type": "string[]", "default": "[]", "description": "Questions to start from while nothing has been asked." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Shows placeholder tiles while the saved dashboard loads." },
+    { "name": "offline", "type": "boolean", "default": "false", "description": "Keeps the numbers readable and turns off asking and refreshing." },
+    { "name": "defaultPane", "type": "\"ask\" | \"board\"", "default": "\"ask\"", "description": "Which half shows first when there is room for one." },
+    { "name": "onAsk", "type": "(question: string) => void", "description": "A new question. Add a turn with the status writing." },
+    { "name": "onStop", "type": "() => void", "description": "Stop the question that is being written or run." },
+    { "name": "onNewQuestion", "type": "() => void", "description": "Adds the New button, which starts an empty conversation." },
+    { "name": "onRunQuery", "type": "(id: string, sql: string) => void", "description": "The person edited the query of a turn or a tile. Your server must still check what they may read." },
+    { "name": "onCorrect", "type": "(id: string, assumption: string, value: string) => void", "description": "The person changed an assumption of a turn or a tile. Run it again with that choice." },
+    { "name": "onFix", "type": "(id: string, fix: string) => void", "description": "One of the ways forward on a turn was pressed." },
+    { "name": "onKindChange", "type": "(id: string, kind: \"line\" | \"bar\" | \"donut\") => void", "description": "Adds the chart type switch." },
+    { "name": "onPin", "type": "(id: string) => void", "description": "Adds Pin to dashboard. Set pin to saving, then to pinned once the tile is stored." },
+    { "name": "onRefresh", "type": "(ids: string[]) => void", "description": "Refresh one tile, or all of them." },
+    { "name": "onTilesChange", "type": "(tiles: AskTile[]) => void", "description": "Called after a move, a change of width, a removal or its undo." },
+    { "name": "onRetryConnection", "type": "() => void", "description": "Adds a retry to the offline notice." }
+  ]
+}

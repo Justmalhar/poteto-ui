@@ -1,0 +1,41 @@
+{
+  "name": "support-handoff",
+  "title": "Support Handoff",
+  "description": "Take over a customer chat from the assistant, reply with a checked draft, then hand it back",
+  "lead": "A support desk built around the moment a person steps in. Before the first word you see why the assistant stopped, what it tried and what it promised. A drafted reply shows its sources and what to check, and nothing goes out until you send it. Hand back with a note the assistant reads first.",
+  "tier": "template",
+  "category": "Agents",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/support-handoff.tsx",
+    "src/components/templates/support-handoff-data.ts",
+    "src/components/templates/support-handoff-queue.tsx",
+    "src/components/templates/support-handoff-messages.tsx",
+    "src/components/templates/support-handoff-reply.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["BoardUI (concept): Support page", "Horizon X (concept): Agent UI handoff"],
+  "demos": [
+    { "id": "support-handoff-1", "title": "A chat that is yours", "description": "Edit the draft and send it, then hand Elena back to the assistant with a note" },
+    { "id": "support-handoff-2", "title": "Take over", "description": "Jonas has waited past the target. Read the brief, take over and watch the draft arrive" },
+    { "id": "support-handoff-3", "title": "When things go wrong", "description": "A reply that was not sent, a draft that failed, and a chat a colleague already has" },
+    { "id": "support-handoff-4", "title": "Phone width", "description": "One chat at a time, with the brief above the button and details in a sheet" }
+  ],
+  "props": [
+    { "name": "cases", "type": "SupportCase[]", "description": "Required. Every open chat with its state, summary, what was tried and promised, messages and draft." },
+    { "name": "me", "type": "{ name: string; role?: string; avatar?: string }", "description": "Required. The person at this desk." },
+    { "name": "target", "type": "string", "description": "How soon somebody should answer, such as 5 min. Set late on a chat that is past it." },
+    { "name": "defaultSelected", "type": "string", "description": "The chat that is open first." },
+    { "name": "onSelectedChange", "type": "(id: string) => void", "description": "Called when another chat is opened." },
+    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "With room for one column, start on the chat and not on the queue." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Shows a placeholder queue." },
+    { "name": "onTake", "type": "(id: string) => void", "description": "Claim a chat. Set joining, then mine, or taken when a colleague was faster." },
+    { "name": "onReturn", "type": "(id: string, note: string) => void", "description": "Give the chat back to the assistant with a note." },
+    { "name": "onSend", "type": "(id: string, text: string) => void", "description": "Send a reply. Drafts only reach this after the person sends them." },
+    { "name": "onRetrySend", "type": "(id: string, message: string) => void", "description": "Send a failed message again." },
+    { "name": "onDraft", "type": "(id: string) => void", "description": "Adds the draft buttons. Set draft to writing, then ready or failed." },
+    { "name": "onDismissDraft", "type": "(id: string) => void", "description": "The draft was closed or moved into the reply field. Remove it." },
+    { "name": "onSolve", "type": "(id: string) => void", "description": "Adds Mark solved to a chat that is yours." },
+    { "name": "onReopen", "type": "(id: string) => void", "description": "Adds Open again to a solved chat." }
+  ]
+}

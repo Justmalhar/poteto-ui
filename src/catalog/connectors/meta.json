@@ -1,0 +1,40 @@
+{
+  "name": "connectors",
+  "title": "Connectors",
+  "description": "Connect apps to your assistant and choose what it may read, change or never touch",
+  "lead": "Apps that need a person come first. Each one says in plain words what the assistant can read, what it can change, and what it can never do. Before connecting you tick what to ask for. After that every control shows what the server has stored, and moves only when the server agrees.",
+  "tier": "template",
+  "category": "Account and workspace",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/connectors.tsx",
+    "src/components/templates/connectors-data.ts",
+    "src/components/templates/connectors-list.tsx",
+    "src/components/templates/connectors-detail.tsx",
+    "src/components/templates/connectors-access.tsx",
+    "src/components/templates/connectors-add.tsx"
+  ],
+  "dependencies": ["lucide-react"],
+  "inspiration": ["BoardUI (concept): Integrations page"],
+  "demos": [
+    { "id": "connectors-1", "title": "Your apps", "description": "Let it send mail without asking to see a choice that is not stored, then test or disconnect Mail" },
+    { "id": "connectors-2", "title": "When one breaks", "description": "Files lost two folders and Calendar is signed out. Each says what stopped and offers one fix" },
+    { "id": "connectors-3", "title": "Connect the first one", "description": "Tick what to ask for, continue to the app, or ask an admin for customer records" },
+    { "id": "connectors-4", "title": "Phone width", "description": "The list opens one app at a time, with a way back" }
+  ],
+  "props": [
+    { "name": "connectors", "type": "Connector[]", "description": "Required. Each app with its status, what it can read and change, what it can never do, and who uses it." },
+    { "name": "selected", "type": "string", "description": "The open app. Leave it out to let the page keep track." },
+    { "name": "defaultSelected", "type": "string", "description": "The app that is open first. Without it, the first one that needs a person." },
+    { "name": "onSelectedChange", "type": "(id: string) => void", "description": "Called when another app is opened." },
+    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "With room for one column, start on the open app and not on the list." },
+    { "name": "loading", "type": "boolean", "default": "false", "description": "Shows placeholder rows." },
+    { "name": "onConnect", "type": "(id: string, abilities: string[]) => void", "description": "Start the app's own sign in for the ticked abilities. Set the status to connecting." },
+    { "name": "onCancelConnect", "type": "(id: string) => void", "description": "The person gave up on the sign in." },
+    { "name": "onFix", "type": "(id: string) => void", "description": "Sign in again, try again, fix access or ask an admin, by the status of the app." },
+    { "name": "onPermissionChange", "type": "(id: string, ability: string, permission: \"on\" | \"ask\" | \"off\") => void", "description": "Set saving on the ability, then change permission once it is stored. Say why in problem if it is not. Your server must enforce the same rule." },
+    { "name": "onTest", "type": "(id: string) => void", "description": "Adds Test it. Make one harmless read and report it in test." },
+    { "name": "onDisconnect", "type": "(id: string) => void", "description": "Adds Disconnect, which lists what stops working and asks once." },
+    { "name": "onAdd", "type": "(server: { name: string; url: string }) => string | void", "description": "Adds the form for a server address. Return the id of the new app to open it." }
+  ]
+}
