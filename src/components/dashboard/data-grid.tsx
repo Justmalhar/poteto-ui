@@ -561,6 +561,8 @@ function DataGrid({
             onPaste={(event) => {
               if (mode.type === "editing" || cursor.row < 0 || cursor.col < 0 || !editable) return
               event.preventDefault()
+              // A picture or a file has no text, and pasting "" would empty the selected cells.
+              if (!event.clipboardData.types.includes("text/plain")) return say("Nothing pasted, because the clipboard holds no text")
               pasteCells(event.clipboardData.getData("text/plain"))
             }}
           >

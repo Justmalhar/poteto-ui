@@ -76,7 +76,7 @@ function parseTsv(text: string): string[][] {
   // Spreadsheets end a copied block with a line break. It is not another row.
   const last = rows[rows.length - 1]
   if (rows.length > 1 && last.length === 1 && last[0] === "") rows.pop()
-  return rows
+  return rows.map((row) => row.map(unmark))
 }
 
 /** A quote only opens a field when a closing quote ends that field. Otherwise it is an ordinary character. */
@@ -90,7 +90,15 @@ function closes(text: string, open: number) {
 }
 
 const quote = (text: string) => `"${text.replaceAll('"', '""')}"`
-const toTsv = (block: string[][]) => block.map((line) => line.map((text) => (/[\t\n\r]|^"/.test(text) ? quote(text) : text)).join("\t")).join("\n")
+/**
+ * Text that a spreadsheet would run as a formula, such as =IMPORTXML(...), which an agent may have found on a page.
+ * Narrower than the CSV rule, because copied cells also go into mail and chat, where '+1 555 0100 would look broken.
+ */
+const isCall = (text: string) => /^[\s\u200b\ufeff]*[=+\-@＝＋－＠][^]*(\w\(|\|)/.test(text)
+/** Undoes the mark that toTsv adds, so a copy inside the grid changes nothing. */
+const unmark = (text: string) => (text[0] === "'" && isCall(text.slice(1)) ? text.slice(1) : text)
+const tsvField = (text: string) => (/[\t\n\r]|^"/.test(text) ? quote(text) : text)
+const toTsv = (block: string[][]) => block.map((line) => line.map((text) => tsvField(isCall(text) ? `'${text}` : text)).join("\t")).join("\n")
 
 /**
  * Spreadsheets run text that starts like a formula, so it gets a leading apostrophe.

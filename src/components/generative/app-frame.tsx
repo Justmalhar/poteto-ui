@@ -143,7 +143,8 @@ type AppFrameProps = Omit<React.ComponentProps<"section">, "title" | "children">
   onReload?: () => void
 }
 
-type Waiting = AppToolCall & { id: string | number }
+/** `turn` is ours. The app picks `id`, and may use one twice. */
+type Waiting = AppToolCall & { id: string | number; turn: number }
 type Phase = "loading" | "ready" | "crashed" | "left"
 
 const PROBLEM: Partial<Record<Phase, string>> = {
@@ -184,6 +185,7 @@ function AppFrame({
   const [expanded, setExpanded] = React.useState(false)
   const [blocked, setBlocked] = React.useState<string[]>([])
   const [calls, setCalls] = React.useState<Waiting[]>([])
+  const turns = React.useRef(0)
   const [link, setLink] = React.useState<{ id: string | number; href: string; host: string } | null>(null)
   const [decided, setDecided] = React.useState<boolean | null>(null)
 
@@ -268,7 +270,7 @@ function AppFrame({
         if (!onToolCall) return refuse(id, "This app cannot call tools here.", -32601)
         if (typeof params.name !== "string" || !params.name || params.name.length > 128) return refuse(id, "The tool name is not valid.", -32602)
         if (calls.length >= MAX_WAITING) return refuse(id, "Too many calls are waiting.")
-        const call: Waiting = { id, name: params.name, arguments: isRecord(params.arguments) ? params.arguments : {} }
+        const call: Waiting = { id, turn: turns.current++, name: params.name, arguments: isRecord(params.arguments) ? params.arguments : {} }
         if (!needsApproval({ name: call.name, arguments: call.arguments })) return void runCall(call)
         return setCalls((prev) => [...prev, call])
       }
@@ -391,7 +393,7 @@ function AppFrame({
         {calls[0] && (
           <div ref={approvalRef}>
             <ToolApproval
-              key={calls[0].id}
+              key={calls[0].turn}
               name={calls[0].name}
               description={`Asked by ${server.name}`}
               command={JSON.stringify(calls[0].arguments, null, 2)}

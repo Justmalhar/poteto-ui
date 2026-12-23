@@ -81,7 +81,8 @@ function ToolApprovalField({
         >
           {argument.options ? (
             <NativeSelect {...shared} size="sm" className="w-full min-w-0 flex-1 pointer-coarse:[&_select]:h-11!" onChange={(event) => onChange(event.target.value)}>
-              {argument.options.map((option) => (
+              {/* A value outside the list is still what would run, so it has to be the one on show. */}
+              {(argument.options.includes(argument.value) ? argument.options : [argument.value, ...argument.options]).map((option) => (
                 <NativeSelectOption key={option} value={option}>
                   {option}
                 </NativeSelectOption>

@@ -260,7 +260,9 @@ function ToolApproval({
         }
         if (event.key === "Escape") {
           event.preventDefault()
-          askWhy()
+          // From the reasons, Escape goes one step back. It must not deny and drop what was typed.
+          if (asking) stopAsking()
+          else askWhy()
         }
       }}
       className={cn(
