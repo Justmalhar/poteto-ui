@@ -1,6 +1,6 @@
 // Checks a running MCP server the way clients and strangers use it: node src/lib/mcp/check.mjs http://localhost:4200
 import assert from "node:assert/strict"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 
 const base = process.argv[2] ?? "http://localhost:3000"
 const V = "2026-07-28"
@@ -144,7 +144,12 @@ const checks = {
 const trace = (route) => new URL(`../../../.next/server/app/${route}.js.nft.json`, import.meta.url)
 if (existsSync(trace("mcp/route"))) {
   checks["every source file ships with the build"] = () => {
-    const wanted = JSON.parse(readFileSync(new URL("../../../registry.json", import.meta.url))).items.flatMap((item) => item.files ?? []).map((file) => file.path).filter((path) => path.startsWith("src/"))
+    const read = (path) => JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url)))
+    // Foundations are in the catalog and not in the registry, so both lists count.
+    const wanted = [
+      ...read("registry.json").items.flatMap((item) => item.files ?? []).map((file) => file.path),
+      ...readdirSync(new URL("../../catalog", import.meta.url), { withFileTypes: true }).filter((entry) => entry.isDirectory()).flatMap((entry) => read(`src/catalog/${entry.name}/meta.json`).files),
+    ].filter((path) => path.startsWith("src/"))
     for (const route of ["mcp/route", "(docs)/components/[slug]/page", "md/[...path]/route"]) {
       const shipped = JSON.parse(readFileSync(trace(route))).files.map((path) => path.replace(/^(\.\.\/)+/, ""))
       assert.deepEqual([...new Set(wanted)].filter((path) => !shipped.includes(path)), [], route)
