@@ -6,7 +6,7 @@ import { TemplateStage } from "./template-stage"
 import { ThemeLab } from "./theme-lab"
 import { TiltOpen } from "./tilt-open"
 
-const screens = ["mission-control", "image-studio", "model-analytics", "coding-agent", "research-chat"].map((slug) => {
+const screens = ["mission-control", "workflow-canvas", "ask-dashboard", "coding-agent", "image-studio"].map((slug) => {
   const item = findItem(slug)!
   return { name: item.name, title: item.title, demo: item.demos[0].id }
 })

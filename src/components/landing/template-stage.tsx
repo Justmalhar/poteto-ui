@@ -9,7 +9,7 @@ import { FILL_DEMO, ScreenFrame } from "./screen-frame"
 
 export type TemplateScreen = { name: string; title: string; demo: string }
 
-// Four finished templates in one window, live and interactive. Only the chosen one is mounted.
+// Finished screens in one window, live and interactive. Only the chosen one is mounted.
 export function TemplateStage({ screens }: { screens: TemplateScreen[] }) {
   const [active, setActive] = useState(screens[0].name)
   const screen = screens.find((entry) => entry.name === active) ?? screens[0]
