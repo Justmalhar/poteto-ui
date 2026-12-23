@@ -6,16 +6,65 @@
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.1",
-  "files": ["src/components/ai/sources.tsx"],
-  "dependencies": ["lucide-react"],
-  "inspiration": ["assistant-ui Sources", "ChatGPT search sources pill"],
+  "files": [
+    "src/components/ai/sources.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "assistant-ui Sources",
+    "ChatGPT search sources pill"
+  ],
   "demos": [
-    {"id": "sources-1", "title": "Under an answer", "description": "Six sources folded into a chip, one press from the full list"},
-    {"id": "sources-2", "title": "Open list", "description": "Each page as a row with its icon, title and domain, ready to open"}
+    {
+      "id": "sources-1",
+      "title": "Under an answer",
+      "description": "Six sources folded into a chip, one press from the full list"
+    },
+    {
+      "id": "sources-2",
+      "title": "Open list",
+      "description": "Each page as a row with its icon, title and domain, ready to open"
+    },
+    {
+      "id": "sources-3",
+      "title": "Files, dead links and sign ins",
+      "description": "A lease with its page and passage, a page behind a sign in, and two links that no longer work"
+    }
   ],
   "props": [
-    {"name": "sources", "type": "{ url: string; title: string; description?: string }[]", "description": "Required. The pages, in citation order."},
-    {"name": "max", "type": "number", "default": "3", "description": "How many favicons overlap in the chip."},
-    {"name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the list open. Pass open and onOpenChange to control it."}
+    {
+      "name": "sources",
+      "type": "{ url: string; title: string; description?: string; file?: string; location?: string; passage?: string; access?: \"dead\" | \"sign-in\"; savedCopy?: string }[]",
+      "description": "Required. The pages, in citation order."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "3",
+      "description": "How many favicons overlap in the chip."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts with the list open. Pass open and onOpenChange to control it."
+    },
+    {
+      "name": "source.file, source.location",
+      "type": "string",
+      "description": "File name and place, such as Page 12, for a source that is a file. The name shortens before the place does."
+    },
+    {
+      "name": "source.passage",
+      "type": "string",
+      "description": "The words the answer rests on, shown as a quote."
+    },
+    {
+      "name": "source.access",
+      "type": "\"dead\" | \"sign-in\"",
+      "description": "Says that a link no longer works or needs an account. A dead link opens savedCopy, or nothing."
+    }
   ]
 }

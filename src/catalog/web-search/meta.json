@@ -6,16 +6,60 @@
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.1",
-  "files": ["src/components/ai/web-search.tsx"],
-  "dependencies": ["lucide-react"],
-  "inspiration": ["boardui (concept): Web Search", "assistant-ui Web search"],
+  "files": [
+    "src/components/ai/web-search.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "boardui (concept): Web Search",
+    "assistant-ui Web search"
+  ],
   "demos": [
-    {"id": "web-search-1", "title": "Live search", "description": "Three searches stream in with their results, then fold to a summary"},
-    {"id": "web-search-2", "title": "Finished search", "description": "A folded summary above the answer, one press from every query and page"}
+    {
+      "id": "web-search-1",
+      "title": "Live search",
+      "description": "Three searches stream in with their results, then fold to a summary"
+    },
+    {
+      "id": "web-search-2",
+      "title": "Finished search",
+      "description": "A folded summary above the answer, one press from every query and page"
+    },
+    {
+      "id": "web-search-3",
+      "title": "Pages it could not read",
+      "description": "One site refused the agent, one page was skipped with the reason, and one search found nothing"
+    }
   ],
   "props": [
-    {"name": "queries", "type": "{ query: string; results: Source[] }[]", "description": "Required. The searches in order. Append queries and results as they stream; new rows animate in."},
-    {"name": "searching", "type": "boolean", "default": "false", "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends."},
-    {"name": "defaultOpen", "type": "boolean", "default": "searching", "description": "Initial state. Pass open and onOpenChange to control it."}
+    {
+      "name": "searching",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shimmers the label and the pending query. Uncontrolled, the block opens while searching and folds when it ends."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "searching",
+      "description": "Initial state. Pass open and onOpenChange to control it."
+    },
+    {
+      "name": "queries",
+      "type": "{ query: string; results: WebSearchResult[]; empty?: boolean }[]",
+      "description": "Required. The searches in order. Append queries and results as they stream. Set empty when a search came back with nothing."
+    },
+    {
+      "name": "results[].outcome",
+      "type": "\"refused\" | \"skipped\"",
+      "description": "For a page the agent did not read. It is left out of the page count and listed with its reason."
+    },
+    {
+      "name": "results[].reason",
+      "type": "string",
+      "description": "Why the page was not read, in a few words."
+    }
   ]
 }

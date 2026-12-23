@@ -1,0 +1,76 @@
+{
+  "name": "split-button",
+  "title": "Split Button",
+  "description": "One press for the usual action, and an arrow for the other ways to do it",
+  "lead": "The main part runs the action people want most of the time. The arrow opens the other ways to do it, without a second button beside it.",
+  "tier": "base",
+  "category": "Actions",
+  "release": "v0.2",
+  "files": [
+    "src/components/ui/split-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "inspiration": [
+    "GitHub merge button"
+  ],
+  "demos": [
+    {
+      "id": "split-button-1",
+      "title": "Run, or run another way",
+      "description": "Run agent starts it now. The arrow offers a trial, a cheaper run at night and a schedule"
+    },
+    {
+      "id": "split-button-2",
+      "title": "Remember the choice",
+      "description": "Picking a way to merge changes the main label, and the next press uses it"
+    },
+    {
+      "id": "split-button-3",
+      "title": "Styles and sizes",
+      "description": "Four variants, from ink to destructive, and three more sizes"
+    },
+    {
+      "id": "split-button-4",
+      "title": "Saving and locked",
+      "description": "Both parts wait while the main one shows its spinner, and both fade when nothing can be saved"
+    }
+  ],
+  "props": [
+    {
+      "name": "menu",
+      "type": "ReactNode",
+      "description": "Required. The menu's rows, from the dropdown menu parts."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "description": "Required. Names the arrow for screen readers, such as More ways to send."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"secondary\" | \"outline\" | \"destructive\"",
+      "default": "\"default\"",
+      "description": "Applies to both parts."
+    },
+    {
+      "name": "size",
+      "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"",
+      "default": "\"default\"",
+      "description": "24, 28, 36 or 42px tall."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "default": "\"end\"",
+      "description": "The edge the menu lines up with."
+    },
+    {
+      "name": "loading, disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns off both parts. Loading shows the spinner in the main one."
+    }
+  ]
+}

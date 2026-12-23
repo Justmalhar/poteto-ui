@@ -2,9 +2,10 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { BanIcon, CheckIcon, ChevronRightIcon, ShieldAlertIcon, WrenchIcon, XIcon } from "lucide-react"
+import { BanIcon, CheckIcon, ChevronRightIcon, PauseIcon, PlayIcon, ShieldAlertIcon, WrenchIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import {
@@ -16,7 +17,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 
-type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "done" | "error" | "cancelled"
+type ToolCallStatus = "pending" | "running" | "paused" | "awaiting-approval" | "done" | "error" | "cancelled"
 
 type ToolCallAction = {
   label: string
@@ -65,10 +66,13 @@ function usePlayhead(end: number, tick = 100) {
 function ToolStatus({
   status,
   duration,
+  label,
   className,
 }: {
   status: ToolCallStatus
   duration?: number
+  /** Replaces the word shown while pending. */
+  label?: string
   className?: string
 }) {
   return (
@@ -78,11 +82,17 @@ function ToolStatus({
       aria-live="polite"
       className={cn("inline-flex shrink-0 items-center gap-1.5 text-caption font-medium text-muted-foreground", className)}
     >
-      {status === "pending" && <span className="text-shimmer">Pending</span>}
+      {status === "pending" && <span className="text-shimmer">{label ?? "Pending"}</span>}
       {status === "running" && (
         <>
           <Spinner aria-hidden className="size-3.5" />
           Running
+        </>
+      )}
+      {status === "paused" && (
+        <>
+          <PauseIcon aria-hidden className="size-3.5" />
+          Paused
         </>
       )}
       {status === "awaiting-approval" && (
@@ -119,25 +129,44 @@ function ToolCallCode({
   value,
   tone = "default",
   wrap = false,
+  streaming = false,
   className,
 }: {
   label: string
   value: unknown
   tone?: "default" | "error"
   wrap?: boolean
+  /** The value is still arriving: a caret marks the end, the view follows it, and there is nothing to copy yet. */
+  streaming?: boolean
   className?: string
 }) {
   const code = formatToolValue(value)
+  const contentRef = React.useRef<HTMLPreElement>(null)
+
+  React.useEffect(() => {
+    const content = contentRef.current
+    if (streaming && content) content.scrollTop = content.scrollHeight
+  }, [streaming, code])
+
   return (
     <CodeBlock size="sm" variant={tone === "error" ? "destructive" : "default"} className={className}>
       <CodeBlockHeader>
         <CodeBlockTitle>{label}</CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={code} />
-        </CodeBlockActions>
+        {!streaming && (
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={code} />
+          </CodeBlockActions>
+        )}
       </CodeBlockHeader>
-      <CodeBlockContent wrap={wrap} className="max-h-56">
-        {code}
+      <CodeBlockContent ref={contentRef} aria-busy={streaming || undefined} wrap={wrap || streaming} className="max-h-56">
+        {streaming ? (
+          <span>
+            {code}
+            <span aria-hidden className="ms-px inline-block h-[1em] w-[7px] translate-y-[2px] rounded-dot bg-foreground animate-blink motion-reduce:animate-none" />
+          </span>
+        ) : (
+          code
+        )}
       </CodeBlockContent>
     </CodeBlock>
   )
@@ -243,12 +272,45 @@ function ToolCallActions({ actions, open }: { actions: ToolCallAction[]; open: b
   )
 }
 
+function ToolCallProgress({ value, label, paused, onResume }: { value?: number; label?: React.ReactNode; paused: boolean; onResume?: () => void }) {
+  const percent = value === undefined ? undefined : Math.min(100, Math.max(0, value))
+  return (
+    <div data-slot="tool-call-progress" className="flex min-w-0 flex-col gap-2 px-4 pb-4">
+      {percent !== undefined && (
+        <Progress
+          value={percent}
+          aria-label="Progress"
+          className={cn(paused && "**:data-[slot=progress-indicator]:bg-ink-36")}
+        />
+      )}
+      <div className="flex min-w-0 items-center gap-3 text-caption text-muted-foreground">
+        <span className="min-w-0 flex-1 text-pretty wrap-break-word tabular-nums">{label}</span>
+        {percent !== undefined && <span className="shrink-0 tabular-nums">{Math.floor(percent)}%</span>}
+        {paused && onResume && (
+          <Button variant="secondary" size="xs" onClick={onResume}>
+            <PlayIcon data-icon="inline-start" aria-hidden />
+            Resume
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 type ToolCallProps = Omit<React.ComponentProps<"div">, "title"> & {
   name: string
   status?: ToolCallStatus
   icon?: React.ReactNode
   description?: React.ReactNode
   args?: unknown
+  /** The arguments are still arriving. Pass the text so far, even when it is not valid JSON yet. */
+  argsStreaming?: boolean
+  /** How far the call has come, 0 to 100. Shown until the call is done. */
+  progress?: number
+  /** What the progress counts, such as "412 of 1,200 files", or why the call is paused. */
+  progressLabel?: React.ReactNode
+  /** Adds a Resume button while paused. */
+  onResume?: () => void
   result?: unknown
   error?: string
   duration?: number
@@ -263,6 +325,10 @@ function ToolCall({
   icon,
   description,
   args,
+  argsStreaming = false,
+  progress,
+  progressLabel,
+  onResume,
   result,
   error,
   duration,
@@ -277,11 +343,13 @@ function ToolCall({
   const [focused, setFocused] = React.useState(false)
   const coarse = useCoarsePointer()
   const hasBody = args !== undefined || result !== undefined || error !== undefined || children !== undefined
+  const paused = status === "paused"
+  const hasProgress = status !== "done" && (progress !== undefined || progressLabel !== undefined || (paused && onResume !== undefined))
 
   const head = (
     <>
       <ToolCallHead icon={icon} name={name} description={description}>
-        <ToolStatus status={status} duration={duration} />
+        <ToolStatus status={status} duration={duration} label={argsStreaming ? "Writing input" : undefined} />
       </ToolCallHead>
       {hasBody && (
         <ChevronRightIcon
@@ -316,10 +384,11 @@ function ToolCall({
         ) : (
           <div className="flex w-full min-w-0 items-center gap-3 p-4">{head}</div>
         )}
+        {hasProgress && <ToolCallProgress value={progress} label={progressLabel} paused={paused} onResume={onResume} />}
         {hasBody && (
           <CollapsibleContent>
             <div className="flex flex-col gap-2 px-4 pb-4">
-              {args !== undefined && <ToolCallCode label="Arguments" value={args} />}
+              {args !== undefined && <ToolCallCode label={argsStreaming ? "Arguments, still arriving" : "Arguments"} value={args} streaming={argsStreaming} />}
               {result !== undefined && <ToolCallCode label="Result" value={result} />}
               {error !== undefined && <ToolCallCode label="Error" value={error} tone="error" />}
               {children}

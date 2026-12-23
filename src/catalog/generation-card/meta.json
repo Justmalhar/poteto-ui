@@ -6,23 +6,108 @@
   "tier": "ai",
   "category": "Knowledge",
   "release": "v0.2",
-  "files": ["src/components/ai/generation-card.tsx"],
-  "dependencies": ["motion"],
-  "inspiration": ["bencho:generate (MIT, Lorenzo Cabra)", "boardui (concept): AI Image Generation"],
+  "files": [
+    "src/components/ai/generation-card.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "inspiration": [
+    "bencho:generate (MIT, Lorenzo Cabra)",
+    "boardui (concept): AI Image Generation"
+  ],
   "demos": [
-    { "id": "generation-card-1", "title": "Press Generate", "description": "The pill shrinks away and the image forms over five seconds. Hover the result to make it again" },
-    { "id": "generation-card-2", "title": "Your own progress", "description": "Pass progress from your job and the card shows exactly that far. Drag to scrub the run" },
-    { "id": "generation-card-3", "title": "In the thread", "description": "A smaller card inside an assistant reply that updates its caption when the image lands" }
+    {
+      "id": "generation-card-1",
+      "title": "Press Generate",
+      "description": "The pill shrinks away and the image forms over five seconds. Hover the result to make it again"
+    },
+    {
+      "id": "generation-card-2",
+      "title": "Your own progress",
+      "description": "Pass progress from your job and the card shows exactly that far. Drag to scrub the run"
+    },
+    {
+      "id": "generation-card-3",
+      "title": "In the thread",
+      "description": "A smaller card inside an assistant reply that updates its caption when the image lands"
+    },
+    {
+      "id": "generation-card-4",
+      "title": "Failed, or held by a filter",
+      "description": "Each card says why there is no image and offers a way on, such as a prompt that would pass"
+    },
+    {
+      "id": "generation-card-5",
+      "title": "Four variations",
+      "description": "Pick one of four by its number. One tile failed and can be tried again alone"
+    }
   ],
   "props": [
-    { "name": "src", "type": "string", "description": "Required. The finished image. It covers the card and forms during a run." },
-    { "name": "alt", "type": "string", "description": "Required. Description of the finished image." },
-    { "name": "progress", "type": "number", "description": "Drives the run from 0 to 1. Leave it out and Generate plays a simulated run instead." },
-    { "name": "duration", "type": "number", "default": "5", "description": "Seconds a simulated run takes." },
-    { "name": "onGenerate", "type": "() => void", "description": "Called when Generate is pressed. Start your job here." },
-    { "name": "onComplete", "type": "() => void", "description": "Called when the image lands." },
-    { "name": "label", "type": "string", "default": "\"Generate\"", "description": "Text on the pill." },
-    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." },
-    { "name": "className", "type": "string", "description": "Size the card here. It defaults to 270 by 330." }
+    {
+      "name": "src",
+      "type": "string",
+      "description": "Required. The finished image. It covers the card and forms during a run."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "description": "Required. Description of the finished image."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "description": "Drives the run from 0 to 1. Leave it out and Generate plays a simulated run instead."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "5",
+      "description": "Seconds a simulated run takes."
+    },
+    {
+      "name": "onGenerate",
+      "type": "() => void",
+      "description": "Called when Generate is pressed. Start your job here."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "description": "Called when the image lands."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Generate\"",
+      "description": "Text on the pill."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the 1px ring. Turn off on a grey stage."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Size the card here. It defaults to 270 by 330."
+    },
+    {
+      "name": "problem",
+      "type": "{ kind: \"failed\" | \"held\"; reason: string; suggestion?: string; actionLabel?: string; onAction?: () => void }",
+      "description": "Why there is no image. It takes the place of the image, which is never drawn, and of the button."
+    },
+    {
+      "name": "hideAction",
+      "type": "boolean",
+      "default": "false",
+      "description": "Leaves out the Generate button, for a card that something else drives."
+    },
+    {
+      "name": "GenerationGrid",
+      "type": "component",
+      "description": "Numbered variations with one to choose. Takes variations, value and onValueChange. Each tile has its own progress and problem."
+    }
   ]
 }

@@ -6,24 +6,131 @@
   "tier": "ai",
   "category": "Tool use",
   "release": "v0.1",
-  "files": ["src/components/ai/tool-approval.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "inspiration": ["assistant-ui Approval card", "bencho:slide-confirm"],
+  "files": [
+    "src/components/ai/tool-approval.tsx",
+    "src/components/ai/tool-approval-parts.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "inspiration": [
+    "assistant-ui Approval card",
+    "bencho:slide-confirm"
+  ],
   "demos": [
-    {"id": "tool-approval-1", "title": "Approve or deny", "description": "Deleting a remote branch waits for Delete or Deny, then runs as a tool call"},
-    {"id": "tool-approval-2", "title": "Slide to confirm", "description": "Drag the thumb to the end to clear a cache, or press Deny"}
+    {
+      "id": "tool-approval-1",
+      "title": "Approve or deny",
+      "description": "Deleting a remote branch waits for Delete or Deny, then runs as a tool call"
+    },
+    {
+      "id": "tool-approval-2",
+      "title": "Slide to confirm",
+      "description": "Drag the thumb to the end to clear a cache, or press Deny"
+    },
+    {
+      "id": "tool-approval-3",
+      "title": "Change it, then approve",
+      "description": "Edit who gets the email and the command follows. Deny asks what the agent should know"
+    },
+    {
+      "id": "tool-approval-4",
+      "title": "Several calls, one answer",
+      "description": "Four steps under one approval, each with its command, and each can be left out"
+    },
+    {
+      "id": "tool-approval-5",
+      "title": "A request that runs out",
+      "description": "One request counts down from 90 seconds, and one has expired and can no longer be approved"
+    }
   ],
   "props": [
-    {"name": "name", "type": "string", "description": "Required. Tool name in the head."},
-    {"name": "command", "type": "string", "description": "Required. The exact command or payload, shown as code with a copy button."},
-    {"name": "variant", "type": "\"buttons\" | \"slide\"", "default": "\"buttons\"", "description": "Pill pair, or a slide-to-confirm track beside a Deny pill."},
-    {"name": "approveLabel", "type": "string", "default": "\"Run\"", "description": "Label of the approve pill, also used as Slide to <label>."},
-    {"name": "onApprove", "type": "() => void", "description": "Called once on approve, by press, slide or Enter."},
-    {"name": "onDeny", "type": "() => void", "description": "Called once on deny, by press or Escape."},
-    {"name": "autoFocus", "type": "boolean", "default": "false", "description": "Focuses the card on mount so Enter and Escape work at once."},
-    {"name": "icon", "type": "ReactNode", "default": "<WrenchIcon />", "description": "Tool icon in the head."},
-    {"name": "description", "type": "ReactNode", "description": "One line under the name, such as what the command will do."},
-    {"name": "denyLabel", "type": "string", "default": "\"Deny\"", "description": "Label of the deny pill."},
-    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."}
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Required. Tool name in the head."
+    },
+    {
+      "name": "variant",
+      "type": "\"buttons\" | \"slide\"",
+      "default": "\"buttons\"",
+      "description": "Pill pair, or a slide-to-confirm track beside a Deny pill."
+    },
+    {
+      "name": "approveLabel",
+      "type": "string",
+      "default": "\"Run\"",
+      "description": "Label of the approve pill, also used as Slide to <label>."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Focuses the card on mount so Enter and Escape work at once."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "<WrenchIcon />",
+      "description": "Tool icon in the head."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "One line under the name, such as what the command will do."
+    },
+    {
+      "name": "denyLabel",
+      "type": "string",
+      "default": "\"Deny\"",
+      "description": "Label of the deny pill."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the 1px ring. Turn off on a grey stage."
+    },
+    {
+      "name": "command",
+      "type": "string | ((values: Record<string, string>) => string)",
+      "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits."
+    },
+    {
+      "name": "arguments",
+      "type": "{ id: string; label: string; value: string; options?: string[]; multiline?: boolean; readOnly?: boolean; inputMode?: string }[]",
+      "description": "Fields the person can change first. A change is marked, with what the agent asked for beside it."
+    },
+    {
+      "name": "calls",
+      "type": "{ id: string; name: string; command: string; description?: ReactNode }[]",
+      "description": "Several calls under one approval. Each has a checkbox, and the button counts what will run."
+    },
+    {
+      "name": "denyReasons",
+      "type": "string[]",
+      "description": "Asks why after Deny, with these as one press answers and a field for other words."
+    },
+    {
+      "name": "secondsLeft",
+      "type": "number",
+      "description": "Time left to decide, from your clock. At 0 the request expires and cannot be approved. Refuse late answers on the server too."
+    },
+    {
+      "name": "onAskAgain",
+      "type": "() => void",
+      "description": "Adds an Ask again button once expired."
+    },
+    {
+      "name": "onApprove",
+      "type": "(grant: { values: Record<string, string>; edited: string[]; calls: string[] }) => void",
+      "description": "Called once on approve, by press, slide or Enter. The grant is passed when the card has arguments or calls: run what it says, not the first request."
+    },
+    {
+      "name": "onDeny",
+      "type": "(reason?: string) => void",
+      "description": "Called once on deny, by press or Escape, with the reason when one was given."
+    }
   ]
 }

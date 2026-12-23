@@ -2,10 +2,11 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { ChevronDownIcon, TerminalIcon } from "lucide-react"
+import { ChevronDownIcon, CornerDownLeftIcon, HandIcon, SquareIcon, TerminalIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import {
   CodeBlock,
@@ -19,7 +20,7 @@ import {
 import { formatDuration } from "@/components/ai/tool-call"
 
 type TerminalLine = string | { text: string; tone?: "error" | "muted" }
-type TerminalStatus = "running" | "ok" | "error"
+type TerminalStatus = "running" | "waiting" | "stopped" | "ok" | "error"
 
 const LINE_PX = 20
 
@@ -36,11 +37,76 @@ function TerminalStatusPill({ status, exitCode }: { status: TerminalStatus; exit
       </Badge>
     )
   }
+  if (status === "waiting") {
+    return (
+      <Badge variant="secondary" aria-live="polite" className="bg-card">
+        <HandIcon aria-hidden className="text-warn" />
+        Needs input
+      </Badge>
+    )
+  }
+  if (status === "stopped") {
+    return (
+      <Badge variant="secondary" aria-live="polite" className="bg-card">
+        <SquareIcon aria-hidden className="text-ink-3" />
+        Stopped
+      </Badge>
+    )
+  }
   const code = exitCode ?? (status === "ok" ? 0 : 1)
   return (
     <Badge variant={status === "ok" ? "ok" : "destructive"} aria-live="polite" className="font-mono tabular-nums">
       Exit {code}
     </Badge>
+  )
+}
+
+function TerminalInput({ prompt, answers, secret, onInput }: { prompt: string; answers?: string[]; secret: boolean; onInput: (text: string) => void }) {
+  const id = React.useId()
+  const [draft, setDraft] = React.useState("")
+  const send = (text: string) => {
+    setDraft("")
+    onInput(text)
+  }
+  return (
+    <form
+      data-slot="terminal-input"
+      onSubmit={(event) => {
+        event.preventDefault()
+        send(draft)
+      }}
+      className="mx-2 mb-2 flex min-w-0 flex-col gap-2 rounded-sm bg-card p-2 animate-in fade-in-0 duration-[220ms] motion-reduce:animate-none"
+    >
+      <p id={id} className="px-1 font-mono text-caption wrap-anywhere text-foreground">
+        {prompt}
+      </p>
+      {answers ? (
+        <div role="group" aria-labelledby={id} className="flex flex-wrap gap-1.5">
+          {answers.map((answer) => (
+            <Button key={answer} type="button" variant="secondary" size="sm" className="font-mono" onClick={() => send(answer)}>
+              {answer}
+            </Button>
+          ))}
+        </div>
+      ) : (
+        <div className="flex min-w-0 items-center gap-1.5">
+          <Input
+            aria-labelledby={id}
+            type={secret ? "password" : "text"}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            autoComplete={secret ? "new-password" : "off"}
+            autoCapitalize="off"
+            spellCheck={false}
+            className="h-7 min-w-0 flex-1 rounded-xs px-2 font-mono md:text-ui pointer-coarse:h-11"
+          />
+          <Button type="submit" size="sm">
+            Send
+            <CornerDownLeftIcon data-icon="inline-end" aria-hidden />
+          </Button>
+        </div>
+      )}
+    </form>
   )
 }
 
@@ -51,6 +117,18 @@ type TerminalBlockProps = Omit<React.ComponentProps<typeof CodeBlock>, "children
   exitCode?: number
   duration?: number
   collapseAfter?: number
+  /** The question the command is waiting on, such as "Overwrite dist? (y/N)". Shown while status is waiting. */
+  prompt?: string
+  /** Sends what the person typed or picked. Without it, the question shows with no field. */
+  onInput?: (text: string) => void
+  /** Offers these as buttons instead of a text field. */
+  answers?: string[]
+  /** Hides what is typed, for a password or a token. */
+  secret?: boolean
+  /** Adds a Stop button while the command is running or waiting. */
+  onStop?: () => void
+  /** Stop was pressed and the command has not ended yet. */
+  stopping?: boolean
 }
 
 function TerminalBlock({
@@ -60,6 +138,12 @@ function TerminalBlock({
   exitCode,
   duration,
   collapseAfter = 12,
+  prompt,
+  onInput,
+  answers,
+  secret = false,
+  onStop,
+  stopping = false,
   className,
   ...props
 }: TerminalBlockProps) {
@@ -67,11 +151,13 @@ function TerminalBlock({
   const [expanded, setExpanded] = React.useState(false)
   const contentRef = React.useRef<HTMLPreElement>(null)
   const long = lines.length > collapseAfter
+  const waiting = status === "waiting"
+  const live = status === "running" || waiting
   const collapsed = long && !expanded
 
   React.useEffect(() => {
     const content = contentRef.current
-    if (content && status === "running") content.scrollTop = content.scrollHeight
+    if (content && (status === "running" || status === "waiting")) content.scrollTop = content.scrollHeight
   }, [lines.length, status])
 
   const transcript = [`$ ${command}`, ...lines.map(lineText)].join("\n")
@@ -81,20 +167,27 @@ function TerminalBlock({
       data-slot="terminal-block"
       data-status={status}
       variant="default"
-      className={cn("not-prose", className)}
+      className={cn("not-prose", (onStop || waiting) && "@container", className)}
       {...props}
     >
-      <CodeBlockHeader>
+      {/* With a question or a Stop button the row gets crowded, so a narrow block gives the command a line of its own. */}
+      <CodeBlockHeader className={cn((onStop || waiting) && "@max-sm:flex-wrap @max-sm:gap-y-1 @max-sm:pt-2.5")}>
         <TerminalIcon aria-hidden className="size-3.5 shrink-0 text-ink-3" />
-        <span className="min-w-0 flex-1 truncate font-mono text-caption text-foreground">
+        <span className={cn("min-w-0 flex-1 truncate font-mono text-caption text-foreground", (onStop || waiting) && "@max-sm:basis-[calc(100%-2rem)]")}>
           <span aria-hidden className="text-muted-foreground">$ </span>
           {command}
         </span>
-        {status !== "running" && duration !== undefined && (
+        {!live && duration !== undefined && (
           <span className="font-mono text-caption text-muted-foreground tabular-nums">{formatDuration(duration)}</span>
         )}
         <TerminalStatusPill status={status} exitCode={exitCode} />
-        <CodeBlockActions className="ms-0">
+        <CodeBlockActions className={cn("ms-0", (onStop || waiting) && "@max-sm:ms-auto")}>
+          {live && onStop && (
+            <Button variant="outline" size="xs" disabled={stopping} onClick={onStop} aria-label={stopping ? "Stopping" : `Stop ${command}`}>
+              <SquareIcon data-icon="inline-start" aria-hidden className="size-2.5 fill-current" />
+              {stopping ? "Stopping" : "Stop"}
+            </Button>
+          )}
           <CodeBlockCopyButton value={transcript} />
         </CodeBlockActions>
       </CodeBlockHeader>
@@ -123,6 +216,19 @@ function TerminalBlock({
           </CodeBlockLine>
         )}
       </CodeBlockContent>
+      {waiting && prompt && onInput && (
+        <TerminalInput
+          prompt={prompt}
+          answers={answers}
+          secret={secret}
+          onInput={(text) => {
+            // The field goes away once the command moves on, so focus waits on the output.
+            contentRef.current?.focus({ preventScroll: true })
+            onInput(text)
+          }}
+        />
+      )}
+      {waiting && prompt && !onInput && <p className="px-3 pb-3 font-mono text-caption wrap-anywhere">{prompt}</p>}
       {long && (
         <CodeBlockFooter>
           <Button

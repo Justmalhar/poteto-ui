@@ -28,12 +28,17 @@
       "id": "agent-plan-2",
       "title": "A step failed",
       "description": "A migration stops at step four with a red x, leaving the later steps untouched"
+    },
+    {
+      "id": "agent-plan-3",
+      "title": "Blocked, skipped and added",
+      "description": "A step waits for a right to deploy, one was not needed, and one was added on the way"
     }
   ],
   "props": [
     {
       "name": "steps",
-      "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
+      "type": "{ label: string; status: \"pending\" | \"running\" | \"blocked\" | \"skipped\" | \"done\" | \"error\"; elapsed?: number; reason?: string; action?: ReactNode; added?: boolean }[]",
       "description": "Required. The plan in order. Elapsed is in seconds and hidden while pending."
     },
     {
@@ -47,6 +52,21 @@
       "type": "boolean",
       "default": "true",
       "description": "Draws the 1px ring."
+    },
+    {
+      "name": "steps[].reason",
+      "type": "string",
+      "description": "Why a step is blocked, was skipped or failed, under its label."
+    },
+    {
+      "name": "steps[].action",
+      "type": "ReactNode",
+      "description": "What gets a blocked step moving, such as a button."
+    },
+    {
+      "name": "steps[].added",
+      "type": "boolean",
+      "description": "Marks a step the agent added during the run. The header counts them."
     }
   ]
 }

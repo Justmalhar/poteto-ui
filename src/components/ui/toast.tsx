@@ -152,7 +152,32 @@ function ToastIcon({ type }: { type: string | undefined }) {
   )
 }
 
-function ToastList() {
+function subscribeWindowFocus(onChange: () => void) {
+  window.addEventListener("focus", onChange)
+  window.addEventListener("blur", onChange)
+  return () => {
+    window.removeEventListener("focus", onChange)
+    window.removeEventListener("blur", onChange)
+  }
+}
+
+/** Shows how long a toast stays. It holds still whenever the toast's own timer does: on hover, on focus and while the window is in the background. */
+function ToastTimeBar({ duration, className, style, ...props }: React.ComponentProps<"span"> & { duration: number }) {
+  const away = React.useSyncExternalStore(subscribeWindowFocus, () => !document.hasFocus(), () => false)
+  return (
+    <span aria-hidden data-slot="toast-time-bar" className={cn("absolute inset-x-4 bottom-1.5 h-0.5 overflow-hidden rounded-full bg-track", className)} {...props}>
+      <span
+        style={{ animationDuration: `${duration}ms`, ...style }}
+        className={cn(
+          "block h-full rounded-full bg-ink-3 animate-out slide-out-to-left-full ease-linear fill-mode-forwards group-data-expanded/toast:[animation-play-state:paused] motion-reduce:[animation-timing-function:steps(5,end)]",
+          away && "[animation-play-state:paused]"
+        )}
+      />
+    </span>
+  )
+}
+
+function ToastList({ timeout = 5000 }: { timeout?: number }) {
   const { toasts } = ToastPrimitive.useToastManager()
 
   return toasts.map((toastItem) => (
@@ -165,6 +190,8 @@ function ToastList() {
         </div>
         <ToastAction />
         <ToastClose />
+        {/* The key starts the bar again when the toast is updated and its timer resets. */}
+        {toastItem.data?.timeBar && (toastItem.timeout ?? timeout) > 0 && <ToastTimeBar key={toastItem.updateKey} duration={toastItem.timeout ?? timeout} />}
       </ToastContent>
     </Toast>
   ))
@@ -195,7 +222,7 @@ function Toaster({
       data-contained={contained || undefined}
       className={cn(contained && "absolute inset-x-3 bottom-3 mx-auto w-auto sm:inset-x-3 sm:mx-auto sm:w-auto", className)}
     >
-      <ToastList />
+      <ToastList timeout={props.timeout} />
     </ToastViewport>
   )
 
@@ -205,6 +232,54 @@ function Toaster({
       {contained && container === undefined ? viewport : <ToastPortal container={container}>{viewport}</ToastPortal>}
     </ToastProvider>
   )
+}
+
+type UndoToastOptions = {
+  /** Toasts in one group merge while the first is still open, such as every "delete chat". */
+  group: string
+  /** Writes the title for the number of actions so far: 1 is "Chat deleted", 4 is "4 chats deleted". */
+  title: (count: number) => React.ReactNode
+  description?: (count: number) => React.ReactNode
+  /** Puts this one back. Undo runs every one in the group, latest first. */
+  onUndo: () => void
+  /** Runs once the toast has gone without an undo. Make the change final here. */
+  onCommit?: () => void
+  undoLabel?: string
+  timeout?: number
+}
+
+/** Makes a function that reports an action with one Undo, and folds repeats of it into the same toast. */
+function createUndoToast(manager: Pick<ReturnType<typeof ToastPrimitive.createToastManager>, "add" | "close"> = toast) {
+  const groups = new Map<string, UndoToastOptions[]>()
+  return function undoToast(options: UndoToastOptions) {
+    const { group, title, description, undoLabel = "Undo", timeout = 6000 } = options
+    const id = `undo-${group}`
+    const actions = [...(groups.get(group) ?? []), options]
+    groups.set(group, actions)
+    // Takes the group out first, so whichever ends it, an action is undone or made final and never both.
+    const settle = () => {
+      const settled = groups.get(group) ?? []
+      groups.delete(group)
+      return settled
+    }
+    manager.add({
+      id,
+      title: title(actions.length),
+      description: description?.(actions.length),
+      timeout,
+      data: { timeBar: true },
+      actionProps: {
+        children: undoLabel,
+        onClick: () => {
+          for (const action of settle().reverse()) action.onUndo()
+          manager.close(id)
+        },
+      },
+      onClose: () => {
+        for (const action of settle()) action.onCommit?.()
+      },
+    })
+  }
 }
 
 const createToastManager = ToastPrimitive.createToastManager
@@ -220,10 +295,12 @@ export {
   ToastDescription,
   ToastPortal,
   ToastProvider,
+  ToastTimeBar,
   ToastTitle,
   ToastViewport,
   createToastManager,
+  createUndoToast,
   toast,
   useToastManager,
 }
-export type { ToasterProps }
+export type { ToasterProps, UndoToastOptions }

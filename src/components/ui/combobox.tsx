@@ -12,7 +12,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
+import { ChevronDownIcon, XIcon, CheckIcon, PlusIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -276,6 +276,50 @@ function ComboboxChip({
   )
 }
 
+/**
+ * Chips that fold to the first few and a count while the field is at rest. They all show once focus is
+ * inside, so Backspace never removes one that cannot be seen.
+ */
+function ComboboxChipList<Value>({ values, max = 2, children }: { values: Value[]; max?: number; children: (value: Value) => React.ReactNode }) {
+  const folded = values.length - max
+  return (
+    <>
+      {values.slice(0, max).map(children)}
+      {folded > 0 && (
+        <>
+          <span data-slot="combobox-chip-fold" className="hidden in-[[data-slot=combobox-chips]:focus-within]:contents">
+            {values.slice(max).map(children)}
+          </span>
+          <span
+            data-slot="combobox-chip-count"
+            className="flex h-6 items-center rounded-full bg-wash px-2 text-caption font-medium text-foreground tabular-nums in-[[data-slot=combobox-chips]:focus-within]:hidden"
+          >
+            <span aria-hidden>+{folded}</span>
+            <span className="sr-only">and {folded} more</span>
+          </span>
+        </>
+      )}
+    </>
+  )
+}
+
+/** Adds what was typed to the end of the list, unless a value with that name is there already. */
+function withNewItem(items: string[], query: string) {
+  const name = query.trim()
+  const known = items.some((item) => item.toLowerCase() === name.toLowerCase())
+  return name && !known ? [...items, name] : items
+}
+
+/** The row that makes a new value out of what was typed. */
+function ComboboxCreateItem({ children, value, ...props }: ComboboxPrimitive.Item.Props) {
+  return (
+    <ComboboxItem data-create value={value} {...props}>
+      <PlusIcon />
+      <span className="min-w-0 truncate">{children ?? <>Create <q>{String(value)}</q></>}</span>
+    </ComboboxItem>
+  )
+}
+
 function ComboboxChipsInput({
   className,
   ...props
@@ -306,8 +350,11 @@ export {
   ComboboxSeparator,
   ComboboxChips,
   ComboboxChip,
+  ComboboxChipList,
   ComboboxChipsInput,
+  ComboboxCreateItem,
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
+  withNewItem,
 }

@@ -24,6 +24,11 @@
       "id": "inline-citation-2",
       "title": "Stacked in a list",
       "description": "One claim carries two citations, and a source without an excerpt shows only its title"
+    },
+    {
+      "id": "inline-citation-3",
+      "title": "A page, a sign in and a dead link",
+      "description": "Hover for the exact passage in a file. A number is struck through when its link is gone"
     }
   ],
   "props": [
@@ -34,7 +39,7 @@
     },
     {
       "name": "source",
-      "type": "{ url: string; title: string; description?: string }",
+      "type": "{ url: string; title: string; description?: string; file?: string; location?: string; passage?: string; access?: \"dead\" | \"sign-in\"; savedCopy?: string }",
       "description": "Required. The page the claim rests on. The domain and favicon letter come from url."
     },
     {
@@ -42,6 +47,21 @@
       "type": "number",
       "default": "200",
       "description": "Milliseconds of hover before the card opens. Focus opens it at once."
+    },
+    {
+      "name": "source.file, source.location",
+      "type": "string",
+      "description": "File name and place, such as Page 12, for a source that is a file. The name shortens before the place does."
+    },
+    {
+      "name": "source.passage",
+      "type": "string",
+      "description": "The words the answer rests on, shown as a quote."
+    },
+    {
+      "name": "source.access",
+      "type": "\"dead\" | \"sign-in\"",
+      "description": "Says that a link no longer works or needs an account. A dead link opens savedCopy, or nothing."
     }
   ]
 }

@@ -6,25 +6,119 @@
   "tier": "ai",
   "category": "Tool use",
   "release": "v0.1",
-  "files": ["src/components/ai/tool-call.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "inspiration": ["assistant-ui Tool call", "bencho:action-node"],
+  "files": [
+    "src/components/ai/tool-call.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "inspiration": [
+    "assistant-ui Tool call",
+    "bencho:action-node"
+  ],
   "demos": [
-    {"id": "tool-call-1", "title": "Pending, running, done", "description": "A docs search goes from pending to running to done; hover for quick actions"},
-    {"id": "tool-call-2", "title": "Every status", "description": "Pending, running, needs approval, done and failed, stacked for comparison"},
-    {"id": "tool-call-3", "title": "Arguments and result open", "description": "A database query opened to show its SQL and the rows it returned"}
+    {
+      "id": "tool-call-1",
+      "title": "Pending, running, done",
+      "description": "A docs search goes from pending to running to done; hover for quick actions"
+    },
+    {
+      "id": "tool-call-2",
+      "title": "Every status",
+      "description": "Pending, running, needs approval, done and failed, stacked for comparison"
+    },
+    {
+      "id": "tool-call-3",
+      "title": "Arguments and result open",
+      "description": "A database query opened to show its SQL and the rows it returned"
+    },
+    {
+      "id": "tool-call-4",
+      "title": "Writing input, progress and paused",
+      "description": "Arguments arrive as text, a count fills its bar, and a paused sync waits for Resume"
+    }
   ],
   "props": [
-    {"name": "name", "type": "string", "description": "Required. Tool name shown in the head at 14px."},
-    {"name": "status", "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"", "default": "\"done\"", "description": "Drives the status at the right of the head."},
-    {"name": "args", "type": "unknown", "description": "Arguments. Strings render as is, anything else as formatted JSON."},
-    {"name": "result", "type": "unknown", "description": "Result, rendered under the arguments when the card opens."},
-    {"name": "error", "type": "string", "description": "Error output, rendered as a red code block."},
-    {"name": "duration", "type": "number", "description": "Seconds the call took, shown beside the check when done."},
-    {"name": "actions", "type": "{ label: string; icon: ReactNode; onClick?: () => void }[]", "description": "Up to three secondary actions that fan out of the top-right corner on hover or focus. Always visible on touch."},
-    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage."},
-    {"name": "icon", "type": "ReactNode", "default": "<WrenchIcon />", "description": "Tool icon in the head."},
-    {"name": "description", "type": "ReactNode", "description": "One line under the name, such as the query or file."},
-    {"name": "defaultOpen", "type": "boolean", "default": "false", "description": "Starts with the arguments and result open."}
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Required. Tool name shown in the head at 14px."
+    },
+    {
+      "name": "status",
+      "type": "\"pending\" | \"running\" | \"paused\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"",
+      "default": "\"done\"",
+      "description": "Drives the status at the right of the head."
+    },
+    {
+      "name": "args",
+      "type": "unknown",
+      "description": "Arguments. Strings render as is, anything else as formatted JSON."
+    },
+    {
+      "name": "result",
+      "type": "unknown",
+      "description": "Result, rendered under the arguments when the card opens."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error output, rendered as a red code block."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "description": "Seconds the call took, shown beside the check when done."
+    },
+    {
+      "name": "actions",
+      "type": "{ label: string; icon: ReactNode; onClick?: () => void }[]",
+      "description": "Up to three secondary actions that fan out of the top-right corner on hover or focus. Always visible on touch."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the 1px ring. Turn off on a grey stage."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "<WrenchIcon />",
+      "description": "Tool icon in the head."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "One line under the name, such as the query or file."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts with the arguments and result open."
+    },
+    {
+      "name": "argsStreaming",
+      "type": "boolean",
+      "default": "false",
+      "description": "The arguments are still arriving. Pass the text so far as args, even when it is not valid JSON yet."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "description": "0 to 100. Shows a bar under the head until the call is done."
+    },
+    {
+      "name": "progressLabel",
+      "type": "ReactNode",
+      "description": "What the progress counts, such as 412 of 1,200 files, or why the call is paused."
+    },
+    {
+      "name": "onResume",
+      "type": "() => void",
+      "description": "Adds a Resume button while the status is paused."
+    }
   ]
 }

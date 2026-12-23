@@ -36,6 +36,11 @@
       "id": "radio-group-4",
       "title": "Model cards",
       "description": "Model choices as ringed cards; the chosen card takes an ink ring"
+    },
+    {
+      "id": "radio-group-5",
+      "title": "Plans with a price",
+      "description": "Each card has a note and a price that lines up on the right, built from the Field parts"
     }
   ],
   "props": [

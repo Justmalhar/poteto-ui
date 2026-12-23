@@ -5,13 +5,21 @@ import { MotionConfig, Reorder, useDragControls } from "motion/react"
 import { GripVerticalIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { StatusIcon } from "@/components/ui/status-icon"
 
 type TaskListItem = {
   id: string
   label: string
   done: boolean
+  /** A step that cannot go on, or that will not run. It shows a mark in place of the checkbox. */
+  state?: "blocked" | "skipped"
+  /** Why, in one sentence. Shown under the step. */
+  reason?: string
+  /** The agent added this step after the plan was made. */
+  added?: boolean
 }
 
 type TaskListProps = Omit<React.ComponentProps<"div">, "children" | "title"> & {
@@ -70,7 +78,11 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
       transition={SNAPPY}
       data-done={item.done || undefined}
       data-dragging={dragging || undefined}
-      className="group/task relative flex h-9 items-center gap-1 rounded-sm bg-card pr-2 transition-[background-color,box-shadow] duration-[160ms] select-none data-dragging:z-10 data-dragging:shadow-float"
+      data-state={item.state}
+      className={cn(
+        "group/task relative flex h-9 items-center gap-1 rounded-sm bg-card pr-2 transition-[background-color,box-shadow] duration-[160ms] select-none data-dragging:z-10 data-dragging:shadow-float",
+        item.reason && "h-auto flex-wrap gap-y-0 pb-1.5"
+      )}
     >
       <button
         type="button"
@@ -94,13 +106,20 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
       >
         <GripVerticalIcon aria-hidden className="size-3.5" />
       </button>
-      <Checkbox
-        checked={item.done}
-        disabled={readOnly}
-        onCheckedChange={(checked) => onChange({ done: checked === true })}
-        aria-label={item.label}
-        className="me-1.5"
-      />
+      {item.state ? (
+        <span className="me-1.5 grid size-[18px] shrink-0 place-items-center">
+          <StatusIcon aria-hidden status={item.state === "blocked" ? "waiting" : "skipped"} />
+          <span className="sr-only">{item.state === "blocked" ? "Blocked" : "Skipped"}</span>
+        </span>
+      ) : (
+        <Checkbox
+          checked={item.done}
+          disabled={readOnly}
+          onCheckedChange={(checked) => onChange({ done: checked === true })}
+          aria-label={item.label}
+          className="me-1.5"
+        />
+      )}
       {editing ? (
         <Input
           autoFocus
@@ -131,10 +150,19 @@ function TaskListRow({ item, index, count, readOnly, editing, onEdit, onChange, 
             setDraft(item.label)
             onEdit(true)
           }}
-          className="min-w-0 flex-1 truncate rounded-xs px-1.5 py-1 text-left text-ui font-medium text-foreground outline-none transition-colors duration-[160ms] hover:bg-wash-faint focus-visible:shadow-focus disabled:hover:bg-transparent group-data-done/task:text-muted-foreground"
+          className="min-w-0 flex-1 truncate rounded-xs px-1.5 py-1 text-left text-ui font-medium text-foreground outline-none transition-colors duration-[160ms] hover:bg-wash-faint focus-visible:shadow-focus disabled:hover:bg-transparent group-data-done/task:text-muted-foreground group-data-[state=skipped]/task:text-muted-foreground"
         >
           {item.label}
         </button>
+      )}
+      {item.added && (
+        <Badge variant="secondary" className="h-4.5 px-1.5">
+          Added
+        </Badge>
+      )}
+      {/* Starts under the label: the checkbox and its gap, after the grip. */}
+      {item.reason && (
+        <p className={cn("-mt-1 basis-full pr-1.5 text-caption font-normal text-pretty wrap-break-word text-muted-foreground", readOnly ? "pl-[44px]" : "pl-[62px]")}>{item.reason}</p>
       )}
     </Reorder.Item>
   )
@@ -155,6 +183,8 @@ function TaskList({
   const items = itemsProp ?? inner
   const [editing, setEditing] = React.useState<string | null>(null)
   const done = items.filter((item) => item.done).length
+  const blocked = items.filter((item) => item.state === "blocked").length
+  const skipped = items.filter((item) => item.state === "skipped").length
 
   const commit = (next: TaskListItem[]) => {
     if (itemsProp === undefined) setInner(next)
@@ -180,6 +210,8 @@ function TaskList({
           <span className="text-title font-medium">{title}</span>
           <span className="text-caption text-muted-foreground tabular-nums" aria-live="polite">
             {done} of {items.length} done
+            {blocked > 0 && `, ${blocked} blocked`}
+            {skipped > 0 && `, ${skipped} skipped`}
           </span>
         </div>
         <Reorder.Group axis="y" values={items} onReorder={commit} className="flex flex-col gap-0.5">

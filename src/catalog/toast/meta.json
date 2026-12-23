@@ -37,6 +37,11 @@
       "id": "toast-4",
       "title": "Toast stack",
       "description": "Three stacked toasts; hover fans them out and Add toast pushes a new one in front"
+    },
+    {
+      "id": "toast-5",
+      "title": "Undo that adds up",
+      "description": "Delete several chats and one toast counts them. Undo brings all of them back"
     }
   ],
   "props": [
@@ -88,6 +93,22 @@
       "name": "container",
       "type": "HTMLElement | RefObject<HTMLElement> | null",
       "description": "On Toaster. With contained, renders the stack into this element, such as a slot above the composer."
+    },
+    {
+      "name": "createUndoToast",
+      "type": "(manager?: ToastManager) => (options: UndoToastOptions) => void",
+      "description": "Makes a function that reports an action with one Undo and folds repeats in the same group into one toast."
+    },
+    {
+      "name": "UndoToastOptions",
+      "type": "{ group: string; title: (count: number) => ReactNode; description?: (count: number) => ReactNode; onUndo: () => void; onCommit?: () => void; undoLabel?: string; timeout?: number }",
+      "description": "onUndo puts one action back. onCommit runs for each once the toast has gone without an undo."
+    },
+    {
+      "name": "data.timeBar",
+      "type": "boolean",
+      "default": "false",
+      "description": "On toast.add. Shows how long the toast stays. The bar holds still on hover, on focus and while the window is in the background."
     }
   ]
 }

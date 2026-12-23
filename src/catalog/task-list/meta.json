@@ -6,21 +6,93 @@
   "tier": "ai",
   "category": "Agents",
   "release": "v0.2",
-  "files": ["src/components/ai/task-list.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "inspiration": ["boardui (concept): Task List", "bencho:todo-tower (MIT, Lorenzo Cabra)"],
+  "files": [
+    "src/components/ai/task-list.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "inspiration": [
+    "boardui (concept): Task List",
+    "bencho:todo-tower (MIT, Lorenzo Cabra)"
+  ],
   "demos": [
-    { "id": "task-list-1", "title": "Edit the plan", "description": "Drag steps by the grip, tick them, click one to rename it. Run plan locks the list" },
-    { "id": "task-list-2", "title": "Locked while it runs", "description": "With readOnly the grips hide and the steps stop taking edits" },
-    { "id": "task-list-3", "title": "Shared with the agent", "description": "Controlled items, so the line below always names the first step left to do" }
+    {
+      "id": "task-list-1",
+      "title": "Edit the plan",
+      "description": "Drag steps by the grip, tick them, click one to rename it. Run plan locks the list"
+    },
+    {
+      "id": "task-list-2",
+      "title": "Locked while it runs",
+      "description": "With readOnly the grips hide and the steps stop taking edits"
+    },
+    {
+      "id": "task-list-3",
+      "title": "Shared with the agent",
+      "description": "Controlled items, so the line below always names the first step left to do"
+    },
+    {
+      "id": "task-list-4",
+      "title": "Blocked, skipped and added",
+      "description": "A step waits for the bank, one is not needed, and the agent added one of its own"
+    }
   ],
   "props": [
-    { "name": "items", "type": "{ id: string; label: string; done: boolean }[]", "description": "Controlled steps in order. Pair with onItemsChange." },
-    { "name": "defaultItems", "type": "TaskListItem[]", "default": "[]", "description": "Initial steps when uncontrolled." },
-    { "name": "onItemsChange", "type": "(items: TaskListItem[]) => void", "description": "Called with the new list after a reorder, toggle or rename." },
-    { "name": "title", "type": "ReactNode", "default": "\"Plan\"", "description": "Heading, with a done count beside it." },
-    { "name": "readOnly", "type": "boolean", "default": "false", "description": "Locks the plan. Grips hide and steps cannot be ticked or renamed." },
-    { "name": "footer", "type": "ReactNode", "description": "Actions under the list, aligned right, such as Run plan." },
-    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring. Turn off on a grey stage." }
+    {
+      "name": "items",
+      "type": "{ id: string; label: string; done: boolean; state?: \"blocked\" | \"skipped\"; reason?: string; added?: boolean }[]",
+      "description": "Controlled steps in order. Pair with onItemsChange."
+    },
+    {
+      "name": "defaultItems",
+      "type": "TaskListItem[]",
+      "default": "[]",
+      "description": "Initial steps when uncontrolled."
+    },
+    {
+      "name": "onItemsChange",
+      "type": "(items: TaskListItem[]) => void",
+      "description": "Called with the new list after a reorder, toggle or rename."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "\"Plan\"",
+      "description": "Heading, with a done count beside it."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "Locks the plan. Grips hide and steps cannot be ticked or renamed."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "description": "Actions under the list, aligned right, such as Run plan."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the 1px ring. Turn off on a grey stage."
+    },
+    {
+      "name": "items[].state",
+      "type": "\"blocked\" | \"skipped\"",
+      "description": "Shows a mark in place of the checkbox, and is counted in the header."
+    },
+    {
+      "name": "items[].reason",
+      "type": "string",
+      "description": "Why, in one sentence under the step."
+    },
+    {
+      "name": "items[].added",
+      "type": "boolean",
+      "description": "Marks a step the agent added after the plan was made."
+    }
   ]
 }

@@ -36,6 +36,11 @@
       "id": "progress-4",
       "title": "Attachment upload",
       "description": "A PDF chip in a composer with a thin progress track and a cancel button"
+    },
+    {
+      "id": "progress-5",
+      "title": "Steps and a mark",
+      "description": "Five steps as five parts, and two bars with a limit marked, one of them past it"
     }
   ],
   "props": [
@@ -54,6 +59,21 @@
       "type": "number",
       "default": "0 / 100",
       "description": "The range value is measured against."
+    },
+    {
+      "name": "segments",
+      "type": "number",
+      "description": "Cuts the bar into this many equal parts, for a known number of steps."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "description": "Marks a value on the bar, in the same units as value. The fill turns to the warning color once it is reached."
+    },
+    {
+      "name": "thresholdLabel",
+      "type": "ReactNode",
+      "description": "Names the mark, under the bar."
     }
   ]
 }

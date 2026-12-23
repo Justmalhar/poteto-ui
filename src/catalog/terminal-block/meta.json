@@ -6,19 +6,98 @@
   "tier": "ai",
   "category": "Tool use",
   "release": "v0.1",
-  "files": ["src/components/ai/terminal-block.tsx"],
-  "dependencies": ["motion", "lucide-react"],
-  "inspiration": ["assistant-ui Terminal block"],
+  "files": [
+    "src/components/ai/terminal-block.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "inspiration": [
+    "assistant-ui Terminal block"
+  ],
   "demos": [
-    {"id": "terminal-block-1", "title": "Streaming to Exit 0", "description": "A test run streams line by line, then settles on Exit 0"},
-    {"id": "terminal-block-2", "title": "Long output that fails", "description": "A failing build streams type errors in red, folds its long output and ends on Exit 1"}
+    {
+      "id": "terminal-block-1",
+      "title": "Streaming to Exit 0",
+      "description": "A test run streams line by line, then settles on Exit 0"
+    },
+    {
+      "id": "terminal-block-2",
+      "title": "Long output that fails",
+      "description": "A failing build streams type errors in red, folds its long output and ends on Exit 1"
+    },
+    {
+      "id": "terminal-block-3",
+      "title": "Waiting for you, or stopped",
+      "description": "One command asks for a code, one offers Yes and No, and a dev server can be stopped"
+    }
   ],
   "props": [
-    {"name": "command", "type": "string", "description": "Required. The command, shown after a muted $ in the header."},
-    {"name": "lines", "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]", "description": "Required. Output so far. Append to stream."},
-    {"name": "status", "type": "\"running\" | \"ok\" | \"error\"", "default": "\"ok\"", "description": "Running shows a spinner pill and cursor and keeps the view pinned to the newest line."},
-    {"name": "exitCode", "type": "number", "default": "0 for ok, 1 for error", "description": "Shown in the exit pill."},
-    {"name": "duration", "type": "number", "description": "Seconds the command ran, shown once it ends."},
-    {"name": "collapseAfter", "type": "number", "default": "12", "description": "Line count above which the output folds behind a Show all toggle."}
+    {
+      "name": "command",
+      "type": "string",
+      "description": "Required. The command, shown after a muted $ in the header."
+    },
+    {
+      "name": "lines",
+      "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]",
+      "description": "Required. Output so far. Append to stream."
+    },
+    {
+      "name": "exitCode",
+      "type": "number",
+      "default": "0 for ok, 1 for error",
+      "description": "Shown in the exit pill."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "description": "Seconds the command ran, shown once it ends."
+    },
+    {
+      "name": "collapseAfter",
+      "type": "number",
+      "default": "12",
+      "description": "Line count above which the output folds behind a Show all toggle."
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "description": "The question the command is waiting on. Shown while status is waiting."
+    },
+    {
+      "name": "onInput",
+      "type": "(text: string) => void",
+      "description": "Called with what the person typed or picked. Set the status back to running."
+    },
+    {
+      "name": "answers",
+      "type": "string[]",
+      "description": "Offers these as buttons instead of a text field."
+    },
+    {
+      "name": "secret",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides what is typed. The block never adds the answer to the output or to what Copy takes."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "description": "Adds a Stop button while the command runs or waits."
+    },
+    {
+      "name": "stopping",
+      "type": "boolean",
+      "default": "false",
+      "description": "Stop was pressed and the command has not ended yet."
+    },
+    {
+      "name": "status",
+      "type": "\"running\" | \"waiting\" | \"stopped\" | \"ok\" | \"error\"",
+      "default": "\"ok\"",
+      "description": "Running and waiting keep the view pinned to the newest line. Waiting shows the prompt."
+    }
   ]
 }

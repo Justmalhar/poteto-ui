@@ -4,9 +4,23 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
+import { CheckIcon, ShieldIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
+import { StatusIcon } from "@/components/ui/status-icon"
+
+type GenerationProblem = {
+  /** "failed" when the run broke, "held" when a filter kept the image back. */
+  kind: "failed" | "held"
+  /** What happened, in one sentence. */
+  reason: string
+  /** What to change so the next try works, such as a prompt that would pass. */
+  suggestion?: string
+  /** Names the way on, such as "Try again" or "Use this prompt". */
+  actionLabel?: string
+  onAction?: () => void
+}
 
 type GenerationCardProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The finished image. It forms coarse to fine during a run. */
@@ -19,6 +33,10 @@ type GenerationCardProps = Omit<React.ComponentProps<"div">, "children"> & {
   onGenerate?: () => void
   onComplete?: () => void
   label?: string
+  /** Why there is no image. It takes the place of the image and of the button. */
+  problem?: GenerationProblem
+  /** Leaves out the Generate button, for a card that something else drives. */
+  hideAction?: boolean
   stroke?: boolean
 }
 
@@ -61,6 +79,31 @@ const along = (ks: Knot[], t: number) => {
   return 1
 }
 
+function GenerationProblemPanel({ kind, reason, suggestion, actionLabel = "Try again", onAction }: GenerationProblem) {
+  return (
+    <div data-slot="generation-problem" className="@container absolute inset-0 overflow-y-auto">
+      <div className="flex min-h-full flex-col gap-3 p-3 @min-[13rem]:p-4">
+        <div role="status" className="flex flex-col gap-1">
+          {kind === "failed" ? <StatusIcon aria-hidden status="failed" className="mb-1" /> : <ShieldIcon aria-hidden className="mb-1 size-4 text-warn" />}
+          <p className="text-label font-medium">{kind === "failed" ? "No image this time" : "Held back by a filter"}</p>
+          <p className="text-caption font-normal text-pretty text-muted-foreground @min-[13rem]:text-ui">{reason}</p>
+        </div>
+        {suggestion && (
+          <div className="flex flex-col gap-0.5 rounded-sm bg-wash px-2.5 py-2">
+            <p className="text-caption text-ink-3">This would pass</p>
+            <p className="text-ui font-normal text-pretty">{suggestion}</p>
+          </div>
+        )}
+        {onAction && (
+          <Button variant="secondary" size="sm" className="mt-auto self-start" onClick={onAction}>
+            {actionLabel}
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function GenerationCard({
   src,
   alt,
@@ -69,6 +112,8 @@ function GenerationCard({
   onGenerate,
   onComplete,
   label = "Generate",
+  problem,
+  hideAction = false,
   stroke = true,
   className,
   ...props
@@ -78,13 +123,13 @@ function GenerationCard({
   const controlled = progress !== undefined
   const [inner, setInner] = React.useState(1)
   const t = controlled ? clamp(progress, 0, 1) : inner
-  const busy = t < 1
+  const busy = t < 1 && !problem
   const [made, setMade] = React.useState(controlled && t >= 1)
   const [held, setHeld] = React.useState(false)
   const raf = React.useRef(0)
   const hold = React.useRef(0)
   const [curve, setCurve] = React.useState<Knot[]>(LINEAR)
-  const loading = busy || held
+  const loading = busy || (held && !problem)
   // 99 at most until the run lands: the 100 belongs to the picture arriving.
   const pct = held ? 100 : Math.min(99, Math.floor((controlled ? t : along(curve, t)) * 100))
 
@@ -92,7 +137,7 @@ function GenerationCard({
   const [wasBusy, setWasBusy] = React.useState(busy)
   if (wasBusy !== busy) {
     setWasBusy(busy)
-    if (!busy) {
+    if (!busy && !problem) {
       setMade(true)
       setHeld(true)
     }
@@ -177,7 +222,7 @@ function GenerationCard({
           />
         </>
       )}
-      {(made || busy) && (
+      {(made || busy) && !problem && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
@@ -195,7 +240,9 @@ function GenerationCard({
         />
       )}
 
-      <Button
+      {problem && <GenerationProblemPanel {...problem} />}
+
+      {!hideAction && !problem && <Button
         variant="secondary"
         size="lg"
         onClick={generate}
@@ -210,7 +257,7 @@ function GenerationCard({
         )}
       >
         {label}
-      </Button>
+      </Button>}
 
       <span
         role="status"
@@ -223,5 +270,66 @@ function GenerationCard({
   )
 }
 
-export { GenerationCard }
-export type { GenerationCardProps }
+type GenerationVariation = {
+  id: string
+  src: string
+  alt: string
+  /** 0 to 1. Leave out once the image is there. */
+  progress?: number
+  problem?: GenerationProblem
+}
+
+type GenerationGridProps = Omit<React.ComponentProps<"div">, "children"> & {
+  variations: GenerationVariation[]
+  /** Id of the chosen one. */
+  value?: string | null
+  onValueChange?: (id: string) => void
+}
+
+// Each tile forms, fails or is held on its own. The number gives people a word for it: "make 3 warmer".
+function GenerationGrid({ variations, value, onValueChange, className, ...props }: GenerationGridProps) {
+  return (
+    <div role="group" aria-label="Variations" data-slot="generation-grid" className={cn("grid w-full grid-cols-2 gap-3", className)} {...props}>
+      {variations.map((variation, index) => {
+        const ready = (variation.progress ?? 1) >= 1 && !variation.problem
+        const chosen = ready && variation.id === value
+        return (
+          <div key={variation.id} className="relative min-w-0">
+            <GenerationCard
+              src={variation.src}
+              alt={variation.alt}
+              progress={variation.progress ?? 1}
+              problem={variation.problem}
+              hideAction
+              className="aspect-square h-auto w-full rounded-md"
+            />
+            {ready && (
+              <button
+                type="button"
+                aria-pressed={chosen}
+                aria-label={`Choose variation ${index + 1}`}
+                onClick={() => onValueChange?.(variation.id)}
+                className={cn(
+                  "absolute inset-0 z-10 rounded-md outline-none transition-[box-shadow,scale] duration-[160ms] ease-out-soft focus-visible:shadow-focus motion-reduce:transition-none",
+                  chosen && "not-focus-visible:shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--foreground)]"
+                )}
+              >
+                <span aria-hidden className="glass absolute top-2 left-2 grid h-[22px] min-w-[22px] place-items-center rounded-full px-1.5 text-meta font-medium text-foreground tabular-nums">
+                  {index + 1}
+                </span>
+                {chosen && (
+                  <span aria-hidden className="absolute top-2 right-2 grid size-[22px] place-items-center rounded-full bg-primary text-primary-foreground animate-in fade-in-0 zoom-in-75 duration-[260ms] ease-pop motion-reduce:animate-none">
+                    <CheckIcon className="size-3" strokeWidth={3} />
+                  </span>
+                )}
+              </button>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+export { GenerationCard, GenerationGrid }
+export type { GenerationCardProps, GenerationGridProps, GenerationProblem, GenerationVariation }
