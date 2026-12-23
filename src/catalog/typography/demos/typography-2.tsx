@@ -18,7 +18,7 @@ export default function TypographyPairing() {
         </div>
         <div className="flex flex-col gap-1">
           <span className="font-mono text-caption text-muted-foreground">Geist Mono</span>
-          <code className="w-fit rounded-xs bg-wash px-1.5 py-0.5 font-mono text-ui">claude-opus-5-5</code>
+          <code className="w-fit rounded-xs bg-wash px-1.5 py-0.5 font-mono text-ui">claude-opus-5-6</code>
           <code className="font-mono text-ui text-ink-64">await db.sessions.migrate({"{ batch: 5000 }"})</code>
         </div>
       </CardContent>

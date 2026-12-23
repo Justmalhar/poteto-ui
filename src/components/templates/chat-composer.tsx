@@ -9,7 +9,7 @@ import { ComposerPanel, ComposerPanelContext, ComposerPanelGroup } from "@/compo
 import { ModelPicker, type ModelOption } from "@/components/ai/model-picker"
 
 const MODELS: ModelOption[] = [
-  { id: "claude-opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" />, description: "Complex reasoning and code" },
+  { id: "claude-opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" />, description: "Complex reasoning and code" },
   { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" />, description: "Writing and analysis" },
   { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" />, description: "Long documents and images" },
   { id: "poteto-large", name: "Poteto Large", icon: <PotetoMark className="text-signal" />, description: "Best for code and long answers" },

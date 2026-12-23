@@ -5,14 +5,14 @@ import { ProviderIcon } from "@/components/ai/icons"
 import { ModelPicker } from "@/components/ai/model-picker"
 
 const MODELS = [
-  { id: "opus-5-5", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" />, description: "For the hardest problems" },
+  { id: "opus-5-6", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" />, description: "For the hardest problems" },
   { id: "sonnet-5-5", name: "Claude Sonnet", icon: <ProviderIcon provider="claude" />, description: "Balanced speed and quality" },
   { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" />, description: "Writing and analysis" },
   { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" />, description: "Long documents and images" },
 ]
 
 export default function ModelPickerBasic() {
-  const [model, setModel] = React.useState("opus-5-5")
+  const [model, setModel] = React.useState("opus-5-6")
   return (
     <div className="flex flex-col items-center gap-3 rounded-xl bg-card p-6">
       <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" />

@@ -31,7 +31,7 @@ const FOLLOW_UPS = [
   { label: "Return on Sunday", icon: <PlaneIcon /> },
 ]
 const MODELS = [
-  { id: "opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" /> },
+  { id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> },
   { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" /> },
   { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" /> },
 ]

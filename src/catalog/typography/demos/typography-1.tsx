@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 
 const steps = [
   { token: "text-meta", spec: "11 / 14", weight: 500, tracking: "0", className: "text-meta font-medium", sample: "86% used" },
-  { token: "text-caption", spec: "12 / 16", weight: 500, tracking: "0", className: "text-caption font-medium", sample: "claude-opus-5-5, 2 min ago" },
+  { token: "text-caption", spec: "12 / 16", weight: 500, tracking: "0", className: "text-caption font-medium", sample: "claude-opus-5-6, 2 min ago" },
   { token: "text-ui", spec: "13 / 17", weight: 500, tracking: "0", className: "text-ui font-medium", sample: "Summarize this thread" },
   { token: "text-label", spec: "14 / 18", weight: 500, tracking: "-0.01em", className: "text-label font-medium", sample: "Regenerate response" },
   { token: "text-prose", spec: "15 / 24", weight: 400, tracking: "0", className: "text-prose font-normal", sample: "Here is a short plan for the migration." },

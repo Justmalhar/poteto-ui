@@ -9,7 +9,7 @@ import { ModelPicker } from "@/components/ai/model-picker"
 import { TRIGGERS } from "@/catalog/composer-menu/items"
 
 const MODELS = [
-  { id: "opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" /> },
+  { id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> },
   { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" /> },
 ]
 

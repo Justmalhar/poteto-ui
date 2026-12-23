@@ -7,7 +7,7 @@ import { ModelPicker } from "@/components/ai/model-picker"
 import { PasteChips, usePasteChips, type PastedItem, type PastedLink } from "@/components/ai/paste-chip"
 import { START, readTitle } from "@/catalog/paste-chip/samples"
 
-const MODELS = [{ id: "opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" /> }]
+const MODELS = [{ id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> }]
 
 export default function PasteChipComposer() {
   const [items, setItems] = React.useState<PastedItem[]>(START)

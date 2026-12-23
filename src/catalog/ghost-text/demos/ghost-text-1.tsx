@@ -6,7 +6,7 @@ import { GhostText } from "@/components/ai/ghost-text"
 import { ProviderIcon } from "@/components/ai/icons"
 import { ModelPicker } from "@/components/ai/model-picker"
 
-const MODELS = [{ id: "opus", name: "Claude Opus 5.5", icon: <ProviderIcon provider="claude" /> }]
+const MODELS = [{ id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> }]
 const START = "Compare churn in the Nordics with last quarter"
 
 export default function GhostTextComposer() {
