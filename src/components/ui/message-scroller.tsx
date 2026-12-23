@@ -75,6 +75,8 @@ function MessageScrollerItem({
       scrollAnchor={scrollAnchor}
       className={cn(
         "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto] [overflow-clip-margin:12px]",
+        // The last turns keep their real height, because the thread measures them to pick where it opens.
+        "nth-last-[-n+4]:[content-visibility:visible]",
         className
       )}
       {...props}
