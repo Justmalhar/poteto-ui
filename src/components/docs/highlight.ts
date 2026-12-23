@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { codeToHtml } from "shiki"
+import { compactHighlight } from "./code-colors"
 
 // Source only changes with a deploy, so the default 15 minute lifetime would just make pages go stale.
 export async function readSource(path: string) {
@@ -15,11 +16,12 @@ export async function readSource(path: string) {
 export async function highlight(code: string, lang = "tsx") {
   "use cache"
   cacheLife("max")
-  return codeToHtml(code.trimEnd(), {
+  const html = await codeToHtml(code.trimEnd(), {
     lang,
     themes: { light: "github-light", dark: "github-dark-default" },
     defaultColor: false,
   })
+  return compactHighlight(html)
 }
 
 // Import lines for every component file an item ships, from each file's `export { ... }` value list.

@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import { PrefetchOnIntent } from "@/components/docs/prefetch-on-intent"
+import { codeColorCss } from "@/components/docs/code-colors"
 import { DocsSidebar } from "@/components/docs/sidebar"
 import { SiteHeader } from "@/components/docs/site-header"
 import { SearchProvider } from "@/components/docs/search"
@@ -10,6 +11,7 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
   const groups = sidebarGroups()
   return (
     <SearchProvider groups={groups}>
+      <style href="code-colors" precedence="default">{codeColorCss}</style>
       <PrefetchOnIntent />
       <SkipLink />
       <div className="flex min-h-svh bg-background">
