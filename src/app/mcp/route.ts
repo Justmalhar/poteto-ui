@@ -42,6 +42,21 @@ function createServer() {
 const handler = createMcpHandler(createServer, { maxSubscriptions: 0, maxRequestBodySize: MAX_BODY })
 const ORIGINS = [new URL(SITE_URL).hostname, ...localhostAllowedOrigins()]
 
+// Lets a page on an allowed origin, such as MCP Inspector on localhost, read the answer. Agents send no Origin.
+function withCors(request: Request, response: Response) {
+  const origin = request.headers.get("origin")
+  if (origin) response.headers.set("access-control-allow-origin", origin)
+  response.headers.append("vary", "origin")
+  return response
+}
+
+export function OPTIONS(request: Request) {
+  const refused = originValidationResponse(request, ORIGINS)
+  if (refused) return refused
+  const headers = { "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type, accept, authorization, mcp-protocol-version, mcp-method, mcp-name, mcp-session-id", "access-control-max-age": "86400" }
+  return withCors(request, new Response(null, { status: 204, headers }))
+}
+
 export async function POST(request: Request) {
   const refused = originValidationResponse(request, ORIGINS)
   if (refused) return refused
@@ -50,7 +65,7 @@ export async function POST(request: Request) {
   if (!body.tooLarge && /^\s*\[/.test(body.text)) {
     return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Send one message per request. Batches are not supported." } }, { status: 400 })
   }
-  return handler.fetch(request)
+  return withCors(request, await handler.fetch(request))
 }
 
 // A person who opens the address in a browser gets the guide. A client gets the 405 the protocol asks for.

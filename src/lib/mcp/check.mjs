@@ -1,5 +1,6 @@
 // Checks a running MCP server the way clients and strangers use it: node src/lib/mcp/check.mjs http://localhost:4200
 import assert from "node:assert/strict"
+import { existsSync, readFileSync } from "node:fs"
 
 const base = process.argv[2] ?? "http://localhost:3000"
 const V = "2026-07-28"
@@ -120,6 +121,11 @@ const checks = {
     }
     assert.equal((await older("tools/list", {}, { origin: "http://localhost:4200" })).status, 200)
     assert.equal((await older("tools/list")).headers.get("access-control-allow-origin"), null)
+    const ask = (origin) => send(null, { origin, "access-control-request-method": "POST", "access-control-request-headers": "content-type,mcp-protocol-version" }, "OPTIONS")
+    const { status, headers } = await ask("http://localhost:6274")
+    assert.deepEqual([status, headers.get("access-control-allow-origin")], [204, "http://localhost:6274"])
+    assert.match(headers.get("access-control-allow-headers"), /content-type.*mcp-protocol-version/)
+    assert.equal((await ask("https://evil.example")).status, 403)
   },
   async "no stream stays open"() {
     const { message } = await newer("subscriptions/listen", { notifications: { toolsListChanged: true } })
@@ -132,6 +138,19 @@ const checks = {
     assert.equal(status, 307)
     assert.match(headers.get("location"), /\/docs\/mcp$/)
   },
+}
+
+// A local server reads any file on this disk. A deployed one has only the files the build traced.
+const trace = (route) => new URL(`../../../.next/server/app/${route}.js.nft.json`, import.meta.url)
+if (existsSync(trace("mcp/route"))) {
+  checks["every source file ships with the build"] = () => {
+    const wanted = JSON.parse(readFileSync(new URL("../../../registry.json", import.meta.url))).items.flatMap((item) => item.files ?? []).map((file) => file.path).filter((path) => path.startsWith("src/"))
+    for (const route of ["mcp/route", "(docs)/components/[slug]/page", "md/[...path]/route"]) {
+      const shipped = JSON.parse(readFileSync(trace(route))).files.map((path) => path.replace(/^(\.\.\/)+/, ""))
+      assert.deepEqual([...new Set(wanted)].filter((path) => !shipped.includes(path)), [], route)
+    }
+    return `${new Set(wanted).size} files`
+  }
 }
 
 let failed = 0

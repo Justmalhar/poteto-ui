@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   experimental: { turbopackMemoryEviction: "full" },
   // Docs pages show component source, which they read from disk again when their cache expires.
   outputFileTracingIncludes: {
-    "/{components,docs,md,llms-full,llms-full.txt,llms.txt,skill.md}/**": ["src/{components,catalog}/**/*.{ts,tsx}", "skills/**/*.md"],
-    "/mcp": ["src/{components,catalog}/**/*.{ts,tsx}", "src/lib/utils.ts", "DESIGN.md"],
+    "/{components,docs,md,llms-full,llms-full.txt,llms.txt,skill.md}/**": ["src/{components,catalog,hooks,lib}/**/*.{ts,tsx}", "skills/**/*.md"],
+    "/mcp": ["src/{components,catalog,hooks,lib}/**/*.{ts,tsx}", "DESIGN.md"],
   },
   rewrites: async () => ({
     // An agent that asks a page for Markdown gets it at the same address, before the prerendered HTML is matched.
