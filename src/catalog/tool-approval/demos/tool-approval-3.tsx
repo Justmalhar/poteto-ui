@@ -23,7 +23,7 @@ export default function ToolApprovalEdit() {
           { id: "to", label: "To", value: "billing@northwind.example", inputMode: "email" },
           { id: "subject", label: "Subject", value: "Your refund of $84.00" },
           { id: "body", label: "Message", value: BODY, multiline: true },
-          { id: "when", label: "Send", value: "Now", options: ["Now", "In one hour", "Tomorrow at 9:00"] },
+          { id: "when", label: "When", value: "Now", options: ["Now", "In one hour", "Tomorrow at 9:00"] },
         ]}
         approveLabel="Send"
         denyReasons={["Wrong person", "Ask me again later", "Do not send emails"]}
