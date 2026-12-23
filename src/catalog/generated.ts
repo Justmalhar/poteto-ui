@@ -70,6 +70,102 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "action-preview",
+    "title": "Action Preview",
+    "description": "See what an approval will really do before you give it",
+    "lead": "The records, people and money an action would touch, with a sample before and after. Edit the details and the old preview stops counting until you make a new one. The same happens when the target changes, so an approval is always for what is on screen.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/action-preview.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "action-preview-1",
+        "title": "A refund that cannot be undone",
+        "description": "Change the largest refund to see the numbers follow, then approve in two presses"
+      },
+      {
+        "id": "action-preview-2",
+        "title": "The target changed",
+        "description": "Two guests joined after the preview, so it has to be made again"
+      },
+      {
+        "id": "action-preview-3",
+        "title": "No preview possible",
+        "description": "The tool has no test mode. The first try fails and says what was changed"
+      },
+      {
+        "id": "action-preview-4",
+        "title": "From loading to done",
+        "description": "A sample of 1,284 records in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "ActionPreviewState",
+        "description": "Required. One of loading, ready, stale, unavailable, running, done, failed or denied, each with its own data."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. What the agent wants to do."
+      },
+      {
+        "name": "onPreview",
+        "type": "(values: ActionValues) => void",
+        "description": "Required. Make a preview with these values. Set them on arguments and set the state to loading."
+      },
+      {
+        "name": "onApprove",
+        "type": "(values: ActionValues, previewId?: string) => void",
+        "description": "Required. Gets the id of the preview on screen, so your server can refuse an older one."
+      },
+      {
+        "name": "onDeny",
+        "type": "() => void",
+        "description": "Required. The person said no."
+      },
+      {
+        "name": "arguments",
+        "type": "ActionArgument[]",
+        "description": "The values the action runs with, as text, a fixed set of options, or read only."
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "description": "Where it would happen, such as Stripe, live account."
+      },
+      {
+        "name": "approveLabel",
+        "type": "string",
+        "default": "\"Approve\"",
+        "description": "Names the outcome, such as Refund 12 orders."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/confirm-button",
+      "@poteto/input",
+      "@poteto/native-select",
+      "@poteto/run-card",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "activity-feed",
     "title": "Activity Feed",
     "description": "See what every agent and teammate did, grouped by day",
@@ -289,6 +385,90 @@ export const catalog: CatalogMeta[] = [
       "@poteto/textarea",
       "@poteto/thread",
       "@poteto/toast",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "agent-funnel",
+    "title": "Agent Funnel",
+    "description": "See where conversations drop out before they are resolved, and why",
+    "lead": "Each stage shows its share of everyone who started and of the stage before it, with both labeled. Press a stage to open the reasons people left after it, each linked to its conversations. The biggest loss is open to begin with.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/agent-funnel.tsx",
+      "src/components/dashboard/agent-funnel-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "BoardUI (concept): funnel and stage bars cards"
+    ],
+    "demos": [
+      {
+        "id": "agent-funnel-1",
+        "title": "Chat and email",
+        "description": "Five stages with the biggest loss open; switch the channel to compare"
+      },
+      {
+        "id": "agent-funnel-2",
+        "title": "A stage nobody reaches",
+        "description": "Every booking fails, so the later stages read zero without breaking"
+      },
+      {
+        "id": "agent-funnel-3",
+        "title": "Narrow",
+        "description": "Stages stack as rows with the same reasons"
+      },
+      {
+        "id": "agent-funnel-4",
+        "title": "Failed, then loaded",
+        "description": "Retry to load the funnel"
+      }
+    ],
+    "props": [
+      {
+        "name": "segments",
+        "type": "{ label: string; stages: FunnelStage[] }[]",
+        "description": "Required. One funnel, or several to switch between, such as channels or models."
+      },
+      {
+        "name": "FunnelStage",
+        "type": "{ name: string; count: number; drops?: { reason: string; count: number; href?: string }[] }",
+        "description": "A stage, how many reached it, and why some went no further. A gap between the reasons and the loss is shown as unknown."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Resolution funnel\"",
+        "description": "Card title."
+      },
+      {
+        "name": "noun",
+        "type": "[string, string]",
+        "default": "[\"conversation\", \"conversations\"]",
+        "description": "What is counted, singular and plural."
+      },
+      {
+        "name": "defaultStage",
+        "type": "number",
+        "description": "Index of the stage whose losses are open at the start. Defaults to the biggest loss."
+      },
+      {
+        "name": "onStageChange",
+        "type": "(stage: string | null) => void",
+        "description": "Runs when a stage is opened or closed."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel",
       "@poteto/toggle-group"
     ]
   },
@@ -606,12 +786,17 @@ export const catalog: CatalogMeta[] = [
         "id": "agent-plan-2",
         "title": "A step failed",
         "description": "A migration stops at step four with a red x, leaving the later steps untouched"
+      },
+      {
+        "id": "agent-plan-3",
+        "title": "Blocked, skipped and added",
+        "description": "A step waits for a right to deploy, one was not needed, and one was added on the way"
       }
     ],
     "props": [
       {
         "name": "steps",
-        "type": "{ label: string; status: \"pending\" | \"running\" | \"done\" | \"error\"; elapsed?: number }[]",
+        "type": "{ label: string; status: \"pending\" | \"running\" | \"blocked\" | \"skipped\" | \"done\" | \"error\"; elapsed?: number; reason?: string; action?: ReactNode; added?: boolean }[]",
         "description": "Required. The plan in order. Elapsed is in seconds and hidden while pending."
       },
       {
@@ -625,11 +810,28 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the 1px ring."
+      },
+      {
+        "name": "steps[].reason",
+        "type": "string",
+        "description": "Why a step is blocked, was skipped or failed, under its label."
+      },
+      {
+        "name": "steps[].action",
+        "type": "ReactNode",
+        "description": "What gets a blocked step moving, such as a button."
+      },
+      {
+        "name": "steps[].added",
+        "type": "boolean",
+        "description": "Marks a step the agent added during the run. The header counts them."
       }
     ],
     "registryDependencies": [
+      "@poteto/badge",
       "@poteto/progress",
       "@poteto/spinner",
+      "@poteto/status-icon",
       "@poteto/tool-call"
     ]
   },
@@ -780,6 +982,155 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "agent-schedule",
+    "title": "Agent Schedule",
+    "description": "Set when an agent repeats a task, in plain words, and see how each run went",
+    "lead": "A schedule you can read as a sentence. Change it and the next three runs and the monthly cost follow before you save. It says so when it paused itself after failures, when a run was skipped, and when you are in another time zone than the schedule.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/agent-schedule.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "agent-schedule-1",
+        "title": "Every weekday morning",
+        "description": "Edit the days or the time and read the next runs before you save. One run was skipped, and says why"
+      },
+      {
+        "id": "agent-schedule-2",
+        "title": "A new schedule",
+        "description": "The 31st of every month, explained for shorter months. Every hour is more than this plan allows"
+      },
+      {
+        "id": "agent-schedule-3",
+        "title": "Paused itself, and a new time zone",
+        "description": "Three failures turned one schedule off. The other asks which clock to follow"
+      },
+      {
+        "id": "agent-schedule-4",
+        "title": "Narrow and paused",
+        "description": "The same card in 320px, with times written as 4:00 pm"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. What the agent does each time."
+      },
+      {
+        "name": "schedule",
+        "type": "Schedule",
+        "description": "Required. Hourly, daily, weekly or monthly, with times as 24 hour text such as 09:00."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "Required. Named the way people say it, such as Lisbon time."
+      },
+      {
+        "name": "plan",
+        "type": "SchedulePlan",
+        "description": "Required. The next runs and the cost in words, from your server. The component never reads the clock."
+      },
+      {
+        "name": "draftPlan",
+        "type": "SchedulePlan",
+        "description": "The same for the schedule being edited. Leave it out while you work it out, and Save waits."
+      },
+      {
+        "name": "onDraftChange",
+        "type": "(schedule: Schedule) => void",
+        "description": "Called when editing starts and on every change."
+      },
+      {
+        "name": "onSave",
+        "type": "(schedule: Schedule, overlap: ScheduleOverlap) => void",
+        "description": "Adds Edit. Called with the new schedule."
+      },
+      {
+        "name": "overlap",
+        "type": "\"skip\" | \"wait\"",
+        "default": "\"skip\"",
+        "description": "What happens when a run is due and the last one still goes."
+      },
+      {
+        "name": "status",
+        "type": "\"active\" | \"paused\" | \"stopped\"",
+        "default": "\"active\"",
+        "description": "Stopped means it turned itself off. Say why with reason."
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "description": "Why it turned itself off, and what to do."
+      },
+      {
+        "name": "runs",
+        "type": "ScheduleRun[]",
+        "default": "[]",
+        "description": "Past runs, newest first. The card shows three."
+      },
+      {
+        "name": "onActiveChange",
+        "type": "(active: boolean) => void",
+        "description": "Adds the switch."
+      },
+      {
+        "name": "onRunNow",
+        "type": "() => void",
+        "description": "Adds a button that runs the task once."
+      },
+      {
+        "name": "onOpenRun",
+        "type": "(run: ScheduleRun) => void",
+        "description": "Makes each past run a button."
+      },
+      {
+        "name": "zoneChange",
+        "type": "{ to: string; detail: string }",
+        "description": "Set it when the person is in another time zone than the schedule."
+      },
+      {
+        "name": "onZoneChange",
+        "type": "(choice: \"keep\" | \"move\") => void",
+        "description": "Adds the two answers to that."
+      },
+      {
+        "name": "isNew",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts in the editor, for a schedule that does not exist yet. Pass draftPlan with it."
+      },
+      {
+        "name": "formatTime",
+        "type": "(time: string) => string",
+        "description": "Writes the time of the sentence your way, such as 4:00 pm."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/native-select",
+      "@poteto/run-card",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/switch",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "agent-thinking",
     "title": "Agent Thinking",
     "description": "Tells people the assistant is working, and for how long",
@@ -920,8 +1271,7 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/templates/agent-workspace.tsx",
       "src/components/templates/workspace-history.tsx",
-      "src/components/templates/workspace-panel.tsx",
-      "src/components/templates/use-narrow.ts"
+      "src/components/templates/workspace-panel.tsx"
     ],
     "dependencies": [
       "lucide-react"
@@ -964,7 +1314,8 @@ export const catalog: CatalogMeta[] = [
       "@poteto/tabs",
       "@poteto/thread",
       "@poteto/toast",
-      "@poteto/tool-call"
+      "@poteto/tool-call",
+      "@poteto/workflow-canvas"
     ]
   },
   {
@@ -1085,6 +1436,242 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "alert-rules",
+    "title": "Alert Rules",
+    "description": "Decide when to wake someone, and see how often a rule would have fired before you save it",
+    "lead": "Each rule reads as a sentence. Open one and drag its threshold on the last 30 days of real values: the count and the marks follow, so a bad rule shows itself before it wakes anyone. Rules that fire now come first, noisy ones are pointed out with a calmer threshold, and quiet hours and snoozes are said in words.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/alert-rules.tsx",
+      "src/components/dashboard/alert-rules-editor.tsx",
+      "src/components/dashboard/alert-rules-preview.tsx",
+      "src/components/dashboard/alert-rules-model.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "alert-rules-1",
+        "title": "Six rules, one firing",
+        "description": "Spend is over its limit now. Drag the line, change the wait or snooze it"
+      },
+      {
+        "id": "alert-rules-2",
+        "title": "A noisy rule",
+        "description": "It fired so often that people stop reading it. One press takes the calmer threshold"
+      },
+      {
+        "id": "alert-rules-3",
+        "title": "Narrow",
+        "description": "The same rules in 360px, with a rule that lost its data"
+      },
+      {
+        "id": "alert-rules-4",
+        "title": "The first rule",
+        "description": "Nothing is set up yet. Add a rule and tune it against past values"
+      }
+    ],
+    "props": [
+      {
+        "name": "rules",
+        "type": "AlertRule[]",
+        "description": "Required. Metric, direction, threshold, wait in minutes, who hears about it, quiet hours, enabled and snoozedUntil."
+      },
+      {
+        "name": "metrics",
+        "type": "AlertMetric[]",
+        "description": "Required. The real values at an even step, with null where nothing was measured. Firing, no data and noisy are read from them."
+      },
+      {
+        "name": "people",
+        "type": "AlertPerson[]",
+        "description": "Required. People and channels a rule can tell."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "Required. IANA time zone for the dates, start times and quiet hours."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Alert rules\"",
+        "description": "Card title."
+      },
+      {
+        "name": "noisyAt",
+        "type": "number",
+        "default": "10",
+        "description": "How often a rule may go off in the series before it counts as noisy."
+      },
+      {
+        "name": "onSave",
+        "type": "(rule: AlertRule) => void",
+        "description": "Makes rules editable. Called for a changed rule and for a new one."
+      },
+      {
+        "name": "createRule",
+        "type": "() => AlertRule",
+        "description": "Adds New rule. Returns the rule the editor starts from, with a fresh id."
+      },
+      {
+        "name": "onDelete",
+        "type": "(id: string) => void",
+        "description": "Adds Delete, which asks once more."
+      },
+      {
+        "name": "onEnabledChange",
+        "type": "(id: string, enabled: boolean) => void",
+        "description": "Adds a switch to every rule."
+      },
+      {
+        "name": "onSnooze",
+        "type": "(id: string, length: AlertSnooze | null) => void",
+        "description": "Adds Snooze to rules that are firing. Null ends the snooze."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string",
+        "description": "Id of the rule that is open at the start."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Action, state and section attributes for the card. An action replaces New rule."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/confirm-button",
+      "@poteto/dashboard-panel",
+      "@poteto/dropdown-menu",
+      "@poteto/input",
+      "@poteto/native-select",
+      "@poteto/switch",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "annotation-queue",
+    "title": "Annotation Queue",
+    "description": "Grade agent answers one at a time with the number keys, and settle disagreements on the spot",
+    "lead": "One answer beside your rubric. Press a number to score a line and move to the next, Enter to save. Notes, skip, flag and undo each have a key and a button, and no key fires while you type. When another grader already scored the answer, theirs stays hidden until you save. If the two are far apart, you decide which one counts.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/annotation-queue.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "annotation-queue-1",
+        "title": "Grade with the keyboard",
+        "description": "Four answers left of 40, three scores each. The last score is open: focus the card and press a number"
+      },
+      {
+        "id": "annotation-queue-2",
+        "title": "Two graders disagree",
+        "description": "Both scores side by side with the other grader's note. Keep yours, take theirs or ask a third"
+      },
+      {
+        "id": "annotation-queue-3",
+        "title": "Narrow, with a short rubric",
+        "description": "Two and three point scales in 360px"
+      },
+      {
+        "id": "annotation-queue-4",
+        "title": "The queue is done",
+        "description": "What you graded, how often you agreed and where the set goes next. Undo still works"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "AnnotationItem[]",
+        "description": "Required. Question, answer, where it came from, and the grade another person gave, if any."
+      },
+      {
+        "name": "criteria",
+        "type": "AnnotationCriterion[]",
+        "description": "Required. The rubric. Each line has two to nine levels, worst first, one per number key."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Grade answers\"",
+        "description": "Card title."
+      },
+      {
+        "name": "gradedBefore",
+        "type": "number",
+        "default": "0",
+        "description": "Answers of this set graded before this visit. Counts toward the progress."
+      },
+      {
+        "name": "defaultGrades",
+        "type": "(AnnotationGrade & { id: string })[]",
+        "default": "[]",
+        "description": "Grades already given to these items, in order, so a reload picks up where it stopped."
+      },
+      {
+        "name": "defaultDraft",
+        "type": "AnnotationGrade",
+        "description": "A grade in progress for the first open answer."
+      },
+      {
+        "name": "disagreeAt",
+        "type": "number",
+        "default": "2",
+        "description": "Two scores this far apart count as a disagreement."
+      },
+      {
+        "name": "onGrade",
+        "type": "(item: AnnotationItem, grade: AnnotationGrade) => void",
+        "description": "Called when a grade is saved, with scores, note and flag."
+      },
+      {
+        "name": "onSkip",
+        "type": "(item: AnnotationItem) => void",
+        "description": "Called when an answer is skipped. Skipped answers come back at the end."
+      },
+      {
+        "name": "onUndo",
+        "type": "(item: AnnotationItem) => void",
+        "description": "Called when the last grade or skip is taken back."
+      },
+      {
+        "name": "onResolve",
+        "type": "(item: AnnotationItem, choice: AnnotationChoice) => void",
+        "description": "Stops at a disagreement and asks whose grade counts. Leave it out to grade on."
+      },
+      {
+        "name": "doneAction",
+        "type": "ReactNode",
+        "description": "Shown when the queue is done."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\" | \"onKeyDown\">",
+        "description": "State and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/kbd",
+      "@poteto/progress",
+      "@poteto/textarea"
+    ]
+  },
+  {
     "name": "answer-card",
     "title": "Answer Card",
     "description": "One frame for every answer, from loading to stale",
@@ -1185,6 +1772,411 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "api-reference",
+    "title": "API Reference",
+    "description": "API docs where you send the request on the page and watch the answer arrive",
+    "lead": "Each endpoint sits beside a form that sends it. A streamed answer shows every event with its time, and pointing at an event marks the words it carried. The same form writes the curl, TypeScript and Python for the values you typed.",
+    "tier": "template",
+    "category": "Site pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/api-reference.tsx",
+      "src/components/templates/api-reference-data.ts",
+      "src/components/templates/api-reference-code.ts",
+      "src/components/templates/api-reference-console.tsx",
+      "src/components/templates/api-reference-response.tsx",
+      "src/components/templates/api-reference-docs.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "HorizonX (concept): developer docs shell"
+    ],
+    "demos": [
+      {
+        "id": "api-reference-1",
+        "title": "A streamed answer",
+        "description": "Send it, then point at an event to see which words it carried. Set temperature to 2 to see a field error"
+      },
+      {
+        "id": "api-reference-2",
+        "title": "A key that does not work",
+        "description": "The error says what to do, and the test key gets you going again"
+      },
+      {
+        "id": "api-reference-3",
+        "title": "An endpoint on its way out",
+        "description": "A phone page with the last day it works and a link to what replaces it. No key yet"
+      },
+      {
+        "id": "api-reference-4",
+        "title": "A stream that breaks",
+        "description": "The words that arrived stay on the page next to what went wrong"
+      }
+    ],
+    "props": [
+      {
+        "name": "endpoints",
+        "type": "ApiEndpoint[]",
+        "default": "ENDPOINTS",
+        "description": "Method, path, fields, errors, events and an example response. The page, the form and the code all come from it."
+      },
+      {
+        "name": "params",
+        "type": "ApiParam[]",
+        "description": "On ApiEndpoint. A field with options becomes a select, a boolean becomes a switch, and required fields are checked before sending."
+      },
+      {
+        "name": "deprecated",
+        "type": "{ until: string; reason: string; replacement?: { id: string; label: string } }",
+        "description": "On ApiEndpoint. Says when it stops and links to what replaces it."
+      },
+      {
+        "name": "onSend",
+        "type": "(request: ApiRequest, signal: AbortSignal) => AsyncIterable<ApiReply>",
+        "default": "sampleSend",
+        "description": "Makes the call and yields status, event, body, error and done as they arrive. Stop aborts the signal."
+      },
+      {
+        "name": "defaultReply",
+        "type": "ApiReply[]",
+        "default": "RECORDED",
+        "description": "A reply shown on the first endpoint before anyone sends."
+      },
+      {
+        "name": "defaultEndpoint, onEndpointChange",
+        "type": "string, (id: string) => void",
+        "description": "The endpoint to open, and a call when it changes, for your router."
+      },
+      {
+        "name": "defaultApiKey",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Fills the key field, for people who are signed in. The code samples never contain it."
+      },
+      {
+        "name": "testKey",
+        "type": "string | null",
+        "default": "TEST_KEY",
+        "description": "A key anyone may use, offered beside the field. Null hides it."
+      },
+      {
+        "name": "brand",
+        "type": "{ name: string; mark?: ReactNode; href?: string }",
+        "description": "The name above the list of endpoints."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height and scrolls inside it."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/copy-button",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/native-select",
+      "@poteto/secret-field",
+      "@poteto/switch",
+      "@poteto/tabs",
+      "@poteto/textarea"
+    ]
+  },
+  {
+    "name": "app-frame",
+    "title": "App Frame",
+    "description": "Run a tool server's own interface in the chat, sealed off from your page",
+    "lead": "MCP Apps send a small interface along with a tool result. This runs it in a sandbox with no origin and no network, names the server it came from, and puts every tool call, link and permission it asks for in front of the person first.",
+    "tier": "generative",
+    "category": "Frame",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/app-frame.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "MCP Apps"
+    ],
+    "demos": [
+      {
+        "id": "app-frame-1",
+        "title": "Pickup slots",
+        "description": "A booking app whose tool call waits for approval, then reports back inside the frame"
+      },
+      {
+        "id": "app-frame-2",
+        "title": "Asking first",
+        "description": "A trail map that wants the clipboard, opens a link, and has its tracking pixel blocked"
+      },
+      {
+        "id": "app-frame-3",
+        "title": "When it goes wrong",
+        "description": "Loading, a crash at the start, and an app that tried to swap itself for another page"
+      },
+      {
+        "id": "app-frame-4",
+        "title": "Taller than the thread",
+        "description": "A long list in a narrow panel that scrolls until you ask for all of it"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The heading of the card."
+      },
+      {
+        "name": "server",
+        "type": "{ name: string; icon?: ReactNode }",
+        "description": "Required. The server that owns the interface. Always shown outside the frame."
+      },
+      {
+        "name": "html",
+        "type": "string",
+        "description": "The HTML of the ui:// resource. Leave it out while it loads."
+      },
+      {
+        "name": "csp",
+        "type": "AppCsp",
+        "description": "Domains from _meta.ui.csp the app may reach. Without it the app has no network at all."
+      },
+      {
+        "name": "permissions",
+        "type": "AppPermission[]",
+        "default": "[]",
+        "description": "Rights the app declared. The person allows them, and the app reloads with them."
+      },
+      {
+        "name": "sandbox",
+        "type": "AppSandboxToken[]",
+        "default": "[]",
+        "description": "Extra rights on top of allow-scripts: forms, modals or downloads. The type leaves out allow-same-origin."
+      },
+      {
+        "name": "proxy",
+        "type": "string",
+        "description": "Address of an MCP Apps sandbox proxy on another origin. Needed for camera, microphone and location, which browsers refuse to a frame without an origin."
+      },
+      {
+        "name": "toolInput",
+        "type": "Record<string, unknown>",
+        "description": "Arguments of the tool call, sent to the app once it starts."
+      },
+      {
+        "name": "toolResult",
+        "type": "unknown",
+        "description": "Result of the tool call, sent when the app starts and again when it changes."
+      },
+      {
+        "name": "onToolCall",
+        "type": "(call: AppToolCall) => Promise<unknown>",
+        "description": "Runs a tool the app asked for, after approval. The app gets the result, or the message of the error."
+      },
+      {
+        "name": "needsApproval",
+        "type": "(call: AppToolCall) => boolean",
+        "default": "() => true",
+        "description": "Return false for calls that may run without asking."
+      },
+      {
+        "name": "onPermission",
+        "type": "(permissions: AppPermission[], allowed: boolean) => void",
+        "description": "Called with the answer of the person."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "240",
+        "description": "Room kept while loading, in px."
+      },
+      {
+        "name": "maxHeight",
+        "type": "number",
+        "default": "480",
+        "description": "Taller apps scroll until the person opens them fully."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "A problem your app found. Replaces the frame."
+      },
+      {
+        "name": "onReload",
+        "type": "() => void",
+        "description": "Called by Reload and Retry, after the frame starts over."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/skeleton",
+      "@poteto/tool-approval"
+    ],
+    "shared": [
+      "src/catalog/app-frame/apps.ts"
+    ]
+  },
+  {
+    "name": "artifact-panel",
+    "title": "Artifact Panel",
+    "description": "Keep a document or component beside the chat while the agent works on it",
+    "lead": "A panel for the thing you and an agent make together. Pick a part or select some text and say what should change. Every change is a version you can go back to. When you and the agent change the same part at once, you choose which text stays.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/artifact-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "artifact-panel-1",
+        "title": "A plan with four versions",
+        "description": "Press Change on a part, or select some words, then ask. Step back through the versions to compare"
+      },
+      {
+        "id": "artifact-panel-2",
+        "title": "Both changed the same part",
+        "description": "The assistant finished while you were typing. Choose one text and keep both in the history"
+      },
+      {
+        "id": "artifact-panel-3",
+        "title": "Preview failed",
+        "description": "Read the code, ask for a fix, or open the last version that worked"
+      },
+      {
+        "id": "artifact-panel-4",
+        "title": "Opened from a message",
+        "description": "A card in the chat opens the panel in the same narrow column"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. Names the artifact."
+      },
+      {
+        "name": "state",
+        "type": "ArtifactState",
+        "description": "Required. One of writing, saved, edited, stopped, failed or conflict, each with its own data."
+      },
+      {
+        "name": "versions",
+        "type": "ArtifactVersion[]",
+        "description": "Required. Oldest first, each with who made it, a note and a time in words."
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "description": "Required. The id of the version on screen."
+      },
+      {
+        "name": "onVersionChange",
+        "type": "(id: string) => void",
+        "description": "Required. Render that version as children."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The rendered artifact. The panel never turns agent text into markup, so put generated pages in a sandbox such as Web Preview."
+      },
+      {
+        "name": "kind",
+        "type": "\"document\" | \"page\" | \"component\"",
+        "default": "\"document\"",
+        "description": "A document gets a reading column. The others fill the panel and can switch to code."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "The text behind the artifact. Adds Copy, and the code view for pages and components."
+      },
+      {
+        "name": "onAsk",
+        "type": "(request: string, target?: ArtifactTarget) => void",
+        "description": "Adds the request field. The target holds the part and the selected text."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Turns the send button into a stop button while the agent writes."
+      },
+      {
+        "name": "onRestore",
+        "type": "(id: string) => void",
+        "description": "Adds Restore on older versions. Add a new version at the end, so nothing is lost."
+      },
+      {
+        "name": "onFix",
+        "type": "(reason: string) => void",
+        "description": "Adds Ask for a fix when the preview failed."
+      },
+      {
+        "name": "onResolve",
+        "type": "(choices: Record<string, ArtifactChoice>) => void",
+        "description": "Called with yours or agents for each clash."
+      },
+      {
+        "name": "onDownload",
+        "type": "() => void",
+        "description": "Adds a download button."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "Adds a close button, and Escape while the request field is empty. Move the focus back to what opened the panel."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the panel."
+      },
+      {
+        "name": "ArtifactPart id",
+        "type": "string",
+        "description": "Required. Wrap a part of the artifact in it so people can ask about that part."
+      },
+      {
+        "name": "ArtifactPart label",
+        "type": "string",
+        "description": "Required. Names the part in the request."
+      },
+      {
+        "name": "ArtifactPart changed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks a part that is new or different in this version."
+      },
+      {
+        "name": "ArtifactCard open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the card in the message whose artifact is in the panel."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/composer",
+      "@poteto/copy-button",
+      "@poteto/dropdown-menu",
+      "@poteto/radio-group",
+      "@poteto/status-icon",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "ask-ai-palette",
     "title": "Ask AI Palette",
     "description": "A command palette that searches the docs or answers with AI",
@@ -1255,6 +2247,176 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "ask-dashboard",
+    "title": "Ask Dashboard",
+    "description": "Ask a question about your data, check the query, and pin the answer to a dashboard",
+    "lead": "A question becomes a chart or a table with its time range, row count and query in view. Correct what counts as revenue from a menu, edit the query, or pin the answer. Each pinned tile keeps its question, its place and its last good numbers when a refresh fails.",
+    "tier": "template",
+    "category": "Builders",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/ask-dashboard.tsx",
+      "src/components/templates/ask-dashboard-data.ts",
+      "src/components/templates/ask-dashboard-turn.tsx",
+      "src/components/templates/ask-dashboard-basis.tsx",
+      "src/components/templates/ask-dashboard-board.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Tremor (concept): Chart compositions"
+    ],
+    "demos": [
+      {
+        "id": "ask-dashboard-1",
+        "title": "Weekly review",
+        "description": "Change how refunds are counted, then pin the answer and move it on the dashboard"
+      },
+      {
+        "id": "ask-dashboard-2",
+        "title": "When it cannot answer",
+        "description": "No access, no rows, a costly query that waits for a yes, and tiles that failed or went stale"
+      },
+      {
+        "id": "ask-dashboard-3",
+        "title": "First question",
+        "description": "An empty dashboard. Pick a question, watch it run, then pin the answer"
+      },
+      {
+        "id": "ask-dashboard-4",
+        "title": "Phone width",
+        "description": "Asking and the dashboard take turns in one column"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The dashboard's name."
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "description": "Required. Where the numbers come from and how fresh they are, as text."
+      },
+      {
+        "name": "turns",
+        "type": "AskTurn[]",
+        "description": "Required. Questions in order. Each has a status, and once known its query, assumptions, answer, note and fixes."
+      },
+      {
+        "name": "tiles",
+        "type": "AskTile[]",
+        "description": "Required. Pinned answers in order. A stale or failed tile keeps its last good numbers."
+      },
+      {
+        "name": "suggestions",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Questions to start from while nothing has been asked."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows placeholder tiles while the saved dashboard loads."
+      },
+      {
+        "name": "offline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps the numbers readable and turns off asking and refreshing."
+      },
+      {
+        "name": "defaultPane",
+        "type": "\"ask\" | \"board\"",
+        "default": "\"ask\"",
+        "description": "Which half shows first when there is room for one."
+      },
+      {
+        "name": "onAsk",
+        "type": "(question: string) => void",
+        "description": "A new question. Add a turn with the status writing."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Stop the question that is being written or run."
+      },
+      {
+        "name": "onNewQuestion",
+        "type": "() => void",
+        "description": "Adds the New button, which starts an empty conversation."
+      },
+      {
+        "name": "onRunQuery",
+        "type": "(id: string, sql: string) => void",
+        "description": "The person edited the query of a turn or a tile. Your server must still check what they may read."
+      },
+      {
+        "name": "onCorrect",
+        "type": "(id: string, assumption: string, value: string) => void",
+        "description": "The person changed an assumption of a turn or a tile. Run it again with that choice."
+      },
+      {
+        "name": "onFix",
+        "type": "(id: string, fix: string) => void",
+        "description": "One of the ways forward on a turn was pressed."
+      },
+      {
+        "name": "onKindChange",
+        "type": "(id: string, kind: \"line\" | \"bar\" | \"donut\") => void",
+        "description": "Adds the chart type switch."
+      },
+      {
+        "name": "onPin",
+        "type": "(id: string) => void",
+        "description": "Adds Pin to dashboard. Set pin to saving, then to pinned once the tile is stored."
+      },
+      {
+        "name": "onRefresh",
+        "type": "(ids: string[]) => void",
+        "description": "Refresh one tile, or all of them."
+      },
+      {
+        "name": "onTilesChange",
+        "type": "(tiles: AskTile[]) => void",
+        "description": "Called after a move, a change of width, a removal or its undo."
+      },
+      {
+        "name": "onRetryConnection",
+        "type": "() => void",
+        "description": "Adds a retry to the offline notice."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/chart-answer",
+      "@poteto/code-block",
+      "@poteto/collapsible",
+      "@poteto/composer",
+      "@poteto/connection-status",
+      "@poteto/dropdown-menu",
+      "@poteto/empty",
+      "@poteto/empty-state",
+      "@poteto/message",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/suggestions",
+      "@poteto/table-answer",
+      "@poteto/textarea",
+      "@poteto/thread",
+      "@poteto/toast",
+      "@poteto/toggle-group"
+    ],
+    "shared": [
+      "src/catalog/ask-dashboard/use-harbor.ts"
+    ]
+  },
+  {
     "name": "aspect-ratio",
     "title": "Aspect Ratio",
     "description": "Keeps media at a fixed shape at any width",
@@ -1315,7 +2477,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/assistant-modal-host.tsx",
       "src/components/templates/assistant-modal-chat.ts",
       "src/components/templates/assistant-modal-data.ts",
-      "src/components/templates/use-narrow.ts",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -1368,7 +2529,8 @@ export const catalog: CatalogMeta[] = [
       "@poteto/suggestions",
       "@poteto/table",
       "@poteto/thread",
-      "@poteto/typing-indicator"
+      "@poteto/typing-indicator",
+      "@poteto/workflow-canvas"
     ]
   },
   {
@@ -1408,22 +2570,135 @@ export const catalog: CatalogMeta[] = [
         "id": "attachments-3",
         "title": "Failed upload",
         "description": "A finished document beside a PDF that failed, marked in red with the reason in place of its size"
+      },
+      {
+        "id": "attachments-4",
+        "title": "Why it failed",
+        "description": "Each file says why it failed, and only the one that can work the next time offers Retry"
       }
     ],
     "props": [
       {
         "name": "items",
         "type": "ComposerAttachment[]",
-        "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+        "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error with a reason (too-large, wrong-type, connection) or your own reasonText."
       },
       {
         "name": "onRemove",
         "type": "(id: string) => void",
         "description": "Shows the remove button on every tile."
+      },
+      {
+        "name": "onRetry",
+        "type": "(id: string) => void",
+        "description": "Shows Retry on failed files, except those that are too large or of the wrong type."
       }
     ],
     "registryDependencies": [
       "@poteto/button"
+    ]
+  },
+  {
+    "name": "audio-trim",
+    "title": "Audio Trim",
+    "description": "Keep one part of a recording, with exact times and a button that cuts silence",
+    "lead": "Two handles on the waveform pick the part to keep, to a tenth of a second by key. Play only that part before you send it, or cut the silence at both ends in one press. It draws the loudness you give it and never loads or decodes audio itself.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/audio-trim.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "React Bits trim range (concept)",
+      "bencho audio trim (concept)"
+    ],
+    "demos": [
+      {
+        "id": "audio-trim-1",
+        "title": "A voice note",
+        "description": "Drag the handles or use the arrow keys, play the kept part, then send it"
+      },
+      {
+        "id": "audio-trim-2",
+        "title": "Shortest and longest",
+        "description": "A voice sample of 10 to 30 seconds that says when it reaches a limit"
+      },
+      {
+        "id": "audio-trim-3",
+        "title": "Not ready to trim",
+        "description": "Decoding, no sound found, and one that failed and works on the next try"
+      },
+      {
+        "id": "audio-trim-4",
+        "title": "Narrow",
+        "description": "In 300 pixels, with silence at both ends to cut"
+      }
+    ],
+    "props": [
+      {
+        "name": "peaks",
+        "type": "number[]",
+        "description": "Loudness from 0 to 1, evenly spaced. Leave out while decoding."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Required. Length of the recording in seconds."
+      },
+      {
+        "name": "value",
+        "type": "[start, end]",
+        "description": "The kept part in seconds. Pairs with onValueChange."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0.5",
+        "description": "Shortest part in seconds. max sets the longest."
+      },
+      {
+        "name": "playing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows Pause. Your audio element does the playing."
+      },
+      {
+        "name": "time",
+        "type": "number",
+        "description": "Where playback is, in seconds. Draws the playhead."
+      },
+      {
+        "name": "onPlayingChange",
+        "type": "(playing: boolean) => void",
+        "description": "Play from the start of the part, or stop. Called with false at its end."
+      },
+      {
+        "name": "failed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Says the recording could not be read."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a button when it failed or holds no sound."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Buttons that use the result, such as Send."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner"
+    ],
+    "shared": [
+      "src/catalog/audio-trim/recording.ts"
     ]
   },
   {
@@ -1662,6 +2937,110 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "background-run",
+    "title": "Background Run",
+    "description": "Leave a long job running, then find its result waiting in the same place",
+    "lead": "One card carries a job from the queue to its result. It counts finished steps and gives a time range instead of a made up percentage, asks when it needs you, and says so when it finished while you were away.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/background-run.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "background-run-1",
+        "title": "Two jobs in a thread",
+        "description": "One finished while you were away with its files ready, one still working"
+      },
+      {
+        "id": "background-run-2",
+        "title": "Waiting, failed and queued",
+        "description": "Answer a question, retry from the step that failed, or cancel before it starts"
+      },
+      {
+        "id": "background-run-3",
+        "title": "From queue to result",
+        "description": "The card moves through a whole job and stops to ask you something"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. What the job is."
+      },
+      {
+        "name": "state",
+        "type": "BackgroundRunState",
+        "description": "Required. A type of queued, running, needs-you, finished, failed or cancelled, with the values that state needs, such as step, done and total."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The result, shown once finished. RunRow lines up with the head."
+      },
+      {
+        "name": "onAnswer",
+        "type": "() => void",
+        "description": "Shows Answer when the job needs a person."
+      },
+      {
+        "name": "onCollect",
+        "type": "() => void",
+        "description": "Shows the button that brings the result into the chat."
+      },
+      {
+        "name": "collectLabel",
+        "type": "string",
+        "default": "\"Add to chat\"",
+        "description": "Text of that button."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Retries the failed step, or starts a cancelled job again."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "Shows Cancel, which asks once more first."
+      },
+      {
+        "name": "onOpen",
+        "type": "() => void",
+        "description": "Shows Open run."
+      },
+      {
+        "name": "notify",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the person gets told when it is done."
+      },
+      {
+        "name": "onNotifyChange",
+        "type": "(notify: boolean) => void",
+        "description": "Shows the Notify me toggle."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/run-card",
+      "@poteto/status-icon",
+      "@poteto/toggle"
+    ]
+  },
+  {
     "name": "badge",
     "title": "Badge",
     "description": "Small pills for counts, labels and status",
@@ -1720,6 +3099,339 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "banner",
+    "title": "Banner",
+    "description": "One line at the top for news, an outage, a trial that ends or a read only mode",
+    "lead": "A strip for what everyone on the page has to know. Several of them share one line with the most urgent first, and it never turns by itself. It is there from the first paint and keeps its height as you step through, so the page does not jump.",
+    "tier": "base",
+    "category": "Feedback",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/banner.tsx"
+    ],
+    "dependencies": [
+      "class-variance-authority",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc announcement bar (concept)",
+      "transitions.dev banner stacking (concept)"
+    ],
+    "demos": [
+      {
+        "id": "banner-1",
+        "title": "Three in one line",
+        "description": "An outage, a trial and some news, ranked by urgency, each with one action"
+      },
+      {
+        "id": "banner-2",
+        "title": "Tones",
+        "description": "Read only, a budget nearly spent, an outage and its end"
+      },
+      {
+        "id": "banner-3",
+        "title": "An outage from start to end",
+        "description": "Read out as it appears, checks again, then says it is over"
+      },
+      {
+        "id": "banner-4",
+        "title": "In a narrow panel",
+        "description": "Wraps to a few lines, and one that cannot be dismissed"
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"warn\" | \"destructive\" | \"ok\"",
+        "default": "\"default\"",
+        "description": "The tone, with the same names as Alert. In a queue it also sets the order."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "The few words that matter most. children holds the rest of the line."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "One button or link."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Folds the banner away or back. Without it, the close button hides it."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Shows the close button. Store the answer, and read it on the server so the banner is never drawn."
+      },
+      {
+        "name": "announce",
+        "type": "\"off\" | \"status\" | \"alert\"",
+        "default": "\"off\"",
+        "description": "Read out when it appears. Use alert only for an outage that has just started."
+      },
+      {
+        "name": "BannerQueue items",
+        "type": "BannerItem[]",
+        "description": "Required. The same fields with an id, and dismissible set to false for one that has to stay."
+      },
+      {
+        "name": "BannerQueue onDismiss",
+        "type": "(id: string) => void",
+        "description": "Called with the id. Leave that item out of items next time."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
+  },
+  {
+    "name": "benchmark-section",
+    "title": "Benchmark Section",
+    "description": "Model results with a source, a date and settings behind every figure",
+    "lead": "Bars start at zero, your model is marked, and the best score is named even when it is not yours. A missing score says so instead of drawing a zero. The same figures switch to a table.",
+    "tier": "section",
+    "category": "Proof",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/benchmark-section.tsx",
+      "src/components/sections/benchmark-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "benchmark-section-1",
+        "title": "Three tests, three metrics",
+        "description": "Invented models compared on accuracy, time and cost, with two missing scores"
+      },
+      {
+        "id": "benchmark-section-2",
+        "title": "Table view",
+        "description": "Cost per test as rows, with the source and settings beside each one"
+      },
+      {
+        "id": "benchmark-section-3",
+        "title": "One test",
+        "description": "A fictional release against the one before it, in a narrow column"
+      }
+    ],
+    "props": [
+      {
+        "name": "models",
+        "type": "BenchmarkModel[]",
+        "default": "BENCHMARK_MODELS",
+        "description": "Models of id, name and detail. own marks yours."
+      },
+      {
+        "name": "metrics",
+        "type": "BenchmarkMetric[]",
+        "default": "BENCHMARK_METRICS",
+        "description": "Tabs of label, better, max, units and results. Each result needs scores, source, date and settings."
+      },
+      {
+        "name": "defaultMetric",
+        "type": "string",
+        "default": "the first metric",
+        "description": "The metric shown at first."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"chart\" | \"table\"",
+        "default": "\"chart\"",
+        "description": "The view shown at first."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "A line under the figures. The built in example data always adds that it is invented."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/table",
+      "@poteto/tabs",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "bento-section",
+    "title": "Bento Section",
+    "description": "Product ideas in one asymmetric grid, each shown by a working component",
+    "lead": "Every tile holds a real part of the library: a plan that runs, a diff that passes its tests, an approval you can press. Scenes play once when they scroll into view and rest on the finished frame. Tiles keep their reading order at every width.",
+    "tier": "section",
+    "category": "Features",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/bento-section.tsx",
+      "src/components/sections/bento-section-scenes.tsx",
+      "src/components/sections/marketing-copy.tsx",
+      "src/components/sections/use-scene.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "bento-section-1",
+        "title": "Six tiles",
+        "description": "A plan, a diff, sources, spend, an approval you can press and a voice reply"
+      },
+      {
+        "id": "bento-section-2",
+        "title": "Linked tiles",
+        "description": "The whole tile opens a page, while the buttons inside keep working"
+      },
+      {
+        "id": "bento-section-3",
+        "title": "Your own scenes",
+        "description": "Shipped scenes beside custom ones, in a narrow column"
+      }
+    ],
+    "props": [
+      {
+        "name": "tiles",
+        "type": "BentoTile[]",
+        "default": "BENTO_TILES",
+        "description": "Tiles of id, title, description, size, href and scene. Any React node can be a scene."
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"wide\" | \"tall\"",
+        "default": "\"small\"",
+        "description": "On BentoTile. Tall takes two rows from two columns up. Wide takes two columns once there are three."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "On BentoTile. Makes the whole tile a link and leaves the controls inside it usable."
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The quiet line above the headline. Pass null to hide it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-plan",
+      "@poteto/button",
+      "@poteto/code-diff",
+      "@poteto/composer",
+      "@poteto/inline-citation",
+      "@poteto/message",
+      "@poteto/number-ticker",
+      "@poteto/sources",
+      "@poteto/status-icon",
+      "@poteto/tool-approval",
+      "@poteto/tool-call",
+      "@poteto/voice-orb"
+    ]
+  },
+  {
+    "name": "blog-section",
+    "title": "Blog Section",
+    "description": "Posts as a readable list, led by one large story, with categories and search",
+    "lead": "The layout is set in type, so it looks finished when no post has artwork and makes room when one does. Categories and search narrow the list in place, and a search with no match offers a way back.",
+    "tier": "section",
+    "category": "Content",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/blog-section.tsx",
+      "src/components/sections/blog-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "blog-section-1",
+        "title": "Lead story and list",
+        "description": "Seven posts with categories, search and a button for the rest"
+      },
+      {
+        "id": "blog-section-2",
+        "title": "Read next",
+        "description": "Three rows with no lead story or filters, for the end of another page"
+      },
+      {
+        "id": "blog-section-3",
+        "title": "Every length",
+        "description": "Very long, very short and unbreakable titles in a narrow column"
+      }
+    ],
+    "props": [
+      {
+        "name": "posts",
+        "type": "BlogPost[]",
+        "default": "BLOG_POSTS",
+        "description": "Posts of id, title, excerpt, category, date, minutes and href, with an optional author and image."
+      },
+      {
+        "name": "featured",
+        "type": "string | null",
+        "default": "the first post",
+        "description": "The id of the post to lead with. Pass null for a plain list."
+      },
+      {
+        "name": "filters",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the category switch and the search field."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "4",
+        "description": "Posts shown before Show more."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/input-group",
+      "@poteto/toggle-group"
+    ]
   },
   {
     "name": "branch-switcher",
@@ -1914,6 +3626,114 @@ export const catalog: CatalogMeta[] = [
       "@poteto/select",
       "@poteto/table",
       "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "budget-gate",
+    "title": "Budget Gate",
+    "description": "Stop a run at its spending limit, then choose how it goes on",
+    "lead": "The bar shows what is spent, what finishing should cost as a range, and where the limit falls. At the limit the run pauses and puts real choices side by side: raise it, finish with a cheaper model, or stop and keep what is done. The button always names what it will do.",
+    "tier": "ai",
+    "category": "Observability",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/budget-gate.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "budget-gate-1",
+        "title": "Paused at the limit",
+        "description": "Pick a way forward and see the run go on or stop"
+      },
+      {
+        "id": "budget-gate-2",
+        "title": "Before and after the gate",
+        "description": "On budget, close to the limit, finished under it, and stopped"
+      },
+      {
+        "id": "budget-gate-3",
+        "title": "A run that hits its limit",
+        "description": "Spending climbs file by file until the gate closes"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "BudgetState",
+        "description": "Required. A type of running, paused, stopped or finished."
+      },
+      {
+        "name": "spent",
+        "type": "number",
+        "description": "Required. Cost so far."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "description": "Required. Where the run pauses itself."
+      },
+      {
+        "name": "toFinish",
+        "type": "[low: number, high: number]",
+        "description": "What finishing should cost on top of spent."
+      },
+      {
+        "name": "progress",
+        "type": "string",
+        "description": "How far the work is, such as 6 of 9 reports written."
+      },
+      {
+        "name": "raiseTo",
+        "type": "number[]",
+        "description": "New limits to offer. Each says whether it covers the estimate."
+      },
+      {
+        "name": "cheaper",
+        "type": "{ model: string; toFinish: [number, number]; tradeoff?: string }",
+        "description": "Offers to finish with a cheaper model, and says what that costs in quality."
+      },
+      {
+        "name": "keeps",
+        "type": "string",
+        "description": "What the person keeps after stopping."
+      },
+      {
+        "name": "onDecide",
+        "type": "(decision: BudgetDecision) => void",
+        "description": "A type of raise with the new limit, switch or stop."
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "description": "The last decision, shown while the run goes on."
+      },
+      {
+        "name": "warnAt",
+        "type": "number",
+        "default": "0.8",
+        "description": "Share of the limit where the card starts to warn."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"USD\"",
+        "description": "Currency code for every amount."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/radio-group",
+      "@poteto/run-card",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -2169,7 +3989,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/canvas-chat-turns.tsx",
       "src/components/templates/canvas-chat-data.ts",
       "src/components/templates/use-canvas-chat.ts",
-      "src/components/templates/use-narrow.ts",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -2231,7 +4050,8 @@ export const catalog: CatalogMeta[] = [
       "@poteto/streaming-text",
       "@poteto/suggestions",
       "@poteto/thread",
-      "@poteto/toggle-group"
+      "@poteto/toggle-group",
+      "@poteto/workflow-canvas"
     ]
   },
   {
@@ -2918,6 +4738,289 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "checkout-card",
+    "title": "Checkout Card",
+    "description": "Let an assistant buy something only after a clear yes to one exact total",
+    "lead": "A yes covers one total from one seller. If either changes, the button asks you to accept the new one before it can pay. The card adds up the lines itself and stops when they do not match, and card numbers stay with your payment provider.",
+    "tier": "generative",
+    "category": "Commerce",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/checkout-card.tsx",
+      "src/components/generative/checkout-card-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Orb UI checkout card (concept)",
+      "assistant-ui cart and receipt (concept)"
+    ],
+    "demos": [
+      {
+        "id": "checkout-card-1",
+        "title": "Ready to pay",
+        "description": "Three items, two saved cards and the total next to the button"
+      },
+      {
+        "id": "checkout-card-2",
+        "title": "The price moved",
+        "description": "Delivery now costs $5.50, so the new total needs its own yes"
+      },
+      {
+        "id": "checkout-card-3",
+        "title": "Sold out",
+        "description": "Remove the item that is gone, wait for a new total, then accept it"
+      },
+      {
+        "id": "checkout-card-4",
+        "title": "Declined, then a bank check",
+        "description": "A new card in the provider's own form, on a phone's width"
+      },
+      {
+        "id": "checkout-card-5",
+        "title": "Afterwards",
+        "description": "The receipt, a refund and a purchase you turned down"
+      }
+    ],
+    "props": [
+      {
+        "name": "order",
+        "type": "CheckoutOrder",
+        "description": "The shop's quote: id, seller, items, charges, total, currency, delivery and terms. Without it the card shows loading."
+      },
+      {
+        "name": "status",
+        "type": "CheckoutStatus",
+        "default": "{ type: \"ready\" }",
+        "description": "One of ready, checking, paying, verify, paid, declined, refunded or cancelled, with what each one needs."
+      },
+      {
+        "name": "seenTotal",
+        "type": "number",
+        "description": "The total the person saw before, if the price has moved since then. A total that changes while the card is open is caught without it."
+      },
+      {
+        "name": "methods",
+        "type": "CheckoutMethod[]",
+        "description": "Saved ways to pay, such as \"Visa ending 4242\"."
+      },
+      {
+        "name": "payment",
+        "type": "ReactNode",
+        "description": "Your payment provider's own element. The card never asks for a card number itself."
+      },
+      {
+        "name": "paymentReady",
+        "type": "boolean",
+        "default": "true",
+        "description": "Set false until the provider's element says it is complete."
+      },
+      {
+        "name": "provider",
+        "type": "string",
+        "description": "Who handles the payment. Adds a line that says so."
+      },
+      {
+        "name": "onPay",
+        "type": "(approval: CheckoutApproval) => void",
+        "description": "Called with the quote id, seller, total, currency and method the person agreed to. Refuse it on the server if the quote has changed."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "Adds a Do not buy button."
+      },
+      {
+        "name": "onRefresh",
+        "type": "() => void",
+        "description": "Adds a button that asks for a new quote when the numbers are wrong or something is sold out."
+      },
+      {
+        "name": "onRemoveItem",
+        "type": "(id: string) => void",
+        "description": "Adds Remove to sold out items. Send back a new quote afterwards."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "The shared answer card states, for when the tool itself is loading or failed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/copy-button",
+      "@poteto/radio-group",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
+    ]
+  },
+  {
+    "name": "checkpoint-timeline",
+    "title": "Checkpoint Timeline",
+    "description": "Go back to a good point in a run without losing the work since",
+    "lead": "Before anything moves, each checkpoint lists what goes back and what no restore can take back, such as a sent email. Restore the files, the chat or both. The attempt you left is folded away, not deleted, and the restore itself can be undone.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/checkpoint-timeline.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "checkpoint-timeline-1",
+        "title": "Preview, restore, undo",
+        "description": "See what goes back and what stays, restore it, then change your mind"
+      },
+      {
+        "id": "checkpoint-timeline-2",
+        "title": "Two attempts",
+        "description": "The attempt left behind by a restore stays in the list, one press away"
+      },
+      {
+        "id": "checkpoint-timeline-3",
+        "title": "Restoring in a narrow panel",
+        "description": "One restore in progress, the rest locked until it ends"
+      }
+    ],
+    "props": [
+      {
+        "name": "checkpoints",
+        "type": "Checkpoint[]",
+        "description": "Required. Newest first, each with an id, label and formatted time. returns lists what a restore brings back, stays lists what it cannot."
+      },
+      {
+        "name": "currentId",
+        "type": "string",
+        "description": "Required. The checkpoint the work is at now."
+      },
+      {
+        "name": "onRestore",
+        "type": "(id: string, scope: \"both\" | \"files\" | \"chat\") => void",
+        "description": "Required. Runs when the person confirms from the preview."
+      },
+      {
+        "name": "restoringId",
+        "type": "string",
+        "description": "The checkpoint being restored. The others lock until it clears."
+      },
+      {
+        "name": "restored",
+        "type": "{ label: string; scope: RestoreScope }",
+        "description": "Shows where the work is after a restore."
+      },
+      {
+        "name": "onUndoRestore",
+        "type": "() => void",
+        "description": "Shows Undo after a restore."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string",
+        "description": "The checkpoint whose preview starts open."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Checkpoints\"",
+        "description": "Heading of the card."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/run-card",
+      "@poteto/status-icon",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "claim-check",
+    "title": "Claim Check",
+    "description": "Shows which sentences of an answer have a source, and which do not",
+    "lead": "Every claim carries its own icon and line, so nothing depends on color. Open one to read the answer beside the passage it came from, step through the doubtful ones, and put the corrected sentence in place.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/claim-check.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "claim-check-1",
+        "title": "Three claims to look at",
+        "description": "A date the source contradicts, a half truth and a claim nobody made"
+      },
+      {
+        "id": "claim-check-2",
+        "title": "Checking live",
+        "description": "Claims settle one by one until each has a source"
+      },
+      {
+        "id": "claim-check-3",
+        "title": "Doubtful only",
+        "description": "Supported text steps back in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "answer",
+        "type": "(string | Claim)[]",
+        "description": "Required. The answer in order: plain strings, and claims with a verdict of checking, supported, partly, contradicted or unsupported. A \"\\n\\n\" string starts a paragraph."
+      },
+      {
+        "name": "defaultClaimId",
+        "type": "string",
+        "description": "The claim whose evidence starts open."
+      },
+      {
+        "name": "defaultDoubtful",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with supported text stepped back."
+      },
+      {
+        "name": "onCorrect",
+        "type": "(claim: Claim) => void",
+        "description": "Put the correction in place of the claim. Shows the button on claims that have one."
+      },
+      {
+        "name": "onRemove",
+        "type": "(claim: Claim) => void",
+        "description": "Take the sentence out of the answer."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/run-card",
+      "@poteto/sources",
+      "@poteto/status-icon",
+      "@poteto/toggle"
+    ]
+  },
+  {
     "name": "code-block",
     "title": "Code Block",
     "description": "Highlighted code that streams in cleanly and copies in one press",
@@ -3036,6 +5139,11 @@ export const catalog: CatalogMeta[] = [
         "id": "code-diff-3",
         "title": "Changed files",
         "description": "Three files under a total count, with only the first one open"
+      },
+      {
+        "id": "code-diff-4",
+        "title": "Hidden characters",
+        "description": "Characters that can make code read one way and run another are spelled out"
       }
     ],
     "props": [
@@ -3103,6 +5211,119 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/code-block"
+    ]
+  },
+  {
+    "name": "code-runner",
+    "title": "Code Runner",
+    "description": "Edit and run code from an agent, with its output, charts and files below",
+    "lead": "Generated code you can change and run in place. Output from before an edit is marked as old, the failing line is lit, and an error goes back to the agent in one press. Your app runs the code and passes the result in.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/code-runner.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Notebook cells"
+    ],
+    "demos": [
+      {
+        "id": "code-runner-1",
+        "title": "Edit and run again",
+        "description": "Change WEEKS to 12. The old chart fades until you run the code again"
+      },
+      {
+        "id": "code-runner-2",
+        "title": "Failed, then fixed",
+        "description": "The failing line is lit, and Fix with agent sends the error and runs the new code"
+      },
+      {
+        "id": "code-runner-3",
+        "title": "Asks for input",
+        "description": "A read-only script that stops for a number, then carries on"
+      },
+      {
+        "id": "code-runner-4",
+        "title": "Limits",
+        "description": "A loop that hit the time limit with its output cut, a memory limit, and a cold start"
+      }
+    ],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "description": "Required. The code on screen."
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "description": "Required. Shown in the header and used in labels."
+      },
+      {
+        "name": "onCodeChange",
+        "type": "(code: string) => void",
+        "description": "Makes the code editable."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "\"python\"",
+        "description": "Language for highlighting."
+      },
+      {
+        "name": "run",
+        "type": "CodeRun",
+        "description": "The latest run: status, the code it used, output, time, files and the limit it hit."
+      },
+      {
+        "name": "onRun",
+        "type": "(code: string) => void",
+        "description": "Adds Run. Also called by Ctrl or Command with Enter in the editor."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Called by Stop, which takes the place of Run while the code runs."
+      },
+      {
+        "name": "onInput",
+        "type": "(value: string) => void",
+        "description": "Receives what the person typed when the program waits for input."
+      },
+      {
+        "name": "onFix",
+        "type": "(error: string) => void",
+        "description": "Adds Fix with agent after a failure. Receives the error output, or the limit that was hit."
+      },
+      {
+        "name": "onDownloadOutput",
+        "type": "() => void",
+        "description": "Adds Download all when the output is cut."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Charts, tables or images the run made."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/copy-button",
+      "@poteto/input",
+      "@poteto/kbd",
+      "@poteto/status-icon",
+      "@poteto/tool-call"
     ]
   },
   {
@@ -3183,6 +5404,85 @@ export const catalog: CatalogMeta[] = [
       "@poteto/toast",
       "@poteto/tool-approval",
       "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "cohort-retention",
+    "title": "Cohort Retention",
+    "description": "See if people keep coming back, without comparing a finished week with an open one",
+    "lead": "A row for each group of new people and a column for each period since. Periods that have not ended are hatched and left out of the average, and groups too small to trust are dimmed. Point at a cell, or use the arrow keys, to read it against the average.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/cohort-retention.tsx",
+      "src/components/dashboard/cohort-retention-data.ts"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "BoardUI (concept): heatmap chart card"
+    ],
+    "demos": [
+      {
+        "id": "cohort-retention-1",
+        "title": "Weekly groups",
+        "description": "Groups from Nov 2 on keep more people; the holiday week is too small to count"
+      },
+      {
+        "id": "cohort-retention-2",
+        "title": "Monthly head counts",
+        "description": "People instead of percent, with months as the period"
+      },
+      {
+        "id": "cohort-retention-3",
+        "title": "Narrow",
+        "description": "The first column stays put while the weeks scroll"
+      },
+      {
+        "id": "cohort-retention-4",
+        "title": "Failed, then loaded",
+        "description": "Retry to load the table"
+      }
+    ],
+    "props": [
+      {
+        "name": "cohorts",
+        "type": "{ label: string; size: number; returned: number[]; open?: boolean }[]",
+        "description": "Required. One entry per group: its size and how many came back in each later period. Set open when the last period has not ended."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Retention\"",
+        "description": "Card title."
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "default": "\"week\"",
+        "description": "Name of one period, singular."
+      },
+      {
+        "name": "minSize",
+        "type": "number",
+        "default": "50",
+        "description": "Groups smaller than this are dimmed and left out of the average."
+      },
+      {
+        "name": "defaultUnit",
+        "type": "\"percent\" | \"count\"",
+        "default": "\"percent\"",
+        "description": "What the cells show at the start."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -3287,6 +5587,89 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "color-picker",
+    "title": "Color Picker",
+    "description": "Choose a color by eye or by code, and see at once if text in it can be read",
+    "lead": "For theme settings and image tools. Drag, type a hex, take a color from the screen where the browser allows it, or reuse a saved one. Given a background, it says whether text in that color can be read and offers the nearest shade that can.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/color-picker.tsx",
+      "src/components/ui/color-picker-color.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc color picker (concept)",
+      "kobra color picker (concept)",
+      "beui color picker (concept)"
+    ],
+    "demos": [
+      {
+        "id": "color-picker-1",
+        "title": "A brand color",
+        "description": "Themes a chat preview, saves colors, and checks them on white"
+      },
+      {
+        "id": "color-picker-2",
+        "title": "In a popover",
+        "description": "A mask color with opacity, opened from a row in a settings panel"
+      },
+      {
+        "id": "color-picker-3",
+        "title": "Hard to read",
+        "description": "Two colors that fail on their background, each with a one press fix, and one that passes"
+      },
+      {
+        "id": "color-picker-4",
+        "title": "Narrow, with greys",
+        "description": "Go to black or white and back, and the hue stays where you left it"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Hex with 3, 4, 6 or 8 digits. Pairs with onValueChange, which gets 6, or 8 when see-through."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"#3d7bff\"",
+        "description": "Where it starts when it keeps its own state."
+      },
+      {
+        "name": "alpha",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds an opacity strip."
+      },
+      {
+        "name": "swatches",
+        "type": "{ value, label }[]",
+        "description": "Saved colors, each with a name that is read out."
+      },
+      {
+        "name": "onSave",
+        "type": "(value: string) => void",
+        "description": "Adds a button that saves the color. You add it to swatches."
+      },
+      {
+        "name": "contrastWith",
+        "type": "{ value, label }",
+        "description": "The background to check against. Shows the ratio, a verdict and a fix."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/input-group",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "combobox",
     "title": "Combobox",
     "description": "A field that narrows a long list as you type",
@@ -3325,6 +5708,11 @@ export const catalog: CatalogMeta[] = [
         "id": "combobox-4",
         "title": "Disabled field",
         "description": "A faded agent field with a caption saying handoff is paused"
+      },
+      {
+        "id": "combobox-5",
+        "title": "Tags that fold, and new ones",
+        "description": "Six tags rest as two and a count, and open up on focus. Type a new name to create it"
       }
     ],
     "props": [
@@ -3356,6 +5744,16 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "On ComboboxChip. Shows the x button that removes the value."
+      },
+      {
+        "name": "ComboboxChipList",
+        "type": "component",
+        "description": "Folds chips past max to a count while the field is at rest. Takes values, max (2) and a function that draws one chip."
+      },
+      {
+        "name": "withNewItem",
+        "type": "(items: string[], query: string) => string[]",
+        "description": "Adds what was typed to the end of the list, unless it is there already. Draw that row with ComboboxCreateItem."
       }
     ],
     "registryDependencies": [
@@ -3582,8 +5980,18 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "id": "composer-5",
-        "title": "Disabled while reconnecting",
-        "description": "The whole composer dims while the connection to the model comes back"
+        "title": "Disabled",
+        "description": "The whole composer dims and takes no input, for moments when there is nothing to write to"
+      },
+      {
+        "id": "composer-6",
+        "title": "Connection lost",
+        "description": "The draft stays, a line says what happens on send, and sent messages wait until you are back"
+      },
+      {
+        "id": "composer-7",
+        "title": "At a usage limit",
+        "description": "Sending is paused and the line says when it opens again. The draft can still be edited"
       }
     ],
     "props": [
@@ -3595,9 +6003,20 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "status",
-        "type": "\"idle\" | \"streaming\"",
+        "type": "\"idle\" | \"streaming\" | \"reconnecting\" | \"paused\"",
         "default": "\"idle\"",
-        "description": "Streaming turns the action circle into a stop square and makes Escape call onStop."
+        "description": "Streaming turns the action circle into a stop square and makes Escape call onStop. Reconnecting still calls onSubmit, so hold the message until you are back. Paused keeps the draft and sends nothing."
+      },
+      {
+        "name": "queueing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Lets people send while a reply streams, for MessageQueue. The circle then stops only when the field is empty."
+      },
+      {
+        "name": "canSubmit",
+        "type": "boolean",
+        "description": "Whether there is something to send. By default the text decides. Pass true while attachments or quotes can go alone."
       },
       {
         "name": "onSubmit",
@@ -3607,7 +6026,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "onFiles",
         "type": "(files: File[]) => void",
-        "description": "Shows the paperclip button and enables dropping files onto the composer."
+        "description": "Shows the paperclip button and takes files that are dropped or pasted."
       },
       {
         "name": "model",
@@ -3688,6 +6107,16 @@ export const catalog: CatalogMeta[] = [
         "name": "autoFocus",
         "type": "boolean",
         "description": "Focuses the field on mount."
+      },
+      {
+        "name": "notice",
+        "type": "ReactNode",
+        "description": "One line above the draft that says what happens on send. Pass null when there is nothing to say."
+      },
+      {
+        "name": "noticeAction",
+        "type": "ReactNode",
+        "description": "A small button beside the notice, such as Upgrade."
       }
     ],
     "registryDependencies": [
@@ -3775,6 +6204,89 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "composer-menu",
+    "title": "Composer Menu",
+    "description": "Reach commands, files, people and agents by typing / or @ in the composer",
+    "lead": "One menu serves both keys and opens where you type. The draft stays a real text field, so undo, spelling and input methods keep working, while each reference behaves as one unit that the caret steps over and one press deletes. A reference whose file is gone is flagged before you send.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/composer-menu.tsx",
+      "src/components/ai/composer-overlay.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Composer mentions and slash commands"
+    ],
+    "demos": [
+      {
+        "id": "composer-menu-1",
+        "title": "Commands and mentions in a chat",
+        "description": "Three references in one draft. Type @ or clear the field and type / to open the menu"
+      },
+      {
+        "id": "composer-menu-2",
+        "title": "A reference that is gone",
+        "description": "A restored draft names a deleted file. Remove it or pick another in its place"
+      },
+      {
+        "id": "composer-menu-3",
+        "title": "Remote search in two levels",
+        "description": "Pick a source, then search inside it. Slack fails the first time and offers a retry"
+      },
+      {
+        "id": "composer-menu-4",
+        "title": "Side panel",
+        "description": "The same menu at 300px, with long references that wrap"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The draft. Pass the same value to the Composer inside."
+      },
+      {
+        "name": "triggers",
+        "type": "ComposerMenuTrigger[]",
+        "description": "Required. Each has a char, a label and items. start limits it to the start of the draft. onSearch, loading and error drive remote results, which you filter."
+      },
+      {
+        "name": "references",
+        "type": "Record<string, ComposerMenuItem[]>",
+        "description": "Items a restored draft may hold that the menu does not list, by trigger. Set missing on an item to flag it."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: ComposerMenuItem, trigger: string) => void",
+        "description": "Called when an item is picked. An item with run leaves no text, so act on it here."
+      },
+      {
+        "name": "findTokens",
+        "type": "(text: string, known: Record<string, ComposerMenuItem[]>) => ComposerToken[]",
+        "description": "Finds the references in a draft. Call it on submit to turn text into ids."
+      },
+      {
+        "name": "ComposerMenuButton",
+        "type": "{ trigger: \"/\" | \"@\"; \"aria-label\": string }",
+        "description": "A toolbar button for the Composer tools slot that opens the menu, for touch."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/popover",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/composer-menu/items.tsx"
+    ]
   },
   {
     "name": "composer-panel",
@@ -3907,6 +6419,522 @@ export const catalog: CatalogMeta[] = [
       "@poteto/button",
       "@poteto/context-meter",
       "@poteto/dropdown-menu"
+    ]
+  },
+  {
+    "name": "computer-use",
+    "title": "Computer Use",
+    "description": "Watch an agent drive a browser, take the controls, and hand them back",
+    "lead": "The screen an agent is working on, with its pointer landing on what it presses. Take over for a password or a check, and the screen turns private until you hand it back with a note. Every step stays on a bar you can drag through.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/computer-use.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Remote desktop sessions",
+      "Multiplayer cursors"
+    ],
+    "demos": [
+      {
+        "id": "computer-use-1",
+        "title": "Book a train",
+        "description": "The agent picks a train and a seat, then stops at the password. Take over, sign in and hand it back"
+      },
+      {
+        "id": "computer-use-2",
+        "title": "When it stops",
+        "description": "A blocked page, a browser that is starting, a hand back and a session that ended"
+      },
+      {
+        "id": "computer-use-3",
+        "title": "Look back",
+        "description": "A finished run to drag through step by step, with the private step kept blank"
+      },
+      {
+        "id": "computer-use-4",
+        "title": "Phone screen",
+        "description": "A phone sized page in a narrow panel, with working buttons once you take over"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The job the agent is doing."
+      },
+      {
+        "name": "agent",
+        "type": "string",
+        "description": "Required. Its name, shown on the pointer."
+      },
+      {
+        "name": "status",
+        "type": "\"connecting\" | \"acting\" | \"needs-you\" | \"you\" | \"handing-back\" | \"blocked\" | \"expired\" | \"done\"",
+        "description": "Required. Who is driving, or why nobody is."
+      },
+      {
+        "name": "frames",
+        "type": "ComputerFrame[]",
+        "description": "Required. Each screenshot the agent saw with the action it then took. The last one is live."
+      },
+      {
+        "name": "screen",
+        "type": "{ width: number; height: number }",
+        "default": "{ width: 1280, height: 800 }",
+        "description": "Pixel size of the screenshots. Coordinates are read against it."
+      },
+      {
+        "name": "live",
+        "type": "ReactNode",
+        "description": "Shown while a person is in control, such as a remote desktop stream. Without it the last view becomes interactive."
+      },
+      {
+        "name": "reason",
+        "type": "ReactNode",
+        "description": "Why the run stopped, or what it achieved."
+      },
+      {
+        "name": "onTakeOver",
+        "type": "() => void",
+        "description": "Stop the agent, stop recording, then set status to you."
+      },
+      {
+        "name": "onHandBack",
+        "type": "(note: string) => void",
+        "description": "Called with the note the person left about what they changed. Empty when they left none."
+      },
+      {
+        "name": "onSkip",
+        "type": "() => void",
+        "description": "Adds Skip this step when the run is blocked or needs a person."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Adds a stop button to the header."
+      },
+      {
+        "name": "onRestart",
+        "type": "() => void",
+        "description": "Adds Start again once the session has ended."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/computer-use/halden-rail.tsx"
+    ]
+  },
+  {
+    "name": "confirm-button",
+    "title": "Confirm Button",
+    "description": "Confirms a risky action inside the button, then shows the result",
+    "lead": "Asks before it acts without opening a dialog. Press twice, hold, or start a countdown you can cancel. Holding is never required, because a tap or the keyboard asks instead. The same button then shows running, failed with a retry, or done with an undo.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/confirm-button.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc confirm morph (concept)",
+      "bencho hold to delete (concept)",
+      "React Bits fuse button (concept)"
+    ],
+    "demos": [
+      {
+        "id": "confirm-button-1",
+        "title": "Three ways to confirm",
+        "description": "Revoke with two presses, delete by holding, send after a countdown, each with undo"
+      },
+      {
+        "id": "confirm-button-2",
+        "title": "Failed rollback",
+        "description": "A rollback that failed, says why, and works on the next try"
+      },
+      {
+        "id": "confirm-button-3",
+        "title": "Every status",
+        "description": "Ready, running, failed with retry and done with undo"
+      },
+      {
+        "id": "confirm-button-4",
+        "title": "In a list",
+        "description": "Small quiet Revoke buttons on three API keys"
+      }
+    ],
+    "props": [
+      {
+        "name": "mode",
+        "type": "\"press\" | \"hold\" | \"countdown\"",
+        "default": "\"press\"",
+        "description": "Press asks once more. Hold fills while held, and a tap asks instead. Countdown waits and can be cancelled."
+      },
+      {
+        "name": "status",
+        "type": "\"idle\" | \"running\" | \"failed\" | \"done\"",
+        "default": "\"idle\"",
+        "description": "Where the action stands. Set it from your request."
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "description": "Required. Runs once confirmed, and again on a retry."
+      },
+      {
+        "name": "onUndo",
+        "type": "() => void",
+        "description": "Adds an Undo button once done."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "1200 or 5000",
+        "description": "Milliseconds to hold, or to wait before a countdown runs."
+      },
+      {
+        "name": "labels",
+        "type": "{ confirm, running, failed, done }",
+        "description": "Text for each step. Name the action, such as Delete all."
+      },
+      {
+        "name": "variant",
+        "type": "ButtonProps[\"variant\"]",
+        "default": "\"destructive\"",
+        "description": "Any Button variant. Size also takes every Button size."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/label-swap"
+    ]
+  },
+  {
+    "name": "connection-status",
+    "title": "Connection Status",
+    "description": "Know the run survived when your connection did not, and what you missed",
+    "lead": "Says what is safe while the chat is offline: the run on the server, the draft in the composer, the messages waiting to send. When the connection returns it counts the missed updates in, then gets out of the way. Each state is read out once, never once per retry.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/connection-status.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "connection-status-1",
+        "title": "An answer cut off mid stream",
+        "description": "Press Retry now to catch up and see the answer continue where it stopped"
+      },
+      {
+        "id": "connection-status-2",
+        "title": "Every state",
+        "description": "Offline, reconnecting, catching up, back, slow provider and a run that is lost"
+      },
+      {
+        "id": "connection-status-3",
+        "title": "A whole outage",
+        "description": "Drop the connection and follow it back, with a retry countdown"
+      },
+      {
+        "id": "connection-status-4",
+        "title": "Pill for a chat header",
+        "description": "One line for places with no room for the card"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "ConnectionState",
+        "description": "Required. A type of online, offline, reconnecting, catching-up, resumed, degraded or lost, with the values that state needs, such as attempt and retryIn. Online shows nothing."
+      },
+      {
+        "name": "runContinues",
+        "type": "boolean",
+        "description": "Tells people the run is still going on the server."
+      },
+      {
+        "name": "draftSaved",
+        "type": "boolean",
+        "description": "Tells people the text in the composer is safe."
+      },
+      {
+        "name": "queued",
+        "type": "number",
+        "description": "Messages that send once the connection is back."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Shows Retry while offline or reconnecting."
+      },
+      {
+        "name": "onSwitch",
+        "type": "() => void",
+        "description": "Shows Switch model when a provider is slow."
+      },
+      {
+        "name": "onRestart",
+        "type": "() => void",
+        "description": "Shows the way forward when a run is lost."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Shows a close button on the back online and slow states."
+      },
+      {
+        "name": "variant",
+        "type": "\"card\" | \"pill\"",
+        "default": "\"card\"",
+        "description": "The pill keeps to one line."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-limits",
+      "@poteto/button",
+      "@poteto/progress",
+      "@poteto/run-card",
+      "@poteto/status-icon"
+    ]
+  },
+  {
+    "name": "connectors",
+    "title": "Connectors",
+    "description": "Connect apps to your assistant and choose what it may read, change or never touch",
+    "lead": "Apps that need a person come first. Each one says in plain words what the assistant can read, what it can change, and what it can never do. Before connecting you tick what to ask for. After that every control shows what the server has stored, and moves only when the server agrees.",
+    "tier": "template",
+    "category": "Account and workspace",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/connectors.tsx",
+      "src/components/templates/connectors-data.ts",
+      "src/components/templates/connectors-list.tsx",
+      "src/components/templates/connectors-detail.tsx",
+      "src/components/templates/connectors-access.tsx",
+      "src/components/templates/connectors-add.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "BoardUI (concept): Integrations page"
+    ],
+    "demos": [
+      {
+        "id": "connectors-1",
+        "title": "Your apps",
+        "description": "Let it send mail without asking to see a choice that is not stored, then test or disconnect Mail"
+      },
+      {
+        "id": "connectors-2",
+        "title": "When one breaks",
+        "description": "Files lost two folders and Calendar is signed out. Each says what stopped and offers one fix"
+      },
+      {
+        "id": "connectors-3",
+        "title": "Connect the first one",
+        "description": "Tick what to ask for, continue to the app, or ask an admin for customer records"
+      },
+      {
+        "id": "connectors-4",
+        "title": "Phone width",
+        "description": "The list opens one app at a time, with a way back"
+      }
+    ],
+    "props": [
+      {
+        "name": "connectors",
+        "type": "Connector[]",
+        "description": "Required. Each app with its status, what it can read and change, what it can never do, and who uses it."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "description": "The open app. Leave it out to let the page keep track."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "The app that is open first. Without it, the first one that needs a person."
+      },
+      {
+        "name": "onSelectedChange",
+        "type": "(id: string) => void",
+        "description": "Called when another app is opened."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "With room for one column, start on the open app and not on the list."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows placeholder rows."
+      },
+      {
+        "name": "onConnect",
+        "type": "(id: string, abilities: string[]) => void",
+        "description": "Start the app's own sign in for the ticked abilities. Set the status to connecting."
+      },
+      {
+        "name": "onCancelConnect",
+        "type": "(id: string) => void",
+        "description": "The person gave up on the sign in."
+      },
+      {
+        "name": "onFix",
+        "type": "(id: string) => void",
+        "description": "Sign in again, try again, fix access or ask an admin, by the status of the app."
+      },
+      {
+        "name": "onPermissionChange",
+        "type": "(id: string, ability: string, permission: \"on\" | \"ask\" | \"off\") => void",
+        "description": "Set saving on the ability, then change permission once it is stored. Say why in problem if it is not. Your server must enforce the same rule."
+      },
+      {
+        "name": "onTest",
+        "type": "(id: string) => void",
+        "description": "Adds Test it. Make one harmless read and report it in test."
+      },
+      {
+        "name": "onDisconnect",
+        "type": "(id: string) => void",
+        "description": "Adds Disconnect, which lists what stops working and asks once."
+      },
+      {
+        "name": "onAdd",
+        "type": "(server: { name: string; url: string }) => string | void",
+        "description": "Adds the form for a server address. Return the id of the new app to open it."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/alert-dialog",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/dialog",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/mcp-servers",
+      "@poteto/skeleton",
+      "@poteto/spinner",
+      "@poteto/status-icon",
+      "@poteto/switch",
+      "@poteto/toggle-group"
+    ],
+    "shared": [
+      "src/catalog/connectors/use-apps.tsx"
+    ]
+  },
+  {
+    "name": "contact-section",
+    "title": "Contact Section",
+    "description": "A contact form that sends each need to the right team and says when they reply",
+    "lead": "Picking a need changes the prompt, the fields and the promised reply time. Support questions get matching answers under the message, so many never become a ticket. A failed send keeps every word.",
+    "tier": "section",
+    "category": "CTA and footer",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/contact-section.tsx",
+      "src/components/sections/contact-section-data.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "contact-section-1",
+        "title": "Three needs",
+        "description": "Sales, support and security, each with its own prompt and reply time"
+      },
+      {
+        "id": "contact-section-2",
+        "title": "Answers first",
+        "description": "Support answers that reorder as you type, with a way to say that one was enough"
+      },
+      {
+        "id": "contact-section-3",
+        "title": "Failed send",
+        "description": "One need in a narrow column, where the first try fails and keeps the text"
+      }
+    ],
+    "props": [
+      {
+        "name": "needs",
+        "type": "ContactNeed[]",
+        "default": "CONTACT_NEEDS",
+        "description": "Teams of id, label, icon, reply, prompt, company and answers. One need hides the picker."
+      },
+      {
+        "name": "defaultNeed",
+        "type": "string",
+        "default": "the first need",
+        "description": "The need picked at first."
+      },
+      {
+        "name": "onSubmit",
+        "type": "(values) => void | Promise<void>",
+        "description": "Resolve when it is sent. Throw an Error to show its message and keep what was typed."
+      },
+      {
+        "name": "onAnswered",
+        "type": "(answer: ContactAnswer) => void",
+        "description": "Called when a suggested answer was enough."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/textarea"
     ]
   },
   {
@@ -4178,7 +7206,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/copilot-sidebar-doc.tsx",
       "src/components/templates/copilot-sidebar-data.ts",
       "src/components/templates/assistant-modal-chat.ts",
-      "src/components/templates/use-narrow.ts",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -4228,7 +7255,83 @@ export const catalog: CatalogMeta[] = [
       "@poteto/resizable",
       "@poteto/suggestions",
       "@poteto/thread",
-      "@poteto/typing-indicator"
+      "@poteto/typing-indicator",
+      "@poteto/workflow-canvas"
+    ]
+  },
+  {
+    "name": "copy-button",
+    "title": "Copy Button",
+    "description": "Copies a value, shows that it worked, and helps when the browser says no",
+    "lead": "One button for every copy action, as an icon or with a label. It can fetch the text when pressed. If the browser blocks the clipboard, it opens the text already selected, so there is always a way to copy it.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/copy-button.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "beUI copy button (concept)"
+    ],
+    "demos": [
+      {
+        "id": "copy-button-1",
+        "title": "Project values",
+        "description": "An icon button beside each value and one button that copies all three"
+      },
+      {
+        "id": "copy-button-2",
+        "title": "Variants",
+        "description": "Copy link in each button variant, then as two icon circles"
+      },
+      {
+        "id": "copy-button-3",
+        "title": "Fetched on press",
+        "description": "One export loads and copies as Markdown, the other fails to load"
+      },
+      {
+        "id": "copy-button-4",
+        "title": "Clipboard blocked",
+        "description": "The browser refuses, so the command opens selected and ready to copy by hand"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string | (() => string | Promise<string>)",
+        "description": "Required. The text, or a function that returns or fetches it when pressed."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "A visible label. Without it the button is an icon circle."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "\"Copy\"",
+        "description": "Names the icon form. Say what it copies when there are several."
+      },
+      {
+        "name": "variant",
+        "type": "ButtonProps[\"variant\"]",
+        "default": "\"ghost\"",
+        "description": "Any Button variant. Size also takes every Button size."
+      },
+      {
+        "name": "write",
+        "type": "(text: string | Promise<string>) => Promise<void>",
+        "description": "Replaces the browser clipboard, for a webview or an iframe that has its own."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/label-swap",
+      "@poteto/popover",
+      "@poteto/textarea"
     ]
   },
   {
@@ -4399,8 +7502,8 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "dashboard-panel",
     "title": "Dashboard Panel",
-    "description": "The card every dashboard block sits on, with a title row for controls",
-    "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it.",
+    "description": "The card every dashboard block sits on, with loading, empty and failed states",
+    "lead": "A slab for the stage with a title, an optional line under it and a slot for controls on the title row. Every chart, metric and list in the Dashboards section is built on it, so they all take the same loading, empty and failed states.",
     "tier": "dashboard",
     "category": "Shells",
     "screen": false,
@@ -4408,7 +7511,9 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/dashboard/dashboard-panel.tsx"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "lucide-react"
+    ],
     "demos": [
       {
         "id": "dashboard-panel-1",
@@ -4419,6 +7524,11 @@ export const catalog: CatalogMeta[] = [
         "id": "dashboard-panel-2",
         "title": "Panels in a grid",
         "description": "Two panels side by side that stack when the grid is narrow"
+      },
+      {
+        "id": "dashboard-panel-3",
+        "title": "Loading, failed and empty",
+        "description": "Retry the failed panel to see it recover; no state changes the panel's height"
       }
     ],
     "props": [
@@ -4438,12 +7548,22 @@ export const catalog: CatalogMeta[] = [
         "description": "Controls on the title row, such as a range toggle or a menu."
       },
       {
+        "name": "state",
+        "type": "\"ready\" | \"loading\" | \"empty\" | \"failed\" | { type: \"empty\"; title?; description?; action? } | { type: \"failed\"; title?; reason?; onRetry?; retrying? }",
+        "default": "\"ready\"",
+        "description": "What the body shows. The panel keeps the height of its children, and the controls on the title row stay usable. Pass an object to word the empty or failed state and to offer a retry."
+      },
+      {
         "name": "...props",
         "type": "React.ComponentProps<\"section\">",
         "description": "Spread onto the section."
       }
     ],
-    "registryDependencies": []
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/empty",
+      "@poteto/skeleton"
+    ]
   },
   {
     "name": "dashboard-shell",
@@ -4670,6 +7790,163 @@ export const catalog: CatalogMeta[] = [
       "@poteto/kbd",
       "@poteto/switch",
       "@poteto/tooltip"
+    ]
+  },
+  {
+    "name": "data-grid",
+    "title": "Data Grid",
+    "description": "A grid of thousands of rows where an agent fills the cells and you check, fix and export them",
+    "lead": "Each agent column holds one question, and the agent answers it for every row. A cell says if it is waiting, in work, sure, unsure, not found, failed or edited by a person, and opens to its sources. Edit, paste, undo and select by keyboard, and export a CSV that is safe to open.",
+    "tier": "dashboard",
+    "category": "Tables and lists",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/data-grid.tsx",
+      "src/components/dashboard/data-grid-model.ts",
+      "src/components/dashboard/data-grid-math.ts",
+      "src/components/dashboard/data-grid-cell.tsx",
+      "src/components/dashboard/data-grid-header.tsx",
+      "src/components/dashboard/data-grid-detail.tsx",
+      "src/components/dashboard/data-grid-bars.tsx",
+      "src/components/dashboard/data-grid-add-column.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "BoardUI (concept): data grid",
+      "WAI-ARIA Authoring Practices (concept): grid pattern"
+    ],
+    "demos": [
+      {
+        "id": "data-grid-1",
+        "title": "Companies filling in",
+        "description": "500 companies part way through a run, with cells to check, one fixed by hand and the cost so far"
+      },
+      {
+        "id": "data-grid-2",
+        "title": "Check the answers",
+        "description": "Every cell state once; open one to see its sources, then accept, rerun or edit it"
+      },
+      {
+        "id": "data-grid-3",
+        "title": "Try five, then run the rest",
+        "description": "Open the Team size menu to try five rows, or ask for a column of your own"
+      },
+      {
+        "id": "data-grid-4",
+        "title": "5,000 rows",
+        "description": "Scroll, sort, select a block and paste it back; only the rows in view are on the page"
+      },
+      {
+        "id": "data-grid-5",
+        "title": "On a phone",
+        "description": "The company stays in view while you scroll sideways, and a tapped row opens as a sheet of fields"
+      }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. Accessible name of the grid, and the name of the exported file."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "description": "Required. Card title."
+      },
+      {
+        "name": "columns",
+        "type": "GridColumn[]",
+        "description": "Required. Each has an id, a label, a type and optional width, hidden and frozen. An agent column adds question, answer and costPerCell. The first column always stays in view."
+      },
+      {
+        "name": "rows",
+        "type": "GridRow[]",
+        "description": "Required. id, values for plain columns and answers for agent columns, shown in the order you give. A row that did not change must keep its identity."
+      },
+      {
+        "name": "onCellsChange",
+        "type": "(changes: GridChange[]) => void",
+        "description": "Runs on an edit, paste, clear or undo. Pass the changes to applyChanges. Without it the grid is read only."
+      },
+      {
+        "name": "run",
+        "type": "{ status: \"running\" | \"paused\" | \"done\"; done: number; total: number; cost: number }",
+        "description": "Progress and dollars spent, as your backend reports them. Write its answers with receiveAnswers, which drops one that arrives after a person edited the cell."
+      },
+      {
+        "name": "onRun",
+        "type": "(cells: { rowId: string; columnId: string }[]) => void",
+        "description": "Cells to queue. A cell a person edited is included only when they chose to replace it."
+      },
+      {
+        "name": "onPause",
+        "type": "() => void",
+        "description": "Shows Pause during a run."
+      },
+      {
+        "name": "onResume",
+        "type": "() => void",
+        "description": "Shows Resume while the run is paused."
+      },
+      {
+        "name": "sort",
+        "type": "{ columnId: string; desc: boolean } | null",
+        "default": "null",
+        "description": "The sort marked in the header."
+      },
+      {
+        "name": "onSortChange",
+        "type": "(sort: { columnId: string; desc: boolean }) => void",
+        "description": "Sort your rows here with sortRows. The grid does not sort by itself, so rows stay put while cells fill."
+      },
+      {
+        "name": "onColumnsChange",
+        "type": "(columns: GridColumn[]) => void",
+        "description": "Runs when a column is resized, hidden, shown, frozen or released."
+      },
+      {
+        "name": "onAddColumn",
+        "type": "(column: { label: string; question: string; answer: GridField }) => void",
+        "description": "Shows Ask for a column. You choose the id and add it to columns."
+      },
+      {
+        "name": "onDeleteRows",
+        "type": "(rowIds: string[]) => void",
+        "description": "Shows Delete for selected rows."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "480",
+        "description": "Tallest the grid gets, header included. Fewer rows make it shorter."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"children\" | \"action\">",
+        "description": "Description, state and section attributes for the card. Use state for loading, empty and failed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/dashboard-panel",
+      "@poteto/data-table",
+      "@poteto/dropdown-menu",
+      "@poteto/input",
+      "@poteto/label",
+      "@poteto/native-select",
+      "@poteto/popover",
+      "@poteto/sheet",
+      "@poteto/status-icon",
+      "@poteto/textarea"
+    ],
+    "shared": [
+      "src/catalog/data-grid/companies.ts",
+      "src/catalog/data-grid/use-enrichment.ts"
     ]
   },
   {
@@ -4944,6 +8221,108 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "diagram-answer",
+    "title": "Diagram Answer",
+    "description": "A flow, a loop or a tree drawn from plain data, with every step readable as a list",
+    "lead": "Send steps and links, and the card works out the drawing. It reads left to right when there is room and top to bottom on a phone. Pick a step to see what leads there and what comes next, or switch to the numbered list.",
+    "tier": "generative",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/diagram-answer.tsx",
+      "src/components/generative/diagram-answer-layout.ts",
+      "src/components/generative/diagram-answer-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "assistant-ui Mermaid diagram (concept)"
+    ],
+    "demos": [
+      {
+        "id": "diagram-answer-1",
+        "title": "A decision",
+        "description": "A refund process with two ways through; pick a step to follow it"
+      },
+      {
+        "id": "diagram-answer-2",
+        "title": "A running job",
+        "description": "A deploy that looped once and now waits for you"
+      },
+      {
+        "id": "diagram-answer-3",
+        "title": "Being drawn",
+        "description": "Left to right when there is room, and steps make way as each new one arrives"
+      },
+      {
+        "id": "diagram-answer-4",
+        "title": "A tree with a loose end",
+        "description": "One link leads nowhere, and the card says so and asks for a fix"
+      },
+      {
+        "id": "diagram-answer-5",
+        "title": "As a list",
+        "description": "The same process as numbered steps"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "DiagramData",
+        "description": "The tool output: title, summary, nodes (label, detail, note, kind, status) and edges (from, to, label). Without it the card shows loading."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "Set while nodes still arrive. Links to nodes that are not here yet wait quietly."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"diagram\" | \"list\"",
+        "default": "\"diagram\", or \"list\" above 24 nodes",
+        "description": "How it opens."
+      },
+      {
+        "name": "direction",
+        "type": "\"auto\" | \"down\" | \"right\"",
+        "default": "\"auto\"",
+        "description": "Auto reads left to right when that fits, and top to bottom otherwise."
+      },
+      {
+        "name": "defaultNodeId",
+        "type": "string",
+        "description": "The step that starts picked."
+      },
+      {
+        "name": "onRepair",
+        "type": "(broken: DiagramEdge[]) => void",
+        "description": "Adds a button that asks the model to fix links that lead nowhere."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Copy as Mermaid."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "The shared answer card states, for when the tool itself is loading or failed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "dialog",
     "title": "Dialog",
     "description": "Focuses one task, like renaming a chat, over a soft scrim",
@@ -5015,6 +8394,111 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/button"
+    ]
+  },
+  {
+    "name": "diff-review",
+    "title": "Diff Review",
+    "description": "Keep or discard each change an agent made, across many files, from the keyboard",
+    "lead": "Every change in a set gets a yes or a no. Go through them with J and K, keep with Y, discard with N, and press C to tell the agent what to do instead. Conflicts wait for you even when you keep the rest. Choices and comments stay when a file is folded.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/diff-review.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Code review tools",
+      "git add --patch"
+    ],
+    "demos": [
+      {
+        "id": "diff-review-1",
+        "title": "A payment fix in four files",
+        "description": "One change is kept, and one is discarded with a reason. Press Next change, then use Y, N and C"
+      },
+      {
+        "id": "diff-review-2",
+        "title": "Conflict and a failed apply",
+        "description": "The agent changed a line you edited. Applying fails once and keeps every choice"
+      },
+      {
+        "id": "diff-review-3",
+        "title": "One rename in 18 files",
+        "description": "Hold Y to go through 36 changes, or keep a whole file at once"
+      },
+      {
+        "id": "diff-review-4",
+        "title": "Narrow panel",
+        "description": "The same review in 340px, with a comment on its way back to the agent"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. What the agent was asked to do."
+      },
+      {
+        "name": "files",
+        "type": "ReviewFile[]",
+        "description": "Required. Files with their hunks. A hunk can carry the agent's reason, and a conflict when the file changed underneath it."
+      },
+      {
+        "name": "onApply",
+        "type": "(decisions: ReviewDecisions) => void",
+        "description": "Required. Called once every change has a verdict. Comments are in the same object."
+      },
+      {
+        "name": "decisions",
+        "type": "ReviewDecisions",
+        "description": "Verdicts and comments by hunk id. Use defaultDecisions for uncontrolled."
+      },
+      {
+        "name": "defaultDecisions",
+        "type": "ReviewDecisions",
+        "default": "{}",
+        "description": "Choices to start with, such as a saved review."
+      },
+      {
+        "name": "onDecisionsChange",
+        "type": "(decisions: ReviewDecisions) => void",
+        "description": "Called on every verdict and every letter of a comment."
+      },
+      {
+        "name": "status",
+        "type": "\"reviewing\" | \"applying\" | \"applied\" | \"failed\"",
+        "default": "\"reviewing\"",
+        "description": "Set it from your request."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Why applying failed, and whether anything changed."
+      },
+      {
+        "name": "onUndo",
+        "type": "() => void",
+        "description": "Adds Undo after the changes were applied."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the review."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/code-diff",
+      "@poteto/kbd",
+      "@poteto/status-icon",
+      "@poteto/textarea"
     ]
   },
   {
@@ -5260,6 +8744,253 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "elicitation-form",
+    "title": "Elicitation Form",
+    "description": "Answer a tool server that pauses mid-call to ask for details",
+    "lead": "A server stops halfway and needs something from a person. This builds the form from its schema, checks the answers, and keeps no and not now apart. A link shows its full address before it opens, and only https links open at all.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/elicitation-form.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Model Context Protocol elicitation"
+    ],
+    "demos": [
+      {
+        "id": "elicitation-form-1",
+        "title": "Missing details",
+        "description": "Choices, a date, an email and a switch, all built from the schema the server sent"
+      },
+      {
+        "id": "elicitation-form-2",
+        "title": "Open a page",
+        "description": "The full address first, then a wait while the person finishes in another tab"
+      },
+      {
+        "id": "elicitation-form-3",
+        "title": "Requests to be careful with",
+        "description": "A form that asks for a key, a link without https, and a name spelled with lookalike letters"
+      },
+      {
+        "id": "elicitation-form-4",
+        "title": "Narrow, with an error",
+        "description": "Every other field type at 320px, with a problem the server found and a time limit"
+      },
+      {
+        "id": "elicitation-form-5",
+        "title": "How it ended",
+        "description": "Sent, declined, closed and timed out, each as one line"
+      }
+    ],
+    "props": [
+      {
+        "name": "server",
+        "type": "{ name: string; icon?: ReactNode }",
+        "description": "Required. Who is asking. Use the name from your own list, because the request can claim any name."
+      },
+      {
+        "name": "request",
+        "type": "ElicitationRequest",
+        "description": "Required. The params of the elicitation/create request, unchanged."
+      },
+      {
+        "name": "status",
+        "type": "\"pending\" | \"sending\" | \"waiting\" | \"accepted\" | \"declined\" | \"cancelled\" | \"expired\"",
+        "default": "\"pending\"",
+        "description": "Use waiting after a link was opened."
+      },
+      {
+        "name": "tool",
+        "type": "string",
+        "description": "The tool call that is paused."
+      },
+      {
+        "name": "errors",
+        "type": "Record<string, string | undefined>",
+        "description": "Problems the server found, by field name."
+      },
+      {
+        "name": "deadline",
+        "type": "string",
+        "description": "How long the server still waits, in words."
+      },
+      {
+        "name": "onRespond",
+        "type": "(response: ElicitationResponse) => void",
+        "description": "Accept with checked content, decline, or cancel. The shape is what MCP expects back."
+      },
+      {
+        "name": "onContinue",
+        "type": "() => void",
+        "description": "Called when the person says they finished on the page."
+      },
+      {
+        "name": "onReopen",
+        "type": "() => void",
+        "description": "Adds Answer now to a closed or expired request. The answers typed so far are kept."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/native-select",
+      "@poteto/radio-group",
+      "@poteto/status-icon",
+      "@poteto/switch",
+      "@poteto/textarea"
+    ]
+  },
+  {
+    "name": "email-draft",
+    "title": "Email Draft",
+    "description": "Review, change and send a message the assistant wrote, with a check before it leaves",
+    "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text.",
+    "tier": "generative",
+    "category": "Communication",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/email-draft.tsx",
+      "src/components/generative/email-draft-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Orb UI email card (concept)"
+    ],
+    "demos": [
+      {
+        "id": "email-draft-1",
+        "title": "Ready to send",
+        "description": "Add a sentence, ask for a shorter version, then send it and take it back"
+      },
+      {
+        "id": "email-draft-2",
+        "title": "Caught before sending",
+        "description": "A blank left in the text and an attachment that is not there"
+      },
+      {
+        "id": "email-draft-3",
+        "title": "Being written",
+        "description": "The text arrives live, nobody is on the To line yet, and the first send fails"
+      },
+      {
+        "id": "email-draft-4",
+        "title": "Chat message",
+        "description": "The same card for a channel, with a check of your own"
+      }
+    ],
+    "props": [
+      {
+        "name": "message",
+        "type": "EmailMessage",
+        "description": "The tool output: to, cc, subject, body and attachments. Without it the card shows loading."
+      },
+      {
+        "name": "onChange",
+        "type": "(message: EmailMessage) => void",
+        "description": "Every edit the person makes. Pass the message back in."
+      },
+      {
+        "name": "status",
+        "type": "\"drafting\" | \"ready\" | \"rewriting\" | \"sending\" | \"sent\" | \"failed\"",
+        "default": "\"ready\"",
+        "description": "Where the draft stands. Set the new body and \"ready\" together when a rewrite lands."
+      },
+      {
+        "name": "kind",
+        "type": "\"email\" | \"message\"",
+        "default": "\"email\"",
+        "description": "A message has no subject, no Cc and no address checks."
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "description": "The account it is sent from."
+      },
+      {
+        "name": "organization",
+        "type": "{ name: string; domain: string }",
+        "description": "Your company. People on any other domain are pointed out."
+      },
+      {
+        "name": "warnings",
+        "type": "string[]",
+        "description": "Your own checks, one sentence each. They ask for a second press before sending."
+      },
+      {
+        "name": "rewrites",
+        "type": "string[]",
+        "default": "[\"Shorter\", \"Warmer\", \"More direct\"]",
+        "description": "One press instructions for the model."
+      },
+      {
+        "name": "onRewrite",
+        "type": "(instruction: string, keep: string[]) => void",
+        "description": "Asks for a rewrite. The second argument holds the sentences the person wrote, for the model to leave alone."
+      },
+      {
+        "name": "onSend",
+        "type": "(message: EmailMessage) => void",
+        "description": "Called only by a press on Send, or by the second press when something needs a look."
+      },
+      {
+        "name": "onUndo",
+        "type": "() => void",
+        "description": "Adds Undo to a sent message. Pass it only while the message can still be taken back."
+      },
+      {
+        "name": "onAttach",
+        "type": "() => void",
+        "description": "Adds an Attach button. Open your file picker and put the file on the message."
+      },
+      {
+        "name": "sentAt",
+        "type": "string",
+        "description": "Shown once sent, such as \"Today, 9:42 AM\"."
+      },
+      {
+        "name": "problem",
+        "type": "string",
+        "description": "Why sending failed, in one sentence."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills after Send."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "The shared answer card states, for when the tool itself is loading or failed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/confirm-button",
+      "@poteto/expandable-text",
+      "@poteto/input-group",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/textarea"
+    ]
+  },
+  {
     "name": "empty",
     "title": "Empty",
     "description": "Tells people what belongs here and how to add the first one",
@@ -5388,6 +9119,129 @@ export const catalog: CatalogMeta[] = [
       "@poteto/button",
       "@poteto/composer",
       "@poteto/suggestions"
+    ]
+  },
+  {
+    "name": "error-pages",
+    "title": "Error Pages",
+    "description": "Seven dead ends told as a short chat, each with a way out",
+    "lead": "The address you tried is the question and the error is the reply. Covers not found, crashed, offline, no access and maintenance, plus the two a chat app meets most: a chat that was deleted and a chat that is private.",
+    "tier": "template",
+    "category": "Site pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/error-pages.tsx",
+      "src/components/templates/error-pages-data.ts",
+      "src/components/templates/error-pages-parts.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Untitled UI (concept): 404 sections"
+    ],
+    "demos": [
+      {
+        "id": "error-pages-1",
+        "title": "Page not found",
+        "description": "Three close pages, and a field to ask for the right one. Try bread"
+      },
+      {
+        "id": "error-pages-2",
+        "title": "Our fault",
+        "description": "Tries again by itself and waits longer after a miss. The second try works"
+      },
+      {
+        "id": "error-pages-3",
+        "title": "Private chat",
+        "description": "On a phone. Open it with your other account, or ask for access"
+      },
+      {
+        "id": "error-pages-4",
+        "title": "Offline",
+        "description": "On a phone. The message you wrote waits on the page and sends when you are back"
+      },
+      {
+        "id": "error-pages-5",
+        "title": "Deleted, no access and maintenance",
+        "description": "Pick one. Each says who can help or when it ends"
+      }
+    ],
+    "props": [
+      {
+        "name": "kind",
+        "type": "\"not-found\" | \"crashed\" | \"offline\" | \"no-access\" | \"maintenance\" | \"deleted-chat\" | \"private-chat\"",
+        "description": "Picks the title, the text and the status code. Each has words that hold for any product."
+      },
+      {
+        "name": "tried",
+        "type": "string",
+        "description": "The address, or for offline the message that did not send."
+      },
+      {
+        "name": "title, description",
+        "type": "string, ReactNode",
+        "description": "Replace the default words with what you know, such as who deleted it and when."
+      },
+      {
+        "name": "matches",
+        "type": "ErrorMatch[]",
+        "description": "Links to pages close to the one they wanted."
+      },
+      {
+        "name": "onAsk",
+        "type": "(text: string) => void | ErrorMatch[] | Promise<void | ErrorMatch[]>",
+        "description": "Turns on the field at the bottom. Return matches to list them, or nothing if you open a chat."
+      },
+      {
+        "name": "actions",
+        "type": "ErrorAction[]",
+        "description": "Buttons or links. onAction may return a promise, and done is the line that replaces the button."
+      },
+      {
+        "name": "accounts, onSwitchAccount",
+        "type": "ErrorAccount[], (id: string) => void | Promise<unknown>",
+        "description": "Other accounts on this device. Reject with a message if that one cannot open it either."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => Promise<unknown>",
+        "description": "Called by the button, by the countdown and when the browser is back online. Reject to keep waiting."
+      },
+      {
+        "name": "retryAfter",
+        "type": "number",
+        "description": "Seconds before the first try. It doubles after each miss, up to a minute."
+      },
+      {
+        "name": "backTitle",
+        "type": "string",
+        "default": "\"It works again\"",
+        "description": "Replaces the title once a retry worked."
+      },
+      {
+        "name": "requestId",
+        "type": "string",
+        "description": "Shown with a copy button, for support."
+      },
+      {
+        "name": "links",
+        "type": "{ label: string; href: string }[]",
+        "description": "Quiet links beside the status code."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-limits",
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/copy-button",
+      "@poteto/message"
     ]
   },
   {
@@ -5623,6 +9477,322 @@ export const catalog: CatalogMeta[] = [
       "@poteto/avatar",
       "@poteto/input",
       "@poteto/skeleton"
+    ]
+  },
+  {
+    "name": "expandable-text",
+    "title": "Expandable Text",
+    "description": "Folds a long prompt or note after a few lines, and only when it is long",
+    "lead": "Keeps long prompts, memories and notes from taking over the screen. It measures the text, so the button never appears for nothing, and it keeps up while text streams in. Searching the page for a folded word opens the text.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/expandable-text.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc expandable text (concept)"
+    ],
+    "demos": [
+      {
+        "id": "expandable-text-1",
+        "title": "Long prompt",
+        "description": "A detailed request folds after five lines inside its bubble, with the reply below"
+      },
+      {
+        "id": "expandable-text-2",
+        "title": "Short stays whole",
+        "description": "Three memories folded at two lines. Only the long one gets a button"
+      },
+      {
+        "id": "expandable-text-3",
+        "title": "While streaming",
+        "description": "A summary that arrives word by word and folds once it passes three lines"
+      },
+      {
+        "id": "expandable-text-4",
+        "title": "Open all",
+        "description": "Two agent notes with one button that opens or folds both"
+      }
+    ],
+    "props": [
+      {
+        "name": "lines",
+        "type": "number",
+        "default": "4",
+        "description": "Lines shown while folded. Text one line longer than this is shown whole."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled state. Pair with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called by the button, and when a page search or focus lands in folded text."
+      },
+      {
+        "name": "moreLabel",
+        "type": "string",
+        "default": "\"Show more\"",
+        "description": "Button text while folded. lessLabel sets the text while open."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
+  },
+  {
+    "name": "experiment-results",
+    "title": "Experiment Results",
+    "description": "Did the new prompt or model win? One plain answer, and how sure it is",
+    "lead": "The verdict comes first and says no more than the numbers do. It withholds a winner until enough answers are in, calls a tie a tie, and holds back a win that breaks a cost or speed limit or that made one group worse. Under it, every variant is drawn against the control with its range, better always to the right.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/experiment-results.tsx",
+      "src/components/dashboard/experiment-results-model.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "experiment-results-1",
+        "title": "A clear win",
+        "description": "Two prompts against the one in use, with guardrails and four groups. One group is too small to judge"
+      },
+      {
+        "id": "experiment-results-2",
+        "title": "Too early, then a result",
+        "description": "Play the test and watch the range narrow. The verdict waits until 2,000 answers per variant"
+      },
+      {
+        "id": "experiment-results-3",
+        "title": "A win that costs too much",
+        "description": "Better answers, but 70% more per chat, past the limit set before the test"
+      },
+      {
+        "id": "experiment-results-4",
+        "title": "One group got worse",
+        "description": "Better overall and worse in German, so the verdict says both"
+      },
+      {
+        "id": "experiment-results-5",
+        "title": "A tie, in a narrow panel",
+        "description": "Enough answers and still no difference, in 360px"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Required. The question the test answers."
+      },
+      {
+        "name": "metric",
+        "type": "string",
+        "description": "Required. What is measured, such as Chats solved without a person."
+      },
+      {
+        "name": "control",
+        "type": "ExperimentArm",
+        "description": "Required. The version in use: id, name, answers and rate."
+      },
+      {
+        "name": "variants",
+        "type": "ExperimentVariant[]",
+        "description": "Required. The same, plus range: the difference from the control with its low and high end, from your statistics job."
+      },
+      {
+        "name": "needed",
+        "type": "number",
+        "description": "Required. Answers each arm needs before a verdict. Decide it before the test starts."
+      },
+      {
+        "name": "guardrails",
+        "type": "ExperimentGuardrail[]",
+        "default": "[]",
+        "description": "Measures that may not get worse by more than their limit, such as cost and speed. A broken one holds back a win."
+      },
+      {
+        "name": "groups",
+        "type": "ExperimentGroup[]",
+        "default": "[]",
+        "description": "The same comparison inside parts of the traffic."
+      },
+      {
+        "name": "groupNeeded",
+        "type": "number",
+        "default": "200",
+        "description": "A smaller group is shown as too early and never counts as worse."
+      },
+      {
+        "name": "better",
+        "type": "\"higher\" | \"lower\"",
+        "default": "\"higher\"",
+        "description": "Which way is good. Better is drawn to the right either way."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "default": "{ style: \"percent\", maximumFractionDigits: 1 }",
+        "description": "How a rate is written. Percentages compare in points."
+      },
+      {
+        "name": "confidence",
+        "type": "number",
+        "default": "0.95",
+        "description": "How sure the ranges are. Say what your statistics job used."
+      },
+      {
+        "name": "decision",
+        "type": "string",
+        "description": "What was decided. Replaces the buttons."
+      },
+      {
+        "name": "onShip",
+        "type": "(id: string) => void",
+        "description": "Adds Ship, offered only for a variant that won."
+      },
+      {
+        "name": "onKeep",
+        "type": "() => void",
+        "description": "Adds the button that ends the test and keeps the control."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/progress",
+      "@poteto/status-icon",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "extraction-review",
+    "title": "Extraction Review",
+    "description": "Check what a model read from a document, with each field linked to the place it came from",
+    "lead": "Pick a field and the page moves to the words it was read from. Only the doubtful ones ask for a decision, each with a reason in plain words, and Enter moves to the next. What you change comes back as a list of corrections.",
+    "tier": "generative",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/extraction-review.tsx",
+      "src/components/generative/extraction-review-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Affect UI extraction review (concept)",
+      "Orb UI form card (concept)"
+    ],
+    "demos": [
+      {
+        "id": "extraction-review-1",
+        "title": "Invoice",
+        "description": "A smudged digit, a date that reads two ways and an empty PO number"
+      },
+      {
+        "id": "extraction-review-2",
+        "title": "Still reading",
+        "description": "Fields arrive one by one, and nothing opens until the last one is in"
+      },
+      {
+        "id": "extraction-review-3",
+        "title": "Two pages, one impossible date",
+        "description": "A lease with an end date that does not exist and a save that fails once"
+      },
+      {
+        "id": "extraction-review-4",
+        "title": "Receipt on a phone",
+        "description": "One handwritten number to check, and the correction kept as a test case"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "ExtractionData",
+        "description": "The tool output: title, source file, pages (an image or positioned text) and fields with a status, a reason, other readings and the box they were read from."
+      },
+      {
+        "name": "status",
+        "type": "\"review\" | \"saving\" | \"saved\" | \"failed\"",
+        "default": "\"review\"",
+        "description": "Where the accepted fields stand. Set it from your request."
+      },
+      {
+        "name": "defaultFieldId",
+        "type": "string",
+        "default": "the first field in doubt",
+        "description": "The field that starts open."
+      },
+      {
+        "name": "validate",
+        "type": "(field: ExtractionField, value: string) => string | undefined",
+        "description": "Returns what is wrong with a typed value. The field then stays open with that sentence."
+      },
+      {
+        "name": "onAccept",
+        "type": "(result: ExtractionResult) => void",
+        "description": "Called once nothing is in doubt, with every value and a list of what the person changed."
+      },
+      {
+        "name": "acceptLabel",
+        "type": "string",
+        "default": "\"Use these details\"",
+        "description": "Names what happens next, such as \"Book the invoice\"."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "Loading holds the final shape in skeleton bars, error swaps the body for an alert, stale adds the updated line. Without data the card shows loading."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "description": "Shown beside the source when state is \"stale\"."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error copy for the alert when state is \"error\"."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Retry pill to the error alert."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -6021,6 +10191,103 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "file-dropzone",
+    "title": "File Dropzone",
+    "description": "Drop, paste or browse files and follow each one until your agent can search it",
+    "lead": "Takes files by drop, paste, folder or the file picker, and says why it refused any. Uploaded and indexed are two halves of one bar, because a file that has arrived still cannot be searched. Large batches fold into a summary with the failures first.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/file-dropzone.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc file dropzone (concept)"
+    ],
+    "demos": [
+      {
+        "id": "file-dropzone-1",
+        "title": "Knowledge files",
+        "description": "Four files at each step between uploading and ready to search"
+      },
+      {
+        "id": "file-dropzone-2",
+        "title": "Failed and cancelled",
+        "description": "One file failed to upload and one could not be read, each with its reason and a retry"
+      },
+      {
+        "id": "file-dropzone-3",
+        "title": "200 files",
+        "description": "A help center import as one summary, with the three failures on top"
+      },
+      {
+        "id": "file-dropzone-4",
+        "title": "Live run",
+        "description": "Four sample files go through the checks: two pass, two are refused with a reason"
+      }
+    ],
+    "props": [
+      {
+        "name": "files",
+        "type": "DropzoneFile[]",
+        "description": "Each file with its status: uploading, uploaded, indexing, ready, failed or cancelled. Update it from your upload."
+      },
+      {
+        "name": "onFilesAdd",
+        "type": "(files: File[]) => void",
+        "description": "Required. Runs with the files that passed the checks. Start the upload here."
+      },
+      {
+        "name": "onRetry",
+        "type": "(ids: string[]) => void",
+        "description": "Runs for one file, or for every failed one from the summary."
+      },
+      {
+        "name": "onCancel",
+        "type": "(ids: string[]) => void",
+        "description": "Stops an upload or the indexing."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Takes a finished or failed file off the list."
+      },
+      {
+        "name": "onReject",
+        "type": "(rejected: RejectedFile[]) => void",
+        "description": "Runs with files refused for their type, size, being a duplicate, or a full list."
+      },
+      {
+        "name": "accept",
+        "type": "string",
+        "description": "Same as a file input, such as .pdf,.docx,image/*."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "description": "Largest file in bytes. maxFiles limits how many the list holds."
+      },
+      {
+        "name": "maxVisible",
+        "type": "number",
+        "default": "6",
+        "description": "Rows shown before the rest fold into a summary."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the id of each ready file with a form."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "filter-bar",
     "title": "Filter Bar",
     "description": "Narrow a dashboard by status, agent and model with searchable facets",
@@ -6090,6 +10357,105 @@ export const catalog: CatalogMeta[] = [
       "@poteto/checkbox",
       "@poteto/input-group",
       "@poteto/popover"
+    ]
+  },
+  {
+    "name": "find-in-thread",
+    "title": "Find in Thread",
+    "description": "Search one long conversation, even the parts that are folded or not loaded yet",
+    "lead": "A find bar that knows the thread. It opens folded reasoning and tool output, asks for messages that are not on the page, and keeps counting while a reply streams in. Command F or Control F opens it, and a second press goes to the browser's own find.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/find-in-thread.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "uiarc (concept): Search field",
+      "beui (concept): Morphing search"
+    ],
+    "demos": [
+      {
+        "id": "find-in-thread-1",
+        "title": "With the thread map",
+        "description": "Every match is marked in the text and on the map; one of them sits inside folded reasoning, and stepping to it opens the fold"
+      },
+      {
+        "id": "find-in-thread-2",
+        "title": "Folded and not loaded",
+        "description": "Two matches hide in a closed log and one in a message that is not on the page; go back with the up arrow to reach them"
+      },
+      {
+        "id": "find-in-thread-3",
+        "title": "While a reply streams",
+        "description": "The count grows with the reply, and the match you are on stays put"
+      },
+      {
+        "id": "find-in-thread-4",
+        "title": "No match, narrow panel",
+        "description": "Nothing here, so the bar offers the next place to look"
+      }
+    ],
+    "props": [
+      {
+        "name": "container",
+        "type": "RefObject<HTMLElement | null>",
+        "description": "Required. An element that holds the Thread. Messages are found by the messageId of each ThreadItem."
+      },
+      {
+        "name": "messages",
+        "type": "{ id: string; text: string }[]",
+        "description": "Every message in order as plain text. Needed only when some are not mounted, or keep folded text out of the page."
+      },
+      {
+        "name": "onRequest",
+        "type": "(id: string) => void",
+        "description": "Mount the message that holds the match. The bar scrolls to it once it is there."
+      },
+      {
+        "name": "onMatchesChange",
+        "type": "(matches: Record<string, number>) => void",
+        "description": "Matches per message id. Pass it to ThreadMap as matches."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controls the bar. Use defaultOpen to leave it uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called by the shortcut, the close button and Escape."
+      },
+      {
+        "name": "defaultQuery",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Text to look for when the bar first opens."
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Answers Command F or Control F while focus is inside the container. The browser gets the shortcut everywhere else, and on the second press."
+      },
+      {
+        "name": "emptyAction",
+        "type": "ReactNode",
+        "description": "Shown when nothing matches, such as a button that searches every chat."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner",
+      "@poteto/thread-map"
+    ],
+    "shared": [
+      "src/catalog/find-in-thread/conversation.tsx"
     ]
   },
   {
@@ -6214,7 +10580,8 @@ export const catalog: CatalogMeta[] = [
       "src/components/ai/generation-card.tsx"
     ],
     "dependencies": [
-      "motion"
+      "motion",
+      "lucide-react"
     ],
     "inspiration": [
       "bencho:generate (MIT, Lorenzo Cabra)",
@@ -6235,6 +10602,16 @@ export const catalog: CatalogMeta[] = [
         "id": "generation-card-3",
         "title": "In the thread",
         "description": "A smaller card inside an assistant reply that updates its caption when the image lands"
+      },
+      {
+        "id": "generation-card-4",
+        "title": "Failed, or held by a filter",
+        "description": "Each card says why there is no image and offers a way on, such as a prompt that would pass"
+      },
+      {
+        "id": "generation-card-5",
+        "title": "Four variations",
+        "description": "Pick one of four by its number. One tile failed and can be tried again alone"
       }
     ],
     "props": [
@@ -6285,10 +10662,27 @@ export const catalog: CatalogMeta[] = [
         "name": "className",
         "type": "string",
         "description": "Size the card here. It defaults to 270 by 330."
+      },
+      {
+        "name": "problem",
+        "type": "{ kind: \"failed\" | \"held\"; reason: string; suggestion?: string; actionLabel?: string; onAction?: () => void }",
+        "description": "Why there is no image. It takes the place of the image, which is never drawn, and of the button."
+      },
+      {
+        "name": "hideAction",
+        "type": "boolean",
+        "default": "false",
+        "description": "Leaves out the Generate button, for a card that something else drives."
+      },
+      {
+        "name": "GenerationGrid",
+        "type": "component",
+        "description": "Numbered variations with one to choose. Takes variations, value and onValueChange. Each tile has its own progress and problem."
       }
     ],
     "registryDependencies": [
-      "@poteto/button"
+      "@poteto/button",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -6369,6 +10763,79 @@ export const catalog: CatalogMeta[] = [
       "@poteto/thread",
       "@poteto/tool-call",
       "@poteto/weather-card"
+    ]
+  },
+  {
+    "name": "ghost-text",
+    "title": "Ghost Text",
+    "description": "Suggest the rest of a prompt in grey, and take it with one press of Tab",
+    "lead": "The suggestion sits in the draft, right after the caret, and the composer makes room when it wraps. Tab takes all of it, Option or Control with the right arrow takes one word, and Escape sends it away. Tab only does this while a suggestion shows, so nobody gets stuck in the field.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/ghost-text.tsx",
+      "src/components/ai/composer-overlay.tsx"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "bencho (concept): AI autocomplete",
+      "React Bits (concept): Ghost complete"
+    ],
+    "demos": [
+      {
+        "id": "ghost-text-1",
+        "title": "Finish the sentence",
+        "description": "Click into the draft and press Tab. Undo takes it back"
+      },
+      {
+        "id": "ghost-text-2",
+        "title": "Suggestions as you type",
+        "description": "A reply that arrives after more typing is kept if it still fits, and dropped if not"
+      },
+      {
+        "id": "ghost-text-3",
+        "title": "The next prompt",
+        "description": "An empty composer offers a follow-up to the last answer"
+      },
+      {
+        "id": "ghost-text-4",
+        "title": "Side panel",
+        "description": "A long suggestion wraps and the field grows to fit it"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The draft. Pass the same value to the Composer inside."
+      },
+      {
+        "name": "suggestion",
+        "type": "GhostSuggestion | null",
+        "description": "text is what follows the draft, for is the draft you asked about. Typing the same words shortens it, anything else drops it."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a small placeholder after the draft."
+      },
+      {
+        "name": "onAccept",
+        "type": "(text: string, part: \"all\" | \"word\") => void",
+        "description": "Called with the words that were taken. They are already in the draft."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Called on Escape. The same suggestion will not show again."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd",
+      "@poteto/skeleton"
     ]
   },
   {
@@ -6647,6 +11114,215 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "how-it-works-section",
+    "title": "How It Works Section",
+    "description": "Three to five steps beside one product scene that changes with them",
+    "lead": "One live scene carries the story: tools connect, a plan runs, an approval waits, the record lands. Steps play on their own with a pause button, or follow the page as it scrolls. Narrow containers get one picture per step.",
+    "tier": "section",
+    "category": "Features",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/how-it-works-section.tsx",
+      "src/components/sections/how-it-works-section-scene.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "how-it-works-section-1",
+        "title": "Steps as tabs",
+        "description": "A refund from request to record, playing until it needs an approval, which you give"
+      },
+      {
+        "id": "how-it-works-section-2",
+        "title": "Follows the scroll",
+        "description": "The scene stays in place and changes as each step passes, with no scroll capture"
+      },
+      {
+        "id": "how-it-works-section-3",
+        "title": "Your own scene",
+        "description": "Three steps that turn an error into a tested fix, moved by hand"
+      }
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "HowItWorksStep[]",
+        "default": "HOW_STEPS",
+        "description": "Steps of id, title, description and waits. A link to #id lands on that step, and playing stops at one that waits."
+      },
+      {
+        "name": "scene",
+        "type": "(step, { solo, goTo }) => ReactNode",
+        "default": "a refund run",
+        "description": "Draws the product at a step. Return the same component each time so it changes state. solo asks for only what the step adds."
+      },
+      {
+        "name": "variant",
+        "type": "\"tabs\" | \"scroll\"",
+        "default": "\"tabs\"",
+        "description": "Pick steps from a list, or let the page scroll move through them."
+      },
+      {
+        "name": "autoPlay",
+        "type": "boolean",
+        "default": "true",
+        "description": "Moves through the tabs once while in view. Never plays under reduced motion."
+      },
+      {
+        "name": "defaultStep",
+        "type": "number",
+        "default": "0",
+        "description": "The step the tabs open on, counted from 0."
+      },
+      {
+        "name": "hold",
+        "type": "number",
+        "default": "5",
+        "description": "Seconds each step stays while playing."
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The quiet line above the headline. Pass null to hide it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-plan",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/message",
+      "@poteto/status-icon",
+      "@poteto/tabs",
+      "@poteto/tool-approval",
+      "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "human-handoff",
+    "title": "Human Handoff",
+    "description": "Passes a chat from the agent to a person and back, for both sides",
+    "lead": "One state drives two cards. The customer sees their place in line and can correct the summary before anybody reads it. The team sees who waits, why, and what was already tried, then takes over and hands back with a note.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/human-handoff.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "human-handoff-1",
+        "title": "Both sides",
+        "description": "Correct the summary on one side and see it on the other, then take over"
+      },
+      {
+        "id": "human-handoff-2",
+        "title": "The customer's way",
+        "description": "From the offer, up the line, to a person and back to the assistant"
+      },
+      {
+        "id": "human-handoff-3",
+        "title": "Nobody is here",
+        "description": "An email address in place of a line, in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "HandoffState",
+        "description": "Required. One of offered, waiting, closed, email, joining, active or returned, each with its own data. Give both sides the same one."
+      },
+      {
+        "name": "customer",
+        "type": "HandoffPerson",
+        "description": "Required. Name, with an optional role and avatar."
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "description": "Required. Why the agent hands over."
+      },
+      {
+        "name": "summary",
+        "type": "HandoffSummary",
+        "description": "Required. What the person reads first, and whether the customer corrected it."
+      },
+      {
+        "name": "side",
+        "type": "\"customer\" | \"staff\"",
+        "default": "\"customer\"",
+        "description": "Which end of the chat the card is for."
+      },
+      {
+        "name": "onSummaryChange",
+        "type": "(text: string) => void",
+        "description": "Lets the customer correct the summary until somebody joins."
+      },
+      {
+        "name": "onRequest",
+        "type": "() => void",
+        "description": "Get in line for a person."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "Stay with the assistant, or leave the line."
+      },
+      {
+        "name": "onEmail",
+        "type": "(address: string) => void",
+        "description": "Offers a reply by email while waiting and when nobody is there."
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "description": "Prefills the email field."
+      },
+      {
+        "name": "tried",
+        "type": "string[]",
+        "description": "What the agent already tried. Staff only."
+      },
+      {
+        "name": "onTake",
+        "type": "() => void",
+        "description": "Staff join the chat."
+      },
+      {
+        "name": "onReturn",
+        "type": "(note: string) => void",
+        "description": "Staff give the chat back to the agent, with a note."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/input",
+      "@poteto/run-card",
+      "@poteto/status-icon",
+      "@poteto/textarea"
+    ]
+  },
+  {
     "name": "iconography",
     "title": "Iconography",
     "description": "Lucide at four sizes, stroke 2, ink-3 at rest and full ink on hover",
@@ -6735,6 +11411,95 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "image-compare",
+    "title": "Image Compare",
+    "description": "Two versions of one picture behind a divider you drag, or swapped while you hold",
+    "lead": "For before and after an edit, or the same prompt on two models. Slide the divider for a large change, or hold to flip for a small one. It works while the second picture is still being made.",
+    "tier": "base",
+    "category": "Display",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/image-compare.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc image compare (concept)",
+      "beui before after slider (concept)"
+    ],
+    "demos": [
+      {
+        "id": "image-compare-1",
+        "title": "Before and after an edit",
+        "description": "Drag, press anywhere, or use the arrow keys to move the divider"
+      },
+      {
+        "id": "image-compare-2",
+        "title": "Hold to flip",
+        "description": "Swaps the pictures in place, which shows a small change best"
+      },
+      {
+        "id": "image-compare-3",
+        "title": "Top and bottom",
+        "description": "A divider that moves up and down, with its position shown outside"
+      },
+      {
+        "id": "image-compare-4",
+        "title": "Making and failed",
+        "description": "One side that arrives after six seconds, and one that did not load"
+      }
+    ],
+    "props": [
+      {
+        "name": "before",
+        "type": "CompareImage",
+        "description": "Required. The left or top picture: src, alt and label. Leave src out while it is being made."
+      },
+      {
+        "name": "after",
+        "type": "CompareImage",
+        "description": "Required. The right or bottom picture."
+      },
+      {
+        "name": "mode",
+        "type": "\"slide\" | \"flip\"",
+        "default": "\"slide\"",
+        "description": "Flip shows the before picture while you hold. A short press keeps it."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Which way the divider moves."
+      },
+      {
+        "name": "ratio",
+        "type": "number",
+        "default": "4 / 3",
+        "description": "Width divided by height. Reserves the space before anything loads."
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "description": "How much of the before picture shows, 0 to 100. Pairs with onPositionChange."
+      },
+      {
+        "name": "defaultPosition",
+        "type": "number",
+        "default": "50",
+        "description": "Where the divider starts."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/label-swap",
+      "@poteto/spinner"
+    ],
+    "shared": [
+      "src/catalog/image-compare/cabin.ts"
+    ]
+  },
+  {
     "name": "image-studio",
     "title": "Image Studio",
     "description": "A prompt to grid image studio with history, variations and upscale",
@@ -6804,6 +11569,94 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "image-viewer",
+    "title": "Image Viewer",
+    "description": "Open a picture from a chat or gallery and look closely, with zoom, pan and keys",
+    "lead": "The picture grows out of its thumbnail and goes back to it. Zoom with the wheel, a pinch, a double click or the keys, and the point under your finger stays put. A long screenshot opens at its top at a size you can read, instead of shrinking to a thread.",
+    "tier": "base",
+    "category": "Overlays",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/image-viewer.tsx",
+      "src/components/ui/image-viewer-view.ts"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "beui image viewer (concept)",
+      "kobra lightbox (concept)"
+    ],
+    "demos": [
+      {
+        "id": "image-viewer-1",
+        "title": "Four concepts in a chat",
+        "description": "Open one, zoom in on the small print, and pick it from the viewer"
+      },
+      {
+        "id": "image-viewer-2",
+        "title": "Very tall and very wide",
+        "description": "A full page capture that scrolls, and a panorama you travel along"
+      },
+      {
+        "id": "image-viewer-3",
+        "title": "Not ready and broken",
+        "description": "One ready, one still being made, and one that failed with a way to try again"
+      },
+      {
+        "id": "image-viewer-4",
+        "title": "Inside a panel",
+        "description": "Covers a narrow side panel instead of the page, and opens from a button too"
+      }
+    ],
+    "props": [
+      {
+        "name": "images",
+        "type": "ViewerImage[]",
+        "description": "Required. Each has alt, and can have src, title, caption, width, height and download. Leave src out while it is being made."
+      },
+      {
+        "name": "ImageViewerTrigger index",
+        "type": "number",
+        "description": "Required. Wraps a thumbnail and opens that picture."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Opens it from your own state. Pairs with onOpenChange."
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "description": "The picture on show. Pairs with onIndexChange."
+      },
+      {
+        "name": "actions",
+        "type": "(image, index) => ReactNode",
+        "description": "Buttons in the top bar for the picture on show, such as Edit."
+      },
+      {
+        "name": "onDownload",
+        "type": "(image, index) => void",
+        "description": "Replaces the download link, for files that need a signed address."
+      },
+      {
+        "name": "container",
+        "type": "RefObject<HTMLElement>",
+        "description": "Covers this element instead of the page."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dialog",
+      "@poteto/spinner"
+    ],
+    "shared": [
+      "src/catalog/image-viewer/pictures.ts"
+    ]
+  },
+  {
     "name": "inline-citation",
     "title": "Inline Citation",
     "description": "Credits a source right in the sentence, one hover from the page",
@@ -6829,6 +11682,11 @@ export const catalog: CatalogMeta[] = [
         "id": "inline-citation-2",
         "title": "Stacked in a list",
         "description": "One claim carries two citations, and a source without an excerpt shows only its title"
+      },
+      {
+        "id": "inline-citation-3",
+        "title": "A page, a sign in and a dead link",
+        "description": "Hover for the exact passage in a file. A number is struck through when its link is gone"
       }
     ],
     "props": [
@@ -6839,7 +11697,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "source",
-        "type": "{ url: string; title: string; description?: string }",
+        "type": "{ url: string; title: string; description?: string; file?: string; location?: string; passage?: string; access?: \"dead\" | \"sign-in\"; savedCopy?: string }",
         "description": "Required. The page the claim rests on. The domain and favicon letter come from url."
       },
       {
@@ -6847,6 +11705,21 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "200",
         "description": "Milliseconds of hover before the card opens. Focus opens it at once."
+      },
+      {
+        "name": "source.file, source.location",
+        "type": "string",
+        "description": "File name and place, such as Page 12, for a source that is a file. The name shortens before the place does."
+      },
+      {
+        "name": "source.passage",
+        "type": "string",
+        "description": "The words the answer rests on, shown as a quote."
+      },
+      {
+        "name": "source.access",
+        "type": "\"dead\" | \"sign-in\"",
+        "description": "Says that a link no longer works or needs an account. A dead link opens savedCopy, or nothing."
       }
     ],
     "registryDependencies": [
@@ -6926,6 +11799,88 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/button",
       "@poteto/kbd"
+    ]
+  },
+  {
+    "name": "inline-edit",
+    "title": "Inline Edit",
+    "description": "Rename a chat, file or agent where it stands, without the text moving",
+    "lead": "Press the text and it becomes a field in the same place, at the same size. Enter or leaving saves, Escape puts the old text back. If the save fails, your text stays with a way to retry. It can also offer a title the model wrote.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/inline-edit.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc inline edit (concept)"
+    ],
+    "demos": [
+      {
+        "id": "inline-edit-1",
+        "title": "Project and files",
+        "description": "A heading and three file names, each edited in place at its own size"
+      },
+      {
+        "id": "inline-edit-2",
+        "title": "Save failed",
+        "description": "A rename that did not save keeps the new text, with Retry and Discard"
+      },
+      {
+        "id": "inline-edit-3",
+        "title": "Suggested title",
+        "description": "Editing a new chat offers a title written from the conversation"
+      },
+      {
+        "id": "inline-edit-4",
+        "title": "Limits",
+        "description": "A name with a length limit, one too long for its row, and one that is locked"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The text on screen. Set it to the new text as soon as onSave runs, so it stays while saving and after a failure."
+      },
+      {
+        "name": "onSave",
+        "type": "(value: string) => void",
+        "description": "Required. Called with the trimmed text on Enter or when focus leaves, and on a retry."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. What the text is, such as Chat name. Names the field and its errors."
+      },
+      {
+        "name": "status",
+        "type": "\"idle\" | \"saving\" | \"failed\"",
+        "default": "\"idle\"",
+        "description": "Set it from your request."
+      },
+      {
+        "name": "onDiscard",
+        "type": "() => void",
+        "description": "Adds a Discard button after a failure. Put the old text back here."
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "Longer text is kept but cannot be saved, and the field says by how much."
+      },
+      {
+        "name": "suggestion",
+        "type": "string",
+        "description": "A better text offered while editing, such as a title the model wrote."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner"
     ]
   },
   {
@@ -7142,6 +12097,102 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "integration-diagram",
+    "title": "Integration Diagram",
+    "description": "What an agent connects to, with labelled events moving along the wires",
+    "lead": "Each pulse carries a named event, so the motion tells a story: a ticket comes in, an approval goes out, a refund follows. Point at a tool to see only its traffic, or press it to keep it. Narrow containers stack the tools and mark the active row.",
+    "tier": "section",
+    "category": "Features",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/integration-diagram.tsx",
+      "src/components/sections/integration-diagram-data.tsx",
+      "src/components/templates/poteto-mark.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "integration-diagram-1",
+        "title": "One refund",
+        "description": "Nine events across eight tools, with an approval in the middle"
+      },
+      {
+        "id": "integration-diagram-2",
+        "title": "Model gateway",
+        "description": "Three apps on one side, four model providers on the other"
+      },
+      {
+        "id": "integration-diagram-3",
+        "title": "Stacked",
+        "description": "No wires in a narrow column, so each event shows on its row"
+      }
+    ],
+    "props": [
+      {
+        "name": "sources",
+        "type": "IntegrationNode[]",
+        "default": "SOURCE_NODES",
+        "description": "Tools on the left, each with id, name, detail and icon."
+      },
+      {
+        "name": "targets",
+        "type": "IntegrationNode[]",
+        "default": "TARGET_NODES",
+        "description": "Tools on the right."
+      },
+      {
+        "name": "events",
+        "type": "IntegrationEvent[]",
+        "default": "INTEGRATION_EVENTS",
+        "description": "What travels, in order: node, direction, label, the hub's line and an optional status."
+      },
+      {
+        "name": "hub",
+        "type": "{ name, icon? }",
+        "default": "sample hub",
+        "description": "The product in the middle."
+      },
+      {
+        "name": "sourcesLabel",
+        "type": "string",
+        "default": "\"It reads\"",
+        "description": "The heading over the left tools."
+      },
+      {
+        "name": "targetsLabel",
+        "type": "string",
+        "default": "\"It acts in\"",
+        "description": "The heading over the right tools."
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The quiet line above the headline. Pass null to hide it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "One muted sentence under the headline."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "item",
     "title": "Item",
     "description": "A list row for chats, files and settings, with room for actions",
@@ -7219,6 +12270,109 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/separator"
+    ]
+  },
+  {
+    "name": "json-viewer",
+    "title": "JSON Viewer",
+    "description": "Explore what a tool was sent and what came back, even while it is still arriving",
+    "lead": "A tree for tool input and output. It reads half finished JSON as it streams, points at the exact mistake when the text is broken and shows everything before it, and stays quick with thousands of values. Data is only ever shown as text.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/json-viewer.tsx",
+      "src/components/ai/json-parse.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc (concept): JSON viewer"
+    ],
+    "demos": [
+      {
+        "id": "json-viewer-1",
+        "title": "A tool result",
+        "description": "Select a row for its path and full value; the token is masked on screen and in copies"
+      },
+      {
+        "id": "json-viewer-2",
+        "title": "Still arriving",
+        "description": "Arguments the model is writing, with the unfinished parts marked"
+      },
+      {
+        "id": "json-viewer-3",
+        "title": "Broken and cut off",
+        "description": "A missing comma shown at its line and column, and a result the server cut short with its long ids intact"
+      },
+      {
+        "id": "json-viewer-4",
+        "title": "Seven thousand values, narrow",
+        "description": "Search for a city or an id: the match opens its branch, even on a page that is not shown yet"
+      }
+    ],
+    "props": [
+      {
+        "name": "json",
+        "type": "string",
+        "description": "JSON text, whole or still arriving. Prefer it to value, because long numbers stay exact."
+      },
+      {
+        "name": "value",
+        "type": "unknown",
+        "description": "A parsed value, when there is no text."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"JSON\"",
+        "description": "Shown in the header and used to name the tree."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "The text is still arriving, so an early end is not a mistake."
+      },
+      {
+        "name": "truncated",
+        "type": "string",
+        "description": "Why the text was cut. Marks the unfinished values and shows this line under the tree."
+      },
+      {
+        "name": "redacted",
+        "type": "string[]",
+        "description": "Names or full paths to mask, on screen, in search and in copies. The browser still has the data, so strip real secrets on the server."
+      },
+      {
+        "name": "defaultDepth",
+        "type": "number",
+        "default": "2",
+        "description": "How many levels start open."
+      },
+      {
+        "name": "pageSize",
+        "type": "number",
+        "default": "50",
+        "description": "Children of one list shown before the next page is asked for."
+      },
+      {
+        "name": "maxHeight",
+        "type": "number",
+        "default": "336",
+        "description": "Height of the tree in px before it scrolls."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "false",
+        "description": "A hairline ring instead of the grey fill."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/copy-button"
     ]
   },
   {
@@ -7387,6 +12541,163 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "label-swap",
+    "title": "Label Swap",
+    "description": "Changes a button label without the button jumping in width",
+    "lead": "Holds every label a control can show and fades whole words between them. The control keeps room for the longest one, or settles smoothly to the width of the current one. Press again midway and the fade simply turns around.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/label-swap.tsx"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "beUI text morph (concept)"
+    ],
+    "demos": [
+      {
+        "id": "label-swap-1",
+        "title": "Publish button",
+        "description": "Publish agent, Publishing and Live share one button that never changes width"
+      },
+      {
+        "id": "label-swap-2",
+        "title": "Two ways to fit",
+        "description": "The same labels with room for the longest, and with a width that settles"
+      },
+      {
+        "id": "label-swap-3",
+        "title": "Interrupted",
+        "description": "A Pause and Resume button to press as fast as you like"
+      },
+      {
+        "id": "label-swap-4",
+        "title": "Text that wraps",
+        "description": "A setting whose caption changes, with height kept for the longer one"
+      }
+    ],
+    "props": [
+      {
+        "name": "labels",
+        "type": "Record<string, ReactNode>",
+        "description": "Required. Every label by state. A label can hold an icon."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The state whose label shows now."
+      },
+      {
+        "name": "fit",
+        "type": "\"longest\" | \"active\"",
+        "default": "\"longest\"",
+        "description": "Longest reserves room for every label. Active settles to the current one."
+      }
+    ],
+    "registryDependencies": []
+  },
+  {
+    "name": "landing-page",
+    "title": "Landing Page",
+    "description": "A finished product site, from header to footer, written in one content file",
+    "lead": "A whole marketing site for a support agent called Marlow. The product in the hero is real: open a ticket and approve the shipment. Every section is a line in one typed list, so you change the story, the order and the length in a single file.",
+    "tier": "template",
+    "category": "Site pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/landing-page.tsx",
+      "src/components/templates/landing-page-data.tsx",
+      "src/components/templates/landing-page-hero.tsx",
+      "src/components/templates/landing-page-scenes.tsx",
+      "src/components/sections/use-scene.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "Magic UI (concept): AI agent landing template"
+    ],
+    "demos": [
+      {
+        "id": "landing-page-1",
+        "title": "A support agent",
+        "description": "Eleven sections for one product. Approve the shipment in the hero, then watch the refund further down"
+      },
+      {
+        "id": "landing-page-2",
+        "title": "A model API on a phone",
+        "description": "Same template, other content: code you can run and test results come first"
+      },
+      {
+        "id": "landing-page-3",
+        "title": "Before launch",
+        "description": "Two sections and a waitlist, for the weeks when there is nothing to buy yet"
+      }
+    ],
+    "props": [
+      {
+        "name": "content",
+        "type": "LandingContent",
+        "default": "MARLOW",
+        "description": "Brand, header, sections and footer. Copy landing-page-data.tsx and write your own."
+      },
+      {
+        "name": "sections",
+        "type": "LandingSection[]",
+        "description": "On LandingContent. Each entry names a section and takes that section's own props. The order of the list is the order of the page."
+      },
+      {
+        "name": "section",
+        "type": "\"hero\" | \"logos\" | \"how-it-works\" | \"bento\" | \"features\" | \"quickstart\" | \"benchmark\" | \"integrations\" | \"stats\" | \"testimonials\" | \"pricing\" | \"faq\" | \"cta\"",
+        "description": "On LandingSection. Give an entry an id to link to it from the header."
+      },
+      {
+        "name": "header",
+        "type": "SiteHeaderProps",
+        "description": "On LandingContent. Links, announcement and actions."
+      },
+      {
+        "name": "footer",
+        "type": "SiteFooterProps",
+        "description": "On LandingContent. Link columns, newsletter, status and legal line."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height and scrolls inside it."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/benchmark-section",
+      "@poteto/bento-section",
+      "@poteto/button",
+      "@poteto/cta-section",
+      "@poteto/faq-section",
+      "@poteto/feature-grid",
+      "@poteto/hero-section",
+      "@poteto/how-it-works-section",
+      "@poteto/human-handoff",
+      "@poteto/inline-citation",
+      "@poteto/integration-diagram",
+      "@poteto/logo-cloud",
+      "@poteto/number-ticker",
+      "@poteto/pricing-section",
+      "@poteto/quickstart-section",
+      "@poteto/site-footer",
+      "@poteto/site-header",
+      "@poteto/slider",
+      "@poteto/sources",
+      "@poteto/stats-section",
+      "@poteto/status-icon",
+      "@poteto/tabs",
+      "@poteto/testimonials",
+      "@poteto/tool-approval",
+      "@poteto/tool-call"
+    ]
+  },
+  {
     "name": "latency-range",
     "title": "Latency Range",
     "description": "Read p50 to p95 latency by hour and catch the hours that miss target",
@@ -7518,6 +12829,122 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/skeleton",
       "@poteto/sources"
+    ]
+  },
+  {
+    "name": "live-transcript",
+    "title": "Live Transcript",
+    "description": "Follow a voice call in text and see which words were never heard",
+    "lead": "The written side of a realtime call. Words the recognizer may still change stay grey, an answer you cut off shows what was never spoken, and a name it got wrong can be fixed where it stands.",
+    "tier": "ai",
+    "category": "Voice",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/live-transcript.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "OpenAI realtime (concept): truncated audio",
+      "affectui (concept): Voice session"
+    ],
+    "demos": [
+      {
+        "id": "live-transcript-1",
+        "title": "A booking by phone",
+        "description": "An interrupted answer, a name to correct and a sentence that is still being heard"
+      },
+      {
+        "id": "live-transcript-2",
+        "title": "When the line is bad",
+        "description": "Lost, slow, muted and ended, each in plain words with the sentence that was cut off"
+      },
+      {
+        "id": "live-transcript-3",
+        "title": "Live",
+        "description": "Guesses settle into words, a tool runs, and the caller cuts in"
+      }
+    ],
+    "props": [
+      {
+        "name": "entries",
+        "type": "TranscriptEntry[]",
+        "description": "Required. Lines and tool runs in order. A line has text, tentative words, and optionally heard, cutOff and unsure."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Required. Who is on the line. The part before a comma labels each line."
+      },
+      {
+        "name": "voice",
+        "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+        "description": "Required. What the assistant is doing. Drives the orb and the status."
+      },
+      {
+        "name": "call",
+        "type": "\"live\" | \"slow\" | \"reconnecting\" | \"ended\"",
+        "default": "\"live\"",
+        "description": "The state of the line."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "default": "false",
+        "description": "The microphone is off."
+      },
+      {
+        "name": "seconds",
+        "type": "number",
+        "description": "Length of the call so far."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "description": "Seconds until an answer starts, shown when the line is slow."
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "description": "Voice level from 0 to 1 for the orb."
+      },
+      {
+        "name": "announce",
+        "type": "\"you\" | \"all\" | \"off\"",
+        "default": "\"you\"",
+        "description": "Which finished lines a screen reader reads. The assistant already speaks aloud, so by default only your own lines are confirmed."
+      },
+      {
+        "name": "onMutedChange",
+        "type": "(muted: boolean) => void",
+        "description": "Adds the mute button."
+      },
+      {
+        "name": "onEnd",
+        "type": "() => void",
+        "description": "Adds the end call button."
+      },
+      {
+        "name": "onSayRest",
+        "type": "(id: string) => void",
+        "description": "Adds a button that asks for the words that were never spoken."
+      },
+      {
+        "name": "onCorrect",
+        "type": "(id: string, from: string, to: string) => void",
+        "description": "Makes the unsure words editable."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/inline-edit",
+      "@poteto/status-icon",
+      "@poteto/thread",
+      "@poteto/voice-orb"
+    ],
+    "shared": [
+      "src/catalog/live-transcript/booking.ts"
     ]
   },
   {
@@ -7838,6 +13265,293 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "mcp-servers",
+    "title": "MCP Servers",
+    "description": "Connect tool servers and decide what each of their tools may do",
+    "lead": "Every MCP server in one list, with its sign in, its errors and its tools. Set a tool to allow, ask or off, or set all of them at once. A tool that rewrites its own description after you approved it is paused until you read what changed.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/mcp-servers.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Model Context Protocol",
+      "Phone app permissions"
+    ],
+    "demos": [
+      {
+        "id": "mcp-servers-1",
+        "title": "A workspace of servers",
+        "description": "Connected, signed out, expired and failed servers in one list. Add one and watch it connect"
+      },
+      {
+        "id": "mcp-servers-2",
+        "title": "A tool that changed",
+        "description": "The description you approved beside the new one, with the tool paused until you decide"
+      },
+      {
+        "id": "mcp-servers-3",
+        "title": "One hundred tools",
+        "description": "Search a large server, then set every match in one press"
+      },
+      {
+        "id": "mcp-servers-4",
+        "title": "Side panel",
+        "description": "The same list at 320px, with controls under each name"
+      }
+    ],
+    "props": [
+      {
+        "name": "servers",
+        "type": "McpServer[]",
+        "description": "Required. Each server with its status and tools."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Tool servers\"",
+        "description": "The heading."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Ids of the servers whose tools show at first."
+      },
+      {
+        "name": "onPermissionChange",
+        "type": "(serverId: string, tools: string[], permission: McpPermission) => void",
+        "description": "Called with one tool, or with every tool the person set at once."
+      },
+      {
+        "name": "onReview",
+        "type": "(serverId: string, tool: string, approve: boolean) => void",
+        "description": "Called when a changed tool is approved or turned off. Your server must also refuse calls to it until then."
+      },
+      {
+        "name": "onConnect",
+        "type": "(serverId: string) => void",
+        "description": "Called by Sign in, Sign in again and Try again."
+      },
+      {
+        "name": "onRemove",
+        "type": "(serverId: string) => void",
+        "description": "Adds Remove server, which asks once more."
+      },
+      {
+        "name": "onAdd",
+        "type": "(server: { name: string; url: string }) => void",
+        "description": "Adds the form. The address is https, or http on this computer."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/confirm-button",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/input-group",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/mcp-servers/servers.tsx"
+    ]
+  },
+  {
+    "name": "meeting-notes",
+    "title": "Meeting Notes",
+    "description": "Notes that link to the moment each thing was said, with decisions, owned tasks and corrections",
+    "lead": "A meeting recorder and its notes on one screen. Nothing records until everyone agrees. Press the time on a note to hear the moment behind it, and a note nobody said is marked instead of hidden among the rest. Rename a voice once and it changes everywhere, or take a line out of the recording.",
+    "tier": "template",
+    "category": "Chat apps",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/meeting-notes.tsx",
+      "src/components/templates/meeting-notes-data.ts",
+      "src/components/templates/meeting-notes-list.tsx",
+      "src/components/templates/meeting-notes-parts.tsx",
+      "src/components/templates/meeting-notes-transcript.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "meeting-notes-1",
+        "title": "After the meeting",
+        "description": "Press a time to go to the moment, name Voice 3, and give the last task an owner"
+      },
+      {
+        "id": "meeting-notes-2",
+        "title": "Ask, then record",
+        "description": "Ask Tom again, start, and watch lines and notes arrive. The demo runs faster than a real meeting"
+      },
+      {
+        "id": "meeting-notes-3",
+        "title": "When the notes stop",
+        "description": "Two notes were written, the transcript is safe, and writing starts again on request"
+      },
+      {
+        "id": "meeting-notes-4",
+        "title": "Phone width",
+        "description": "Notes and transcript take turns, and a note opens its line"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. Name of the meeting."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Already formatted, such as Tuesday, June 30."
+      },
+      {
+        "name": "people",
+        "type": "MeetingPerson[]",
+        "description": "Required. Everyone in the meeting. Set unknown on a voice without a name, and consent before recording."
+      },
+      {
+        "name": "lines",
+        "type": "TranscriptLine[]",
+        "description": "Required. Who said what, with start and end in seconds. Set unsure on words that may be misheard and live on a line still being heard."
+      },
+      {
+        "name": "notes",
+        "type": "MeetingNote[]",
+        "description": "Required. Points, decisions, tasks and open questions with the ids of the lines they rest on. A note without a line is marked."
+      },
+      {
+        "name": "status",
+        "type": "\"consent\" | \"recording\" | \"paused\" | \"writing\" | \"ready\" | \"failed\"",
+        "description": "Required. Where the meeting is."
+      },
+      {
+        "name": "time",
+        "type": "number",
+        "description": "Required. Place in the recording in seconds, or how long it has run."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "description": "Required. Length of the recording in seconds."
+      },
+      {
+        "name": "playing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether your audio element is playing."
+      },
+      {
+        "name": "sending",
+        "type": "\"sending\" | \"sent\" | \"failed\"",
+        "description": "How sending the tasks went."
+      },
+      {
+        "name": "defaultPane",
+        "type": "\"notes\" | \"transcript\"",
+        "default": "\"notes\"",
+        "description": "With room for one column, the side that shows first."
+      },
+      {
+        "name": "onPlayingChange",
+        "type": "(playing: boolean) => void",
+        "description": "Play or pause your audio element."
+      },
+      {
+        "name": "onSeek",
+        "type": "(seconds: number) => void",
+        "description": "Move your audio element to this second."
+      },
+      {
+        "name": "onStart",
+        "type": "() => void",
+        "description": "Start recording. Waits until everyone answered."
+      },
+      {
+        "name": "onPauseChange",
+        "type": "(paused: boolean) => void",
+        "description": "Adds Pause and Resume."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "End the recording and write the notes."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Write the notes again after they stopped."
+      },
+      {
+        "name": "onAskAgain",
+        "type": "(person: string) => void",
+        "description": "Ask someone for consent again."
+      },
+      {
+        "name": "onNotesChange",
+        "type": "(notes: MeetingNote[]) => void",
+        "description": "Makes notes editable: text, owner, done and removal with Undo."
+      },
+      {
+        "name": "onLineChange",
+        "type": "(line: string, text: string) => void",
+        "description": "Correct what the model heard."
+      },
+      {
+        "name": "onLineRemove",
+        "type": "(line: string) => void",
+        "description": "Take a line and its sound out of the recording. Notes that rested on it alone are then marked."
+      },
+      {
+        "name": "onLineRestore",
+        "type": "(line: TranscriptLine) => void",
+        "description": "Adds Undo after a line is removed."
+      },
+      {
+        "name": "onRenamePerson",
+        "type": "(person: string, name: string) => void",
+        "description": "Name a voice once for every line and task."
+      },
+      {
+        "name": "onSendTasks",
+        "type": "() => void",
+        "description": "Adds Send to owners. Waits until every open task has one."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/dropdown-menu",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/popover",
+      "@poteto/skeleton",
+      "@poteto/slider",
+      "@poteto/status-icon",
+      "@poteto/textarea",
+      "@poteto/toast",
+      "@poteto/toggle-group"
+    ],
+    "shared": [
+      "src/catalog/meeting-notes/use-meeting.ts"
+    ]
+  },
+  {
     "name": "memory-chips",
     "title": "Memory Chips",
     "description": "Shows what the assistant will remember, with an easy way to forget",
@@ -7865,13 +13579,18 @@ export const catalog: CatalogMeta[] = [
         "id": "memory-chips-2",
         "title": "Written during the turn",
         "description": "Chips arrive one by one as the assistant learns preferences; Replay runs it again"
+      },
+      {
+        "id": "memory-chips-3",
+        "title": "Ask first, fix in place",
+        "description": "A proposed memory waits for a yes, and pressing the text of any memory edits it"
       }
     ],
     "props": [
       {
         "name": "memories",
-        "type": "{ id: string; text: string }[]",
-        "description": "Required. The memories written this turn. Renders nothing when empty."
+        "type": "{ id: string; text: string; proposed?: boolean }[]",
+        "description": "Required. The memories written this turn. Proposed ones wait for a yes. Renders nothing when empty."
       },
       {
         "name": "onForget",
@@ -7889,10 +13608,129 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "default": "\"Saved to memory\"",
         "description": "Caption above the chips."
+      },
+      {
+        "name": "onEdit",
+        "type": "(id: string, text: string) => void",
+        "description": "Makes the text of each memory editable in place."
+      },
+      {
+        "name": "onAccept",
+        "type": "(id: string) => void",
+        "description": "The person said yes to a proposed memory. Save it and clear its proposed flag."
+      },
+      {
+        "name": "onDecline",
+        "type": "(id: string) => void",
+        "description": "The person said no to a proposed memory. Take it off your list."
+      },
+      {
+        "name": "proposedLabel",
+        "type": "string",
+        "default": "\"Remember this?\"",
+        "description": "Caption above the memories that wait for an answer."
       }
     ],
     "registryDependencies": [
-      "@poteto/button"
+      "@poteto/button",
+      "@poteto/inline-edit"
+    ]
+  },
+  {
+    "name": "memory-manager",
+    "title": "Memory Manager",
+    "description": "Read, fix and forget what the assistant believes about you",
+    "lead": "Each memory shows where it came from and which answers it changed. New ones wait for a yes, two that disagree are settled side by side, and forgetting can be undone. Try one question with and without memory to see what it does.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/memory-manager.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "memory-manager-1",
+        "title": "A conflict and a proposal",
+        "description": "Settle two seats, say yes to a move, and see where an allergy was used"
+      },
+      {
+        "id": "memory-manager-2",
+        "title": "A longer list",
+        "description": "Search and filter by where a memory is used. One is paused and one has ended"
+      },
+      {
+        "id": "memory-manager-3",
+        "title": "Memory off",
+        "description": "The list stays readable and nothing is used, in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "memories",
+        "type": "ManagedMemory[]",
+        "description": "Required. Text, scope and state, with optional origin, uses, end date and the id of a memory it conflicts with."
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "description": "Required. The master switch."
+      },
+      {
+        "name": "onEnabledChange",
+        "type": "(enabled: boolean) => void",
+        "description": "Required. The person turned memory on or off."
+      },
+      {
+        "name": "onChange",
+        "type": "(id: string, change: Partial<ManagedMemory>) => void",
+        "description": "Required. New text, scope or state. A forgotten memory offers Undo until you drop it from the list."
+      },
+      {
+        "name": "onResolve",
+        "type": "(keep: string[], drop: string[]) => void",
+        "description": "Shows conflicts side by side and ends them."
+      },
+      {
+        "name": "onCompare",
+        "type": "() => void",
+        "description": "Runs one question with and without memory. Put the result in comparison."
+      },
+      {
+        "name": "comparison",
+        "type": "MemoryComparison",
+        "description": "The question and both answers. Without answers it shows as loading."
+      },
+      {
+        "name": "onOpenUse",
+        "type": "(memoryId: string, useId: string) => void",
+        "description": "Makes each answer a memory was used in open."
+      },
+      {
+        "name": "project",
+        "type": "string",
+        "default": "\"This project\"",
+        "description": "Names the project in the scope menu."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string",
+        "description": "The memory that starts open."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/input-group",
+      "@poteto/native-select",
+      "@poteto/run-card",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/switch",
+      "@poteto/textarea",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -7964,7 +13802,8 @@ export const catalog: CatalogMeta[] = [
     "files": [
       "src/components/ai/message.tsx",
       "src/components/ui/message.tsx",
-      "src/components/ui/bubble.tsx"
+      "src/components/ui/bubble.tsx",
+      "src/components/ai/message-delivery.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -7984,6 +13823,16 @@ export const catalog: CatalogMeta[] = [
         "id": "message-2",
         "title": "Multi-line bubble",
         "description": "A bubble keeps its line breaks, the reply has no avatar, and Replay lands it again"
+      },
+      {
+        "id": "message-3",
+        "title": "Not sent",
+        "description": "A message that failed keeps its text, says why and offers Try again"
+      },
+      {
+        "id": "message-4",
+        "title": "Long prompt",
+        "description": "Expandable Text inside the bubble folds a long prompt after five lines"
       }
     ],
     "props": [
@@ -8007,9 +13856,27 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Lands the user bubble with an 8px rise over 260ms."
+      },
+      {
+        "name": "MessageDelivery.state",
+        "type": "\"sending\" | \"waiting\" | \"sent\" | \"failed\"",
+        "description": "Required. Put MessageDelivery in the footer of the newest user message. Waiting means it sends when the connection is back."
+      },
+      {
+        "name": "MessageDelivery.reason",
+        "type": "string",
+        "description": "Why it was not sent, as a short sentence."
+      },
+      {
+        "name": "MessageDelivery.onRetry",
+        "type": "() => void",
+        "description": "Shows Try again on a failed message."
       }
     ],
-    "registryDependencies": []
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/status-icon"
+    ]
   },
   {
     "name": "message-actions",
@@ -8020,7 +13887,9 @@ export const catalog: CatalogMeta[] = [
     "category": "Messages",
     "release": "v0.1",
     "files": [
-      "src/components/ai/message-actions.tsx"
+      "src/components/ai/message-actions.tsx",
+      "src/components/ai/message-feedback.tsx",
+      "src/components/ai/regenerate-menu.tsx"
     ],
     "dependencies": [
       "motion",
@@ -8040,6 +13909,16 @@ export const catalog: CatalogMeta[] = [
         "id": "message-actions-2",
         "title": "Feedback states",
         "description": "Three rows showing no feedback, a like and a dislike"
+      },
+      {
+        "id": "message-actions-3",
+        "title": "What went wrong",
+        "description": "A thumbs down opens reasons and a note. Both are optional, and the vote counts without them"
+      },
+      {
+        "id": "message-actions-4",
+        "title": "Regenerate with another model",
+        "description": "The regenerate button opens a menu: the same model again, or another one"
       }
     ],
     "props": [
@@ -8069,10 +13948,151 @@ export const catalog: CatalogMeta[] = [
         "type": "\"hover\" | \"always\"",
         "default": "\"hover\"",
         "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it."
+      },
+      {
+        "name": "MessageFeedback.open",
+        "type": "boolean",
+        "description": "Required. Open it when onFeedback reports a dislike."
+      },
+      {
+        "name": "MessageFeedback.onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Required. Called by the close button and Escape."
+      },
+      {
+        "name": "MessageFeedback.onSend",
+        "type": "(detail: { reasons: string[]; note: string }) => void",
+        "description": "Required. Called with the picked reasons and the note."
+      },
+      {
+        "name": "MessageFeedback.reasons",
+        "type": "string[]",
+        "default": "four general reasons",
+        "description": "The reasons to pick from."
+      },
+      {
+        "name": "MessageFeedback.status",
+        "type": "\"idle\" | \"sending\" | \"sent\" | \"failed\"",
+        "default": "\"idle\"",
+        "description": "Set it from your request. A failed send keeps the reasons and the note."
+      },
+      {
+        "name": "RegenerateMenu.models",
+        "type": "{ id: string; name: string; icon?: ReactNode }[]",
+        "description": "Required. Put RegenerateMenu inside MessageActions and leave out onRegenerate."
+      },
+      {
+        "name": "RegenerateMenu.current",
+        "type": "string",
+        "description": "Required. The model that wrote this reply. It becomes the Try again row."
+      },
+      {
+        "name": "RegenerateMenu.onRegenerate",
+        "type": "(modelId: string) => void",
+        "description": "Required. Called with the model to answer with."
+      },
+      {
+        "name": "RegenerateMenu.disabled",
+        "type": "boolean",
+        "description": "Turns the menu off, for example while a reply streams."
       }
     ],
     "registryDependencies": [
-      "@poteto/button"
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/status-icon",
+      "@poteto/textarea",
+      "@poteto/toggle"
+    ]
+  },
+  {
+    "name": "message-queue",
+    "title": "Message Queue",
+    "description": "Keep typing while the agent works, and choose when it hears each message",
+    "lead": "Follow-ups wait in order until the run ends. Any of them can go in at the next step, or interrupt the current one, and each shows the step where the agent read it. If a run fails with messages left, the queue holds and asks, so nothing is sent or lost silently.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/message-queue.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "message-queue-1",
+        "title": "Queue above the composer",
+        "description": "One note read at step 3, one going in next, three waiting for the run to end"
+      },
+      {
+        "id": "message-queue-2",
+        "title": "Run failed with messages left",
+        "description": "The queue holds until you send all of it or discard it"
+      },
+      {
+        "id": "message-queue-3",
+        "title": "Notes reaching a live run",
+        "description": "Send a note at the next step and see where the agent read it"
+      },
+      {
+        "id": "message-queue-4",
+        "title": "Offline, folded and not delivered",
+        "description": "A long queue in a 300px panel, and a note that arrived too late"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "QueuedMessage[]",
+        "description": "Required. Messages with an id, text and status: queued, steering, interrupting, delivered or failed. step says where it was read, error says why it was not."
+      },
+      {
+        "name": "run",
+        "type": "\"running\" | \"stopped\" | \"failed\" | \"offline\"",
+        "default": "\"running\"",
+        "description": "Stopped and failed hold the queue and ask what to do with it. Offline holds it until the connection is back."
+      },
+      {
+        "name": "onItemsChange",
+        "type": "(items: QueuedMessage[]) => void",
+        "description": "Required. The next list after a reorder, an edit or a removal."
+      },
+      {
+        "name": "onDeliver",
+        "type": "(id: string, delivery: \"queue\" | \"steer\" | \"interrupt\") => void",
+        "description": "Required. When the agent should read a message: after the run, at the next step, or now."
+      },
+      {
+        "name": "onSendAll",
+        "type": "() => void",
+        "description": "Sends everything left after the run ended."
+      },
+      {
+        "name": "onDiscardAll",
+        "type": "() => void",
+        "description": "Drops everything left. The card asks once more first."
+      },
+      {
+        "name": "maxVisible",
+        "type": "number",
+        "default": "5",
+        "description": "Waiting messages shown before the rest fold."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/run-card",
+      "@poteto/status-icon",
+      "@poteto/textarea"
     ]
   },
   {
@@ -8419,13 +14439,23 @@ export const catalog: CatalogMeta[] = [
         "id": "model-picker-2",
         "title": "With effort",
         "description": "A model list with a Low, Medium, High effort row; the menu stays open while you tune it"
+      },
+      {
+        "id": "model-picker-3",
+        "title": "Locked, down and priced",
+        "description": "Models you cannot pick stay in the list, say why and offer the way to unlock them"
+      },
+      {
+        "id": "model-picker-4",
+        "title": "A long list",
+        "description": "Search by name or by what a model is good at, then pick with Enter"
       }
     ],
     "props": [
       {
         "name": "models",
-        "type": "{ id: string; name: string; description?: string; icon?: ReactNode }[]",
-        "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
+        "type": "{ id: string; name: string; description?: string; icon?: ReactNode; priceLabel?: string; unavailable?: { kind: \"locked\" | \"down\"; reason: string; action?: { label: string; onSelect: () => void } } }[]",
+        "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the name. An unavailable model stays in the list and says why."
       },
       {
         "name": "value",
@@ -8479,10 +14509,17 @@ export const catalog: CatalogMeta[] = [
         "name": "className",
         "type": "string",
         "description": "Classes for the chip."
+      },
+      {
+        "name": "search",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds a search field for long lists. Arrow keys then only move, and Enter picks."
       }
     ],
     "registryDependencies": [
       "@poteto/button",
+      "@poteto/input",
       "@poteto/popover",
       "@poteto/toggle-group"
     ]
@@ -9120,6 +15157,120 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "number-field",
+    "title": "Number Field",
+    "description": "An exact number you can type, step or drag, that understands 128k and $5",
+    "lead": "One field for temperature, token limits and budgets. Type 128k, $5 or 1,500, step with the arrow keys, or drag the label. Shift takes big steps and Option takes fine ones. A number outside the range stays as typed, says the limit and offers it.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/number-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc scrub input (concept)",
+      "Base UI number field"
+    ],
+    "demos": [
+      {
+        "id": "number-field-1",
+        "title": "Model settings",
+        "description": "Temperature, context limit and budget, each with a label to drag and a default to return to"
+      },
+      {
+        "id": "number-field-2",
+        "title": "In a form",
+        "description": "Two required limits with labels and hints, sent as plain numbers"
+      },
+      {
+        "id": "number-field-3",
+        "title": "States",
+        "description": "Over the limit, empty, read only and disabled"
+      },
+      {
+        "id": "number-field-4",
+        "title": "Cost estimate",
+        "description": "Three narrow fields without buttons that move a monthly total as you drag"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "The number, or null when the field is empty. Use defaultValue to leave it uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "description": "Runs with numbers inside the range only. One outside stays in the field and blocks its form."
+      },
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Names the field. Leave it out to use a FieldLabel with the same id."
+      },
+      {
+        "name": "scrub",
+        "type": "boolean",
+        "default": "false",
+        "description": "Drag the label sideways to change the number. Escape puts it back."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "description": "Lowest number allowed. Use max for the highest."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "description": "One arrow key press. smallStep and largeStep default to a tenth and ten times this."
+      },
+      {
+        "name": "decimals",
+        "type": "number",
+        "description": "Digits kept after the decimal mark. Use 0 for whole numbers."
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "description": "Shown before the number, such as $."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "description": "Shown after the number, such as tokens. It may be typed too."
+      },
+      {
+        "name": "resetValue",
+        "type": "number | null",
+        "description": "Adds a reset button while the value differs from this."
+      },
+      {
+        "name": "steppers",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the minus and plus buttons."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-US\"",
+        "description": "Sets the marks for thousands and decimals. Fixed by default so the server and browser agree."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/field",
+      "@poteto/input-group",
+      "@poteto/label"
+    ]
+  },
+  {
     "name": "number-ticker",
     "title": "Number Ticker",
     "description": "Counts that roll into place like an odometer, digit by digit",
@@ -9371,6 +15522,203 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/button"
+    ]
+  },
+  {
+    "name": "parameter-panel",
+    "title": "Parameter Panel",
+    "description": "Tune temperature, effort and limits in dense rows that are their own sliders",
+    "lead": "Drag anywhere on a row, use the arrow keys or type the exact number. A tick marks the default and one press goes back to it. When a model does not support a setting, or an admin fixed it, the row stays and says why. Two sets can be held against each other row by row.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/parameter-panel.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "bencho (concept): Path panel",
+      "DialKit (concept)"
+    ],
+    "demos": [
+      {
+        "id": "parameter-panel-1",
+        "title": "Presets and resets",
+        "description": "Three settings differ from the default. Drag a row, type a number or pick a preset"
+      },
+      {
+        "id": "parameter-panel-2",
+        "title": "What the model allows",
+        "description": "One setting is not supported, one is locked, and two conflict with a fix ready. Switch the model to see them change"
+      },
+      {
+        "id": "parameter-panel-3",
+        "title": "Two versions side by side",
+        "description": "A small arrow and a second number show where the other version stands"
+      },
+      {
+        "id": "parameter-panel-4",
+        "title": "Side panel",
+        "description": "The same rows at 300px"
+      }
+    ],
+    "props": [
+      {
+        "name": "parameters",
+        "type": "Parameter[]",
+        "description": "Required. A range, a choice or a switch, each with a label and a default. unavailable and locked take the reason in words."
+      },
+      {
+        "name": "values",
+        "type": "Record<string, number | string | boolean>",
+        "description": "Required. The current values by id. Leave out what is at its default."
+      },
+      {
+        "name": "onValuesChange",
+        "type": "(values: ParameterValues) => void",
+        "description": "Required. Called with the full next set on every change."
+      },
+      {
+        "name": "presets",
+        "type": "ParameterPreset[]",
+        "description": "Named sets. Each lists only what it changes. Default is always the first."
+      },
+      {
+        "name": "conflicts",
+        "type": "ParameterConflict[]",
+        "description": "Settings that do not work together, with a message and a fix that changes them."
+      },
+      {
+        "name": "compare",
+        "type": "{ label: string; values: ParameterValues }",
+        "description": "A second set to show on every row that differs."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "Replaces the presets beside the title, for example with a ModelPicker."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Parameters\"",
+        "description": "The heading."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/status-icon",
+      "@poteto/switch",
+      "@poteto/toggle-group"
+    ],
+    "shared": [
+      "src/catalog/parameter-panel/parameters.ts"
+    ]
+  },
+  {
+    "name": "paste-chip",
+    "title": "Paste Chip",
+    "description": "Turn a long paste, a link or a screenshot into a tidy chip above the draft",
+    "lead": "A long paste folds into a chip that says what it is and how many lines it has. Open it to read, edit or move it into the draft. Links fetch their title, images go to your attachments, and undo right after a paste brings the raw text back.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/paste-chip.tsx",
+      "src/components/ai/composer-overlay.tsx"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc (concept): Link unfurl"
+    ],
+    "demos": [
+      {
+        "id": "paste-chip-1",
+        "title": "A log and a link",
+        "description": "148 lines and a page above one short question. Open the log to edit it"
+      },
+      {
+        "id": "paste-chip-2",
+        "title": "Too long, loading and failed",
+        "description": "Sending waits until the long paste is cut. The link without a preview still goes along"
+      },
+      {
+        "id": "paste-chip-3",
+        "title": "Try your own paste",
+        "description": "Copy a sample or a screenshot and paste it. Short text stays in the draft"
+      },
+      {
+        "id": "paste-chip-4",
+        "title": "Side panel",
+        "description": "Full width chips in a 300px composer"
+      }
+    ],
+    "props": [
+      {
+        "name": "usePasteChips",
+        "type": "(options: PasteOptions) => handlers",
+        "description": "Returns the handlers to spread on the Composer. Takes the options below."
+      },
+      {
+        "name": "items",
+        "type": "PastedItem[]",
+        "description": "Required. Pasted text and links. A link has a status: loading, ready or failed."
+      },
+      {
+        "name": "onItemsChange",
+        "type": "(items: PastedItem[]) => void",
+        "description": "Required. Paste, edit, move and remove all arrive here as the next list."
+      },
+      {
+        "name": "onLink",
+        "type": "(link: PastedLink) => void",
+        "description": "Fetch the title and update the item. Also called by Try again. Without it links stay text."
+      },
+      {
+        "name": "onFiles",
+        "type": "(files: File[]) => void",
+        "description": "Pasted images and files, for Attachments."
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "default": "800",
+        "description": "Characters from which a paste becomes a chip."
+      },
+      {
+        "name": "minLines",
+        "type": "number",
+        "default": "12",
+        "description": "Lines from which a paste becomes a chip."
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "default": "Infinity",
+        "description": "Characters allowed in one paste. A longer one is flagged and holds back sending."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/attachments",
+      "@poteto/button",
+      "@poteto/popover",
+      "@poteto/skeleton",
+      "@poteto/status-icon",
+      "@poteto/textarea"
+    ],
+    "shared": [
+      "src/catalog/paste-chip/samples.ts"
     ]
   },
   {
@@ -10181,6 +16529,11 @@ export const catalog: CatalogMeta[] = [
         "id": "progress-4",
         "title": "Attachment upload",
         "description": "A PDF chip in a composer with a thin progress track and a cancel button"
+      },
+      {
+        "id": "progress-5",
+        "title": "Steps and a mark",
+        "description": "Five steps as five parts, and two bars with a limit marked, one of them past it"
       }
     ],
     "props": [
@@ -10199,6 +16552,21 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "0 / 100",
         "description": "The range value is measured against."
+      },
+      {
+        "name": "segments",
+        "type": "number",
+        "description": "Cuts the bar into this many equal parts, for a known number of steps."
+      },
+      {
+        "name": "threshold",
+        "type": "number",
+        "description": "Marks a value on the bar, in the same units as value. The fill turns to the warning color once it is reached."
+      },
+      {
+        "name": "thresholdLabel",
+        "type": "ReactNode",
+        "description": "Names the mark, under the bar."
       }
     ],
     "registryDependencies": []
@@ -10367,6 +16735,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/button",
       "@poteto/chat-starter",
       "@poteto/composer",
+      "@poteto/copy-button",
       "@poteto/empty",
       "@poteto/field",
       "@poteto/input",
@@ -10393,7 +16762,6 @@ export const catalog: CatalogMeta[] = [
       "src/components/templates/prompt-versions-diff.tsx",
       "src/components/templates/prompt-versions-evals.tsx",
       "src/components/templates/prompt-versions-test.tsx",
-      "src/components/templates/use-narrow.ts",
       "src/components/templates/stream-words.ts"
     ],
     "dependencies": [
@@ -10466,7 +16834,126 @@ export const catalog: CatalogMeta[] = [
       "@poteto/textarea",
       "@poteto/toast",
       "@poteto/toggle-group",
-      "@poteto/trend-chart"
+      "@poteto/trend-chart",
+      "@poteto/workflow-canvas"
+    ]
+  },
+  {
+    "name": "quality-cost-map",
+    "title": "Quality Cost Map",
+    "description": "Pick a model or prompt by score against price, and see which choices are never worth it",
+    "lead": "Every model or prompt placed by its score and its cost, with a line through the ones that are best for their price. Anything under the line is beaten by a better, cheaper choice, and it is named. Scores from too few answers are hollow and never win. Press two to compare them.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/quality-cost-map.tsx",
+      "src/components/dashboard/quality-cost-map-chart.tsx",
+      "src/components/dashboard/quality-cost-map-model.ts",
+      "src/components/dashboard/chart-view-toggle.tsx",
+      "src/components/dashboard/quality-cost-map-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "inspiration": [
+      "BoardUI (concept): scatter chart card"
+    ],
+    "demos": [
+      {
+        "id": "quality-cost-map-1",
+        "title": "Choose a model",
+        "description": "Nine choices sized by traffic, two of them pinned and compared"
+      },
+      {
+        "id": "quality-cost-map-2",
+        "title": "Choose a prompt",
+        "description": "Versions of one prompt on a linear scale; the draft looks best but has too few graded answers"
+      },
+      {
+        "id": "quality-cost-map-3",
+        "title": "Narrow and mono",
+        "description": "Names that do not fit wait until you point at the mark, and the beaten choices are listed below"
+      },
+      {
+        "id": "quality-cost-map-4",
+        "title": "Grading live",
+        "description": "Start grading to watch a score settle and join the line once it has enough answers"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ name: string; quality: number; cost: number; requests: number; samples: number }[]",
+        "description": "Required. One entry per model, prompt or configuration. quality runs from 0 to 1."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Quality against cost\"",
+        "description": "Card title."
+      },
+      {
+        "name": "minSamples",
+        "type": "number",
+        "default": "100",
+        "description": "Scores with fewer graded answers are drawn hollow and left out of the line and of any verdict."
+      },
+      {
+        "name": "defaultPinned",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Up to two names to compare at the start."
+      },
+      {
+        "name": "onPinnedChange",
+        "type": "(names: string[]) => void",
+        "description": "Runs when the compared choices change."
+      },
+      {
+        "name": "defaultLog",
+        "type": "boolean",
+        "default": "true",
+        "description": "Start with a logarithmic cost axis."
+      },
+      {
+        "name": "qualityLabel",
+        "type": "string",
+        "default": "\"Eval score\"",
+        "description": "Name of the vertical axis."
+      },
+      {
+        "name": "costLabel",
+        "type": "string",
+        "default": "\"Cost per 1,000 requests\"",
+        "description": "Name of the horizontal axis."
+      },
+      {
+        "name": "requestsLabel",
+        "type": "string",
+        "default": "\"Requests\"",
+        "description": "What the size of a mark counts."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Draw the line and its marks in ink."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card. An action replaces the chart and table switch."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/table",
+      "@poteto/toggle",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -10499,18 +16986,23 @@ export const catalog: CatalogMeta[] = [
         "id": "question-flow-2",
         "title": "Three questions",
         "description": "Step dots track progress, and the summary marks any question you skipped"
+      },
+      {
+        "id": "question-flow-3",
+        "title": "Several answers and a default",
+        "description": "Pick any number of options, then skip a question that names its default first"
       }
     ],
     "props": [
       {
         "name": "questions",
-        "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]",
-        "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues."
+        "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean; multiple?: boolean; defaultAnswer?: string }[]",
+        "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues. Multiple takes several answers. The default is named on the card and used when the question is skipped."
       },
       {
         "name": "onComplete",
-        "type": "(answers: Record<string, string | null>) => void",
-        "description": "Called after the last question. Skipped questions are null."
+        "type": "(answers: Record<string, string | null>, details: Record<string, { picks: string[]; source: \"chosen\" | \"default\" | \"skipped\" }>) => void",
+        "description": "Called after the last question. Skipped questions are null. Details holds every pick on its own and says where it came from."
       },
       {
         "name": "stroke",
@@ -10520,9 +17012,112 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": [
+      "@poteto/badge",
       "@poteto/button",
       "@poteto/input",
       "@poteto/kbd"
+    ]
+  },
+  {
+    "name": "quickstart-section",
+    "title": "Quickstart Section",
+    "description": "Code, terminal and answer that run together, from install to first streamed reply",
+    "lead": "Press Run and the lines at work light up while the terminal logs the request and the answer streams in. Bad key and rate limit runs show the error beside its fix. A recorded run is built in, so it needs no key.",
+    "tier": "section",
+    "category": "Developers",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/quickstart-section.tsx",
+      "src/components/sections/quickstart-section-data.ts",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "quickstart-section-1",
+        "title": "Run it",
+        "description": "Three languages, a streamed answer, and the two errors people meet first"
+      },
+      {
+        "id": "quickstart-section-2",
+        "title": "Your own runner",
+        "description": "A runner that throws, shown as a failed run with the reason in the log"
+      },
+      {
+        "id": "quickstart-section-3",
+        "title": "Narrow",
+        "description": "One column with two languages"
+      }
+    ],
+    "props": [
+      {
+        "name": "languages",
+        "type": "QuickstartLanguage[]",
+        "default": "QUICKSTART_LANGUAGES",
+        "description": "Tabs of label, install, filename, command and code, with the lines that send and that stream."
+      },
+      {
+        "name": "outcomes",
+        "type": "QuickstartOutcome[]",
+        "default": "QUICKSTART_OUTCOMES",
+        "description": "Results to try. One with a fix shows that fix when the run fails."
+      },
+      {
+        "name": "defaultOutcome",
+        "type": "string",
+        "default": "the first outcome",
+        "description": "The outcome picked at first."
+      },
+      {
+        "name": "onRun",
+        "type": "(request, signal) => AsyncIterable<QuickstartEvent>",
+        "default": "sampleRun",
+        "description": "Yields log, text, done and error events. Throwing ends the run as an error. Stop aborts the signal."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "default": "sample question",
+        "description": "The question the code asks, shown above the answer."
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "default": "sample answer",
+        "description": "The finished answer shown before anyone presses Run."
+      },
+      {
+        "name": "primaryAction",
+        "type": "SectionAction | null",
+        "default": "sample action",
+        "description": "The button under the panel."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "SectionAction | null",
+        "default": "sample action",
+        "description": "The quiet link beside it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "sample copy",
+        "description": "The section headline, rendered as an h2."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/code-block",
+      "@poteto/copy-button",
+      "@poteto/cta-section",
+      "@poteto/label-swap",
+      "@poteto/message",
+      "@poteto/streaming-text",
+      "@poteto/tabs",
+      "@poteto/terminal-block",
+      "@poteto/toggle-group"
     ]
   },
   {
@@ -10563,6 +17158,11 @@ export const catalog: CatalogMeta[] = [
         "id": "radio-group-4",
         "title": "Model cards",
         "description": "Model choices as ringed cards; the chosen card takes an ink ring"
+      },
+      {
+        "id": "radio-group-5",
+        "title": "Plans with a price",
+        "description": "Each card has a note and a price that lines up on the right, built from the Field parts"
       }
     ],
     "props": [
@@ -10667,6 +17267,104 @@ export const catalog: CatalogMeta[] = [
       "@poteto/chart",
       "@poteto/dashboard-panel",
       "@poteto/number-ticker"
+    ]
+  },
+  {
+    "name": "read-aloud",
+    "title": "Read Aloud",
+    "description": "Listen to an answer, follow the spoken word and press any word to go there",
+    "lead": "Plays the audio you supply, one part at a time, so listening can start before the answer is finished. It says what it skips, such as code, and says plainly when there is no voice.",
+    "tier": "ai",
+    "category": "Voice",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/read-aloud.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Read aloud"
+    ],
+    "demos": [
+      {
+        "id": "read-aloud-1",
+        "title": "Pick up where you left off",
+        "description": "Paused in the middle of an answer; code is shown but not read, and a soft hum stands in for the voice service"
+      },
+      {
+        "id": "read-aloud-2",
+        "title": "While the answer is written",
+        "description": "Press Listen right away: playback waits when it catches up and goes on by itself"
+      },
+      {
+        "id": "read-aloud-3",
+        "title": "The browser's own voice",
+        "description": "No audio needed; if the browser has no voice, it says so instead of offering a button"
+      },
+      {
+        "id": "read-aloud-4",
+        "title": "Failed part and no voice",
+        "description": "Play to the second sentence to see one part fail, then try it again or skip it"
+      }
+    ],
+    "props": [
+      {
+        "name": "parts",
+        "type": "ReadAloudPart[]",
+        "description": "Required. The answer in reading order. Speech has text and audio with src, duration and optional word times; code and tables have a label and their content."
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "More parts are on the way, so the end of the list is a wait and not the end."
+      },
+      {
+        "name": "device",
+        "type": "boolean",
+        "default": "false",
+        "description": "Reads parts without audio with the browser's own voice."
+      },
+      {
+        "name": "unavailable",
+        "type": "string",
+        "description": "Why nothing can be read. Replaces the Listen button."
+      },
+      {
+        "name": "voices",
+        "type": "{ id: string; name: string; description?: string }[]",
+        "description": "Adds a voice menu when there are two or more."
+      },
+      {
+        "name": "voiceId",
+        "type": "string",
+        "description": "The chosen voice."
+      },
+      {
+        "name": "onVoiceChange",
+        "type": "(id: string) => void",
+        "description": "Send new audio for the parts in that voice."
+      },
+      {
+        "name": "onRetry",
+        "type": "(id: string) => void",
+        "description": "Make the voice for a failed part again."
+      },
+      {
+        "name": "defaultPlace",
+        "type": "{ part: string; word: number }",
+        "description": "Opens paused at the word where the reader stopped last time."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/slider",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/read-aloud/voice.ts"
     ]
   },
   {
@@ -10796,6 +17494,188 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "redaction-review",
+    "title": "Redaction Review",
+    "description": "Catch keys and personal details in a prompt before it leaves the browser",
+    "lead": "Private details are marked in the draft as people type. Each can be replaced with a label, marked as not sensitive, or sent with a reason, unless a workspace policy blocks it. Enter waits until every one is settled, and the originals stay in the browser so you can put them back into the reply.",
+    "tier": "ai",
+    "category": "Composer",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/redaction-review.tsx",
+      "src/components/ai/composer-overlay.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc (concept): PII redaction"
+    ],
+    "demos": [
+      {
+        "id": "redaction-review-1",
+        "title": "Three details in one draft",
+        "description": "An email, a key and a card. Replace them all, or press Enter to see the send held back"
+      },
+      {
+        "id": "redaction-review-2",
+        "title": "Blocked by a policy",
+        "description": "The card can only be replaced. The email can still be marked as not sensitive"
+      },
+      {
+        "id": "redaction-review-3",
+        "title": "Checked on a server",
+        "description": "The check failed and can run again. Press Enter while it runs and the message waits for it"
+      },
+      {
+        "id": "redaction-review-4",
+        "title": "Side panel",
+        "description": "One phone number in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The draft. Pass the same value to the Composer inside."
+      },
+      {
+        "name": "findings",
+        "type": "RedactionFinding[]",
+        "description": "Required. Each has a kind and the exact text. blockedBy names the policy that forbids it."
+      },
+      {
+        "name": "status",
+        "type": "\"idle\" | \"scanning\" | \"failed\"",
+        "default": "\"idle\"",
+        "description": "Sending waits while it is scanning and stops when it failed."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds Check again after a failure."
+      },
+      {
+        "name": "onReplace",
+        "type": "(replacements: RedactionReplacement[]) => void",
+        "description": "Every label given so far and what it stands for. Keep them in the browser."
+      },
+      {
+        "name": "onDismiss",
+        "type": "(finding: RedactionFinding) => void",
+        "description": "Called when a finding is marked as not sensitive."
+      },
+      {
+        "name": "onOverride",
+        "type": "(reason: string, findings: RedactionFinding[]) => void",
+        "description": "Adds Send anyway, which asks for a reason. Never offered while a policy blocks something."
+      },
+      {
+        "name": "overrideNote",
+        "type": "string",
+        "description": "Says who reads the reason."
+      },
+      {
+        "name": "findSensitive",
+        "type": "(text: string) => RedactionFinding[]",
+        "description": "Finds keys, card numbers, emails and phone numbers in the browser. Card numbers have to pass their check digit."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/input",
+      "@poteto/run-card",
+      "@poteto/status-icon"
+    ]
+  },
+  {
+    "name": "refusal-notice",
+    "title": "Refusal Notice",
+    "description": "Says no clearly, names who set the limit and offers what works instead",
+    "lead": "A refusal is not an error, so there is no retry. The notice says whether the assistant, the workspace or the law drew the line, quotes the rule, and offers the closest things that work. People can object, and the answer comes back to the same card.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/refusal-notice.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "refusal-notice-1",
+        "title": "A workspace rule",
+        "description": "Pick something that works, or ask for access and see the answer arrive"
+      },
+      {
+        "id": "refusal-notice-2",
+        "title": "Partly answered",
+        "description": "What was answered and what was left out, with a way to report a mistake"
+      },
+      {
+        "id": "refusal-notice-3",
+        "title": "Set by law",
+        "description": "An age check that opens the way, and a plain no, in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "RefusalState",
+        "description": "Required. One of refused, partial, verify, appealed, allowed or declined, each with its own data."
+      },
+      {
+        "name": "limit",
+        "type": "RefusalLimit",
+        "description": "Required. Who set the limit, which is assistant, workspace or law, with an optional name and rule."
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "description": "Required. Why, in one or two plain sentences."
+      },
+      {
+        "name": "alternatives",
+        "type": "RefusalAlternative[]",
+        "description": "The closest things that work, each with a label and an optional detail."
+      },
+      {
+        "name": "onChoose",
+        "type": "(id: string) => void",
+        "description": "The person picked an alternative. Needed to show them."
+      },
+      {
+        "name": "onAppeal",
+        "type": "(note: string) => void",
+        "description": "Shows a way to object, with room for a note."
+      },
+      {
+        "name": "onVerify",
+        "type": "() => void",
+        "description": "Starts the check of the verify state."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Ask the first question again, once it is allowed."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/run-card",
+      "@poteto/status-icon",
+      "@poteto/textarea"
+    ]
+  },
+  {
     "name": "research-chat",
     "title": "Research Chat",
     "description": "An answer engine that searches, reads and cites as it writes",
@@ -10876,6 +17756,109 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "research-report",
+    "title": "Research Report",
+    "description": "Change the outline first, then read a long report while the agent still writes it",
+    "lead": "The outline comes first, with its time and price, so you can cut or add sections before the run costs anything. Then the report fills in place. The line you are reading stays still while text above it grows. Every section shows its sources, and says so when they are thin.",
+    "tier": "ai",
+    "category": "Knowledge",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/research-report.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "research-report-1",
+        "title": "A finished report",
+        "description": "Five sections with numbered sources. One stands on thin evidence. Rewrite any section on its own"
+      },
+      {
+        "id": "research-report-2",
+        "title": "From outline to report",
+        "description": "Rename, move, remove or add a section and watch the price, then start the run"
+      },
+      {
+        "id": "research-report-3",
+        "title": "A failed section, narrow",
+        "description": "One source would not open. The rest is ready to read, and one section can try again"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The question the report answers."
+      },
+      {
+        "name": "phase",
+        "type": "\"outline\" | \"running\" | \"stopped\" | \"done\"",
+        "description": "Required. Set running again while one section is rewritten."
+      },
+      {
+        "name": "sections",
+        "type": "ReportSection[]",
+        "description": "Required. Each is waiting, reading, writing, done or failed. Text is plain, with [2] to cite the second source."
+      },
+      {
+        "name": "sources",
+        "type": "Source[]",
+        "default": "[]",
+        "description": "Every page the agent used. Add new ones at the end, so numbers never change."
+      },
+      {
+        "name": "estimate",
+        "type": "string",
+        "description": "Time and price of the outline as it stands."
+      },
+      {
+        "name": "onOutlineChange",
+        "type": "(outline: ReportOutline) => void",
+        "description": "Makes the outline editable before the run. Called on rename, move, remove and add."
+      },
+      {
+        "name": "onStart",
+        "type": "() => void",
+        "description": "Adds the button that starts the run."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Adds Stop while the report is written."
+      },
+      {
+        "name": "onRetry",
+        "type": "(sectionId: string) => void",
+        "description": "Adds a retry to a failed section."
+      },
+      {
+        "name": "onRewrite",
+        "type": "(sectionId: string, request: string) => void",
+        "description": "Adds Rewrite to each finished section."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the report."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/copy-button",
+      "@poteto/inline-citation",
+      "@poteto/inline-edit",
+      "@poteto/input",
+      "@poteto/skeleton",
+      "@poteto/sources",
+      "@poteto/status-icon",
+      "@poteto/streaming-text"
+    ]
+  },
+  {
     "name": "resizable",
     "title": "Resizable",
     "description": "Split panes the reader can drag to rebalance",
@@ -10935,6 +17918,104 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "response-compare",
+    "title": "Response Compare",
+    "description": "Ask several models at once, see where they disagree and keep one answer",
+    "lead": "Answers sit side by side in the thread and each one streams, stops or fails on its own. The words they disagree on are marked in the text and lined up below. Pick one, or merge them, and the conversation goes on from there.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/response-compare.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "affectui (concept): Parallel attempts"
+    ],
+    "demos": [
+      {
+        "id": "response-compare-1",
+        "title": "Three answers",
+        "description": "Point at a row under the answers to find those words in each one, then pick an answer or merge all three"
+      },
+      {
+        "id": "response-compare-2",
+        "title": "Blind choice",
+        "description": "Two drafts without names, time or cost; the authors appear once you pick"
+      },
+      {
+        "id": "response-compare-3",
+        "title": "One ready, one stopped, one failed",
+        "description": "Every answer has its own next step, and a retry never touches the others"
+      },
+      {
+        "id": "response-compare-4",
+        "title": "Live",
+        "description": "Two models start and finish at their own pace; stop one and the other keeps going"
+      }
+    ],
+    "props": [
+      {
+        "name": "responses",
+        "type": "CompareResponse[]",
+        "description": "Required. id, name, icon, text, status, error, seconds and cost of each answer. Two to four read best."
+      },
+      {
+        "name": "onSelect",
+        "type": "(id: string | null) => void",
+        "description": "Required. The reader picked an answer, or went back to compare with null."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "The answer the thread continues with. The others fold away."
+      },
+      {
+        "name": "differences",
+        "type": "{ label: string; values: Record<string, string> }[]",
+        "description": "What each answer says about one point, in its exact words, by response id. Leave an id out when that answer does not mention it."
+      },
+      {
+        "name": "blind",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides names, time and cost until an answer is picked."
+      },
+      {
+        "name": "onStop",
+        "type": "(id: string) => void",
+        "description": "Stops one answer. Without it the stop button is absent."
+      },
+      {
+        "name": "onRetry",
+        "type": "(id: string) => void",
+        "description": "Runs a failed or stopped answer again."
+      },
+      {
+        "name": "onMerge",
+        "type": "() => void",
+        "description": "Asks for one answer made from all of them. Ready once two are done."
+      },
+      {
+        "name": "merged",
+        "type": "CompareResponse",
+        "description": "The merged answer. It has the same states as the others."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/find-in-thread",
+      "@poteto/markdown-text",
+      "@poteto/skeleton",
+      "@poteto/status-icon"
+    ]
   },
   {
     "name": "retrieval-chunks",
@@ -11225,6 +18306,235 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "run-card",
+    "title": "Run Card",
+    "description": "Build your own run controls with the head, rows and footer the others share",
+    "lead": "The parts behind Message Queue, Budget Gate, Background Run, Run Receipt and the rest of the run controls. Status sits on the left, the action on the right, and a risky action asks once more in the place where it was pressed. Focus stays on the card when an action removes its own button.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/run-card.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "run-card-1",
+        "title": "Every part together",
+        "description": "A head, three rows and a footer that asks before it stops the run"
+      }
+    ],
+    "props": [
+      {
+        "name": "morph",
+        "type": "boolean",
+        "default": "false",
+        "description": "On RunCard. Springs the height when the content changes state."
+      },
+      {
+        "name": "announce",
+        "type": "string",
+        "description": "On RunCard. Read out each time it changes, so leave out anything that ticks."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "On RunCard. Hairline ring around the card."
+      },
+      {
+        "name": "icon, title, detail, meta, actions",
+        "type": "ReactNode",
+        "description": "On RunCardHead and RunRow: the status, the name, a second line, a short value and the buttons."
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "description": "On RunCardFooter and RunConfirm. A line beside the buttons, or above them when narrow."
+      },
+      {
+        "name": "label, question, confirmLabel, keepLabel",
+        "type": "string",
+        "description": "On RunConfirm. The first button, what it asks, and the two answers."
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "description": "On RunConfirm. Runs after the second press."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
+  },
+  {
+    "name": "run-compare",
+    "title": "Run Compare",
+    "description": "See where two runs of the same task part ways, and which one did it better",
+    "lead": "Two runs of the same task side by side: outcome, cost, time and tokens, then their steps matched up. Equal steps fold away, so the first place where the runs part is the first thing you read, with the changed words marked. A run that failed or is still going never wins on cost or time.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/run-compare.tsx",
+      "src/components/dashboard/run-compare-steps.tsx",
+      "src/components/dashboard/run-compare-align.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "run-compare-1",
+        "title": "One failed",
+        "description": "Two models on one task; they part where only one of them read the docs"
+      },
+      {
+        "id": "run-compare-2",
+        "title": "Both finished",
+        "description": "The second run is 44% faster, and the first difference shows why: it ran fewer tests"
+      },
+      {
+        "id": "run-compare-3",
+        "title": "Still running",
+        "description": "Steps match up as they arrive, and no winner is named until the run ends"
+      },
+      {
+        "id": "run-compare-4",
+        "title": "No shared steps, narrow",
+        "description": "Two runs that went different ways from the start, stacked for a side panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "a",
+        "type": "CompareRun",
+        "description": "Required. The run to compare against: id, label, model, status, a one sentence outcome and its steps."
+      },
+      {
+        "name": "b",
+        "type": "CompareRun",
+        "description": "Required. The other run. Differences are read as b against a."
+      },
+      {
+        "name": "steps",
+        "type": "CompareStep[]",
+        "description": "On CompareRun: the steps in order, each with an id, name, duration in seconds and optional input, output, status, tokens and cost. Run totals are the sums of these."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Compare runs\"",
+        "description": "Panel heading, usually the task."
+      },
+      {
+        "name": "onOpenRun",
+        "type": "(run: CompareRun) => void",
+        "description": "Adds a button to each run that opens it."
+      },
+      {
+        "name": "state",
+        "type": "DashboardPanelState",
+        "default": "\"ready\"",
+        "description": "Loading, empty or failed, as on Dashboard Panel."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Spread onto the panel, including description and action."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/dashboard-panel",
+      "@poteto/inline-diff",
+      "@poteto/status-icon",
+      "@poteto/tool-call"
+    ],
+    "shared": [
+      "src/catalog/run-compare/runs.ts"
+    ]
+  },
+  {
+    "name": "run-receipt",
+    "title": "Run Receipt",
+    "description": "See everything a finished run changed outside the chat, and undo it",
+    "lead": "Changes are grouped by app and kept apart from things the run only read. Each says until when it can be undone, or why it cannot. A failed undo states what is still in place, and work that never happened is listed too.",
+    "tier": "ai",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/run-receipt.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "run-receipt-1",
+        "title": "Four changes in three apps",
+        "description": "Undo one, or all that can be undone, and see what stays"
+      },
+      {
+        "id": "run-receipt-2",
+        "title": "Partly done",
+        "description": "An undo that failed, one that ended, and a step that never happened"
+      },
+      {
+        "id": "run-receipt-3",
+        "title": "Nothing changed",
+        "description": "A run that only read, and one with a single change, in a 300px panel"
+      }
+    ],
+    "props": [
+      {
+        "name": "effects",
+        "type": "RunEffect[]",
+        "description": "Required. Each change with its app, label and state: undoable, undoing, undone, undo-failed, expired, permanent or not-done."
+      },
+      {
+        "name": "onUndo",
+        "type": "(id: string) => void",
+        "description": "Required. Undo one change."
+      },
+      {
+        "name": "onUndoAll",
+        "type": "(ids: string[]) => void",
+        "description": "Undo everything that still can be. Without it, onUndo runs once for each."
+      },
+      {
+        "name": "onRetry",
+        "type": "(id: string) => void",
+        "description": "Shows Retry on work that was not done."
+      },
+      {
+        "name": "reads",
+        "type": "RunRead[]",
+        "description": "What the run only looked at. Folded by default."
+      },
+      {
+        "name": "icons",
+        "type": "Record<string, ReactNode>",
+        "description": "Icons by app name."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/run-card",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "running-now",
     "title": "Running Now",
     "description": "Keep background agent tasks one glance away in the header",
@@ -11294,6 +18604,215 @@ export const catalog: CatalogMeta[] = [
       "@poteto/popover",
       "@poteto/progress",
       "@poteto/spinner"
+    ]
+  },
+  {
+    "name": "scenario-answer",
+    "title": "Scenario Answer",
+    "description": "Move one assumption and watch the forecast change, with every guess marked as a guess",
+    "lead": "Each input says whether it was read somewhere or guessed. Move one and your own function works out the new forecast, drawn as a range against the baseline on a scale that holds still. Past what has been seen before, the card calls it a rough sketch.",
+    "tier": "generative",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/generative/scenario-answer.tsx",
+      "src/components/generative/scenario-answer-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "inspiration": [
+      "Orb UI scenario card (concept)"
+    ],
+    "demos": [
+      {
+        "id": "scenario-answer-1",
+        "title": "Next year's revenue",
+        "description": "Four inputs, two of them guesses, with saved scenarios and an explanation"
+      },
+      {
+        "id": "scenario-answer-2",
+        "title": "Worked out on a server",
+        "description": "Each change takes a moment, and past 80% there is not enough data"
+      },
+      {
+        "id": "scenario-answer-3",
+        "title": "Outside what is known",
+        "description": "Two inputs go past anything seen so far, so the range is only a sketch"
+      },
+      {
+        "id": "scenario-answer-4",
+        "title": "On a phone",
+        "description": "Two inputs under the chart, from the baseline"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "ScenarioData",
+        "description": "The tool output: title, measure, inputs with their basis (known or guess), and the baseline forecast. Without it the card shows loading."
+      },
+      {
+        "name": "calculate",
+        "type": "(values: ScenarioValues) => ScenarioForecast | null | Promise<ScenarioForecast | null>",
+        "description": "Your model. Return null when there is not enough data. An older answer that arrives late is ignored."
+      },
+      {
+        "name": "scenarios",
+        "type": "ScenarioPreset[]",
+        "description": "Saved sets of values, shown next to the baseline."
+      },
+      {
+        "name": "defaultScenario",
+        "type": "{ values: ScenarioValues; forecast: ScenarioForecast }",
+        "description": "Starts from other values than the baseline."
+      },
+      {
+        "name": "onSave",
+        "type": "(values: ScenarioValues, forecast: ScenarioForecast) => void",
+        "description": "Adds a save button. Add the values to scenarios with a name."
+      },
+      {
+        "name": "onExplain",
+        "type": "(values: ScenarioValues, forecast: ScenarioForecast) => void",
+        "description": "Adds a button that asks the model why the forecast moved."
+      },
+      {
+        "name": "explanation",
+        "type": "string",
+        "description": "The model's answer. It goes away when an input moves again."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Extra footer pills."
+      },
+      {
+        "name": "state",
+        "type": "\"loading\" | \"ready\" | \"error\" | \"stale\"",
+        "default": "\"ready\"",
+        "description": "The shared answer card states, for when the tool itself is loading or failed."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/answer-card",
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/chart",
+      "@poteto/number-ticker",
+      "@poteto/skeleton",
+      "@poteto/slider",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
+    "name": "schedules",
+    "title": "Schedules",
+    "description": "Every job your agents run on a clock, when it runs next and what went wrong last time",
+    "lead": "Jobs that need a look come first, then the rest by what runs next, in the reader's own time zone. One line shows the next 24 hours and where runs pile up. Open a job to change its schedule in plain choices, read its history, catch up on missed runs or pause it.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/schedules.tsx",
+      "src/components/dashboard/schedules-model.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "schedules-1",
+        "title": "A workspace of jobs",
+        "description": "Nine jobs. One missed two runs, one paused itself. Catch up, edit or run any of them now"
+      },
+      {
+        "id": "schedules-2",
+        "title": "Another time zone and a clock change",
+        "description": "A job on New York time read in Lisbon, across the weeks when clocks change, and a job for the 31st"
+      },
+      {
+        "id": "schedules-3",
+        "title": "Narrow",
+        "description": "In 360px a job opens in place of the list, with times written as 4:15 pm"
+      },
+      {
+        "id": "schedules-4",
+        "title": "Two hundred jobs",
+        "description": "Search appears, and the list stays smooth"
+      }
+    ],
+    "props": [
+      {
+        "name": "jobs",
+        "type": "ScheduleJob[]",
+        "description": "Required. One entry per job: title, agent, schedule, IANA time zone, overlap rule, status, past runs, missed times and cost per run."
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "description": "Required. Epoch milliseconds. Pass the time of the request, then move it every minute."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "Required. IANA name of the reader's time zone, such as Europe/Lisbon. Every time on the panel uses it."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "\"Schedules\"",
+        "description": "Card title."
+      },
+      {
+        "name": "onSave",
+        "type": "(id: string, schedule: Schedule, overlap: ScheduleOverlap) => void",
+        "description": "Adds Edit. The next five runs follow every change before it is saved."
+      },
+      {
+        "name": "onActiveChange",
+        "type": "(id: string, active: boolean) => void",
+        "description": "Adds the switch that pauses a job."
+      },
+      {
+        "name": "onRunNow",
+        "type": "(id: string) => void",
+        "description": "Adds a button that runs the job once."
+      },
+      {
+        "name": "onMissed",
+        "type": "(id: string, choice: \"run\" | \"leave\") => void",
+        "description": "Adds the two answers to missed runs: catch up with one run, or leave them."
+      },
+      {
+        "name": "onOpenRun",
+        "type": "(id: string, run: JobRun) => void",
+        "description": "Makes each run in the history a button."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string",
+        "description": "The job shown at the start. In a narrow panel it takes the place of the list."
+      },
+      {
+        "name": "formatTime",
+        "type": "(time: string) => string",
+        "description": "Writes 24 hour text your way, such as 4:15 pm."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/agent-schedule",
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/dashboard-panel",
+      "@poteto/input-group",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -11401,6 +18920,83 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "secret-field",
+    "title": "Secret Field",
+    "description": "Enter, check and copy an API key without leaving it on screen",
+    "lead": "A field for keys and tokens. It shows the result of testing the key, from checking to expired or revoked. A shown key hides itself again after a few seconds, and copying works while it stays hidden.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/secret-field.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "bencho key reveal (concept)",
+      "React Bits key reveal (concept)"
+    ],
+    "demos": [
+      {
+        "id": "secret-field-1",
+        "title": "Connect a provider",
+        "description": "A key that works, with a button that checks it again after a change"
+      },
+      {
+        "id": "secret-field-2",
+        "title": "Shown only once",
+        "description": "A new key in full, with a copy button and a warning"
+      },
+      {
+        "id": "secret-field-3",
+        "title": "Every result",
+        "description": "Checking, working, expiring, not accepted and revoked"
+      },
+      {
+        "id": "secret-field-4",
+        "title": "Hides itself",
+        "description": "A saved secret that hides after four seconds, and one locked by an admin"
+      }
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "\"idle\" | \"checking\" | \"valid\" | \"invalid\" | \"revoked\" | \"expiring\"",
+        "default": "\"idle\"",
+        "description": "The result of testing the key. Each has its own icon and text."
+      },
+      {
+        "name": "message",
+        "type": "ReactNode",
+        "description": "The line under the field. Replaces the default text of the status."
+      },
+      {
+        "name": "revealFor",
+        "type": "number",
+        "default": "8000",
+        "description": "Milliseconds before a shown key hides itself. 0 keeps it shown."
+      },
+      {
+        "name": "defaultRevealed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts shown, for a key that appears only once."
+      },
+      {
+        "name": "copyable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds a copy button that works while the key is hidden."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/copy-button",
+      "@poteto/input-group",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "select",
     "title": "Select",
     "description": "Choose one value from a list that opens right where it sits",
@@ -11470,6 +19066,91 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "selection-toolbar",
+    "title": "Selection Toolbar",
+    "description": "Select part of an answer, then ask about it, quote it or have it explained",
+    "lead": "Select words in any message and a small bar offers Ask, Explain, Quote and Copy. Questions are answered next to the words, without adding a turn to the chat. A quote carries a link back to the exact words, and works from the keyboard and while a reply is still arriving.",
+    "tier": "ai",
+    "category": "Messages",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/selection-toolbar.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "bencho (concept): Selection actions",
+      "assistant-ui (concept): Quote"
+    ],
+    "demos": [
+      {
+        "id": "selection-toolbar-1",
+        "title": "Ask, explain and quote",
+        "description": "Select any words in the reply. Press the quote in the composer to go back to them"
+      },
+      {
+        "id": "selection-toolbar-2",
+        "title": "Two messages and a failed answer",
+        "description": "One selection across two replies. The first question fails and can be tried again"
+      },
+      {
+        "id": "selection-toolbar-3",
+        "title": "Quotes in sent messages",
+        "description": "One links back to a list item. The other outlived its source and says so"
+      },
+      {
+        "id": "selection-toolbar-4",
+        "title": "Quote a reply that is still arriving",
+        "description": "The selection holds while more text streams in, at 300px"
+      }
+    ],
+    "props": [
+      {
+        "name": "onQuote",
+        "type": "(quotes: Quote[]) => void",
+        "description": "Adds Quote. Receives one quote per message the selection touches."
+      },
+      {
+        "name": "onAsk",
+        "type": "(quotes: Quote[], question: string) => void",
+        "description": "Adds Ask and Explain. Reply through answer."
+      },
+      {
+        "name": "answer",
+        "type": "SelectionAnswer",
+        "description": "A status of thinking, done or failed, with text. Text that streams in shows as it arrives."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "The answer closed. Stop a question that is still running."
+      },
+      {
+        "name": "explainPrompt",
+        "type": "string",
+        "default": "\"Explain this\"",
+        "description": "The question Explain sends."
+      },
+      {
+        "name": "SelectionSource",
+        "type": "{ source: string }",
+        "description": "Wrap each message in one. source is the message id, unique on the page."
+      },
+      {
+        "name": "QuoteChip",
+        "type": "{ quote: Quote; onRemove?: () => void; onReveal?: (quote: Quote) => boolean }",
+        "description": "A quote for the composer or a sent message. A press scrolls to the words. Set missing on the quote when its message was deleted."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/popover",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "separator",
     "title": "Separator",
     "description": "A hairline that divides content when space is not enough",
@@ -11517,6 +19198,343 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "session-replay",
+    "title": "Session Replay",
+    "description": "Play an agent session back like a video, with every message, tool call and screen on one timeline",
+    "lead": "One agent session on one timeline: messages, model turns, tool calls and screens, with a step list that follows the playhead. Long waits are folded into a marked gap while the clock keeps the real time, and errors, approvals and cost jumps are marked so you can go straight to them. A running session has a live edge you can leave and return to.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/session-replay.tsx",
+      "src/components/dashboard/session-replay-timeline.tsx",
+      "src/components/dashboard/session-replay-steps.tsx",
+      "src/components/dashboard/session-replay-time.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "session-replay-1",
+        "title": "Browser session",
+        "description": "Opened at the first error, with an approval wait folded, a private step and a link to the moment"
+      },
+      {
+        "id": "session-replay-2",
+        "title": "Coding session",
+        "description": "No screens, 1h 43m on the clock and two long waits folded away, at 5 times the speed"
+      },
+      {
+        "id": "session-replay-3",
+        "title": "Still running",
+        "description": "New steps arrive at the live edge; scrub back to look around, then go to live"
+      },
+      {
+        "id": "session-replay-4",
+        "title": "Narrow, private step",
+        "description": "The steps sit under the screen, and a private step shows its time but not its content"
+      },
+      {
+        "id": "session-replay-5",
+        "title": "Recording did not load",
+        "description": "The panel says what is missing, and Retry brings the replay back"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "description": "Required. The job the session was for."
+      },
+      {
+        "name": "steps",
+        "type": "SessionStep[]",
+        "description": "Required. Steps in order. Each has an id, a kind (message, model, tool, screen or approval), a label, start and duration in seconds, and optional status, text, person, input, output, error, view, at, tokens, cost and private."
+      },
+      {
+        "name": "live",
+        "type": "boolean",
+        "default": "false",
+        "description": "The session is still running. The panel opens at the live edge and offers a way back to it."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "the end of the last step",
+        "description": "Session length in seconds. While live, send the time elapsed so far."
+      },
+      {
+        "name": "defaultTime",
+        "type": "number",
+        "default": "0",
+        "description": "Seconds to open at, such as the moment in a shared link."
+      },
+      {
+        "name": "defaultSpeed",
+        "type": "number",
+        "default": "1",
+        "description": "Playback speed to start with: 1, 2, 5 or 10."
+      },
+      {
+        "name": "foldAfter",
+        "type": "number",
+        "default": "10",
+        "description": "Waits longer than this many seconds are folded on the timeline."
+      },
+      {
+        "name": "screen",
+        "type": "{ width: number; height: number }",
+        "default": "{ width: 800, height: 450 }",
+        "description": "Pixel size of the screens. Every point is read against it."
+      },
+      {
+        "name": "linkFor",
+        "type": "(seconds: number) => string",
+        "description": "Returns the address of a moment. Adds a button that copies it."
+      },
+      {
+        "name": "state",
+        "type": "DashboardPanelState",
+        "default": "\"ready\"",
+        "description": "Loading, empty or failed, as on Dashboard Panel."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Spread onto the panel, including description and action."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/dashboard-panel",
+      "@poteto/select",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/session-replay/sessions.tsx"
+    ]
+  },
+  {
+    "name": "session-wall",
+    "title": "Session Wall",
+    "description": "Watch six or two hundred agents at once, with the ones that need you first",
+    "lead": "A wall of agent sessions for the person watching over them. Each tile says what the agent is doing right now, the ones that need a person come first, and no tile moves while you read. New requests wait behind a button until you ask for them. Filter by status or agent, pause the updates, and open a tile to answer it.",
+    "tier": "dashboard",
+    "category": "Agent ops",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/session-wall.tsx",
+      "src/components/dashboard/session-wall-tile.tsx",
+      "src/components/dashboard/session-wall-sheet.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "session-wall-1",
+        "title": "Six sessions",
+        "description": "Large tiles with screens and output; two wait for an answer and one has gone quiet"
+      },
+      {
+        "id": "session-wall-2",
+        "title": "A team of 24",
+        "description": "Live updates in place, while new requests collect behind a button in the title row"
+      },
+      {
+        "id": "session-wall-3",
+        "title": "A fleet of 200",
+        "description": "Compact tiles with one clock for all of them, and off-screen tiles left unpainted"
+      },
+      {
+        "id": "session-wall-4",
+        "title": "Paused, narrow",
+        "description": "Updates held while you read, with a count of what has changed since"
+      }
+    ],
+    "props": [
+      {
+        "name": "sessions",
+        "type": "WallSession[]",
+        "description": "Required. Each has an id, agent, task, status (needs-you, running, failed, idle or done), activity and startedAt, and optional seenAt, lines, view and cost. Send a new object only for a session that changed."
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "description": "Required. The current time in seconds, on the same clock as startedAt. The wall has no timer of its own."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "default": "\"Sessions\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "density",
+        "type": "\"large\" | \"medium\" | \"compact\"",
+        "default": "from the number of sessions",
+        "description": "Tile size. Large tiles show the screen or the latest output."
+      },
+      {
+        "name": "staleAfter",
+        "type": "number",
+        "default": "60",
+        "description": "Seconds without news before a running tile says so."
+      },
+      {
+        "name": "defaultPaused",
+        "type": "boolean",
+        "default": "false",
+        "description": "Start with the updates held."
+      },
+      {
+        "name": "onRespond",
+        "type": "(id: string, answer: \"approve\" | \"decline\") => void",
+        "description": "Adds Approve and Decline to the sheet of a session that needs a person."
+      },
+      {
+        "name": "onOpenSession",
+        "type": "(id: string) => void",
+        "description": "Adds a button to the sheet that opens the session in full."
+      },
+      {
+        "name": "state",
+        "type": "DashboardPanelState",
+        "default": "\"ready\"",
+        "description": "Loading, empty or failed, as on Dashboard Panel."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Spread onto the panel."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dashboard-panel",
+      "@poteto/empty",
+      "@poteto/filter-bar",
+      "@poteto/sheet",
+      "@poteto/status-icon"
+    ],
+    "shared": [
+      "src/catalog/session-wall/fleet.tsx"
+    ]
+  },
+  {
+    "name": "setup-checklist",
+    "title": "Setup Checklist",
+    "description": "Take a new workspace to its first working agent, with steps that check themselves",
+    "lead": "Each step is done when your own check passes, never because someone pressed it, and says what the check found. The next thing to do opens by itself, one at a time. Steps can wait for a colleague, fail with a reason or be optional. The list folds down to a pill and leaves once the agent works.",
+    "tier": "dashboard",
+    "category": "Activity",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/setup-checklist.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "demos": [
+      {
+        "id": "setup-checklist-1",
+        "title": "Two steps in",
+        "description": "The next step is open, one waits for an admin and one is optional. Run a check to move on"
+      },
+      {
+        "id": "setup-checklist-2",
+        "title": "A check failed",
+        "description": "The reason, the fix and a retry, in the step where it happened"
+      },
+      {
+        "id": "setup-checklist-3",
+        "title": "The last step",
+        "description": "Pass the last check, skip the optional step and close the list for good"
+      },
+      {
+        "id": "setup-checklist-4",
+        "title": "Folded and narrow",
+        "description": "Two pills, one that needs a look, and the open list in 340px"
+      }
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "SetupStep[]",
+        "description": "Required. Title, status from your own check, detail, button label, proof, reason, who it waits for, minutes and optional."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Set up your first agent\"",
+        "description": "Card title."
+      },
+      {
+        "name": "onAction",
+        "type": "(id: string) => void",
+        "description": "Starts a step or its check. The status only moves when you change it."
+      },
+      {
+        "name": "onRemind",
+        "type": "(id: string) => void",
+        "description": "Adds Send a reminder to steps that wait for someone."
+      },
+      {
+        "name": "onSkip",
+        "type": "(id: string) => void",
+        "description": "Adds Skip to optional steps."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "description": "Folds the list down to a pill, controlled."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts as a pill."
+      },
+      {
+        "name": "onCollapsedChange",
+        "type": "(collapsed: boolean) => void",
+        "description": "Called when the list folds or opens. Remember it for the next visit."
+      },
+      {
+        "name": "finishedTitle",
+        "type": "string",
+        "default": "\"Your agent is ready\"",
+        "description": "Said once every required step is done."
+      },
+      {
+        "name": "finishedDetail",
+        "type": "ReactNode",
+        "default": "\"Every check passed.\"",
+        "description": "What proves it, such as the first real answer."
+      },
+      {
+        "name": "onLeave",
+        "type": "() => void",
+        "description": "Adds the button that closes a finished list. Called after it has left; stop rendering it then."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\" | \"action\">",
+        "description": "State and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/badge",
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/dashboard-panel",
+      "@poteto/status-icon"
+    ]
   },
   {
     "name": "shared-conversation",
@@ -11646,6 +19664,92 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/button"
+    ]
+  },
+  {
+    "name": "shortcut-recorder",
+    "title": "Shortcut Recorder",
+    "description": "Let people choose their own keys, and see what already uses them",
+    "lead": "Press the field, then the new keys. It names the action that already has them and offers to take them over, and it refuses keys the browser keeps. Tab always leaves and Escape always cancels. The same stored text draws Mac or Windows keys and checks the press in your app.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/shortcut-recorder.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc shortcut recorder (concept)"
+    ],
+    "demos": [
+      {
+        "id": "shortcut-recorder-1",
+        "title": "Shortcut settings",
+        "description": "Four chat shortcuts that know about each other, one changed from its default"
+      },
+      {
+        "id": "shortcut-recorder-2",
+        "title": "Send key",
+        "description": "Change how a message is sent, then try it in the field below"
+      },
+      {
+        "id": "shortcut-recorder-3",
+        "title": "States",
+        "description": "Keys used twice, keys not set, and keys an admin locked"
+      },
+      {
+        "id": "shortcut-recorder-4",
+        "title": "Cheat sheet",
+        "description": "The same bindings drawn for a Mac and for Windows"
+      }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. What the shortcut does."
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "Such as Mod+Shift+K. Mod is Command on a Mac and Ctrl elsewhere. Use defaultValue to leave it uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | null, replaced?: ShortcutBinding) => void",
+        "description": "Runs with the new keys, and with the binding that lost them when the person took them over."
+      },
+      {
+        "name": "bindings",
+        "type": "ShortcutBinding[]",
+        "description": "The other shortcuts in your app, to find clashes."
+      },
+      {
+        "name": "resetValue",
+        "type": "string | null",
+        "description": "Adds a reset button while the keys differ from this."
+      },
+      {
+        "name": "reserved",
+        "type": "Record<string, string>",
+        "description": "More keys to refuse, with what they do."
+      },
+      {
+        "name": "platform",
+        "type": "\"mac\" | \"windows\"",
+        "description": "Shows and reads keys for one platform. Found by itself when left out."
+      },
+      {
+        "name": "matchesShortcut",
+        "type": "(event, value, platform) => boolean",
+        "description": "Exported helper. True when a key press is the stored shortcut."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/kbd"
     ]
   },
   {
@@ -12049,6 +20153,114 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "site-header",
+    "title": "Site Header",
+    "description": "The top bar of an AI product site, with menus, an announcement and a phone sheet",
+    "lead": "The announcement scrolls away with the page and the navigation row stays. Menus open into panels with room for one featured page, links to sections on the page mark themselves as you scroll, and narrow containers fold everything into a sheet.",
+    "tier": "section",
+    "category": "Header",
+    "release": "v0.2",
+    "files": [
+      "src/components/sections/site-header.tsx",
+      "src/components/sections/site-header-data.tsx",
+      "src/components/templates/poteto-mark.tsx",
+      "src/components/sections/marketing-copy.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "site-header-1",
+        "title": "On a page",
+        "description": "Scroll to see the row turn to glass, or dismiss the announcement and watch it fold"
+      },
+      {
+        "id": "site-header-2",
+        "title": "Signed in",
+        "description": "An avatar replaces sign in, and Pricing is the current page"
+      },
+      {
+        "id": "site-header-3",
+        "title": "Phone",
+        "description": "Every link and action moves into a sheet with folding groups"
+      }
+    ],
+    "props": [
+      {
+        "name": "links",
+        "type": "SiteHeaderLink[]",
+        "default": "SITE_LINKS",
+        "description": "Plain pages with label and href, or menus with a label, pages and an optional feature."
+      },
+      {
+        "name": "activeHref",
+        "type": "string",
+        "description": "The current page. Without it, links to sections on this page follow the scroll."
+      },
+      {
+        "name": "announcement",
+        "type": "{ label, href?, badge? } | null",
+        "default": "null",
+        "description": "One line above the navigation. A new label shows again after a dismissal."
+      },
+      {
+        "name": "onAnnouncementDismiss",
+        "type": "() => void",
+        "description": "Save the choice in a cookie here, so the server can leave the bar out next time."
+      },
+      {
+        "name": "user",
+        "type": "{ name, href?, image? } | null",
+        "default": "null",
+        "description": "The signed in person. Replaces sign in with their avatar."
+      },
+      {
+        "name": "signIn",
+        "type": "SectionAction | null",
+        "default": "sample action",
+        "description": "The quiet action for people who have an account."
+      },
+      {
+        "name": "primaryAction",
+        "type": "SectionAction | null",
+        "default": "sample action",
+        "description": "The one solid button."
+      },
+      {
+        "name": "brand",
+        "type": "{ name, mark?, href? }",
+        "default": "sample brand",
+        "description": "Name, mark and home link."
+      },
+      {
+        "name": "skipTo",
+        "type": "string | null",
+        "default": "\"#content\"",
+        "description": "Where the skip link goes. It shows on first Tab."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "default": "true",
+        "description": "Keeps the navigation row at the top of the page while it scrolls."
+      },
+      {
+        "name": "menuContainer",
+        "type": "HTMLElement | RefObject",
+        "description": "Opens the phone sheet inside this element instead of over the viewport."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/navigation-menu",
+      "@poteto/sheet",
+      "@poteto/status-icon"
+    ]
+  },
+  {
     "name": "skeleton",
     "title": "Skeleton",
     "description": "Placeholder shapes that hold the layout while content loads",
@@ -12137,6 +20349,11 @@ export const catalog: CatalogMeta[] = [
         "id": "slider-4",
         "title": "Temperature control",
         "description": "Precise and Creative end labels, with a live value that ticks as you drag"
+      },
+      {
+        "id": "slider-5",
+        "title": "Stops, a default and a live value",
+        "description": "Four named effort levels, and a limit with a notch at its default and the value above the thumb"
       }
     ],
     "props": [
@@ -12166,9 +20383,113 @@ export const catalog: CatalogMeta[] = [
         "name": "getAriaValueText",
         "type": "(formattedValue: string, value: number, index: number) => string",
         "description": "What each thumb announces in place of the bare number, such as \"40%\" or \"12M tokens\"."
+      },
+      {
+        "name": "stops",
+        "type": "{ value: number; label?: string }[]",
+        "description": "Marks values under a horizontal track. Pressing a label moves the thumb there."
+      },
+      {
+        "name": "defaultMark",
+        "type": "number",
+        "description": "Notches a horizontal track at the value the setting starts with."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the value beside the thumb while it is dragged or moved by keyboard. Leave 28px of room above the track."
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number, index: number) => string",
+        "description": "Writes the value for showValue, and for screen readers when getAriaValueText is not set."
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "sortable-list",
+    "title": "Sortable List",
+    "description": "Put rows in order by drag, touch or keyboard, and undo the move if the save fails",
+    "lead": "Drag a handle, press the arrow keys, or press the handle and use the up and down buttons. Return a promise from onReorder and the list shows the save, then puts the old order back if it fails. Rows stay flat, locked rows keep their place, and long lists scroll near the edge.",
+    "tier": "base",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/sortable-list.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "beui sortable list (concept)"
+    ],
+    "demos": [
+      {
+        "id": "sortable-list-1",
+        "title": "Prompt order",
+        "description": "The parts of a system prompt, with the safety rules locked in first place"
+      },
+      {
+        "id": "sortable-list-2",
+        "title": "Save and roll back",
+        "description": "The first save fails and the old order returns, with a way to try again"
+      },
+      {
+        "id": "sortable-list-3",
+        "title": "Long plan",
+        "description": "Fourteen steps in a short panel that scrolls while you drag near an edge"
+      },
+      {
+        "id": "sortable-list-4",
+        "title": "In a form",
+        "description": "Rows of different heights that send their order with the form"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "T[]",
+        "description": "Required. Each has an id and a label. Set locked on one that must keep its place."
+      },
+      {
+        "name": "onReorder",
+        "type": "(items: T[]) => void | Promise<unknown>",
+        "description": "Required. Runs once per move. Set the items when the save works, and reject to roll back."
+      },
+      {
+        "name": "children",
+        "type": "(item: T, state: SortableState) => ReactNode",
+        "description": "Required. Draws a row beside its handle. The state says if it is being moved or saved, and its index."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Required. Names the list."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns off every handle."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the id of each row in order with a form."
+      },
+      {
+        "name": "rowClassName",
+        "type": "string",
+        "description": "Classes for each row."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/spinner"
+    ]
   },
   {
     "name": "sources",
@@ -12198,12 +20519,17 @@ export const catalog: CatalogMeta[] = [
         "id": "sources-2",
         "title": "Open list",
         "description": "Each page as a row with its icon, title and domain, ready to open"
+      },
+      {
+        "id": "sources-3",
+        "title": "Files, dead links and sign ins",
+        "description": "A lease with its page and passage, a page behind a sign in, and two links that no longer work"
       }
     ],
     "props": [
       {
         "name": "sources",
-        "type": "{ url: string; title: string; description?: string }[]",
+        "type": "{ url: string; title: string; description?: string; file?: string; location?: string; passage?: string; access?: \"dead\" | \"sign-in\"; savedCopy?: string }[]",
         "description": "Required. The pages, in citation order."
       },
       {
@@ -12217,6 +20543,21 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "Starts with the list open. Pass open and onOpenChange to control it."
+      },
+      {
+        "name": "source.file, source.location",
+        "type": "string",
+        "description": "File name and place, such as Page 12, for a source that is a file. The name shortens before the place does."
+      },
+      {
+        "name": "source.passage",
+        "type": "string",
+        "description": "The words the answer rests on, shown as a quote."
+      },
+      {
+        "name": "source.access",
+        "type": "\"dead\" | \"sign-in\"",
+        "description": "Says that a link no longer works or needs an account. A dead link opens savedCopy, or nothing."
       }
     ],
     "registryDependencies": [
@@ -12269,6 +20610,87 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "split-button",
+    "title": "Split Button",
+    "description": "One press for the usual action, and an arrow for the other ways to do it",
+    "lead": "The main part runs the action people want most of the time. The arrow opens the other ways to do it, without a second button beside it.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/split-button.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "GitHub merge button"
+    ],
+    "demos": [
+      {
+        "id": "split-button-1",
+        "title": "Run, or run another way",
+        "description": "Run agent starts it now. The arrow offers a trial, a cheaper run at night and a schedule"
+      },
+      {
+        "id": "split-button-2",
+        "title": "Remember the choice",
+        "description": "Picking a way to merge changes the main label, and the next press uses it"
+      },
+      {
+        "id": "split-button-3",
+        "title": "Styles and sizes",
+        "description": "Four variants, from ink to destructive, and three more sizes"
+      },
+      {
+        "id": "split-button-4",
+        "title": "Saving and locked",
+        "description": "Both parts wait while the main one shows its spinner, and both fade when nothing can be saved"
+      }
+    ],
+    "props": [
+      {
+        "name": "menu",
+        "type": "ReactNode",
+        "description": "Required. The menu's rows, from the dropdown menu parts."
+      },
+      {
+        "name": "menuLabel",
+        "type": "string",
+        "description": "Required. Names the arrow for screen readers, such as More ways to send."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"secondary\" | \"outline\" | \"destructive\"",
+        "default": "\"default\"",
+        "description": "Applies to both parts."
+      },
+      {
+        "name": "size",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"",
+        "default": "\"default\"",
+        "description": "24, 28, 36 or 42px tall."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "default": "\"end\"",
+        "description": "The edge the menu lines up with."
+      },
+      {
+        "name": "loading, disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns off both parts. Loading shows the spinner in the main one."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/button-group",
+      "@poteto/dropdown-menu"
+    ]
   },
   {
     "name": "stat-card",
@@ -12483,7 +20905,7 @@ export const catalog: CatalogMeta[] = [
       {
         "id": "status-icon-1",
         "title": "Agent run",
-        "description": "Six steps of a run: done, done with warnings, skipped, at 64 percent, waiting on you and queued"
+        "description": "Six steps of a run: done, a warning, skipped, at 64 percent, waiting on you and queued"
       },
       {
         "id": "status-icon-2",
@@ -12525,6 +20947,121 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "status-page",
+    "title": "Status Page",
+    "description": "Tells customers what is wrong, who it touches and what to do until it is fixed",
+    "lead": "The headline is the problem in plain words, and the first thing under it is what a customer can do now, with a line to copy. Models are checked for slow first words and weaker answers as well as downtime, because that is how AI products usually fail.",
+    "tier": "template",
+    "category": "Site pages",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/status-page.tsx",
+      "src/components/templates/status-page-data.ts",
+      "src/components/templates/status-page-parts.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Tremor (concept): status monitoring blocks"
+    ],
+    "demos": [
+      {
+        "id": "status-page-1",
+        "title": "Slow in one region",
+        "description": "Two problems no uptime check would catch: a slow first word and weaker answers"
+      },
+      {
+        "id": "status-page-2",
+        "title": "Everything works",
+        "description": "The quiet day. Get updates shows what happens when the sign up fails"
+      },
+      {
+        "id": "status-page-3",
+        "title": "Outage on a phone",
+        "description": "Most requests fail, batch jobs are paused, and the page says what not to do"
+      }
+    ],
+    "props": [
+      {
+        "name": "services",
+        "type": "StatusService[]",
+        "default": "SERVICES",
+        "description": "One row per model or product, with one cell per region: a state and what was measured."
+      },
+      {
+        "name": "regions",
+        "type": "string[]",
+        "default": "REGIONS",
+        "description": "Column names, in the order of the cells."
+      },
+      {
+        "name": "state",
+        "type": "\"ok\" | \"slow\" | \"weak\" | \"partial\" | \"outage\" | \"maintenance\" | \"none\"",
+        "description": "On a cell and on an incident. The worst one gives the page its headline."
+      },
+      {
+        "name": "incidents",
+        "type": "StatusIncident[]",
+        "default": "INCIDENTS",
+        "description": "Open problems with impact, updates and advice. With none, the headline comes from the cells, so the page never claims health it did not measure."
+      },
+      {
+        "name": "advice",
+        "type": "{ title: string; text: string; code?: string }[]",
+        "description": "On StatusIncident. What a customer can do before the fix, with a line to copy."
+      },
+      {
+        "name": "planned",
+        "type": "PlannedWork[]",
+        "default": "PLANNED",
+        "description": "Work announced ahead of time."
+      },
+      {
+        "name": "uptime",
+        "type": "UptimeService[]",
+        "default": "UPTIME",
+        "description": "Days per service for the Uptime Tracker."
+      },
+      {
+        "name": "history",
+        "type": "PastIncident[]",
+        "default": "HISTORY",
+        "description": "Closed problems, each with its cause and what changed."
+      },
+      {
+        "name": "updated",
+        "type": "string",
+        "default": "\"Checked at 09:52 UTC\"",
+        "description": "When the cells were measured, already formatted."
+      },
+      {
+        "name": "onSubscribe",
+        "type": "(email: string) => void | Promise<void>",
+        "description": "Called with a valid address. Reject to show the error. Without it the button is hidden."
+      },
+      {
+        "name": "brand, support",
+        "type": "{ name, mark, href }, { label, href } | null",
+        "description": "The name in the header and the link beside it."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height and scrolls inside it."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/accordion",
+      "@poteto/button",
+      "@poteto/copy-button",
+      "@poteto/dashboard-panel",
+      "@poteto/popover",
+      "@poteto/site-footer",
+      "@poteto/uptime-tracker"
+    ]
   },
   {
     "name": "stock-card",
@@ -12768,6 +21305,227 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "support-handoff",
+    "title": "Support Handoff",
+    "description": "Take over a customer chat from the assistant, reply with a checked draft, then hand it back",
+    "lead": "A support desk built around the moment a person steps in. Before the first word you see why the assistant stopped, what it tried and what it promised. A drafted reply shows its sources and what to check, and nothing goes out until you send it. Hand back with a note the assistant reads first.",
+    "tier": "template",
+    "category": "Agents",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/support-handoff.tsx",
+      "src/components/templates/support-handoff-data.ts",
+      "src/components/templates/support-handoff-queue.tsx",
+      "src/components/templates/support-handoff-messages.tsx",
+      "src/components/templates/support-handoff-reply.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "BoardUI (concept): Support page",
+      "Horizon X (concept): Agent UI handoff"
+    ],
+    "demos": [
+      {
+        "id": "support-handoff-1",
+        "title": "A chat that is yours",
+        "description": "Edit the draft and send it, then hand Elena back to the assistant with a note"
+      },
+      {
+        "id": "support-handoff-2",
+        "title": "Take over",
+        "description": "Jonas has waited past the target. Read the brief, take over and watch the draft arrive"
+      },
+      {
+        "id": "support-handoff-3",
+        "title": "When things go wrong",
+        "description": "A reply that was not sent, a draft that failed, and a chat a colleague already has"
+      },
+      {
+        "id": "support-handoff-4",
+        "title": "Phone width",
+        "description": "One chat at a time, with the brief above the button and details in a sheet"
+      }
+    ],
+    "props": [
+      {
+        "name": "cases",
+        "type": "SupportCase[]",
+        "description": "Required. Every open chat with its state, summary, what was tried and promised, messages and draft."
+      },
+      {
+        "name": "me",
+        "type": "{ name: string; role?: string; avatar?: string }",
+        "description": "Required. The person at this desk."
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "description": "How soon somebody should answer, such as 5 min. Set late on a chat that is past it."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "The chat that is open first."
+      },
+      {
+        "name": "onSelectedChange",
+        "type": "(id: string) => void",
+        "description": "Called when another chat is opened."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "With room for one column, start on the chat and not on the queue."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a placeholder queue."
+      },
+      {
+        "name": "onTake",
+        "type": "(id: string) => void",
+        "description": "Claim a chat. Set joining, then mine, or taken when a colleague was faster."
+      },
+      {
+        "name": "onReturn",
+        "type": "(id: string, note: string) => void",
+        "description": "Give the chat back to the assistant with a note."
+      },
+      {
+        "name": "onSend",
+        "type": "(id: string, text: string) => void",
+        "description": "Send a reply. Drafts only reach this after the person sends them."
+      },
+      {
+        "name": "onRetrySend",
+        "type": "(id: string, message: string) => void",
+        "description": "Send a failed message again."
+      },
+      {
+        "name": "onDraft",
+        "type": "(id: string) => void",
+        "description": "Adds the draft buttons. Set draft to writing, then ready or failed."
+      },
+      {
+        "name": "onDismissDraft",
+        "type": "(id: string) => void",
+        "description": "The draft was closed or moved into the reply field. Remove it."
+      },
+      {
+        "name": "onSolve",
+        "type": "(id: string) => void",
+        "description": "Adds Mark solved to a chat that is yours."
+      },
+      {
+        "name": "onReopen",
+        "type": "(id: string) => void",
+        "description": "Adds Open again to a solved chat."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/avatar",
+      "@poteto/button",
+      "@poteto/composer",
+      "@poteto/empty",
+      "@poteto/human-handoff",
+      "@poteto/message",
+      "@poteto/sheet",
+      "@poteto/skeleton",
+      "@poteto/sources",
+      "@poteto/status-icon",
+      "@poteto/stopped-run",
+      "@poteto/thread",
+      "@poteto/typing-indicator"
+    ],
+    "shared": [
+      "src/catalog/support-handoff/use-desk.ts"
+    ]
+  },
+  {
+    "name": "swipe-row",
+    "title": "Swipe Row",
+    "description": "Swipe a row to archive, snooze or delete it, with the same actions in a menu",
+    "lead": "A short swipe shows the actions, a full swipe runs the first one, and the row turns into an Undo. Only one row stays open. The menu is built from the same list of actions and cannot be left out, so mouse, keyboard and screen reader users get everything too.",
+    "tier": "base",
+    "category": "Data",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/swipe-row.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "uiarc swipe actions (concept)"
+    ],
+    "demos": [
+      {
+        "id": "swipe-row-1",
+        "title": "Inbox",
+        "description": "Conversations to archive or snooze to the left, and mark as read to the right"
+      },
+      {
+        "id": "swipe-row-2",
+        "title": "Every state",
+        "description": "At rest, open on each side, and done with an Undo"
+      },
+      {
+        "id": "swipe-row-3",
+        "title": "Approvals",
+        "description": "Allow a tool with one swipe and deny it with the other, on a narrow screen"
+      },
+      {
+        "id": "swipe-row-4",
+        "title": "200 rows",
+        "description": "A long archive where every row shares one menu"
+      }
+    ],
+    "props": [
+      {
+        "name": "actions",
+        "type": "[SwipeAction, ...SwipeAction[]]",
+        "description": "Required, at least one. The first on each side sits at the edge and runs on a full swipe. All of them fill the menu."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. What the row is. Names its menu."
+      },
+      {
+        "name": "done",
+        "type": "{ label: string; onUndo?: () => void } | null",
+        "description": "Set it after an action to show what happened and an Undo button. Clear it to bring the row back."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "\"start\" | \"end\"",
+        "description": "Shows the actions of one side at first."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns off the swipe and the menu."
+      },
+      {
+        "name": "SwipeRowGroup",
+        "type": "component",
+        "description": "Wraps a list, so one row is open at a time and all share one menu."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu"
+    ]
+  },
+  {
     "name": "switch",
     "title": "Switch",
     "description": "Turn a setting on or off, applied the moment you flip it",
@@ -12950,6 +21708,7 @@ export const catalog: CatalogMeta[] = [
     ],
     "registryDependencies": [
       "@poteto/answer-card",
+      "@poteto/copy-button",
       "@poteto/skeleton",
       "@poteto/table"
     ]
@@ -13022,6 +21781,93 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "tag-input",
+    "title": "Tag Input",
+    "description": "Type or paste a list of values, such as domains, emails or stop sequences",
+    "lead": "For lists people type themselves. Enter or a comma adds, a paste splits, and a repeat points at the one already there. A wrong value stays and says why, ready to fix. In literal mode spaces and new lines are drawn, because they change what a model does.",
+    "tier": "base",
+    "category": "Inputs",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/tag-input.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "uiarc tag input (concept)"
+    ],
+    "demos": [
+      {
+        "id": "tag-input-1",
+        "title": "Agent access",
+        "description": "Allowed domains checked as you add them, and stop sequences with visible spaces"
+      },
+      {
+        "id": "tag-input-2",
+        "title": "Invites",
+        "description": "A form that holds back until the unfinished email is fixed"
+      },
+      {
+        "id": "tag-input-3",
+        "title": "Limits",
+        "description": "A full list, an empty one, a locked one and a tag too long for its row"
+      },
+      {
+        "id": "tag-input-4",
+        "title": "Stop preview",
+        "description": "Each stop sequence cuts the sample reply where the model would end"
+      }
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string[]",
+        "description": "The tags in order, wrong ones included. Use defaultValue to leave it uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[], invalid: string[]) => void",
+        "description": "Runs with every tag, and with the ones that fail validate so you can hold back the save."
+      },
+      {
+        "name": "validate",
+        "type": "(tag: string) => string | null | undefined",
+        "description": "Returns why a tag is wrong. It stays, marked, and blocks its form until it is fixed."
+      },
+      {
+        "name": "normalize",
+        "type": "(tag: string) => string",
+        "description": "Cleans a tag before it is added and compared. Trims by default."
+      },
+      {
+        "name": "literal",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps spaces and commas and draws them. Type \\n for a new line."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "Most tags allowed. What does not fit stays in the field."
+      },
+      {
+        "name": "noun",
+        "type": "string",
+        "default": "\"value\"",
+        "description": "What one tag is, for the spoken hints."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends one form value for each valid tag."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button"
+    ]
   },
   {
     "name": "task-board",
@@ -13140,12 +21986,17 @@ export const catalog: CatalogMeta[] = [
         "id": "task-list-3",
         "title": "Shared with the agent",
         "description": "Controlled items, so the line below always names the first step left to do"
+      },
+      {
+        "id": "task-list-4",
+        "title": "Blocked, skipped and added",
+        "description": "A step waits for the bank, one is not needed, and the agent added one of its own"
       }
     ],
     "props": [
       {
         "name": "items",
-        "type": "{ id: string; label: string; done: boolean }[]",
+        "type": "{ id: string; label: string; done: boolean; state?: \"blocked\" | \"skipped\"; reason?: string; added?: boolean }[]",
         "description": "Controlled steps in order. Pair with onItemsChange."
       },
       {
@@ -13181,11 +22032,28 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "items[].state",
+        "type": "\"blocked\" | \"skipped\"",
+        "description": "Shows a mark in place of the checkbox, and is counted in the header."
+      },
+      {
+        "name": "items[].reason",
+        "type": "string",
+        "description": "Why, in one sentence under the step."
+      },
+      {
+        "name": "items[].added",
+        "type": "boolean",
+        "description": "Marks a step the agent added after the plan was made."
       }
     ],
     "registryDependencies": [
+      "@poteto/badge",
       "@poteto/checkbox",
-      "@poteto/input"
+      "@poteto/input",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -13296,6 +22164,11 @@ export const catalog: CatalogMeta[] = [
         "id": "terminal-block-2",
         "title": "Long output that fails",
         "description": "A failing build streams type errors in red, folds its long output and ends on Exit 1"
+      },
+      {
+        "id": "terminal-block-3",
+        "title": "Waiting for you, or stopped",
+        "description": "One command asks for a code, one offers Yes and No, and a dev server can be stopped"
       }
     ],
     "props": [
@@ -13308,12 +22181,6 @@ export const catalog: CatalogMeta[] = [
         "name": "lines",
         "type": "(string | { text: string; tone?: \"error\" | \"muted\" })[]",
         "description": "Required. Output so far. Append to stream."
-      },
-      {
-        "name": "status",
-        "type": "\"running\" | \"ok\" | \"error\"",
-        "default": "\"ok\"",
-        "description": "Running shows a spinner pill and cursor and keeps the view pinned to the newest line."
       },
       {
         "name": "exitCode",
@@ -13331,14 +22198,155 @@ export const catalog: CatalogMeta[] = [
         "type": "number",
         "default": "12",
         "description": "Line count above which the output folds behind a Show all toggle."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "description": "The question the command is waiting on. Shown while status is waiting."
+      },
+      {
+        "name": "onInput",
+        "type": "(text: string) => void",
+        "description": "Called with what the person typed or picked. Set the status back to running."
+      },
+      {
+        "name": "answers",
+        "type": "string[]",
+        "description": "Offers these as buttons instead of a text field."
+      },
+      {
+        "name": "secret",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides what is typed. The block never adds the answer to the output or to what Copy takes."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Adds a Stop button while the command runs or waits."
+      },
+      {
+        "name": "stopping",
+        "type": "boolean",
+        "default": "false",
+        "description": "Stop was pressed and the command has not ended yet."
+      },
+      {
+        "name": "status",
+        "type": "\"running\" | \"waiting\" | \"stopped\" | \"ok\" | \"error\"",
+        "default": "\"ok\"",
+        "description": "Running and waiting keep the view pinned to the newest line. Waiting shows the prompt."
       }
     ],
     "registryDependencies": [
       "@poteto/badge",
       "@poteto/button",
       "@poteto/code-block",
+      "@poteto/input",
       "@poteto/spinner",
       "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "test-results",
+    "title": "Test Results",
+    "description": "See which tests an agent's change broke, and which tests it changed to pass",
+    "lead": "A test run read the way a reviewer would. What this change broke comes first, apart from what failed before it. Tests the agent edited, turned off or removed get their own group with the lines it changed, because a green run can hide them.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/test-results.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Test reporters in continuous integration"
+    ],
+    "demos": [
+      {
+        "id": "test-results-1",
+        "title": "Two broken, two tampered with",
+        "description": "Open a failure, see the assertion the agent made weaker, then ask for a fix"
+      },
+      {
+        "id": "test-results-2",
+        "title": "A live run",
+        "description": "Results land one by one. Stop it halfway to see what did not run"
+      },
+      {
+        "id": "test-results-3",
+        "title": "Three kinds of green",
+        "description": "Passing with changed tests, passing with an old failure, and all clear"
+      },
+      {
+        "id": "test-results-4",
+        "title": "The run itself failed",
+        "description": "A syntax error in 320px. Run it again to get results"
+      }
+    ],
+    "props": [
+      {
+        "name": "tests",
+        "type": "TestResult[]",
+        "description": "Required. Each has a status, and can say whether it passed before and what the agent did to it."
+      },
+      {
+        "name": "morePassed",
+        "type": "number",
+        "default": "0",
+        "description": "Passed tests you leave out of the list, for a large suite."
+      },
+      {
+        "name": "status",
+        "type": "\"running\" | \"done\" | \"stopped\"",
+        "default": "\"done\"",
+        "description": "Where the run stands."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Why the run itself broke. Replaces the results, because none can be trusted."
+      },
+      {
+        "name": "duration",
+        "type": "string",
+        "description": "Total time in words."
+      },
+      {
+        "name": "onRerun",
+        "type": "(ids: string[]) => void",
+        "description": "Adds a button that runs only the failed tests again."
+      },
+      {
+        "name": "onFix",
+        "type": "(ids: string[]) => void",
+        "description": "Adds Ask for a fix. Gets the tests that failed now and were not failing before."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Adds Stop while the tests run."
+      },
+      {
+        "name": "onOpenFile",
+        "type": "(test: TestResult) => void",
+        "description": "Adds Open the test to each row with details."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hairline ring around the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/code-diff",
+      "@poteto/collapsible",
+      "@poteto/run-card",
+      "@poteto/status-icon"
     ]
   },
   {
@@ -13667,6 +22675,84 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "thread-map",
+    "title": "Thread Map",
+    "description": "See a whole conversation at a glance and jump to any message, error or file",
+    "lead": "One tick per message beside the thread. Errors, approvals and files get their own mark, the grey block shows where you are, and pointing at a tick shows the question with its answer.",
+    "tier": "ai",
+    "category": "Thread",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/thread-map.tsx"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "inspiration": [
+      "assistant-ui (concept): Conversation map"
+    ],
+    "demos": [
+      {
+        "id": "thread-map-1",
+        "title": "A long working thread",
+        "description": "Point at a tick to preview it, press to jump, drag to scrub; Shift with an arrow key visits only the marks"
+      },
+      {
+        "id": "thread-map-2",
+        "title": "A thousand messages",
+        "description": "Only forty messages are on the page; pressing an earlier spot loads that part first and then goes there"
+      },
+      {
+        "id": "thread-map-3",
+        "title": "Narrow panel",
+        "description": "Fits a 320px side panel, and the preview shrinks to the room that is left"
+      },
+      {
+        "id": "thread-map-4",
+        "title": "While the agent works",
+        "description": "Ticks and marks appear as messages arrive, and looking back does not pull you to the newest one"
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ThreadMapItem[]",
+        "description": "Required. Every message in order, loaded or not: id, role, text, and optionally mark, markLabel, loaded and streaming."
+      },
+      {
+        "name": "container",
+        "type": "RefObject<HTMLElement | null>",
+        "description": "Required. An element that holds the Thread. Items are matched by the messageId of each ThreadItem."
+      },
+      {
+        "name": "matches",
+        "type": "Record<string, number>",
+        "description": "Search matches per message id. Takes what FindInThread sends to onMatchesChange."
+      },
+      {
+        "name": "onRequest",
+        "type": "(id: string) => void",
+        "description": "Called when the reader picks a message that is not on the page. The map goes there as soon as it mounts."
+      },
+      {
+        "name": "minItems",
+        "type": "number",
+        "default": "6",
+        "description": "Shorter threads show no map."
+      },
+      {
+        "name": "defaultPreviewId",
+        "type": "string",
+        "description": "Opens with the preview of this message showing, until the reader points somewhere else."
+      }
+    ],
+    "registryDependencies": [],
+    "shared": [
+      "src/catalog/thread-map/conversation.tsx"
+    ]
+  },
+  {
     "name": "toast",
     "title": "Toast",
     "description": "Brief confirmations that never interrupt the chat",
@@ -13705,6 +22791,11 @@ export const catalog: CatalogMeta[] = [
         "id": "toast-4",
         "title": "Toast stack",
         "description": "Three stacked toasts; hover fans them out and Add toast pushes a new one in front"
+      },
+      {
+        "id": "toast-5",
+        "title": "Undo that adds up",
+        "description": "Delete several chats and one toast counts them. Undo brings all of them back"
       }
     ],
     "props": [
@@ -13756,6 +22847,22 @@ export const catalog: CatalogMeta[] = [
         "name": "container",
         "type": "HTMLElement | RefObject<HTMLElement> | null",
         "description": "On Toaster. With contained, renders the stack into this element, such as a slot above the composer."
+      },
+      {
+        "name": "createUndoToast",
+        "type": "(manager?: ToastManager) => (options: UndoToastOptions) => void",
+        "description": "Makes a function that reports an action with one Undo and folds repeats in the same group into one toast."
+      },
+      {
+        "name": "UndoToastOptions",
+        "type": "{ group: string; title: (count: number) => ReactNode; description?: (count: number) => ReactNode; onUndo: () => void; onCommit?: () => void; undoLabel?: string; timeout?: number }",
+        "description": "onUndo puts one action back. onCommit runs for each once the toast has gone without an undo."
+      },
+      {
+        "name": "data.timeBar",
+        "type": "boolean",
+        "default": "false",
+        "description": "On toast.add. Shows how long the toast stays. The bar holds still on hover, on focus and while the window is in the background."
       }
     ],
     "registryDependencies": [
@@ -13991,6 +23098,104 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "token-flow",
+    "title": "Token Flow",
+    "description": "Follow tokens and spend from source to model to outcome, and see how much was wasted",
+    "lead": "A flow from what asked, through the model that ran, to how it ended. Retried and failed work is a red strand you can trace back to its source. Point at a name or a ribbon to isolate its path, press to keep it. Narrow panels show ranked bars instead.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/token-flow.tsx",
+      "src/components/dashboard/token-flow-chart.tsx",
+      "src/components/dashboard/token-flow-model.ts",
+      "src/components/dashboard/chart-view-toggle.tsx",
+      "src/components/dashboard/token-flow-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "recharts"
+    ],
+    "inspiration": [
+      "Evil Charts (concept): sankey",
+      "BoardUI (concept): path isolation"
+    ],
+    "demos": [
+      {
+        "id": "token-flow-1",
+        "title": "A week of spend",
+        "description": "Six sources, three models and the four ways a request can end"
+      },
+      {
+        "id": "token-flow-2",
+        "title": "Before and after a fix",
+        "description": "Code review stays pinned while the week changes, so the drop in waste is easy to see"
+      },
+      {
+        "id": "token-flow-3",
+        "title": "Narrow",
+        "description": "Ranked bars with the same isolation, since a flow is unreadable at this width"
+      },
+      {
+        "id": "token-flow-4",
+        "title": "Loading, empty and failed",
+        "description": "Switch the state, or retry the failed one"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "TokenFlowRecord[]",
+        "description": "Required. One record per source, model and outcome, with tokens, cost, requests and whether the work was wasted."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Token flow\"",
+        "description": "Card title."
+      },
+      {
+        "name": "defaultMeasure",
+        "type": "\"cost\" | \"tokens\" | \"requests\"",
+        "default": "\"cost\"",
+        "description": "What the widths stand for at the start."
+      },
+      {
+        "name": "defaultPinned",
+        "type": "{ source?: string; model?: string; outcome?: string }",
+        "description": "Path to isolate at the start. One name picks a node, two pick a ribbon."
+      },
+      {
+        "name": "onPinnedChange",
+        "type": "(pick: FlowPick | null) => void",
+        "description": "Runs when someone keeps or clears a path, so the rest of the page can filter by it."
+      },
+      {
+        "name": "minShare",
+        "type": "number",
+        "default": "0.03",
+        "description": "Sources and models under this share fold into Other. Outcomes never fold."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Draw useful work in ink instead of blue."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card. An action replaces the chart and table switch."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ]
+  },
+  {
     "name": "tool-approval",
     "title": "Tool Approval",
     "description": "Ask before an agent does something it cannot take back",
@@ -13999,7 +23204,8 @@ export const catalog: CatalogMeta[] = [
     "category": "Tool use",
     "release": "v0.1",
     "files": [
-      "src/components/ai/tool-approval.tsx"
+      "src/components/ai/tool-approval.tsx",
+      "src/components/ai/tool-approval-parts.tsx"
     ],
     "dependencies": [
       "motion",
@@ -14019,6 +23225,21 @@ export const catalog: CatalogMeta[] = [
         "id": "tool-approval-2",
         "title": "Slide to confirm",
         "description": "Drag the thumb to the end to clear a cache, or press Deny"
+      },
+      {
+        "id": "tool-approval-3",
+        "title": "Change it, then approve",
+        "description": "Edit who gets the email and the command follows. Deny asks what the agent should know"
+      },
+      {
+        "id": "tool-approval-4",
+        "title": "Several calls, one answer",
+        "description": "Four steps under one approval, each with its command, and each can be left out"
+      },
+      {
+        "id": "tool-approval-5",
+        "title": "A request that runs out",
+        "description": "One request counts down from 90 seconds, and one has expired and can no longer be approved"
       }
     ],
     "props": [
@@ -14026,11 +23247,6 @@ export const catalog: CatalogMeta[] = [
         "name": "name",
         "type": "string",
         "description": "Required. Tool name in the head."
-      },
-      {
-        "name": "command",
-        "type": "string",
-        "description": "Required. The exact command or payload, shown as code with a copy button."
       },
       {
         "name": "variant",
@@ -14043,16 +23259,6 @@ export const catalog: CatalogMeta[] = [
         "type": "string",
         "default": "\"Run\"",
         "description": "Label of the approve pill, also used as Slide to <label>."
-      },
-      {
-        "name": "onApprove",
-        "type": "() => void",
-        "description": "Called once on approve, by press, slide or Enter."
-      },
-      {
-        "name": "onDeny",
-        "type": "() => void",
-        "description": "Called once on deny, by press or Escape."
       },
       {
         "name": "autoFocus",
@@ -14082,11 +23288,55 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the 1px ring. Turn off on a grey stage."
+      },
+      {
+        "name": "command",
+        "type": "string | ((values: Record<string, string>) => string)",
+        "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits."
+      },
+      {
+        "name": "arguments",
+        "type": "{ id: string; label: string; value: string; options?: string[]; multiline?: boolean; readOnly?: boolean; inputMode?: string }[]",
+        "description": "Fields the person can change first. A change is marked, with what the agent asked for beside it."
+      },
+      {
+        "name": "calls",
+        "type": "{ id: string; name: string; command: string; description?: ReactNode }[]",
+        "description": "Several calls under one approval. Each has a checkbox, and the button counts what will run."
+      },
+      {
+        "name": "denyReasons",
+        "type": "string[]",
+        "description": "Asks why after Deny, with these as one press answers and a field for other words."
+      },
+      {
+        "name": "secondsLeft",
+        "type": "number",
+        "description": "Time left to decide, from your clock. At 0 the request expires and cannot be approved. Refuse late answers on the server too."
+      },
+      {
+        "name": "onAskAgain",
+        "type": "() => void",
+        "description": "Adds an Ask again button once expired."
+      },
+      {
+        "name": "onApprove",
+        "type": "(grant: { values: Record<string, string>; edited: string[]; calls: string[] }) => void",
+        "description": "Called once on approve, by press, slide or Enter. The grant is passed when the card has arguments or calls: run what it says, not the first request."
+      },
+      {
+        "name": "onDeny",
+        "type": "(reason?: string) => void",
+        "description": "Called once on deny, by press or Escape, with the reason when one was given."
       }
     ],
     "registryDependencies": [
       "@poteto/button",
+      "@poteto/checkbox",
+      "@poteto/input",
       "@poteto/kbd",
+      "@poteto/native-select",
+      "@poteto/textarea",
       "@poteto/tool-call"
     ]
   },
@@ -14124,6 +23374,11 @@ export const catalog: CatalogMeta[] = [
         "id": "tool-call-3",
         "title": "Arguments and result open",
         "description": "A database query opened to show its SQL and the rows it returned"
+      },
+      {
+        "id": "tool-call-4",
+        "title": "Writing input, progress and paused",
+        "description": "Arguments arrive as text, a count fills its bar, and a paused sync waits for Resume"
       }
     ],
     "props": [
@@ -14134,7 +23389,7 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "status",
-        "type": "\"pending\" | \"running\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"",
+        "type": "\"pending\" | \"running\" | \"paused\" | \"awaiting-approval\" | \"done\" | \"error\" | \"cancelled\"",
         "default": "\"done\"",
         "description": "Drives the status at the right of the head."
       },
@@ -14185,12 +23440,34 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "false",
         "description": "Starts with the arguments and result open."
+      },
+      {
+        "name": "argsStreaming",
+        "type": "boolean",
+        "default": "false",
+        "description": "The arguments are still arriving. Pass the text so far as args, even when it is not valid JSON yet."
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "description": "0 to 100. Shows a bar under the head until the call is done."
+      },
+      {
+        "name": "progressLabel",
+        "type": "ReactNode",
+        "description": "What the progress counts, such as 412 of 1,200 files, or why the call is paused."
+      },
+      {
+        "name": "onResume",
+        "type": "() => void",
+        "description": "Adds a Resume button while the status is paused."
       }
     ],
     "registryDependencies": [
       "@poteto/button",
       "@poteto/code-block",
       "@poteto/collapsible",
+      "@poteto/progress",
       "@poteto/spinner"
     ]
   },
@@ -14276,6 +23553,100 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": [
       "@poteto/button",
       "@poteto/tool-call"
+    ]
+  },
+  {
+    "name": "toolbar",
+    "title": "Toolbar",
+    "description": "A row of actions with one tab stop that folds into a More menu when space runs out",
+    "lead": "Arrow keys move along the row, and Tab goes past it. The bar measures the room it has and moves the least important actions into a menu, with their icons, ticks and shortcuts. A disabled action can still be reached and says why.",
+    "tier": "base",
+    "category": "Actions",
+    "release": "v0.2",
+    "files": [
+      "src/components/ui/toolbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Base UI toolbar",
+      "kobra toolbar (concept)"
+    ],
+    "demos": [
+      {
+        "id": "toolbar-1",
+        "title": "Formatting bar",
+        "description": "Text styles, lists and a model action above a draft, in three groups"
+      },
+      {
+        "id": "toolbar-2",
+        "title": "Folds by priority",
+        "description": "Drag the width and watch Copy stay while Share and Report move to the menu"
+      },
+      {
+        "id": "toolbar-3",
+        "title": "Vertical",
+        "description": "Image tools in a column, driven by the up and down arrows"
+      },
+      {
+        "id": "toolbar-4",
+        "title": "Labels",
+        "description": "Named actions for selected conversations, with one an editor may not use"
+      }
+    ],
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Required. Names the row, such as Formatting."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "A vertical bar uses the up and down arrows and does not fold."
+      },
+      {
+        "name": "moreLabel",
+        "type": "string",
+        "default": "\"More\"",
+        "description": "Names the menu that holds what does not fit."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "On ToolbarButton, required. The name, tooltip and menu text. Unique in its toolbar."
+      },
+      {
+        "name": "priority",
+        "type": "number",
+        "default": "0",
+        "description": "On ToolbarButton. Higher stays in the bar longer. The last of equals folds first."
+      },
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "description": "On ToolbarButton. Makes it a toggle, and a ticked item in the menu."
+      },
+      {
+        "name": "shortcut",
+        "type": "string",
+        "description": "On ToolbarButton. Shown in the tooltip and the menu."
+      },
+      {
+        "name": "disabledReason",
+        "type": "string",
+        "description": "On ToolbarButton. Why it cannot be used now."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/kbd",
+      "@poteto/toggle",
+      "@poteto/tooltip"
     ]
   },
   {
@@ -14512,13 +23883,14 @@ export const catalog: CatalogMeta[] = [
   {
     "name": "trend-chart",
     "title": "Trend Chart",
-    "description": "One metric over time as line, area, bars or a sparkline",
-    "lead": "A chart card for a single series. Switch how it is drawn, overlay the previous period as a dashed ghost, and hover any point to see both values and the change.",
+    "description": "One metric or several over time, with a range strip, event markers and today marked as unfinished",
+    "lead": "A chart card for a metric over time. Switch how it is drawn, compare it with the previous period or split it into series, mark deploys and prompt changes, and narrow a long range with a strip. A period that is still counting is hatched and never compared with a finished one.",
     "tier": "dashboard",
     "category": "Charts",
     "release": "v0.2",
     "files": [
       "src/components/dashboard/trend-chart.tsx",
+      "src/components/dashboard/trend-chart-parts.tsx",
       "src/components/dashboard/trend-chart-data.ts"
     ],
     "dependencies": [
@@ -14545,6 +23917,16 @@ export const catalog: CatalogMeta[] = [
         "id": "trend-chart-3",
         "title": "Sparkline",
         "description": "A compact strip with low, peak and latest, averaged instead of summed"
+      },
+      {
+        "id": "trend-chart-4",
+        "title": "Series, events and a range",
+        "description": "Sixty days by model with a range strip, numbered events and today hatched because it is still counting"
+      },
+      {
+        "id": "trend-chart-5",
+        "title": "Scores as lines",
+        "description": "Averages overlay instead of stacking, and each line is named where it ends"
       }
     ],
     "props": [
@@ -14555,8 +23937,8 @@ export const catalog: CatalogMeta[] = [
       },
       {
         "name": "data",
-        "type": "{ label: string; value: number; previous?: number; color?: string }[]",
-        "description": "Required. One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area."
+        "type": "{ label: string; value: number; previous?: number; color?: string; values?: Record<string, number> }[]",
+        "description": "Required. One point per period. Give previous on any point to enable the comparison. Give color to paint one point apart, such as a regression: its bar, or a dot on the line and area. Give values to hold one number per series key."
       },
       {
         "name": "defaultType",
@@ -14606,6 +23988,38 @@ export const catalog: CatalogMeta[] = [
         "description": "Swap the hue for ink."
       },
       {
+        "name": "series",
+        "type": "{ key: string; label: string; color?: string }[]",
+        "description": "Splits each point into parts read from its values. Summed metrics stack; averages and latest values overlay."
+      },
+      {
+        "name": "unfinished",
+        "type": "boolean",
+        "default": "false",
+        "description": "The last point is still counting. It is hatched and left out of the change, the average and the peak."
+      },
+      {
+        "name": "events",
+        "type": "{ at: string; title: string }[]",
+        "description": "Deploys, prompt changes and incidents. at is the label of a point. Each gets a numbered pin and a line in the list below."
+      },
+      {
+        "name": "brush",
+        "type": "boolean",
+        "default": "false",
+        "description": "Show a strip under the plot to narrow the range. The headline figure follows the range."
+      },
+      {
+        "name": "defaultRange",
+        "type": "[number, number]",
+        "description": "First and last point shown at the start, as indexes into data."
+      },
+      {
+        "name": "domain",
+        "type": "[number | \"auto\", number | \"auto\"]",
+        "description": "Range of the value axis for the line type. Areas and bars always start at zero."
+      },
+      {
         "name": "...props",
         "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
         "description": "Description, action and section attributes for the card."
@@ -14615,6 +24029,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/chart",
       "@poteto/dashboard-panel",
       "@poteto/number-ticker",
+      "@poteto/slider",
       "@poteto/toggle",
       "@poteto/toggle-group"
     ]
@@ -14701,6 +24116,173 @@ export const catalog: CatalogMeta[] = [
     "registryDependencies": []
   },
   {
+    "name": "untrusted-content",
+    "title": "Untrusted Content",
+    "description": "Tells people when a page, email or file tried to instruct the agent",
+    "lead": "The words are quoted where they sat, with who sent them and how they were hidden. Below is what they wanted and that it was stopped. When the request might be real, the run waits, and saying yes takes two presses.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/untrusted-content.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "untrusted-content-1",
+        "title": "Stopped in an email",
+        "description": "Hidden text asked for invoices. See what was stopped, or report a false alarm"
+      },
+      {
+        "id": "untrusted-content-2",
+        "title": "Your decision",
+        "description": "A shared file asks for something you may want, so the agent waits"
+      },
+      {
+        "id": "untrusted-content-3",
+        "title": "Ignored in a chat",
+        "description": "One quiet line between the messages. Open it to read what the page said"
+      }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"ignored\" | \"blocked\" | \"decide\" | \"allowed\" | \"skipped\" | \"reported\"",
+        "description": "Required. What came of it."
+      },
+      {
+        "name": "source",
+        "type": "UntrustedSource",
+        "description": "Required. The kind, title and sender or address of the email, page, file or tool result."
+      },
+      {
+        "name": "quote",
+        "type": "string",
+        "description": "Required. The words aimed at the agent, exactly as found. Shown as plain text."
+      },
+      {
+        "name": "attempts",
+        "type": "string[]",
+        "description": "Required. What the text wanted, in plain words."
+      },
+      {
+        "name": "before",
+        "type": "string",
+        "description": "Text before the quote. Use after for the text that follows."
+      },
+      {
+        "name": "after",
+        "type": "string",
+        "description": "Text after the quote."
+      },
+      {
+        "name": "hiddenAs",
+        "type": "string",
+        "description": "How the text was kept from human eyes, such as White text on a white background."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "description": "Starts with the quote in view. Only ignored text can fold, and it starts folded."
+      },
+      {
+        "name": "onSkip",
+        "type": "() => void",
+        "description": "Carry on without it."
+      },
+      {
+        "name": "onAllow",
+        "type": "() => void",
+        "description": "Do what the text asks. Runs after a second press."
+      },
+      {
+        "name": "onReport",
+        "type": "() => void",
+        "description": "Shows a button to report a false alarm."
+      },
+      {
+        "name": "onUndoReport",
+        "type": "() => void",
+        "description": "Shows Undo after a report."
+      },
+      {
+        "name": "onOpenSource",
+        "type": "() => void",
+        "description": "Shows a button that opens the email, page or file."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/confirm-button",
+      "@poteto/expandable-text",
+      "@poteto/run-card",
+      "@poteto/status-icon"
+    ]
+  },
+  {
+    "name": "uptime-tracker",
+    "title": "Uptime Tracker",
+    "description": "Ninety days of health per service, where a bad day stands taller than a good one",
+    "lead": "One tick per day for each service. Trouble is taller as well as a different color, so the row reads without color. Point at a day or step through with the arrow keys to see what happened; Page Up and Page Down jump between bad days.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/uptime-tracker.tsx",
+      "src/components/dashboard/uptime-tracker-data.ts"
+    ],
+    "dependencies": [],
+    "inspiration": [
+      "Tremor (concept): tracker"
+    ],
+    "demos": [
+      {
+        "id": "uptime-tracker-1",
+        "title": "Three services",
+        "description": "Slow days, partial and full outages, planned work and the latest incidents"
+      },
+      {
+        "id": "uptime-tracker-2",
+        "title": "Gaps and a live outage",
+        "description": "Days before launch show as no data and stay out of the percentage"
+      },
+      {
+        "id": "uptime-tracker-3",
+        "title": "Narrow",
+        "description": "A small panel shows the last 30 days at a size you can still point at"
+      }
+    ],
+    "props": [
+      {
+        "name": "services",
+        "type": "{ name: string; days: UptimeDay[] }[]",
+        "description": "Required. One row per service, with its days oldest first."
+      },
+      {
+        "name": "UptimeDay",
+        "type": "{ date: string; status: \"operational\" | \"weak\" | \"slow\" | \"partial\" | \"outage\" | \"maintenance\" | \"none\"; downMinutes?: number; incident?: { title: string; href?: string } }",
+        "description": "One day in UTC. The percentage comes from downMinutes, and days with no data stay out of it."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Uptime\"",
+        "description": "Card title."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/dashboard-panel"
+    ]
+  },
+  {
     "name": "usage-dashboard",
     "title": "Usage Dashboard",
     "description": "Tokens, spend, latency and API keys for an AI platform, at a glance",
@@ -14752,6 +24334,7 @@ export const catalog: CatalogMeta[] = [
       "@poteto/badge",
       "@poteto/button",
       "@poteto/chart",
+      "@poteto/copy-button",
       "@poteto/dashboard-panel",
       "@poteto/dashboard-shell",
       "@poteto/dashboard-sidebar",
@@ -14960,6 +24543,11 @@ export const catalog: CatalogMeta[] = [
         "id": "voice-input-3",
         "title": "Your microphone",
         "description": "Feed real levels through getLevel and the waveform follows your voice"
+      },
+      {
+        "id": "voice-input-4",
+        "title": "Microphone problems",
+        "description": "Blocked, with the way to allow it. Not found. And a choice when there are several"
       }
     ],
     "props": [
@@ -15008,10 +24596,41 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "true",
         "description": "Draws the inset hairline ring. Turn off on a grey stage."
+      },
+      {
+        "name": "problem",
+        "type": "\"blocked\" | \"missing\" | null",
+        "description": "Takes the place of the pill when it cannot record. NotAllowedError is blocked, NotFoundError is missing."
+      },
+      {
+        "name": "problemHelp",
+        "type": "ReactNode",
+        "description": "Replaces the help under the problem, for steps that fit one browser or app."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Shows Try again. Ask for the microphone here."
+      },
+      {
+        "name": "devices",
+        "type": "{ id: string; label: string }[]",
+        "description": "Two or more microphones show a choice under the pill."
+      },
+      {
+        "name": "device",
+        "type": "string",
+        "description": "The id of the microphone in use."
+      },
+      {
+        "name": "onDeviceChange",
+        "type": "(id: string) => void",
+        "description": "Called when another microphone is picked."
       }
     ],
     "registryDependencies": [
-      "@poteto/button"
+      "@poteto/button",
+      "@poteto/native-select"
     ]
   },
   {
@@ -15083,6 +24702,105 @@ export const catalog: CatalogMeta[] = [
       }
     ],
     "registryDependencies": []
+  },
+  {
+    "name": "volume-rate-chart",
+    "title": "Volume Rate Chart",
+    "description": "Error rate over request volume, faded where there is too little traffic to judge",
+    "lead": "Two plots share one time axis: the rate on top and the volume under it. Point at either to read both. The rate turns faint and dashed where volume is too low to mean anything, and incidents are shaded across both plots.",
+    "tier": "dashboard",
+    "category": "Charts",
+    "release": "v0.2",
+    "files": [
+      "src/components/dashboard/volume-rate-chart.tsx",
+      "src/components/dashboard/chart-view-toggle.tsx",
+      "src/components/dashboard/volume-rate-chart-data.ts"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "recharts"
+    ],
+    "inspiration": [
+      "BoardUI (concept): combo chart card",
+      "Evil Charts (concept): composed chart"
+    ],
+    "demos": [
+      {
+        "id": "volume-rate-chart-1",
+        "title": "A day with an incident",
+        "description": "Errors by hour with two shaded incidents and a quiet night"
+      },
+      {
+        "id": "volume-rate-chart-2",
+        "title": "Low volume",
+        "description": "An internal agent where most hours have too few calls, and some have none"
+      },
+      {
+        "id": "volume-rate-chart-3",
+        "title": "Narrow and mono",
+        "description": "Ink only, for a side panel"
+      },
+      {
+        "id": "volume-rate-chart-4",
+        "title": "Failed, then loaded",
+        "description": "Retry to load the chart"
+      }
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "{ label: string; volume: number; failed: number }[]",
+        "description": "Required. One entry per period. The rate is failed over volume."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Requests and errors\"",
+        "description": "Card title."
+      },
+      {
+        "name": "minVolume",
+        "type": "number",
+        "default": "100",
+        "description": "Periods with less volume keep a faint, dashed rate and never count as the worst."
+      },
+      {
+        "name": "incidents",
+        "type": "{ from: string; to: string; title: string }[]",
+        "default": "[]",
+        "description": "Shaded across both plots and listed below. from and to are labels in data."
+      },
+      {
+        "name": "volumeLabel",
+        "type": "string",
+        "default": "\"Requests\"",
+        "description": "Name of the lower plot."
+      },
+      {
+        "name": "rateLabel",
+        "type": "string",
+        "default": "\"Error rate\"",
+        "description": "Name of the upper plot."
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "false",
+        "description": "Draw the bars in ink instead of blue."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<DashboardPanelProps, \"title\" | \"children\">",
+        "description": "Description, action, state and section attributes for the card."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/chart",
+      "@poteto/dashboard-panel",
+      "@poteto/table",
+      "@poteto/toggle-group"
+    ]
   },
   {
     "name": "weather-card",
@@ -15157,6 +24875,150 @@ export const catalog: CatalogMeta[] = [
     ]
   },
   {
+    "name": "web-preview",
+    "title": "Web Preview",
+    "description": "Try the app an agent built, beside the chat, and point at what to change",
+    "lead": "The running app in a sandbox, at desktop or phone width. Page errors are counted and go to the agent in one press. Pick any element and say what should change. When a build fails, the last version that worked stays on screen.",
+    "tier": "ai",
+    "category": "Tool use",
+    "release": "v0.2",
+    "files": [
+      "src/components/ai/web-preview.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "inspiration": [
+      "Browser developer tools"
+    ],
+    "demos": [
+      {
+        "id": "web-preview-1",
+        "title": "A shop with a bug",
+        "description": "One tea shows NaN as its price. Send the error to the agent, or pick a button and ask for a change"
+      },
+      {
+        "id": "web-preview-2",
+        "title": "Failed build",
+        "description": "The last working version stays up with the build output one press away"
+      },
+      {
+        "id": "web-preview-3",
+        "title": "Asleep",
+        "description": "Wake the app and follow the build until the page is live"
+      },
+      {
+        "id": "web-preview-4",
+        "title": "Phone width",
+        "description": "A narrow panel at phone width, with one warning from the page"
+      }
+    ],
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "description": "Address of the running app. Keep passing the last one that worked while a new build fails."
+      },
+      {
+        "name": "srcDoc",
+        "type": "string",
+        "description": "The app as one HTML document, when nothing serves it. Wins over src."
+      },
+      {
+        "name": "status",
+        "type": "\"building\" | \"live\" | \"failed\" | \"asleep\"",
+        "description": "Required. State of the build and the server."
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "default": "src",
+        "description": "What to show as the address."
+      },
+      {
+        "name": "step",
+        "type": "string",
+        "description": "The build step under way."
+      },
+      {
+        "name": "buildError",
+        "type": "string",
+        "description": "Output of the failed build."
+      },
+      {
+        "name": "logs",
+        "type": "PreviewLog[]",
+        "default": "[]",
+        "description": "Messages from outside the page, such as the server log."
+      },
+      {
+        "name": "device",
+        "type": "\"desktop\" | \"phone\"",
+        "description": "Controlled width. Use defaultDevice for uncontrolled."
+      },
+      {
+        "name": "defaultDevice",
+        "type": "\"desktop\" | \"phone\"",
+        "default": "\"desktop\"",
+        "description": "The width at first. Desktop lays the page out at 1024px and scales it to fit."
+      },
+      {
+        "name": "onDeviceChange",
+        "type": "(device: PreviewDevice) => void",
+        "description": "Called when the width changes."
+      },
+      {
+        "name": "sandbox",
+        "type": "PreviewSandboxToken[]",
+        "default": "[]",
+        "description": "Extra rights on top of allow-scripts. allow-same-origin only counts when src is on another origin."
+      },
+      {
+        "name": "onFix",
+        "type": "(problems: string) => void",
+        "description": "Adds Ask agent to fix. Receives the build output and page errors as text."
+      },
+      {
+        "name": "onEdit",
+        "type": "(element: PreviewElement, request: string) => void",
+        "description": "Adds the element picker. With src, the page has to run PREVIEW_BRIDGE."
+      },
+      {
+        "name": "onWake",
+        "type": "() => void",
+        "description": "Adds Wake it up when asleep."
+      },
+      {
+        "name": "onReload",
+        "type": "() => void",
+        "description": "Called after the page starts over."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "400",
+        "description": "Height of the page area in px."
+      },
+      {
+        "name": "stroke",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the 1px ring. Turn off on a grey stage."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/collapsible",
+      "@poteto/input",
+      "@poteto/status-icon",
+      "@poteto/toggle",
+      "@poteto/toggle-group"
+    ],
+    "shared": [
+      "src/catalog/web-preview/tea-shop.ts"
+    ]
+  },
+  {
     "name": "web-search",
     "title": "Web Search",
     "description": "Follow the searches an agent runs and the pages it reads",
@@ -15184,14 +25046,14 @@ export const catalog: CatalogMeta[] = [
         "id": "web-search-2",
         "title": "Finished search",
         "description": "A folded summary above the answer, one press from every query and page"
+      },
+      {
+        "id": "web-search-3",
+        "title": "Pages it could not read",
+        "description": "One site refused the agent, one page was skipped with the reason, and one search found nothing"
       }
     ],
     "props": [
-      {
-        "name": "queries",
-        "type": "{ query: string; results: Source[] }[]",
-        "description": "Required. The searches in order. Append queries and results as they stream; new rows animate in."
-      },
       {
         "name": "searching",
         "type": "boolean",
@@ -15203,11 +25065,169 @@ export const catalog: CatalogMeta[] = [
         "type": "boolean",
         "default": "searching",
         "description": "Initial state. Pass open and onOpenChange to control it."
+      },
+      {
+        "name": "queries",
+        "type": "{ query: string; results: WebSearchResult[]; empty?: boolean }[]",
+        "description": "Required. The searches in order. Append queries and results as they stream. Set empty when a search came back with nothing."
+      },
+      {
+        "name": "results[].outcome",
+        "type": "\"refused\" | \"skipped\"",
+        "description": "For a page the agent did not read. It is left out of the page count and listed with its reason."
+      },
+      {
+        "name": "results[].reason",
+        "type": "string",
+        "description": "Why the page was not read, in a few words."
       }
     ],
     "registryDependencies": [
       "@poteto/collapsible",
       "@poteto/sources"
+    ]
+  },
+  {
+    "name": "workflow-canvas",
+    "title": "Workflow Canvas",
+    "description": "Build an agent workflow as a graph, then watch a run move through the same steps",
+    "lead": "Add, connect and move steps on a canvas, with undo, a list of what is missing and a reason for every connection that cannot be made. During a run the same steps show time, cost, tries, rounds and the branch taken, and a waiting approval is answered on the step. A list of the same workflow replaces the canvas in narrow containers. No graph package is needed.",
+    "tier": "template",
+    "category": "Builders",
+    "release": "v0.2",
+    "files": [
+      "src/components/templates/workflow-canvas.tsx",
+      "src/components/templates/workflow-canvas-graph.ts",
+      "src/components/templates/workflow-canvas-view.ts",
+      "src/components/templates/workflow-canvas-run.ts",
+      "src/components/templates/workflow-canvas-kinds.ts",
+      "src/components/templates/workflow-canvas-stage.tsx",
+      "src/components/templates/workflow-canvas-node.tsx",
+      "src/components/templates/workflow-canvas-edge.tsx",
+      "src/components/templates/workflow-canvas-menu.tsx",
+      "src/components/templates/workflow-canvas-tools.tsx",
+      "src/components/templates/workflow-canvas-list.tsx",
+      "src/components/templates/workflow-canvas-panel.tsx",
+      "src/components/templates/use-workflow-editor.ts",
+      "src/components/templates/use-workflow-gestures.ts",
+      "src/components/templates/use-workflow-viewport.ts",
+      "src/components/templates/use-narrow.ts"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "demos": [
+      {
+        "id": "workflow-canvas-1",
+        "title": "Finished run",
+        "description": "The branch taken, a retried lookup, a person's choice, two rounds of a loop, and what each step cost"
+      },
+      {
+        "id": "workflow-canvas-2",
+        "title": "Editing, with problems",
+        "description": "A model step has no model, one branch leads nowhere and one step is not connected. Open the list and fix them"
+      },
+      {
+        "id": "workflow-canvas-3",
+        "title": "Live run that waits for a person",
+        "description": "The run stops at the approval. Choose a branch on the step, or in the panel, and it goes on"
+      },
+      {
+        "id": "workflow-canvas-4",
+        "title": "List, phone width",
+        "description": "The same workflow in run order with its branches nested. Add, change and connect steps here too, then run it"
+      },
+      {
+        "id": "workflow-canvas-5",
+        "title": "Failed step",
+        "description": "Three tries failed. The panel gives the reason, and Retry goes on from that step"
+      }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The name of the workflow."
+      },
+      {
+        "name": "graph",
+        "type": "WorkflowGraph",
+        "description": "Required. Nodes with an id, kind (trigger, model, tool, condition, approval or loop), name, x, y, values and branches, and edges with from, port and to."
+      },
+      {
+        "name": "onGraphChange",
+        "type": "(graph: WorkflowGraph) => void",
+        "description": "Called with the whole new graph after every change, undo included. Without it the workflow can only be read."
+      },
+      {
+        "name": "run",
+        "type": "WorkflowRun",
+        "description": "A run to show on the same steps: status, seconds, cost and, by step id, status, seconds, cost, attempt, round, branch, output, error and question. Editing is off while it is set."
+      },
+      {
+        "name": "onRun",
+        "type": "() => void",
+        "description": "Adds the Run button. It lists the problems instead while something is missing."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "description": "Adds Stop while a run is going."
+      },
+      {
+        "name": "onRunClose",
+        "type": "() => void",
+        "description": "Adds Edit once a run is over. Clear run to go back to editing."
+      },
+      {
+        "name": "onDecide",
+        "type": "(nodeId: string, branch: string) => void",
+        "description": "A person chose a branch on a waiting approval."
+      },
+      {
+        "name": "onRetry",
+        "type": "(nodeId: string) => void",
+        "description": "Adds Retry from here to a failed step."
+      },
+      {
+        "name": "fields",
+        "type": "Partial<Record<WorkflowKind, WorkflowField[]>>",
+        "default": "DEFAULT_FIELDS",
+        "description": "What each kind of step needs, such as your own models and tools. A field with missing text is required."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"canvas\" | \"list\"",
+        "default": "by width",
+        "description": "The view to open with. A container under 672 pixels opens the list."
+      },
+      {
+        "name": "defaultSelectedId",
+        "type": "string",
+        "description": "The step whose panel is open at first."
+      },
+      {
+        "name": "...props",
+        "type": "React.ComponentProps<\"div\">",
+        "description": "Spread onto the root element, which fills its parent's height."
+      }
+    ],
+    "registryDependencies": [
+      "@poteto/button",
+      "@poteto/dropdown-menu",
+      "@poteto/field",
+      "@poteto/input",
+      "@poteto/kbd",
+      "@poteto/native-select",
+      "@poteto/popover",
+      "@poteto/sheet",
+      "@poteto/status-icon",
+      "@poteto/textarea",
+      "@poteto/toggle-group",
+      "@poteto/toolbar"
+    ],
+    "shared": [
+      "src/catalog/workflow-canvas/sample.ts"
     ]
   }
 ]

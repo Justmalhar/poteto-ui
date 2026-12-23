@@ -447,6 +447,32 @@
       ]
     },
     {
+      "name": "action-preview",
+      "type": "registry:component",
+      "title": "Action Preview",
+      "description": "See what an approval will really do before you give it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/confirm-button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/action-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "activity-feed",
       "type": "registry:component",
       "title": "Activity Feed",
@@ -551,6 +577,30 @@
       ]
     },
     {
+      "name": "agent-funnel",
+      "type": "registry:component",
+      "title": "Agent Funnel",
+      "description": "See where conversations drop out before they are resolved, and why",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/agent-funnel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/agent-funnel-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "agent-inbox",
       "type": "registry:component",
       "title": "Agent Inbox",
@@ -637,8 +687,10 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
         "https://poteto-ui.vercel.app/r/progress.json",
         "https://poteto-ui.vercel.app/r/spinner.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
         "https://poteto-ui.vercel.app/r/tool-call.json"
       ],
       "files": [
@@ -719,6 +771,32 @@
       ]
     },
     {
+      "name": "agent-schedule",
+      "type": "registry:component",
+      "title": "Agent Schedule",
+      "description": "Set when an agent repeats a task, in plain words, and see how each run went",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/agent-schedule.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "agent-thinking",
       "type": "registry:component",
       "title": "Agent Thinking",
@@ -788,7 +866,8 @@
         "https://poteto-ui.vercel.app/r/tabs.json",
         "https://poteto-ui.vercel.app/r/thread.json",
         "https://poteto-ui.vercel.app/r/toast.json",
-        "https://poteto-ui.vercel.app/r/tool-call.json"
+        "https://poteto-ui.vercel.app/r/tool-call.json",
+        "https://poteto-ui.vercel.app/r/workflow-canvas.json"
       ],
       "files": [
         {
@@ -801,10 +880,6 @@
         },
         {
           "path": "src/components/templates/workspace-panel.tsx",
-          "type": "registry:block"
-        },
-        {
-          "path": "src/components/templates/use-narrow.ts",
           "type": "registry:block"
         }
       ]
@@ -847,6 +922,69 @@
       ]
     },
     {
+      "name": "alert-rules",
+      "type": "registry:component",
+      "title": "Alert Rules",
+      "description": "Decide when to wake someone, and see how often a rule would have fired before you save it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/confirm-button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/alert-rules.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/alert-rules-editor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/alert-rules-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/alert-rules-model.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "annotation-queue",
+      "type": "registry:component",
+      "title": "Annotation Queue",
+      "description": "Grade agent answers one at a time with the number keys, and settle disagreements on the spot",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/progress.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/annotation-queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "answer-card",
       "type": "registry:component",
       "title": "Answer Card",
@@ -862,6 +1000,104 @@
       "files": [
         {
           "path": "src/components/generative/answer-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "api-reference",
+      "type": "registry:block",
+      "title": "API Reference",
+      "description": "API docs where you send the request on the page and watch the answer arrive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/secret-field.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/tabs.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/api-reference.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/api-reference-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/api-reference-code.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/api-reference-console.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/api-reference-response.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/api-reference-docs.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "app-frame",
+      "type": "registry:component",
+      "title": "App Frame",
+      "description": "Run a tool server's own interface in the chat, sealed off from your page",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/tool-approval.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/app-frame.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "artifact-panel",
+      "type": "registry:component",
+      "title": "Artifact Panel",
+      "description": "Keep a document or component beside the chat while the agent works on it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/radio-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/artifact-panel.tsx",
           "type": "registry:component"
         }
       ]
@@ -924,6 +1160,60 @@
       ]
     },
     {
+      "name": "ask-dashboard",
+      "type": "registry:block",
+      "title": "Ask Dashboard",
+      "description": "Ask a question about your data, check the query, and pin the answer to a dashboard",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/chart-answer.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/connection-status.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/empty.json",
+        "https://poteto-ui.vercel.app/r/empty-state.json",
+        "https://poteto-ui.vercel.app/r/message.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/suggestions.json",
+        "https://poteto-ui.vercel.app/r/table-answer.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
+        "https://poteto-ui.vercel.app/r/thread.json",
+        "https://poteto-ui.vercel.app/r/toast.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/ask-dashboard.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-dashboard-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-dashboard-turn.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-dashboard-basis.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/ask-dashboard-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -961,7 +1251,8 @@
         "https://poteto-ui.vercel.app/r/suggestions.json",
         "https://poteto-ui.vercel.app/r/table.json",
         "https://poteto-ui.vercel.app/r/thread.json",
-        "https://poteto-ui.vercel.app/r/typing-indicator.json"
+        "https://poteto-ui.vercel.app/r/typing-indicator.json",
+        "https://poteto-ui.vercel.app/r/workflow-canvas.json"
       ],
       "files": [
         {
@@ -986,10 +1277,6 @@
         },
         {
           "path": "src/components/templates/assistant-modal-data.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "src/components/templates/use-narrow.ts",
           "type": "registry:block"
         },
         {
@@ -1021,6 +1308,26 @@
         {
           "path": "src/components/ui/attachment.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "audio-trim",
+      "type": "registry:ui",
+      "title": "Audio Trim",
+      "description": "Keep one part of a recording, with exact times and a button that cuts silence",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/audio-trim.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1087,6 +1394,29 @@
       ]
     },
     {
+      "name": "background-run",
+      "type": "registry:component",
+      "title": "Background Run",
+      "description": "Leave a long job running, then find its result waiting in the same place",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/background-run.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -1102,6 +1432,131 @@
         {
           "path": "src/components/ui/badge.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "One line at the top for news, an outage, a trial that ends or a read only mode",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "benchmark-section",
+      "type": "registry:block",
+      "title": "Benchmark Section",
+      "description": "Model results with a source, a date and settings behind every figure",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/table.json",
+        "https://poteto-ui.vercel.app/r/tabs.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/benchmark-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/benchmark-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "bento-section",
+      "type": "registry:block",
+      "title": "Bento Section",
+      "description": "Product ideas in one asymmetric grid, each shown by a working component",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/agent-plan.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-diff.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/inline-citation.json",
+        "https://poteto-ui.vercel.app/r/message.json",
+        "https://poteto-ui.vercel.app/r/number-ticker.json",
+        "https://poteto-ui.vercel.app/r/sources.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/tool-approval.json",
+        "https://poteto-ui.vercel.app/r/tool-call.json",
+        "https://poteto-ui.vercel.app/r/voice-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/bento-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/bento-section-scenes.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/use-scene.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "blog-section",
+      "type": "registry:block",
+      "title": "Blog Section",
+      "description": "Posts as a readable list, led by one large story, with categories and search",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/empty.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/blog-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/blog-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -1171,6 +1626,28 @@
         },
         {
           "path": "src/components/dashboard/breakdown-chart-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "budget-gate",
+      "type": "registry:component",
+      "title": "Budget Gate",
+      "description": "Stop a run at its spending limit, then choose how it goes on",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/radio-group.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/budget-gate.tsx",
           "type": "registry:component"
         }
       ]
@@ -1260,7 +1737,8 @@
         "https://poteto-ui.vercel.app/r/streaming-text.json",
         "https://poteto-ui.vercel.app/r/suggestions.json",
         "https://poteto-ui.vercel.app/r/thread.json",
-        "https://poteto-ui.vercel.app/r/toggle-group.json"
+        "https://poteto-ui.vercel.app/r/toggle-group.json",
+        "https://poteto-ui.vercel.app/r/workflow-canvas.json"
       ],
       "files": [
         {
@@ -1285,10 +1763,6 @@
         },
         {
           "path": "src/components/templates/use-canvas-chat.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "src/components/templates/use-narrow.ts",
           "type": "registry:block"
         },
         {
@@ -1550,6 +2024,82 @@
       ]
     },
     {
+      "name": "checkout-card",
+      "type": "registry:component",
+      "title": "Checkout Card",
+      "description": "Let an assistant buy something only after a clear yes to one exact total",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/radio-group.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/checkout-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/checkout-card-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint-timeline",
+      "type": "registry:component",
+      "title": "Checkpoint Timeline",
+      "description": "Go back to a good point in a run without losing the work since",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/checkpoint-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "claim-check",
+      "type": "registry:component",
+      "title": "Claim Check",
+      "description": "Shows which sentences of an answer have a source, and which do not",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/sources.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/claim-check.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
@@ -1597,6 +2147,31 @@
       "files": [
         {
           "path": "src/components/ai/code-diff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "code-runner",
+      "type": "registry:component",
+      "title": "Code Runner",
+      "description": "Edit and run code from an agent, with its output, charts and files below",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/code-runner.tsx",
           "type": "registry:component"
         }
       ]
@@ -1657,6 +2232,28 @@
       ]
     },
     {
+      "name": "cohort-retention",
+      "type": "registry:component",
+      "title": "Cohort Retention",
+      "description": "See if people keep coming back, without comparing a finished week with an open one",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/cohort-retention.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/cohort-retention-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -1670,6 +2267,32 @@
       "files": [
         {
           "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Choose a color by eye or by code, and see at once if text in it can be read",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/color-picker-color.ts",
           "type": "registry:ui"
         }
       ]
@@ -1779,6 +2402,33 @@
       ]
     },
     {
+      "name": "composer-menu",
+      "type": "registry:component",
+      "title": "Composer Menu",
+      "description": "Reach commands, files, people and agents by typing / or @ in the composer",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/composer-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/composer-overlay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "composer-panel",
       "type": "registry:component",
       "title": "Composer Panel",
@@ -1796,6 +2446,156 @@
         {
           "path": "src/components/ai/composer-panel.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "computer-use",
+      "type": "registry:component",
+      "title": "Computer Use",
+      "description": "Watch an agent drive a browser, take the controls, and hand them back",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/computer-use.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "confirm-button",
+      "type": "registry:ui",
+      "title": "Confirm Button",
+      "description": "Confirms a risky action inside the button, then shows the result",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/label-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/confirm-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "connection-status",
+      "type": "registry:component",
+      "title": "Connection Status",
+      "description": "Know the run survived when your connection did not, and what you missed",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/agent-limits.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/progress.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/connection-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "connectors",
+      "type": "registry:block",
+      "title": "Connectors",
+      "description": "Connect apps to your assistant and choose what it may read, change or never touch",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/alert-dialog.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/checkbox.json",
+        "https://poteto-ui.vercel.app/r/dialog.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/mcp-servers.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/spinner.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/connectors.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/connectors-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/connectors-list.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/connectors-detail.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/connectors-access.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/connectors-add.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "contact-section",
+      "type": "registry:block",
+      "title": "Contact Section",
+      "description": "A contact form that sends each need to the right team and says when they reply",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/accordion.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/contact-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/contact-section-data.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -1906,7 +2706,8 @@
         "https://poteto-ui.vercel.app/r/resizable.json",
         "https://poteto-ui.vercel.app/r/suggestions.json",
         "https://poteto-ui.vercel.app/r/thread.json",
-        "https://poteto-ui.vercel.app/r/typing-indicator.json"
+        "https://poteto-ui.vercel.app/r/typing-indicator.json",
+        "https://poteto-ui.vercel.app/r/workflow-canvas.json"
       ],
       "files": [
         {
@@ -1934,12 +2735,30 @@
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/use-narrow.ts",
-          "type": "registry:block"
-        },
-        {
           "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies a value, shows that it worked, and helps when the browser says no",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/label-swap.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -2006,10 +2825,15 @@
       "name": "dashboard-panel",
       "type": "registry:component",
       "title": "Dashboard Panel",
-      "description": "The card every dashboard block sits on, with a title row for controls",
-      "dependencies": [],
+      "description": "The card every dashboard block sits on, with loading, empty and failed states",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "https://poteto-ui.vercel.app/r/utils.json"
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/empty.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json"
       ],
       "files": [
         {
@@ -2069,6 +2893,66 @@
         {
           "path": "src/components/dashboard/dashboard-sidebar-data.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:component",
+      "title": "Data Grid",
+      "description": "A grid of thousands of rows where an agent fills the cells and you check, fix and export them",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/checkbox.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/data-table.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/label.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/sheet.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/data-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-math.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-detail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/data-grid-add-column.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2137,6 +3021,39 @@
       ]
     },
     {
+      "name": "diagram-answer",
+      "type": "registry:component",
+      "title": "Diagram Answer",
+      "description": "A flow, a loop or a tree drawn from plain data, with every step readable as a list",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/diagram-answer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/diagram-answer-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/diagram-answer-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -2153,6 +3070,31 @@
         {
           "path": "src/components/ui/dialog.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-review",
+      "type": "registry:component",
+      "title": "Diff Review",
+      "description": "Keep or discard each change an agent made, across many files, from the keyboard",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/code-diff.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/diff-review.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2216,6 +3158,63 @@
       ]
     },
     {
+      "name": "elicitation-form",
+      "type": "registry:component",
+      "title": "Elicitation Form",
+      "description": "Answer a tool server that pauses mid-call to ask for details",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/checkbox.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/radio-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/elicitation-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-draft",
+      "type": "registry:component",
+      "title": "Email Draft",
+      "description": "Review, change and send a message the assistant wrote, with a check before it leaves",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/confirm-button.json",
+        "https://poteto-ui.vercel.app/r/expandable-text.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/email-draft.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/email-draft-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -2251,6 +3250,38 @@
         {
           "path": "src/components/ai/empty-state.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "error-pages",
+      "type": "registry:block",
+      "title": "Error Pages",
+      "description": "Seven dead ends told as a short chat, each with a way out",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/agent-limits.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/message.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/error-pages.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/error-pages-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/error-pages-parts.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -2340,6 +3371,79 @@
       "files": [
         {
           "path": "src/components/generative/event-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expandable-text",
+      "type": "registry:ui",
+      "title": "Expandable Text",
+      "description": "Folds a long prompt or note after a few lines, and only when it is long",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/expandable-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "experiment-results",
+      "type": "registry:component",
+      "title": "Experiment Results",
+      "description": "Did the new prompt or model win? One plain answer, and how sure it is",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/progress.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/experiment-results.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/experiment-results-model.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "extraction-review",
+      "type": "registry:component",
+      "title": "Extraction Review",
+      "description": "Check what a model read from a document, with each field linked to the place it came from",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/extraction-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/extraction-review-data.ts",
           "type": "registry:component"
         }
       ]
@@ -2497,6 +3601,26 @@
       ]
     },
     {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Drop, paste or browse files and follow each one until your agent can search it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "filter-bar",
       "type": "registry:component",
       "title": "Filter Bar",
@@ -2519,6 +3643,28 @@
         },
         {
           "path": "src/components/dashboard/filter-bar-facet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "find-in-thread",
+      "type": "registry:component",
+      "title": "Find in Thread",
+      "description": "Search one long conversation, even the parts that are folded or not loaded yet",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/spinner.json",
+        "https://poteto-ui.vercel.app/r/thread-map.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/find-in-thread.tsx",
           "type": "registry:component"
         }
       ]
@@ -2552,11 +3698,13 @@
       "title": "Generation Card",
       "description": "An image that forms in front of you, coarse shapes first",
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
-        "https://poteto-ui.vercel.app/r/button.json"
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
       ],
       "files": [
         {
@@ -2618,6 +3766,29 @@
         {
           "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "ghost-text",
+      "type": "registry:component",
+      "title": "Ghost Text",
+      "description": "Suggest the rest of a prompt in grey, and take it with one press of Tab",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/ghost-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/composer-overlay.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2736,6 +3907,65 @@
       ]
     },
     {
+      "name": "how-it-works-section",
+      "type": "registry:block",
+      "title": "How It Works Section",
+      "description": "Three to five steps beside one product scene that changes with them",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/agent-plan.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/message.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/tabs.json",
+        "https://poteto-ui.vercel.app/r/tool-approval.json",
+        "https://poteto-ui.vercel.app/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/how-it-works-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/how-it-works-section-scene.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-handoff",
+      "type": "registry:component",
+      "title": "Human Handoff",
+      "description": "Passes a chat from the agent to a person and back, for both sides",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/human-handoff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icons",
       "type": "registry:component",
       "title": "Icons",
@@ -2750,6 +3980,26 @@
         {
           "path": "src/components/ai/provider-artwork.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Two versions of one picture behind a divider you drag, or swapped while you hold",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/label-swap.json",
+        "https://poteto-ui.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/image-compare.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -2793,6 +4043,32 @@
       ]
     },
     {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "Image Viewer",
+      "description": "Open a picture from a chat or gallery and look closely, with zoom, pan and keys",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dialog.json",
+        "https://poteto-ui.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/image-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/image-viewer-view.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-citation",
       "type": "registry:component",
       "title": "Inline Citation",
@@ -2827,6 +4103,26 @@
         {
           "path": "src/components/ai/inline-diff.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Rename a chat, file or agent where it stands, without the text moving",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inline-edit.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -2888,6 +4184,39 @@
       ]
     },
     {
+      "name": "integration-diagram",
+      "type": "registry:block",
+      "title": "Integration Diagram",
+      "description": "What an agent connects to, with labelled events moving along the wires",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/integration-diagram.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/integration-diagram-data.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
@@ -2904,6 +4233,30 @@
         {
           "path": "src/components/ui/item.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:component",
+      "title": "JSON Viewer",
+      "description": "Explore what a tool was sent and what came back, even while it is still arriving",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/json-viewer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/json-parse.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -2997,6 +4350,82 @@
       ]
     },
     {
+      "name": "label-swap",
+      "type": "registry:ui",
+      "title": "Label Swap",
+      "description": "Changes a button label without the button jumping in width",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "landing-page",
+      "type": "registry:block",
+      "title": "Landing Page",
+      "description": "A finished product site, from header to footer, written in one content file",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/benchmark-section.json",
+        "https://poteto-ui.vercel.app/r/bento-section.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/cta-section.json",
+        "https://poteto-ui.vercel.app/r/faq-section.json",
+        "https://poteto-ui.vercel.app/r/feature-grid.json",
+        "https://poteto-ui.vercel.app/r/hero-section.json",
+        "https://poteto-ui.vercel.app/r/how-it-works-section.json",
+        "https://poteto-ui.vercel.app/r/human-handoff.json",
+        "https://poteto-ui.vercel.app/r/inline-citation.json",
+        "https://poteto-ui.vercel.app/r/integration-diagram.json",
+        "https://poteto-ui.vercel.app/r/logo-cloud.json",
+        "https://poteto-ui.vercel.app/r/number-ticker.json",
+        "https://poteto-ui.vercel.app/r/pricing-section.json",
+        "https://poteto-ui.vercel.app/r/quickstart-section.json",
+        "https://poteto-ui.vercel.app/r/site-footer.json",
+        "https://poteto-ui.vercel.app/r/site-header.json",
+        "https://poteto-ui.vercel.app/r/slider.json",
+        "https://poteto-ui.vercel.app/r/sources.json",
+        "https://poteto-ui.vercel.app/r/stats-section.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/tabs.json",
+        "https://poteto-ui.vercel.app/r/testimonials.json",
+        "https://poteto-ui.vercel.app/r/tool-approval.json",
+        "https://poteto-ui.vercel.app/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/landing-page.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/landing-page-data.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/landing-page-hero.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/landing-page-scenes.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/use-scene.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "latency-range",
       "type": "registry:component",
       "title": "Latency Range",
@@ -3036,6 +4465,29 @@
       "files": [
         {
           "path": "src/components/ai/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "live-transcript",
+      "type": "registry:component",
+      "title": "Live Transcript",
+      "description": "Follow a voice call in text and see which words were never heard",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/inline-edit.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/thread.json",
+        "https://poteto-ui.vercel.app/r/voice-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/live-transcript.tsx",
           "type": "registry:component"
         }
       ]
@@ -3163,6 +4615,79 @@
       ]
     },
     {
+      "name": "mcp-servers",
+      "type": "registry:component",
+      "title": "MCP Servers",
+      "description": "Connect tool servers and decide what each of their tools may do",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/confirm-button.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/mcp-servers.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meeting-notes",
+      "type": "registry:block",
+      "title": "Meeting Notes",
+      "description": "Notes that link to the moment each thing was said, with decisions, owned tasks and corrections",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/checkbox.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/slider.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
+        "https://poteto-ui.vercel.app/r/toast.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/meeting-notes.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/meeting-notes-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/meeting-notes-list.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/meeting-notes-parts.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/meeting-notes-transcript.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "memory-chips",
       "type": "registry:component",
       "title": "Memory Chips",
@@ -3172,11 +4697,40 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
-        "https://poteto-ui.vercel.app/r/button.json"
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/inline-edit.json"
       ],
       "files": [
         {
           "path": "src/components/ai/memory-chips.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "memory-manager",
+      "type": "registry:component",
+      "title": "Memory Manager",
+      "description": "Read, fix and forget what the assistant believes about you",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/memory-manager.tsx",
           "type": "registry:component"
         }
       ]
@@ -3210,7 +4764,9 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://poteto-ui.vercel.app/r/utils.json"
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
       ],
       "files": [
         {
@@ -3223,6 +4779,10 @@
         },
         {
           "path": "src/components/ui/bubble.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/message-delivery.tsx",
           "type": "registry:component"
         }
       ]
@@ -3238,11 +4798,47 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
-        "https://poteto-ui.vercel.app/r/button.json"
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
+        "https://poteto-ui.vercel.app/r/toggle.json"
       ],
       "files": [
         {
           "path": "src/components/ai/message-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/message-feedback.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/regenerate-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-queue",
+      "type": "registry:component",
+      "title": "Message Queue",
+      "description": "Keep typing while the agent works, and choose when it hears each message",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/message-queue.tsx",
           "type": "registry:component"
         }
       ]
@@ -3397,6 +4993,7 @@
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
         "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/input.json",
         "https://poteto-ui.vercel.app/r/popover.json",
         "https://poteto-ui.vercel.app/r/toggle-group.json"
       ],
@@ -3660,6 +5257,29 @@
       ]
     },
     {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "An exact number you can type, step or drag, that understands 128k and $5",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker",
@@ -3762,6 +5382,57 @@
         {
           "path": "src/components/ui/pagination.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "parameter-panel",
+      "type": "registry:component",
+      "title": "Parameter Panel",
+      "description": "Tune temperature, effort and limits in dense rows that are their own sliders",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/switch.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/parameter-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "paste-chip",
+      "type": "registry:component",
+      "title": "Paste Chip",
+      "description": "Turn a long paste, a link or a screenshot into a tidy chip above the draft",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/attachments.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/paste-chip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/composer-overlay.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -4065,6 +5736,7 @@
         "https://poteto-ui.vercel.app/r/button.json",
         "https://poteto-ui.vercel.app/r/chat-starter.json",
         "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
         "https://poteto-ui.vercel.app/r/empty.json",
         "https://poteto-ui.vercel.app/r/field.json",
         "https://poteto-ui.vercel.app/r/input.json",
@@ -4119,7 +5791,8 @@
         "https://poteto-ui.vercel.app/r/textarea.json",
         "https://poteto-ui.vercel.app/r/toast.json",
         "https://poteto-ui.vercel.app/r/toggle-group.json",
-        "https://poteto-ui.vercel.app/r/trend-chart.json"
+        "https://poteto-ui.vercel.app/r/trend-chart.json",
+        "https://poteto-ui.vercel.app/r/workflow-canvas.json"
       ],
       "files": [
         {
@@ -4147,12 +5820,49 @@
           "type": "registry:block"
         },
         {
-          "path": "src/components/templates/use-narrow.ts",
-          "type": "registry:block"
-        },
-        {
           "path": "src/components/templates/stream-words.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "quality-cost-map",
+      "type": "registry:component",
+      "title": "Quality Cost Map",
+      "description": "Pick a model or prompt by score against price, and see which choices are never worth it",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/chart.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/table.json",
+        "https://poteto-ui.vercel.app/r/toggle.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/quality-cost-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/quality-cost-map-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/quality-cost-map-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/chart-view-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/quality-cost-map-data.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -4167,6 +5877,7 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
         "https://poteto-ui.vercel.app/r/button.json",
         "https://poteto-ui.vercel.app/r/input.json",
         "https://poteto-ui.vercel.app/r/kbd.json"
@@ -4175,6 +5886,42 @@
         {
           "path": "src/components/ai/question-flow.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quickstart-section",
+      "type": "registry:block",
+      "title": "Quickstart Section",
+      "description": "Code, terminal and answer that run together, from install to first streamed reply",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/cta-section.json",
+        "https://poteto-ui.vercel.app/r/label-swap.json",
+        "https://poteto-ui.vercel.app/r/message.json",
+        "https://poteto-ui.vercel.app/r/streaming-text.json",
+        "https://poteto-ui.vercel.app/r/tabs.json",
+        "https://poteto-ui.vercel.app/r/terminal-block.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/quickstart-section.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/quickstart-section-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -4215,6 +5962,28 @@
       "files": [
         {
           "path": "src/components/dashboard/rating-distribution.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "read-aloud",
+      "type": "registry:component",
+      "title": "Read Aloud",
+      "description": "Listen to an answer, follow the spoken word and press any word to go there",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/slider.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/read-aloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -4262,6 +6031,55 @@
       "files": [
         {
           "path": "src/components/generative/recipe-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "redaction-review",
+      "type": "registry:component",
+      "title": "Redaction Review",
+      "description": "Catch keys and personal details in a prompt before it leaves the browser",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/redaction-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/composer-overlay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "refusal-notice",
+      "type": "registry:component",
+      "title": "Refusal Notice",
+      "description": "Says no clearly, names who set the limit and offers what works instead",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/refusal-notice.tsx",
           "type": "registry:component"
         }
       ]
@@ -4317,6 +6135,34 @@
       ]
     },
     {
+      "name": "research-report",
+      "type": "registry:component",
+      "title": "Research Report",
+      "description": "Change the outline first, then read a long report while the agent still writes it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/inline-citation.json",
+        "https://poteto-ui.vercel.app/r/inline-edit.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/sources.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/streaming-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/research-report.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -4331,6 +6177,31 @@
         {
           "path": "src/components/ui/resizable.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "response-compare",
+      "type": "registry:component",
+      "title": "Response Compare",
+      "description": "Ask several models at once, see where they disagree and keep one answer",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/find-in-thread.json",
+        "https://poteto-ui.vercel.app/r/markdown-text.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/response-compare.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -4439,6 +6310,79 @@
       ]
     },
     {
+      "name": "run-card",
+      "type": "registry:component",
+      "title": "Run Card",
+      "description": "Build your own run controls with the head, rows and footer the others share",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/run-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-compare",
+      "type": "registry:component",
+      "title": "Run Compare",
+      "description": "See where two runs of the same task part ways, and which one did it better",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/inline-diff.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/run-compare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/run-compare-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/run-compare-align.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-receipt",
+      "type": "registry:component",
+      "title": "Run Receipt",
+      "description": "See everything a finished run changed outside the chat, and undo it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/run-receipt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "running-now",
       "type": "registry:component",
       "title": "Running Now",
@@ -4461,6 +6405,65 @@
         },
         {
           "path": "src/components/dashboard/running-now-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scenario-answer",
+      "type": "registry:component",
+      "title": "Scenario Answer",
+      "description": "Move one assumption and watch the forecast change, with every guess marked as a guess",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/chart.json",
+        "https://poteto-ui.vercel.app/r/number-ticker.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/slider.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/generative/scenario-answer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/generative/scenario-answer-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "schedules",
+      "type": "registry:component",
+      "title": "Schedules",
+      "description": "Every job your agents run on a clock, when it runs next and what went wrong last time",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/agent-schedule.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/schedules.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/schedules-model.ts",
           "type": "registry:component"
         }
       ]
@@ -4504,6 +6507,27 @@
       ]
     },
     {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "Secret Field",
+      "description": "Enter, check and copy an API key without leaving it on screen",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/input-group.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/secret-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -4524,6 +6548,28 @@
       ]
     },
     {
+      "name": "selection-toolbar",
+      "type": "registry:component",
+      "title": "Selection Toolbar",
+      "description": "Select part of an answer, then ask about it, quote it or have it explained",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/selection-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -4538,6 +6584,97 @@
         {
           "path": "src/components/ui/separator.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "session-replay",
+      "type": "registry:component",
+      "title": "Session Replay",
+      "description": "Play an agent session back like a video, with every message, tool call and screen on one timeline",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/select.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/session-replay.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/session-replay-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/session-replay-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/session-replay-time.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "session-wall",
+      "type": "registry:component",
+      "title": "Session Wall",
+      "description": "Watch six or two hundred agents at once, with the ones that need you first",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/empty.json",
+        "https://poteto-ui.vercel.app/r/filter-bar.json",
+        "https://poteto-ui.vercel.app/r/sheet.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/session-wall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/session-wall-tile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/session-wall-sheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "setup-checklist",
+      "type": "registry:component",
+      "title": "Setup Checklist",
+      "description": "Take a new workspace to its first working agent, with steps that check themselves",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/setup-checklist.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -4611,6 +6748,26 @@
       "files": [
         {
           "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut Recorder",
+      "description": "Let people choose their own keys, and see what already uses them",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shortcut-recorder.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4784,6 +6941,42 @@
       ]
     },
     {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site Header",
+      "description": "The top bar of an AI product site, with menus, an announcement and a phone sheet",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/accordion.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/navigation-menu.json",
+        "https://poteto-ui.vercel.app/r/sheet.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/sections/site-header.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/site-header-data.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/poteto-mark.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/sections/marketing-copy.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -4813,6 +7006,27 @@
       "files": [
         {
           "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable List",
+      "description": "Put rows in order by drag, touch or keyboard, and undo the move if the save fails",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sortable-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4848,6 +7062,27 @@
       "files": [
         {
           "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "One press for the usual action, and an arrow for the other ways to do it",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/button-group.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/split-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4919,6 +7154,39 @@
         {
           "path": "src/components/ui/status-icon.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "Tells customers what is wrong, who it touches and what to do until it is fixed",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/accordion.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/site-footer.json",
+        "https://poteto-ui.vercel.app/r/uptime-tracker.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/status-page.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/status-page-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/status-page-parts.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -5005,6 +7273,75 @@
       ]
     },
     {
+      "name": "support-handoff",
+      "type": "registry:block",
+      "title": "Support Handoff",
+      "description": "Take over a customer chat from the assistant, reply with a checked draft, then hand it back",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/avatar.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/composer.json",
+        "https://poteto-ui.vercel.app/r/empty.json",
+        "https://poteto-ui.vercel.app/r/human-handoff.json",
+        "https://poteto-ui.vercel.app/r/message.json",
+        "https://poteto-ui.vercel.app/r/sheet.json",
+        "https://poteto-ui.vercel.app/r/skeleton.json",
+        "https://poteto-ui.vercel.app/r/sources.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/stopped-run.json",
+        "https://poteto-ui.vercel.app/r/thread.json",
+        "https://poteto-ui.vercel.app/r/typing-indicator.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/support-handoff.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/support-handoff-data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/support-handoff-queue.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/support-handoff-messages.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/support-handoff-reply.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe Row",
+      "description": "Swipe a row to archive, snooze or delete it, with the same actions in a menu",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/swipe-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -5049,6 +7386,7 @@
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
         "https://poteto-ui.vercel.app/r/answer-card.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
         "https://poteto-ui.vercel.app/r/skeleton.json",
         "https://poteto-ui.vercel.app/r/table.json"
       ],
@@ -5074,6 +7412,25 @@
       "files": [
         {
           "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Type or paste a list of values, such as domains, emails or stop sequences",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tag-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5125,8 +7482,10 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/badge.json",
         "https://poteto-ui.vercel.app/r/checkbox.json",
-        "https://poteto-ui.vercel.app/r/input.json"
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
       ],
       "files": [
         {
@@ -5185,12 +7544,36 @@
         "https://poteto-ui.vercel.app/r/badge.json",
         "https://poteto-ui.vercel.app/r/button.json",
         "https://poteto-ui.vercel.app/r/code-block.json",
+        "https://poteto-ui.vercel.app/r/input.json",
         "https://poteto-ui.vercel.app/r/spinner.json",
         "https://poteto-ui.vercel.app/r/tool-call.json"
       ],
       "files": [
         {
           "path": "src/components/ai/terminal-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "Test Results",
+      "description": "See which tests an agent's change broke, and which tests it changed to pass",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/code-diff.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/test-results.tsx",
           "type": "registry:component"
         }
       ]
@@ -5309,6 +7692,25 @@
       ]
     },
     {
+      "name": "thread-map",
+      "type": "registry:component",
+      "title": "Thread Map",
+      "description": "See a whole conversation at a glance and jump to any message, error or file",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/thread-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -5395,6 +7797,45 @@
       ]
     },
     {
+      "name": "token-flow",
+      "type": "registry:component",
+      "title": "Token Flow",
+      "description": "Follow tokens and spend from source to model to outcome, and see how much was wasted",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/chart.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/table.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/token-flow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/token-flow-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/token-flow-model.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/chart-view-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/token-flow-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:component",
       "title": "Tool Approval",
@@ -5406,12 +7847,20 @@
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
         "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/checkbox.json",
+        "https://poteto-ui.vercel.app/r/input.json",
         "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
         "https://poteto-ui.vercel.app/r/tool-call.json"
       ],
       "files": [
         {
           "path": "src/components/ai/tool-approval.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ai/tool-approval-parts.tsx",
           "type": "registry:component"
         }
       ]
@@ -5430,6 +7879,7 @@
         "https://poteto-ui.vercel.app/r/button.json",
         "https://poteto-ui.vercel.app/r/code-block.json",
         "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/progress.json",
         "https://poteto-ui.vercel.app/r/spinner.json"
       ],
       "files": [
@@ -5456,6 +7906,30 @@
         {
           "path": "src/components/ai/tool-failure.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of actions with one tab stop that folds into a More menu when space runs out",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/toggle.json",
+        "https://poteto-ui.vercel.app/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toolbar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -5531,7 +8005,7 @@
       "name": "trend-chart",
       "type": "registry:component",
       "title": "Trend Chart",
-      "description": "One metric over time as line, area, bars or a sparkline",
+      "description": "One metric or several over time, with a range strip, event markers and today marked as unfinished",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -5542,12 +8016,17 @@
         "https://poteto-ui.vercel.app/r/chart.json",
         "https://poteto-ui.vercel.app/r/dashboard-panel.json",
         "https://poteto-ui.vercel.app/r/number-ticker.json",
+        "https://poteto-ui.vercel.app/r/slider.json",
         "https://poteto-ui.vercel.app/r/toggle.json",
         "https://poteto-ui.vercel.app/r/toggle-group.json"
       ],
       "files": [
         {
           "path": "src/components/dashboard/trend-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/trend-chart-parts.tsx",
           "type": "registry:component"
         },
         {
@@ -5575,6 +8054,51 @@
       ]
     },
     {
+      "name": "untrusted-content",
+      "type": "registry:component",
+      "title": "Untrusted Content",
+      "description": "Tells people when a page, email or file tried to instruct the agent",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/confirm-button.json",
+        "https://poteto-ui.vercel.app/r/expandable-text.json",
+        "https://poteto-ui.vercel.app/r/run-card.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/untrusted-content.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "uptime-tracker",
+      "type": "registry:component",
+      "title": "Uptime Tracker",
+      "description": "Ninety days of health per service, where a bad day stands taller than a good one",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/uptime-tracker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/uptime-tracker-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "usage-dashboard",
       "type": "registry:block",
       "title": "Usage Dashboard",
@@ -5588,6 +8112,7 @@
         "https://poteto-ui.vercel.app/r/badge.json",
         "https://poteto-ui.vercel.app/r/button.json",
         "https://poteto-ui.vercel.app/r/chart.json",
+        "https://poteto-ui.vercel.app/r/copy-button.json",
         "https://poteto-ui.vercel.app/r/dashboard-panel.json",
         "https://poteto-ui.vercel.app/r/dashboard-shell.json",
         "https://poteto-ui.vercel.app/r/dashboard-sidebar.json",
@@ -5694,7 +8219,8 @@
       ],
       "registryDependencies": [
         "https://poteto-ui.vercel.app/r/utils.json",
-        "https://poteto-ui.vercel.app/r/button.json"
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/native-select.json"
       ],
       "files": [
         {
@@ -5717,6 +8243,38 @@
       "files": [
         {
           "path": "src/components/ai/voice-orb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "volume-rate-chart",
+      "type": "registry:component",
+      "title": "Volume Rate Chart",
+      "description": "Error rate over request volume, faded where there is too little traffic to judge",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/chart.json",
+        "https://poteto-ui.vercel.app/r/dashboard-panel.json",
+        "https://poteto-ui.vercel.app/r/table.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dashboard/volume-rate-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/chart-view-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/dashboard/volume-rate-chart-data.ts",
           "type": "registry:component"
         }
       ]
@@ -5746,6 +8304,30 @@
       ]
     },
     {
+      "name": "web-preview",
+      "type": "registry:component",
+      "title": "Web Preview",
+      "description": "Try the app an agent built, beside the chat, and point at what to change",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/collapsible.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/toggle.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ai/web-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "web-search",
       "type": "registry:component",
       "title": "Web Search",
@@ -5762,6 +8344,96 @@
         {
           "path": "src/components/ai/web-search.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workflow-canvas",
+      "type": "registry:block",
+      "title": "Workflow Canvas",
+      "description": "Build an agent workflow as a graph, then watch a run move through the same steps",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://poteto-ui.vercel.app/r/utils.json",
+        "https://poteto-ui.vercel.app/r/button.json",
+        "https://poteto-ui.vercel.app/r/dropdown-menu.json",
+        "https://poteto-ui.vercel.app/r/field.json",
+        "https://poteto-ui.vercel.app/r/input.json",
+        "https://poteto-ui.vercel.app/r/kbd.json",
+        "https://poteto-ui.vercel.app/r/native-select.json",
+        "https://poteto-ui.vercel.app/r/popover.json",
+        "https://poteto-ui.vercel.app/r/sheet.json",
+        "https://poteto-ui.vercel.app/r/status-icon.json",
+        "https://poteto-ui.vercel.app/r/textarea.json",
+        "https://poteto-ui.vercel.app/r/toggle-group.json",
+        "https://poteto-ui.vercel.app/r/toolbar.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/templates/workflow-canvas.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-graph.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-view.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-run.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-kinds.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-stage.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-node.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-edge.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-menu.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-tools.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-list.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/workflow-canvas-panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-workflow-editor.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-workflow-gestures.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-workflow-viewport.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/templates/use-narrow.ts",
+          "type": "registry:block"
         }
       ]
     }
