@@ -354,6 +354,7 @@ Decisions that differ from stock shadcn:
 |---|---|---|
 | Button | Pill. Variants `primary` (ink), `secondary` (wash), `outline` (ring tier), `ghost`, `destructive`, `link`. Sizes `xs` 24, `sm` 28, `md` 36, `lg` 42, plus `icon-*` circles. Press `scale: 0.96`. `loading` swaps the label for a spinner without changing width. | bencho slab pills, boardui:base/buttons, Watermelon Button |
 | Button Group | Fused pills: shared outer radius, 1px `--border` hairline between segments. | boardui:base/buttons |
+| Split Button | One main action, with an arrow for the other ways to do it. | Poteto |
 | Badge | 22px meta pill. Variants `wash`, `ink`, `outline`, and status (`ok`, `warn`, `destructive`) as a tinted wash with a solid 6px dot. | boardui:base/badges |
 | Input, Input Group, Textarea, Input Mask, Input OTP | 36px, `rounded-sm` (10px), `--input` ring tier, wash fill on hover, ink ring at 45% when focused. Addons sit inside the field. OTP cells are 44px squares that pop in with `--pt-ease-pop`. | bencho:one-time-code, bencho:label-input |
 | Select, Combobox, Command, Dropdown Menu, Context Menu, Menubar | Float tier, `rounded-lg`, padding 6, 36px items at `rounded-sm`, highlight slides between items with `snappy`. Shortcuts as Kbd. | bencho:magnet-select |
@@ -415,9 +416,13 @@ Scroll container for turns. Auto-sticks to the bottom while streaming unless the
 - **Assistant:** no bubble. Prose directly on the background, full column width. Optional 24px avatar or model mark at the top-left on wide screens only.
 - **Entrance:** user bubble lands with `translate: 0 8px` to `0` and opacity, 260ms `--pt-ease-pop`. Assistant content does not slide; it streams.
 
+**Delivery:** Message Delivery sits in the footer of the newest user message: sending, waiting, sent, or not sent with a reason and Try again. Long prompts fold with Expandable Text.
+
 #### 10.3.3 Message actions and branch switcher (v0.1)
 
 Copy, regenerate, like, dislike, branch: 28px ghost icon buttons, icons 14, `gap: 2px`, revealed on hover of the turn at `opacity 160ms`, always visible on touch. Like uses the heart burst from `bencho:like`. Copy swaps to a check for 1.6s. Branch switcher reads `‹ 2 / 3 ›` at `text-caption`, tabular numerals. Inspiration: boardui:application/agent-chat (agent-chat-actions).
+
+A thumbs down may open Message Feedback. Reasons and note are optional. Regenerate Menu offers the same model first, then others.
 
 #### 10.3.4 Streaming text (v0.1)
 
@@ -443,6 +448,8 @@ A card (`rounded-lg`, `bg-card`, ring tier on the thread background, padding 16)
 
 Approval for destructive tools: a slide-to-confirm track (bencho:slide-confirm) or an Approve (primary pill) plus Deny (wash pill) pair at 28px. Keyboard: Enter approves, Escape denies.
 
+An approval covers what is on screen. An edited argument is marked, keeps the agent's value beside it, and changes the button label. Several calls each show their command and can be left out. At zero seconds a request expires and cannot run; the server refuses late answers too.
+
 #### 10.3.8 Composer (v0.1)
 
 `rounded-xl` (28px) slab, ring tier, padding 8. Textarea at `text-title` (16px, which also prevents iOS zoom), auto-grows from one line to 8 lines with `--pt-ease-fold`, placeholder in `--muted-foreground`. Single-line height 52px: 8px padding with 36px circles sitting flush inside it, 10px gap rhythm across the row (BoardUI's proportions, which match Poteto's control heights). The compact toolbar uses a paperclip, optional tools and the action button. With a model picker the default is stacked, with a full-width input above a 32px paperclip and an icon-led model selector on the left. The solid 32px send circle stays on the right and remains disabled until there is text. The stacked card uses a 20px radius. Set `stacked={false}` for the compact layout.
@@ -453,9 +460,13 @@ Approval for destructive tools: a slide-to-confirm track (bencho:slide-confirm) 
 
 Inspiration: boardui:application/agent-chat (agent-composer), boardui (concept): Composer.
 
+**Held:** reconnecting and paused keep the draft editable. One line above it says what happens on send.
+
 #### 10.3.9 Composer Attachments (v0.1)
 
 Tiles land one by one above the textarea, staggered 60ms with `--pt-ease-pop`. Files: 52px tall tile, `rounded-md`, file-type glyph, name truncated in `text-ui`, size and type in `text-caption`. Images: 56px square thumbnails, `rounded-sm`. Each tile carries a 16px upload ring (ink arc on `track`) until done, then the ring resolves into nothing. Remove button (20px glass circle) appears on hover, always on touch. Inspiration: boardui (concept): Composer Attachments.
+
+A failed file says why. Retry appears only when it can help.
 
 #### 10.3.10 Composer Panel (v0.2)
 
@@ -475,6 +486,8 @@ Inspiration: boardui:application/composer-loader (MIT, portable).
 
 Wash chip trigger with model name and `chevrons-up-down` 14. Menu: float tier, `rounded-lg`, padding 6. Items 36px `rounded-sm`: name, a `text-caption` descriptor, a check. An optional second row sets effort (`Low`, `Medium`, `High`) as a segmented control. Selection highlight slides with a shared layout animation (`snappy`). Inspiration: bencho:magnet-select, boardui:base/dropdown.
 
+A model that cannot be picked stays, says why and offers the way to unlock it. Long lists get search.
+
 #### 10.3.13 Suggestions (v0.1)
 
 A wrap row of 32px wash chips, `text-ui`, gap 6. Enter staggered by 40ms with `--pt-ease-pop`. Press `scale: 0.975` with `--pt-ease-spring`.
@@ -484,6 +497,8 @@ A wrap row of 32px wash chips, `text-ui`, gap 6. Enter staggered by 40ms with `-
 Inline citation: an 18px meta pill with the index, `wash`, tabular numerals; hover opens a popover (float tier) with favicon, title `text-label`, domain `text-caption`. Sources row under a message: overlapping 20px favicons plus a "6 sources" chip.
 
 **Web Search** shows the searches the agent ran and the pages it opened, streaming in: each query is a row with a `search` 14 icon and the query text, results nest under it as favicon plus title rows that land with `--pt-ease-pop`. Collapses to "Searched 3 queries, read 8 pages" when done. Inspiration: boardui (concept): Web Search.
+
+A page the agent did not read is listed with its reason and never counted as read. A dead link opens a saved copy or nothing.
 
 #### 10.3.15 Code block (v0.1)
 
@@ -499,9 +514,13 @@ Port of bencho:context-meter. A 20px card: title, rolling figure (`text-figure`,
 
 **Task List:** the agent's plan as a checklist the user can edit before it runs: reorder by drag (bencho:todo-tower), toggle, inline rename. Inspiration: boardui (concept): Task List.
 
+Blocked, skipped and added steps say why. A skipped step counts as settled, not done.
+
 #### 10.3.18 Questionnaire (v0.2)
 
 When the agent needs input it asks inline, one question at a time, instead of a wall of text. A 20px card: question in `text-title`, options as 40px rows (`rounded-sm`, wash on hover, ink ring when chosen, keys `1` to `9` shown as Kbd), an "Other" row that becomes a text field, then Skip (ghost) and Continue (primary) pills. Progress dots (bencho:step-player) when there are several questions. Inspiration: boardui (concept): Questionnaire.
+
+Several answers use check boxes. A default is named before Skip uses it.
 
 #### 10.3.19 Agent Limits (v0.2)
 
@@ -511,13 +530,19 @@ Usage card: plan name, meters for messages and tokens (8px bars with thresholds)
 
 Port of bencho:voice-note. Idle: 56px pill "Hold to record" with `mic` 16. Hold: widens over 420ms, a 9px blinking `--destructive` dot, tabular timer, live waveform of 3px `rounded-dot` bars that grow in with `--pt-ease-pop`. Slide left to cancel: bars drain (`scale: 1 0`). Release: transcribes into the composer or sends as a playable clip with a scrubbable waveform.
 
+Blocked or missing microphones replace the pill with the fix and Try again.
+
 #### 10.3.21 Toasts (v0.1)
 
 Port of bencho:toast-stack. 20px slab, 16px status icon in solid status color, title `text-label`, body `text-ui` muted, 28px wash action pill, 28px ghost close. Stacked: back toasts at `wash` with content hidden, peeking above the front one; hover fans them into a list with `snappy`. Built on sonner's custom toast API rather than our own positioning.
 
+Repeated undos merge into one toast. Its time bar stops whenever its timer does.
+
 #### 10.3.22 Generation card (v0.2)
 
 Port of bencho:generate. Image generation placeholder: 20px card, centered 42px wash Generate pill; during a run the pill shrinks out (`scale: 0.9`, 220ms), the image resolves coarse to fine, a glass percent pill sits bottom-left with tabular numerals. Inspiration also: boardui (concept): AI Image Generation countdown and reveal.
+
+A held image is never drawn, not even blurred. The card says what would pass.
 
 #### 10.3.23 Empty state (v0.1)
 
@@ -558,6 +583,8 @@ The parts that let a person check an agent before they believe it: Action Previe
 - **Quote, then explain.** Show the exact text first and one plain sentence about it second.
 - **Verdicts differ by shape.** Each has its own icon and its own underline, so none depends on color.
 - **A refusal offers a way on:** what works instead, and a way to object that is answered on the same card.
+
+A proposed memory waits for a yes. Memory text edits in place.
 
 #### 10.3.29 Tools and their windows (v0.2)
 
@@ -644,6 +671,7 @@ Templates are finished screens, the blocks of the shadcn world. Each one is a si
 | Agents | Multi-agent Chat | Agent roster, handoff rows, per-agent progress. | boardui (concept): Multi-agent Chat | v0.2 |
 | Agents | Coding Agent | Task list, tool calls, terminal, tool approval, a diff and files panel. | Poteto | v0.2 |
 | Agents | Agent Builder | Agent form (instructions, model, tools, knowledge) beside a live preview chat. | Poteto | v0.2 |
+| Builders | Workflow Canvas | Graph editor and live run on the same steps, with a list form for phones and screen readers. | Poteto | v0.2 |
 | Embedded assistants | Assistant Modal | Launcher bubble that opens a floating support chat over a host app. | assistant-ui (concept): Assistant modal | v0.2 |
 | Embedded assistants | Copilot Sidebar | Resizable assistant pane that reads the host selection and applies changes. | assistant-ui (concept): Assistant sidebar | v0.2 |
 | Embedded assistants | Ask AI Palette | Command palette whose top row asks AI and answers inline. | Poteto | v0.2 |

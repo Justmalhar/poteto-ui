@@ -1,0 +1,50 @@
+{
+  "name": "workflow-canvas",
+  "title": "Workflow Canvas",
+  "description": "Build an agent workflow as a graph, then watch a run move through the same steps",
+  "lead": "Add, connect and move steps on a canvas, with undo, a list of what is missing and a reason for every connection that cannot be made. During a run the same steps show time, cost, tries, rounds and the branch taken, and a waiting approval is answered on the step. A list of the same workflow replaces the canvas in narrow containers. No graph package is needed.",
+  "tier": "template",
+  "category": "Builders",
+  "release": "v0.2",
+  "files": [
+    "src/components/templates/workflow-canvas.tsx",
+    "src/components/templates/workflow-canvas-graph.ts",
+    "src/components/templates/workflow-canvas-view.ts",
+    "src/components/templates/workflow-canvas-run.ts",
+    "src/components/templates/workflow-canvas-kinds.ts",
+    "src/components/templates/workflow-canvas-stage.tsx",
+    "src/components/templates/workflow-canvas-node.tsx",
+    "src/components/templates/workflow-canvas-edge.tsx",
+    "src/components/templates/workflow-canvas-menu.tsx",
+    "src/components/templates/workflow-canvas-tools.tsx",
+    "src/components/templates/workflow-canvas-list.tsx",
+    "src/components/templates/workflow-canvas-panel.tsx",
+    "src/components/templates/use-workflow-editor.ts",
+    "src/components/templates/use-workflow-gestures.ts",
+    "src/components/templates/use-workflow-viewport.ts",
+    "src/components/templates/use-narrow.ts"
+  ],
+  "dependencies": ["lucide-react"],
+  "demos": [
+    { "id": "workflow-canvas-1", "title": "Finished run", "description": "The branch taken, a retried lookup, a person's choice, two rounds of a loop, and what each step cost" },
+    { "id": "workflow-canvas-2", "title": "Editing, with problems", "description": "A model step has no model, one branch leads nowhere and one step is not connected. Open the list and fix them" },
+    { "id": "workflow-canvas-3", "title": "Live run that waits for a person", "description": "The run stops at the approval. Choose a branch on the step, or in the panel, and it goes on" },
+    { "id": "workflow-canvas-4", "title": "List, phone width", "description": "The same workflow in run order with its branches nested. Add, change and connect steps here too, then run it" },
+    { "id": "workflow-canvas-5", "title": "Failed step", "description": "Three tries failed. The panel gives the reason, and Retry goes on from that step" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "description": "Required. The name of the workflow." },
+    { "name": "graph", "type": "WorkflowGraph", "description": "Required. Nodes with an id, kind (trigger, model, tool, condition, approval or loop), name, x, y, values and branches, and edges with from, port and to." },
+    { "name": "onGraphChange", "type": "(graph: WorkflowGraph) => void", "description": "Called with the whole new graph after every change, undo included. Without it the workflow can only be read." },
+    { "name": "run", "type": "WorkflowRun", "description": "A run to show on the same steps: status, seconds, cost and, by step id, status, seconds, cost, attempt, round, branch, output, error and question. Editing is off while it is set." },
+    { "name": "onRun", "type": "() => void", "description": "Adds the Run button. It lists the problems instead while something is missing." },
+    { "name": "onStop", "type": "() => void", "description": "Adds Stop while a run is going." },
+    { "name": "onRunClose", "type": "() => void", "description": "Adds Edit once a run is over. Clear run to go back to editing." },
+    { "name": "onDecide", "type": "(nodeId: string, branch: string) => void", "description": "A person chose a branch on a waiting approval." },
+    { "name": "onRetry", "type": "(nodeId: string) => void", "description": "Adds Retry from here to a failed step." },
+    { "name": "fields", "type": "Partial<Record<WorkflowKind, WorkflowField[]>>", "default": "DEFAULT_FIELDS", "description": "What each kind of step needs, such as your own models and tools. A field with missing text is required." },
+    { "name": "defaultView", "type": "\"canvas\" | \"list\"", "default": "by width", "description": "The view to open with. A container under 672 pixels opens the list." },
+    { "name": "defaultSelectedId", "type": "string", "description": "The step whose panel is open at first." },
+    { "name": "...props", "type": "React.ComponentProps<\"div\">", "description": "Spread onto the root element, which fills its parent's height." }
+  ]
+}
