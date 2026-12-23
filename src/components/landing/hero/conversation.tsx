@@ -1,9 +1,8 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import { CloudSunIcon, HotelIcon, PlaneIcon } from "lucide-react"
 import { Composer } from "@/components/ai/composer"
-import { ProviderIcon } from "@/components/ai/icons"
 import { Message } from "@/components/ai/message"
 import { ModelPicker } from "@/components/ai/model-picker"
 import { Reasoning } from "@/components/ai/reasoning"
@@ -30,15 +29,11 @@ const FOLLOW_UPS = [
   { label: "Hotels near the office", icon: <HotelIcon /> },
   { label: "Return on Sunday", icon: <PlaneIcon /> },
 ]
-const MODELS = [
-  { id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> },
-  { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" /> },
-  { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" /> },
-]
 
 // Milliseconds before each step: thinking starts, thinking ends, the card resolves, follow-ups show.
 export const SCRIPT = [500, 2200, 2100, 700] as const
 
+export type Models = ComponentProps<typeof ModelPicker>["models"]
 export type Part = { slug: string; name: string; node: ReactNode }
 
 function Reply({ show }: { show: boolean }) {
@@ -46,19 +41,19 @@ function Reply({ show }: { show: boolean }) {
   return <StreamingText text={text} streaming={show && streaming} className="min-h-12" />
 }
 
-function PromptBox() {
-  const [model, setModel] = useState(MODELS[0].id)
-  return <Composer stacked placeholder="Ask a follow-up" model={<ModelPicker models={MODELS} value={model} onValueChange={setModel} />} />
+function PromptBox({ models }: { models: Models }) {
+  const [model, setModel] = useState(models[0].id)
+  return <Composer stacked placeholder="Ask a follow-up" model={<ModelPicker models={models} value={model} onValueChange={setModel} />} />
 }
 
 // One exchange, split into the components that draw it. The hero shows them as a chat, then takes them apart.
-export function conversation(step: number): Part[] {
+export function conversation(step: number, models: Models): Part[] {
   return [
     { slug: "message", name: "Message", node: <Message role="user" animate={false}>Find me a morning flight from SF to New York on Friday</Message> },
     { slug: "reasoning", name: "Reasoning", node: step > 0 && <Reasoning streaming={step === 1} duration={2}>{THOUGHT}</Reasoning> },
     { slug: "streaming-text", name: "Streaming Text", node: <Reply show={step > 1} /> },
     { slug: "flight-card", name: "Flight Card", node: step > 1 && <FlightCard data={step > 2 ? FLIGHT : undefined} defaultFare="main" /> },
     { slug: "suggestions", name: "Suggestions", node: step > 3 && <Suggestions items={FOLLOW_UPS} /> },
-    { slug: "composer", name: "Composer", node: <PromptBox /> },
+    { slug: "composer", name: "Composer", node: <PromptBox models={models} /> },
   ]
 }

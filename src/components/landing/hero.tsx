@@ -3,9 +3,17 @@ import { ArrowRightIcon } from "lucide-react"
 import { SITE_URL } from "@/app/_brand/site"
 import coast from "@/app/(landing)/coast.webp"
 import coastNight from "@/app/(landing)/coast-night.webp"
+import { ProviderIcon } from "@/components/ai/icons"
 import { CopyCommand } from "@/components/sections/cta-section-command"
 import { startArgs } from "@/components/sections/install-command-data"
 import { HeroStage } from "./hero/hero-stage"
+
+// Drawn here on the server, so the page does not download the logos of every provider.
+const models = [
+  { id: "opus", name: "Claude Opus 5.6", icon: <ProviderIcon provider="claude" /> },
+  { id: "gpt", name: "GPT", icon: <ProviderIcon provider="openai" /> },
+  { id: "gemini", name: "Gemini Pro", icon: <ProviderIcon provider="gemini" /> },
+]
 
 export function Hero({ total }: { total: number }) {
   return (
@@ -14,6 +22,7 @@ export function Hero({ total }: { total: number }) {
       <link rel="preload" as="image" type="image/webp" href={coast.src} media="(prefers-color-scheme: light)" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href={coastNight.src} media="(prefers-color-scheme: dark)" fetchPriority="high" />
       <HeroStage
+        models={models}
         aside={
           <>
             <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)]/[1.06] font-semibold tracking-[-0.045em]">Take any part.</h2>

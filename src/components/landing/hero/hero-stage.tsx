@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react"
 import { MeadowLife, SeaLife } from "../coast/coast-life"
 import { useCoast } from "../coast/use-coast"
-import { conversation, SCRIPT } from "./conversation"
+import { conversation, SCRIPT, type Models } from "./conversation"
 import { cssVars } from "./css-vars"
 import { ExplodedWindow } from "./exploded-window"
 import { useScript } from "./use-script"
@@ -13,13 +13,14 @@ type HeroStageProps = {
   // The headline in the sky, and the line that explains the exploded window.
   children: ReactNode
   aside: ReactNode
+  models: Models
 }
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // One continuous shot, driven by scroll: the headline leaves, a chat window rises from behind the
 // meadow, and then it comes apart into the components it is made of.
-export function HeroStage({ children, aside }: HeroStageProps) {
+export function HeroStage({ children, aside, models }: HeroStageProps) {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const back = useRef<HTMLCanvasElement>(null)
@@ -69,7 +70,7 @@ export function HeroStage({ children, aside }: HeroStageProps) {
           {children}
         </motion.div>
         <div className="coast-window">
-          <ExplodedWindow parts={conversation(step)} />
+          <ExplodedWindow parts={conversation(step, models)} />
         </div>
         <div aria-hidden className="coast-scene coast-scene-front">
           <div className="coast-art">
