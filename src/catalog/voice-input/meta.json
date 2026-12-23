@@ -10,18 +10,25 @@
   "dependencies": ["motion", "lucide-react"],
   "inspiration": ["bencho:voice-note (MIT, Lorenzo Cabra)"],
   "demos": [
-    { "id": "voice-input-1", "title": "Hold to record", "description": "Press and hold, then let go to play it back. Slide left while holding to cancel" },
-    { "id": "voice-input-2", "title": "Dictate into the composer", "description": "With playback off, letting go hands the take over and its transcript fills the composer" },
-    { "id": "voice-input-3", "title": "Your microphone", "description": "Feed real levels through getLevel and the waveform follows your voice" }
+    {"id": "voice-input-1", "title": "Hold to record", "description": "Press and hold, then let go to play it back. Slide left while holding to cancel"},
+    {"id": "voice-input-2", "title": "Dictate into the composer", "description": "With playback off, letting go hands the take over and its transcript fills the composer"},
+    {"id": "voice-input-3", "title": "Your microphone", "description": "Feed real levels through getLevel and the waveform follows your voice"},
+    {"id": "voice-input-4", "title": "Microphone problems", "description": "Blocked, with the way to allow it. Not found. And a choice when there are several"}
   ],
   "props": [
-    { "name": "getLevel", "type": "() => number", "default": "a simulated voice", "description": "Returns the input level from 0 to 1, read every 70ms while recording. The default needs no microphone." },
-    { "name": "playback", "type": "boolean", "default": "true", "description": "Keeps the take as a clip with play, scrub and discard. Turn off to hand it over and close." },
-    { "name": "onRecord", "type": "(clip: { levels: number[]; duration: number }) => void", "description": "Called on release with the sampled levels and the length in ms. Takes under half a second are ignored." },
-    { "name": "onDiscard", "type": "() => void", "description": "Called when a take is slid away, escaped, or a clip is discarded." },
-    { "name": "label", "type": "string", "default": "\"Hold to record\"", "description": "Text on the idle pill and its accessible name." },
-    { "name": "bars", "type": "number", "default": "28", "description": "How many bars draw the waveform, from 12 to 48." },
-    { "name": "maxDuration", "type": "number", "default": "30000", "description": "Milliseconds before recording stops on its own." },
-    { "name": "stroke", "type": "boolean", "default": "true", "description": "Draws the inset hairline ring. Turn off on a grey stage." }
+    {"name": "getLevel", "type": "() => number", "default": "a simulated voice", "description": "Returns the input level from 0 to 1, read every 70ms while recording. The default needs no microphone."},
+    {"name": "playback", "type": "boolean", "default": "true", "description": "Keeps the take as a clip with play, scrub and discard. Turn off to hand it over and close."},
+    {"name": "onRecord", "type": "(clip: { levels: number[]; duration: number }) => void", "description": "Called on release with the sampled levels and the length in ms. Takes under half a second are ignored."},
+    {"name": "onDiscard", "type": "() => void", "description": "Called when a take is slid away, escaped, or a clip is discarded."},
+    {"name": "label", "type": "string", "default": "\"Hold to record\"", "description": "Text on the idle pill and its accessible name."},
+    {"name": "bars", "type": "number", "default": "28", "description": "How many bars draw the waveform, from 12 to 48."},
+    {"name": "maxDuration", "type": "number", "default": "30000", "description": "Milliseconds before recording stops on its own."},
+    {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the inset hairline ring. Turn off on a grey stage."},
+    {"name": "problem", "type": "\"blocked\" | \"missing\" | null", "description": "Takes the place of the pill when it cannot record. NotAllowedError is blocked, NotFoundError is missing."},
+    {"name": "problemHelp", "type": "ReactNode", "description": "Replaces the help under the problem, for steps that fit one browser or app."},
+    {"name": "onRetry", "type": "() => void", "description": "Shows Try again. Ask for the microphone here."},
+    {"name": "devices", "type": "{ id: string; label: string }[]", "description": "Two or more microphones show a choice under the pill."},
+    {"name": "device", "type": "string", "description": "The id of the microphone in use."},
+    {"name": "onDeviceChange", "type": "(id: string) => void", "description": "Called when another microphone is picked."}
   ]
 }

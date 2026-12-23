@@ -7,7 +7,9 @@
   "category": "Messages",
   "release": "v0.1",
   "files": [
-    "src/components/ai/message-actions.tsx"
+    "src/components/ai/message-actions.tsx",
+    "src/components/ai/message-feedback.tsx",
+    "src/components/ai/regenerate-menu.tsx"
   ],
   "dependencies": [
     "motion",
@@ -27,6 +29,16 @@
       "id": "message-actions-2",
       "title": "Feedback states",
       "description": "Three rows showing no feedback, a like and a dislike"
+    },
+    {
+      "id": "message-actions-3",
+      "title": "What went wrong",
+      "description": "A thumbs down opens reasons and a note. Both are optional, and the vote counts without them"
+    },
+    {
+      "id": "message-actions-4",
+      "title": "Regenerate with another model",
+      "description": "The regenerate button opens a menu: the same model again, or another one"
     }
   ],
   "props": [
@@ -56,6 +68,53 @@
       "type": "\"hover\" | \"always\"",
       "default": "\"hover\"",
       "description": "Hover hides the row until the turn is hovered or focused. Touch screens always see it."
+    },
+    {
+      "name": "MessageFeedback.open",
+      "type": "boolean",
+      "description": "Required. Open it when onFeedback reports a dislike."
+    },
+    {
+      "name": "MessageFeedback.onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Required. Called by the close button and Escape."
+    },
+    {
+      "name": "MessageFeedback.onSend",
+      "type": "(detail: { reasons: string[]; note: string }) => void",
+      "description": "Required. Called with the picked reasons and the note."
+    },
+    {
+      "name": "MessageFeedback.reasons",
+      "type": "string[]",
+      "default": "four general reasons",
+      "description": "The reasons to pick from."
+    },
+    {
+      "name": "MessageFeedback.status",
+      "type": "\"idle\" | \"sending\" | \"sent\" | \"failed\"",
+      "default": "\"idle\"",
+      "description": "Set it from your request. A failed send keeps the reasons and the note."
+    },
+    {
+      "name": "RegenerateMenu.models",
+      "type": "{ id: string; name: string; icon?: ReactNode }[]",
+      "description": "Required. Put RegenerateMenu inside MessageActions and leave out onRegenerate."
+    },
+    {
+      "name": "RegenerateMenu.current",
+      "type": "string",
+      "description": "Required. The model that wrote this reply. It becomes the Try again row."
+    },
+    {
+      "name": "RegenerateMenu.onRegenerate",
+      "type": "(modelId: string) => void",
+      "description": "Required. Called with the model to answer with."
+    },
+    {
+      "name": "RegenerateMenu.disabled",
+      "type": "boolean",
+      "description": "Turns the menu off, for example while a reply streams."
     }
   ]
 }

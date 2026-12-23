@@ -26,13 +26,18 @@
       "id": "memory-chips-2",
       "title": "Written during the turn",
       "description": "Chips arrive one by one as the assistant learns preferences; Replay runs it again"
+    },
+    {
+      "id": "memory-chips-3",
+      "title": "Ask first, fix in place",
+      "description": "A proposed memory waits for a yes, and pressing the text of any memory edits it"
     }
   ],
   "props": [
     {
       "name": "memories",
-      "type": "{ id: string; text: string }[]",
-      "description": "Required. The memories written this turn. Renders nothing when empty."
+      "type": "{ id: string; text: string; proposed?: boolean }[]",
+      "description": "Required. The memories written this turn. Proposed ones wait for a yes. Renders nothing when empty."
     },
     {
       "name": "onForget",
@@ -50,6 +55,27 @@
       "type": "string",
       "default": "\"Saved to memory\"",
       "description": "Caption above the chips."
+    },
+    {
+      "name": "onEdit",
+      "type": "(id: string, text: string) => void",
+      "description": "Makes the text of each memory editable in place."
+    },
+    {
+      "name": "onAccept",
+      "type": "(id: string) => void",
+      "description": "The person said yes to a proposed memory. Save it and clear its proposed flag."
+    },
+    {
+      "name": "onDecline",
+      "type": "(id: string) => void",
+      "description": "The person said no to a proposed memory. Take it off your list."
+    },
+    {
+      "name": "proposedLabel",
+      "type": "string",
+      "default": "\"Remember this?\"",
+      "description": "Caption above the memories that wait for an answer."
     }
   ]
 }

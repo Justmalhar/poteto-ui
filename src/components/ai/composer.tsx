@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowUpIcon, MicIcon, PaperclipIcon } from "lucide-react"
+import { ArrowUpIcon, ClockArrowUpIcon, GaugeIcon, MicIcon, PaperclipIcon, WifiOffIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
@@ -26,7 +26,14 @@ function acceptedFiles(files: FileList, accept?: string) {
   })
 }
 
-type ComposerStatus = "idle" | "streaming"
+// Finder and Explorer put the names of copied files beside the files. Office apps put the copied text beside a picture of it.
+function onlyFiles(data: DataTransfer) {
+  const text = data.getData("text/plain").normalize().trim()
+  const names = Array.from(data.files, (file) => file.name.normalize())
+  return names.length > 0 && (!text || text.split(/\r?\n/).every((line) => names.some((name) => line.endsWith(name))))
+}
+
+type ComposerStatus = "idle" | "streaming" | "reconnecting" | "paused"
 
 type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children"> & {
   value?: string
@@ -37,7 +44,12 @@ type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children">
   onEditLast?: () => void
   onFiles?: (files: File[]) => void
   onMic?: () => void
+  /** While reconnecting, onSubmit still fires: hold the message until you are back. While paused nothing sends and the draft stays. */
   status?: ComposerStatus
+  /** One line above the draft that says what happens on send. Pass null when there is nothing to say, so the next one is read out. */
+  notice?: React.ReactNode
+  /** A small button beside the notice, such as Upgrade. */
+  noticeAction?: React.ReactNode
   /** Lets people send while a reply streams, for a message queue. The circle then stops only when the field is empty. */
   queueing?: boolean
   /** Whether there is something to send. By default the text decides. Pass true while attachments or quotes can go alone. */
@@ -64,6 +76,8 @@ function Composer({
   onFiles,
   onMic,
   status = "idle",
+  notice,
+  noticeAction,
   queueing = false,
   canSubmit,
   placeholder = "Ask anything",
@@ -80,6 +94,7 @@ function Composer({
   onDragOver,
   onDragLeave,
   onDrop,
+  onPaste,
   ...props
 }: ComposerProps) {
   const stacked = stackedProp ?? Boolean(model)
@@ -92,8 +107,11 @@ function Composer({
   const mirrorRef = React.useRef<HTMLDivElement>(null)
   const probeRef = React.useRef<HTMLSpanElement>(null)
   const fileRef = React.useRef<HTMLInputElement>(null)
+  const noticeId = React.useId()
   const streaming = status === "streaming"
-  const canSend = (canSubmit ?? value.trim().length > 0) && !disabled && (!streaming || queueing)
+  const waiting = status === "reconnecting"
+  const paused = status === "paused"
+  const canSend = (canSubmit ?? value.trim().length > 0) && !disabled && !paused && (!streaming || queueing)
 
   const setValue = (next: string) => {
     if (valueProp === undefined) setInner(next)
@@ -195,8 +213,24 @@ function Composer({
         event.preventDefault()
         addFiles(event.dataTransfer.files)
       }}
+      onPaste={(event) => {
+        onPaste?.(event)
+        if (!onFiles || disabled || event.defaultPrevented || !onlyFiles(event.clipboardData)) return
+        event.preventDefault()
+        addFiles(event.clipboardData.files)
+      }}
       {...props}
     >
+      {notice !== undefined && (
+        <div data-slot="composer-notice" className={cn(notice ? "flex min-h-7 items-center gap-2 pt-0.5 pr-0.5 pl-2.5 text-ui font-medium text-ink-64" : "sr-only")}>
+          {notice && waiting && <WifiOffIcon aria-hidden className="size-4 shrink-0 text-ink-3" />}
+          {notice && paused && <GaugeIcon aria-hidden className="size-4 shrink-0 text-ink-3" />}
+          <p id={noticeId} role="status" className="min-w-0 flex-1">
+            {notice}
+          </p>
+          {notice && noticeAction}
+        </div>
+      )}
       {attachments}
       <div
         ref={rowRef}
@@ -225,6 +259,7 @@ function Composer({
             disabled={disabled}
             placeholder={placeholder}
             aria-label="Message"
+            aria-describedby={notice ? noticeId : undefined}
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={onKeyDown}
             className={cn(
@@ -282,13 +317,15 @@ function Composer({
         <ComposerAction
           state={canSend ? "send" : streaming ? "stop" : "empty"}
           disabled={disabled}
+          waiting={waiting}
           onStop={() => {
             textareaRef.current?.focus()
             onStop?.()
           }}
           className={cn(
             !model && !tools && !onMic && "group-data-multiline/row:ms-auto",
-            stacked && "size-8 data-[state=empty]:bg-primary data-[state=empty]:text-primary-foreground"
+            stacked && "size-8 data-[state=empty]:bg-primary data-[state=empty]:text-primary-foreground",
+            stacked && paused && "data-[state=empty]:bg-wash data-[state=empty]:text-ink-52"
           )}
         />
       </div>
@@ -303,8 +340,11 @@ function ComposerAction({
   onStop,
   className,
   disabled,
+  waiting = false,
 }: {
   state: ComposerActionState
+  /** What is sent now waits for the connection. */
+  waiting?: boolean
   onStop?: () => void
   className?: string
   disabled?: boolean
@@ -317,7 +357,7 @@ function ComposerAction({
       size="icon"
       data-slot="composer-action"
       data-state={state}
-      aria-label={stop ? "Stop generating" : "Send message"}
+      aria-label={stop ? "Stop generating" : waiting ? "Send when back online" : "Send message"}
       disabled={disabled || state === "empty"}
       onClick={stop ? onStop : undefined}
       className={cn(
@@ -348,7 +388,7 @@ function ComposerAction({
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4 }}
             transition={reduce ? { duration: 0.16 } : snappy}
           >
-            <ArrowUpIcon className="size-[18px]" />
+            {waiting ? <ClockArrowUpIcon className="size-[18px]" /> : <ArrowUpIcon className="size-[18px]" />}
           </motion.span>
         )}
       </AnimatePresence>

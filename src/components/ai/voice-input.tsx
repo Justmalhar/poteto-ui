@@ -4,10 +4,11 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
-import { XIcon } from "lucide-react"
+import { MicOffIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 
 type VoicePhase = "idle" | "rec" | "cancel" | "clip"
 
@@ -16,6 +17,15 @@ type VoiceClip = {
   levels: number[]
   /** Milliseconds recorded. */
   duration: number
+}
+
+type VoiceProblem = "blocked" | "missing"
+
+type VoiceDevice = { id: string; label: string }
+
+const PROBLEMS: Record<VoiceProblem, { title: string; help: string }> = {
+  blocked: { title: "Microphone blocked", help: "Open the site settings beside the web address, allow the microphone, then try again." },
+  missing: { title: "No microphone", help: "Connect a microphone or a headset, then try again." },
 }
 
 type VoiceInputProps = Omit<React.ComponentProps<"div">, "children"> & {
@@ -31,6 +41,16 @@ type VoiceInputProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Milliseconds before recording stops on its own. */
   maxDuration?: number
   stroke?: boolean
+  /** Takes the place of the pill when it cannot record. NotAllowedError is blocked, NotFoundError is missing. */
+  problem?: VoiceProblem | null
+  /** Replaces the help under the problem, for steps that fit one browser or app. */
+  problemHelp?: React.ReactNode
+  /** Ask for the microphone again. */
+  onRetry?: () => void
+  /** Two or more microphones show a choice under the pill. */
+  devices?: VoiceDevice[]
+  device?: string
+  onDeviceChange?: (id: string) => void
 }
 
 const IDLE_W = 216
@@ -125,9 +145,22 @@ function VoiceInput({
   label = "Hold to record",
   maxDuration = 30000,
   stroke = true,
+  problem,
+  problemHelp,
+  onRetry,
+  devices = [],
+  device,
+  onDeviceChange,
   className,
   ...props
 }: VoiceInputProps) {
+  const pill = React.useRef<HTMLDivElement>(null)
+  const retried = React.useRef(false)
+  React.useEffect(() => {
+    if (problem || !retried.current) return
+    retried.current = false
+    pill.current?.focus({ preventScroll: true })
+  }, [problem])
   const [phase, setPhase] = React.useState<VoicePhase>("idle")
   const [levels, setLevels] = React.useState<number[]>([])
   const [sampled, setSampled] = React.useState(0)
@@ -296,9 +329,49 @@ function VoiceInput({
   const showClip = clip && (phase === "clip" || phase === "cancel")
   const pressable = phase === "idle" || phase === "rec"
 
+  if (problem && phase === "idle") {
+    const { title, help } = PROBLEMS[problem]
+    return (
+      <div data-slot="voice-input" data-problem={problem} className={cn("flex w-[300px] max-w-full flex-col items-center gap-2.5", className)} {...props}>
+        <div className={cn("flex h-14 w-full items-center gap-2.5 rounded-full bg-card pr-2.5 pl-5 text-label font-medium text-foreground", stroke && "shadow-ring-inset")}>
+          <MicOffIcon aria-hidden className="size-[18px] shrink-0 text-ink-3" />
+          <p role="alert" className="min-w-0 flex-1">
+            {title}
+          </p>
+          {onRetry && (
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                retried.current = true
+                onRetry()
+              }}
+            >
+              Try again
+            </Button>
+          )}
+        </div>
+        <p className="px-2 text-center text-ui text-balance text-muted-foreground">{problemHelp ?? help}</p>
+      </div>
+    )
+  }
+
+  const hint = (
+    <span
+      aria-hidden
+      data-on={phase === "rec" || undefined}
+      data-armed={(phase === "rec" && armed) || undefined}
+      className="pointer-events-none h-[17px] text-ui text-ink-3 opacity-0 transition-opacity duration-[220ms] data-on:not-data-armed:opacity-[calc(1-var(--pull))] data-armed:text-destructive data-armed:opacity-100"
+      style={{ "--pull": pull.toFixed(3) } as React.CSSProperties}
+    >
+      {phase === "rec" && armed ? "Release to cancel" : "\u2039 Slide to cancel"}
+    </span>
+  )
+
   return (
     <div data-slot="voice-input" className={cn("flex w-[300px] max-w-full flex-col items-center gap-2.5", className)} {...props}>
       <div
+        ref={pill}
         data-phase={phase}
         role={pressable ? "button" : "group"}
         tabIndex={pressable ? 0 : -1}
@@ -462,18 +535,31 @@ function VoiceInput({
           </span>
         )}
       </div>
-      <span
-        aria-hidden
-        data-on={phase === "rec" || undefined}
-        data-armed={(phase === "rec" && armed) || undefined}
-        className="pointer-events-none h-[17px] text-ui text-ink-3 opacity-0 transition-opacity duration-[220ms] data-on:not-data-armed:opacity-[calc(1-var(--pull))] data-armed:text-destructive data-armed:opacity-100"
-        style={{ "--pull": pull.toFixed(3) } as React.CSSProperties}
-      >
-        {phase === "rec" && armed ? "Release to cancel" : "\u2039 Slide to cancel"}
-      </span>
+      {devices.length > 1 ? (
+        <div className="grid max-w-full place-items-center *:col-start-1 *:row-start-1">
+          {hint}
+          <div inert={open} className={cn("max-w-full min-w-0 transition-opacity duration-[160ms]", open && "opacity-0")}>
+            <NativeSelect
+              size="sm"
+              aria-label="Microphone"
+              value={device}
+              onChange={(event) => onDeviceChange?.(event.target.value)}
+              className="text-muted-foreground [&_select]:field-sizing-content [&_select]:truncate [&_select]:rounded-full [&_select]:font-medium [&_select]:text-ink-64 [&_select]:shadow-none"
+            >
+              {devices.map((item) => (
+                <NativeSelectOption key={item.id} value={item.id}>
+                  {item.label}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </div>
+        </div>
+      ) : (
+        hint
+      )}
     </div>
   )
 }
 
 export { VoiceInput }
-export type { VoiceInputProps, VoiceClip, VoicePhase }
+export type { VoiceInputProps, VoiceClip, VoicePhase, VoiceProblem, VoiceDevice }

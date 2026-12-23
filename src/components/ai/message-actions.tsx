@@ -96,7 +96,7 @@ function MessageActions({
       className={cn(
         "flex items-center gap-0.5 first:-ms-1.5 transition-opacity duration-[160ms] ease-[ease]",
         reveal === "hover" &&
-          "opacity-0 group-hover/message:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 has-aria-pressed:opacity-100",
+          "opacity-0 group-hover/message:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 has-aria-pressed:opacity-100 has-[[data-regenerate-menu][aria-expanded=true]]:opacity-100",
         className
       )}
       {...props}

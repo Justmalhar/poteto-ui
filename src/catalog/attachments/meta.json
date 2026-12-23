@@ -35,18 +35,28 @@
       "id": "attachments-3",
       "title": "Failed upload",
       "description": "A finished document beside a PDF that failed, marked in red with the reason in place of its size"
+    },
+    {
+      "id": "attachments-4",
+      "title": "Why it failed",
+      "description": "Each file says why it failed, and only the one that can work the next time offers Retry"
     }
   ],
   "props": [
     {
       "name": "items",
       "type": "ComposerAttachment[]",
-      "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error."
+      "description": "Required. id, name, size, type, src for images, progress from 0 to 1 while uploading, and error with a reason (too-large, wrong-type, connection) or your own reasonText."
     },
     {
       "name": "onRemove",
       "type": "(id: string) => void",
       "description": "Shows the remove button on every tile."
+    },
+    {
+      "name": "onRetry",
+      "type": "(id: string) => void",
+      "description": "Shows Retry on failed files, except those that are too large or of the wrong type."
     }
   ]
 }

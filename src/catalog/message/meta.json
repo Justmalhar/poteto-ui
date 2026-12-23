@@ -9,7 +9,8 @@
   "files": [
     "src/components/ai/message.tsx",
     "src/components/ui/message.tsx",
-    "src/components/ui/bubble.tsx"
+    "src/components/ui/bubble.tsx",
+    "src/components/ai/message-delivery.tsx"
   ],
   "dependencies": [
     "@base-ui/react",
@@ -29,6 +30,16 @@
       "id": "message-2",
       "title": "Multi-line bubble",
       "description": "A bubble keeps its line breaks, the reply has no avatar, and Replay lands it again"
+    },
+    {
+      "id": "message-3",
+      "title": "Not sent",
+      "description": "A message that failed keeps its text, says why and offers Try again"
+    },
+    {
+      "id": "message-4",
+      "title": "Long prompt",
+      "description": "Expandable Text inside the bubble folds a long prompt after five lines"
     }
   ],
   "props": [
@@ -52,6 +63,21 @@
       "type": "boolean",
       "default": "true",
       "description": "Lands the user bubble with an 8px rise over 260ms."
+    },
+    {
+      "name": "MessageDelivery.state",
+      "type": "\"sending\" | \"waiting\" | \"sent\" | \"failed\"",
+      "description": "Required. Put MessageDelivery in the footer of the newest user message. Waiting means it sends when the connection is back."
+    },
+    {
+      "name": "MessageDelivery.reason",
+      "type": "string",
+      "description": "Why it was not sent, as a short sentence."
+    },
+    {
+      "name": "MessageDelivery.onRetry",
+      "type": "() => void",
+      "description": "Shows Try again on a failed message."
     }
   ]
 }

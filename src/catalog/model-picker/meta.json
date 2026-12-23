@@ -27,13 +27,23 @@
       "id": "model-picker-2",
       "title": "With effort",
       "description": "A model list with a Low, Medium, High effort row; the menu stays open while you tune it"
+    },
+    {
+      "id": "model-picker-3",
+      "title": "Locked, down and priced",
+      "description": "Models you cannot pick stay in the list, say why and offer the way to unlock them"
+    },
+    {
+      "id": "model-picker-4",
+      "title": "A long list",
+      "description": "Search by name or by what a model is good at, then pick with Enter"
     }
   ],
   "props": [
     {
       "name": "models",
-      "type": "{ id: string; name: string; description?: string; icon?: ReactNode }[]",
-      "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the model name."
+      "type": "{ id: string; name: string; description?: string; icon?: ReactNode; priceLabel?: string; unavailable?: { kind: \"locked\" | \"down\"; reason: string; action?: { label: string; onSelect: () => void } } }[]",
+      "description": "Required. Menu options. Pass a ProviderIcon or any React icon to show it beside the name. An unavailable model stays in the list and says why."
     },
     {
       "name": "value",
@@ -87,6 +97,12 @@
       "name": "className",
       "type": "string",
       "description": "Classes for the chip."
+    },
+    {
+      "name": "search",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a search field for long lists. Arrow keys then only move, and Enter picks."
     }
   ]
 }

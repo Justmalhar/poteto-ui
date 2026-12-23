@@ -11,11 +11,12 @@
   "inspiration": ["boardui (concept): Questionnaire", "bencho:step-player", "assistant-ui Question flow"],
   "demos": [
     {"id": "question-flow-1", "title": "One question", "description": "Pick a database with a click or keys 1 to 4, or type your own under Other"},
-    {"id": "question-flow-2", "title": "Three questions", "description": "Step dots track progress, and the summary marks any question you skipped"}
+    {"id": "question-flow-2", "title": "Three questions", "description": "Step dots track progress, and the summary marks any question you skipped"},
+    {"id": "question-flow-3", "title": "Several answers and a default", "description": "Pick any number of options, then skip a question that names its default first"}
   ],
   "props": [
-    {"name": "questions", "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean }[]", "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues."},
-    {"name": "onComplete", "type": "(answers: Record<string, string | null>) => void", "description": "Called after the last question. Skipped questions are null."},
+    {"name": "questions", "type": "{ id: string; title: string; description?: string; options: (string | { label: string; description?: string })[]; allowOther?: boolean; multiple?: boolean; defaultAnswer?: string }[]", "description": "Required. Asked in order. Keys 1 to 9 pick an option; Enter continues. Multiple takes several answers. The default is named on the card and used when the question is skipped."},
+    {"name": "onComplete", "type": "(answers: Record<string, string | null>, details: Record<string, { picks: string[]; source: \"chosen\" | \"default\" | \"skipped\" }>) => void", "description": "Called after the last question. Skipped questions are null. Details holds every pick on its own and says where it came from."},
     {"name": "stroke", "type": "boolean", "default": "true", "description": "Draws the 1px ring."}
   ]
 }
