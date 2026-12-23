@@ -162,8 +162,8 @@ export default function ThemingPage() {
 
       <DocsSection id="dark" title="Dark mode">
         <P>
-          The dark tokens apply when the root element has the <InlineCode>dark</InlineCode> class. A new Next.js app does not set it.
-          Install <InlineCode>next-themes</InlineCode> and add its provider to the layout from{" "}
+          The dark tokens apply when the root element has the <InlineCode>dark</InlineCode> class. An app that the setup command
+          created already sets it, in <InlineCode>components/theme-provider.tsx</InlineCode>. In any other app, install <InlineCode>next-themes</InlineCode> and add its provider to the layout from{" "}
           <TextLink href="/docs/installation#fonts">Installation</TextLink>. It follows the system setting.
         </P>
         <Code code={PROVIDER} label="app/layout.tsx" />

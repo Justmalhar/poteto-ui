@@ -2,7 +2,7 @@
   "name": "email-draft",
   "title": "Email Draft",
   "description": "Review, change and send a message the assistant wrote, with a check before it leaves",
-  "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text.",
+  "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text. When people must be able to refuse the send, use Tool Approval.",
   "tier": "generative",
   "category": "Communication",
   "release": "v0.2",

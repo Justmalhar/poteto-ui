@@ -95,7 +95,7 @@
     {
       "name": "command",
       "type": "string | ((values: Record<string, string>) => string)",
-      "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits."
+      "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits, or leave it out when the fields already show everything."
     },
     {
       "name": "arguments",
@@ -130,7 +130,7 @@
     {
       "name": "onDeny",
       "type": "(reason?: string) => void",
-      "description": "Called once on deny, by press or Escape, with the reason when one was given."
+      "description": "Called once on deny, by press or Escape, with the reason when one was given. The card then says it was denied, so keep it on screen."
     }
   ]
 }

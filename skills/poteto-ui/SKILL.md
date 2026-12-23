@@ -31,6 +31,12 @@ Look at the project, then take the first line that is true:
 bunx --bun shadcn@latest init https://poteto-ui.vercel.app/r/start.json
 ```
 
+In an empty folder the CLI asks for a template and a name. Without a terminal to answer in, it stops there, creates nothing and still exits 0. Give the answers in the command:
+
+```bash
+bunx --bun shadcn@latest init https://poteto-ui.vercel.app/r/start.json -t next -n my-app --no-monorepo -y
+```
+
 It adds a chat screen at `/poteto`. You are done when that page renders.
 
 ## 3. Install
@@ -43,6 +49,8 @@ bunx --bun shadcn@latest add https://poteto-ui.vercel.app/r/<name>.json
 ```
 
 Use the runner of the lockfile in the project: `npx`, `pnpm dlx` or `yarn dlx` in place of `bunx --bun`. The CLI also adds every Poteto item and npm package the component needs. When it asks to replace a file the user has edited, keep that file and merge the change by hand.
+
+Without a terminal the CLI cannot ask. It stops at the first file that differs, skips the rest and still exits 0. So commit first, add `--yes --overwrite`, then read `git diff` and restore any edit it replaced.
 
 Import from the path on the page of the component, for example `@/components/ai/composer`.
 

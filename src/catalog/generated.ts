@@ -8857,7 +8857,7 @@ export const catalog: CatalogMeta[] = [
     "name": "email-draft",
     "title": "Email Draft",
     "description": "Review, change and send a message the assistant wrote, with a check before it leaves",
-    "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text.",
+    "lead": "The Send button names who gets it. Your own sentences are passed along with every rewrite, and if one goes missing the card says so and offers your version back. It points out people outside your company, a forgotten attachment and blanks left in the text. When people must be able to refuse the send, use Tool Approval.",
     "tier": "generative",
     "category": "Communication",
     "release": "v0.2",
@@ -23292,7 +23292,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "command",
         "type": "string | ((values: Record<string, string>) => string)",
-        "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits."
+        "description": "The exact command or payload, shown in full with a copy button. Pass a function so it follows the edits, or leave it out when the fields already show everything."
       },
       {
         "name": "arguments",
@@ -23327,7 +23327,7 @@ export const catalog: CatalogMeta[] = [
       {
         "name": "onDeny",
         "type": "(reason?: string) => void",
-        "description": "Called once on deny, by press or Escape, with the reason when one was given."
+        "description": "Called once on deny, by press or Escape, with the reason when one was given. The card then says it was denied, so keep it on screen."
       }
     ],
     "registryDependencies": [

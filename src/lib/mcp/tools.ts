@@ -14,7 +14,7 @@ Use this server when a project has "@poteto" in components.json, or when someone
 1. Call get_setup once if components.json has no "@poteto" registry.
 2. Call search_components with what the user needs, in plain words. A template that already is the screen beats building it from parts.
 3. Call get_component for every item you will use, before you write code. Props are not the ones you know from other libraries.
-4. Run the install command it returns, then import from the paths it shows. Type check when you finish.
+4. Run the install command it returns, then import from the paths it shows. If you have no terminal to answer questions in, commit first and add --yes --overwrite: without them the CLI stops at the first file that differs, skips the rest and still exits 0. Then read the diff and restore any edit it replaced. Type check when you finish.
 5. Call get_design_rules before you write markup of your own around the components.`
 
 const tier = z.enum(TIER_ORDER).optional()

@@ -3,9 +3,9 @@
 import * as React from "react"
 import { MailIcon, RotateCcwIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ToolApproval, type ToolApprovalValues } from "@/components/ai/tool-approval"
+import { ToolApproval } from "@/components/ai/tool-approval"
 
-const command = ({ to, subject, when }: ToolApprovalValues) => `mail.send --to ${to} --subject ${JSON.stringify(subject)} --when ${JSON.stringify(when)}`
+const BODY = "Hi Ana,\n\nWe refunded $84.00 to the card ending 4417. It takes 3 to 5 working days to show up.\n\nHalden support"
 
 export default function ToolApprovalEdit() {
   const [run, setRun] = React.useState(0)
@@ -22,9 +22,9 @@ export default function ToolApprovalEdit() {
         arguments={[
           { id: "to", label: "To", value: "billing@northwind.example", inputMode: "email" },
           { id: "subject", label: "Subject", value: "Your refund of $84.00" },
+          { id: "body", label: "Message", value: BODY, multiline: true },
           { id: "when", label: "Send", value: "Now", options: ["Now", "In one hour", "Tomorrow at 9:00"] },
         ]}
-        command={command}
         approveLabel="Send"
         denyReasons={["Wrong person", "Ask me again later", "Do not send emails"]}
         onApprove={({ values, edited }) => setNote(edited.length ? `Sent to ${values.to} with ${edited.length === 1 ? "1 change" : `${edited.length} changes`} of yours.` : `Sent to ${values.to} as written.`)}

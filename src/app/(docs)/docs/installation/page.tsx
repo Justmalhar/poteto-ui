@@ -51,9 +51,10 @@ const MCP_CONFIG = `{
 }`
 
 export default async function InstallationPage() {
-  const [helper, start, more, mcp, keepTheme, init, registry, add] = await Promise.all([
+  const [helper, start, unattended, more, mcp, keepTheme, init, registry, add] = await Promise.all([
     readSource("src/lib/utils.ts"),
     commandsFor(startArgs(SITE_URL)),
+    commandsFor(`${startArgs(SITE_URL)} -t next -n my-app --no-monorepo -y`),
     commandsFor("add @poteto/usage-dashboard"),
     commandsFor("mcp init --client claude"),
     commandsFor(`add ${SITE_URL}/r/chat-starter.json`),
@@ -91,6 +92,11 @@ export default async function InstallationPage() {
           In an empty folder, the CLI first asks for a template and a project name. Press Enter twice to get a new Next.js app in a
           folder named <InlineCode>next-app</InlineCode>.
         </P>
+        <P>
+          A coding agent or a script has no one to press Enter. The CLI then stops at the question and still reports success, so
+          put the answers in the command.
+        </P>
+        <InstallTabs commands={unattended} />
         <P>
           In an app you have worked on, commit your changes first. The command replaces the colors in your global stylesheet and any
           file that shares a name with one of its own, such as <InlineCode>lib/utils.ts</InlineCode>. If the app already has a
